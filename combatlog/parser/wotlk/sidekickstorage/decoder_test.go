@@ -274,3 +274,29 @@ func payload(databaseName string, fields map[string]string, order []string, over
 	builder.WriteString("}, unrelated = true }")
 	return builder.String()
 }
+
+func TestDecoderSavedVariablesSizeLimit(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name     string
+		size     int
+		tooLarge bool
+	}{
+		{name: "above old limit", size: 8<<20 + 1},
+		{name: "at limit", size: 15 << 20},
+		{name: "over limit", size: 15<<20 + 1, tooLarge: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			input := payloadV2()
+			// Leading whitespace exercises both the file and Lua parser limits.
+			input = strings.Repeat(" ", tc.size-len(input)) + input
+			_, err := (sidekickstorage.Decoder{}).Decode(t.Context(), strings.NewReader(input))
+			if tc.tooLarge {
+				require.ErrorContains(t, err, "SavedVariables exceeds 15728640 bytes")
+			} else {
+				require.NoError(t, err)
+			}
+		})
+	}
+}

@@ -47,7 +47,7 @@ type Parser struct {
 // Limits bound input, decoded strings (which cannot exceed input size), nesting,
 // and total table entries. No interpreter, regex backtracking, or external I/O is used.
 const (
-	MaxInputBytes = 8 << 20
+	MaxInputBytes = 15 << 20
 	MaxDepth      = 32
 	MaxEntries    = 500000
 )

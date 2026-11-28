@@ -429,9 +429,9 @@ func (api *API) WoWLogAppend(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case artifactErr == nil:
 		defer func() { _ = artifactFile.Close() }()
-		if artifactHeader.Size > MaxLogArtifactSize {
+		if artifactHeader.Size > sidekickstorage.MaxSavedVariablesBytes {
 			httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{
-				Message: "Sidekick SavedVariables file is too large, exceeds maximum allowed size of 8 MB",
+				Message: "Sidekick SavedVariables file is too large, exceeds maximum allowed size of 15 MB",
 				Detail:  fmt.Sprintf("file size: %d bytes", artifactHeader.Size),
 			})
 			return
@@ -666,9 +666,9 @@ func (api *API) WoWLogUploadV2(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case artifactErr == nil:
 		defer func() { _ = artifactFile.Close() }()
-		if artifactHeader.Size > MaxLogArtifactSize {
+		if artifactHeader.Size > sidekickstorage.MaxSavedVariablesBytes {
 			httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{
-				Message: "Sidekick SavedVariables file is too large, exceeds maximum allowed size of 8 MB",
+				Message: "Sidekick SavedVariables file is too large, exceeds maximum allowed size of 15 MB",
 				Detail:  fmt.Sprintf("file size: %d bytes", artifactHeader.Size),
 			})
 			return

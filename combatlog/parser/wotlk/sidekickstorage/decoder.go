@@ -17,13 +17,15 @@ import (
 	"github.com/Emyrk/chronicle/internal/luadata"
 )
 
+// MaxSavedVariablesBytes limits the size of a Sidekick SavedVariables attachment.
+const MaxSavedVariablesBytes = 15 << 20
+
 const (
-	maxSavedVariablesBytes = 8 << 20
-	maxEncodedBytes        = 4128768
-	maxGUIDs               = 1296
-	maxTicksPerChunk       = 60
-	maxPositionsPerTick    = 50
-	maxStatesPerChunk      = 60
+	maxEncodedBytes     = 4128768
+	maxGUIDs            = 1296
+	maxTicksPerChunk    = 60
+	maxPositionsPerTick = 50
+	maxStatesPerChunk   = 60
 
 	unknownPermille  = 1295
 	unknownFloor     = 1295
@@ -39,12 +41,12 @@ func (Decoder) Decode(ctx context.Context, reader io.Reader) (messagesource.Mess
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	data, err := io.ReadAll(io.LimitReader(reader, maxSavedVariablesBytes+1))
+	data, err := io.ReadAll(io.LimitReader(reader, MaxSavedVariablesBytes+1))
 	if err != nil {
 		return nil, fmt.Errorf("read SavedVariables: %w", err)
 	}
-	if len(data) > maxSavedVariablesBytes {
-		return nil, fmt.Errorf("SavedVariables exceeds %d bytes", maxSavedVariablesBytes)
+	if len(data) > MaxSavedVariablesBytes {
+		return nil, fmt.Errorf("SavedVariables exceeds %d bytes", MaxSavedVariablesBytes)
 	}
 	root, err := parseSavedVariables(ctx, string(data))
 	if err != nil {
