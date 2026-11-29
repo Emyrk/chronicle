@@ -1980,8 +1980,6 @@ func UldamanHostiles() map[uint32]Identity {
 		4860:  "Stone Steward",
 		4861:  "Shrike Bat",
 		4863:  "Jadespine Basilisk",
-		6907:  "Eric \"The Swift\"",
-		6908:  "Olaf",
 		7011:  "Earthen Rocksmasher",
 		7012:  "Earthen Sculptor",
 		7022:  "Venomlash Scorpid",
@@ -2004,11 +2002,18 @@ func UldamanHostiles() map[uint32]Identity {
 		2748: "Archaedas",
 		4854: "Grimlok",
 		6906: "Baelog",
+		6907: "Eric \"The Swift\"",
+		6908: "Olaf",
 		6910: "Revelosh",
 		7206: "Ancient Stone Keeper",
 		7228: "Ironaya",
 		7291: "Galgann Firehammer",
 	})
+	for _, entry := range []uint32{6906, 6907, 6908} {
+		dwarf := hostile[entry]
+		dwarf.EncounterName = "The Lost Dwarves"
+		hostile[entry] = dwarf
+	}
 	return hostile
 }
 
