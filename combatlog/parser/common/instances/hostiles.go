@@ -2245,6 +2245,7 @@ func TheDrownedCityHostiles() map[uint32]Identity {
 		268476: "Deathless Sorcerer",
 		268477: "Deathless Watcher",
 		268478: "Deathless Guardian",
+		263742: "Zin'aka",
 	})
 
 	LoadBosses(hostile, map[uint32]string{
@@ -2256,6 +2257,7 @@ func TheDrownedCityHostiles() map[uint32]Identity {
 		260243: "Min'loth the Serpent",
 		264172: "Umbra",
 		264177: "Gill",
+		260468: "Pyromancer Braxton",
 	})
 	return hostile
 }
