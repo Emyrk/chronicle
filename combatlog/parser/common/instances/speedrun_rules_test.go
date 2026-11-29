@@ -2,8 +2,13 @@ package instances
 
 import (
 	"testing"
+	"time"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/stretchr/testify/require"
 )
@@ -93,6 +98,84 @@ func TestLowerTowerOfKarazhanDamageTargets(t *testing.T) {
 			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Lord Blackwald II"))
 			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Brood Queen Araxxna"))
 			require.Empty(t, TowerOfKarazhanFactory.DerivedRankings["Upper Tower of Karazhan"](database.WoWFlavor{flavor}).DamageByEncounter)
+		})
+	}
+}
+
+func TestUpperTowerOfKarazhanRankedTimingExcludesEarlyTrash(t *testing.T) {
+	t.Parallel()
+
+	for _, flavor := range []database.FlavorTag{
+		database.FlavorVanilla,
+		database.FlavorTurtle,
+		database.FlavorOctoWoW,
+		database.FlavorNightmareOfUrsol,
+	} {
+		t.Run(string(flavor), func(t *testing.T) {
+			t.Parallel()
+			rules := TowerOfKarazhanFactory.DerivedRankings["Upper Tower of Karazhan"](database.WoWFlavor{flavor})
+			require.Equal(t, map[string]rankings.DamageTargets{
+				"King": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{
+					59967, 59972, 49015, 59971, 49013, 59970, 49012, 59968, 49014, 59969, 59953,
+				}},
+				"Kruul": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{59991, 59990}},
+			}, rules.DurationByEncounter)
+			require.Empty(t, rules.DamageByEncounter, "damage targets remain unchanged")
+			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Mephistroth"))
+
+			for _, boss := range []struct {
+				name  string
+				entry uint32
+			}{
+				{name: "King", entry: 59967},
+				{name: "Kruul", entry: 59991},
+			} {
+				t.Run(boss.name, func(t *testing.T) {
+					t.Parallel()
+					base := time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)
+					bossID := guid.GUID(0xF130000000000000 | uint64(boss.entry)<<24 | 1)
+					trashID := guid.GUID(0xF130000000000000 | uint64(1)<<24 | 2)
+					activity := func(start, end int, state period.EndState) []period.Period {
+						return []period.Period{{
+							Start:    &period.Moment{Timestamp: &messages.Damage{MessageBase: messages.Base(base.Add(time.Duration(start) * time.Second))}},
+							End:      &period.Moment{Timestamp: &messages.Slain{MessageBase: messages.Base(base.Add(time.Duration(end) * time.Second))}},
+							EndState: state,
+						}}
+					}
+					// A pet or kiter engages trash first and keeps it active past the boss kill.
+					fight := encounter.Fight{
+						Start: base, End: base.Add(120 * time.Second),
+						Hostiles: map[guid.GUID]encounter.CharacterFight{
+							bossID:  {Activity: activity(30, 90, period.EndStateSlain)},
+							trashID: {Activity: activity(0, 120, period.EndStateReset)},
+						},
+					}
+					if boss.name == "Kruul" {
+						// Nether Infernals count, unlike unrelated trash pulled by a kiter.
+						infernalID := guid.GUID(0xF130000000000000 | uint64(59990)<<24 | 3)
+						fight.Hostiles[infernalID] = encounter.CharacterFight{Activity: activity(20, 100, period.EndStateSlain)}
+						window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
+						require.Equal(t, &encounter.RankingWindow{Start: base.Add(20 * time.Second), End: base.Add(100 * time.Second)}, window, "Nether Infernal activity counts toward ranked timing")
+						delete(fight.Hostiles, infernalID)
+					}
+					if boss.name == "King" {
+						// Chess pieces are fought before direct King combat.
+						fight.Hostiles[bossID] = encounter.CharacterFight{Activity: activity(60, 90, period.EndStateSlain)}
+						for _, entry := range []uint32{59972, 49015, 59971, 49013, 59970, 49012, 59968, 49014, 59969, 59953} {
+							pieceID := guid.GUID(0xF130000000000000 | uint64(entry)<<24 | 3)
+							fight.Hostiles[pieceID] = encounter.CharacterFight{Activity: activity(30, 60, period.EndStateSlain)}
+							window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
+							require.Equal(t, &encounter.RankingWindow{Start: base.Add(30 * time.Second), End: base.Add(90 * time.Second)}, window, "chess piece %d must start ranked timing", entry)
+							delete(fight.Hostiles, pieceID)
+						}
+						fight.Hostiles[bossID] = encounter.CharacterFight{Activity: activity(30, 90, period.EndStateSlain)}
+					}
+					window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
+					require.Equal(t, &encounter.RankingWindow{Start: base.Add(30 * time.Second), End: base.Add(90 * time.Second)}, window)
+					require.Equal(t, base, fight.Start, "the full encounter is preserved")
+					require.Equal(t, base.Add(120*time.Second), fight.End)
+				})
+			}
 		})
 	}
 }

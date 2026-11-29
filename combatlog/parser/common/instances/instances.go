@@ -194,6 +194,23 @@ var (
 			},
 			"Upper Tower of Karazhan": func(database.WoWFlavor) *rankings.Rankings {
 				return &rankings.Rankings{
+					// Unrelated trash can be pulled or kited before these encounters.
+					// Rank only the boss and its encounter adds, preserving the full log.
+					DurationByEncounter: map[string]rankings.DamageTargets{
+						"King": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{
+							59967,        // King
+							59972, 49015, // Pawn, Withering Pawn
+							59971, 49013, // Bishop, Decaying Bishop
+							59970, 49012, // Rook, Broken Rook
+							59968, 49014, // Knight, Malfunctioning Knight
+							59969, // Ghastly Horseman
+							59953, // Queen
+						}},
+						"Kruul": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{
+							59991, // Kruul
+							59990, // Nether Infernal
+						}},
+					},
 					Speedrun: &rankings.SpeedrunRules{
 						Requirements: UpperTowerOfKarazhanSpeedrunRequirements(),
 					},
