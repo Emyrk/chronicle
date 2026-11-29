@@ -13,6 +13,7 @@ import type { PanelDefinition, PanelRenderProps } from "../types";
 import { shouldLoadPublicRankingData } from "../panelAvailability";
 import { rankingRecordsProcessor, type RankingRecordsResult } from "./rankingRecords.processor";
 import { filterRankingRecords } from "./rankingRecordsFilter";
+import { aggregateRankingRecords } from "./aggregateRankingRecords";
 import { instanceEntityAttributes } from "@/components/ui/PlayerMetricChart/instanceEntity";
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -42,10 +43,11 @@ export function createRankingRecordsPanel(): PanelDefinition<RankingRecordsResul
   };
 }
 
-export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecordsResult>) {
+export function RankingRecordsContent({ context, panelOption, setPanelOption }: PanelRenderProps<RankingRecordsResult>) {
   const instanceID = context.instance.id;
   const unlisted = context.instance.unlisted;
   const [search, setSearch] = useState("");
+  const combined = panelOption?.split(",").includes("combined") ?? false;
   const query = useQuery({
     queryKey: ["instance-ranking-records", instanceID],
     queryFn: async () => {
@@ -92,9 +94,14 @@ export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecor
 
   const records = query.data ?? [];
   const filteredRecords = useMemo(
-    () => filterRankingRecords(query.data ?? [], search),
-    [query.data, search],
+    () => filterRankingRecords(query.data ?? [], search, new Set(context.selectedEncounterIds)),
+    [query.data, search, context.selectedEncounterIds],
   );
+  const displayedRecords = useMemo(
+    () => combined ? aggregateRankingRecords(filteredRecords) : filteredRecords,
+    [combined, filteredRecords],
+  );
+  const showActions = context.canInvalidateRankings && !combined;
 
   if (unlisted) {
     return (
@@ -134,8 +141,21 @@ export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecor
     <div className="flex h-full min-h-0 flex-col gap-2 p-2 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-muted-foreground">
-          Raw database values · {filteredRecords.length} of {records.length} rows · zero values included
+          {combined ? "Combined performance" : "Raw database values"} · {filteredRecords.length} of {records.length} recorded rows · zero values included
         </div>
+        <Button
+          variant={combined ? "secondary" : "outline"}
+          size="sm"
+          className="h-7 text-xs"
+          aria-pressed={combined}
+          onClick={() => {
+            const tokens = (panelOption ?? "").split(",").filter((token) => token && token !== "combined");
+            if (!combined) tokens.push("combined");
+            setPanelOption?.(tokens.join(",") || null);
+          }}
+        >
+          Combine by player
+        </Button>
         <label className="relative min-w-44 flex-1 sm:max-w-64">
           <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -148,6 +168,10 @@ export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecor
         </label>
       </div>
 
+      <div className="text-muted-foreground">
+        Selected recorded encounters only. Trash summaries and encounters without ranking records are excluded.
+        {combined && " DPS = damage / recorded seconds. HPS = (healing + absorbs) / recorded seconds. No percentile score is calculated."}
+      </div>
       <div className="styled-scrollbar min-h-0 flex-1 overflow-auto rounded border border-border">
         <table className="w-full min-w-[1100px] border-collapse tabular-nums">
           <thead className="sticky top-0 z-10 bg-card text-left text-muted-foreground">
@@ -162,14 +186,14 @@ export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecor
               <th className="px-2 py-1.5 text-right font-medium">Absorb</th>
               <th className="px-2 py-1.5 text-right font-medium">HPS</th>
               <th className="px-2 py-1.5 text-right font-medium">Deaths</th>
-              {context.canInvalidateRankings && <th className="px-2 py-1.5 text-right font-medium">Actions</th>}
+              {showActions && <th className="px-2 py-1.5 text-right font-medium">Actions</th>}
               <th className="px-2 py-1.5 text-right font-medium">Alive %</th>
             </tr>
           </thead>
           <tbody>
-            {filteredRecords.map((record) => (
+            {displayedRecords.map((record) => (
               <tr key={record.id} className="border-b border-border/60 last:border-0 hover:bg-muted/40">
-                <td className="whitespace-nowrap px-2 py-1.5 font-medium">{record.encounter_name}<span className="ml-2 text-muted-foreground">{difficultyLabel(record.difficulty)}</span></td>
+                <td className="whitespace-nowrap px-2 py-1.5 font-medium">{record.encounter_name}<span className="ml-2 text-muted-foreground">{"encounterCount" in record ? `${record.encounterCount} recorded` : difficultyLabel(record.difficulty)}</span></td>
                 <td className="px-2 py-1.5">
                   <div className="font-medium" {...instanceEntityAttributes(context.instance, record.player_guid)}>{record.player_name}</div>
                   <div className="text-[10px] text-muted-foreground">{record.player_class}</div>
@@ -195,7 +219,7 @@ export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecor
                 <td className={record.player_deaths && record.player_deaths > 0 ? "px-2 py-1.5 text-right font-semibold text-red-400" : "px-2 py-1.5 text-right text-muted-foreground"}>
                   {record.player_deaths ?? "—"}
                 </td>
-                {context.canInvalidateRankings && (
+                {showActions && (
                   <td className="px-2 py-1.5 text-right">
                     {canInvalidatePerformanceRecord(record, context.canInvalidateRankings, context.instance.logGroupId) ? (
                       <Button
@@ -221,7 +245,7 @@ export function RankingRecordsContent({ context }: PanelRenderProps<RankingRecor
         </table>
         {filteredRecords.length === 0 && (
           <div className="py-6 text-center text-sm text-muted-foreground">
-            No ranking rows match “{search}”.
+            No ranking rows match the selected encounters{search ? ` and “${search}”` : ""}.
           </div>
         )}
       </div>
