@@ -1,3 +1,4 @@
+import { randomUUID } from "@/lib/randomUUID";
 import type { BrowserCommand, BrowserPage, BrowserTool } from "./browserTools"
 
 export const LOCAL_MCP_ORIGIN = "http://127.0.0.1:17643"
@@ -96,7 +97,7 @@ const pause = (signal: AbortSignal) => new Promise<void>((resolve, reject) => {
 export async function connectLocalMcp(options: BridgeOptions): Promise<void> {
   const { signal } = options
   const fetcher = options.fetch ?? fetch
-  const clientId = crypto.randomUUID()
+  const clientId = randomUUID()
   let token = ""
   const raw = (path: string, body?: unknown, independent = false) => fetcher(`${LOCAL_MCP_ORIGIN}/v1/${path}`, {
     method: body === undefined ? "GET" : "POST", credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",

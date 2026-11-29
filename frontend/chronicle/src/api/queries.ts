@@ -1,3 +1,4 @@
+import { randomUUID } from "@/lib/randomUUID";
 import { useRef } from "react";
 import { useQueries, useQuery, useMutation, useQueryClient, keepPreviousData, type QueryClient, type UseQueryOptions } from "@tanstack/react-query";
 import type { CharacterCosmeticsResponse, DiscoveryEntry, ListSidekicksResponse, NotificationSetting, NotificationSettings, RenameSidekickRequest, SidekickConfig, SidekickConfigState, SidekickInstallation, UpdateCharacterCosmeticsRequest, WhatsNewStatus } from "./typesGenerated";
@@ -192,7 +193,7 @@ async function createBillingRedirect(path: string, body?: unknown): Promise<stri
 export function billingCheckoutOperationID(operationIDs: Map<string, string>, priceID: string): string {
   let operationID = operationIDs.get(priceID)
   if (!operationID) {
-    operationID = globalThis.crypto.randomUUID()
+    operationID = randomUUID()
     operationIDs.set(priceID, operationID)
   }
   return operationID

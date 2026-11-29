@@ -103,6 +103,20 @@ const navigations = [
 ]
 
 describe("Local MCP navigation protection", () => {
+  it("mounts and navigates on an HTTP LAN origin without crypto.randomUUID", async () => {
+    browser.location.origin = "http://192.168.1.214:5173"
+    const getRandomValues = vi.fn(globalThis.crypto.getRandomValues.bind(globalThis.crypto))
+    vi.stubGlobal("crypto", { getRandomValues })
+
+    expect(() => render()).not.toThrow()
+    expect(getRandomValues).toHaveBeenCalledTimes(1)
+    render()
+    expect(getRandomValues).toHaveBeenCalledTimes(1)
+    await hooks.router!.navigate("/next")
+    expect(() => render()).not.toThrow()
+    expect(getRandomValues).toHaveBeenCalledTimes(2)
+  })
+
   it.each(navigations)("does not prompt for inactive $name navigation", async ({ navigate, destination }) => {
     render()
     await navigate()

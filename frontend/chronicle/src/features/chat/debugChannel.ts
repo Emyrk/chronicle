@@ -1,3 +1,4 @@
+import { randomUUID } from "@/lib/randomUUID";
 import { useEffect, useRef, useState } from "react";
 import { emptyDebugBundle, mergeDebugBundle, type DebugBundle } from "./debugViewerModel";
 
@@ -15,7 +16,7 @@ export type DebugChannelMessage =
 
 export type DebugLinkStatus = "waiting" | "connected" | "disconnected";
 
-export const newDebugChannelId = () => crypto.randomUUID();
+export const newDebugChannelId = () => randomUUID();
 
 export const debugViewerPath = (channelId: string) => `/debug/assistant?channel=${encodeURIComponent(channelId)}`;
 
