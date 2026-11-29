@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- Shared context and its hook live together. */
+import { randomUUID } from "@/lib/randomUUID";
 import { createContext, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { useBlocker, useLocation } from "react-router-dom"
 import { useInferenceRuntime } from "../runtime"
@@ -54,7 +55,7 @@ export function LocalMcpProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     // A generation belongs to a committed visit, not a memoized URL/history entry.
     // Returning via Back must never revive the previous visit's tool authority.
-    current.current = { url, generation: `${location.key}:${crypto.randomUUID()}`, sessionId: runtime.sessionId }
+    current.current = { url, generation: `${location.key}:${randomUUID()}`, sessionId: runtime.sessionId }
     pageAbort.current.abort()
     pageAbort.current = new AbortController()
     return () => pageAbort.current.abort()

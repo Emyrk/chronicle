@@ -1,3 +1,4 @@
+import { randomUUID } from "@/lib/randomUUID";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link, useParams } from "react-router-dom"
@@ -205,7 +206,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
   replayRef.current = replay
   const pendingProposals = useRef(new Map<string, (result: { applied: boolean; revision: number }) => void>())
   const propose = useCallback((files: EditorFiles, expectedRevision: number) => {
-    const id = crypto.randomUUID()
+    const id = randomUUID()
     return new Promise<{ applied: boolean; revision: number }>(resolve => {
       const timer = setTimeout(() => { pendingProposals.current.delete(id); resolve({ applied: false, revision: expectedRevision }) }, proposalTimeoutMs)
       pendingProposals.current.set(id, result => { clearTimeout(timer); resolve(result) })
