@@ -116,7 +116,7 @@ type CommonFactory struct {
 	FlavoredRankings func(flavor database.WoWFlavor) *rankings.Rankings
 	// IgnoredEncounterBoundaries bypasses explicit start/end signals for encounters
 	// whose server boundaries are unreliable. Normal hostile activity controls them.
-	IgnoredEncounterBoundaries []int32
+	IgnoredEncounterBoundaries map[int32]struct{}
 	// Preprocessors creates fresh message preprocessors for each parsed instance.
 	Preprocessors func() []instancehook.Preprocessor
 }
