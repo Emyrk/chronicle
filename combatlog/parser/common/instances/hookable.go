@@ -99,6 +99,7 @@ type Hookable struct {
 	explicitEncounter          *messages.EncounterBoundary
 	deferredEncounterEnd       *messages.EncounterBoundary
 	flushingDeferredEnd        bool
+	ignoredEncounterBoundaries []int32
 	ignoredEncounterEnds       map[int32]struct{}
 	bossDeathEndsExplicitFight bool
 	lastProcessedAt            time.Time
@@ -124,6 +125,8 @@ type InstanceParams struct {
 	VariantBossAuraSpells map[uint32][]int32
 	ExtraHooks            []instancehook.Hook
 	EncounterVariant      func(*encounter.Encounter) string
+
+	IgnoredEncounterBoundaries []int32
 }
 
 func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z zone.Zone, flavor database.WoWFlavor) *Hookable {
@@ -157,6 +160,8 @@ func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db
 		Idf:                   f.Hostiles(flavor),
 		Rankings:              r,
 		Preprocessors:         preprocessors,
+
+		IgnoredEncounterBoundaries: f.IgnoredEncounterBoundaries,
 	})
 }
 
@@ -296,6 +301,7 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 		verbose:                    parseoptions.IsVerbose(ctx),
 		timings:                    timings.New(),
 		completedFights:            make([]encounter.Fight, 0),
+		ignoredEncounterBoundaries: slices.Clone(ip.IgnoredEncounterBoundaries),
 		ignoredEncounterEnds:       make(map[int32]struct{}),
 		bossDeathEndsExplicitFight: bossDeathEndsExplicitFight,
 	}
@@ -682,6 +688,9 @@ func (h *Hookable) Process(m messages.Message) error {
 }
 
 func (h *Hookable) process(m messages.Message) (finalError error) {
+	if boundary, ok := m.(*messages.EncounterBoundary); ok && slices.Contains(h.ignoredEncounterBoundaries, boundary.EncounterID) {
+		return nil
+	}
 	if err := h.flushDeferredEncounterEndBefore(m); err != nil {
 		return err
 	}

@@ -465,6 +465,8 @@ var (
 		ZoneNames: []string{"uldaman"},
 		MapIDs:    []uint32{70},
 		Hostiles:  FromMap(UldamanHostiles()),
+		// Forever reports The Lost Dwarves complete when only the first dwarf dies.
+		IgnoredEncounterBoundaries: []int32{548},
 	}
 
 	GnomereganFactory = &CommonFactory{
