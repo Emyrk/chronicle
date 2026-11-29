@@ -2012,8 +2012,6 @@ func UldamanHostiles() map[uint32]Identity {
 	for _, entry := range []uint32{6906, 6907, 6908} {
 		dwarf := hostile[entry]
 		dwarf.EncounterName = "The Lost Dwarves"
-		// Every dwarf must finish naturally, not end the fight on the first death.
-		dwarf.BossDeathDoesNotEndEncounter = true
 		hostile[entry] = dwarf
 	}
 	return hostile
