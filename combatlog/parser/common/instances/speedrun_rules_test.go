@@ -115,7 +115,9 @@ func TestUpperTowerOfKarazhanRankedTimingExcludesEarlyTrash(t *testing.T) {
 			t.Parallel()
 			rules := TowerOfKarazhanFactory.DerivedRankings["Upper Tower of Karazhan"](database.WoWFlavor{flavor})
 			require.Equal(t, map[string]rankings.DamageTargets{
-				"King":  {Mode: rankings.DamageTargetsBossOnly},
+				"King": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{
+					59967, 59972, 49015, 59971, 49013, 59970, 49012, 59968, 49014, 59969, 59953,
+				}},
 				"Kruul": {Mode: rankings.DamageTargetsBossOnly},
 			}, rules.DurationByEncounter)
 			require.Empty(t, rules.DamageByEncounter, "damage targets remain unchanged")
@@ -147,6 +149,18 @@ func TestUpperTowerOfKarazhanRankedTimingExcludesEarlyTrash(t *testing.T) {
 							bossID:  {Activity: activity(30, 90, period.EndStateSlain)},
 							trashID: {Activity: activity(0, 120, period.EndStateReset)},
 						},
+					}
+					if boss.name == "King" {
+						// Chess pieces are fought before direct King combat.
+						fight.Hostiles[bossID] = encounter.CharacterFight{Activity: activity(60, 90, period.EndStateSlain)}
+						for _, entry := range []uint32{59972, 49015, 59971, 49013, 59970, 49012, 59968, 49014, 59969, 59953} {
+							pieceID := guid.GUID(0xF130000000000000 | uint64(entry)<<24 | 3)
+							fight.Hostiles[pieceID] = encounter.CharacterFight{Activity: activity(30, 60, period.EndStateSlain)}
+							window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
+							require.Equal(t, &encounter.RankingWindow{Start: base.Add(30 * time.Second), End: base.Add(90 * time.Second)}, window, "chess piece %d must start ranked timing", entry)
+							delete(fight.Hostiles, pieceID)
+						}
+						fight.Hostiles[bossID] = encounter.CharacterFight{Activity: activity(30, 90, period.EndStateSlain)}
 					}
 					window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
 					require.Equal(t, &encounter.RankingWindow{Start: base.Add(30 * time.Second), End: base.Add(90 * time.Second)}, window)

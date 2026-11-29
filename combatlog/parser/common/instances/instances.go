@@ -197,7 +197,15 @@ var (
 					// Trash can be pulled or kited before the raid engages these bosses.
 					// Keep it in the full encounter, but not in ranked timing.
 					DurationByEncounter: map[string]rankings.DamageTargets{
-						"King":  {Mode: rankings.DamageTargetsBossOnly},
+						"King": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{
+							59967,        // King
+							59972, 49015, // Pawn, Withering Pawn
+							59971, 49013, // Bishop, Decaying Bishop
+							59970, 49012, // Rook, Broken Rook
+							59968, 49014, // Knight, Malfunctioning Knight
+							59969, // Ghastly Horseman
+							59953, // Queen
+						}},
 						"Kruul": {Mode: rankings.DamageTargetsBossOnly},
 					},
 					Speedrun: &rankings.SpeedrunRules{
