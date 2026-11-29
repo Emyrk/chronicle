@@ -2,8 +2,13 @@ package instances
 
 import (
 	"testing"
+	"time"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/stretchr/testify/require"
 )
@@ -93,6 +98,62 @@ func TestLowerTowerOfKarazhanDamageTargets(t *testing.T) {
 			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Lord Blackwald II"))
 			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Brood Queen Araxxna"))
 			require.Empty(t, TowerOfKarazhanFactory.DerivedRankings["Upper Tower of Karazhan"](database.WoWFlavor{flavor}).DamageByEncounter)
+		})
+	}
+}
+
+func TestUpperTowerOfKarazhanRankedTimingExcludesEarlyTrash(t *testing.T) {
+	t.Parallel()
+
+	for _, flavor := range []database.FlavorTag{
+		database.FlavorVanilla,
+		database.FlavorTurtle,
+		database.FlavorOctoWoW,
+		database.FlavorNightmareOfUrsol,
+	} {
+		t.Run(string(flavor), func(t *testing.T) {
+			t.Parallel()
+			rules := TowerOfKarazhanFactory.DerivedRankings["Upper Tower of Karazhan"](database.WoWFlavor{flavor})
+			require.Equal(t, map[string]rankings.DamageTargets{
+				"King":  {Mode: rankings.DamageTargetsBossOnly},
+				"Kruul": {Mode: rankings.DamageTargetsBossOnly},
+			}, rules.DurationByEncounter)
+			require.Empty(t, rules.DamageByEncounter, "damage targets remain unchanged")
+			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Mephistroth"))
+
+			for _, boss := range []struct {
+				name  string
+				entry uint32
+			}{
+				{name: "King", entry: 59967},
+				{name: "Kruul", entry: 59991},
+			} {
+				t.Run(boss.name, func(t *testing.T) {
+					t.Parallel()
+					base := time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)
+					bossID := guid.GUID(0xF130000000000000 | uint64(boss.entry)<<24 | 1)
+					trashID := guid.GUID(0xF130000000000000 | uint64(1)<<24 | 2)
+					activity := func(start, end int, state period.EndState) []period.Period {
+						return []period.Period{{
+							Start:    &period.Moment{Timestamp: &messages.Damage{MessageBase: messages.Base(base.Add(time.Duration(start) * time.Second))}},
+							End:      &period.Moment{Timestamp: &messages.Slain{MessageBase: messages.Base(base.Add(time.Duration(end) * time.Second))}},
+							EndState: state,
+						}}
+					}
+					// A pet or kiter engages trash first and keeps it active past the boss kill.
+					fight := encounter.Fight{
+						Start: base, End: base.Add(120 * time.Second),
+						Hostiles: map[guid.GUID]encounter.CharacterFight{
+							bossID:  {Activity: activity(30, 90, period.EndStateSlain)},
+							trashID: {Activity: activity(0, 120, period.EndStateReset)},
+						},
+					}
+					window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
+					require.Equal(t, &encounter.RankingWindow{Start: base.Add(30 * time.Second), End: base.Add(90 * time.Second)}, window)
+					require.Equal(t, base, fight.Start, "the full encounter is preserved")
+					require.Equal(t, base.Add(120*time.Second), fight.End)
+				})
+			}
 		})
 	}
 }

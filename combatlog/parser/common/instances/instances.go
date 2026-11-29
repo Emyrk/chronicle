@@ -194,6 +194,12 @@ var (
 			},
 			"Upper Tower of Karazhan": func(database.WoWFlavor) *rankings.Rankings {
 				return &rankings.Rankings{
+					// Trash can be pulled or kited before the raid engages these bosses.
+					// Keep it in the full encounter, but not in ranked timing.
+					DurationByEncounter: map[string]rankings.DamageTargets{
+						"King":  {Mode: rankings.DamageTargetsBossOnly},
+						"Kruul": {Mode: rankings.DamageTargetsBossOnly},
+					},
 					Speedrun: &rankings.SpeedrunRules{
 						Requirements: UpperTowerOfKarazhanSpeedrunRequirements(),
 					},
