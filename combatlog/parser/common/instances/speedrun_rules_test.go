@@ -118,7 +118,7 @@ func TestUpperTowerOfKarazhanRankedTimingExcludesEarlyTrash(t *testing.T) {
 				"King": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{
 					59967, 59972, 49015, 59971, 49013, 59970, 49012, 59968, 49014, 59969, 59953,
 				}},
-				"Kruul": {Mode: rankings.DamageTargetsBossOnly},
+				"Kruul": {Mode: rankings.DamageTargetsEntries, EntryIDs: []uint32{59991, 59990}},
 			}, rules.DurationByEncounter)
 			require.Empty(t, rules.DamageByEncounter, "damage targets remain unchanged")
 			require.Equal(t, rankings.DamageTargets{}, rules.DurationTargets("Mephistroth"))
@@ -149,6 +149,14 @@ func TestUpperTowerOfKarazhanRankedTimingExcludesEarlyTrash(t *testing.T) {
 							bossID:  {Activity: activity(30, 90, period.EndStateSlain)},
 							trashID: {Activity: activity(0, 120, period.EndStateReset)},
 						},
+					}
+					if boss.name == "Kruul" {
+						// Nether Infernals count, unlike unrelated trash pulled by a kiter.
+						infernalID := guid.GUID(0xF130000000000000 | uint64(59990)<<24 | 3)
+						fight.Hostiles[infernalID] = encounter.CharacterFight{Activity: activity(20, 100, period.EndStateSlain)}
+						window := rankings.RankingWindow(fight, rules.DurationTargets(boss.name), func(id guid.GUID) bool { return id == bossID })
+						require.Equal(t, &encounter.RankingWindow{Start: base.Add(20 * time.Second), End: base.Add(100 * time.Second)}, window, "Nether Infernal activity counts toward ranked timing")
+						delete(fight.Hostiles, infernalID)
 					}
 					if boss.name == "King" {
 						// Chess pieces are fought before direct King combat.
