@@ -545,7 +545,7 @@ export function MasteryComponents({ entry, bosses, trigger }: { entry: RatingEnt
             <span style={{ color: CLASS_CSS_VAR[entry.cls] }}>{entry.name}</span>
             <span className="font-mono text-[color:var(--metric)] tabular-nums">{theme.format(entry.score)}</span>
           </DialogTitle>
-          <DialogDescription className="text-xs">
+          <DialogDescription className="sr-only">
             Mastery is the mean of all {bosses.length} bosses; a boss without a kill counts as 0. Each part is your DPS/HPS against the boss benchmark, shown with the raw number behind it.
           </DialogDescription>
         </DialogHeader>
