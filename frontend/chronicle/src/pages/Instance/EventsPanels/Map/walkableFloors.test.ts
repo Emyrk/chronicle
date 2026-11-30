@@ -138,6 +138,47 @@ describe("buildFloorTracks", () => {
     expect(floorsOf(track).every((y) => y >= 60)).toBe(true);
   });
 
+  it("cannot shortcut a long staircase through the treads onto buried terrain", () => {
+    // Repeated descents otherwise cost more than a single fall through the
+    // stairs. Start above the terrain so this tests transitions, not seeding.
+    for (const scale of [0.5, 1, 2]) {
+      const track = buildFloorTracks({
+        units: [{ guid: "a", samples: walk(0, 100).map(sample => ({ ...sample, x: sample.x * scale })) }],
+        scale,
+        candidatesAt: (x) => {
+          const stair = (100 - Math.floor(x / scale)) * scale;
+          return x === 0 ? [stair] : [stair, -10 * scale];
+        },
+      }).units.get("a")!;
+      for (let i = 0; i < track.y.length; i++) {
+        expect(track.y[i]).toBeCloseTo((100 - Math.floor(track.x[i]! / scale)) * scale);
+      }
+    }
+  });
+
+  it("stays on stairs with slightly rising treads instead of falling through them", () => {
+    const track = buildFloorTracks({
+      units: [{ guid: "a", samples: walk(0, 100) }], scale: 1,
+      candidatesAt: (x) => {
+        const tread = 100 - Math.floor(x / 2) + (x % 2) * 0.02;
+        return x === 0 ? [tread] : [tread, -10];
+      },
+    }).units.get("a")!;
+    for (let i = 0; i < track.y.length; i++) {
+      const x = track.x[i]!;
+      expect(track.y[i]).toBeCloseTo(100 - Math.floor(x / 2) + (x % 2) * 0.02);
+    }
+  });
+
+  it("can drop off a ledge under a roof above the previous floor", () => {
+    const track = buildFloorTracks({
+      units: [{ guid: "a", samples: walk(0, 20) }], scale: 1,
+      candidatesAt: (x) => x < 10 ? [10] : [30, 0, -10],
+    }).units.get("a")!;
+    expect(track.y[0]).toBe(10);
+    expect(track.y[track.y.length - 1]).toBe(0);
+  });
+
   it("restarts where every floor is out of reach instead of leaving the unit nowhere", () => {
     // The ground ends at a cliff the unit cannot climb (a missing ramp in the mesh).
     const track = buildFloorTracks({
