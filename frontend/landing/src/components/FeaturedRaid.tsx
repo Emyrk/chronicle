@@ -38,11 +38,11 @@ export function FeaturedRaid({ raid }: { raid: FeaturedRaidData }) {
     <section
       id="featured-raid"
       aria-labelledby="featured-raid-heading"
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-14 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">A real raid, read with Chronicle</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">The raid behind the replay</p>
           <h2 id="featured-raid-heading" className="mt-3 font-wow text-3xl font-bold sm:text-4xl">
             {raid.instanceName}, cleared on {raid.serverName}
           </h2>

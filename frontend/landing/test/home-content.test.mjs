@@ -91,6 +91,8 @@ test("home page renders the featured raid, server directory, and about section",
     assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
   }
   assert.ok(html.includes("chr_pos=featured_raid_report"));
+  assert.ok(html.includes('src="https://octo.chronicleclassic.com/embed/replay?instance='), "hero frames the raid's 3D replay");
+  assert.ok(html.includes('sandbox="allow-scripts allow-same-origin allow-popups"'));
   assert.ok(html.indexOf('id="featured-raid"') < html.indexOf('id="supported-servers"'), "raid sits above the directory");
   assert.ok(html.includes('href="#supported-servers"'));
   assert.ok(html.includes('href="/about/"'));
@@ -99,6 +101,7 @@ test("home page renders the featured raid, server directory, and about section",
 
   const withoutRaid = renderToStaticMarkup(createElement(App, { pathname: "/", initialServers: [], copyrightYear: 2026 }));
   assert.ok(!withoutRaid.includes('id="featured-raid"'), "section hides when the raid is unavailable");
+  assert.ok(!withoutRaid.includes("<iframe"), "no replay without the raid");
   assert.ok(withoutRaid.includes('id="supported-servers"'));
 
   const supportHtml = renderToStaticMarkup(createElement(App, { pathname: "/support/", copyrightYear: 2026 }));

@@ -10,6 +10,9 @@ export const FEATURED_RAID_SOURCE = {
   instanceId: "42aa0d18-640f-436a-be5d-ad5a9e0c52e1",
 };
 
+/** The raid's live 3D replay, framed behind the home hero (the app's /embed/replay page). */
+export const FEATURED_RAID_EMBED_URL = `${FEATURED_RAID_SOURCE.tenantUrl}/embed/replay?instance=${FEATURED_RAID_SOURCE.instanceId}`;
+
 /** Hand-written commentary, keyed by encounter name. Bosses without a note show only their numbers. */
 export const FEATURED_RAID_NOTES: Record<string, string> = {
   "Razorgore the Untamed":

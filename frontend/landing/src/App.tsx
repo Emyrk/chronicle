@@ -42,7 +42,7 @@ function HomePage({ initialServers, featuredRaid: prerenderedRaid }: Pick<AppPro
 
   return (
     <>
-      <Hero />
+      <Hero raid={featuredRaid} />
       {featuredRaid && <FeaturedRaid raid={featuredRaid} />}
       <ServerGrid servers={servers} loading={loading} />
       <HomeAbout />
