@@ -68,6 +68,39 @@ func TestForeverTalentRankEffectPoints(t *testing.T) {
 	require.JSONEq(t, string(got.TalentTrees), string(roundTrip))
 }
 
+// Definition 135464 references an absent source effect 2 in Forever data.
+// Its Set curve is still an absolute override and must survive import.
+func TestTalentCurveSetWithoutSourceEffect(t *testing.T) {
+	t.Parallel()
+	dir := newSnapshotFixture(t)
+	writeRows(t, dir, "TraitDefinitionEffectPoints",
+		map[string]any{"ID": 23582, "TraitDefinitionID": 135464, "EffectIndex": 0, "OperationType": 0, "CurveID": 83296},
+		map[string]any{"ID": 25094, "TraitDefinitionID": 135464, "EffectIndex": 1, "OperationType": 0, "CurveID": 112760},
+		map[string]any{"ID": 25099, "TraitDefinitionID": 135464, "EffectIndex": 2, "OperationType": 0, "CurveID": 112760})
+	writeRows(t, dir, "Curve", map[string]any{"ID": 83296}, map[string]any{"ID": 112760})
+	var points []map[string]any
+	for rank := 1; rank <= 5; rank++ {
+		points = append(points,
+			map[string]any{"ID": rank, "CurveID": 83296, "OrderIndex": rank - 1, "Pos": []int{rank, 5 * rank}},
+			map[string]any{"ID": rank + 5, "CurveID": 112760, "OrderIndex": rank - 1, "Pos": []int{rank, 2 * rank}})
+	}
+	writeRows(t, dir, "CurvePoint", points...)
+	curves, err := readTalentRankCurves(dir, []SpellEffect{
+		{SpellID: 23584, EffectIndex: 0, EffectBasePointsF: 5},
+		{SpellID: 23584, EffectIndex: 1, EffectBasePointsF: 2},
+	})
+	require.NoError(t, err)
+	ranks, err := curves.evaluate(traitDefinitionRow{ID: 135464, SpellID: 23584}, 5)
+	require.NoError(t, err)
+	for rank := 1; rank <= 5; rank++ {
+		require.Equal(t, []talentRankEffectPoint{
+			{EffectIndex: 0, Value: float64(5 * rank)},
+			{EffectIndex: 1, Value: float64(2 * rank)},
+			{EffectIndex: 2, Value: float64(2 * rank)},
+		}, ranks[rank-1])
+	}
+}
+
 func TestTalentCurveEvaluation(t *testing.T) {
 	t.Parallel()
 	c := &talentRankCurves{
@@ -97,14 +130,22 @@ func TestTalentCurveEvaluation(t *testing.T) {
 	c.points[1][1].Pos[0] = 1
 	_, err = c.value(1, 1)
 	require.ErrorContains(t, err, "duplicate points")
+	c.points[1][1].Pos[0] = 3
 	_, err = c.value(2, 1)
 	require.ErrorContains(t, err, "missing curve")
 	c.definitions[1][0].OperationType = 2
 	_, err = c.evaluate(traitDefinitionRow{ID: 1, SpellID: 7}, 1)
 	require.ErrorContains(t, err, "unsupported operation")
-	c.definitions[1][0].OperationType = 0
+	c.definitions[1][0].OperationType = 1
 	_, err = c.evaluate(traitDefinitionRow{ID: 1, SpellID: 8}, 1)
 	require.ErrorContains(t, err, "missing source spell")
+	c.definitions[1][0].OperationType = 0
+	ranks, err = c.evaluate(traitDefinitionRow{ID: 1, SpellID: 8}, 1)
+	require.NoError(t, err)
+	require.Equal(t, [][]talentRankEffectPoint{{{EffectIndex: 4, Value: 1.25}}}, ranks)
+	c.definitions[1][0].EffectIndex = -1
+	_, err = c.evaluate(traitDefinitionRow{ID: 1, SpellID: 8}, 1)
+	require.ErrorContains(t, err, "invalid effect index")
 	c.definitions[1][0].OperationType = -1
 	ranks, err = c.evaluate(traitDefinitionRow{ID: 1, SpellID: 8}, 1)
 	require.NoError(t, err)

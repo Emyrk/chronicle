@@ -68,6 +68,7 @@ describe("Forever Legacy talent trees", () => {
             maxRank: 5,
             tabIndex: 0,
             spellRanks: [100, 100, 100, 100, 100],
+            rankEffectPoints: [1, 2, 3, 4, 5].map((value) => [{ effectIndex: 0, value }]),
             iconTexture: "trade_engineering",
           },
           {
@@ -88,6 +89,9 @@ describe("Forever Legacy talent trees", () => {
     expect(data.name).toBe("Legacy");
     expect(data.tabs).toHaveLength(1);
     expect(data.tabs[0].talents[0]).toMatchObject({ tierID: 1, columnIndex: 0, progressionIndex: 0 });
+    expect(data.tabs[0].talents[0].rankEffectPoints).toEqual(
+      [1, 2, 3, 4, 5].map((value) => [{ effectIndex: 0, value }]),
+    );
     expect(data.tabs[0].talents[1]).toMatchObject({ tierID: 1, columnIndex: 1, progressionIndex: 1, prereqAnyTalent: [100] });
     expect(canUseTalent(data.tabs[0].talents[1], data.tabs[0].talents, { 100: 4 }, 5)).toBe(false);
     expect(canUseTalent(data.tabs[0].talents[1], data.tabs[0].talents, { 100: 5 }, 5)).toBe(true);
@@ -95,6 +99,100 @@ describe("Forever Legacy talent trees", () => {
 });
 
 describe("modern Trait rank spell scaling", () => {
+  it("uses Thundering Strikes curves for the full 1% through 5% crit ladder", () => {
+    const strikes = talent({
+      id: 104753,
+      tierID: 0,
+      columnIndex: 1,
+      maxRank: 5,
+      spellRanks: Array(5).fill(16255),
+      rankEffectPoints: [1, 2, 3, 4, 5].map((value) => [{ effectIndex: 0, value }]),
+    });
+    const spell = {
+      spell_level: 0,
+      base_level: 0,
+      max_level: 0,
+      effects: [{ effect_index: 0, effect_base_points: 0, effect_base_points_f: 1 }],
+      effect_base_points: [0, 0, 0],
+      effect_base_points_f: [1, 0, 0],
+      effect_real_points_per_level: [0, 0, 0],
+    } as Parameters<typeof spellForTalentRank>[1];
+
+    expect([1, 2, 3, 4, 5].map((rank) => resolveTalentSpellDescription(
+      strikes, spell, rank, "Improves your chance to get a critical strike by $m1%.", new Map(), 60,
+    ))).toEqual([1, 2, 3, 4, 5].map((rank) => `Improves your chance to get a critical strike by ${rank}%.`));
+    expect(spell.effect_base_points_f).toEqual([1, 0, 0]);
+    expect(spell.effects?.[0].effect_base_points_f).toBe(1);
+  });
+
+  it("applies separate Heart of the Wild curves to each stat", () => {
+    const heart = talent({
+      id: 104910,
+      tierID: 0,
+      columnIndex: 1,
+      maxRank: 5,
+      spellRanks: Array(5).fill(17003),
+      rankEffectPoints: [1, 2, 3, 4, 5].map((rank) => [2, 4, 2].map((value, effectIndex) => ({
+        effectIndex, value: value * rank,
+      }))),
+    });
+    const spell = {
+      spell_level: 0,
+      base_level: 0,
+      max_level: 0,
+      effects: [10, 20, 10].map((value, effect_index) => ({
+        effect_index, effect_base_points: value - 1, effect_base_points_f: value,
+      })),
+      effect_base_points: [9, 19, 9],
+      effect_base_points_f: [10, 20, 10],
+      effect_real_points_per_level: [0, 0, 0],
+    } as Parameters<typeof spellForTalentRank>[1];
+
+    for (const rank of [1, 2, 3, 4, 5]) {
+      const ranked = spellForTalentRank(heart, spell, rank);
+      expect(ranked.effect_base_points_f).toEqual([2 * rank, 4 * rank, 2 * rank]);
+      expect(ranked.effects?.map((effect) => effect.effect_base_points_f)).toEqual(ranked.effect_base_points_f);
+      expect(resolveSpellDescription(ranked, "Intellect $s1%, Stamina $s2%, Strength $s3%."))
+        .toBe(`Intellect ${2 * rank}%, Stamina ${4 * rank}%, Strength ${2 * rank}%.`);
+    }
+  });
+
+  it("preserves sparse effects, unlisted values, and level coefficients, including zero overrides", () => {
+    const modern = talent({
+      id: 1,
+      tierID: 0,
+      columnIndex: 0,
+      maxRank: 2,
+      spellRanks: [100, 100],
+      rankEffectPoints: [[{ effectIndex: 2, value: 0 }, { effectIndex: 4, value: 12 }], []],
+    });
+    const spell = {
+      effects: [
+        { effect_index: 4, effect_base_points: 4, effect_base_points_f: 5, effect_real_points_per_level: 3 },
+        { effect_index: 0, effect_base_points: 9, effect_base_points_f: 10 },
+        { effect_index: 2, effect_base_points: 6, effect_base_points_f: 7 },
+      ],
+      effect_base_points: [9, 19, 6],
+      effect_base_points_f: [10, 20, 7],
+      effect_real_points_per_level: [1, 2, 3],
+    } as Parameters<typeof spellForTalentRank>[1];
+    const ranked = spellForTalentRank(modern, spell, 1);
+    expect(ranked.effects?.map((effect) => effect.effect_base_points_f)).toEqual([12, 10, 0]);
+    expect(ranked.effects?.[0].effect_real_points_per_level).toBe(3);
+    expect(ranked.effect_base_points_f).toEqual([10, 20, 0]);
+    expect(ranked.effect_base_points).toEqual([9, 19, -1]);
+    expect(ranked.effect_real_points_per_level).toEqual([1, 2, 3]);
+    expect(spellForTalentRank(modern, spell, 2)).toBe(spell);
+    expect(spellForTalentRank(modern, spell, 0)).toBe(spell);
+    expect(spellForTalentRank(modern, spell, 3)).toBe(spell);
+  });
+
+  it("does not infer scaling for a modern talent without effect curves", () => {
+    const modern = talent({ id: 1, tierID: 0, columnIndex: 0, maxRank: 5, spellRanks: Array(5).fill(100), rankEffectPoints: [[], [], [], [], []] });
+    const spell = { effects: [], effect_base_points: [9, 0, 0], effect_real_points_per_level: [0, 0, 0] } as unknown as Parameters<typeof spellForTalentRank>[1];
+    expect(spellForTalentRank(modern, spell, 1)).toBe(spell);
+  });
+
   it("scales a shared max-rank spell for each talent rank", () => {
     const sharedSpellTalent = talent({
       id: 17003,

@@ -15,6 +15,8 @@ export interface TalentEntry {
   maxRank: number;
   tabIndex: number;
   spellRanks: number[];
+  /** Exact effect overrides for ranks 1..maxRank, from modern Trait curves. */
+  rankEffectPoints?: { effectIndex: number; value: number }[][];
   iconTexture: string;
   prereqTalent?: number[];
   prereqAnyTalent?: number[];
@@ -50,6 +52,8 @@ export interface LegacyTalentEntry {
   maxRank: number;
   tabIndex: number;
   spellRanks: number[];
+  /** Exact effect overrides for ranks 1..maxRank, from modern Trait curves. */
+  rankEffectPoints?: { effectIndex: number; value: number }[][];
   iconTexture: string;
   prereqTalent?: number[];
   prereqAnyTalent?: number[];
@@ -97,6 +101,7 @@ export function legacyTreesToTalentData(trees: LegacyTalentTreeData[]): ClassTal
           maxRank: talent.maxRank,
           tabIndex: talent.tabIndex,
           spellRanks: talent.spellRanks,
+          rankEffectPoints: talent.rankEffectPoints,
           iconTexture: talent.iconTexture,
           prereqTalent: talent.prereqTalent,
           prereqAnyTalent: talent.prereqAnyTalent,
@@ -736,11 +741,34 @@ function talentUsesSharedRankSpell(talent: TalentEntry) {
 }
 
 /**
- * Modern Trait talents store one max-rank spell for every rank. Scale its exact
- * effect values for the requested rank so the standard spell resolver produces
- * the same rank-specific tooltip ladder as classic per-rank spell chains.
+ * TraitDefinitionEffectPoints curves specify exact per-effect values at each
+ * rank. Repeated spell IDs alone do not tell us whether a base value represents
+ * one point or the maximum rank. Unlisted effects and level coefficients stay
+ * unchanged. Keep the old scaling only for snapshots predating curve imports.
  */
 export function spellForTalentRank(talent: TalentEntry, spell: WoWSpell, rank: number): WoWSpell {
+  if (talent.rankEffectPoints !== undefined) {
+    const points = talent.rankEffectPoints[rank - 1];
+    if (!points?.length) return spell;
+    const values = new Map(points.map(({ effectIndex, value }) => [effectIndex, value]));
+    return {
+      ...spell,
+      effects: spell.effects?.map((effect) => {
+        const value = values.get(effect.effect_index);
+        return value === undefined ? effect : {
+          ...effect,
+          effect_base_points: value - 1,
+          effect_base_points_f: value,
+        };
+      }),
+      effect_base_points: spell.effect_base_points.map((value, index) => {
+        const override = values.get(index);
+        return override === undefined ? value : override - 1;
+      }),
+      effect_base_points_f: (spell.effect_base_points_f ?? spell.effect_base_points.map((value) => value + 1))
+        .map((value, index) => values.get(index) ?? value),
+    };
+  }
   if (!talentUsesSharedRankSpell(talent) || rank <= 0 || rank >= talent.maxRank) return spell;
   const scale = rank / talent.maxRank;
   const scaleValue = (value: number | undefined) => value === undefined ? undefined : value * scale;

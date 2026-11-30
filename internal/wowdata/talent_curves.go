@@ -112,16 +112,21 @@ func (c *talentRankCurves) evaluate(def traitDefinitionRow, maxRank int32) ([][]
 				return nil, fmt.Errorf("trait definition %d: duplicate effect index %d", def.ID, row.EffectIndex)
 			}
 			seen[row.EffectIndex] = true
-			base, ok := c.effects[def.SpellID][row.EffectIndex]
-			if !ok || row.EffectIndex < 0 {
-				return nil, fmt.Errorf("trait definition %d: missing source spell %d effect %d", def.ID, def.SpellID, row.EffectIndex)
+			if row.EffectIndex < 0 {
+				return nil, fmt.Errorf("trait definition %d: invalid effect index %d", def.ID, row.EffectIndex)
 			}
 			value, err := c.value(row.CurveID, float64(rank+1))
 			if err != nil {
 				return nil, fmt.Errorf("trait definition %d effect %d rank %d: %w", def.ID, row.EffectIndex, rank+1, err)
 			}
-			// DB2 base points are already exact, with no legacy +1 adjustment.
+			// Set is absolute, including overrides for absent source effects (e.g.
+			// Forever definition 135464, spell 23584, effect 2). Only Multiply
+			// needs source DB2 base points, with no legacy +1 adjustment.
 			if row.OperationType == 1 {
+				base, ok := c.effects[def.SpellID][row.EffectIndex]
+				if !ok {
+					return nil, fmt.Errorf("trait definition %d: missing source spell %d effect %d", def.ID, def.SpellID, row.EffectIndex)
+				}
 				value *= base
 			}
 			if math.IsNaN(value) || math.IsInf(value, 0) {
