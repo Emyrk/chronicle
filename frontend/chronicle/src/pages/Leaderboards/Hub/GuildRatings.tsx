@@ -185,7 +185,14 @@ export function GuildRatingBoards({
 
   return (
     <div className="space-y-5" style={{ "--metric": theme.accent } as CSSProperties}>
-      {data?.pending ? <BoardSkeleton /> : expanded ? (
+      {data?.pending ? (
+        <section aria-label={label} className="relative flex flex-col overflow-hidden rounded-xl border bg-card">
+          <BoardHeader oneBoss={oneBoss} title={title} titleBadge={titleBadge} theme={theme} subtitle="Loading ratings…" toolbar={toolbar}>
+            <BoardSearch query={query} onQuery={setQuery} />
+          </BoardHeader>
+          <BoardSkeleton rowsOnly />
+        </section>
+      ) : expanded ? (
         <GuildFullTable
           toolbar={toolbar}
           label={label}

@@ -137,7 +137,17 @@ export function RatingBoards({
           live={live}
         />
       ) : pending ? (
-        <BoardSkeleton />
+        <CenterFrame
+          board={{ id: "raid", kind: "raid", scope, title, subtitle: "Loading ratings…", entries: [] }}
+          theme={theme}
+          title={title}
+          titleBadge={titleBadge}
+          onShowAll={showTable}
+          search={searchBox}
+          toolbar={toolbar}
+        >
+          <BoardSkeleton rowsOnly />
+        </CenterFrame>
       ) : readyBoards.length === 0 ? (
         <section role="status" className="rounded-xl border bg-card px-5 py-10 text-center text-sm text-muted-foreground">No published ratings for this selection.</section>
       ) : (
@@ -192,13 +202,13 @@ export function BossMetricSkeleton({ boss, label }: { boss: string; label: strin
 }
 
 /** The board's frame and rows while it loads. */
-export function BoardSkeleton() {
+export function BoardSkeleton({ rowsOnly = false }: { rowsOnly?: boolean }) {
   return (
-    <section role="status" aria-label="Loading ratings" className="overflow-hidden rounded-xl border bg-card">
-      <div className="flex items-center gap-3 border-b px-5 py-4">
+    <section role="status" aria-label="Loading ratings" className={rowsOnly ? "border-t" : "overflow-hidden rounded-xl border bg-card"}>
+      {!rowsOnly && <div className="flex items-center gap-3 border-b px-5 py-4">
         <span className="size-9 animate-pulse rounded-md bg-white/[.06]" />
         <span className="h-4 w-48 animate-pulse rounded bg-white/[.06]" />
-      </div>
+      </div>}
       <div className="grid sm:grid-cols-3 sm:divide-x">
         {[0, 1, 2].map((column) => (
           <div key={column} className="divide-y divide-white/5">
