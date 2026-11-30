@@ -67,6 +67,8 @@ func TestBrandingResolverGoogleAnalytics(t *testing.T) {
 
 	api.Opts.GA4ID = "G-G0Q1B9GRC0"
 	require.Equal(t, "G-G0Q1B9GRC0", api.brandingResolver(request).GA4ID)
+	// The landing site frames embed pages on every visit; they must not count as page views.
+	require.Empty(t, api.brandingResolver(tenantSEORequest(t, "/embed/replay", true)).GA4ID)
 }
 
 func TestBrandingResolverNoIndex(t *testing.T) {
@@ -76,6 +78,7 @@ func TestBrandingResolverNoIndex(t *testing.T) {
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/admin/users", true)).Robots)
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/g/guild-id/edit", true)).Robots)
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/made-up-route", true)).Robots)
+	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/embed/replay", true)).Robots)
 	require.Empty(t, api.brandingResolver(tenantSEORequest(t, "/blog", true)).Robots)
 	require.Empty(t, api.brandingResolver(tenantSEORequest(t, "/blog/instance-search", true)).Robots)
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/recent", false)).Robots)

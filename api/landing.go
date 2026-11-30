@@ -19,6 +19,7 @@ import (
 	"github.com/Emyrk/chronicle/api/httpapi"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/internal/services/servicetenant"
+	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -112,6 +113,75 @@ func (a *API) LandingFeatured(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Cache-Control", "public, max-age=60")
 	httpapi.Write(ctx, w, http.StatusOK, resp)
+}
+
+// landingRunTTL bounds how often an embedded run's hero metadata is reloaded.
+const landingRunTTL = 10 * time.Minute
+
+// landingRunCache holds embedded runs per tenant. Only found runs are cached,
+// so its size is bounded by the runs actually embedded, not by requested IDs.
+type landingRunCache struct {
+	mu      sync.Mutex
+	entries map[landingRunKey]landingRunEntry
+}
+
+type landingRunKey struct {
+	tenantID   uuid.UUID
+	instanceID uuid.UUID
+}
+
+type landingRunEntry struct {
+	run     chroniclesdk.LandingFeaturedRun
+	expires time.Time
+}
+
+func (c *landingRunCache) get(ctx context.Context, key landingRunKey, load func(context.Context, uuid.UUID) (*chroniclesdk.LandingFeaturedRun, error)) (*chroniclesdk.LandingFeaturedRun, error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	if entry, ok := c.entries[key]; ok && time.Now().Before(entry.expires) {
+		run := entry.run
+		return &run, nil
+	}
+	run, err := load(ctx, key.instanceID)
+	if err != nil || run == nil {
+		return nil, err
+	}
+	if c.entries == nil {
+		c.entries = make(map[landingRunKey]landingRunEntry)
+	}
+	c.entries[key] = landingRunEntry{run: *run, expires: time.Now().Add(landingRunTTL)}
+	return run, nil
+}
+
+// LandingRun returns one run's hero metadata, for the embedded 3D replay that
+// Chronicle's landing site shows behind its hero. The run must belong to the
+// request's tenant and be listed.
+//
+//	@Summary  One run for the embedded landing replay
+//	@Tags     Public
+//	@Param    instance_id path string true "Instance ID"
+//	@Success  200 {object} chroniclesdk.LandingFeaturedRun
+//	@Router   /api/v1/landing/run/{instance_id} [get]
+func (a *API) LandingRun(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	instanceID, err := uuid.Parse(chi.URLParam(r, "instance_id"))
+	if err != nil {
+		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "Invalid instance ID."})
+		return
+	}
+	tenantID := servicetenant.TenantIDFromContext(ctx)
+	run, err := a.landingRuns.get(ctx, landingRunKey{tenantID: tenantID, instanceID: instanceID}, a.loadLandingPin)
+	if err != nil {
+		// Unlisted, invalidated and missing runs land here too: none of them are embeddable.
+		a.Opts.Logger.WarnContext(ctx, "load landing run", "instance_id", instanceID, "error", err)
+	}
+	if run == nil {
+		httpapi.Write(ctx, w, http.StatusNotFound, chroniclesdk.Response{Message: "Run not available."})
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	httpapi.Write(ctx, w, http.StatusOK, run)
 }
 
 // landingFeaturedInstanceID resolves the site setting, falling back to the

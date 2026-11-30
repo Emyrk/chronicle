@@ -22,7 +22,9 @@ function addPrivacyLinks() {
 export function NitroPayRuntime() {
   const adSiteConfig = useAdSiteConfig()
   const location = useLocation()
-  const siteID = adSiteConfig?.ads_enabled ? adSiteConfig.nitropay_site_id : undefined
+  // Embed pages are framed by chronicleclassic.com, which runs no ads.
+  const embed = location.pathname.startsWith("/embed/")
+  const siteID = adSiteConfig?.ads_enabled && !embed ? adSiteConfig.nitropay_site_id : undefined
 
   useEffect(() => {
     if (!siteID) return

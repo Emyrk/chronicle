@@ -200,6 +200,7 @@ type API struct {
 	censusCache    tenantcache.Cache[[]database.CensusPlayerCountsRow]
 	discoveryStats discoveryStatsCache
 	landing        landingFeaturedCache
+	landingRuns    landingRunCache
 	// sitemapCache holds each tenant's guild, character and raid sitemap URLs.
 	sitemapCache tenantcache.Cache[*sitemapDynamic]
 	// sitemapRendered holds the rendered sitemap XML per tenant and canonical host.
@@ -524,6 +525,7 @@ func (api *API) Routes() chi.Router {
 			r.Get("/share/{code}", api.GetShare)
 			r.Get("/site-config", api.AdminGetSiteConfig)
 			r.Get("/landing/featured", api.LandingFeatured)
+			r.Get("/landing/run/{instance_id}", api.LandingRun)
 			r.Get("/discovery", api.Discovery)
 			// Public read-only dataset list for the talent-tree dataset selector.
 			r.Get("/datasets", api.Opts.Dataset.List)

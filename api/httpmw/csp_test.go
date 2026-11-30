@@ -107,3 +107,39 @@ func TestContentSecurityPolicyLocalMCPAcrossRoutes(t *testing.T) {
 		})
 	}
 }
+
+func TestContentSecurityPolicyEmbedPages(t *testing.T) {
+	t.Parallel()
+
+	// Ads are on for this host, so the embed page must turn them off itself.
+	handler := httpmw.ContentSecurityPolicy(func(*http.Request) bool { return true })(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+
+	for _, test := range []struct {
+		path  string
+		embed bool
+	}{
+		{path: "/embed/replay", embed: true},
+		{path: "/", embed: false},
+		{path: "/embedded", embed: false},
+		{path: "/instances/embed/replay", embed: false},
+	} {
+		t.Run(test.path, func(t *testing.T) {
+			t.Parallel()
+
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, test.path, nil))
+			csp := rec.Header().Get("Content-Security-Policy")
+			if test.embed {
+				assert.Contains(t, csp, "frame-ancestors https://chronicleclassic.com http://localhost:*")
+				assert.NotContains(t, csp, "frame-ancestors 'none'")
+				assert.NotContains(t, csp, "'unsafe-eval'", "embed pages never load ads")
+				assert.Contains(t, csp, "default-src 'self';")
+			} else {
+				assert.Contains(t, csp, "frame-ancestors 'none'")
+				assert.Contains(t, csp, "'unsafe-eval'")
+			}
+		})
+	}
+}
