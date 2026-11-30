@@ -1,6 +1,7 @@
 export type TenantLinkPosition =
   | "featured_server_logs"
   | "featured_server_upload"
+  | "featured_raid_report"
   | "server_card"
   | "support_standing";
 

@@ -69,7 +69,7 @@ test("unknown landing paths show a local not-found page instead of redirecting",
   assert.doesNotMatch(servers, /turtle\.chronicleclassic\.com/);
 });
 
-test("publishes About and Contact as prerendered sitemap pages", async () => {
+test("prerenders every sitemap page, including About and Contact", async () => {
   const [app, viteConfig, script] = await Promise.all([
     read("src/App.tsx"),
     read("vite.config.ts"),
@@ -80,6 +80,7 @@ test("publishes About and Contact as prerendered sitemap pages", async () => {
     assert.ok(viteConfig.includes(`${page}: "${page}/index.html"`));
     assert.ok(script.includes(`"/${page}/"`));
   }
-  assert.match(script, /prerenderInfoPage\(pathname, result.state.copyrightYear\)/);
+  assert.match(script, /sitemapPaths\.filter\(\(path\) => path !== "\/"\)/);
+  assert.match(script, /prerenderPage\(pathname, result.state.copyrightYear\)/);
   assert.match(script, /template.replace\(\s*rootMarker,/);
 });

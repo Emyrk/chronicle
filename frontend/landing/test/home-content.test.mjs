@@ -5,9 +5,27 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
-// Render the real component tree without a browser or discovery requests.
+const encounter = (name, start, end, killType = "clean") => ({
+  name,
+  boss: true,
+  kill_type: killType,
+  start_time: `2026-11-30T${start}Z`,
+  end_time: `2026-11-30T${end}Z`,
+});
+
+const record = (encounterName, playerName, dps, hps, deaths = 0) => ({
+  encounter_name: encounterName,
+  player_name: playerName,
+  player_class: "WARRIOR",
+  player_spec: "Fury",
+  player_deaths: deaths,
+  dps,
+  hps,
+});
+
+// Render the real component tree without a browser or network requests.
 // This exercises the same server-renderable content used by the production build.
-test("home renders report guidance and working section links without live discovery", async (t) => {
+test("home page renders the featured raid, server directory, and about section", async (t) => {
   const server = await createServer({
     root: fileURLToPath(new URL("..", import.meta.url)),
     configFile: false,
@@ -16,38 +34,75 @@ test("home renders report guidance and working section links without live discov
   });
   t.after(() => server.close());
   const { App } = await server.ssrLoadModule("/src/App.tsx");
+  const { summarizeFeaturedRaid } = await server.ssrLoadModule("/src/data/featuredRaid.ts");
+
+  const featuredRaid = summarizeFeaturedRaid(
+    {
+      name: "Blackwing Lair",
+      server_name: "OctoWoW",
+      players: Object.fromEntries(Array.from({ length: 38 }, (_, i) => [`0x${i}`, {}])),
+      encounters: [
+        encounter("Vaelastrasz the Corrupt", "19:31:54", "19:32:36"),
+        encounter("Razorgore the Untamed", "19:24:20", "19:29:18"),
+        encounter("Nefarian", "20:10:00", "20:12:00", "wipe"),
+        encounter("Nefarian", "20:16:22", "20:20:40"),
+        { ...encounter("Trash", "19:00:00", "19:01:00"), boss: false },
+      ],
+    },
+    [
+      record("Vaelastrasz the Corrupt", "Scorp", 2559.4, 0, 1),
+      record("Vaelastrasz the Corrupt", "Honkmonk", 10, 882),
+      record("Nefarian", "Frajirek", 831, 0, 2),
+    ],
+    "https://octo.chronicleclassic.com/instances/x?chr_src=main&chr_pos=featured_raid_report",
+  );
+
+  await t.test("summarizes kills in order and ignores wipes and trash", () => {
+    assert.deepEqual(featuredRaid.bosses.map((boss) => boss.name), [
+      "Razorgore the Untamed",
+      "Vaelastrasz the Corrupt",
+      "Nefarian",
+    ]);
+    assert.equal(featuredRaid.playerCount, 38);
+    assert.equal(featuredRaid.clearSec, 56 * 60 + 20);
+    const vael = featuredRaid.bosses[1];
+    assert.equal(vael.durationSec, 42);
+    assert.equal(vael.deaths, 1);
+    assert.deepEqual(vael.topDps, { name: "Scorp", spec: "Fury", className: "Warrior", value: 2559 });
+    assert.equal(vael.topHps.name, "Honkmonk");
+    assert.equal(featuredRaid.bosses[2].topHps, undefined, "zero healing is not a top healer");
+  });
+
   const html = renderToStaticMarkup(createElement(App, {
     pathname: "/",
     initialServers: [],
     copyrightYear: 2026,
+    featuredRaid,
   }));
 
-  for (const heading of [
-    "What can a combat log tell you?",
-    "Where did our damage go?",
-    "Why did a player die?",
-    "What changed between pulls?",
-    "A bigger number is not always a better pull.",
-    "Your first Chronicle report",
-    "About Chronicle",
-    "Contact and help",
+  for (const text of [
+    "Blackwing Lair",
+    "cleared on",
+    "Essence of the Red",
+    "Open the full report",
+    "All supported servers",
+    "What makes Chronicle different",
   ]) {
-    assert.ok(html.includes(heading), `missing server-rendered content: ${heading}`);
+    assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
   }
-  for (const id of ["supported-servers", "read-a-report", "getting-started"]) {
-    assert.ok(html.includes(`id="${id}"`), `missing section: ${id}`);
-    assert.ok(html.includes(`href="#${id}"`), `missing navigation link: ${id}`);
-  }
+  assert.ok(html.includes("chr_pos=featured_raid_report"));
+  assert.ok(html.indexOf('id="featured-raid"') < html.indexOf('id="supported-servers"'), "raid sits above the directory");
+  assert.ok(html.includes('href="#supported-servers"'));
   assert.ok(html.includes('href="/about/"'));
   assert.ok(html.includes('href="/contact/"'));
-  assert.match(html, /Missing events or incomplete/);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
 
-  const supportHtml = renderToStaticMarkup(createElement(App, {
-    pathname: "/support/",
-    copyrightYear: 2026,
-  }));
-  assert.ok(!supportHtml.includes('id="read-a-report"'), "home guide must not appear on other pages");
+  const withoutRaid = renderToStaticMarkup(createElement(App, { pathname: "/", initialServers: [], copyrightYear: 2026 }));
+  assert.ok(!withoutRaid.includes('id="featured-raid"'), "section hides when the raid is unavailable");
+  assert.ok(withoutRaid.includes('id="supported-servers"'));
+
+  const supportHtml = renderToStaticMarkup(createElement(App, { pathname: "/support/", copyrightYear: 2026 }));
+  assert.ok(!supportHtml.includes('id="featured-raid"'), "home content must not appear on other pages");
   assert.ok(supportHtml.includes('href="/contact/"'), "footer contact link must work from sub-pages");
 
   for (const [pathname, heading, expectedLink] of [
@@ -56,10 +111,7 @@ test("home renders report guidance and working section links without live discov
   ]) {
     await t.test(`${pathname} renders a dedicated information page`, () => {
       for (const route of [pathname, pathname.slice(0, -1)]) {
-        const pageHTML = renderToStaticMarkup(createElement(App, {
-          pathname: route,
-          copyrightYear: 2026,
-        }));
+        const pageHTML = renderToStaticMarkup(createElement(App, { pathname: route, copyrightYear: 2026 }));
         assert.ok(pageHTML.includes(heading));
         assert.ok(pageHTML.includes(`href="${expectedLink}"`));
         assert.ok(pageHTML.includes('href="/"'), "page must link home");

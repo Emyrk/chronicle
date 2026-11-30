@@ -1,5 +1,5 @@
 import { readFile, rm, writeFile } from "node:fs/promises";
-import { prerenderHome, prerenderInfoPage } from "../.prerender/prerender.js";
+import { prerenderHome, prerenderPage } from "../.prerender/prerender.js";
 
 const canonicalBase = "https://chronicleclassic.com";
 const sitemapPaths = [
@@ -39,20 +39,19 @@ html = html.replace(
 );
 await writeFile(indexPath, html);
 
-for (const pathname of ["/about/", "/contact/"]) {
+for (const pathname of sitemapPaths.filter((path) => path !== "/")) {
   const pagePath = new URL(`../dist${pathname}index.html`, import.meta.url);
   const template = await readFile(pagePath, "utf8");
   if (!template.includes(rootMarker)) {
     throw new Error(`Unable to find the landing root marker in ${pathname}`);
   }
-  const pageHTML = prerenderInfoPage(pathname, result.state.copyrightYear);
+  const pageHTML = prerenderPage(pathname, result.state.copyrightYear);
   const state = { copyrightYear: result.state.copyrightYear };
   await writeFile(pagePath, template.replace(
     rootMarker,
     `<div id="root">${pageHTML}</div>\n    <script id="chronicle-prerender-state" type="application/json">${safeJSON(state)}</script>`,
   ));
 }
-
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths
   .map((path) => `  <url><loc>${canonicalBase}${path}</loc></url>`)

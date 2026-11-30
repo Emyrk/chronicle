@@ -128,42 +128,7 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
   }, [servers, query]);
 
   return (
-    <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:px-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--primary-darker)_0%,_transparent_58%)] opacity-40" />
-
-      <header className="relative mb-10 text-center">
-        <img
-          src="/chronicle-logo.svg"
-          alt="Chronicle"
-          className="mx-auto h-20 w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.55)] sm:h-28"
-        />
-        <h1 className="mt-5 font-wow text-2xl font-bold tracking-tight sm:text-4xl">
-          Combat Log Analysis for <span className="text-primary">Classic WoW</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
-          Turn your raid's combat log into a clearer picture of every pull. Explore damage,
-          healing, deaths, and ability use to understand what happened, compare attempts,
-          and plan what to improve next. Choose your server below to browse reports or upload your own.
-        </p>
-        <nav aria-label="Landing page navigation" className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm text-muted-foreground">
-          <a href="#read-a-report" className="transition-colors hover:text-foreground">How to read a report</a>
-          <a href="#getting-started" className="transition-colors hover:text-foreground">Getting started</a>
-          <a href="/about/" className="transition-colors hover:text-foreground">About</a>
-          <a href="/contact/" className="transition-colors hover:text-foreground">Contact</a>
-          <a
-            href="https://github.com/Emyrk/chronicle"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="transition-colors hover:text-foreground"
-          >
-            GitHub
-          </a>
-          <a href="/self-hosting/" className="transition-colors hover:text-foreground">
-            Ask Chronicle about your server →
-          </a>
-        </nav>
-      </header>
-
+    <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 sm:px-6 lg:px-8">
       <article className="relative mb-12 overflow-hidden rounded-xl border border-primary/60 bg-card shadow-2xl shadow-black/20">
         <div className="absolute left-5 top-5 z-20 rounded-md bg-primary px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-lg">
           New · Now supported
