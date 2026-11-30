@@ -34,6 +34,14 @@ type Parser struct {
 	sawUnitResources bool
 	sawUnitPosition  bool
 
+	// flipLegacyUnitPositionXY repairs coordinates recorded by Companion <=1.1
+	// with ClassicAPI >=1.24.0: ClassicAPI changed UnitPosition from Y/X to X/Y,
+	// but the addon still swapped the first two values. Companion 1.2 fixes capture
+	// order, so newer recordings must not be swapped again. Recomputed per HEADER.
+	// Legacy headers identify installed extensions, not the active position
+	// provider, so this version-based rule can also match unaffected SuperWoW logs.
+	flipLegacyUnitPositionXY bool
+
 	lineParseDur  time.Duration
 	syntheticsDur time.Duration
 

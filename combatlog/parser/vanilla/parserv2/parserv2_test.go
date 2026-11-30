@@ -70,6 +70,69 @@ func testCaseWithDB[T messages.Message](t *testing.T, line string, expected T, w
 	}
 }
 
+// Headers can recur when logging restarts. Each must replace the compatibility
+// decision, including headers with missing or invalid version metadata.
+func TestLegacyClassicAPIPositionOrder(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name    string
+		addon   string
+		classic string
+		flip    bool
+	}{
+		{name: "affected report", addon: "1.1", classic: "1.24.1", flip: true},
+		{name: "fixed addon", addon: "1.2", classic: "1.24.1"},
+		{name: "older addon", addon: "0.38.4", classic: "1.24.0", flip: true},
+		{name: "older ClassicAPI", addon: "1.1", classic: "1.19.3"},
+		{name: "inclusive addon boundary", addon: "1.1.0", classic: "1.24.0", flip: true},
+		{name: "newer addon patch", addon: "1.1.1", classic: "1.24.0"},
+		{name: "last old ClassicAPI", addon: "1.1", classic: "1.23.99"},
+		{name: "future ClassicAPI", addon: "1.1", classic: "2.0.0", flip: true},
+		{name: "missing ClassicAPI", addon: "1.1"},
+		{name: "affected before unknown ClassicAPI", addon: "1.1", classic: "1.24.1", flip: true},
+		{name: "unknown ClassicAPI", addon: "1.1", classic: "unknown"},
+		{name: "affected before unknown addon", addon: "1.1", classic: "1.24.1", flip: true},
+		{name: "unknown addon", addon: "unknown", classic: "1.24.1"},
+		{name: "missing addon", classic: "1.24.1"},
+	}
+
+	var lines []string
+	for _, tc := range cases {
+		lines = append(lines,
+			"0|HEADER|0x0000000000019C30|Nordanaar|Blackwing Lair|"+tc.addon+"|2.2|||1.18.1|7272|Nov 24 2026|29.11.26 18:59:05|29.11.26 18:59:05|200|"+tc.classic+"|query",
+			"1795978745606|UNIT_STATE|0x0000000000019C30|2345|3117|72|100|3|469|-1046.8|-7644.7|408.5",
+		)
+	}
+	ctx := context.Background()
+	parser, err := New(ctx, slog.Default(), strings.NewReader(strings.Join(lines, "\n")), &stubGameDB{}, nil)
+	require.NoError(t, err)
+	for _, tc := range cases {
+		// Deliberately sequential: verify repeated headers reset parser state.
+		_, err := parser.Advance(ctx)
+		require.NoError(t, err, tc.name)
+		parsed, err := parser.Advance(ctx)
+		require.NoError(t, err, tc.name)
+		require.Len(t, parsed, 2, tc.name)
+		resources, ok := parsed[0].(*messages.UnitResources)
+		require.True(t, ok, tc.name)
+		require.Equal(t, int64(2345), resources.CurrentHealth, tc.name)
+		require.Equal(t, int64(3117), resources.MaximumHealth, tc.name)
+		position, ok := parsed[1].(*messages.UnitPosition)
+		require.True(t, ok, tc.name)
+		x, y := -1046.8, -7644.7
+		if tc.flip {
+			x, y = y, x
+		}
+		require.Equal(t, x, position.X, tc.name)
+		require.Equal(t, y, position.Y, tc.name)
+		require.Equal(t, ptr.Ref(408.5), position.Z, tc.name)
+		require.Equal(t, int32(469), position.MapID, tc.name)
+		require.Equal(t, guid.GUID(0x0000000000019C30), position.Unit, tc.name)
+		require.Equal(t, time.UnixMilli(1795978745606), position.Date(), tc.name)
+	}
+}
+
 func TestParserMessages(t *testing.T) {
 	t.Parallel()
 
