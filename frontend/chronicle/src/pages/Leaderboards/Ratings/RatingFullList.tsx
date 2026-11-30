@@ -354,7 +354,7 @@ export function RatingFullList({
                         {view === "mastery" && (showMasteryComponents && masteryComponents?.length ? (
                           // Phones have no Bosses column: the Peak/Form/Floor line opens the breakdown instead.
                           <MasteryComponents entry={entry} bosses={masteryComponents} trigger={
-                            <button type="button" aria-label={`Mastery by boss for ${entry.name}`} className="cursor-pointer underline decoration-dotted underline-offset-4 sm:hidden">
+                            <button type="button" aria-label={`Mastery by boss for ${entry.name}`} className="-mx-1 cursor-pointer rounded bg-white/[.06] px-1 py-0.5 transition-colors active:bg-white/15 sm:hidden">
                               <MasteryPhoneLine entry={entry} live />
                             </button>
                           } />
