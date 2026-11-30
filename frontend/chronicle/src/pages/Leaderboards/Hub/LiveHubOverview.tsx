@@ -20,7 +20,7 @@ export interface LiveHubOverviewProps {
   /** Performance and statistics endpoints filter by realm name; ratings by realm ID. */
   realmName?: string;
   realmIDs: readonly string[];
-  /** Configured raid roster; excludes historical non-boss encounters. */
+  /** Configured instance roster; excludes historical non-boss encounters. */
   bosses: readonly string[];
 }
 
@@ -34,8 +34,8 @@ export function LiveHubOverview({
 }: LiveHubOverviewProps) {
   const { instanceName, scope, role, subject } = context;
   const metric = role === "healing" ? "hps" : "dps";
-  const raids = pageSummary.instances.filter(
-    (row) => row.category === "raid" && row.instance_name === instanceName,
+  const instances = pageSummary.instances.filter(
+    (row) => row.instance_name === instanceName,
   );
   const cohort = pageSummary.selected_cohort ?? undefined;
   // Trash is a Performances encounter; the overview's boards are boss boards.
@@ -115,8 +115,8 @@ export function LiveHubOverview({
     !!exact && characters && !!scope.cls,
     { retry: false },
   );
-  // Kill counts and times are not realm-filtered, and kill times mix raid sizes; only show them where that cannot mislead.
-  const instanceWide = !realmName && raids.length === 1;
+  // Kill counts and times are not realm-filtered, and kill times mix instance sizes; only show them where that cannot mislead.
+  const instanceWide = !realmName && instances.length === 1;
   const successRates = useRankingsSuccessRates(
     instanceName,
     undefined,
@@ -158,13 +158,13 @@ export function LiveHubOverview({
     instanceWide && !!scope.boss,
   );
 
-  if (!raids.length)
+  if (!instances.length)
     return (
       <p
         role="status"
         className="rounded-xl border bg-card p-8 text-sm text-muted-foreground"
       >
-        No published raid data for {instanceName} yet.
+        No published data for {instanceName} yet.
       </p>
     );
   const summary: HubSummary = {

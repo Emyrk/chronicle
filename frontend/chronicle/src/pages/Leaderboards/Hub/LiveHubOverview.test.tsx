@@ -75,6 +75,40 @@ describe("live Hub overview", () => {
     expect(html).toContain("1,312/s")
   })
 
+  it("renders published dungeon ratings and performances for the default cohort", () => {
+    const dungeonSummary: HubSummary = {
+      ...summary,
+      instances: [{ category: "dungeon", instance_name: "Deadmines", difficulty_name: "", max_players: 0, total_kills: 34, top_players: [] }],
+    }
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <LiveHubOverview context={context({ instanceName: "Deadmines", overview: { ...context().overview, where: "Deadmines" } })} summary={dungeonSummary} realmIDs={[]} bosses={[]} />
+      </MemoryRouter>,
+    )
+    expect(html).toContain("Ratings · Deadmines")
+    expect(html).toContain("Actual Mage")
+    expect(html).toContain("1,312 dps")
+    expect(html).toContain("Mastery")
+    expect(html).toContain("Renown")
+    expect(html).toContain("Actual Warrior")
+    expect(html).not.toContain("No published")
+    expect(vi.mocked(useRankingsLeaderboard).mock.calls[0]).toMatchObject([
+      { instance_names: "Deadmines", difficulty_names: "", max_players: 0, exact_cohort: true },
+      true,
+      { retry: false },
+    ])
+  })
+
+  it("shows an instance-neutral empty state when the selected instance is unpublished", () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <LiveHubOverview context={context({ instanceName: "Deadmines" })} summary={summary} realmIDs={[]} bosses={[]} />
+      </MemoryRouter>,
+    )
+    expect(html).toContain("No published data for Deadmines yet.")
+    expect(html).not.toContain("Actual Mage")
+  })
+
   it("renders boss cards while ratings and Best Performances are still loading", () => {
     vi.mocked(useQuery).mockReturnValue({ isPending: true, isError: false, data: undefined } as ReturnType<typeof useQuery>)
     vi.mocked(useRankingsLeaderboard).mockReturnValue({ isPending: true, isError: false, data: undefined } as ReturnType<typeof useRankingsLeaderboard>)
