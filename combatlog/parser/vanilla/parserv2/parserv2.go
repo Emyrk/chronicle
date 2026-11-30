@@ -34,6 +34,8 @@ type Parser struct {
 	sawUnitResources bool
 	sawUnitPosition  bool
 
+	flipLegacyUnitPositionXY bool
+
 	lineParseDur  time.Duration
 	syntheticsDur time.Duration
 

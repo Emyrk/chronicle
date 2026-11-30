@@ -29,6 +29,11 @@ import (
 
 const dateLayout = "02.01.06 15:04:05"
 
+var (
+	lastLegacyPositionAddon = semver.MustParse("1.1.0")
+	classicAPIPositionXY    = semver.MustParse("1.24.0")
+)
+
 func (p *Parser) header(ctx context.Context, ts time.Time, m *Matched) ([]messages.Message, error) {
 	player := m.OptionalGuid()
 	realmName := m.String()
@@ -78,6 +83,16 @@ func (p *Parser) header(ctx context.Context, ts time.Time, m *Matched) ([]messag
 	}
 
 	chronicleCompanion, ccv := semver.NewVersion(addonVersion)
+	classicAPI, classicAPIErr := semver.NewVersion(classicAPIVersion)
+	// ClassicAPI 1.24.0 changed UnitPosition from Y/X to X/Y, but Companion
+	// through 1.1 still swapped the results. Companion 1.2 fixes capture order:
+	// https://github.com/Emyrk/ChronicleCompanion/pull/35
+	// Old headers record installed extensions, not the active position provider;
+	// this compatibility rule uses the recorded versions even with SuperWoW present.
+	// Recompute on every header so a later logging session cannot inherit it.
+	p.flipLegacyUnitPositionXY = ccv == nil && classicAPIErr == nil &&
+		!chronicleCompanion.GreaterThan(lastLegacyPositionAddon) &&
+		!classicAPI.LessThan(classicAPIPositionXY)
 
 	if ccv == nil {
 		p.gameVersions = &gameversions.GameVersion{
@@ -530,6 +545,9 @@ func (p *Parser) unitState(_ context.Context, ts time.Time, m *Matched) ([]messa
 		optionalZ = ptr.Ref(z)
 	}
 	if hasX && hasY {
+		if p.flipLegacyUnitPositionXY {
+			x, y = y, x
+		}
 		result = append(result, &messages.UnitPosition{
 			MessageBase: messages.Base(ts),
 			Unit:        unit,
