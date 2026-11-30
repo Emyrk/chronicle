@@ -4580,7 +4580,18 @@ export interface LeaderboardQueueStatus {
 export interface LeaderboardV2Boss {
     readonly encounter_name: string;
     readonly peak: number;
+    /**
+     * Form and Floor are this boss's Mastery parts against its benchmark.
+     */
+    readonly form: number;
+    readonly floor: number;
     readonly raw_peak: number | null;
+    /**
+     * RawForm and RawFloor are the raw DPS/HPS behind Form and Floor; null for
+     * guilds and until the player has the three kills Form and Floor need.
+     */
+    readonly raw_form: number | null;
+    readonly raw_floor: number | null;
     readonly duration_ms: number | null;
     readonly observation_count: number;
     /**

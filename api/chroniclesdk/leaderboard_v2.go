@@ -75,9 +75,16 @@ type LeaderboardV2Cohort struct {
 // LeaderboardV2Boss is page-bounded summary detail, never observation replay.
 // Missing summaries have zero peak/count; unavailable raw values stay null.
 type LeaderboardV2Boss struct {
-	EncounterName    string   `json:"encounter_name"`
-	Peak             float64  `json:"peak"`
-	RawPeak          *float64 `json:"raw_peak"`
+	EncounterName string  `json:"encounter_name"`
+	Peak          float64 `json:"peak"`
+	// Form and Floor are this boss's Mastery parts against its benchmark.
+	Form    float64  `json:"form"`
+	Floor   float64  `json:"floor"`
+	RawPeak *float64 `json:"raw_peak"`
+	// RawForm and RawFloor are the raw DPS/HPS behind Form and Floor; null for
+	// guilds and until the player has the three kills Form and Floor need.
+	RawForm          *float64 `json:"raw_form"`
+	RawFloor         *float64 `json:"raw_floor"`
 	DurationMS       *int64   `json:"duration_ms"`
 	ObservationCount int64    `json:"observation_count"`
 	// KilledAt is when the player's peak kill happened; absent for guilds and missing bosses.

@@ -71,3 +71,70 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const MultiBossPeak: Story = {}
+
+// Per-boss Mastery parts with the raw DPS behind each; Stabbs has bosses short of three kills.
+function masteryBosses(scores: number[], short = false) {
+  return MOLTEN_CORE_BOSSES.map((encounter_name, i) => {
+    const peak = scores[i] ?? 0
+    if (peak <= 0) return { encounter_name, peak: 0, form: 0, floor: 0, count: 0 }
+    const count = short && i % 3 === 0 ? 2 : 6
+    const form = count >= 3 ? peak * 0.9 : 0
+    const floor = count >= 3 ? peak * 0.75 : 0
+    const raw = (v: number) => (v > 0 ? (v / 100) * 1400 : undefined)
+    return { encounter_name, peak, form, floor, count, rawPeak: raw(peak), rawForm: raw(form), rawFloor: raw(floor) }
+  })
+}
+const masteryOf = (bosses: ReturnType<typeof masteryBosses>) => bosses.reduce((sum, b) => sum + 0.3 * b.peak + 0.5 * b.form + 0.2 * b.floor, 0) / bosses.length
+
+const masteryLive: RatingLiveData = {
+  pageKey: "mastery-breakdown-story",
+  board: () => ({ status: "loading" }),
+  loadPage: async () => ({
+    rows: [
+      ["1:warrior", "Furywar", "WARRIOR", "Fury", masteryBosses(FURY)],
+      ["1:rogue", "Stabbs", "ROGUE", "Combat", masteryBosses(ROGUE, true)],
+    ].map(([id, name, cls, spec, bosses], i) => {
+      const b = bosses as ReturnType<typeof masteryBosses>
+      const avg = (k: "peak" | "form" | "floor") => b.reduce((sum, x) => sum + x[k], 0) / b.length
+      return {
+        rank: i + 1,
+        entry: { id: id as string, name: name as string, cls: cls as string, spec: spec as string, subSpec: "", score: masteryOf(b), detail: "Octo", raw: 1250, publishedMastery: { peak: avg("peak"), form: avg("form"), floor: avg("floor") }, bossCounts: b.map((x) => ({ encounter_name: x.encounter_name, count: x.count })) },
+        masteryComponents: b,
+      }
+    }),
+    total: 2,
+    page: 0,
+    hasPreviousPage: false,
+    hasNextPage: false,
+  }),
+}
+
+export const MultiBossMastery: Story = {
+  decorators: [(Story) => <div style={{ "--metric": METRIC_THEMES.mastery.accent } as CSSProperties}><Story /></div>],
+  args: { view: "mastery", live: masteryLive },
+}
+
+// One boss: the raw DPS sits under each of Peak, Form, and Floor.
+export const SingleBossMastery: Story = {
+  decorators: [(Story) => <div style={{ "--metric": METRIC_THEMES.mastery.accent } as CSSProperties}><Story /></div>],
+  args: {
+    view: "mastery",
+    scope: { boss: "Ragnaros" },
+    title: "Ragnaros",
+    encounterCount: 1,
+    live: {
+      pageKey: "mastery-single-story",
+      board: () => ({ status: "loading" }),
+      loadPage: async () => ({
+        rows: [{
+          rank: 1,
+          entry: { id: "1:warrior", name: "Furywar", cls: "WARRIOR", spec: "Fury", subSpec: "", score: 84.6, detail: "Octo", raw: 1243, publishedMastery: { peak: 88.8, form: 85.1, floor: 77.6, rawForm: 1191, rawFloor: 1086 }, bossCounts: [{ encounter_name: "Ragnaros", count: 7 }] },
+        }],
+        total: 1,
+        page: 0,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      }),
+    },
+  },
+}

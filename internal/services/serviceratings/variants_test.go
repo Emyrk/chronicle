@@ -124,6 +124,13 @@ func testVariantPublicationAndInvalidation(t *testing.T, firstVariant, secondVar
 		require.NoError(t, err)
 		require.Len(t, details, 1)
 		require.Equal(t, map[string]float64{"": 1000, firstVariant: 100, secondVariant: 200}[variant], details[0].RawPeak)
+		// Form and Floor's raw values come back with the boss; only the exact boss has the three kills they need.
+		wantRawForm, wantRawFloor := 0.0, 0.0
+		if variant == "" {
+			wantRawForm, wantRawFloor = 200, 100
+		}
+		require.Equal(t, wantRawForm, details[0].RawForm)
+		require.Equal(t, wantRawFloor, details[0].RawFloor)
 	}
 	// Mixed selections use exact statistics for Boss and Combined for Other,
 	// with a fixed two-boss denominator. There is no per-subject fallback.

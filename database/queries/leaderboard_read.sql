@@ -196,7 +196,7 @@ SELECT p.realm_id::uuid AS realm_id, p.subject_id::text AS subject_id, p.player_
  CASE WHEN b.best_metric > 0 THEN COALESCE(LEAST(100::double precision,100*s.raw_peak/b.best_metric),0) ELSE 0 END::double precision AS peak,
  CASE WHEN b.best_metric > 0 THEN LEAST(100::double precision,100*s.raw_form/b.best_metric) ELSE 0 END::double precision AS form,
  CASE WHEN b.best_metric > 0 THEN LEAST(100::double precision,100*s.raw_floor/b.best_metric) ELSE 0 END::double precision AS floor,
- COALESCE(s.raw_peak,0)::double precision AS raw_peak, COALESCE(s.peak_duration_ms,0)::bigint AS duration_ms,
+ COALESCE(s.raw_peak,0)::double precision AS raw_peak, COALESCE(s.raw_form,0)::double precision AS raw_form, COALESCE(s.raw_floor,0)::double precision AS raw_floor, COALESCE(s.peak_duration_ms,0)::bigint AS duration_ms,
  COALESCE(s.observation_count,0)::bigint AS observation_count,
  -- When the peak kill happened, for display: the peak encounter's end, looked up by primary key.
  pe.end_time::timestamptz AS peak_at,
@@ -219,7 +219,7 @@ SELECT p.realm_id::uuid AS realm_id, p.subject_id::text AS subject_id, p.player_
  CASE WHEN s.fastest_duration_ms > 0 AND b.best_duration_ms IS NOT NULL THEN LEAST(100::double precision,100.0*b.best_duration_ms/s.fastest_duration_ms) ELSE 0 END::double precision AS peak,
  CASE WHEN b.best_duration_ms IS NOT NULL THEN LEAST(100::double precision,100*b.best_duration_ms*s.form_mean_inverse_ms) ELSE 0 END::double precision AS form,
  CASE WHEN b.best_duration_ms IS NOT NULL THEN LEAST(100::double precision,100*b.best_duration_ms*s.floor_mean_inverse_ms) ELSE 0 END::double precision AS floor,
- 0::double precision AS raw_peak, COALESCE(s.fastest_duration_ms,0)::bigint AS duration_ms,
+ 0::double precision AS raw_peak, 0::double precision AS raw_form, 0::double precision AS raw_floor, COALESCE(s.fastest_duration_ms,0)::bigint AS duration_ms,
  COALESCE(s.observation_count,0)::bigint AS observation_count,
  NULL::timestamptz AS peak_at,
  ''::text AS peak_log
