@@ -6,8 +6,14 @@ import { MOLTEN_CORE_BOSSES } from "./ratingBoards.fixtures"
 import { METRIC_THEMES } from "./ratingThemes"
 
 // Per-boss scores for a full Molten Core clear; 0 is a boss with no kill in the period.
+// Kills carry the raw DPS behind the score (against a 1,400 DPS benchmark), the kill time, and the date;
+// the first boss links to its log.
 function bosses(scores: number[]) {
-  return MOLTEN_CORE_BOSSES.map((encounter_name, i) => ({ encounter_name, score: scores[i] ?? 0 }))
+  return MOLTEN_CORE_BOSSES.map((encounter_name, i) => {
+    const score = scores[i] ?? 0
+    if (score <= 0) return { encounter_name, score }
+    return { encounter_name, score, raw: (score / 100) * 1400, ms: 75_000 + i * 11_000, date: `Nov ${i + 3}, 2026`, log: i === 0 ? "story-log" : undefined }
+  })
 }
 const mean = (scores: number[]) => scores.reduce((a, b) => a + b, 0) / MOLTEN_CORE_BOSSES.length
 const FIRE = [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]

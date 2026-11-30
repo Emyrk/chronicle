@@ -20,7 +20,7 @@ import {
 import { BossPortrait, Emblem, RankMark, RawTag, ScopeMark, SpecIcon } from "./RatingParts"
 import { ratingEntryAttributes } from "./ratingEntities"
 import { METRIC_THEMES, type RatingView } from "./ratingThemes"
-import { BOSS_PEAK_LABELS, type PeakComponentLabels, type RatingLiveData } from "./ratingLiveData"
+import { BOSS_PEAK_LABELS, type BossPeak, type PeakComponentLabels, type RatingLiveData } from "./ratingLiveData"
 
 const PAGE_SIZE = 50
 
@@ -29,7 +29,7 @@ interface FullRow {
   rank: number
   entry: RatingEntry
   scores: Partial<Record<RatingMetric, RatingEntry>>
-  peakComponents?: readonly { encounter_name: string; score: number }[]
+  peakComponents?: readonly BossPeak[]
   peakRun?: { ms: number; date: string; log?: string }
 }
 
@@ -325,10 +325,16 @@ export function RatingFullList({
                     {showPeakComponents && <td className="px-2 py-2 sm:hidden"><PeakComponents entry={entry} scores={peakComponents} labels={peakLabels} /></td>}
                     <td className={cn("px-3 py-2", phoneFolds && "pr-4 sm:pr-3")}>
                       <div className={cn("flex flex-col items-start gap-1", phoneFolds && "items-end sm:items-start")}>
-                        <span className="font-mono text-base tabular-nums" style={showRanks && shownRank === 1 ? { color: theme.accent } : undefined}>
-                          {theme.format(entry.score)}
+                        <span className="flex items-center font-mono text-base tabular-nums" style={showRanks && shownRank === 1 ? { color: theme.accent } : undefined}>
+                          {/* Fixed, right-aligned widths keep scores and raw numbers lined up down the column. */}
+                          <span className={cn(view === "peak" && entry.raw && "sm:min-w-[5ch] sm:text-right")}>{theme.format(entry.score)}</span>
                           {/* A phone moves the raw number under the score, beside the kill time. */}
-                          {view === "peak" && entry.raw ? <RawTag raw={entry.raw} className="ml-2 hidden sm:inline" /> : null}
+                          {view === "peak" && entry.raw ? (
+                            <>
+                              <span aria-hidden className="mx-2 hidden size-1 shrink-0 rounded-full bg-muted-foreground/50 sm:block" />
+                              <RawTag raw={entry.raw} className="hidden min-w-[7ch] text-right sm:inline" />
+                            </>
+                          ) : null}
                         </span>
                         <span className="h-0.5 w-20 overflow-hidden rounded-full bg-white/5">
                           <span
@@ -406,8 +412,6 @@ export function RatingFullList({
   )
 }
 
-type BossPeak = { encounter_name: string; score: number }
-
 /**
  * Every boss's best score as one bar each; the row's Peak is their mean, misses counted as 0.
  * Clicking opens the full per-boss breakdown in a dialog.
@@ -466,6 +470,16 @@ export function PeakComponents({ entry, scores, labels = BOSS_PEAK_LABELS }: { e
                     <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/5">
                       <span className="block h-full rounded-full bg-[color:var(--metric)] opacity-60" style={{ width: `${Math.min(100, boss.score)}%` }} />
                     </span>
+                    {/* The raw DPS/HPS behind the score, and the kill it came from. */}
+                    {!miss && (boss.raw !== undefined || boss.ms !== undefined || boss.date) && (
+                      <div className="mt-1 flex items-baseline gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
+                        {boss.raw !== undefined && <span>{Math.round(boss.raw).toLocaleString()}/s</span>}
+                        {boss.ms !== undefined && <span>{formatClock(boss.ms)}</span>}
+                        {boss.date && (boss.log ? (
+                          <Link to={`/instances/${boss.log}`} className="ml-auto font-sans underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground">{boss.date}</Link>
+                        ) : <span className="ml-auto font-sans">{boss.date}</span>)}
+                      </div>
+                    )}
                   </div>
                 </li>
               )

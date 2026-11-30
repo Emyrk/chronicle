@@ -118,13 +118,31 @@ export function v2PlayerEntry(
           ? row.mastery
           : row.renown,
     detail: row.realm_id,
-    raw: row.bosses?.length === 1 ? row.bosses[0].raw_peak ?? undefined : undefined,
+    raw: combinedRaw(row.bosses),
     rawMetric: params.get("metric") === "hps" ? "HPS" : "DPS",
     durationMs: row.bosses?.length === 1 ? row.bosses[0].duration_ms ?? undefined : undefined,
     publishedMastery: metric !== "renown" ? { peak: row.peak, form: row.form, floor: row.floor } : undefined,
     bossCounts: row.bosses?.map((boss) => ({ encounter_name: boss.encounter_name, count: boss.observation_count })),
   };
 }
+/**
+ * The peak kills' combined DPS/HPS: total damage or healing (raw × duration) over total kill time.
+ * Unset unless every selected boss has a peak kill with both, so a missed boss never inflates it.
+ */
+export function combinedRaw(bosses: LeaderboardV2Entry["bosses"]): number | undefined {
+  if (!bosses?.length) return undefined;
+  if (bosses.length === 1) return bosses[0].raw_peak ?? undefined;
+  let amount = 0;
+  let ms = 0;
+  for (const boss of bosses) {
+    if (boss.peak <= 0 || boss.raw_peak == null) return undefined;
+    if (!boss.duration_ms) return undefined;
+    amount += boss.raw_peak * boss.duration_ms;
+    ms += boss.duration_ms;
+  }
+  return amount / ms;
+}
+
 export function v2BoardURL(params: URLSearchParams) {
   return `/api/v1/leaderboards-v2?${params}`;
 }
@@ -136,8 +154,11 @@ export function v2BoardURL(params: URLSearchParams) {
 export function v2PeakRun(row: LeaderboardV2Entry): { ms: number; date: string; log?: string } | undefined {
   const boss = row.bosses?.length === 1 ? row.bosses[0] : undefined;
   if (!boss?.killed_at) return undefined;
-  const date = new Date(boss.killed_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  return { ms: boss.duration_ms ?? 0, date, log: boss.peak_log || undefined };
+  return { ms: boss.duration_ms ?? 0, date: killDate(boss.killed_at), log: boss.peak_log || undefined };
+}
+
+function killDate(at: string) {
+  return new Date(at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 export function createV2Pager(context: V2RatingContext) {
@@ -175,7 +196,14 @@ export function createV2Pager(context: V2RatingContext) {
       hasNextPage: !!response.next_cursor,
       rows: response.entries.map((row) => ({
         rank: 0,
-        peakComponents: row.bosses?.map((boss) => ({ encounter_name: boss.encounter_name, score: boss.peak })),
+        peakComponents: row.bosses?.map((boss) => ({
+          encounter_name: boss.encounter_name,
+          score: boss.peak,
+          raw: boss.raw_peak ?? undefined,
+          ms: boss.duration_ms ?? undefined,
+          date: boss.killed_at ? killDate(boss.killed_at) : undefined,
+          log: boss.peak_log || undefined,
+        })),
         peakRun: v2PeakRun(row),
         entry: v2PlayerEntry(row, params, metric),
         scores:
