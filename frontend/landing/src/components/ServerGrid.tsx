@@ -140,7 +140,16 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
         <h1 className="mt-5 font-wow text-2xl font-bold tracking-tight sm:text-4xl">
           Combat Log Analysis for <span className="text-primary">Classic WoW</span>
         </h1>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-muted-foreground">
+        <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
+          Turn your raid's combat log into a clearer picture of every pull. Explore damage,
+          healing, deaths, and ability use to understand what happened, compare attempts,
+          and plan what to improve next. Choose your server below to browse reports or upload your own.
+        </p>
+        <nav aria-label="Landing page navigation" className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm text-muted-foreground">
+          <a href="#read-a-report" className="transition-colors hover:text-foreground">How to read a report</a>
+          <a href="#getting-started" className="transition-colors hover:text-foreground">Getting started</a>
+          <a href="/about/" className="transition-colors hover:text-foreground">About</a>
+          <a href="/contact/" className="transition-colors hover:text-foreground">Contact</a>
           <a
             href="https://github.com/Emyrk/chronicle"
             target="_blank"
@@ -152,7 +161,7 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
           <a href="/self-hosting/" className="transition-colors hover:text-foreground">
             Ask Chronicle about your server →
           </a>
-        </div>
+        </nav>
       </header>
 
       <article className="relative mb-12 overflow-hidden rounded-xl border border-primary/60 bg-card shadow-2xl shadow-black/20">

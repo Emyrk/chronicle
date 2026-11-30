@@ -53,3 +53,8 @@ export async function prerenderHome(): Promise<PrerenderResult> {
     },
   };
 }
+
+/** Standalone information pages need no live discovery data. */
+export function prerenderInfoPage(pathname: "/about/" | "/contact/", copyrightYear: number): string {
+  return renderToString(<App pathname={pathname} copyrightYear={copyrightYear} />);
+}

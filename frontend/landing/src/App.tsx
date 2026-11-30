@@ -1,4 +1,7 @@
 import { ServerGrid } from "./components/ServerGrid";
+import { AnalysisGuide } from "./components/AnalysisGuide";
+import { AboutPage } from "./components/AboutPage";
+import { ContactPage } from "./components/ContactPage";
 import { Footer } from "./components/Footer";
 import { SelfHostedRequirementsPage } from "./components/ForkRequirementsPage";
 import { SupportPage } from "./components/SupportPage";
@@ -19,20 +22,31 @@ export interface AppProps {
 function HomePage({ initialServers }: { initialServers?: ServerEntry[] }) {
   const { servers, loading } = useDiscovery(SERVERS, DISCOVERY_URLS, initialServers);
 
-  return <ServerGrid servers={servers} loading={loading} />;
+  return (
+    <>
+      <ServerGrid servers={servers} loading={loading} />
+      <AnalysisGuide />
+    </>
+  );
 }
 
 export function App({ pathname, initialServers, copyrightYear }: AppProps) {
   pathname = pathname.replace(/\/$/, "");
+  const isAboutPage = pathname.endsWith("/about");
+  const isContactPage = pathname.endsWith("/contact");
   const isSupportPage = pathname.endsWith("/support");
   const isSelfHostingPage = pathname.endsWith("/self-hosting");
   const isPrivacyPage = pathname.endsWith("/privacy");
   const isAdsPage = pathname.endsWith("/ads");
   const isWarcraftLogsPage = pathname.endsWith("/warcraft-logs");
-  const isStandalonePage = isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
+  const isStandalonePage = isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
 
   let page = <HomePage initialServers={initialServers} />;
-  if (isSupportPage) {
+  if (isAboutPage) {
+    page = <AboutPage />;
+  } else if (isContactPage) {
+    page = <ContactPage />;
+  } else if (isSupportPage) {
     page = <SupportPage />;
   } else if (isSelfHostingPage) {
     page = <SelfHostedRequirementsPage />;
