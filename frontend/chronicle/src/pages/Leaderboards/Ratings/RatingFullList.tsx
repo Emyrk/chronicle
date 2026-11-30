@@ -5,6 +5,7 @@ import { Link } from "react-router-dom"
 import { ArrowDown, Check, ChevronLeft, ChevronRight, Info, Search } from "lucide-react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
+import { parseColor } from "@/pages/Instance/parseColors"
 import { MOBILE_EDGE_TO_EDGE } from "@/pages/Leaderboards/Hub/edgeToEdge"
 import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip"
 import { CLASS_CSS_VAR } from "@/pages/Rankings/classDisplay"
@@ -350,7 +351,14 @@ export function RatingFullList({
                           const parts = [entry.raw ? `${Math.round(entry.raw).toLocaleString()}/s` : undefined, ms === undefined ? undefined : formatClock(ms)].filter(Boolean)
                           return parts.length ? <span className="font-mono text-[11px] text-muted-foreground tabular-nums sm:hidden">{parts.join(" · ")}</span> : null
                         })()}
-                        {view === "mastery" && <MasteryPhoneLine entry={entry} live={!!live} />}
+                        {view === "mastery" && (showMasteryComponents && masteryComponents?.length ? (
+                          // Phones have no Bosses column: the Peak/Form/Floor line opens the breakdown instead.
+                          <MasteryComponents entry={entry} bosses={masteryComponents} trigger={
+                            <button type="button" aria-label={`Mastery by boss for ${entry.name}`} className="cursor-pointer underline decoration-dotted underline-offset-4 sm:hidden">
+                              <MasteryPhoneLine entry={entry} live />
+                            </button>
+                          } />
+                        ) : <MasteryPhoneLine entry={entry} live={!!live} />)}
                       </div>
                     </td>
                     {view === "mastery" && (live ? <PublishedMasteryCells entry={entry} /> : <MasteryPartCells parts={entry.mastery} />)}
@@ -502,14 +510,14 @@ const bossMastery = (boss: BossMastery) => 0.3 * boss.peak + 0.5 * boss.form + 0
  * Every boss's Mastery as one bar each; the row's Mastery is their mean, misses counted as 0.
  * Clicking opens each boss's Peak, Form, and Floor with the raw DPS/HPS behind them.
  */
-export function MasteryComponents({ entry, bosses }: { entry: RatingEntry; bosses?: readonly BossMastery[] }) {
-  if (!bosses?.length) return <span className="text-muted-foreground">—</span>
+export function MasteryComponents({ entry, bosses, trigger }: { entry: RatingEntry; bosses?: readonly BossMastery[]; trigger?: ReactNode }) {
+  if (!bosses?.length) return trigger ?? <span className="text-muted-foreground">—</span>
   const missed = bosses.filter((boss) => boss.count <= 0).length
   const theme = METRIC_THEMES.mastery
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button
+        {trigger ?? <button
           type="button"
           aria-label={`Mastery by boss for ${entry.name}`}
           className="flex cursor-pointer items-center gap-2 rounded-md border border-white/[.07] bg-black/20 px-2 py-1 text-xs text-muted-foreground transition-colors hover:border-white/15 hover:text-foreground md:gap-3 md:px-2.5 md:py-1.5"
@@ -529,7 +537,7 @@ export function MasteryComponents({ entry, bosses }: { entry: RatingEntry; bosse
           </span>
           <span className="hidden whitespace-nowrap lg:inline">{bosses.length} bosses{missed ? ` · ${missed} missed` : ""}</span>
           <ChevronRight className="size-3.5" />
-        </button>
+        </button>}
       </DialogTrigger>
       <DialogContent className="max-h-[85vh] w-[calc(100vw-2rem)] gap-0 overflow-hidden p-0 sm:max-w-xl" style={{ "--metric": theme.accent } as CSSProperties}>
         <DialogHeader className="border-b px-5 py-4 pr-12 text-left">
@@ -555,7 +563,7 @@ export function MasteryComponents({ entry, bosses }: { entry: RatingEntry; bosse
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3 text-sm">
                     <span className="truncate">{boss.encounter_name}</span>
-                    <span className="font-mono text-xs tabular-nums">{miss ? "no kill" : theme.format(bossMastery(boss))}</span>
+                    <span className={cn("font-mono text-xs tabular-nums", !miss && parseColor(bossMastery(boss)))}>{miss ? "no kill" : theme.format(bossMastery(boss))}</span>
                   </div>
                   {!miss && (
                     <div className="mt-1 grid grid-cols-3 gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
@@ -563,7 +571,7 @@ export function MasteryComponents({ entry, bosses }: { entry: RatingEntry; bosse
                         <div key={part.label} className="rounded border border-white/5 bg-black/20 px-2 py-1">
                           <div className="flex items-baseline justify-between gap-1">
                             <span className="font-sans">{part.label}</span>
-                            <span className="text-foreground">{part.score.toFixed(1)}</span>
+                            <span className={parseColor(part.score)}>{part.score.toFixed(1)}</span>
                           </div>
                           <div className="text-right">
                             {part.raw ? `${Math.round(part.raw).toLocaleString()}/s` : part.label === "Peak" ? "—" : `${boss.count}/3 kills`}
