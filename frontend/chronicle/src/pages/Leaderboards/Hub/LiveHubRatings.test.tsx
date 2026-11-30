@@ -31,6 +31,23 @@ describe("existing Hub ratings on current-policy data",()=>{
   expect(html).not.toContain("1,300/s")
  })
  for (const subject of ["player", "guild"] as const) {
+  for (const view of ["overview", "peak", "mastery", "renown"] as const) {
+   it(`keeps the ${subject} ${view} header controls available while loading`, () => {
+    states.centerPending = true
+    states.bosses = { A: "pending", B: "pending" }
+    const html = renderToStaticMarkup(<LiveHubRatings {...props} subject={subject} view={view}
+     titleBadge={<span>Variant badge</span>}
+     toolbar={<MetricTabs view={view} onView={props.onView} />} />)
+    expect(html).toContain('aria-label="Rating metric"')
+    expect(html).toContain('Variant badge')
+    expect(html).toContain('Find character or guild')
+    const metricTabs = html.match(/<nav[^>]*aria-label="Rating metric"[\s\S]*?<\/nav>/)?.[0]
+    expect(metricTabs).toBeDefined()
+    expect(metricTabs).not.toContain('disabled=""')
+    expect(html).not.toContain('Actual player')
+    if (subject === "player") expect(html).toContain('Show unknown specs')
+   })
+  }
   it(`keeps independent ${subject} boss placeholders while center and child queries resolve`, () => {
    states.centerPending = true
    states.bosses = { A: "pending", B: "pending" }
