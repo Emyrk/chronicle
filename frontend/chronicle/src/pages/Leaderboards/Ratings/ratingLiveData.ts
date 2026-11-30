@@ -18,6 +18,9 @@ export type RatingLiveState<T> =
 
 export type RatingLiveBoard = Omit<RatingBoardData, "total"> & { total?: number }
 
+/** One boss's Peak and, when published, the raw DPS/HPS and kill behind it. */
+export type BossPeak = { encounter_name: string; score: number; raw?: number; ms?: number; date?: string; log?: string }
+
 export type RatingLivePage = {
   /** Ranks are assigned by the server, not recomputed after a search or page change. */
   rows: readonly {
@@ -25,7 +28,7 @@ export type RatingLivePage = {
     entry: RatingEntry
     scores?: Partial<Record<RatingMetric, RatingEntry>>
     /** Chosen boss Peak scores, including zeros for missed bosses. */
-    peakComponents?: readonly { encounter_name: string; score: number }[]
+    peakComponents?: readonly BossPeak[]
     /** Real kill metadata, when published. No synthetic timestamps on live pages. */
     /** The one-boss peak kill: its duration, date, and (while listed) its log instance. */
     peakRun?: { ms: number; date: string; log?: string }

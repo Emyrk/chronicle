@@ -136,8 +136,11 @@ export function v2BoardURL(params: URLSearchParams) {
 export function v2PeakRun(row: LeaderboardV2Entry): { ms: number; date: string; log?: string } | undefined {
   const boss = row.bosses?.length === 1 ? row.bosses[0] : undefined;
   if (!boss?.killed_at) return undefined;
-  const date = new Date(boss.killed_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  return { ms: boss.duration_ms ?? 0, date, log: boss.peak_log || undefined };
+  return { ms: boss.duration_ms ?? 0, date: killDate(boss.killed_at), log: boss.peak_log || undefined };
+}
+
+function killDate(at: string) {
+  return new Date(at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 export function createV2Pager(context: V2RatingContext) {
@@ -175,7 +178,14 @@ export function createV2Pager(context: V2RatingContext) {
       hasNextPage: !!response.next_cursor,
       rows: response.entries.map((row) => ({
         rank: 0,
-        peakComponents: row.bosses?.map((boss) => ({ encounter_name: boss.encounter_name, score: boss.peak })),
+        peakComponents: row.bosses?.map((boss) => ({
+          encounter_name: boss.encounter_name,
+          score: boss.peak,
+          raw: boss.raw_peak ?? undefined,
+          ms: boss.duration_ms ?? undefined,
+          date: boss.killed_at ? killDate(boss.killed_at) : undefined,
+          log: boss.peak_log || undefined,
+        })),
         peakRun: v2PeakRun(row),
         entry: v2PlayerEntry(row, params, metric),
         scores:

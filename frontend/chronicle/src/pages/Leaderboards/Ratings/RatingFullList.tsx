@@ -20,7 +20,7 @@ import {
 import { BossPortrait, Emblem, RankMark, RawTag, ScopeMark, SpecIcon } from "./RatingParts"
 import { ratingEntryAttributes } from "./ratingEntities"
 import { METRIC_THEMES, type RatingView } from "./ratingThemes"
-import { BOSS_PEAK_LABELS, type PeakComponentLabels, type RatingLiveData } from "./ratingLiveData"
+import { BOSS_PEAK_LABELS, type BossPeak, type PeakComponentLabels, type RatingLiveData } from "./ratingLiveData"
 
 const PAGE_SIZE = 50
 
@@ -29,7 +29,7 @@ interface FullRow {
   rank: number
   entry: RatingEntry
   scores: Partial<Record<RatingMetric, RatingEntry>>
-  peakComponents?: readonly { encounter_name: string; score: number }[]
+  peakComponents?: readonly BossPeak[]
   peakRun?: { ms: number; date: string; log?: string }
 }
 
@@ -406,8 +406,6 @@ export function RatingFullList({
   )
 }
 
-type BossPeak = { encounter_name: string; score: number }
-
 /**
  * Every boss's best score as one bar each; the row's Peak is their mean, misses counted as 0.
  * Clicking opens the full per-boss breakdown in a dialog.
@@ -466,6 +464,16 @@ export function PeakComponents({ entry, scores, labels = BOSS_PEAK_LABELS }: { e
                     <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/5">
                       <span className="block h-full rounded-full bg-[color:var(--metric)] opacity-60" style={{ width: `${Math.min(100, boss.score)}%` }} />
                     </span>
+                    {/* The raw DPS/HPS behind the score, and the kill it came from. */}
+                    {!miss && (boss.raw !== undefined || boss.ms !== undefined || boss.date) && (
+                      <div className="mt-1 flex items-baseline gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
+                        {boss.raw !== undefined && <span>{Math.round(boss.raw).toLocaleString()}/s</span>}
+                        {boss.ms !== undefined && <span>{formatClock(boss.ms)}</span>}
+                        {boss.date && (boss.log ? (
+                          <Link to={`/instances/${boss.log}`} className="ml-auto font-sans underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground">{boss.date}</Link>
+                        ) : <span className="ml-auto font-sans">{boss.date}</span>)}
+                      </div>
+                    )}
                   </div>
                 </li>
               )
