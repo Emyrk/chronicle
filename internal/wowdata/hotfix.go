@@ -27,6 +27,8 @@ const (
 // wowdata revision. Keeping the mapping here makes snapshot overlays
 // deterministic and avoids one wowdata subprocess per hotfix record.
 var wowdataTableHashes = map[string]uint32{
+	// wowdev/WoWDBDefs manifest.json tableHash (not DB2 layout hashes).
+	"Curve": 0x4BD9DF7A, "CurvePoint": 0x700ECA3A, "TraitDefinitionEffectPoints": 0x16D47A01,
 	"Item": 1344507586, "ItemDisplayInfo": 2557447376, "ItemEffect": 1073915313,
 	"ItemRandomProperties": 79508367, "ItemSet": 2389973656, "ItemSparse": 2442913102,
 	"ItemXItemEffect": 13330255, "RandPropPoints": 1569517478,

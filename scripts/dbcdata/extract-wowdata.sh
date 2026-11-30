@@ -122,6 +122,9 @@ REQUIRED_TABLES=(
   TraitNode
   TraitNodeEntry
   TraitDefinition
+  TraitDefinitionEffectPoints
+  Curve
+  CurvePoint
   TraitEdge
   TraitNodeXTraitNodeEntry
   TraitNodeGroup
@@ -355,6 +358,7 @@ if icons_path.exists():
         }
 manifest = {
     "format": "chronicle-wowdata-snapshot-v1",
+    "talentRankCurves": True,
     "target": target,
     "wowdataVersion": os.environ.get("WOWDATA_VERSION", ""),
     "rowLimit": int(os.environ["EXTRACT_LIMIT"]),
