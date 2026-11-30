@@ -118,13 +118,31 @@ export function v2PlayerEntry(
           ? row.mastery
           : row.renown,
     detail: row.realm_id,
-    raw: row.bosses?.length === 1 ? row.bosses[0].raw_peak ?? undefined : undefined,
+    raw: combinedRaw(row.bosses),
     rawMetric: params.get("metric") === "hps" ? "HPS" : "DPS",
     durationMs: row.bosses?.length === 1 ? row.bosses[0].duration_ms ?? undefined : undefined,
     publishedMastery: metric !== "renown" ? { peak: row.peak, form: row.form, floor: row.floor } : undefined,
     bossCounts: row.bosses?.map((boss) => ({ encounter_name: boss.encounter_name, count: boss.observation_count })),
   };
 }
+/**
+ * The peak kills' combined DPS/HPS: total damage or healing (raw × duration) over total kill time.
+ * Unset unless every selected boss has a peak kill with both, so a missed boss never inflates it.
+ */
+export function combinedRaw(bosses: LeaderboardV2Entry["bosses"]): number | undefined {
+  if (!bosses?.length) return undefined;
+  if (bosses.length === 1) return bosses[0].raw_peak ?? undefined;
+  let amount = 0;
+  let ms = 0;
+  for (const boss of bosses) {
+    if (boss.peak <= 0 || boss.raw_peak == null) return undefined;
+    if (!boss.duration_ms) return undefined;
+    amount += boss.raw_peak * boss.duration_ms;
+    ms += boss.duration_ms;
+  }
+  return amount / ms;
+}
+
 export function v2BoardURL(params: URLSearchParams) {
   return `/api/v1/leaderboards-v2?${params}`;
 }

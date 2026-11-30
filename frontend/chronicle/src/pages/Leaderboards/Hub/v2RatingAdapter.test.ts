@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { configuration } from "./v2RatingAdapter.testdata";
 import { resolvedHubMetadata } from "./resolvedHubAdapter";
 import {
+  combinedRaw,
   createV2Pager,
   v2PeakRun,
   v2RatingParams,
@@ -336,4 +337,21 @@ it.each(["peak", "mastery", "renown"] as const)("supports mixed boss variants fo
   expect(params.has("encounter_variant")).toBe(false);
   expect(v2RatingParams(mixed, { boss: "Freya" }, metric).has("encounter_variants")).toBe(false);
   expect(v2RatingParams({ ...mixed, encounterVariants: {} }, {}, metric).has("encounter_variants")).toBe(false);
+});
+
+describe("combinedRaw", () => {
+  const boss = (peak: number, raw_peak: number | null, duration_ms: number | null) => ({ encounter_name: "B", peak, raw_peak, duration_ms, observation_count: 1 });
+  it("weights each peak kill by its duration", () => {
+    // 1000/s for 60s + 2000/s for 120s = 300,000 over 180s.
+    expect(combinedRaw([boss(50, 1000, 60_000), boss(90, 2000, 120_000)])).toBeCloseTo(5000 / 3);
+  });
+  it("keeps a single boss's raw", () => {
+    expect(combinedRaw([boss(90, 1234, null)])).toBe(1234);
+  });
+  it("is unset when any boss is missed or lacks raw or duration", () => {
+    expect(combinedRaw([boss(90, 2000, 120_000), boss(0, null, null)])).toBeUndefined();
+    expect(combinedRaw([boss(90, 2000, 120_000), boss(80, null, 60_000)])).toBeUndefined();
+    expect(combinedRaw([boss(90, 2000, 120_000), boss(80, 1500, null)])).toBeUndefined();
+    expect(combinedRaw([])).toBeUndefined();
+  });
 });
