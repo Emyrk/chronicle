@@ -12,6 +12,7 @@ const SnapshotFormat = "chronicle-wowdata-snapshot-v1"
 
 type Manifest struct {
 	Format                string          `json:"format"`
+	TalentRankCurves      bool            `json:"talentRankCurves,omitempty"`
 	RowLimit              int             `json:"rowLimit"`
 	Target                Target          `json:"target"`
 	WowdataVersion        string          `json:"wowdataVersion,omitempty"`

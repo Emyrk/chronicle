@@ -73,6 +73,18 @@ Each applied snapshot keeps the existing `chronicle-wowdata-snapshot-v1` format 
 
 Overlay records are ordered deterministically by push ID, unique ID, and cache order for each table and record. Status 1 replaces or creates a complete row, status 2 deletes it, and statuses 3 and 4 are recorded but do not modify base rows. Any affected imported table that lacks a known table hash, build DBD, or decodable payload fails extraction instead of being silently skipped.
 
+## Talent rank effect curves
+
+**Existing Forever datasets need a fresh extraction and reimport** to receive authoritative talent rank values. Reusing an old snapshot does not add the missing curves. No live dataset is updated automatically.
+
+New snapshots require `TraitDefinitionEffectPoints`, `Curve`, and `CurvePoint`, including their hotfix overlays, and record `talentRankCurves: true` in the manifest. The converter rejects missing or partial curve tables instead of guessing rank scaling. Older v1 snapshots without these tables remain readable and omit the new metadata.
+
+Class and Legacy talents export optional `rankEffectPoints` metadata. The outer array contains one array for every requested rank, from 1 through `maxRank`. Each inner entry is `{effectIndex, value}`, where `value` is an absolute effective base-point override. An explicit empty rank array means no effects change at that rank. Only older data lacks the field. Consumers must not apply the old max-rank scaling heuristic when this metadata is present, even when the rank array is empty.
+
+The converter evaluates each trait definition's curve at the requested rank using `CurvePoint.Pos[0]` as the rank and `Pos[1]` as the curve value. `OrderIndex` only orders points. Operation 0 (Set) replaces the exact modern `EffectBasePointsF`; operation 1 (Multiply) multiplies that source value; operation -1 (None) leaves it unchanged. Unlisted effects and level-scaling coefficients are unchanged. There is no legacy base-point `+1` adjustment.
+
+Linear curves (type 0, flags 0) interpolate between knots and clamp at endpoints. Exact knots are supported without interpolation for other types. Unsupported interpolation, flags, operations, missing source effects or curves, and malformed points cause explicit conversion errors. The public build `1.60.1.70205` CSVs supply regression examples: Shaman Thundering Strikes ranks 1 through 5 yield 1 through 5 for effect 0; Druid Heart of the Wild yields 2, 4, and 2 per rank for effects 0, 1, and 2. Curve table hotfix hashes come from the public [WoWDBDefs table manifest](https://github.com/wowdev/WoWDBDefs/blob/master/manifest.json), not DB2 layout hashes.
+
 ## Extract and publish icons
 
 Export only the spell and item icons referenced by a retained snapshot. `wowdata` converts the CASC BLP textures directly to lossless WebP, so the legacy MPQ/Pillow conversion stage is not used:

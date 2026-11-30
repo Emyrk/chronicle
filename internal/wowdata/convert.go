@@ -66,6 +66,14 @@ func Convert(dir, expectedProduct, expectedBuild string) (*Import, error) {
 		}
 	}
 
+	if manifest.TalentRankCurves {
+		for _, name := range talentCurveTables {
+			if !present[name] {
+				return nil, fmt.Errorf("manifest missing required talent curve table %s", name)
+			}
+		}
+	}
+
 	out := &Import{Format: SnapshotFormat, Product: manifest.Target.Product, Build: manifest.Target.BuildName}
 	out.Losses.Policies = []string{
 		"All modern spell effects, powers, attributes, and difficulty-aware component rows are preserved in normalized storage.",
@@ -918,18 +926,19 @@ type legacyTalentTree struct {
 	Talents    []legacyTalentEntry `json:"talents"`
 }
 type legacyTalentEntry struct {
-	ID                 int32   `json:"id"`
-	TraitNodeEntryIDs  []int32 `json:"traitNodeEntryIDs,omitempty"`
-	Name               string  `json:"name"`
-	ColumnIndex        int32   `json:"columnIndex"`
-	RowIndex           int32   `json:"rowIndex"`
-	MaxRank            int32   `json:"maxRank"`
-	TabIndex           int32   `json:"tabIndex"`
-	SpellRanks         []int32 `json:"spellRanks"`
-	PrereqTalent       []int32 `json:"prereqTalent,omitempty"`
-	PrereqAnyTalent    []int32 `json:"prereqAnyTalent,omitempty"`
-	VisualPrereqTalent []int32 `json:"visualPrereqTalent,omitempty"`
-	IconTexture        string  `json:"iconTexture"`
+	ID                 int32                     `json:"id"`
+	TraitNodeEntryIDs  []int32                   `json:"traitNodeEntryIDs,omitempty"`
+	Name               string                    `json:"name"`
+	ColumnIndex        int32                     `json:"columnIndex"`
+	RowIndex           int32                     `json:"rowIndex"`
+	MaxRank            int32                     `json:"maxRank"`
+	TabIndex           int32                     `json:"tabIndex"`
+	SpellRanks         []int32                   `json:"spellRanks"`
+	RankEffectPoints   [][]talentRankEffectPoint `json:"rankEffectPoints,omitempty"`
+	PrereqTalent       []int32                   `json:"prereqTalent,omitempty"`
+	PrereqAnyTalent    []int32                   `json:"prereqAnyTalent,omitempty"`
+	VisualPrereqTalent []int32                   `json:"visualPrereqTalent,omitempty"`
+	IconTexture        string                    `json:"iconTexture"`
 }
 type talentClass struct {
 	Tabs []talentTab `json:"tabs"`
@@ -944,19 +953,20 @@ type talentTab struct {
 	Talents        []talentEntry `json:"talents"`
 }
 type talentEntry struct {
-	ID                 int32   `json:"id"`
-	TraitNodeEntryIDs  []int32 `json:"traitNodeEntryIDs,omitempty"`
-	Name               string  `json:"name"`
-	TierID             int32   `json:"tierID"`
-	ColumnIndex        int32   `json:"columnIndex"`
-	MaxRank            int32   `json:"maxRank"`
-	TabIndex           int32   `json:"tabIndex"`
-	SpellRanks         []int32 `json:"spellRanks"`
-	PrereqTalent       []int32 `json:"prereqTalent,omitempty"`
-	PrereqAnyTalent    []int32 `json:"prereqAnyTalent,omitempty"`
-	VisualPrereqTalent []int32 `json:"visualPrereqTalent,omitempty"`
-	PrereqRank         []int32 `json:"prereqRank,omitempty"`
-	IconTexture        string  `json:"iconTexture"`
+	ID                 int32                     `json:"id"`
+	TraitNodeEntryIDs  []int32                   `json:"traitNodeEntryIDs,omitempty"`
+	Name               string                    `json:"name"`
+	TierID             int32                     `json:"tierID"`
+	ColumnIndex        int32                     `json:"columnIndex"`
+	MaxRank            int32                     `json:"maxRank"`
+	TabIndex           int32                     `json:"tabIndex"`
+	SpellRanks         []int32                   `json:"spellRanks"`
+	RankEffectPoints   [][]talentRankEffectPoint `json:"rankEffectPoints,omitempty"`
+	PrereqTalent       []int32                   `json:"prereqTalent,omitempty"`
+	PrereqAnyTalent    []int32                   `json:"prereqAnyTalent,omitempty"`
+	VisualPrereqTalent []int32                   `json:"visualPrereqTalent,omitempty"`
+	PrereqRank         []int32                   `json:"prereqRank,omitempty"`
+	IconTexture        string                    `json:"iconTexture"`
 }
 
 var foreverLegacyTreeInfo = map[int32]struct {
@@ -1003,6 +1013,10 @@ var foreverClassBySkillLine = map[int32]int32{
 }
 
 func convertTalents(dir string, out *Import) error {
+	rankCurves, err := readTalentRankCurves(dir, out.SpellEffects)
+	if err != nil {
+		return err
+	}
 	trees, err := readRows[traitTreeRow](dir, "TraitTree")
 	if err != nil {
 		return err
@@ -1213,10 +1227,14 @@ func convertTalents(dir string, out *Import) error {
 			for i := range spellRanks {
 				spellRanks[i] = definition.SpellID
 			}
+			rankPoints, err := rankCurves.evaluate(definition, primary.MaxRanks)
+			if err != nil {
+				return err
+			}
 			tab.Talents = append(tab.Talents, talentEntry{
 				ID: node.ID, TraitNodeEntryIDs: entryIDs, Name: names[definition.SpellID],
 				TierID: tiers[node.PosY], ColumnIndex: columns[node.PosX], MaxRank: primary.MaxRanks,
-				SpellRanks: spellRanks, IconTexture: iconTextures[spellIconIDs[definition.SpellID]],
+				SpellRanks: spellRanks, RankEffectPoints: rankPoints, IconTexture: iconTextures[spellIconIDs[definition.SpellID]],
 			})
 		}
 
@@ -1274,7 +1292,7 @@ func convertTalents(dir string, out *Import) error {
 		}
 		legacy, err := convertLegacyTalentTree(
 			treeRow.ID, info.Name, info.OrderIndex, nodes, nodeEntriesByNode,
-			entryByID, definitionByID, edges, names, spellIconIDs, iconTextures,
+			entryByID, definitionByID, edges, names, spellIconIDs, iconTextures, rankCurves,
 		)
 		if err != nil {
 			return err
@@ -1305,6 +1323,7 @@ func convertLegacyTalentTree(
 	names map[int32]string,
 	spellIconIDs map[int32]int32,
 	iconTextures map[int32]string,
+	rankCurves *talentRankCurves,
 ) (legacyTalentTree, error) {
 	members := make([]traitNodeRow, 0)
 	xs := make([]int32, 0)
@@ -1349,10 +1368,14 @@ func convertLegacyTalentTree(
 		for i := range spellRanks {
 			spellRanks[i] = definition.SpellID
 		}
+		rankPoints, err := rankCurves.evaluate(definition, primary.MaxRanks)
+		if err != nil {
+			return legacyTalentTree{}, err
+		}
 		legacy.Talents = append(legacy.Talents, legacyTalentEntry{
 			ID: node.ID, TraitNodeEntryIDs: entryIDs, Name: talentName,
 			ColumnIndex: columns[node.PosX], RowIndex: rows[node.PosY], MaxRank: primary.MaxRanks,
-			SpellRanks: spellRanks, IconTexture: iconTextures[spellIconIDs[definition.SpellID]],
+			SpellRanks: spellRanks, RankEffectPoints: rankPoints, IconTexture: iconTextures[spellIconIDs[definition.SpellID]],
 		})
 	}
 
