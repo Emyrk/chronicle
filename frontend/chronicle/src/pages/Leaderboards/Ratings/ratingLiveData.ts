@@ -21,6 +21,19 @@ export type RatingLiveBoard = Omit<RatingBoardData, "total"> & { total?: number 
 /** One boss's Peak and, when published, the raw DPS/HPS and kill behind it. */
 export type BossPeak = { encounter_name: string; score: number; raw?: number; ms?: number; date?: string; log?: string }
 
+/** One boss's Mastery parts and, when published, the raw DPS/HPS behind each. */
+export type BossMastery = {
+  encounter_name: string
+  peak: number
+  form: number
+  floor: number
+  /** Eligible kills; Form and Floor count as 0 below three. */
+  count: number
+  rawPeak?: number
+  rawForm?: number
+  rawFloor?: number
+}
+
 export type RatingLivePage = {
   /** Ranks are assigned by the server, not recomputed after a search or page change. */
   rows: readonly {
@@ -29,6 +42,8 @@ export type RatingLivePage = {
     scores?: Partial<Record<RatingMetric, RatingEntry>>
     /** Chosen boss Peak scores, including zeros for missed bosses. */
     peakComponents?: readonly BossPeak[]
+    /** Chosen bosses' Mastery parts, including zeros for missed bosses. */
+    masteryComponents?: readonly BossMastery[]
     /** Real kill metadata, when published. No synthetic timestamps on live pages. */
     /** The one-boss peak kill: its duration, date, and (while listed) its log instance. */
     peakRun?: { ms: number; date: string; log?: string }

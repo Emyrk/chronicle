@@ -255,7 +255,7 @@ it("preserves returned cohort identity for two specs of the same player", () => 
     mastery: 98,
     form: 97,
     floor: 96,
-    bosses: [{ encounter_name: "A", peak: 98, raw_peak: 980, duration_ms: null, observation_count: 5 }],
+    bosses: [{ encounter_name: "A", peak: 98, form: 0, floor: 0, raw_peak: 980, raw_form: null, raw_floor: null, duration_ms: null, observation_count: 5 }],
     renown: 0,
     sample_count: 10,
     computed_at: "2026-01-01",
@@ -340,7 +340,7 @@ it.each(["peak", "mastery", "renown"] as const)("supports mixed boss variants fo
 });
 
 describe("combinedRaw", () => {
-  const boss = (peak: number, raw_peak: number | null, duration_ms: number | null) => ({ encounter_name: "B", peak, raw_peak, duration_ms, observation_count: 1 });
+  const boss = (peak: number, raw_peak: number | null, duration_ms: number | null) => ({ encounter_name: "B", peak, form: 0, floor: 0, raw_peak, raw_form: null, raw_floor: null, duration_ms, observation_count: 1 });
   it("weights each peak kill by its duration", () => {
     // 1000/s for 60s + 2000/s for 120s = 300,000 over 180s.
     expect(combinedRaw([boss(50, 1000, 60_000), boss(90, 2000, 120_000)])).toBeCloseTo(5000 / 3);

@@ -245,9 +245,15 @@ func (api *API) LeaderboardV2(w http.ResponseWriter, r *http.Request) {
 			if !ok {
 				continue
 			}
-			detail := chroniclesdk.LeaderboardV2Boss{EncounterName: boss.EncounterName, Peak: boss.Peak, ObservationCount: boss.ObservationCount}
+			detail := chroniclesdk.LeaderboardV2Boss{EncounterName: boss.EncounterName, Peak: boss.Peak, Form: boss.Form, Floor: boss.Floor, ObservationCount: boss.ObservationCount}
 			if req.Subject == "player" && boss.ObservationCount > 0 {
 				detail.RawPeak = &boss.RawPeak
+				if boss.RawForm > 0 {
+					detail.RawForm = &boss.RawForm
+				}
+				if boss.RawFloor > 0 {
+					detail.RawFloor = &boss.RawFloor
+				}
 			}
 			if boss.DurationMs > 0 {
 				detail.DurationMS = &boss.DurationMs

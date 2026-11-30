@@ -20,7 +20,7 @@ import {
 import { BossPortrait, Emblem, RankMark, RawTag, ScopeMark, SpecIcon } from "./RatingParts"
 import { ratingEntryAttributes } from "./ratingEntities"
 import { METRIC_THEMES, type RatingView } from "./ratingThemes"
-import { BOSS_PEAK_LABELS, type BossPeak, type PeakComponentLabels, type RatingLiveData } from "./ratingLiveData"
+import { BOSS_PEAK_LABELS, type BossMastery, type BossPeak, type PeakComponentLabels, type RatingLiveData } from "./ratingLiveData"
 
 const PAGE_SIZE = 50
 
@@ -30,6 +30,7 @@ interface FullRow {
   entry: RatingEntry
   scores: Partial<Record<RatingMetric, RatingEntry>>
   peakComponents?: readonly BossPeak[]
+  masteryComponents?: readonly BossMastery[]
   peakRun?: { ms: number; date: string; log?: string }
 }
 
@@ -71,6 +72,7 @@ export function RatingFullList({
   const metric = view === "overview" ? sortBy : view
   const showPeakComponents = view === "peak" && !!live && encounterCount > 1
   const showPeakRun = view === "peak" && encounterCount <= 1
+  const showMasteryComponents = view === "mastery" && !!live && encounterCount > 1
   /** Single-metric boards: on a phone the score sits right-aligned, any extra columns folded under it. */
   const phoneFolds = view !== "overview"
   /** The single-boss peak's kill: published duration when live, else the row's (or fixture) run. */
@@ -221,6 +223,7 @@ export function RatingFullList({
                     {view === "mastery" && <span className="block text-[10px] tracking-normal normal-case opacity-70 sm:hidden">Peak / Form / Floor · kills</span>}
                   </th>
                   {view === "mastery" && (live ? <PublishedMasteryHeaders /> : <MasteryPartHeaders />)}
+                  {showMasteryComponents && <th className="hidden px-3 py-2.5 text-left font-medium sm:table-cell">Bosses</th>}
                   {showPeakComponents && (
                     <th className="hidden w-[28%] px-3 py-2.5 text-left font-medium sm:table-cell" title={peakLabels.description(encounterCount)}>
                       {peakLabels.header} <span className="ml-1 hidden tracking-normal normal-case opacity-70 md:inline">· {peakLabels.note(encounterCount)}</span>
@@ -252,7 +255,7 @@ export function RatingFullList({
               </td></tr>
             )}
             {visible.map((row, index) => {
-              const { entry, scores, peakComponents, peakRun: liveRun } = row
+              const { entry, scores, peakComponents, masteryComponents, peakRun: liveRun } = row
               const shownRank = displayRank(row, index)
               return (
                 <tr key={entry.id} className="border-b border-white/5 transition-colors last:border-b-0 hover:bg-white/[.025]">
@@ -351,6 +354,7 @@ export function RatingFullList({
                       </div>
                     </td>
                     {view === "mastery" && (live ? <PublishedMasteryCells entry={entry} /> : <MasteryPartCells parts={entry.mastery} />)}
+                    {showMasteryComponents && <td className="hidden px-3 py-2 sm:table-cell"><MasteryComponents entry={entry} bosses={masteryComponents} /></td>}
                     {showPeakComponents && <td className="hidden px-3 py-2 sm:table-cell"><PeakComponents entry={entry} scores={peakComponents} labels={peakLabels} /></td>}
                     {showPeakRun && (() => {
                       const run = runFor(entry, liveRun)
@@ -491,6 +495,93 @@ export function PeakComponents({ entry, scores, labels = BOSS_PEAK_LABELS }: { e
   )
 }
 
+/** One boss's Mastery from its parts, matching the published weights. */
+const bossMastery = (boss: BossMastery) => 0.3 * boss.peak + 0.5 * boss.form + 0.2 * boss.floor
+
+/**
+ * Every boss's Mastery as one bar each; the row's Mastery is their mean, misses counted as 0.
+ * Clicking opens each boss's Peak, Form, and Floor with the raw DPS/HPS behind them.
+ */
+export function MasteryComponents({ entry, bosses }: { entry: RatingEntry; bosses?: readonly BossMastery[] }) {
+  if (!bosses?.length) return <span className="text-muted-foreground">—</span>
+  const missed = bosses.filter((boss) => boss.count <= 0).length
+  const theme = METRIC_THEMES.mastery
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Mastery by boss for ${entry.name}`}
+          className="flex cursor-pointer items-center gap-2 rounded-md border border-white/[.07] bg-black/20 px-2 py-1 text-xs text-muted-foreground transition-colors hover:border-white/15 hover:text-foreground md:gap-3 md:px-2.5 md:py-1.5"
+        >
+          <span aria-hidden className="flex h-4 items-end gap-px md:h-6 md:gap-0.5">
+            {bosses.map((boss) => {
+              const score = bossMastery(boss)
+              return (
+                <span
+                  key={boss.encounter_name}
+                  title={`${boss.encounter_name}: ${boss.count > 0 ? theme.format(score) : "no kill"}`}
+                  className={cn("w-1 rounded-[1px] md:w-2", boss.count > 0 ? "bg-[color:var(--metric)]" : "h-px bg-white/20")}
+                  style={boss.count > 0 ? { height: `${Math.max(12, Math.min(100, score))}%`, opacity: score >= 90 ? 0.9 : 0.55 } : undefined}
+                />
+              )
+            })}
+          </span>
+          <span className="hidden whitespace-nowrap lg:inline">{bosses.length} bosses{missed ? ` · ${missed} missed` : ""}</span>
+          <ChevronRight className="size-3.5" />
+        </button>
+      </DialogTrigger>
+      <DialogContent className="max-h-[85vh] w-[calc(100vw-2rem)] gap-0 overflow-hidden p-0 sm:max-w-xl" style={{ "--metric": theme.accent } as CSSProperties}>
+        <DialogHeader className="border-b px-5 py-4 pr-12 text-left">
+          <DialogTitle className="flex items-baseline gap-2">
+            <span style={{ color: CLASS_CSS_VAR[entry.cls] }}>{entry.name}</span>
+            <span className="font-mono text-[color:var(--metric)] tabular-nums">{theme.format(entry.score)}</span>
+          </DialogTitle>
+          <DialogDescription className="text-xs">
+            Mastery is the mean of all {bosses.length} bosses; a boss without a kill counts as 0. Each part is your DPS/HPS against the boss benchmark, shown with the raw number behind it.
+          </DialogDescription>
+        </DialogHeader>
+        <ul className="styled-scrollbar grid gap-3 overflow-y-auto px-5 py-4">
+          {bosses.map((boss) => {
+            const miss = boss.count <= 0
+            const parts = [
+              { label: "Peak", score: boss.peak, raw: boss.rawPeak },
+              { label: "Form", score: boss.form, raw: boss.rawForm },
+              { label: "Floor", score: boss.floor, raw: boss.rawFloor },
+            ]
+            return (
+              <li key={boss.encounter_name} className={cn("flex items-start gap-3", miss && "text-muted-foreground/60")}>
+                <BossPortrait boss={boss.encounter_name} size="sm" className={cn("shrink-0", miss && "opacity-50")} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="truncate">{boss.encounter_name}</span>
+                    <span className="font-mono text-xs tabular-nums">{miss ? "no kill" : theme.format(bossMastery(boss))}</span>
+                  </div>
+                  {!miss && (
+                    <div className="mt-1 grid grid-cols-3 gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
+                      {parts.map((part) => (
+                        <div key={part.label} className="rounded border border-white/5 bg-black/20 px-2 py-1">
+                          <div className="flex items-baseline justify-between gap-1">
+                            <span className="font-sans">{part.label}</span>
+                            <span className="text-foreground">{part.score.toFixed(1)}</span>
+                          </div>
+                          <div className="text-right">
+                            {part.raw ? `${Math.round(part.raw).toLocaleString()}/s` : part.label === "Peak" ? "—" : `${boss.count}/3 kills`}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 /** A phone's one-line Mastery breakdown under the score: Peak/Form/Floor in fixed slots, then kill coverage. */
 function MasteryPhoneLine({ entry, live }: { entry: RatingEntry; live: boolean }) {
   let values: (number | undefined)[]
@@ -578,6 +669,8 @@ export function PublishedMasteryHeaders() {
 export function PublishedMasteryCells({ entry }: { entry: RatingEntry }) {
   const parts = entry.publishedMastery
   const cells = [parts?.peak, parts?.form, parts?.floor]
+  // Peak's raw is the kill's (or duration-weighted across bosses); Form/Floor's only exist for one boss.
+  const raws = [entry.raw, parts?.rawForm, parts?.rawFloor]
   const counts = entry.bossCounts
   const progress = counts?.length ? counts.reduce((sum, boss) => sum + Math.min(boss.count, 3), 0) / (3 * counts.length) : 0
   const missing = counts?.filter((boss) => boss.count < 3) ?? []
@@ -585,7 +678,10 @@ export function PublishedMasteryCells({ entry }: { entry: RatingEntry }) {
    ? `Missing eligible kills: ${missing.map((boss) => `${boss.encounter_name}: ${3 - boss.count} more (${boss.count}/3)`).join("; ")}`
    : "Complete: at least three eligible kills for every selected boss"
  const explanation = "Counts apply to this row's cohort and DPS/HPS metric. This is coverage progress, not your Mastery score."
-  return <>{cells.map((value, i) => <td key={i} className="hidden px-3 py-2 text-right font-mono text-muted-foreground tabular-nums sm:table-cell">{value === undefined ? "—" : value.toFixed(1)}</td>)}
+  return <>{cells.map((value, i) => <td key={i} className="hidden px-3 py-2 text-right font-mono text-muted-foreground tabular-nums sm:table-cell">
+      {value === undefined ? "—" : value.toFixed(1)}
+      {raws[i] ? <RawTag raw={raws[i]} className="mt-0.5 block text-muted-foreground/70" /> : null}
+    </td>)}
     <td className="hidden px-3 py-2 text-right font-mono text-muted-foreground tabular-nums sm:table-cell"><HintTooltip>
       <TooltipTrigger asChild><span tabIndex={0} className="cursor-help underline decoration-dotted underline-offset-4" aria-label={`Progress toward three kills per selected boss: ${description}. ${explanation}`}>{counts ? `${Math.round(progress * 100)}%` : "—"}</span></TooltipTrigger>
       <TooltipContent side="top" sideOffset={6} className="max-w-sm space-y-2 p-3 text-left">

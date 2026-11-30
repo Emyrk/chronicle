@@ -121,7 +121,14 @@ export function v2PlayerEntry(
     raw: combinedRaw(row.bosses),
     rawMetric: params.get("metric") === "hps" ? "HPS" : "DPS",
     durationMs: row.bosses?.length === 1 ? row.bosses[0].duration_ms ?? undefined : undefined,
-    publishedMastery: metric !== "renown" ? { peak: row.peak, form: row.form, floor: row.floor } : undefined,
+    publishedMastery: metric !== "renown" ? {
+      peak: row.peak,
+      form: row.form,
+      floor: row.floor,
+      // Raw Form/Floor only mean something for one boss; across bosses they mix benchmarks.
+      rawForm: row.bosses?.length === 1 ? row.bosses[0].raw_form ?? undefined : undefined,
+      rawFloor: row.bosses?.length === 1 ? row.bosses[0].raw_floor ?? undefined : undefined,
+    } : undefined,
     bossCounts: row.bosses?.map((boss) => ({ encounter_name: boss.encounter_name, count: boss.observation_count })),
   };
 }
@@ -203,6 +210,17 @@ export function createV2Pager(context: V2RatingContext) {
           ms: boss.duration_ms ?? undefined,
           date: boss.killed_at ? killDate(boss.killed_at) : undefined,
           log: boss.peak_log || undefined,
+        })),
+        masteryComponents: row.bosses?.map((boss) => ({
+          encounter_name: boss.encounter_name,
+          peak: boss.peak,
+          // Servers older than these fields omit them.
+          form: boss.form ?? 0,
+          floor: boss.floor ?? 0,
+          count: boss.observation_count,
+          rawPeak: boss.raw_peak ?? undefined,
+          rawForm: boss.raw_form ?? undefined,
+          rawFloor: boss.raw_floor ?? undefined,
         })),
         peakRun: v2PeakRun(row),
         entry: v2PlayerEntry(row, params, metric),
