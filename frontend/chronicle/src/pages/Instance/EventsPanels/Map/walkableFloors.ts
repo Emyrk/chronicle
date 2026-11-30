@@ -6,8 +6,9 @@
  * stepped about a yard at a time, every walkable surface under each step is a
  * candidate, and one candidate per step is chosen by least total cost
  * (Viterbi): climbing more than CLIMB_LIMIT_YARDS in a step is impossible,
- * dropping costs a little, staying level is free. A fresh start (the first
- * sample, a long gap, a teleport) takes the candidate nearest a reference
+ * dropping costs a little, staying level is free. Drops cannot bypass a
+ * surface reachable within the climb limit to cut through stairs. A fresh
+ * start (the first sample, a long gap, a teleport) takes the candidate nearest a reference
  * height: an optional reviewed encounter reference, otherwise the median of
  * the highest floors under every unit's samples. A reference is a seed, not
  * a fixed height; ramps, stairs and downward drops retain their usual costs.
@@ -206,11 +207,17 @@ function chooseFloors(path: UnitPath, reference: number | undefined, scale: numb
     const before = path.candidates[i - 1]!;
     const from = offset[i - 1]!;
     const at = offset[i]!;
+    // A drop must land on the first reachable surface, not pass through
+    // stair treads to a cheaper, flatter layer below. Include a walkable
+    // step up: real treads can rise slightly along an interpolated path.
+    // Candidates are highest first; roofs beyond the climb limit stay out.
+    const landing = Array.from(before, (height) => floors.find((floor) => floor <= height + CLIMB_LIMIT_YARDS * scale));
     let reachable = false;
     for (let k = 0; k < floors.length; k++) {
       let best = Number.POSITIVE_INFINITY;
       let bestFrom = 0;
       for (let j = 0; j < before.length; j++) {
+        if (floors[k]! < before[j]! && landing[j] !== undefined && floors[k]! < landing[j]!) continue;
         const total = cost[from + j]! + stepCost(before[j]!, floors[k]!, scale);
         if (total < best) {
           best = total;
