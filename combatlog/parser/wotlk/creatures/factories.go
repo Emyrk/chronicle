@@ -64,6 +64,7 @@ func NewCharacterFactories(flavor database.WoWFlavor) []characters.CharacterFact
 
 			// Obsidian Sanctum
 			NewSarthrion,
+			NewObsidianSanctumAcolyte,
 
 			// Eye of Eternity
 			NewMalygos,
