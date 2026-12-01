@@ -5,12 +5,14 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/participants"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
@@ -393,6 +395,54 @@ func TestAlgalonOtherCastsDoNotPreventSurrender(t *testing.T) {
 			boss, ok := all.Get(algalon)
 			require.True(t, ok)
 			require.Equal(t, period.EndStateSlain, boss.LastEndState())
+		})
+	}
+}
+
+func TestAlgalonDivineInterventionWipeWithoutAscend(t *testing.T) {
+	t.Parallel()
+	for _, protected := range []bool{false, true} {
+		t.Run(fmt.Sprintf("DI=%t", protected), func(t *testing.T) {
+			t.Parallel()
+			all := newAlgalonTestCharacters()
+			tracker := participants.New()
+			all.SetNoKnownParticipantsAliveProvider(tracker.NoKnownParticipantsAlive)
+			fightID := uuid.New()
+			algalon := creatureGUID(algalonEntry)
+			paladin, recipient := guid.GUID(1), guid.GUID(2)
+			at := time.Date(2026, time.November, 19, 2, 3, 0, 0, time.UTC)
+			pull := testDamage(at, recipient, algalon)
+			_, err := all.Process(pull)
+			require.NoError(t, err)
+			tracker.FightStarted(fightID, pull)
+			process := func(m messages.Message) {
+				t.Helper()
+				_, err := all.Process(m)
+				require.NoError(t, err)
+				require.NoError(t, tracker.ProcessMessage(true, fightID, m))
+			}
+			process(testDamage(at.Add(time.Second), paladin, algalon))
+			process(&messages.Slain{MessageBase: messages.Base(at.Add(2 * time.Second)), Victim: paladin})
+			if protected {
+				process(&messages.Aura{
+					MessageBase: messages.Base(at.Add(2*time.Second + time.Millisecond)),
+					Target:      recipient, Source: &paladin, SpellID: 19753, State: types.AuraStateAdded,
+				})
+			}
+			// No Ascend message is sent. Lingering damage and cleanup must be
+			// rejected solely because the last living player is DI-protected.
+			lastDamage := at.Add(3 * time.Second)
+			process(testDamage(lastDamage, paladin, algalon))
+			for i := range algalonAuraCleanupThreshold {
+				process(&messages.Aura{
+					MessageBase: messages.Base(lastDamage.Add(time.Millisecond)), Target: algalon,
+					SpellName: fmt.Sprintf("Cleanup %d", i), State: types.AuraStateRemoved,
+				})
+			}
+			boss, ok := all.Get(algalon)
+			require.True(t, ok)
+			require.Equal(t, !protected, boss.LastEndState() == period.EndStateSlain)
+			require.Equal(t, protected, boss.IsActive())
 		})
 	}
 }
