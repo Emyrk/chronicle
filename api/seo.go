@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
+	"github.com/Emyrk/chronicle/api/httpmw"
 	"github.com/Emyrk/chronicle/api/httpapi"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/frontend"
@@ -46,6 +47,8 @@ var indexablePrefixes = []string{
 
 var noIndexPrefixes = []string{
 	"/admin", "/account", "/settings", "/debug", "/upload", "/servers", "/login", "/apply",
+	// Embed pages only exist to be framed by the landing site.
+	"/embed",
 	// /modules/id/:projectId serves any project by ID, published or not.
 	// Published modules are indexed at /modules/:author/:slug.
 	"/modules/new", "/modules/id",
@@ -61,6 +64,11 @@ func (api *API) brandingResolver(r *http.Request) *frontend.HTMLBranding {
 	resolved := &frontend.HTMLBranding{
 		CanonicalURL: canonical.URL(r),
 		GA4ID:        api.Opts.GA4ID,
+	}
+	// Embed pages load inside the landing site on every visit; counting them
+	// would inflate the tenant's page views.
+	if httpmw.IsEmbedPath(r.URL.Path) {
+		resolved.GA4ID = ""
 	}
 	t := servicetenant.TenantFromContext(r.Context())
 

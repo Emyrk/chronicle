@@ -11,6 +11,7 @@ import { useSiteConfig } from "./api/siteConfigQuery"
 const Login = lazy(() => import("./pages/Login/Login").then(({ Login }) => ({ default: Login })))
 const Contact = lazy(() => import("./pages/Contact").then(({ Contact }) => ({ default: Contact })))
 const BecomeSupporter = lazy(() => import("./pages/BecomeSupporter").then(({ BecomeSupporter }) => ({ default: BecomeSupporter })))
+const EmbedReplayPage = lazy(() => import("./pages/Embed/EmbedReplayPage").then(({ EmbedReplayPage }) => ({ default: EmbedReplayPage })))
 const Privacy = lazy(() => import("./pages/Privacy").then(({ Privacy }) => ({ default: Privacy })))
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy").then(({ RefundPolicy }) => ({ default: RefundPolicy })))
 const Disclaimer = lazy(() => import("./pages/Disclaimer").then(({ Disclaimer }) => ({ default: Disclaimer })))
@@ -207,6 +208,8 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <Route path="/youtube-sync" element={<LegacyYouTubeSyncRedirect />} />
       <Route path="/youtube-sync-v2" element={<LegacyYouTubeSyncRedirect />} />
       <Route path="/youtube-sync-v3" element={<YouTubeSyncV3Page />} />
+      {/* The 3D replay framed behind chronicleclassic.com's hero; no site chrome or ads. */}
+      <Route path="/embed/replay" element={<EmbedReplayPage />} />
       {/* Pop-out window opened from a chat's Prompt inspector; no site chrome. */}
       <Route path="/debug/assistant" element={<AssistantDebugPage />} />
       <Route element={<Layout />}>

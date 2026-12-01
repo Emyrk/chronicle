@@ -496,3 +496,40 @@ func TestLandingFeaturedRespectsTenant(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, []uuid.UUID{ours}, get(), "another tenant's pin is skipped")
 }
+
+func TestLandingRun(t *testing.T) {
+	t.Parallel()
+
+	store, _ := dbtestutil.NewDB(t)
+	ctx := testutil.Context(t, testutil.WaitLong)
+
+	start := time.Date(2026, 10, 20, 20, 0, 0, 0, time.UTC)
+	instanceID := seedLandingInstance(t, store, start, start.Add(30*time.Minute), nil, 0)
+
+	handlerAPI := &API{AppContext: ctx, Opts: &Options{Zed: authz.NewDatabaseOnly(testutil.Logger(t), store), Logger: testutil.Logger(t)}}
+	router := chi.NewRouter()
+	router.Get("/landing/run/{instance_id}", handlerAPI.LandingRun)
+	get := func(id string) *httptest.ResponseRecorder {
+		t.Helper()
+		res := httptest.NewRecorder()
+		router.ServeHTTP(res, httptest.NewRequest(http.MethodGet, "/landing/run/"+id, nil))
+		return res
+	}
+
+	res := get(instanceID.String())
+	require.Equal(t, http.StatusOK, res.Code, res.Body.String())
+	var run chroniclesdk.LandingFeaturedRun
+	require.NoError(t, json.Unmarshal(res.Body.Bytes(), &run))
+	require.Equal(t, instanceID, run.InstanceID)
+	require.Equal(t, "Ruins of Lordaeron", run.InstanceName)
+	require.Len(t, run.Bosses, 1)
+	require.Equal(t, "public, max-age=300", res.Header().Get("Cache-Control"))
+
+	// Served from the cache: the same run again.
+	again := get(instanceID.String())
+	require.Equal(t, http.StatusOK, again.Code)
+	require.JSONEq(t, res.Body.String(), again.Body.String())
+
+	require.Equal(t, http.StatusNotFound, get(uuid.NewString()).Code)
+	require.Equal(t, http.StatusBadRequest, get("not-a-uuid").Code)
+}

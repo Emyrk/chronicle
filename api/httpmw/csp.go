@@ -8,6 +8,7 @@ import (
 // ContentSecurityPolicy sets the Content-Security-Policy header on all responses.
 // Ad-enabled site responses permit HTTPS advertising resources because NitroPay
 // can select demand partners dynamically. Other responses retain the strict policy.
+// Embed pages never load ads, and only Chronicle's landing site may frame them.
 func ContentSecurityPolicy(adsEnabled func(*http.Request) bool, additionalConnectSources ...string) func(next http.Handler) http.Handler {
 	connectSources := ""
 	for _, source := range additionalConnectSources {
@@ -23,7 +24,12 @@ func ContentSecurityPolicy(adsEnabled func(*http.Request) bool, additionalConnec
 			styleAdSources := ""
 			fontAdSources := ""
 			mediaSources := "media-src 'self'"
-			if adsEnabled != nil && adsEnabled(r) {
+			embed := IsEmbedPath(r.URL.Path)
+			frameAncestors := "frame-ancestors 'none'"
+			if embed {
+				frameAncestors = "frame-ancestors " + embedFrameAncestors
+			}
+			if !embed && adsEnabled != nil && adsEnabled(r) {
 				// NitroPay and its demand partners use resource hints whose requests
 				// fall back to default-src instead of the type-specific directives.
 				defaultSources += " https:"
@@ -47,7 +53,7 @@ func ContentSecurityPolicy(adsEnabled func(*http.Request) bool, additionalConnec
 				"connect-src 'self' blob: http://127.0.0.1:17643 https://raw.githubusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://icons.chronicleclassic.com https://models.chronicleclassic.com" + connectSources + httpsSource,
 				"worker-src 'self' blob:",
 				"frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com" + httpsSource,
-				"frame-ancestors 'none'",
+				frameAncestors,
 			}, "; ")
 
 			w.Header().Set("Content-Security-Policy", policy)
