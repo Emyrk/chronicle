@@ -960,6 +960,12 @@ func ShadowfangKeepHostiles(fl database.WoWFlavor) *identifier.Identifier {
 		})
 	}
 
+	if fl.Has(database.FlavorLunatic) {
+		LoadBosses(hostile, map[uint32]string{
+			912300: "Lord Mayor Morrison",
+		})
+	}
+
 	return identifier.NewIdentifier(hostile)
 }
 
