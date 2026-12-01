@@ -441,6 +441,22 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 		jobResult = "failure"
 		return err
 	}
+	// Keep corrupt recordings viewable, but invalidate before any ranking or
+	// instance publication. Reuse the admin path so reparses also remove old
+	// ranking memberships. Preserve an existing manual invalidation reason.
+	if parsed.duplicatedEvents {
+		rankableLog = false
+		if !invalidLog {
+			const reason = "Combat log contains systematically duplicated damage and cast events"
+			if err := w.parent.InvalidateWoWLogGroup(ctx, job.Args.LogID, reason); err != nil {
+				jobResult = "failure"
+				return fmt.Errorf("invalidate duplicated combat log: %w", err)
+			}
+			lg.InvalidatedAt = pgtype.Timestamptz{Time: time.Now(), Valid: true}
+			lg.InvalidReason = reason
+		}
+	}
+
 	report.CPUProfileAvailable = profileCaptured
 
 	// Scouting includes players outside every encounter and possibly outside

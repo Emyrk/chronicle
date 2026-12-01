@@ -25,6 +25,8 @@ type Parser struct {
 	wowDB   gamedb.GameDB
 	scanner *bufio.Scanner
 
+	duplicates duplicateEvents
+
 	lastDate    time.Time
 	synthetics  *synthetic.Synthetic
 	itemFetcher gamedb.GearResolver
@@ -128,6 +130,8 @@ func (p *Parser) advance(ctx context.Context) (_ []messages.Message, final error
 			final = m.Error()
 		}
 	}()
+
+	p.duplicates.observe(event, next)
 
 	if event == "HEADER" {
 		ts = p.lastDate

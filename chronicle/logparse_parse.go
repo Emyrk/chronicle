@@ -72,6 +72,7 @@ type parseResult struct {
 	creaturesState    *creatures.Creatures
 	consumers         *consumers.Consumers
 	logCapabilities   []string
+	duplicatedEvents  bool
 	report            parseTimingReport
 }
 
@@ -182,6 +183,7 @@ func (w *WorkerLogParse) parseCombatLog(
 	var totalLines int64
 
 	var consumeErr error
+	var duplicatedEvents bool
 	switch logFormat {
 	case database.LogFormat112aCcAddon:
 		loadStart := time.Now()
@@ -200,6 +202,7 @@ func (w *WorkerLogParse) parseCombatLog(
 		if consumeErr != nil && !errors.Is(consumeErr, io.EOF) {
 			return nil, fmt.Errorf("consume v2 log: %w", consumeErr)
 		}
+		duplicatedEvents = p.HasDuplicatedEvents()
 
 		if p.SawRaidGroup() {
 			logCapabilities = append(logCapabilities, "raidgroup")
@@ -413,6 +416,7 @@ func (w *WorkerLogParse) parseCombatLog(
 		creaturesState:    creaturesState,
 		consumers:         c,
 		logCapabilities:   logCapabilities,
+		duplicatedEvents:  duplicatedEvents,
 		report:            timing,
 	}, nil
 }
