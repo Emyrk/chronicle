@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { ServerGrid } from "./components/ServerGrid";
-import { FeaturedRaid } from "./components/FeaturedRaid";
 import { Hero } from "./components/Hero";
 import { HomeAbout } from "./components/HomeAbout";
 import { AboutPage } from "./components/AboutPage";
@@ -43,7 +42,6 @@ function HomePage({ initialServers, featuredRaid: prerenderedRaid }: Pick<AppPro
   return (
     <>
       <Hero raid={featuredRaid} />
-      {featuredRaid && <FeaturedRaid raid={featuredRaid} />}
       <ServerGrid servers={servers} loading={loading} />
       <HomeAbout />
     </>
