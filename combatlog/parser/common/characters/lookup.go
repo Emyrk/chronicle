@@ -91,7 +91,7 @@ func (c *Characters) SetNoKnownParticipantsAliveProvider(provider func() bool) {
 }
 
 // NoKnownParticipantsAlive reports whether no observed player can keep fighting,
-// including living players protected by Divine Intervention.
+// including living players protected by Divine Intervention or using Feign Death.
 func (c *Characters) NoKnownParticipantsAlive() bool {
 	return c.noKnownParticipantsAlive != nil && c.noKnownParticipantsAlive()
 }

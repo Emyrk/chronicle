@@ -154,3 +154,66 @@ func TestDivineInterventionCountsAsUnavailableNotDead(t *testing.T) {
 		})
 	}
 }
+
+func TestFeignDeathCountsAsUnavailableUntilParticipationResumes(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name string
+		cast messages.SpellGo
+	}{
+		{name: "native cast", cast: messages.SpellGo{SpellID: 5384}},
+		{name: "inferred cast", cast: messages.SpellGo{SpellData: &chrondbc.Spell{ID: 28728}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			tracker := New()
+			fightID := uuid.New()
+			hunter, boss := guid.GUID(1), guid.GUID(0xF130008067000001)
+			at := time.Date(2026, time.November, 19, 3, 33, 53, 0, time.UTC)
+			cast := tc.cast
+			cast.MessageBase = messages.Base(at, messages.WithSynthetic())
+			cast.Caster = hunter
+			tracker.FightStarted(fightID, &cast)
+			require.True(t, tracker.NoKnownParticipantsAlive())
+			require.NotContains(t, tracker.dead, hunter)
+
+			// A periodic tick or synthetic metadata is not evidence of standing up.
+			require.NoError(t, tracker.ProcessMessage(true, fightID, &messages.Damage{
+				MessageBase: messages.Base(at.Add(time.Second)), Caster: &hunter, Target: boss,
+				Amount: 1, HitType: types.HitTypePeriodic,
+			}))
+			require.NoError(t, tracker.ProcessMessage(true, fightID, &messages.Combatant{
+				MessageBase: messages.Base(at.Add(2 * time.Second)),
+			}))
+			require.True(t, tracker.NoKnownParticipantsAlive())
+			require.NoError(t, tracker.ProcessMessage(true, fightID, &messages.Damage{
+				MessageBase: messages.Base(at.Add(3 * time.Second)), Caster: &hunter, Target: boss,
+				Amount: 1, HitType: types.HitTypeHit,
+			}))
+			require.False(t, tracker.NoKnownParticipantsAlive())
+
+			for _, resume := range []messages.Message{
+				&messages.SpellStart{MessageBase: messages.Base(at), Caster: hunter, SpellID: 75},
+				&messages.SpellGo{MessageBase: messages.Base(at), Caster: hunter, SpellID: 75},
+				&messages.Aura{MessageBase: messages.Base(at), Target: hunter, SpellID: 5384, State: types.AuraStateRemoved},
+				&messages.Resurrection{MessageBase: messages.Base(at), Target: hunter},
+			} {
+				require.NoError(t, tracker.ProcessMessage(true, fightID, &cast))
+				require.True(t, tracker.NoKnownParticipantsAlive())
+				require.NoError(t, tracker.ProcessMessage(true, fightID, resume))
+				require.False(t, tracker.NoKnownParticipantsAlive(), "%T restores participation", resume)
+			}
+
+			require.NoError(t, tracker.ProcessMessage(true, fightID, &messages.Aura{
+				MessageBase: messages.Base(at), Target: hunter, SpellID: 5384, State: types.AuraStateAdded,
+			}))
+			require.True(t, tracker.NoKnownParticipantsAlive())
+			tracker.FightEnded(fightID, messages.TimedOut(at.Add(time.Minute)))
+			tracker.FightStarted(uuid.New(), &messages.Damage{
+				MessageBase: messages.Base(at.Add(2 * time.Minute)), Caster: &hunter, Target: boss,
+				Amount: 1, HitType: types.HitTypePeriodic,
+			})
+			require.False(t, tracker.NoKnownParticipantsAlive(), "Feign Death must not leak between fights")
+		})
+	}
+}

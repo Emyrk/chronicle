@@ -28,7 +28,7 @@ type AuraCleanupDefeatConfig struct {
 	BurstWindow   time.Duration
 	DamageWindow  time.Duration
 	// NoKnownParticipantsAlive rejects cleanup when no known participant can keep
-	// fighting, including survivors protected by Divine Intervention.
+	// fighting, including survivors protected by Divine Intervention or using Feign Death.
 	NoKnownParticipantsAlive func() bool
 }
 
