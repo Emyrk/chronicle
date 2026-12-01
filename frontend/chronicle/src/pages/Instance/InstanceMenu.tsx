@@ -8,6 +8,7 @@ import {
   useAdminClearInstanceInvalidation,
   useAdminInvalidateEncounter,
   useAdminInvalidateInstance,
+  useAdminInvalidateLogs,
 } from "@/api/queries";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,14 +91,15 @@ export function InstanceMenu({
 }: InstanceMenuProps) {
   const [showInvalidateConfirm, setShowInvalidateConfirm] = useState(false);
   const [showMarkValidConfirm, setShowMarkValidConfirm] = useState(false);
-  const [invalidationTarget, setInvalidationTarget] = useState<"instance" | "encounter">("instance");
+  const [invalidationTarget, setInvalidationTarget] = useState<"instance" | "encounter" | "group">("instance");
   const [invalidReason, setInvalidReason] = useState("");
   const [isDownloadingLog, setIsDownloadingLog] = useState(false);
+  const invalidateLogs = useAdminInvalidateLogs();
   const invalidateInstance = useAdminInvalidateInstance();
   const invalidateEncounter = useAdminInvalidateEncounter();
   const clearInstanceInvalidation = useAdminClearInstanceInvalidation();
   const clearEncounterInvalidation = useAdminClearEncounterInvalidation();
-  const invalidationPending = invalidateInstance.isPending || invalidateEncounter.isPending;
+  const invalidationPending = invalidateLogs.isPending || invalidateInstance.isPending || invalidateEncounter.isPending;
   const clearInvalidationPending = clearInstanceInvalidation.isPending || clearEncounterInvalidation.isPending;
   const handleCopyInstanceId = async () => {
     try {
@@ -157,7 +159,12 @@ export function InstanceMenu({
     if (!logGroupId || !reason) return;
 
     try {
-      if (invalidationTarget === "encounter" && selectedEncounter) {
+      if (invalidationTarget === "group") {
+        const result = await invalidateLogs.mutateAsync({ logIds: [logGroupId], instanceIds: [instanceId], reason });
+        if (result.failed.length > 0 || result.invalidated !== 1) {
+          throw new Error(result.failed[0]?.detail || "The log group could not be invalidated.");
+        }
+      } else if (invalidationTarget === "encounter" && selectedEncounter) {
         await invalidateEncounter.mutateAsync({
           logGroupId,
           instanceId,
@@ -167,7 +174,7 @@ export function InstanceMenu({
       } else {
         await invalidateInstance.mutateAsync({ logGroupId, instanceId, reason });
       }
-      const targetLabel = invalidationTarget === "encounter" ? "Encounter" : "Raid instance";
+      const targetLabel = invalidationTarget === "group" ? "Log group" : invalidationTarget === "encounter" ? "Encounter" : "Raid instance";
       toast.success(`${targetLabel} invalidated`, {
         description: "It remains visible, but no longer contributes affected parses or rankings.",
       });
@@ -205,7 +212,8 @@ export function InstanceMenu({
     }
   };
 
-  const targetKind = invalidationTarget === "encounter" ? "encounter" : "raid instance";
+  const targetKind = invalidationTarget === "group" ? "log group" : invalidationTarget === "encounter" ? "encounter" : "raid instance";
+  const targetId = invalidationTarget === "group" ? logGroupId : invalidationTarget === "encounter" ? selectedEncounter?.id : instanceId;
   const targetName = invalidationTarget === "encounter" && selectedEncounter
     ? selectedEncounter.name
     : instanceName;
@@ -324,6 +332,19 @@ export function InstanceMenu({
           </DropdownMenuItem>
         )}
 
+        {canInvalidateLogs && logGroupId && (
+          <DropdownMenuItem
+            onSelect={() => {
+              setInvalidationTarget("group");
+              setShowInvalidateConfirm(true);
+            }}
+            className="text-destructive focus:text-destructive"
+          >
+            <Ban className="h-4 w-4 mr-2" />
+            Invalidate Log Group
+          </DropdownMenuItem>
+        )}
+
         {canInvalidateLogs && logGroupId && !invalidated && (
           <DropdownMenuItem
             onSelect={() => {
@@ -418,12 +439,14 @@ export function InstanceMenu({
             Affected parses and rankings will be removed.
           </p>
           <DialogDescription>
-            The {targetKind} will remain visible. A later reparse recreates it without this manual invalidation marker.
+            {invalidationTarget === "group"
+              ? "Every raid instance in this upload will be excluded from parses and rankings. The log group remains visible and stays invalid across reparses until an admin marks it valid."
+              : <>The {targetKind} will remain visible. A later reparse recreates it without this manual invalidation marker.</>}
           </DialogDescription>
           <div className="rounded-md bg-muted px-3 py-2 text-sm">
             <span className="font-medium">{targetName}</span>
             <span className="ml-2 text-xs text-muted-foreground">
-              {invalidationTarget === "encounter" ? selectedEncounter?.id : instanceId}
+              {targetId}
             </span>
           </div>
           <div className="space-y-2">
@@ -476,7 +499,7 @@ export function InstanceMenu({
           <div className="rounded-md bg-muted px-3 py-2 text-sm">
             <span className="font-medium">{targetName}</span>
             <span className="ml-2 text-xs text-muted-foreground">
-              {invalidationTarget === "encounter" ? selectedEncounter?.id : instanceId}
+              {targetId}
             </span>
           </div>
           <p className="text-sm text-muted-foreground">
