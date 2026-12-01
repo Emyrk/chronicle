@@ -12,7 +12,7 @@ export function Hero() {
     <section className="relative flex flex-col overflow-hidden border-b border-border bg-card lg:block lg:h-[680px]">
       <iframe
         src={raid.embedUrl}
-        title={`3D replay of a ${raid.instanceName} raid on ${raid.serverName}`}
+        title={`3D replay of a ${raid.instanceName} run on ${raid.serverName}`}
         sandbox="allow-scripts allow-same-origin allow-popups"
         className="order-2 block h-[440px] w-full border-0 border-t border-border lg:absolute lg:inset-0 lg:order-none lg:h-full lg:border-t-0"
       />
@@ -33,7 +33,7 @@ export function Hero() {
             Upload your raid's combat log and replay every pull: who did the damage, who kept the
             raid alive, and what happened in the seconds before each death.
             {" "}
-            The replay here is a real {raid.instanceName} raid from {raid.serverName}, rebuilt from its log.
+            The replay here is a real {raid.instanceName} run from {raid.serverName}, rebuilt from its log.
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <a
@@ -46,7 +46,7 @@ export function Hero() {
               href={raid.reportUrl}
               className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-background/70 px-5 text-[15px] font-semibold text-foreground transition hover:border-foreground/30 lg:h-12 lg:text-base"
             >
-              Open this raid's report
+              Open this run's report
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>

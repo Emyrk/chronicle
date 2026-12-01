@@ -24,15 +24,15 @@ test("home page renders the raid replay hero, server directory, and about sectio
 
   for (const text of [
     "Replaying now",
-    "Blackwing Lair",
-    "Open this raid&#x27;s report",
+    "Replaying now · Ruins of Lordaeron · WoW Forever",
+    "Open this run&#x27;s report",
     "All supported servers",
     "What makes Chronicle different",
   ]) {
     assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
   }
-  assert.ok(html.includes('href="https://legacy.chronicleclassic.com/instances/a179a4ac-7fad-46f9-936b-b1f23b32b4f0?chr_src=main&amp;chr_pos=featured_raid_report"'), "report opens on legacy");
-  assert.ok(html.includes('src="https://octo.chronicleclassic.com/embed/replay?instance=a179a4ac-7fad-46f9-936b-b1f23b32b4f0&amp;encounter=23f8ec8d-9c5f-4081-86b1-5fede19501ff'), "hero frames the raid's 3D replay");
+  assert.ok(html.includes('href="https://legacy.chronicleclassic.com/instances/fea15eb4-3261-4738-8962-5f21d8a7da8e?chr_src=main&amp;chr_pos=featured_raid_report"'), "report opens on legacy");
+  assert.ok(html.includes('src="https://forever.chronicleclassic.com/embed/replay?instance=fea15eb4-3261-4738-8962-5f21d8a7da8e"'), "hero frames the raid's 3D replay");
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin allow-popups"'));
   assert.ok(html.includes('href="#supported-servers"'));
   assert.ok(html.includes('href="/about/"'));
