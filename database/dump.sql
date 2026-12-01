@@ -3477,6 +3477,31 @@ CREATE TABLE river_queue (
     updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
+CREATE TABLE sartharion_history_encounters (
+    encounter_id uuid NOT NULL,
+    old_name text NOT NULL,
+    variant text
+);
+
+CREATE TABLE sartharion_history_groups (
+    log_group_id uuid NOT NULL,
+    memberships_done boolean DEFAULT false NOT NULL
+);
+
+CREATE TABLE sartharion_history_instances (
+    instance_id uuid NOT NULL,
+    log_group_id uuid NOT NULL,
+    run_id uuid NOT NULL,
+    tenant_id uuid NOT NULL,
+    scores_enqueued boolean DEFAULT false NOT NULL
+);
+
+CREATE TABLE sartharion_history_state (
+    singleton boolean DEFAULT true NOT NULL,
+    summaries_enqueued boolean DEFAULT false NOT NULL,
+    CONSTRAINT sartharion_history_state_singleton_check CHECK (singleton)
+);
+
 CREATE TABLE server_applications (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     initiated_by uuid NOT NULL,
@@ -4849,6 +4874,18 @@ ALTER TABLE ONLY river_notification
 
 ALTER TABLE ONLY river_queue
     ADD CONSTRAINT river_queue_pkey PRIMARY KEY (name);
+
+ALTER TABLE ONLY sartharion_history_encounters
+    ADD CONSTRAINT sartharion_history_encounters_pkey PRIMARY KEY (encounter_id);
+
+ALTER TABLE ONLY sartharion_history_groups
+    ADD CONSTRAINT sartharion_history_groups_pkey PRIMARY KEY (log_group_id);
+
+ALTER TABLE ONLY sartharion_history_instances
+    ADD CONSTRAINT sartharion_history_instances_pkey PRIMARY KEY (instance_id);
+
+ALTER TABLE ONLY sartharion_history_state
+    ADD CONSTRAINT sartharion_history_state_pkey PRIMARY KEY (singleton);
 
 ALTER TABLE ONLY server_applications
     ADD CONSTRAINT server_applications_pkey PRIMARY KEY (id);

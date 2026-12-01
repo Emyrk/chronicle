@@ -321,6 +321,13 @@ func (s *Service) Start(ctx context.Context) error {
 	riverqueue.AddWorker(q, rank.RepairDispatchWorker)
 	rank.RepairParseScoresWorker.Queue = q
 	riverqueue.AddWorker(q, rank.RepairParseScoresWorker)
+	rank.SartharionHistoryWorker.Queue = q
+	riverqueue.AddWorker(q, rank.SartharionHistoryWorker)
+	q.AddPeriodicJob(river.NewPeriodicJob(
+		river.PeriodicInterval(24*time.Hour),
+		func() (river.JobArgs, *river.InsertOpts) { return servicerankings.ArgsRepairSartharionHistory{}, nil },
+		&river.PeriodicJobOpts{RunOnStart: true},
+	))
 	riverqueue.AddWorker(q, rank.RankingRunRefreshWorker)
 	riverqueue.AddWorker(q, rank.RankingRunRepairWorker)
 	q.AddQueue(riverqueue.QueueRankings, river.QueueConfig{MaxWorkers: int(s.rankingWorkers)})
