@@ -87,6 +87,7 @@ import {
 import { deadUnitVisualState } from "./mapDeathVisibility";
 import type { MapMarkerKind, MapSceneGround, MapUnitHealth } from "./useMapScene";
 import { publishedModelGeometryScale, publishedModelGroupScale } from "./modelSizing";
+import { standingModelBounds } from "./modelBounds";
 import { cachedModelAsset, modelAnimationState, modelAnimationTimeSeconds, selectModelAnimation, usesStaticDeathFallback, type ModelLocomotion } from "./modelAnimation";
 import { setMaterialEmissive, type MapBodyMaterial } from "./mapMaterials";
 
@@ -873,7 +874,7 @@ function loadAnimatedGameModel(url: string): Promise<AnimatedGameModelTemplate> 
     gltfLoader().then((loader) => loader.loadAsync(url)).then((gltf) => ({
       scene: gltf.scene,
       clips: gltf.animations,
-      box: new THREE.Box3().setFromObject(gltf.scene),
+      box: standingModelBounds(gltf.scene, gltf.animations),
     })),
   );
 }
