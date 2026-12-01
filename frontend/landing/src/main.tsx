@@ -3,15 +3,12 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { App, type AppProps } from "./App";
 import "./index.css";
 
-function readPrerenderState(): Pick<AppProps, "initialServers" | "copyrightYear" | "featuredRaid"> {
+function readPrerenderState(): Pick<AppProps, "initialServers" | "copyrightYear"> {
   const element = document.getElementById("chronicle-prerender-state");
   if (!element?.textContent) return {};
 
   try {
-    return JSON.parse(element.textContent) as Pick<
-      AppProps,
-      "initialServers" | "copyrightYear" | "featuredRaid"
-    >;
+    return JSON.parse(element.textContent) as Pick<AppProps, "initialServers" | "copyrightYear">;
   } catch {
     return {};
   }

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ServerGrid } from "./components/ServerGrid";
 import { Hero } from "./components/Hero";
 import { HomeAbout } from "./components/HomeAbout";
@@ -13,42 +12,26 @@ import { WarcraftLogsComparisonPage } from "./components/WarcraftLogsComparisonP
 import { SupportRibbon } from "./components/SupportRibbon";
 import { useDiscovery } from "./hooks/useDiscovery";
 import { SERVERS, DISCOVERY_URLS } from "./data/servers";
-import { fetchFeaturedRaid, type FeaturedRaid as FeaturedRaidData } from "./data/featuredRaid";
 import type { ServerEntry } from "./types";
 
 export interface AppProps {
   pathname: string;
   initialServers?: ServerEntry[];
   copyrightYear?: number;
-  featuredRaid?: FeaturedRaidData | null;
 }
 
-function HomePage({ initialServers, featuredRaid: prerenderedRaid }: Pick<AppProps, "initialServers" | "featuredRaid">) {
+function HomePage({ initialServers }: Pick<AppProps, "initialServers">) {
   const { servers, loading } = useDiscovery(SERVERS, DISCOVERY_URLS, initialServers);
-  const [featuredRaid, setFeaturedRaid] = useState(prerenderedRaid);
-
-  // The production build embeds the raid; without it (e.g. `pnpm dev`), fetch it in the browser.
-  useEffect(() => {
-    if (prerenderedRaid !== undefined) return;
-    let cancelled = false;
-    fetchFeaturedRaid().then((raid) => {
-      if (!cancelled) setFeaturedRaid(raid);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [prerenderedRaid]);
-
   return (
     <>
-      <Hero raid={featuredRaid} />
+      <Hero />
       <ServerGrid servers={servers} loading={loading} />
       <HomeAbout />
     </>
   );
 }
 
-export function App({ pathname, initialServers, copyrightYear, featuredRaid }: AppProps) {
+export function App({ pathname, initialServers, copyrightYear }: AppProps) {
   pathname = pathname.replace(/\/$/, "");
   const isAboutPage = pathname.endsWith("/about");
   const isContactPage = pathname.endsWith("/contact");
@@ -59,7 +42,7 @@ export function App({ pathname, initialServers, copyrightYear, featuredRaid }: A
   const isWarcraftLogsPage = pathname.endsWith("/warcraft-logs");
   const isStandalonePage = isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
 
-  let page = <HomePage initialServers={initialServers} featuredRaid={featuredRaid} />;
+  let page = <HomePage initialServers={initialServers} />;
   if (isAboutPage) {
     page = <AboutPage />;
   } else if (isContactPage) {

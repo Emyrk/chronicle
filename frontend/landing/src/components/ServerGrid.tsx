@@ -128,7 +128,7 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
   }, [servers, query]);
 
   return (
-    <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 sm:px-6 lg:px-8">
+    <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 pt-12 sm:px-6 lg:px-8">
       <div className="relative mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-wow text-2xl font-bold text-foreground">All supported servers</h2>
