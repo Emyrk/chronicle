@@ -59,12 +59,13 @@ leaderboard v2.
   dataset-plus-tenant flavor union. More specific means strict set superset, not
   cardinality. Reject conflicting incomparable matches.
 - Model instances, difficulty/raid-size instance variants, flat bosses, named
-  ordered encounter sets, and explicit memberships. No logical boss parent or
-  boss-variant entity. Sartharion 0D/1D/2D/3D are distinct exact bosses.
+  ordered encounter sets, and explicit memberships. Sartharion is one boss with
+  `drakes_0` through `drakes_3` exact encounter-variant cohorts.
 - Boss/instance/set/member overrides can explicitly exclude; absence inherits.
   Disabled bosses leave effective sets, denominators, and Renown, but parsed
-  history is unchanged. Sets select exact bosses, default Sartharion 0D, with no
-  best-variant substitution.
+  history is unchanged by configuration alone. Sartharion's default All set
+  selects its canonical identity; exact drake variants filter its evidence, with
+  no best-variant substitution.
 - Renown uses boss defaults and instance-variant overrides, including explicit
   zero. It is independent of set membership. Do not automatically zero Vanilla
   awards for TBC/Wrath. Use reviewed explicit seed values from historical
