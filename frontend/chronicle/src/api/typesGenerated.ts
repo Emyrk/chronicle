@@ -971,6 +971,7 @@ export interface CareerLeaderboardEntry {
     readonly player_spec: string;
     readonly player_sub_spec: string;
     readonly guild_name: string;
+    readonly guild_id?: string;
     readonly logo_url: string;
     readonly chosen_metric: string | null;
     readonly mastery: number | null;

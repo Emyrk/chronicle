@@ -14394,6 +14394,7 @@ SELECT ids.realm_id::uuid AS realm_id, ids.subject_id::text AS subject_id,
  COALESCE(p.name, ids.subject_id)::text AS player_name,
  COALESCE(p.class::text, '')::text AS player_class,
  COALESCE(g.name, '')::text AS guild_name,
+ COALESCE(g.id::text, '')::text AS guild_id,
  COALESCE((SELECT NULLIF(r.name, '') FROM wow_server_realms r WHERE r.id = ids.realm_id), 'Unknown realm')::text AS realm_name
 FROM (SELECT unnest($1::uuid[]) AS realm_id, unnest($2::text[]) AS subject_id) ids
 LEFT JOIN game_players p ON p.realm_id = ids.realm_id AND p.id = ids.subject_id
@@ -14411,6 +14412,7 @@ type ListLeaderboardCareerPlayerNamesRow struct {
 	PlayerName  string    `db:"player_name" json:"player_name"`
 	PlayerClass string    `db:"player_class" json:"player_class"`
 	GuildName   string    `db:"guild_name" json:"guild_name"`
+	GuildID     string    `db:"guild_id" json:"guild_id"`
 	RealmName   string    `db:"realm_name" json:"realm_name"`
 }
 
@@ -14430,6 +14432,7 @@ func (q *sqlQuerier) ListLeaderboardCareerPlayerNames(ctx context.Context, arg L
 			&i.PlayerName,
 			&i.PlayerClass,
 			&i.GuildName,
+			&i.GuildID,
 			&i.RealmName,
 		); err != nil {
 			return nil, err

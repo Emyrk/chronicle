@@ -106,6 +106,7 @@ type CareerLeaderboardEntry struct {
 	PlayerSpec    string   `json:"player_spec"`
 	PlayerSubSpec string   `json:"player_sub_spec"`
 	GuildName     string   `json:"guild_name"`
+	GuildID       string   `json:"guild_id,omitempty"`
 	LogoURL       string   `json:"logo_url"`
 	ChosenMetric  *string  `json:"chosen_metric"`
 	Mastery       *float64 `json:"mastery"`
