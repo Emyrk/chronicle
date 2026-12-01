@@ -621,7 +621,7 @@ func RagefireChasmHostiles(fl database.WoWFlavor) map[uint32]Identity {
 		LoadAdds(hostile, map[uint32]string{
 			912401: "Burning Blade Flamekin",
 		})
-		hostile[0xF1300DEC129942FE] = Identity{
+		hostile[912402] = Identity{
 			Affiliation: types.AffiliationUnknown,
 			Category:    unitdb.CategoryObject,
 			Name:        "Neeru's Portal",
