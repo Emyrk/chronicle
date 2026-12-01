@@ -24,7 +24,7 @@ import (
 func TestSartharionHistoryMigrationAndRepair(t *testing.T) {
 	t.Parallel()
 	ctx := servicetenant.AdminBypass(testutil.Context(t, testutil.WaitLong))
-	pool, _ := dbtestutil.NewPGXPool(t)
+	pool := newSingleConnectionPool(t)
 	store := database.New(pool)
 	exec := func(sql string, args ...any) {
 		t.Helper()
