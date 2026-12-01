@@ -7,6 +7,8 @@ import { trackedTenantUrl } from "../trackedLinks";
  */
 export const FEATURED_RAID_SOURCE = {
   tenantUrl: "https://octo.chronicleclassic.com",
+  /** Where "Open the report" links go: the main Chronicle site, which shows every listed community raid. */
+  reportSiteUrl: "https://legacy.chronicleclassic.com",
   instanceId: "a179a4ac-7fad-46f9-936b-b1f23b32b4f0",
   /** The boss kill the hero replay opens on (Ebonroc). */
   encounterId: "23f8ec8d-9c5f-4081-86b1-5fede19501ff",
@@ -135,7 +137,7 @@ export function summarizeFeaturedRaid(
  */
 export async function fetchFeaturedRaid(): Promise<FeaturedRaid | null> {
   const reportUrl = trackedTenantUrl(
-    `${FEATURED_RAID_SOURCE.tenantUrl}/instances/${FEATURED_RAID_SOURCE.instanceId}`,
+    `${FEATURED_RAID_SOURCE.reportSiteUrl}/instances/${FEATURED_RAID_SOURCE.instanceId}`,
     "featured_raid_report",
   );
   const base = `${FEATURED_RAID_SOURCE.tenantUrl}/api/external/v1/raidlogs/instances/${FEATURED_RAID_SOURCE.instanceId}`;

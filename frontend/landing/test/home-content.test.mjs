@@ -99,6 +99,21 @@ test("home page renders the featured raid, server directory, and about section",
   assert.ok(html.includes('href="/contact/"'));
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
 
+  // WoW Forever is the grid's first card even when it is the least active server.
+  const { SERVERS } = await server.ssrLoadModule("/src/data/servers.ts");
+  const busy = { ...SERVERS[0], id: "busy", name: "Busy Server", sponsored: true, uniquePlayers14d: 5000 };
+  const forever = { ...SERVERS[0], id: "forever", name: "WoW Forever", chronicleUrl: "https://forever.chronicleclassic.com", uniquePlayers14d: 1 };
+  const grid = renderToStaticMarkup(createElement(App, {
+    pathname: "/",
+    initialServers: [busy, forever],
+    copyrightYear: 2026,
+    featuredRaid: null,
+  }));
+  const directory = grid.slice(grid.indexOf('id="supported-servers"'));
+  assert.ok(directory.includes("WoW Forever") && directory.includes("Busy Server"));
+  assert.ok(directory.indexOf("WoW Forever") < directory.indexOf("Busy Server"), "WoW Forever is the first card");
+  assert.ok(!grid.includes("Now supported"), "no separate WoW Forever banner");
+
   const withoutRaid = renderToStaticMarkup(createElement(App, { pathname: "/", initialServers: [], copyrightYear: 2026 }));
   assert.ok(!withoutRaid.includes('id="featured-raid"'), "section hides when the raid is unavailable");
   assert.ok(!withoutRaid.includes("<iframe"), "no replay without the raid");
