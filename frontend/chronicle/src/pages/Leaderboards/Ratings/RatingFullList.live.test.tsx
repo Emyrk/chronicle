@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { useQuery } from "@tanstack/react-query"
 import { MemoryRouter } from "react-router-dom"
+import { careerLiveData } from "../Career/careerLiveData"
 import { GuildRatingBoards } from "../Hub/GuildRatings"
 import { RatingFullList } from "./RatingFullList"
 import type { RatingLiveData } from "./ratingLiveData"
@@ -38,6 +39,39 @@ describe("Storybook full-list live data", () => {
     expect(html).toContain('title="Ragnaros: 100.0"')
     expect(html).not.toContain("Total kill time")
     expect(html).not.toContain(">Date</th>")
+  })
+
+  it.each([0, 1, 2])("shows raid peaks without source-kill columns for career Peak with %i raids", (encounterCount) => {
+    vi.mocked(useQuery).mockReturnValue({ isError: false, data: {
+      rows: [{ rank: 1, entry, peakComponents: [{ encounter_name: "Blackwing Lair", score: 72 }] }],
+      total: 1, page: 0, hasPreviousPage: false, hasNextPage: false,
+    } } as ReturnType<typeof useQuery>)
+    const career = careerLiveData({ status: "loading" }, false, new URLSearchParams())
+    const html = renderToStaticMarkup(<RatingFullList scope={{}} title="Career" encounterCount={encounterCount}
+      period="all" view="peak" query="" onQuery={vi.fn()} live={career} />)
+    expect(html).toContain("Raid peaks")
+    expect(html).toContain('title="Blackwing Lair: 72.0"')
+    expect(html).not.toContain(">DPS/HPS</th>")
+    expect(html).not.toContain(">Kill time</th>")
+    expect(html).not.toContain(">Date</th>")
+    expect(html).not.toContain("Unavailable")
+  })
+
+  it("keeps source-kill columns for a single-boss Peak", () => {
+    vi.mocked(useQuery).mockReturnValue({ isError: false, data: {
+      rows: [{ rank: 1, entry: { ...entry, raw: 1234.5, rawMetric: "DPS", durationMs: 65_000 },
+        peakRun: { ms: 65_000, date: "Nov 11, 2026" } }],
+      total: 1, page: 0, hasPreviousPage: false, hasNextPage: false,
+    } } as ReturnType<typeof useQuery>)
+    const html = renderToStaticMarkup(<RatingFullList scope={{ boss: "Ragnaros" }} title="Ragnaros" encounterCount={1}
+      period="all" view="peak" query="" onQuery={vi.fn()} live={live} />)
+    expect(html).toContain(">DPS</th>")
+    expect(html).toContain(">Kill time</th>")
+    expect(html).toContain(">Date</th>")
+    expect(html).toContain("1234.5")
+    expect(html).toContain("1:05")
+    expect(html).toContain("Nov 11, 2026")
+    expect(html).not.toContain("Unavailable")
   })
 
   for (const subject of ["player", "guild"] as const) {

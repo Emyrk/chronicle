@@ -71,8 +71,8 @@ export function RatingFullList({
   const [sortBy, setSortBy] = useState<RatingMetric>(view === "overview" ? "peak" : view)
   const [page, setPage] = useState(0)
   const metric = view === "overview" ? sortBy : view
-  const showPeakComponents = view === "peak" && !!live && encounterCount > 1
-  const showPeakRun = view === "peak" && encounterCount <= 1
+  const showPeakComponents = view === "peak" && !!live && (encounterCount > 1 || !!live.peakIsAggregate)
+  const showPeakRun = view === "peak" && encounterCount <= 1 && !live?.peakIsAggregate
   const showMasteryComponents = view === "mastery" && !!live && encounterCount > 1
   /** Single-metric boards: on a phone the score sits right-aligned, any extra columns folded under it. */
   const phoneFolds = view !== "overview"

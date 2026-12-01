@@ -74,6 +74,7 @@ export function careerLiveData(state: CareerBoardsState, guilds: boolean, base: 
   return {
     catchupStatus: false,
     peakLabels: CAREER_PEAK_LABELS,
+    peakIsAggregate: true,
     pageKey: base.toString(),
     board: ({ scope, metric }) => {
       if (state.status !== "ready") return state
