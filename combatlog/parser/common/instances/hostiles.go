@@ -594,7 +594,7 @@ func OnyxiaHostiles(fl database.WoWFlavor) *identifier.Identifier {
 	return idf
 }
 
-func RagefireChasmHostiles() map[uint32]Identity {
+func RagefireChasmHostiles(fl database.WoWFlavor) map[uint32]Identity {
 	hostile := make(map[uint32]Identity)
 	LoadAdds(hostile, map[uint32]string{
 		8996:  "Voidwalker Minion",
@@ -613,6 +613,21 @@ func RagefireChasmHostiles() map[uint32]Identity {
 		11517: "Oggleflint",
 		11519: "Bazzalan",
 	})
+
+	if fl.Has(database.FlavorLunatic) {
+		LoadBosses(hostile, map[uint32]string{
+			912400: "Neeru Fireblade",
+		})
+		LoadAdds(hostile, map[uint32]string{
+			912401: "Burning Blade Flamekin",
+		})
+		hostile[0xF1300DEC129942FE] = Identity{
+			Affiliation: types.AffiliationUnknown,
+			Category:    unitdb.CategoryObject,
+			Name:        "Neeru's Portal",
+		}
+	}
+
 	return hostile
 }
 

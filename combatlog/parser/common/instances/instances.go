@@ -39,12 +39,12 @@ var (
 	}
 
 	WailingCavernsFactory = &CommonFactory{
-		Name:      "Wailing Caverns",
-		Category:  InstanceCategoryDungeon,
-		ZoneNames: []string{"wailing caverns", "哀嚎洞穴"},
-		MapIDs:    []uint32{43},
-		Hostiles:  FromMap(WailingCavernsHostiles()),
-    FlavoredRankings: func(fl database.WoWFlavor) *rankings.Rankings { return WailingCavernsSpeedrunRequirements(fl) },
+		Name:             "Wailing Caverns",
+		Category:         InstanceCategoryDungeon,
+		ZoneNames:        []string{"wailing caverns", "哀嚎洞穴"},
+		MapIDs:           []uint32{43},
+		Hostiles:         FromMap(WailingCavernsHostiles()),
+		FlavoredRankings: func(fl database.WoWFlavor) *rankings.Rankings { return WailingCavernsSpeedrunRequirements(fl) },
 	}
 
 	RazorfenKraulFactory = &CommonFactory{
@@ -249,7 +249,7 @@ var (
 		Category:  InstanceCategoryDungeon,
 		ZoneNames: []string{"ragefire chasm", "怒焰裂谷"},
 		MapIDs:    []uint32{389},
-		Hostiles:  FromMap(RagefireChasmHostiles()),
+		Hostiles:  FromMapFunc(RagefireChasmHostiles),
 		FlavoredRankings: func(fl database.WoWFlavor) *rankings.Rankings {
 			return RagefireChasmSpeedrunRequirements(fl)
 		},

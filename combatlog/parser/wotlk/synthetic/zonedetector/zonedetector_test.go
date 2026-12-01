@@ -231,7 +231,7 @@ func TestZoneDetector_VoidwalkerMinionDoesNotIdentifyZone(t *testing.T) {
 		hostiles map[uint32]instances.Identity
 		distinct uint32
 	}{
-		{"ragefire chasm", instances.RagefireChasmHostiles(), 11324},
+		{"ragefire chasm", instances.RagefireChasmHostiles(database.WoWFlavor{database.FlavorVanilla}), 11324},
 		{"blackfathom deeps", instances.BlackfathomDeepsHostiles(flavor), 4813},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
