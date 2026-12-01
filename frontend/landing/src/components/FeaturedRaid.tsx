@@ -42,8 +42,7 @@ export function FeaturedRaid({ raid }: { raid: FeaturedRaidData }) {
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">The raid behind the replay</p>
-          <h2 id="featured-raid-heading" className="mt-3 font-wow text-3xl font-bold sm:text-4xl">
+          <h2 id="featured-raid-heading" className="font-wow text-3xl font-bold sm:text-4xl">
             {raid.instanceName} on {raid.serverName}
           </h2>
           <p className="mt-4 leading-7 text-muted-foreground">
