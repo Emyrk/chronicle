@@ -13,7 +13,7 @@ export function Hero({ raid }: { raid?: FeaturedRaid | null }) {
       {raid ? (
         <iframe
           src={FEATURED_RAID_EMBED_URL}
-          title={`3D replay of a ${raid.instanceName} clear on ${raid.serverName}`}
+          title={`3D replay of a ${raid.instanceName} raid on ${raid.serverName}`}
           sandbox="allow-scripts allow-same-origin allow-popups"
           className="order-2 block h-[440px] w-full border-0 border-t border-border lg:absolute lg:inset-0 lg:order-none lg:h-full lg:border-t-0"
         />
@@ -38,7 +38,7 @@ export function Hero({ raid }: { raid?: FeaturedRaid | null }) {
           <p className="m-0 max-w-[540px] text-[15px] leading-normal text-foreground/85 lg:text-lg">
             Upload your raid's combat log and replay every pull: who did the damage, who kept the
             raid alive, and what happened in the seconds before each death.
-            {raid && ` The replay here is a real ${raid.instanceName} clear from ${raid.serverName}, rebuilt from its log.`}
+            {raid && ` The replay here is a real ${raid.instanceName} raid from ${raid.serverName}, rebuilt from its log.`}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <a

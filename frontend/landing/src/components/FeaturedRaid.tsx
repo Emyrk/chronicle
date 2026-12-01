@@ -24,7 +24,7 @@ function Performer({ label, performer, unit }: { label: string; performer?: Feat
   );
 }
 
-/** A real, pinned raid clear with build-time numbers and hand-written notes. */
+/** A real, pinned raid with build-time numbers and hand-written notes. */
 export function FeaturedRaid({ raid }: { raid: FeaturedRaidData }) {
   const totalDeaths = raid.bosses.reduce((sum, boss) => sum + boss.deaths, 0);
   const date = new Date(raid.startedAt).toLocaleDateString("en-US", {
@@ -44,16 +44,16 @@ export function FeaturedRaid({ raid }: { raid: FeaturedRaidData }) {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">The raid behind the replay</p>
           <h2 id="featured-raid-heading" className="mt-3 font-wow text-3xl font-bold sm:text-4xl">
-            {raid.instanceName}, cleared on {raid.serverName}
+            {raid.instanceName} on {raid.serverName}
           </h2>
           <p className="mt-4 leading-7 text-muted-foreground">
-            On {date}, a {raid.playerCount}-player raid on {raid.serverName} killed all {raid.bosses.length} bosses
+            On {date}, a {raid.playerCount}-player raid on {raid.serverName} killed {raid.bosses.length} bosses
             in {formatDuration(raid.clearSec)} and uploaded the log to Chronicle. Every number below comes
             from that log. The notes are ours: what we'd look at first as a raid leader reviewing the night.
           </p>
           <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-border py-5 text-center">
             <div>
-              <dt className="text-xs uppercase tracking-wider text-muted-foreground">Clear time</dt>
+              <dt className="text-xs uppercase tracking-wider text-muted-foreground">First pull to last kill</dt>
               <dd className="mt-1 font-wow text-2xl text-foreground">{formatDuration(raid.clearSec)}</dd>
             </div>
             <div>

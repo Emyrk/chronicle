@@ -3,15 +3,17 @@ import { trackedTenantUrl } from "../trackedLinks";
 /**
  * The real raid featured on the home page. Numbers are fetched from the
  * public external API when the site is built; the notes are written by hand
- * for this specific clear, so change both together when picking a new raid.
+ * for this specific raid, so change both together when picking a new raid.
  */
 export const FEATURED_RAID_SOURCE = {
   tenantUrl: "https://octo.chronicleclassic.com",
-  instanceId: "42aa0d18-640f-436a-be5d-ad5a9e0c52e1",
+  instanceId: "a179a4ac-7fad-46f9-936b-b1f23b32b4f0",
+  /** The boss kill the hero replay opens on (Ebonroc). */
+  encounterId: "23f8ec8d-9c5f-4081-86b1-5fede19501ff",
 };
 
 /** The raid's live 3D replay, framed behind the home hero (the app's /embed/replay page). */
-export const FEATURED_RAID_EMBED_URL = `${FEATURED_RAID_SOURCE.tenantUrl}/embed/replay?instance=${FEATURED_RAID_SOURCE.instanceId}`;
+export const FEATURED_RAID_EMBED_URL = `${FEATURED_RAID_SOURCE.tenantUrl}/embed/replay?instance=${FEATURED_RAID_SOURCE.instanceId}&encounter=${FEATURED_RAID_SOURCE.encounterId}`;
 
 /** Hand-written commentary, keyed by encounter name. Bosses without a note show only their numbers. */
 export const FEATURED_RAID_NOTES: Record<string, string> = {
@@ -21,8 +23,6 @@ export const FEATURED_RAID_NOTES: Record<string, string> = {
     "Expect the biggest numbers of the night here. Essence of the Red gives everyone near-unlimited mana, rage and energy, so Vaelastrasz DPS is not comparable to any other boss. Chronicle's parse percentiles compare each player against other Vaelastrasz kills for exactly this reason.",
   Chromaggus:
     "Chromaggus picks two breaths per reset and stacks Brood Affliction debuffs on the raid as the fight goes on. The aura view shows who carried which affliction and how long it stayed on them, which is usually where deaths on this boss start.",
-  Nefarian:
-    "The longest fight and the most deaths of the clear. Drakonid adds in phase one, class calls in phase two, and skeletons rising in phase three each kill people for different reasons. Step through the death recap before blaming the healers: the hits leading up to each death tell you which phase did it.",
 };
 
 export interface FeaturedRaidPerformer {

@@ -82,7 +82,7 @@ test("home page renders the featured raid, server directory, and about section",
 
   for (const text of [
     "Blackwing Lair",
-    "cleared on",
+    "Blackwing Lair on OctoWoW",
     "Essence of the Red",
     "Open the full report",
     "All supported servers",
@@ -91,7 +91,7 @@ test("home page renders the featured raid, server directory, and about section",
     assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
   }
   assert.ok(html.includes("chr_pos=featured_raid_report"));
-  assert.ok(html.includes('src="https://octo.chronicleclassic.com/embed/replay?instance='), "hero frames the raid's 3D replay");
+  assert.ok(html.includes('src="https://octo.chronicleclassic.com/embed/replay?instance=a179a4ac-7fad-46f9-936b-b1f23b32b4f0&amp;encounter=23f8ec8d-9c5f-4081-86b1-5fede19501ff'), "hero frames the raid's 3D replay");
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin allow-popups"'));
   assert.ok(html.indexOf('id="featured-raid"') < html.indexOf('id="supported-servers"'), "raid sits above the directory");
   assert.ok(html.includes('href="#supported-servers"'));
