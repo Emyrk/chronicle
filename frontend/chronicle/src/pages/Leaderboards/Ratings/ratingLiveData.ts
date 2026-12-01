@@ -79,6 +79,8 @@ export const BOSS_PEAK_LABELS: PeakComponentLabels = {
 export interface RatingLiveData {
   /** Peak's components when they are not bosses (career boards use weighted raids). */
   peakLabels?: PeakComponentLabels
+  /** Peak averages components even when only one is selected, with no single source kill. */
+  peakIsAggregate?: boolean
   /** New summary reads do not imply that a historical catch-up worker exists. */
   catchupStatus?: boolean
   cohort?: RatingLiveCohort
