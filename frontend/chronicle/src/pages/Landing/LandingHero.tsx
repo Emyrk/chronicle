@@ -116,7 +116,8 @@ function DeathCard({ death, recap, leftPercent, open }: {
   return (
     <div
       role="tooltip"
-      className={`pointer-events-none absolute bottom-full z-20 mb-3 w-60 flex-col gap-1.5 rounded-md border bg-popover/95 p-3 text-left text-xs text-popover-foreground shadow-lg ${
+      // Above the docked meter windows (MeterWindows, z-40), which can sit over the bar's right end.
+      className={`pointer-events-none absolute bottom-full z-50 mb-3 w-60 flex-col gap-1.5 rounded-md border bg-popover/95 p-3 text-left text-xs text-popover-foreground shadow-lg ${
         open ? "flex" : "hidden"
       }`}
       // Centred on the dot, kept inside the bar's width.
@@ -297,6 +298,8 @@ export function HeroScrubber({ run, currentMs, playback, onRequestLive, onExplor
   };
 
   const openDeath = hoveredDeath ?? focusedDeath ?? tappedDeath;
+  // A pull at 0:00 (a replay of one pull starts on it) would be a tick that never leaves the bar's start.
+  const pullTicks = run.bosses.filter((boss) => boss.start_offset_ms > 0);
   const duration = formatClock(run.duration_ms);
 
   return (
@@ -341,7 +344,7 @@ export function HeroScrubber({ run, currentMs, playback, onRequestLive, onExplor
                 className="absolute inset-y-0 left-0 rounded-full bg-primary"
                 style={{ width: `${percentOf(shownMs, run.duration_ms)}%` }}
               />
-              {run.bosses.map((boss, i) => (
+              {pullTicks.map((boss, i) => (
                 <div
                   key={`${boss.name}-${i}`}
                   title={boss.name}
@@ -349,6 +352,12 @@ export function HeroScrubber({ run, currentMs, playback, onRequestLive, onExplor
                   style={{ left: `${percentOf(boss.start_offset_ms, run.duration_ms)}%` }}
                 />
               ))}
+              {/* The playhead, so the bar's position never reads as a boss-pull tick (same colour on some themes). */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground shadow"
+                style={{ left: `${percentOf(shownMs, run.duration_ms)}%` }}
+              />
             </div>
           </div>
           {run.deaths.map((death, i) => (
@@ -413,10 +422,12 @@ export function HeroScrubber({ run, currentMs, playback, onRequestLive, onExplor
         </div>
       )}
       <div className="hidden gap-4 pl-[54px] text-xs text-muted-foreground lg:flex">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2 w-2 bg-accent" />
-          boss pull
-        </span>
+        {pullTicks.length > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2 w-2 bg-accent" />
+            boss pull
+          </span>
+        )}
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2 w-2 rounded-full bg-[#f0a8a8]" />
           a death · hover to see the killing blow
