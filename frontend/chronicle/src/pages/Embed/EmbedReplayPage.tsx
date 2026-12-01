@@ -8,10 +8,10 @@ import { heroWindow, type HeroReplay } from "@/pages/Landing/heroReplay";
 import { HeroScrubber } from "@/pages/Landing/LandingHero";
 
 /**
- * /embed/replay?instance=<id>: the Forever hero's live 3D replay without its
- * headline or call to action, for chronicleclassic.com to frame behind its own
- * hero text. It plays each boss kill of the run in turn; the boss rail jumps to
- * a pull. Only Chronicle's landing site may frame /embed/ pages, and they never
+ * /embed/replay?instance=<id>[&encounter=<id>]: the Forever hero's live 3D
+ * replay without its headline or call to action, for chronicleclassic.com to
+ * frame behind its own hero text. It plays each boss kill of the run in turn,
+ * starting from `encounter` when given; the boss rail jumps to a pull. Only Chronicle's landing site may frame /embed/ pages, and they never
  * load ads (see httpmw.IsEmbedPath).
  */
 export function EmbedReplayPage() {
@@ -34,10 +34,13 @@ export function EmbedReplayPage() {
     };
   }, []);
 
-  const heroes = useMemo(
-    () => (run?.bosses ?? []).filter((boss) => boss.kill).map((boss) => heroWindow(run!, boss.id)),
-    [run],
-  );
+  const startAt = params.get("encounter");
+  // Plays from ?encounter= (when it is one of the kills), then on through the run.
+  const heroes = useMemo(() => {
+    const kills = (run?.bosses ?? []).filter((boss) => boss.kill);
+    const start = Math.max(0, kills.findIndex((boss) => boss.id === startAt));
+    return [...kills.slice(start), ...kills.slice(0, start)].map((boss) => heroWindow(run!, boss.id));
+  }, [run, startAt]);
   const entries = useMemo(
     (): HeroEntry[] => heroes.map((hero) => ({ instanceId: hero.run.instance_id, pull: hero.window })),
     [heroes],

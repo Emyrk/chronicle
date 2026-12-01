@@ -349,6 +349,12 @@ export function HeroScrubber({ run, currentMs, playback, onRequestLive, onExplor
                   style={{ left: `${percentOf(boss.start_offset_ms, run.duration_ms)}%` }}
                 />
               ))}
+              {/* The playhead, so the bar's position never reads as a boss-pull tick (same colour on some themes). */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground shadow"
+                style={{ left: `${percentOf(shownMs, run.duration_ms)}%` }}
+              />
             </div>
           </div>
           {run.deaths.map((death, i) => (
