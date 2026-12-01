@@ -172,9 +172,9 @@ export function miniatureUrl(entry: number | undefined, published: ReadonlyMap<n
 }
 
 /**
- * Picks the model shown on the replay map. Miniatures win by default, with an
- * original game model as the fallback. Original-model-only mode deliberately
+ * Picks the model shown on the replay map. Original-model-only mode (the default)
  * leaves units without a published game model on their standard map marker.
+ * When disabled, miniatures win, with an original game model as the fallback.
  */
 export function replayModel(
   entry: number | undefined,
