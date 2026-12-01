@@ -23,6 +23,7 @@ export function careerEntry(e: CareerLeaderboardEntry, metric: RatingMetric, gui
     id: JSON.stringify([e.realm_id, e.subject_id]),
     name: e.name,
     guild: e.guild_name || undefined,
+    guildId: e.guild_id || undefined,
     logo: e.logo_url || undefined,
     realm: e.realm_id,
     realmLabel: e.realm_name?.trim() || "Unknown realm",

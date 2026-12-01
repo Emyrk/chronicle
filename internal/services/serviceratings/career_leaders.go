@@ -58,9 +58,10 @@ type CareerSubjectKey struct {
 type CareerSubjectName struct {
 	Name      string
 	RealmName string
-	// PlayerClass and GuildName are characters only; LogoURL is guilds only.
+	// PlayerClass, GuildName, and GuildID are characters only; LogoURL is guilds only.
 	PlayerClass string
 	GuildName   string
+	GuildID     string
 	LogoURL     string
 }
 
@@ -113,7 +114,7 @@ func CareerBoardNames(ctx context.Context, db database.Store, guilds bool, entri
 	}
 	for _, row := range rows {
 		out[CareerSubjectKey{row.RealmID, row.SubjectID}] = CareerSubjectName{
-			Name: row.PlayerName, RealmName: row.RealmName, PlayerClass: row.PlayerClass, GuildName: row.GuildName,
+			Name: row.PlayerName, RealmName: row.RealmName, PlayerClass: row.PlayerClass, GuildName: row.GuildName, GuildID: row.GuildID,
 		}
 	}
 	return out, nil

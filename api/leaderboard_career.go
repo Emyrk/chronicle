@@ -137,7 +137,7 @@ func (api *API) LeaderboardCareer(w http.ResponseWriter, r *http.Request) {
 			entry := chroniclesdk.CareerLeaderboardEntry{
 				SubjectID: e.SubjectID, Name: cmp.Or(name.Name, e.SubjectID),
 				RealmID: e.RealmID.String(), RealmName: name.RealmName,
-				PlayerClass: cmp.Or(e.PlayerClass, name.PlayerClass), GuildName: name.GuildName, LogoURL: name.LogoURL,
+				PlayerClass: cmp.Or(e.PlayerClass, name.PlayerClass), GuildName: name.GuildName, GuildID: name.GuildID, LogoURL: name.LogoURL,
 			}
 			entry.PlayerSpec, entry.PlayerSubSpec, entry.ChosenMetric = e.PlayerSpec, e.PlayerSubSpec, e.ChosenMetric
 			entry.Mastery, entry.Peak, entry.Renown = e.Mastery, e.Peak, e.Renown
@@ -221,4 +221,3 @@ func careerBoardRaids(e serviceratings.CareerBoardEntry) []chroniclesdk.CareerLe
 	})
 	return out
 }
-

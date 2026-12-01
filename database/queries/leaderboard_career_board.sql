@@ -13,6 +13,7 @@ SELECT ids.realm_id::uuid AS realm_id, ids.subject_id::text AS subject_id,
  COALESCE(p.name, ids.subject_id)::text AS player_name,
  COALESCE(p.class::text, '')::text AS player_class,
  COALESCE(g.name, '')::text AS guild_name,
+ COALESCE(g.id::text, '')::text AS guild_id,
  COALESCE((SELECT NULLIF(r.name, '') FROM wow_server_realms r WHERE r.id = ids.realm_id), 'Unknown realm')::text AS realm_name
 FROM (SELECT unnest(@realm_ids::uuid[]) AS realm_id, unnest(@subject_ids::text[]) AS subject_id) ids
 LEFT JOIN game_players p ON p.realm_id = ids.realm_id AND p.id = ids.subject_id
