@@ -311,3 +311,88 @@ func TestAlgalonAuraCleanupWithSurvivingMinorityWithoutHealthMarksDefeat(t *test
 	require.False(t, boss.IsActive())
 	require.Equal(t, period.EndStateSlain, boss.LastEndState())
 }
+
+// Ascend confirms a wipe before lingering damage and reset cleanup. Do not
+// change the minority-survivor surrender fallback when this cast is absent.
+func TestAlgalonAscendPreventsScriptedDefeat(t *testing.T) {
+	t.Parallel()
+	for _, castSuccess := range []bool{false, true} {
+		for _, signal := range []string{"cleanup", "evade", "overkill"} {
+			t.Run(fmt.Sprintf("success=%t/%s", castSuccess, signal), func(t *testing.T) {
+				t.Parallel()
+				all := newAlgalonTestCharacters()
+				algalon := creatureGUID(algalonEntry)
+				player := guid.GUID(1)
+				start := time.Date(2026, time.November, 19, 3, 34, 13, 763000000, time.UTC)
+				_, err := all.Process(testDamage(start.Add(-time.Second), player, algalon))
+				require.NoError(t, err)
+				var cast messages.Message = &messages.SpellStart{
+					MessageBase: messages.Base(start), Caster: algalon, SpellID: algalonAscendToTheHeavens,
+				}
+				if castSuccess {
+					cast = &messages.SpellGo{
+						MessageBase: messages.Base(start), Caster: algalon, SpellID: algalonAscendToTheHeavens,
+					}
+				}
+				_, err = all.Process(cast)
+				require.NoError(t, err)
+				lastDamage := start.Add(2 * time.Second)
+				damage := testDamage(lastDamage, player, algalon)
+				switch signal {
+				case "evade":
+					damage.HitType = types.HitTypeEvade
+				case "overkill":
+					damage.Overkill = 1
+				}
+				_, err = all.Process(damage)
+				require.NoError(t, err)
+				processAlgalonAuraCleanup(t, all, algalon, lastDamage.Add(500*time.Millisecond))
+				_, err = all.Process(messages.TimedOut(lastDamage.Add(time.Second)))
+				require.NoError(t, err)
+				boss, ok := all.Get(algalon)
+				require.True(t, ok)
+				require.True(t, boss.IsActive(), "Ascend must not truncate the wipe's final activity")
+				require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
+				_, err = all.Process(messages.TimedOut(lastDamage.Add(2 * time.Minute)))
+				require.NoError(t, err)
+				require.False(t, boss.IsActive())
+				require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
+
+				// A later attempt must not inherit the previous attempt's wipe flag.
+				nextPull := lastDamage.Add(3 * time.Minute)
+				_, err = all.Process(testDamage(nextPull, player, algalon))
+				require.NoError(t, err)
+				processAlgalonAuraCleanup(t, all, algalon, nextPull.Add(time.Millisecond))
+				require.Equal(t, period.EndStateSlain, boss.LastEndState())
+			})
+		}
+	}
+}
+
+func TestAlgalonOtherCastsDoNotPreventSurrender(t *testing.T) {
+	t.Parallel()
+	for _, otherCaster := range []bool{false, true} {
+		t.Run(fmt.Sprintf("other_caster=%t", otherCaster), func(t *testing.T) {
+			t.Parallel()
+			all := newAlgalonTestCharacters()
+			algalon := creatureGUID(algalonEntry)
+			at := time.Date(2026, time.November, 19, 3, 34, 13, 0, time.UTC)
+			_, err := all.Process(testDamage(at, guid.GUID(1), algalon))
+			require.NoError(t, err)
+			caster, spellID := algalon, chrondbc.SpellID(64487)
+			if otherCaster {
+				caster = creatureGUID(32955)
+			} else {
+				spellID = 64443 // Big Bang is not a wipe confirmation.
+			}
+			_, err = all.Process(&messages.SpellStart{
+				MessageBase: messages.Base(at.Add(time.Millisecond)), Caster: caster, SpellID: spellID,
+			})
+			require.NoError(t, err)
+			processAlgalonAuraCleanup(t, all, algalon, at.Add(2*time.Millisecond))
+			boss, ok := all.Get(algalon)
+			require.True(t, ok)
+			require.Equal(t, period.EndStateSlain, boss.LastEndState())
+		})
+	}
+}

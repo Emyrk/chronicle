@@ -10,6 +10,7 @@ import (
 )
 
 const (
+	algalonAscendToTheHeavens      = 64487
 	algalonEntry                   = 32871
 	algalonSurrenderHealthPercent  = 95
 	algalonAuraCleanupDamageWindow = 2 * time.Second
@@ -30,6 +31,7 @@ type algalonCharacter struct {
 	seenPlayers    map[guid.GUID]struct{}
 	deadPlayers    map[guid.GUID]struct{}
 	incomingDamage int64
+	ascended       bool
 }
 
 func algalonDefeatConfig() characters.ScriptedDefeatConfig {
@@ -57,8 +59,13 @@ func NewAlgalon(id guid.GUID, all *characters.Characters) (characters.Character,
 
 func (c *algalonCharacter) Process(m messages.Message) error {
 	wasActive := c.IsActive()
+	periodCount := len(c.Periods())
 	if err := c.Common.Process(m); err != nil {
 		return err
+	}
+	// Common can start a new period internally without calling our Start method.
+	if len(c.Periods()) > periodCount {
+		c.ascended = false
 	}
 	c.observePlayerState(m)
 	c.observeIncomingDamage(m)
@@ -69,6 +76,24 @@ func (c *algalonCharacter) Process(m messages.Message) error {
 	}
 	if c.IsActive() && c.ContainsMe(m.Affects()...) {
 		c.keepAddsLinked(m)
+	}
+
+	// Ascend to the Heavens confirms a wipe, even if lingering DoTs and reset
+	// cleanup would otherwise look like surrender. Keep normal activity timing
+	// so the final damage and linked adds remain part of the attempt.
+	switch cast := m.(type) {
+	case *messages.SpellStart:
+		if cast.Caster == c.ID() && cast.SpellID == algalonAscendToTheHeavens {
+			c.ascended = true
+		}
+	case *messages.SpellGo:
+		if cast.Caster == c.ID() && cast.SpellID == algalonAscendToTheHeavens {
+			c.ascended = true
+		}
+	}
+	if c.ascended {
+		c.defeat.Reset()
+		return nil
 	}
 
 	signal, defeated := c.defeat.Observe(m, c.IsActive())
@@ -95,6 +120,7 @@ func (c *algalonCharacter) Start(reason string, m messages.Message) {
 		clear(c.seenPlayers)
 		clear(c.deadPlayers)
 		c.incomingDamage = 0
+		c.ascended = false
 		c.defeat.Reset()
 	}
 	c.Common.Start(reason, m)
