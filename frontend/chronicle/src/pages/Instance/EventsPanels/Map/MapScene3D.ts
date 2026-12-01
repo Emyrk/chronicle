@@ -3425,6 +3425,9 @@ export class MapScene3D {
     const sourceMaterials: THREE.Material[] = [];
     try {
       const gltf = await (await gltfLoader()).loadAsync(url);
+      // Legacy originals have no lazy animation pack, but still need their
+      // Stand pose before baking. Flamewaker bind poses point the tail upward.
+      if (gameModel) standingModelBounds(gltf.scene, gltf.animations);
       gltf.scene.updateMatrixWorld(true);
       const geometries: THREE.BufferGeometry[] = [];
       const sourceGeometries = new Set<THREE.BufferGeometry>();
