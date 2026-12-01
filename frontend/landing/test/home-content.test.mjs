@@ -16,17 +16,10 @@ test("home page renders the raid replay hero, server directory, and about sectio
   });
   t.after(() => server.close());
   const { App } = await server.ssrLoadModule("/src/App.tsx");
-  const featuredRaid = {
-    instanceName: "Blackwing Lair",
-    serverName: "OctoWoW",
-    reportUrl: "https://legacy.chronicleclassic.com/instances/x?chr_src=main&chr_pos=featured_raid_report",
-  };
-
   const html = renderToStaticMarkup(createElement(App, {
     pathname: "/",
     initialServers: [],
     copyrightYear: 2026,
-    featuredRaid,
   }));
 
   for (const text of [
@@ -38,7 +31,7 @@ test("home page renders the raid replay hero, server directory, and about sectio
   ]) {
     assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
   }
-  assert.ok(html.includes("chr_pos=featured_raid_report"));
+  assert.ok(html.includes('href="https://legacy.chronicleclassic.com/instances/a179a4ac-7fad-46f9-936b-b1f23b32b4f0?chr_src=main&amp;chr_pos=featured_raid_report"'), "report opens on legacy");
   assert.ok(html.includes('src="https://octo.chronicleclassic.com/embed/replay?instance=a179a4ac-7fad-46f9-936b-b1f23b32b4f0&amp;encounter=23f8ec8d-9c5f-4081-86b1-5fede19501ff'), "hero frames the raid's 3D replay");
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin allow-popups"'));
   assert.ok(html.includes('href="#supported-servers"'));
@@ -54,16 +47,12 @@ test("home page renders the raid replay hero, server directory, and about sectio
     pathname: "/",
     initialServers: [busy, forever],
     copyrightYear: 2026,
-    featuredRaid: null,
   }));
   const directory = grid.slice(grid.indexOf('id="supported-servers"'));
   assert.ok(directory.includes("WoW Forever") && directory.includes("Busy Server"));
   assert.ok(directory.indexOf("WoW Forever") < directory.indexOf("Busy Server"), "WoW Forever is the first card");
   assert.ok(!grid.includes("Now supported"), "no separate WoW Forever banner");
 
-  const withoutRaid = renderToStaticMarkup(createElement(App, { pathname: "/", initialServers: [], copyrightYear: 2026 }));
-  assert.ok(!withoutRaid.includes("<iframe"), "no replay without the raid");
-  assert.ok(withoutRaid.includes('id="supported-servers"'));
 
   const supportHtml = renderToStaticMarkup(createElement(App, { pathname: "/support/", copyrightYear: 2026 }));
   assert.ok(!supportHtml.includes("<iframe"), "home content must not appear on other pages");
