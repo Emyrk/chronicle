@@ -184,6 +184,9 @@ func TestDescribe(t *testing.T) {
 
 	require.Equal(t, 21, byName["player.parse"].Cost)
 	require.Equal(t, 40, byName["encounter.hostile_count"].Cost)
+	require.Equal(t, 40, byName["encounter.players_died"].Cost)
+	require.Equal(t, chroniclesdk.InstanceSearchFieldScopeEncounter, byName["encounter.players_died"].Scope)
+	require.Equal(t, "revered", instancesearch.FieldMinimumTier("encounter.players_died"))
 	require.Equal(t, chroniclesdk.InstanceSearchFieldScopeEncounter, byName["encounter.outcome"].Scope)
 }
 

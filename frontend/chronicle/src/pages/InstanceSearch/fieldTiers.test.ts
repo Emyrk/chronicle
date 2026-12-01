@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { InstanceSearchFieldsResponse } from "@/api/typesGenerated";
 import fixture from "./fixtures/searchFields.json";
 import { HONORED_FIELDS, REVERED_FIELDS, fieldLock, treeNeedsHonored, treeNeedsRevered } from "./fieldTiers";
+import { fieldLabel, fieldGroup } from "./fieldLabels";
 import { KINDS } from "./sentenceKinds";
 import { emptyForm, formToTree, type SearchForm } from "./queryModel";
 
@@ -88,4 +89,13 @@ it("requires Revered for encounter player structure without gated fields", () =>
   expect(treeNeedsRevered(player)).toBe(false);
   expect(treeNeedsRevered({ any_encounter: { and: [player] } })).toBe(true);
   expect(treeNeedsRevered({ not: { count_encounters: { where: { or: [{ count_players: { op: ">=", value: 1 } }] }, op: ">=", value: 1 } } })).toBe(true);
+});
+
+it("labels the distinct death count and keeps its Revered gate", () => {
+  const name = "encounter.players_died";
+  expect(fieldLabel(name)).toBe("Players who died");
+  expect(fieldGroup(name).group).toBe("Pull");
+  expect(fieldLock(field(name), { loggedIn: true, revered: false })).toBe("revered");
+  expect(fieldLock(field(name), { loggedIn: true, revered: true })).toBeNull();
+  expect(treeNeedsRevered({ any_encounter: { field: name, op: ">=", value: 5 } })).toBe(true);
 });

@@ -656,6 +656,13 @@ var fields = []*field{
 			h := c.alias("h")
 			return valueSQL{Expr: fmt.Sprintf("(SELECT count(*) FROM log_instance_encounter_hostiles %s WHERE %s.encounter_id = %s.id)", h, h, s.alias)}
 		}},
+	{Name: "encounter.players_died", Cost: 40, MinimumTier: "revered", Scope: scopeEncounter, Type: typeInt,
+		Doc: "Distinct players who died at least once during this boss kill, not players dead at the end. Wipes, trash and kills without recorded player metrics are unknown. Requires Revered.",
+		value: func(c *compiler, s scope, p pred) valueSQL {
+			r := c.alias("r")
+			// Keep missing metrics unknown rather than reporting a deathless kill.
+			return valueSQL{Expr: fmt.Sprintf("(SELECT CASE WHEN count(*) > 0 THEN count(DISTINCT %[1]s.player_guid) FILTER (WHERE %[1]s.player_deaths > 0) END FROM encounter_dps_rankings %[1]s WHERE %[1]s.instance_id = li.id AND %[1]s.encounter_id = %[2]s.id AND %[2]s.boss AND %[2]s.kill_type %[3]s)", r, s.alias, killedSQL)}
+		}},
 	{Name: "encounter.duration_ms", Scope: scopeEncounter, Type: typeInt, Unit: "ms",
 		Doc: "Pull duration.",
 		value: func(c *compiler, s scope, p pred) valueSQL {

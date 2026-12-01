@@ -21,6 +21,7 @@ export const HONORED_FIELDS: ReadonlySet<string> = new Set([
 
 export const REVERED_FIELDS: ReadonlySet<string> = new Set([
   "encounter.hostile_count",
+  "encounter.players_died",
   "encounter.difficulty",
   "encounter.variant",
 ]);

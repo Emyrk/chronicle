@@ -202,6 +202,34 @@
     "cost": 49
   },
   {
+    "id": "players_died",
+    "title": "5+ players died on a boss kill",
+    "category": "Bosses",
+    "description": "Ragnaros kills where at least five distinct players died during the fight. Requires Revered.",
+    "where": {
+      "any_encounter": {
+        "and": [
+          {
+            "field": "encounter.name",
+            "op": "=",
+            "value": "Ragnaros"
+          },
+          {
+            "field": "encounter.killed",
+            "op": "=",
+            "value": true
+          },
+          {
+            "field": "encounter.players_died",
+            "op": "\u003e=",
+            "value": 5
+          }
+        ]
+      }
+    },
+    "cost": 49
+  },
+  {
     "id": "04_top_realm_clear_parse",
     "title": "Top 5% clear on the realm",
     "category": "Speed",

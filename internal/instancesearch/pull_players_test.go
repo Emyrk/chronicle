@@ -5,9 +5,11 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 	"github.com/stretchr/testify/require"
 
 	"github.com/Emyrk/chronicle/internal/instancesearch"
+	"github.com/Emyrk/chronicle/internal/testutil"
 )
 
 func TestPullPlayerCompile(t *testing.T) {
@@ -57,6 +59,11 @@ func TestSearchPullPlayers(t *testing.T) {
 		{"OnAnyStaysOnPull", pull("Ragnaros", `{"any_player":{"field":"player.sub_spec","op":"=","value":"Cat","on":"any"}}`), []uuid.UUID{f.mc1}},
 		{"NoWipeMembership", `{"any_encounter":{"and":[{"field":"encounter.outcome","op":"=","value":"wipe"},` + player("player.role", "tank") + `]}}`, nil},
 		{"RosterIsNotParticipation", pull("Ragnaros", `{"any_player":{"field":"player.class","op":"=","value":"PRIEST"}}`), nil},
+		{"PlayersDied", pull("Ragnaros", `{"field":"encounter.players_died","op":">=","value":1}`), []uuid.UUID{f.mc2}},
+		{"DeathlessKill", pull("Ragnaros", `{"field":"encounter.players_died","op":"=","value":0}`), []uuid.UUID{f.mc1}},
+		{"DeathsStayOnPull", pull("Majordomo Executus", `{"field":"encounter.players_died","op":">=","value":1}`), nil},
+		{"WipesUnknown", `{"any_encounter":{"and":[{"field":"encounter.outcome","op":"=","value":"wipe"},{"field":"encounter.players_died","op":"=","value":0}]}}`, nil},
+		{"TrashUnknown", `{"any_encounter":{"and":[{"field":"encounter.boss","op":"=","value":false},{"field":"encounter.players_died","op":"=","value":0}]}}`, nil},
 		{"CountPlayers", pull("Ragnaros", `{"count_players":{"op":"=","value":2}}`), []uuid.UUID{f.mc1}},
 		{"CountMatchingPlayers", pull("Ragnaros", `{"count_players":{"where":{"field":"player.role","op":"=","value":"tank"},"op":"=","value":1}}`), []uuid.UUID{f.mc2}},
 		{"CountEncounters", `{"count_encounters":{"where":` + player("player.role", "dps") + `,"op":"=","value":1}}`, []uuid.UUID{f.mc1}},
@@ -92,4 +99,27 @@ func TestSearchPullPlayers(t *testing.T) {
 		t.Parallel()
 		require.Empty(t, ids(f.search(t, f.tenantB, where(t, pull("Ragnaros", player("player.role", "tank"))))))
 	})
+}
+
+func TestPlayersDiedCountsPlayersNotDeaths(t *testing.T) {
+	t.Parallel()
+	f := newFixture(t)
+	ctx := testutil.Context(t, testutil.WaitLong)
+	conn, err := pgx.Connect(ctx, f.url)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, conn.Close(ctx)) }()
+	_, err = conn.Exec(ctx, `SET app.tenant_bypass = 'true'`)
+	require.NoError(t, err)
+	_, err = conn.Exec(ctx, `UPDATE encounter_dps_rankings SET player_deaths = 3 WHERE instance_id = $1 AND encounter_id IS NOT NULL`, f.mc2)
+	require.NoError(t, err)
+	query := func(op string, count int) string {
+		return fmt.Sprintf(`{"any_encounter":{"field":"encounter.players_died","op":%q,"value":%d}}`, op, count)
+	}
+	require.ElementsMatch(t, []uuid.UUID{f.mc2}, ids(f.search(t, f.tenantA, where(t, query("=", 1)))))
+	require.Empty(t, ids(f.search(t, f.tenantA, where(t, query(">=", 2)))))
+	require.Empty(t, ids(f.search(t, f.tenantB, where(t, query("=", 0)))), "kills without player metrics stay unknown")
+	ex := f.explain(t, f.tenantA, query("=", 1), f.mc2)
+	require.True(t, ex.Matched)
+	require.Len(t, ex.Evidence.Witnesses, 1)
+	require.EqualValues(t, 1, ex.Evidence.Witnesses[0].Evidence.Value)
 }

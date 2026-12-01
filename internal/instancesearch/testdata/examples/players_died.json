@@ -1,0 +1,16 @@
+{
+  "title": "5+ players died on a boss kill",
+  "category": "Bosses",
+  "description": "Ragnaros kills where at least five distinct players died during the fight. Requires Revered.",
+  "query": {
+    "where": {
+      "any_encounter": {
+        "and": [
+          {"field": "encounter.name", "op": "=", "value": "Ragnaros"},
+          {"field": "encounter.killed", "op": "=", "value": true},
+          {"field": "encounter.players_died", "op": ">=", "value": 5}
+        ]
+      }
+    }
+  }
+}

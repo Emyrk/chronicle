@@ -679,6 +679,27 @@
       "cost": 40
     },
     {
+      "name": "encounter.players_died",
+      "scope": "encounter",
+      "type": "int",
+      "ops": [
+        "=",
+        "!=",
+        "\u003c",
+        "\u003c=",
+        "\u003e",
+        "\u003e=",
+        "between"
+      ],
+      "doc": "Distinct players who died at least once during this boss kill, not players dead at the end. Wipes, trash and kills without recorded player metrics are unknown. Requires Revered.",
+      "bosses": false,
+      "parse_scope": false,
+      "metric": false,
+      "on": false,
+      "anonymous": false,
+      "cost": 40
+    },
+    {
       "name": "encounter.duration_ms",
       "scope": "encounter",
       "type": "int",
