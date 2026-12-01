@@ -7,6 +7,26 @@ import {
 } from "./bossMechanicAnimations";
 
 describe("bossMechanicAnimations", () => {
+  it("loops Onyxia's flight only during the logged Hover aura", () => {
+    expect(bossMechanicAnimationForSpell(17131)).toMatchObject({
+      key: "onyxia-flight",
+      candidates: ["Hover", "Fly"],
+      loop: true,
+    });
+    const intervals = new Map<string, BossMechanicAnimationInterval[]>();
+    recordBossMechanicAnimationAura(intervals, "onyxia", 17131, 60_000, true);
+    recordBossMechanicAnimationAura(intervals, "onyxia", 17131, 120_000, false);
+    expect(activeBossMechanicAnimation(intervals, "onyxia", 59_999)).toBeNull();
+    expect(activeBossMechanicAnimation(intervals, "onyxia", 60_000)).toMatchObject({
+      definition: { key: "onyxia-flight", loop: true },
+      startedAtMs: 60_000,
+    });
+    expect(activeBossMechanicAnimation(intervals, "onyxia", 119_999)).not.toBeNull();
+    expect(activeBossMechanicAnimation(intervals, "onyxia", 120_000)).toBeNull();
+    expect(activeBossMechanicAnimation(intervals, "onyxia", 90_000)).not.toBeNull();
+    expect(activeBossMechanicAnimation(intervals, "warder", 90_000)).toBeNull();
+  });
+
   it("registers Herod's Whirlwind clip by spell ID", () => {
     expect(bossMechanicAnimationForSpell(8989)).toMatchObject({
       key: "herod-whirlwind",

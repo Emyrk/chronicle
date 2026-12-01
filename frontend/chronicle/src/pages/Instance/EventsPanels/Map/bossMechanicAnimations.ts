@@ -33,6 +33,12 @@ export interface ActiveBossMechanicAnimation {
 /** Add future bosses as one entry per mechanic. */
 export const BOSS_MECHANIC_ANIMATIONS: readonly BossMechanicAnimationDefinition[] = [
   {
+    key: "onyxia-flight",
+    spellIds: [17131],
+    candidates: ["Hover", "Fly"],
+    loop: true,
+  },
+  {
     key: "herod-whirlwind",
     spellIds: [8989],
     candidates: ["Whirlwind"],

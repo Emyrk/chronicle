@@ -43,6 +43,8 @@ func TestM2AnimationClipName(t *testing.T) {
 		{name: "third attack variant", id: 16, variation: 2, want: "AttackUnarmed3", wantOK: true},
 		{name: "spell cast", id: 53, want: "SpellCastDirected", wantOK: true},
 		{name: "boss special", id: 201, want: "Submerge", wantOK: true},
+		{name: "dragon flight", id: 135, want: "Fly", wantOK: true},
+		{name: "dragon hover", id: 193, want: "Hover", wantOK: true},
 		{name: "unselected emote", id: 69},
 	}
 	for _, test := range tests {
