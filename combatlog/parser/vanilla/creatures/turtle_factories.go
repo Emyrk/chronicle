@@ -149,6 +149,13 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 		)...)
 	}
 
+	if flavor.Has(database.FlavorLunatic) {
+		cres = append(cres, characters.CreatureFactories(
+			// RFC
+			NewNeeruFireblade,
+		)...)
+	}
+
 	return cres
 }
 
