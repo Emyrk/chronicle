@@ -620,6 +620,7 @@ export function SidekickCards({ sidekicks, readOnly = false }: { sidekicks: read
         <Laptop className="mx-auto h-9 w-9 text-muted-foreground" />
         <h2 className="mt-4 font-semibold">No Sidekicks connected</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Connected Chronicle Sidekick installations will appear here after authorization.</p>
+        <Button asChild size="sm" className="mt-4"><Link to="/download">Download Sidekick</Link></Button>
       </Card>
     );
   }
@@ -719,7 +720,8 @@ export function SidekickSettings() {
           ) : null}
         </div>
         <p className="mt-1 max-w-3xl text-muted-foreground">
-          Manage game formats and automatic uploads for each WoW installation reported by Chronicle Sidekick.
+          Manage game formats and automatic uploads for each WoW installation reported by Chronicle Sidekick.{" "}
+          <Link to="/download" className="underline hover:text-foreground">Download Sidekick</Link>
         </p>
       </div>
 

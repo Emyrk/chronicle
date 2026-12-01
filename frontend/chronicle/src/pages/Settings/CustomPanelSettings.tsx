@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { AlertTriangle, Blocks, RefreshCw, Trash2 } from "lucide-react";
-import { Navigate, useLocation } from "react-router-dom";
+import { AlertTriangle, ArrowRight, Blocks, RefreshCw, Sparkles, Trash2 } from "lucide-react";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -97,6 +97,10 @@ export function CustomPanelSettings() {
     <div>
       <h2 className="flex items-center gap-2 text-xl font-semibold"><Blocks className="h-5 w-5" />Developer panels</h2>
       <p className="text-muted-foreground">Manage account-wide trusted JavaScript panel plugins. <a className="underline hover:text-foreground" href="https://github.com/Emyrk/chronicle-panel" target="_blank" rel="noreferrer">Read the example and authoring guide.</a></p>
+    </div>
+    <div className="flex flex-col gap-3 rounded-lg border border-primary/40 bg-primary/10 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex gap-3"><Sparkles className="h-5 w-5 shrink-0 text-primary" /><p><strong>Looking to customize your panels? Use Modules.</strong> Developer panels are an advanced feature for authors building raw JavaScript plugins. Most people should browse, install, or build Modules instead.</p></div>
+      <Button asChild size="sm" className="shrink-0"><Link to="/modules">Browse Modules <ArrowRight className="h-4 w-4" /></Link></Button>
     </div>
     <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
       <div className="flex gap-3"><AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" /><p><strong>Trusted code only.</strong> Developer panels execute arbitrary JavaScript with access to the Chronicle page, your authenticated session, and combat-log data. Only install panels from authors you trust.</p></div>
