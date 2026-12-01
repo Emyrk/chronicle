@@ -1,6 +1,7 @@
 package database_test
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -99,4 +100,39 @@ func TestRankingsEncounterVariants(t *testing.T) {
 		})
 	}
 
+}
+
+func TestSartharionRankingsEncounterVariants(t *testing.T) {
+	t.Parallel()
+	pool, store, realm := setupParsesTest(t)
+	ctx := testutil.Context(t, testutil.WaitLong)
+	killedAt := time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)
+	for i, variant := range []string{"drakes_0", "drakes_1", "drakes_2", "drakes_3", ""} {
+		instance := uuid.New()
+		insertRankingRow(t, pool, store, realm, rankingOpts{instanceID: instance, instanceName: "Obsidian Sanctum", encounterName: "Sartharion", playerGUID: fmt.Sprint(i), playerClass: "MAGE", playerSpec: "Fire", durationSecs: 10, damageDone: 1000, dps: 100, killedAt: killedAt, isBoss: true})
+		v := pgtype.Text{String: variant, Valid: variant != ""}
+		_, err := pool.Exec(ctx, "UPDATE log_instance_encounters SET encounter_variant=$1 WHERE instance_id=$2", v, instance)
+		require.NoError(t, err)
+		_, err = pool.Exec(ctx, "UPDATE encounter_dps_rankings SET encounter_variant=$1 WHERE instance_id=$2", v, instance)
+		require.NoError(t, err)
+	}
+	for _, key := range []string{"", "drakes_0", "drakes_1", "drakes_2", "drakes_3"} {
+		t.Run(key, func(t *testing.T) {
+			t.Parallel()
+			ctx := testutil.Context(t, testutil.WaitMedium)
+			var variants []byte
+			count := 5
+			if key != "" {
+				variants = []byte(fmt.Sprintf(`{"Sartharion":%q}`, key))
+				count = 1
+			}
+			rows, err := store.RankingsLeaderboard(ctx, database.RankingsLeaderboardParams{InstanceNames: []string{"Obsidian Sanctum"}, EncounterNames: []string{"Sartharion"}, EncounterVariants: variants, QueryLimit: 100})
+			require.NoError(t, err)
+			require.Len(t, rows, count)
+			stats, err := store.RankingsKillTimeStats(ctx, database.RankingsKillTimeStatsParams{InstanceName: "Obsidian Sanctum", EncounterNames: []string{"Sartharion"}, EncounterVariants: variants})
+			require.NoError(t, err)
+			require.Len(t, stats, 1)
+			require.EqualValues(t, count, stats[0].Count)
+		})
+	}
 }
