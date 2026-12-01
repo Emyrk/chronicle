@@ -214,7 +214,9 @@ var m2ExportAnimations = map[uint16]string{
 	125: "ChannelCastOmni",
 	126: "Whirlwind",
 	127: "Birth",
+	135: "Fly",
 	181: "DragonStomp",
+	193: "Hover",
 	201: "Submerge",
 	202: "Submerged",
 }

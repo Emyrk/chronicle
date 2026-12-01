@@ -41,7 +41,19 @@ describe("map view settings", () => {
     expect(readStoredEffectSettings().showHiddenUnits).toBe(true);
   });
 
-  it("uses miniatures with game-model fallback by default", () => {
+  it("uses original game models by default", () => {
+    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
+  });
+
+  it("defaults to original game models for saved settings without a model preference", () => {
+    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ bars: false }));
+
+    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
+  });
+
+  it("preserves the saved preference for miniatures", () => {
+    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ gameModelsOnly: false }));
+
     expect(readStoredEffectSettings().gameModelsOnly).toBe(false);
   });
 
@@ -54,7 +66,7 @@ describe("map view settings", () => {
   it("rejects a non-boolean original-model-only setting", () => {
     localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ gameModelsOnly: "yes" }));
 
-    expect(readStoredEffectSettings().gameModelsOnly).toBe(false);
+    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
   });
 
   it("defaults the 3D chip scale to 100 percent", () => {

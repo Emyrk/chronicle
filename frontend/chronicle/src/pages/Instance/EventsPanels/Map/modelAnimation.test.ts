@@ -83,6 +83,20 @@ describe("modelAnimation", () => {
     expect(modelAnimationState(fx, "herod", 15_000, "Stand", true, 14_000).candidates).toEqual(["Death"]);
   });
 
+  it("keeps Onyxia airborne while casting in phase two, then restores ground animations", () => {
+    const fx = createEncounterEffects();
+    recordBossMechanicAnimationAura(fx.bossMechanicAnimationsByUnit, "onyxia", 17131, 60_000, true);
+    recordBossMechanicAnimationAura(fx.bossMechanicAnimationsByUnit, "onyxia", 17131, 120_000, false);
+    const flight = modelAnimationState(fx, "onyxia", 90_000, "Run", true, null);
+    expect(flight).toMatchObject({ candidates: ["Hover", "Fly"], startedAtMs: 60_000, loop: true });
+    expect(selectModelAnimation(new Map([["Stand", {}], ["Hover", {}]]), flight.candidates)).toBe("Hover");
+    expect(selectModelAnimation(new Map([["Stand", {}], ["Fly", {}]]), flight.candidates)).toBe("Fly");
+    expect(selectModelAnimation(new Map([["Stand", {}]]), flight.candidates)).toBe("Stand");
+    expect(modelAnimationState(fx, "onyxia", 120_000, "Walk", false, null).candidates).toEqual(["Walk", "Stand"]);
+    expect(modelAnimationState(fx, "onyxia", 90_000, "Stand", false, 89_000).candidates).toEqual(["Death"]);
+    expect(modelAnimationState(fx, "onyxia", 59_999, "Stand", false, null).candidates).toEqual(["Stand", "Stand"]);
+  });
+
   it("uses a static corpse only after a missing death clip is known", () => {
     expect(usesStaticDeathFallback(1000, "Stand", false)).toBe(false);
     expect(usesStaticDeathFallback(1000, "Stand", true)).toBe(true);

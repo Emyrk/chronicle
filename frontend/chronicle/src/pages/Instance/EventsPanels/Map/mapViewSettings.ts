@@ -41,7 +41,7 @@ export const DEFAULT_EFFECT_SETTINGS: EffectSettings = {
   castMode: "selected",
   trailSeconds: 0,
   chipScalePercent: 100,
-  gameModelsOnly: false,
+  gameModelsOnly: true,
   alignmentOverlay: false,
   showHiddenUnits: false,
 };

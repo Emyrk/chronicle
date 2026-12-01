@@ -371,6 +371,8 @@ describe("mapProcessor", () => {
     send(aura(600, { target: "boss" }));
     send(aura(700, { target: "boss", caster: "boss", spellId: 8989, spellName: "Whirlwind", isBuff: true }));
     send(aura(10_700, { target: "boss", caster: "boss", spellId: 8989, spellName: "Whirlwind", amount: 0, state: AuraState.Removed, transition: AuraTransition.Removed, isBuff: true }));
+    send(aura(11_000, { target: "onyxia", caster: "onyxia", spellId: 17131, spellName: "Hover", isBuff: true }));
+    send(aura(20_000, { target: "onyxia", caster: "onyxia", spellId: 17131, spellName: "Hover", amount: 0, state: AuraState.Removed, transition: AuraTransition.Removed, isBuff: true }));
     const encounter = state.encounters.get("encounter")!;
     const debuffs = encounter.debuffsByUnit;
     const at = start.getTime();
@@ -383,6 +385,9 @@ describe("mapProcessor", () => {
     expect(activeDebuffsAt(debuffs.get("player")!, at + 400)).toEqual([200]);
     expect(encounter.effects.bossMechanicAnimationsByUnit.get("boss")).toEqual([
       { definitionKey: "herod-whirlwind", spellId: 8989, startMs: at + 700, endMs: at + 10_700 },
+    ]);
+    expect(encounter.effects.bossMechanicAnimationsByUnit.get("onyxia")).toEqual([
+      { definitionKey: "onyxia-flight", spellId: 17131, startMs: at + 11_000, endMs: at + 20_000 },
     ]);
     expect(activeDebuffsAt(debuffs.get("player")!, at + 50)).toEqual([]);
   });
