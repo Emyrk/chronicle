@@ -68,3 +68,19 @@ test("unknown landing paths show a local not-found page instead of redirecting",
   assert.doesNotMatch(notFoundPage, /window\.location|http-equiv="refresh"|turtle\.chronicleclassic\.com/);
   assert.doesNotMatch(servers, /turtle\.chronicleclassic\.com/);
 });
+
+test("prerenders every sitemap page, including About and Contact", async () => {
+  const [app, viteConfig, script] = await Promise.all([
+    read("src/App.tsx"),
+    read("vite.config.ts"),
+    read("scripts/prerender-home.mjs"),
+  ]);
+  for (const page of ["about", "contact"]) {
+    assert.ok(app.includes(`pathname.endsWith("/${page}")`));
+    assert.ok(viteConfig.includes(`${page}: "${page}/index.html"`));
+    assert.ok(script.includes(`"/${page}/"`));
+  }
+  assert.match(script, /sitemapPaths\.filter\(\(path\) => path !== "\/"\)/);
+  assert.match(script, /prerenderPage\(pathname, result.state.copyrightYear\)/);
+  assert.match(script, /template.replace\(\s*rootMarker,/);
+});

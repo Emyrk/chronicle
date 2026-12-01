@@ -55,7 +55,7 @@ export const DISCOVERY_URLS: string[] = [
 ];
 
 
-/** The featured server shown in the hero card above the grid. */
+/** The featured server, always the grid's first card regardless of activity. */
 export const FEATURED_SERVER = {
   id: "forever",
   name: "WoW Forever",

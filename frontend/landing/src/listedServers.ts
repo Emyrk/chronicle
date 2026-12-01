@@ -6,8 +6,8 @@ function normalizeURL(url: string): string {
 }
 
 /**
- * Every server rendered on the home page: the featured hero card, then the
- * grid (which skips the featured server), de-duplicated by Chronicle URL.
+ * Every server rendered on the home page, the featured server first,
+ * de-duplicated by Chronicle URL.
  */
 export function listedServers(servers: Pick<ServerEntry, "name" | "chronicleUrl">[]): { name: string; url: string }[] {
   const seen = new Set<string>();

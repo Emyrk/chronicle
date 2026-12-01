@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Search, Upload, X } from "lucide-react";
-import { trackedTenantUrl } from "../trackedLinks";
+import { Search, X } from "lucide-react";
 import { FEATURED_SERVER } from "../data/servers";
 import type { ServerEntry } from "../types";
 import { ServerCard } from "./ServerCard";
 
-/** Sort servers: sponsored first, then by unique player count (14d) descending. */
+/** Sort servers: the featured server (WoW Forever) first whatever its activity, then sponsored, then by unique player count (14d) descending. */
 function sortServers(servers: ServerEntry[]): ServerEntry[] {
   return [...servers].sort((a, b) => {
+    if ((a.id === FEATURED_SERVER.id) !== (b.id === FEATURED_SERVER.id)) return a.id === FEATURED_SERVER.id ? -1 : 1;
     if (a.sponsored && !b.sponsored) return -1;
     if (!a.sponsored && b.sponsored) return 1;
     return (b.uniquePlayers14d ?? 0) - (a.uniquePlayers14d ?? 0);
@@ -128,87 +128,7 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
   }, [servers, query]);
 
   return (
-    <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:px-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--primary-darker)_0%,_transparent_58%)] opacity-40" />
-
-      <header className="relative mb-10 text-center">
-        <img
-          src="/chronicle-logo.svg"
-          alt="Chronicle"
-          className="mx-auto h-20 w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.55)] sm:h-28"
-        />
-        <h1 className="mt-5 font-wow text-2xl font-bold tracking-tight sm:text-4xl">
-          Combat Log Analysis for <span className="text-primary">Classic WoW</span>
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-muted-foreground">
-          <a
-            href="https://github.com/Emyrk/chronicle"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="transition-colors hover:text-foreground"
-          >
-            GitHub
-          </a>
-          <a href="/self-hosting/" className="transition-colors hover:text-foreground">
-            Ask Chronicle about your server →
-          </a>
-        </div>
-      </header>
-
-      <article className="relative mb-12 overflow-hidden rounded-xl border border-primary/60 bg-card shadow-2xl shadow-black/20">
-        <div className="absolute left-5 top-5 z-20 rounded-md bg-primary px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-lg">
-          New · Now supported
-        </div>
-        <div className="grid min-h-[23rem] md:grid-cols-[1.25fr_1fr]">
-          <div className="relative min-h-64 overflow-hidden border-b border-border md:min-h-full md:border-b-0 md:border-r">
-            <img
-              src="/forever/wow-forever-hero.jpg"
-              alt="WoW Forever key art"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-card/75 via-transparent to-black/20 md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-card/25" />
-          </div>
-          <div className="flex flex-col justify-center px-6 py-9 sm:px-10 md:px-8 lg:px-10">
-            <div className="flex items-center gap-3">
-              <img
-                src="https://icons.chronicleclassic.com/servers/forever/logo_sq.avif"
-                alt="WoW Forever logo"
-                className="h-12 w-12 rounded-lg object-contain shadow-md"
-              />
-              <div>
-                <h2 className="font-wow text-3xl font-bold text-foreground">WoW Forever</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Hosted by Chronicle</p>
-              </div>
-            </div>
-            <p className="mt-6 text-base leading-7 text-muted-foreground">
-              Upload your WoW Forever logs today. Chronicle turns every pull into detailed damage, healing, death, and raid-performance analysis.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 lg:flex-row">
-              <a
-                href={trackedTenantUrl(
-                  "https://forever.chronicleclassic.com/",
-                  "featured_server_logs",
-                )}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-              >
-                View WoW Forever logs
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-              <a
-                href={trackedTenantUrl(
-                  "https://forever.chronicleclassic.com/upload",
-                  "featured_server_upload",
-                )}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border px-4 py-3 text-sm font-semibold text-foreground transition hover:border-foreground/30 hover:bg-muted"
-              >
-                <Upload aria-hidden="true" className="h-4 w-4" />
-                Upload a log
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
-
+    <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 sm:px-6 lg:px-8">
       <div className="relative mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-wow text-2xl font-bold text-foreground">All supported servers</h2>
@@ -262,19 +182,17 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
             ))}
           </>
         )}
-        {searchResults
-          .filter(({ server }) => server.id !== FEATURED_SERVER.id)
-          .map(({ server, matches }) => {
-            const dimmed = query.trim() !== "" && !matches;
-            return (
-              <div
-                key={server.id}
-                className={`flex transition-all duration-200 ${dimmed ? "opacity-30 grayscale" : "opacity-100 grayscale-0"}`}
-              >
-                <ServerCard server={server} />
-              </div>
-            );
-          })}
+        {searchResults.map(({ server, matches }) => {
+          const dimmed = query.trim() !== "" && !matches;
+          return (
+            <div
+              key={server.id}
+              className={`flex transition-all duration-200 ${dimmed ? "opacity-30 grayscale" : "opacity-100 grayscale-0"}`}
+            >
+              <ServerCard server={server} />
+            </div>
+          );
+        })}
       </div>
 
     </section>

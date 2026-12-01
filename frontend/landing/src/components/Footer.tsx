@@ -29,6 +29,12 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
             <h4 className="font-semibold mb-3">Chronicle</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
+                <a href="/about/" className="hover:text-foreground transition-colors">About Chronicle</a>
+              </li>
+              <li>
+                <a href="/contact/" className="hover:text-foreground transition-colors">Contact and help</a>
+              </li>
+              <li>
                 <a
                   href={GITHUB_URL}
                   target="_blank"
