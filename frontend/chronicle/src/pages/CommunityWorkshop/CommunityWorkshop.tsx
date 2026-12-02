@@ -44,15 +44,14 @@ export function CommunityWorkshop() {
                 href="https://spanking-ben-producer-tribute.trycloudflare.com/#/pet/crab"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-describedby="pet-stable-preview"
+                aria-describedby="pet-stable-external"
                 className="mt-8 inline-flex items-center gap-3 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 Explore Pet Stable <ArrowUpRight className="size-4" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
-              <p id="pet-stable-preview" className="mt-5 max-w-sm text-xs leading-relaxed text-muted-foreground">
-                <strong className="font-medium text-foreground">Preview · Temporary hosting.</strong>{" "}
-                Opens an external community site. This preview address may change or be unavailable.
+              <p id="pet-stable-external" className="mt-5 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                Opens an external community site.
               </p>
             </div>
           </div>

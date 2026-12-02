@@ -22,7 +22,7 @@ afterEach(() => {
 const renderRoute = () => renderToStaticMarkup(<CommunityWorkshopRoute fallback={<p>Unavailable</p>} />)
 
 describe("Community Workshop", () => {
-  it("shows the featured project and explicit external preview link on Forever", () => {
+  it("shows the featured project and explicit external link on Forever", () => {
     config.data = { dataset_flavor: ["vanilla", "wow-forever"] }
     const html = renderRoute()
     expect(html).toContain("Community Workshop")
@@ -33,8 +33,10 @@ describe("Community Workshop", () => {
     expect(html).toContain('href="https://spanking-ben-producer-tribute.trycloudflare.com/#/pet/crab"')
     expect(html).toContain('target="_blank"')
     expect(html).toContain('rel="noopener noreferrer"')
-    expect(html).toContain('aria-describedby="pet-stable-preview"')
-    expect(html).toContain("Preview · Temporary hosting.")
+    expect(html).toContain('aria-describedby="pet-stable-external"')
+    expect(html).toContain("Opens an external community site.")
+    expect(html).not.toContain("Temporary hosting")
+    expect(html).not.toContain("preview address")
     expect(html).toContain("opens in a new tab")
   })
 
