@@ -1,12 +1,13 @@
 import { useEffect } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { useSupportedInstances } from "@/api/queries"
+import { useSiteConfig, useSupportedInstances } from "@/api/queries"
 import { suggestionQuery } from "./suggestionQuery"
-import { allNavLinks } from "../navItems"
+import { allNavLinks, navGroups } from "../navItems"
 import { matchPages, matchRankings, pickTopResult, raidSearchHref } from "./globalSearch"
 import { validSuggestionQuery } from "./suggestionScheduler"
 
 export function useGlobalSearch(query: string, open = true) {
+  const { data: siteConfig } = useSiteConfig()
   const q = query.trim()
   const enabled = open && validSuggestionQuery(q)
   const suggestions = useQuery(suggestionQuery(q, open))
@@ -15,7 +16,7 @@ export function useGlobalSearch(query: string, open = true) {
     rankings: matchRankings(q, instances ?? []),
     players: enabled ? (suggestions.data?.players ?? []) : [],
     guilds: enabled ? (suggestions.data?.guilds ?? []) : [],
-    pages: matchPages(q, allNavLinks()),
+    pages: matchPages(q, allNavLinks(navGroups(siteConfig?.dataset_flavor))),
   }
   return {
     ...base,
