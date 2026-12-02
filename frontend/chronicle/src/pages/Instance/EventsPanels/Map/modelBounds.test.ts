@@ -34,6 +34,27 @@ describe("standingModelBounds", () => {
     scene.material.dispose();
   });
 
+  it("leaves Stand applied to vertices when a legacy original is baked as a static model", () => {
+    const scene = skinnedModel();
+    const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+    const stand = new THREE.AnimationClip("Stand", 1, [
+      new THREE.QuaternionKeyframeTrack("root_bone.quaternion", [0, 1], [...turn.toArray(), ...turn.toArray()]),
+    ]);
+    standingModelBounds(scene, [stand]);
+    scene.skeleton.update();
+    const baked = new THREE.Box3();
+    const vertex = new THREE.Vector3();
+    for (let index = 0; index < scene.geometry.getAttribute("position").count; index++) {
+      scene.getVertexPosition(index, vertex);
+      baked.expandByPoint(vertex);
+    }
+    // A vertical bind-pose shape now trails along z, as a Flamewaker tail does.
+    expect(baked.getSize(new THREE.Vector3()).y).toBeCloseTo(1);
+    expect(baked.getSize(new THREE.Vector3()).z).toBeCloseTo(2);
+    scene.geometry.dispose();
+    scene.material.dispose();
+  });
+
   it("preserves the existing pose when no Stand clip is available", () => {
     const scene = skinnedModel();
     const box = standingModelBounds(scene, []);
