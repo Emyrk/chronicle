@@ -6,6 +6,17 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
 )
 
+// NewArchdruidKronn treats his scripted fade as a kill. Observed Ursol kills
+// end with Kronn completing spell 34780 on himself, not a slain event.
+func NewArchdruidKronn(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	c, ok := characters.NewDeathOnCast(34780, 62938)(id, all)
+	if !ok {
+		return nil, false
+	}
+	// Lingering damage can still be logged after he disappears.
+	return characters.NewPermanentDeath(c), true
+}
+
 func NewKarrsh(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
 	if entry, ok := id.GetEntry(); !ok || entry != 62934 {
 		return nil, false
