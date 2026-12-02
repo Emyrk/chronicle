@@ -124,3 +124,55 @@ func TestCrittersRemainInactiveWithoutSuppressingOtherActivity(t *testing.T) {
 	require.NoError(t, err)
 	require.False(t, playerChar.IsActive(), "normal player timeouts still work")
 }
+
+func TestClientCastFailuresKeepActiveCreaturesAlive(t *testing.T) {
+	t.Parallel()
+	for _, serverSide := range []bool{false, true} {
+		t.Run(map[bool]string{false: "client", true: "server"}[serverSide], func(t *testing.T) {
+			t.Parallel()
+			chars := NewCharacters(unitdb.New(database.WoWFlavor{}), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
+			player := guid.GUID(1)
+			boss := entryGUID(0xF130000000000000, 15928)
+			idle := entryGUID(0xF130000000000000, 11583)
+			at := time.Date(2026, 10, 19, 16, 0, 6, 390000000, time.UTC)
+			idleChar, _ := chars.Add(idle, at)
+			_, err := chars.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: boss, Amount: 10})
+			require.NoError(t, err)
+			bossChar, _ := chars.Get(boss)
+			// Match the raw-log stall: failures through +87s, then 44s of silence.
+			for _, offset := range []time.Duration{2, 30, 59, 87} {
+				_, err = chars.Process(&messages.SpellFail{MessageBase: messages.Base(at.Add(offset * time.Second)), Caster: player, FailedByServer: serverSide})
+				require.NoError(t, err)
+			}
+			_, err = chars.Process(&messages.Damage{MessageBase: messages.Base(at.Add(131 * time.Second)), Caster: &player, Target: boss, Amount: 10})
+			require.NoError(t, err)
+			require.True(t, bossChar.IsActive())
+			require.False(t, idleChar.IsActive(), "failures must not start idle creatures")
+			if serverSide {
+				require.Len(t, bossChar.Periods(), 2, "server failures must not keep unrelated creatures alive")
+			} else {
+				require.Len(t, bossChar.Periods(), 1, "the fight must span the recording stall")
+			}
+			_, err = chars.Process(&messages.Slain{MessageBase: messages.Base(at.Add(143 * time.Second)), Victim: boss})
+			require.NoError(t, err)
+			_, err = chars.Process(&messages.SpellFail{MessageBase: messages.Base(at.Add(144 * time.Second)), Caster: player})
+			require.NoError(t, err)
+			require.False(t, bossChar.IsActive(), "failures must not revive dead creatures")
+		})
+	}
+}
+
+func TestClientCastFailureDoesNotReviveExpiredActivity(t *testing.T) {
+	t.Parallel()
+	chars := NewCharacters(unitdb.New(database.WoWFlavor{}), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
+	player := guid.GUID(1)
+	boss := entryGUID(0xF130000000000000, 15928)
+	at := time.Date(2026, 10, 19, 16, 0, 0, 0, time.UTC)
+	_, err := chars.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: boss, Amount: 10})
+	require.NoError(t, err)
+	_, err = chars.Process(&messages.SpellFail{MessageBase: messages.Base(at.Add(61 * time.Second)), Caster: player})
+	require.NoError(t, err)
+	bossChar, _ := chars.Get(boss)
+	require.False(t, bossChar.IsActive())
+	require.Len(t, bossChar.Periods(), 1)
+}

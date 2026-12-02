@@ -1474,10 +1474,8 @@ func (p *Parser) spellFail(_ context.Context, ts time.Time, m *Matched) ([]messa
 		serverSide = m.Bool()
 	}
 
-	if !serverSide {
-		return []messages.Message{}, nil
-	}
-
+	// Client-side failures can be the only events recorded during a connection
+	// stall. Preserve them so activity tracking can keep the current fight alive.
 	return set(&messages.SpellFail{
 		MessageBase:    messages.Base(ts),
 		SpellData:      spell,
