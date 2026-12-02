@@ -1,9 +1,10 @@
 package creatures
 
 import (
-	"github.com/Emyrk/chronicle/combatlog/parser/guid"
-
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 )
 
 // NewArchdruidKronn treats his scripted fade as a kill. Observed Ursol kills
@@ -14,7 +15,75 @@ func NewArchdruidKronn(id guid.GUID, all *characters.Characters) (characters.Cha
 		return nil, false
 	}
 	// Lingering damage can still be logged after he disappears.
-	return characters.NewPermanentDeath(c), true
+	return &ArchdruidKronn{characters.NewPermanentDeath(c)}, true
+}
+
+var kronnSummonEntries = [...]uint32{
+	57646, // Dreadful Miasma
+	57647, // Invading Miasma
+	57648, // Xavian Image
+	57649, // Xavian Form
+	60699, // Dreamform of Kronn
+}
+
+type ArchdruidKronn struct {
+	*characters.PermanentDeath
+}
+
+func (c *ArchdruidKronn) Process(m messages.Message) error {
+	wasActive := c.IsActive()
+	if err := c.PermanentDeath.Process(m); err != nil {
+		return err
+	}
+	// Only confirmed defeat resolves the remaining summons, never a wipe.
+	if wasActive && c.LastEndState() == period.EndStateSlain {
+		for _, entry := range kronnSummonEntries {
+			for _, add := range c.Lookup().ByEntry[entry] {
+				if add.IsActive() {
+					add.Died("kronn_defeated", m)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type KronnSummon struct {
+	*characters.Common
+}
+
+func NewKronnSummon(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	if !id.IsCreature() {
+		return nil, false
+	}
+	entry, _ := id.GetEntry()
+	for _, match := range kronnSummonEntries {
+		if entry == match {
+			base := characters.NewCommonCharacter(id, all)
+			// The captured logs have no death events for the miasmas, images,
+			// or dreamforms. Treat their despawns like Nightmare Fiends.
+			// Xavian Forms do have normal death events.
+			if entry != 57649 {
+				base.WithTimeoutAsDeath()
+			}
+			return &KronnSummon{base}, true
+		}
+	}
+	return nil, false
+}
+
+func (c *KronnSummon) Process(m messages.Message) error {
+	for _, boss := range c.Lookup().ByEntry[62938] {
+		if boss.LastEndState() == period.EndStateSlain {
+			// Keep the damage events, but do not let existing or newly observed
+			// summons start another fight after Kronn's fade.
+			if c.IsActive() {
+				c.Died("kronn_defeated", m)
+			}
+			return nil
+		}
+	}
+	return c.Common.Process(m)
 }
 
 func NewKarrsh(id guid.GUID, all *characters.Characters) (characters.Character, bool) {

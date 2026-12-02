@@ -112,6 +112,7 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 			NewPortalOfMadness,
 			// Timbermaw Hold
 			NewArchdruidKronn,
+			NewKronnSummon,
 			NewKarrsh,
 			NewChieftainPartath,
 			NewOrmanos,

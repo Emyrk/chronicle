@@ -1,15 +1,21 @@
 package creatures_test
 
 import (
+	"context"
+	"log/slog"
 	"testing"
 	"time"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/instances"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
 	"github.com/Emyrk/chronicle/combatlog/parser/vanilla/creatures"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/stretchr/testify/require"
@@ -91,6 +97,12 @@ func TestArchdruidKronnWipeThenFade(t *testing.T) {
 	_, err = chars.Process(damage(start.Add(3*time.Minute), player, kronn))
 	require.NoError(t, err)
 	require.True(t, c.IsActive(), "a wipe must allow another pull")
+	addID := creatureGUID(57646, 2)
+	_, err = chars.Process(damage(start.Add(3*time.Minute), addID, player))
+	require.NoError(t, err)
+	add, ok := chars.Get(addID)
+	require.True(t, ok)
+	require.True(t, add.IsActive(), "summons must still contribute activity after a wipe")
 	_, err = chars.Process(spellGo(start.Add(3*time.Minute+time.Second), kronn, kronn, 34780))
 	require.NoError(t, err)
 	require.False(t, c.IsActive())
@@ -114,6 +126,81 @@ func TestArchdruidKronnFadeFlavorScope(t *testing.T) {
 			c, ok := chars.Get(kronn)
 			require.True(t, ok)
 			require.True(t, c.IsActive(), "fade detection must only apply to Nightmare of Ursol")
+		})
+	}
+}
+
+// Exercise classification as well as character state: timed-out summons used to
+// leave Kronn partial even though the fade correctly marked the boss slain.
+func TestArchdruidKronnSummonsEncounter(t *testing.T) {
+	t.Parallel()
+	for _, complete := range []bool{false, true} {
+		name := "wipe"
+		if complete {
+			name = "fade"
+		}
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol}
+			ctx := parsectx.With(context.Background(), parsectx.Context{Flavor: flavor})
+			h := instances.TimbermawHoldFactory.NewHookable(ctx, slog.Default(), unitdb.New(flavor), zone.Zone{Name: "Timbermaw Hold"}, flavor)
+			start := time.Unix(1700000000, 0)
+			player := guid.GUID(1)
+			kronn := creatureGUID(62938, 1)
+			entries := []uint32{57646, 57647, 57648, 57649, 60699}
+			require.NoError(t, h.Process(damage(start, kronn, player)))
+			for i, entry := range entries {
+				add := creatureGUID(entry, uint32(i+2))
+				require.NoError(t, h.Process(damage(start.Add(time.Second), add, player)))
+			}
+			// Unlike the other summons, Xavian Form has a normal death event.
+			require.NoError(t, h.Process(slain(start.Add(10*time.Second), player, creatureGUID(57649, 5))))
+			// Keep Kronn active while the first wave despawns without death events.
+			require.NoError(t, h.Process(damage(start.Add(50*time.Second), kronn, player)))
+			require.NoError(t, h.Process(damage(start.Add(70*time.Second), kronn, player)))
+			for i, entry := range entries {
+				add, ok := h.Characters.Get(creatureGUID(entry, uint32(i+2)))
+				require.True(t, ok)
+				require.False(t, add.IsActive())
+				require.Equal(t, period.EndStateSlain, add.LastEndState())
+			}
+			// A second wave is still active when the boss fades or the raid wipes.
+			for i, entry := range entries {
+				add := creatureGUID(entry, uint32(i+20))
+				require.NoError(t, h.Process(damage(start.Add(75*time.Second), add, player)))
+			}
+			end := start.Add(80 * time.Second)
+			if complete {
+				require.NoError(t, h.Process(spellGo(end, kronn, kronn, 34780)))
+				require.False(t, h.FightActive(), "summons must end with Kronn")
+				for j, delay := range []time.Duration{time.Second, 8 * time.Second, 2 * time.Minute} {
+					for i, entry := range entries {
+						for _, spawn := range []uint32{uint32(i + 20), uint32(i + 40 + j*10)} {
+							add := creatureGUID(entry, spawn)
+							require.NoError(t, h.Process(damage(end.Add(delay), add, player)))
+							require.NoError(t, h.Process(damage(end.Add(delay), player, add)))
+							c, ok := h.Characters.Get(add)
+							require.True(t, ok)
+							require.False(t, c.IsActive(), "old and new summons must not reopen the fight")
+						}
+					}
+				}
+			} else {
+				require.NoError(t, h.Process(slain(end, kronn, player)))
+				require.NoError(t, h.Process(messages.TimedOut(end.Add(2*time.Minute))))
+			}
+			result, err := h.Finalize(ctx)
+			require.NoError(t, err)
+			require.Len(t, result.Encounters, 1)
+			e := result.Encounters[0]
+			require.Equal(t, "Archdruid Kronn", e.Name)
+			if complete {
+				require.Equal(t, encounter.KillTypeClean, e.KillType)
+				require.Empty(t, e.Remaining)
+				require.Equal(t, end, e.Combat.End)
+			} else {
+				require.Equal(t, encounter.KillTypeWipe, e.KillType)
+			}
 		})
 	}
 }
