@@ -417,3 +417,32 @@ func slain(ts time.Time, killer guid.GUID, victim guid.GUID) *messages.Slain {
 		Killer:      &killer,
 	}
 }
+
+func TestThaddiusParty_ClientFailuresBridgeRecordingStall(t *testing.T) {
+	t.Parallel()
+	chars := characters.NewCharacters(unitdb.New(database.WoWFlavor{database.FlavorVanilla}), creatures.TurtleCharacterFactories(), identifier.NewIdentifier(map[uint32]identifier.Identity{}))
+	player := guid.GUID(0x85F08)
+	boss := guid.GUID(0xF130003E380159A0)
+	// From MH72512wxEta6vLI: normal combat stops at 16:00:06.390,
+	// local failures continue until 16:01:33.640, combat resumes at
+	// 16:02:17.625, and Thaddius dies at 16:02:29.547.
+	start := time.UnixMilli(1792425606390)
+	_, err := chars.Process(damage(start, player, boss))
+	require.NoError(t, err)
+	for _, offset := range []time.Duration{2 * time.Second, 30 * time.Second, 59 * time.Second, 87250 * time.Millisecond} {
+		_, err = chars.Process(&messages.SpellFail{MessageBase: messages.Base(start.Add(offset)), Caster: player, FailedByServer: false})
+		require.NoError(t, err)
+	}
+	_, err = chars.Process(damage(time.UnixMilli(1792425737625), player, boss))
+	require.NoError(t, err)
+	_, err = chars.Process(slain(time.UnixMilli(1792425749547), player, boss))
+	require.NoError(t, err)
+	character, ok := chars.Get(boss)
+	require.True(t, ok)
+	require.False(t, character.IsActive())
+	periods := character.Periods()
+	require.Len(t, periods, 1, "the kill must not become a separate 11.922-second period")
+	require.Equal(t, start, periods[0].Start.Timestamp.Date())
+	require.Equal(t, time.UnixMilli(1792425749547), periods[0].End.Timestamp.Date())
+	require.Equal(t, period.EndStateSlain, periods[0].EndState)
+}

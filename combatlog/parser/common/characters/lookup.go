@@ -271,6 +271,15 @@ func (c *Characters) Process(m messages.Message) (bool, error) {
 			}
 		}
 
+		// During a recording/network stall, local cast failures may continue while
+		// all server combat events disappear. Prefer a long fight with low DPS
+		// over timing out and reporting its tail as an implausibly short kill.
+		// Bump only existing creature activity; normal timeout processing still
+		// runs first, so a late failure cannot revive an expired period.
+		if failure, ok := m.(*messages.SpellFail); ok && !failure.FailedByServer && before && char.ID().IsCreature() {
+			failure.MarkActivityBump("client-side cast failure keepalive", char.ID())
+		}
+
 		// TODO: Dead characters that will never return should be removed from processing?
 		// Or at least have some kind of speedup
 		err := char.Process(m)
