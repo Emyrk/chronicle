@@ -221,10 +221,11 @@ func TestTimeoutAsDeathIfEntryAliveRequiresActiveEntry(t *testing.T) {
 func TestUnitCombatExitGrace(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct {
-		name                                string
-		inCombat, otherUnit, bump, inactive bool
+		name                                      string
+		inCombat, otherUnit, bump, inactive, boss bool
 	}{
 		{name: "exit resets"},
+		{name: "boss exit does not reset", boss: true},
 		{name: "combat enter does not reset", inCombat: true},
 		{name: "other unit does not reset", otherUnit: true},
 		{name: "damage cancels reset", bump: true},
@@ -233,7 +234,7 @@ func TestUnitCombatExitGrace(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			db := unitdb.New(database.WoWFlavor{})
-			chars := NewCharacters(db, nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
+			chars := NewCharacters(db, nil, identifier.NewIdentifier(map[uint32]identifier.Identity{2116: {Boss: tc.boss}}))
 			mob := guid.GUID(0xF130000844000002)
 			player := guid.GUID(1)
 			c := NewCommonCharacter(mob, chars)
@@ -259,7 +260,7 @@ func TestUnitCombatExitGrace(t *testing.T) {
 			}
 			p, ok := c.CurrentPeriod()
 			require.True(t, ok)
-			if tc.inCombat || tc.otherUnit || tc.bump {
+			if tc.inCombat || tc.otherUnit || tc.bump || tc.boss {
 				require.True(t, c.IsActive())
 				return
 			}
