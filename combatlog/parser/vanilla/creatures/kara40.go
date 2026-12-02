@@ -33,6 +33,14 @@ func NewNetherInfernal(id guid.GUID, all *characters.Characters) (characters.Cha
 	return c, true
 }
 
+func NewGreenAffinity(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	entry, ok := id.GetEntry()
+	if !ok || entry != 59985 {
+		return nil, false
+	}
+	return characters.NewNamedNeverActive(id, all, "Green Affinity"), true
+}
+
 func NewLivingStone(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
 	if entry, ok := id.GetEntry(); !ok || entry != 59959 {
 		return nil, false
