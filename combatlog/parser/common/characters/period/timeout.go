@@ -10,8 +10,8 @@ import (
 
 var _ IsPeriod = (*InactivityPeriod)(nil)
 
-// ResetGracePeriod is the duration to wait after CC fades before marking
-// a period as reset. If activity occurs within this window, the reset is cancelled.
+// ResetGracePeriod is the duration to wait after CC fades or a unit leaves
+// combat before marking a period as reset. Activity within this window cancels it.
 const ResetGracePeriod = 5 * time.Second
 
 // InactivityTimer tracks an inactivity-based timeout for a working period.
@@ -81,7 +81,7 @@ func (p *InactivityPeriod) Bump(reason string, m messages.Message) {
 // EnterResetGracePeriod puts the period into a pending reset state.
 // If no activity occurs before the deadline, the period ends with EndStateReset.
 func (p *InactivityPeriod) EnterResetGracePeriod(reason string, m messages.Message) {
-	if !p.IsActive() {
+	if !p.IsActive() || p.Meta.PendingReset {
 		return
 	}
 	p.Meta.PendingReset = true
@@ -104,18 +104,19 @@ func (p *InactivityPeriod) HandleTimeout(now time.Time) bool {
 		return false
 	}
 
-	// Check pending reset grace period first
-	if p.Meta.PendingReset && now.After(p.Meta.ResetDeadline) {
-		reason := "reset"
+	// Resolve the earlier deadline, even if the next message arrives after both.
+	if p.Meta.PendingReset && !p.Meta.ResetDeadline.After(p.Meta.NextTimeout) && !now.Before(p.Meta.ResetDeadline) {
+		reason := p.Meta.ResetReason
 		if isAura, ok := p.Meta.ResetMessage.(*messages.Aura); ok {
 			reason += ": " + isAura.SpellName
 		}
-		p.ResetTimeout(reason, now)
+		p.ResetTimeout(reason, p.Meta.ResetDeadline)
 		return true
 	}
 
-	// Normal inactivity timeout
-	if now.After(p.Meta.NextTimeout) {
+	// Preserve the normal timeout boundary unless a pending reset requires
+	// resolving the earlier inactivity deadline exactly.
+	if now.After(p.Meta.NextTimeout) || (p.Meta.PendingReset && now.Equal(p.Meta.NextTimeout)) {
 		p.Timeout("inactivity", p.Meta.NextTimeout)
 		if p.timeoutAsDeathIf != nil && p.timeoutAsDeathIf() {
 			p.EndState = EndStateSlain

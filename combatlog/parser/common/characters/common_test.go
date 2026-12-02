@@ -217,3 +217,56 @@ func TestTimeoutAsDeathIfEntryAliveRequiresActiveEntry(t *testing.T) {
 	require.NoError(t, trash.Process(messages.TimedOut(base.Add(2*time.Second))))
 	require.Equal(t, period.EndStateTimeout, trash.LastEndState())
 }
+
+func TestUnitCombatExitGrace(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name                                      string
+		inCombat, otherUnit, bump, inactive, boss bool
+	}{
+		{name: "exit resets"},
+		{name: "boss exit does not reset", boss: true},
+		{name: "combat enter does not reset", inCombat: true},
+		{name: "other unit does not reset", otherUnit: true},
+		{name: "damage cancels reset", bump: true},
+		{name: "exit does not activate", inactive: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			db := unitdb.New(database.WoWFlavor{})
+			chars := NewCharacters(db, nil, identifier.NewIdentifier(map[uint32]identifier.Identity{2116: {Boss: tc.boss}}))
+			mob := guid.GUID(0xF130000844000002)
+			player := guid.GUID(1)
+			c := NewCommonCharacter(mob, chars)
+			base := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+			damage := func(at time.Duration) *messages.Damage {
+				return &messages.Damage{MessageBase: messages.Base(base.Add(at)), Caster: &player, Target: mob, Amount: 1}
+			}
+			if !tc.inactive {
+				c.Start("damage", damage(0))
+			}
+			unit := mob
+			if tc.otherUnit {
+				unit = player
+			}
+			require.NoError(t, c.Process(&messages.UnitCombatState{MessageBase: messages.Base(base.Add(time.Second)), Unit: unit, InCombat: tc.inCombat}))
+			if tc.bump {
+				require.NoError(t, c.Process(damage(3*time.Second)))
+			}
+			require.NoError(t, c.Process(&messages.UnitCombatState{MessageBase: messages.Base(base.Add(6 * time.Second)), Unit: player, InCombat: true}))
+			if tc.inactive {
+				require.False(t, c.IsActive())
+				return
+			}
+			p, ok := c.CurrentPeriod()
+			require.True(t, ok)
+			if tc.inCombat || tc.otherUnit || tc.bump || tc.boss {
+				require.True(t, c.IsActive())
+				return
+			}
+			require.False(t, c.IsActive())
+			require.Equal(t, period.EndStateReset, p.EndState)
+			require.Equal(t, base.Add(6*time.Second), p.End.Timestamp.Date())
+		})
+	}
+}

@@ -119,6 +119,17 @@ func ProcessCommonActivity(c CharacterBase, m messages.Message) error {
 	}
 
 	switch data := m.(type) {
+	case *messages.UnitCombatState:
+		if data.Unit == c.ID() && !data.InCombat {
+			// Bosses can leave combat during scripted transitions. Keep their
+			// existing encounter-specific and inactivity handling.
+			if idf := c.Lookup().idf; idf != nil && idf.IdentifyUnit(c.ID()).Boss {
+				return nil
+			}
+			if cur, ok := c.CurrentPeriodIsPeriod(); ok {
+				cur.EnterResetGracePeriod("unit left combat", m)
+			}
+		}
 	case *messages.Cast:
 		if data.Target != nil && (*data.Target).Gid == c.ID() {
 			if data.Action == types.CastActionsCasts && IsImmobilizeCC(data.Spell.Name) {
