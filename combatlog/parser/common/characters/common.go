@@ -119,6 +119,12 @@ func ProcessCommonActivity(c CharacterBase, m messages.Message) error {
 	}
 
 	switch data := m.(type) {
+	case *messages.UnitCombatState:
+		if data.Unit == c.ID() && !data.InCombat {
+			if cur, ok := c.CurrentPeriodIsPeriod(); ok {
+				cur.EnterResetGracePeriod("unit left combat", m)
+			}
+		}
 	case *messages.Cast:
 		if data.Target != nil && (*data.Target).Gid == c.ID() {
 			if data.Action == types.CastActionsCasts && IsImmobilizeCC(data.Spell.Name) {
