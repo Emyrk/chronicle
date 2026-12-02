@@ -38,6 +38,9 @@ describe("Community Workshop", () => {
     expect(html).not.toContain("Temporary hosting")
     expect(html).not.toContain("preview address")
     expect(html).toContain("opens in a new tab")
+    expect(html).toContain("Pet Stable is the first project here.")
+    expect(html).toContain("Submit yours on Discord")
+    expect(html).toContain('href="https://discord.gg/gz97ABFVAj"')
   })
 
   it.each([undefined, [], ["turtle"], ["epoch"], ["wow-wrath"]])("hides the direct route and every navigation entry for %j", (flavors) => {

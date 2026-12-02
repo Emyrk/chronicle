@@ -1,4 +1,6 @@
-import { ArrowUpRight, Hammer, PawPrint } from "lucide-react"
+import { ArrowUpRight, Hammer, MessageCircle, PawPrint } from "lucide-react"
+
+const DISCORD_URL = "https://discord.gg/gz97ABFVAj"
 
 export function CommunityWorkshop() {
   return (
@@ -57,10 +59,26 @@ export function CommunityWorkshop() {
           </div>
         </article>
       </section>
-      <footer className="mt-8 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-        <Hammer className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        <p>Built by the community. Discovered on Chronicle.</p>
-      </footer>
+      <section aria-labelledby="submit-project" className="mt-8 flex flex-col items-start gap-5 rounded-xl border border-dashed border-border p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex items-start gap-3">
+          <Hammer className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <div>
+            <h2 id="submit-project" className="font-serif text-xl text-foreground">The workshop is just getting started</h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Pet Stable is the first project here. Built something useful for Forever players? Share it in our Discord and we'll get it added.
+            </p>
+          </div>
+        </div>
+        <a
+          href={DISCORD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
+          <MessageCircle className="size-4" aria-hidden="true" /> Submit yours on Discord
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      </section>
     </div>
   )
 }
