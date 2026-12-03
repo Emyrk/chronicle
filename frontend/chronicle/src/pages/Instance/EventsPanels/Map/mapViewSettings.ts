@@ -17,8 +17,6 @@ export interface EffectSettings {
   trailSeconds: number;
   /** Size of units on the 3D map, as a percentage of their normal size. */
   chipScalePercent: number;
-  /** Use only original game models, leaving the standard marker when none is published. */
-  gameModelsOnly: boolean;
   /** Translucent 2D artwork over the dungeon mesh for coordinate debugging. */
   alignmentOverlay: boolean;
   /** Reveal units suppressed by map-specific cleanup rules. */
@@ -41,7 +39,6 @@ export const DEFAULT_EFFECT_SETTINGS: EffectSettings = {
   castMode: "selected",
   trailSeconds: 0,
   chipScalePercent: 100,
-  gameModelsOnly: true,
   alignmentOverlay: false,
   showHiddenUnits: false,
 };
@@ -73,7 +70,8 @@ export function readStoredEffectSettings(): EffectSettings {
     if (!CAST_MODES.some((mode) => mode.value === settings.castMode)) settings.castMode = "selected";
     if (!DENSITY_OPTIONS.includes(settings.maxEffects)) settings.maxEffects = MAX_EFFECT_PRIMITIVES;
     if (!TRAIL_OPTIONS.some((option) => option.value === settings.trailSeconds)) settings.trailSeconds = DEFAULT_EFFECT_SETTINGS.trailSeconds;
-    if (typeof stored.gameModelsOnly !== "boolean") settings.gameModelsOnly = DEFAULT_EFFECT_SETTINGS.gameModelsOnly;
+    // Drop the retired model preference so saved settings cannot re-enable miniatures.
+    if ("gameModelsOnly" in settings) delete settings.gameModelsOnly;
     settings.chipScalePercent = typeof settings.chipScalePercent === "number" && Number.isFinite(settings.chipScalePercent)
       ? Math.min(MAX_CHIP_SCALE_PERCENT, Math.max(MIN_CHIP_SCALE_PERCENT, settings.chipScalePercent))
       : DEFAULT_EFFECT_SETTINGS.chipScalePercent;

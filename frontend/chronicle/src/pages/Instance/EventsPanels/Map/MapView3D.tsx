@@ -360,7 +360,7 @@ export default function MapView3D({
         ? replayPositionAt(marker.positions, smoothMs, marker.kind === "player") ?? marker.sample
         : marker.sample;
       const point = sample === marker.sample ? marker.point : projectSample(sample) ?? marker.point;
-      const model = replayModel(marker.entry, unitModelUrls, effectSettings.gameModelsOnly);
+      const model = replayModel(marker.entry, unitModelUrls);
       let previousSample: MapPositionSample | undefined;
       for (let index = marker.positions.length - 1; index >= 0; index--) {
         if (marker.positions[index].timestampMs < sample.timestampMs) {
@@ -403,7 +403,7 @@ export default function MapView3D({
       }];
     });
     scene.setUnits(units);
-  }, [bossGuids, dispelOf, effectSettings.gameModelsOnly, effectSettings.trailSeconds, frozen, markers, projectSample, showBars, smoothMs, specializations, unitCallouts, unitModelUrls, worldCoordinates]);
+  }, [bossGuids, dispelOf, effectSettings.trailSeconds, frozen, markers, projectSample, showBars, smoothMs, specializations, unitCallouts, unitModelUrls, worldCoordinates]);
 
   useEffect(() => {
     sceneRef.current?.setUnitRoles(unitRoles ?? NO_ROLES);

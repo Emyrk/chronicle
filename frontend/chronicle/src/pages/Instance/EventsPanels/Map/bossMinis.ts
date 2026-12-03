@@ -39,7 +39,7 @@ export interface PublishedUnitModelUrls {
 }
 
 export interface ReplayModelSelection extends PublishedUnitModel {
-  kind: "miniature" | "game";
+  kind: "game";
 }
 
 function stripTrailingSlash(value: string): string {
@@ -171,20 +171,12 @@ export function miniatureUrl(entry: number | undefined, published: ReadonlyMap<n
   return entry === undefined ? undefined : published?.get(entry);
 }
 
-/**
- * Picks the model shown on the replay map. Original-model-only mode (the default)
- * leaves units without a published game model on their standard map marker.
- * When disabled, miniatures win, with an original game model as the fallback.
- */
+/** Uses only original game models; unpublished units keep their standard map marker. */
 export function replayModel(
   entry: number | undefined,
   published: PublishedUnitModelUrls | undefined,
-  gameModelsOnly: boolean,
 ): ReplayModelSelection | undefined {
   if (entry === undefined || !published) return undefined;
   const gameModel = published.gameModels.get(entry);
-  if (gameModelsOnly) return gameModel ? { ...gameModel, kind: "game" } : undefined;
-  const miniature = published.miniatures.get(entry);
-  if (miniature) return { ...miniature, kind: "miniature" };
   return gameModel ? { ...gameModel, kind: "game" } : undefined;
 }

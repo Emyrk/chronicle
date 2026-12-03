@@ -41,32 +41,10 @@ describe("map view settings", () => {
     expect(readStoredEffectSettings().showHiddenUnits).toBe(true);
   });
 
-  it("uses original game models by default", () => {
-    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
-  });
+  it.each([false, true, "yes"])("ignores the obsolete model preference %s", (gameModelsOnly) => {
+    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ gameModelsOnly, bars: false }));
 
-  it("defaults to original game models for saved settings without a model preference", () => {
-    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ bars: false }));
-
-    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
-  });
-
-  it("preserves the saved preference for miniatures", () => {
-    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ gameModelsOnly: false }));
-
-    expect(readStoredEffectSettings().gameModelsOnly).toBe(false);
-  });
-
-  it("restores the original-model-only setting", () => {
-    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ gameModelsOnly: true }));
-
-    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
-  });
-
-  it("rejects a non-boolean original-model-only setting", () => {
-    localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify({ gameModelsOnly: "yes" }));
-
-    expect(readStoredEffectSettings().gameModelsOnly).toBe(true);
+    expect(readStoredEffectSettings()).toEqual({ ...DEFAULT_EFFECT_SETTINGS, bars: false });
   });
 
   it("defaults the 3D chip scale to 100 percent", () => {
