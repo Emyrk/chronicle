@@ -254,7 +254,7 @@ func (c *Characters) Process(m messages.Message) (bool, error) {
 
 	boundary, isBoundary := m.(*messages.EncounterBoundary)
 	if isBoundary {
-		c.explicitEncounter = boundary.Active
+		c.explicitEncounter = boundary.Active || boundary.PreserveActivity
 	}
 
 	forAllErr := c.All.ForEachAwake(m.Date(), func(char Character) error {
