@@ -101,7 +101,14 @@ export interface MapRecord {
   art?: MapArtAssociation[];
 }
 
+export interface MapGeneratedFloor {
+  name: string;
+  bounds: MapFloorBounds;
+}
+
 export interface MapInstanceFloor {
+  /** Explicit non-native floor, owned by the render layer. */
+  generated?: MapGeneratedFloor;
   floor: number;
   preferred2D?: "renders" | "art";
   width: number;
@@ -215,7 +222,7 @@ export function recoverMapManifestBase(value: unknown, namespace: MapManifestNam
     ...manifest,
     instances: manifest.instances.filter((instance) => !instance.reusedFrom).map(({ floorSupport: _floorSupport, reusedFrom: _reusedFrom, styled: _styled, renders: _renders, mesh: _mesh, ...instance }) => ({
       ...instance,
-      floors: instance.floors.map(({ preferred2D: _preferred2D, renders: _floorRenders, mesh: _floorMesh, ...floor }) => floor),
+      floors: instance.floors.filter((floor) => !floor.generated).map(({ preferred2D: _preferred2D, renders: _floorRenders, mesh: _floorMesh, ...floor }) => floor),
     })),
   };
 }
@@ -229,8 +236,8 @@ export function recoverMapManifestLayers(value: unknown): MapManifestLayers {
     ? [{ mapID: instance.mapID, name: instance.name, styled: instance.styled }]
     : []);
   const renders = manifest.instances.filter((instance) => !instance.reusedFrom).flatMap((instance) => {
-    const floors = instance.floors.flatMap((floor) => floor.renders || floor.preferred2D !== undefined
-      ? [{ floor: floor.floor, ...(floor.preferred2D === undefined ? {} : { preferred2D: floor.preferred2D }), ...(floor.renders ? { renders: floor.renders } : {}) }]
+    const floors = instance.floors.flatMap((floor) => floor.generated || floor.renders || floor.preferred2D !== undefined
+      ? [{ floor: floor.floor, ...(floor.generated ? { generated: floor.generated } : {}), ...(floor.preferred2D === undefined ? {} : { preferred2D: floor.preferred2D }), ...(floor.renders ? { renders: floor.renders } : {}) }]
       : []);
     return instance.renders || floors.length > 0
       ? [{ mapID: instance.mapID, name: instance.name, ...(instance.renders ? { renders: instance.renders } : {}), ...(floors.length > 0 ? { floors } : {}) }]
@@ -251,6 +258,7 @@ export function recoverMapManifestLayers(value: unknown): MapManifestLayers {
 }
 
 export interface MapLayerFloor {
+  generated?: MapGeneratedFloor;
   floor: number;
   preferred2D?: "renders" | "art";
   renders?: MapManualRender;
@@ -464,8 +472,18 @@ function parseRecord(value: unknown, context: string): MapRecord {
   return result;
 }
 
+function parseGeneratedFloor(value: unknown, context: string): MapGeneratedFloor {
+  const input = object(value, context, ["name", "bounds"]);
+  const name = string(input.name, `${context}.name`, "");
+  const bounds = parseBounds(input.bounds, `${context}.bounds`);
+  if (!name.trim() || !(bounds.minX < bounds.maxX && bounds.minY < bounds.maxY)) {
+    throw new TypeError(`${context} requires a name and calibrated bounds`);
+  }
+  return { name, bounds };
+}
+
 function parseFloor(value: unknown, context: string): MapInstanceFloor {
-  const input = object(value, context, ["floor", "preferred2D", "width", "height", "tileWidth", "tileHeight", "bounds", "tiles", "renders", "mesh"]);
+  const input = object(value, context, ["floor", "generated", "preferred2D", "width", "height", "tileWidth", "tileHeight", "bounds", "tiles", "renders", "mesh"]);
   const result: MapInstanceFloor = {
     floor: integer(input.floor, `${context}.floor`, 0),
     width: integer(input.width, `${context}.width`, 0),
@@ -478,6 +496,10 @@ function parseFloor(value: unknown, context: string): MapInstanceFloor {
   const bounds = optional(input.bounds, (entry) => parseBounds(entry, `${context}.bounds`));
   const renders = optional(input.renders, (entry) => parseManualRender(entry, `${context}.renders`));
   const mesh = optional(input.mesh, (entry) => parseMesh(entry, `${context}.mesh`));
+  if (input.generated !== undefined) {
+    result.generated = parseGeneratedFloor(input.generated, `${context}.generated`);
+    if (result.tiles.length || result.width || result.height || result.tileWidth || result.tileHeight) throw new TypeError(`${context} generated floor cannot contain native artwork`);
+  }
   if (preferred) result.preferred2D = preferred;
   if (bounds) result.bounds = bounds;
   if (renders) result.renders = renders;
@@ -597,11 +619,12 @@ export function parseMapLayer(value: unknown): MapLayerManifest {
       const meshes = optional(item.mesh, (art) => parseMesh(art, `${context}.mesh`));
       const floors = optional(item.floors, (entries) => array(entries, `${context}.floors`).map((floor, floorIndex) => {
         const floorContext = `${context}.floors[${floorIndex}]`;
-        const floorItem = object(floor, floorContext, ["floor", "preferred2D", "renders", "mesh"]);
+        const floorItem = object(floor, floorContext, ["floor", "generated", "preferred2D", "renders", "mesh"]);
         const parsed: MapLayerFloor = { floor: integer(floorItem.floor, `${floorContext}.floor`) };
         const floorPreferred = optional(floorItem.preferred2D, (value) => preferred2D(value, `${floorContext}.preferred2D`));
         const floorRenders = optional(floorItem.renders, (art) => parseManualRender(art, `${floorContext}.renders`));
         const floorMesh = optional(floorItem.mesh, (art) => parseMesh(art, `${floorContext}.mesh`));
+        if (floorItem.generated !== undefined) parsed.generated = parseGeneratedFloor(floorItem.generated, `${floorContext}.generated`);
         if (floorPreferred) parsed.preferred2D = floorPreferred;
         if (floorRenders) parsed.renders = floorRenders;
         if (floorMesh) parsed.mesh = floorMesh;
@@ -802,7 +825,15 @@ function mergeLayer(
         throw new TypeError(`duplicate ${kind} map layer mapID ${entry.mapID} floor ${floorEntry.floor}`);
       }
       seenFloors.add(floorEntry.floor);
-      const floor = nativeFloors.get(floorEntry.floor);
+      let floor = nativeFloors.get(floorEntry.floor);
+      if (floorEntry.generated) {
+        if (kind !== "renders" || floor && !floor.generated) throw new TypeError("generated floor metadata belongs to renders and cannot replace a native floor");
+        if (!floor) {
+          floor = { floor: floorEntry.floor, generated: floorEntry.generated, bounds: floorEntry.generated.bounds, width: 0, height: 0, tileWidth: 0, tileHeight: 0, tiles: [] };
+          instance.floors.push(floor);
+          nativeFloors.set(floor.floor, floor);
+        }
+      }
       if (!floor) throw new TypeError(`unknown ${kind} map layer mapID ${entry.mapID} floor ${floorEntry.floor}`);
       const floorFields = [floorEntry.renders, floorEntry.mesh].filter((field) => field !== undefined).length;
       const artwork = kind === "renders" ? floorEntry.renders : kind === "meshes" ? floorEntry.mesh : undefined;
@@ -833,7 +864,7 @@ export function mergeMapManifests(original: unknown, layers: MapManifestLayers =
     if (instances.has(source.mapID)) throw new TypeError(`duplicate original instance mapID ${source.mapID}`);
     const { floorSupport: _floorSupport, styled: _styled, renders: _renders, mesh: _mesh, ...metadata } = source;
     const floorNumbers = new Set<number>();
-    const floors = metadata.floors.map(({ preferred2D: _preferred2D, renders: _floorRenders, mesh: _floorMesh, ...floor }) => {
+    const floors = metadata.floors.filter((floor) => !floor.generated).map(({ preferred2D: _preferred2D, renders: _floorRenders, mesh: _floorMesh, ...floor }) => {
       if (floorNumbers.has(floor.floor)) throw new TypeError(`duplicate original instance mapID ${source.mapID} floor ${floor.floor}`);
       floorNumbers.add(floor.floor);
       return floor;
@@ -903,7 +934,7 @@ export function validateFloorSupportArtifact(value: unknown, descriptor: MapFloo
   let totalBytes = 0;
   const decode = (value: unknown): DataView => {
     const text = string(value, "support binary");
-    if (text.length > 24 * 1024 * 1024 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(text)) throw new TypeError("invalid support base64");
+    if (text.length > 24 * 1024 * 1024 || text.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(text)) throw new TypeError("invalid support base64");
     const binary = atob(text);
     totalBytes += binary.length;
     if (totalBytes > 32 * 1024 * 1024 || binary.length === 0 || binary.length % 12 !== 0) throw new TypeError("invalid support binary length");

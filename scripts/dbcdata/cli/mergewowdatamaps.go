@@ -42,10 +42,11 @@ type wowMapLayerInstance struct {
 }
 
 type wowMapLayerFloor struct {
-	Floor       int32               `json:"floor"`
-	Preferred2D string              `json:"preferred2D,omitempty"`
-	Mesh        *wowMapMeshInstance `json:"mesh,omitempty"`
-	Renders     *wowMapManualRender `json:"renders,omitempty"`
+	Generated   *wowMapGeneratedFloor `json:"generated,omitempty"`
+	Floor       int32                 `json:"floor"`
+	Preferred2D string                `json:"preferred2D,omitempty"`
+	Mesh        *wowMapMeshInstance   `json:"mesh,omitempty"`
+	Renders     *wowMapManualRender   `json:"renders,omitempty"`
 }
 
 // MergeWowdataMapsCmd joins independently generated instance artwork with
@@ -106,6 +107,13 @@ func mergeWowdataMaps(originalPath, styledPath, meshesPath, rendersPath, outPath
 		// makes rerunning a merge independent of any stale original overlays.
 		instance.ReusedFrom = nil
 		instance.Styled, instance.Mesh, instance.Renders = nil, nil, nil
+		nativeFloors := instance.Floors[:0]
+		for _, floor := range instance.Floors {
+			if floor.Generated == nil {
+				nativeFloors = append(nativeFloors, floor)
+			}
+		}
+		instance.Floors = nativeFloors
 		for floorIndex := range instance.Floors {
 			floor := &instance.Floors[floorIndex]
 			floor.Preferred2D, floor.Mesh, floor.Renders = "", nil, nil
@@ -119,7 +127,7 @@ func mergeWowdataMaps(originalPath, styledPath, meshesPath, rendersPath, outPath
 	if err := mergeWowMapReuseLayer(reusesPath, &manifest, instances, created); err != nil {
 		return err
 	}
-	for _, layer := range []struct{ kind, file string }{{"styled", styledPath}, {"meshes", meshesPath}, {"renders", rendersPath}} {
+	for _, layer := range []struct{ kind, file string }{{"styled", styledPath}, {"renders", rendersPath}, {"meshes", meshesPath}} {
 		if err := mergeWowMapLayer(layer.file, layer.kind, &manifest, instances, created); err != nil {
 			return err
 		}
@@ -292,8 +300,17 @@ func applyWowMapLayerEntry(kind string, entry wowMapLayerInstance, instance *wow
 			}
 			seen[layerFloor.Floor] = struct{}{}
 			floor := wowMapInstanceFloorByNumber(instance, layerFloor.Floor)
+			if layerFloor.Generated != nil {
+				g := layerFloor.Generated
+				if kind != "renders" || strings.TrimSpace(g.Name) == "" || !(g.Bounds.MinX < g.Bounds.MaxX && g.Bounds.MinY < g.Bounds.MaxY) || (floor != nil && floor.Generated == nil) {
+					return fmt.Errorf("invalid generated floor metadata for mapID %d floor %d", entry.MapID, layerFloor.Floor)
+				}
+			}
 			if floor == nil {
-				instance.Floors = append(instance.Floors, wowMapInstanceFloor{Floor: layerFloor.Floor, Tiles: []wowMapTile{}})
+				if layerFloor.Generated == nil {
+					return fmt.Errorf("unknown %s map layer mapID %d floor %d", kind, entry.MapID, layerFloor.Floor)
+				}
+				instance.Floors = append(instance.Floors, wowMapInstanceFloor{Floor: layerFloor.Floor, Generated: layerFloor.Generated, Bounds: &layerFloor.Generated.Bounds, Tiles: []wowMapTile{}})
 				floor = &instance.Floors[len(instance.Floors)-1]
 			}
 			if err := applyWowMapFloorLayerEntry(kind, entry.MapID, layerFloor, floor); err != nil {

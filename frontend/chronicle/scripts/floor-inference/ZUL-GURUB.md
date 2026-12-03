@@ -1,6 +1,8 @@
 # Zul'Gurub basement auto-floor preview
 
-This is a **local, unpublished** two-floor candidate for the OctoWoW dataset.
+This documents the two-floor calibration for the OctoWoW dataset. The basement
+and support artifact are now published in the `turtle` namespace; the checked-in
+preview fixture retains its original local-only paths for reproducibility.
 No boss-name rule is needed. The existing encounter selector uses exact geometry
 and optional recorded Z to distinguish the outdoor mesh (floor 1) from Arlokk's
 basement (floor 2). Manual floor overrides and explicit floor telemetry retain
@@ -74,13 +76,29 @@ overflow and passes with the non-grouped base64 validator. All 616 replay-map
 unit tests, frontend typechecking and targeted decoder lint pass. No new timers,
 random inputs or network dependencies were added to unit tests.
 
-## Publication boundary
+## Publication
 
-The basement, support artifact and combined manifest are not published. Before
-publishing, inspect the local Replay Map preview, upload the approved assets,
-and regenerate support with the **actual returned mesh paths**. Preview-only
-paths must never enter a production draft. Upload support through the dedicated
-Foundry support endpoint; ZIP mesh/render imports do not include support.
-Preserve map 309's existing outdoor assets and other maps/floors. Publishing to
-`turtle` affects every tenant using that icon namespace, not only this instance.
-Publication requires separate operator approval.
+Published through Map Foundry on the operator's explicit approval. The render
+layer defines floor 2 with `generated` name/bounds metadata, without inventing
+native artwork. Native floor 1 and legacy outdoor assets remain intact; the
+outdoor render and mesh are also attached to floor 1 for automatic selection.
+Publishing to `turtle` affects every tenant using that icon namespace, not only
+this instance.
+
+The final basement mesh is
+`3d/309-25d7cd0a2253b57a-zul-gurub-basement-floor-2-open-top.glb`.
+Support was regenerated with this actual uploaded path and uploaded through the
+dedicated Foundry support endpoint:
+`support/309-5997b2269698a06d266d1486b6765fc528ccf0faf6a15b43cfa48ecacdfc2a0b.json`.
+Its descriptor retains `validated:false` and the evaluation limits above.
+Preview-only paths must never enter a production draft. ZIP mesh/render imports
+do not include support or create generated floors.
+
+Post-publication CDN checks verified both basement assets and the support hash;
+only map 309 changed, with all 36 instances and 132 world maps retained. Running
+the current runtime selector against the downloaded published manifest/support
+still chooses basement for Arlokk and outdoors for the other 65 encounters.
+The production browser checked immediately after publication still served the
+old grouped-regex decoder and fell back to floor 1. Automatic selection on that
+build requires an app release containing `107460389`; asset publication alone
+does not deploy the reader frontend.

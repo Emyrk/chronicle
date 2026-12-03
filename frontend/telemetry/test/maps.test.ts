@@ -421,3 +421,28 @@ test("support upload is explicit and hash-pinned; unvalidated drafts publish onl
   const published = await bucket.json("forever/maps/manifest.json") as { instances: { floorSupport?: unknown }[] };
   assert.deepEqual(published.instances[0].floorSupport, support);
 });
+
+test("Map Foundry round trips explicit generated floors through drafts, inventory, and publication", async () => {
+  const bucket = new FakeBucket();
+  await seed(bucket);
+  const generated = { name: "Basement", bounds: { minX: -10, maxX: 20, minY: 30, maxY: 40 } };
+  const render = { path: "renders/basement.png", width: 100, height: 100, bounds: generated.bounds };
+  await bucket.put("forever/maps/renders/basement.png", png(100, 100));
+  const saved = await request(bucket, "/internal/api/v1/maps/forever/draft", {
+    method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ renders: [{ mapID: 43, floors: [{ floor: 2, generated, renders: render }] }], meshes: [] }),
+  });
+  assert.equal(saved.status, 200, await saved.clone().text());
+  const draft = await saved.json() as { draft_version: string; draft: { renders: { instances: { floors: { generated: unknown }[] }[] } } };
+  assert.deepEqual(draft.draft.renders.instances[0].floors[0].generated, generated);
+  const inventory = await (await request(bucket, "/internal/api/v1/maps/forever")).json() as { instances: { floors: { floor: number; generated?: unknown }[] }[] };
+  assert.deepEqual(inventory.instances[0].floors.find(floor => floor.floor === 2)?.generated, generated);
+  const published = await request(bucket, "/internal/api/v1/maps/forever/publish", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: draft.draft_version }),
+  });
+  assert.equal(published.status, 200, await published.clone().text());
+  const reader = await bucket.get("forever/maps/manifest.json");
+  const manifest = await reader!.json() as { instances: { floors: { floor: number; generated?: unknown; tiles: unknown[] }[] }[] };
+  assert.deepEqual(manifest.instances[0].floors.find(floor => floor.floor === 2)?.generated, generated);
+  assert.deepEqual(manifest.instances[0].floors.find(floor => floor.floor === 2)?.tiles, []);
+});

@@ -186,7 +186,13 @@ mapsDashboard.get("/internal/maps", (c) => c.html(
         function layerEntry(kind, mapID) { return state?.draft?.[kind]?.instances?.find(item => item.mapID === mapID); }
         function reuseEntry(mapID) { return state?.draft?.reuses?.instances?.find(item => item.mapID === mapID); }
         function layerFloor(kind, mapID, floor) { return layerEntry(kind, mapID)?.floors?.find(item => item.floor === floor); }
-        function baseInstance(mapID) { return reuseEntry(mapID) || state?.instances?.find(item => item.mapID === mapID && item.original); }
+        function baseInstance(mapID) {
+          const base = reuseEntry(mapID) || state?.instances?.find(item => item.mapID === mapID && item.original);
+          if (!base) return base;
+          const floors = new Map((base.floors || []).map(floor => [floor.floor, floor]));
+          for (const floor of layerEntry('renders', mapID)?.floors || []) if (floor.generated) floors.set(floor.floor, { ...floors.get(floor.floor), ...floor });
+          return { ...base, floors: [...floors.values()].sort((a,b) => a.floor - b.floor) };
+        }
         function selectMap(mapID) {
           selectedID = mapID;
           selectedFloor = baseInstance(mapID)?.floors?.[0]?.floor ?? null;
@@ -339,7 +345,7 @@ mapsDashboard.get("/internal/maps", (c) => c.html(
             ? previewData.published_mesh || (!state.has_draft ? previewData.mesh : null)
             : previewData.published_mesh_floors?.find(item => item.floor === selectedFloor)?.mesh || (!state.has_draft ? previewFloor?.mesh : null);
           return {
-            floors:selectedFloor === null ? (previewData.floors || []) : (previewFloor ? [previewFloor] : []),
+            floors:(selectedFloor === null ? (previewData.floors || []) : (previewFloor ? [previewFloor] : [])).filter(floor => !floor.generated),
             images:[
               draftRender ? { label:'Draft manual', artwork:draftRender } : null,
               publishedRender && publishedRender.path !== draftRender?.path ? { label:'Published manual', artwork:publishedRender } : null,
@@ -416,9 +422,9 @@ mapsDashboard.get("/internal/maps", (c) => c.html(
           const model = selectedArtwork('meshes');
           const bounds = render?.bounds;
           const floorOptions = base?.floors?.length
-            ? '<label>Artwork scope<select id="floor-select"><option value="map" ' + (selectedFloor === null ? 'selected' : '') + '>Map-level (legacy)</option>' + base.floors.map(item => '<option value="' + item.floor + '" ' + (item.floor === selectedFloor ? 'selected' : '') + '>Native floor ' + item.floor + '</option>').join('') + '</select></label>' +
+            ? '<label>Artwork scope<select id="floor-select"><option value="map" ' + (selectedFloor === null ? 'selected' : '') + '>Map-level (legacy)</option>' + base.floors.map(item => '<option value="' + item.floor + '" ' + (item.floor === selectedFloor ? 'selected' : '') + '>' + escapeHTML(item.generated?.name || ('Native floor ' + item.floor)) + '</option>').join('') + '</select></label>' +
               (selectedFloor === null ? '' : '<label>Default 2D source<select id="preferred-2d"><option value="renders" ' + (selectedPreferred2D() === 'renders' ? 'selected' : '') + '>Manual render</option><option value="art" ' + (selectedPreferred2D() === 'art' ? 'selected' : '') + '>Native art</option></select></label>')
-            : '<p class="count">Map-level artwork. Floor assets require a native floor.</p>';
+            : '<p class="count">Map-level artwork. Floor assets require a native or explicitly generated floor.</p>';
           els.editor.innerHTML = '<div class="panel-head"><h2>Map asset editor</h2><span class="count">' + escapeHTML(state.namespace) + '/maps</span></div><div class="editor-body">' +
             '<div class="map-title"><div><h2>' + escapeHTML(selectedName() || 'Manual map') + '</h2><p>mapID ' + selectedID + (base?.directory ? ' · ' + escapeHTML(base.directory) : ' · manual-only instance') + (reused ? ' · copied from ' + escapeHTML(reused.reusedFrom.namespace) + ' mapID ' + reused.reusedFrom.mapID : '') + '</p>' +
             (!base ? '<input class="manual-name" id="map-name" type="text" value="' + escapeHTML(selectedName()) + '" placeholder="Required map name" />' : '<input id="map-name" type="hidden" value="' + escapeHTML(selectedName()) + '" />') + '</div><div>' + floorOptions + '</div></div>' +

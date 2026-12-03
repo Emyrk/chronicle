@@ -112,6 +112,18 @@ world-Z slicing explicitly, or use an OBJ that already contains only that floor.
 
 #### Map Foundry workflow
 
+When client metadata omits a real interior, a render-layer floor can explicitly
+provide `generated: { name, bounds: { minX, maxX, minY, maxY } }` alongside its
+calibrated `renders` artwork. This creates a non-native floor with empty tiles and
+zero native dimensions; it cannot replace an existing native floor. The mesh
+layer then attaches by the same floor ID, without repeating `generated`.
+Render definitions merge before mesh attachments. Generated floors remain owned
+by the render layer through recovery, reuse and draft editing, rather than being
+promoted into native source metadata. Upload assets without a `floor` field when
+the floor does not exist yet, then attach their returned paths in the draft.
+The current ZIP importer targets existing floors; use the explicit draft API for
+new generated floors.
+
 For multi-floor maps, prefer a deterministic `chronicle-map-foundry-bundle-v1` ZIP built by
 `scripts/render-map/tools/foundry_bundle.py`. It contains root `foundry.json` plus canonical assets
 such as `maps/533/floor-1/render.png` and `maps/533/floor-1/mesh.glb`. The generator verifies exact

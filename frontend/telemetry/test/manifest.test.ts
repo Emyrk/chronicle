@@ -358,3 +358,41 @@ test("support binary contract rejects invalid indices and mismatched identity", 
   assert.throws(() => validateFloorSupportArtifact({ ...payload, mapID: 44 }, descriptor), /match/);
   assert.throws(() => validateFloorSupportArtifact({ ...payload, floors: [{ ...payload.floors[0], indices: Buffer.from(new Uint32Array([0, 1, 3]).buffer).toString("base64") }] }, descriptor), /out of bounds/);
 });
+
+test("explicit generated floors preserve native floors and recover as render-owned metadata", () => {
+  const source = original();
+  source.instances[0].floors = [nativeFloor(1)];
+  const generated = { name: "Basement", bounds: { minX: -10, maxX: 20, minY: 30, maxY: 40 } };
+  const renders = layer({ mapID: 43, floors: [{ floor: 2, generated, renders: { path: "renders/basement.png", width: 100, height: 100, bounds: generated.bounds } }] });
+  const meshes = layer({ mapID: 43, floors: [{ floor: 2, mesh: mesh("3d/basement.glb") }] });
+  const merged = mergeMapManifests(source, { renders, meshes });
+  assert.deepEqual(merged.instances[0].floors[0], nativeFloor(1));
+  assert.deepEqual(merged.instances[0].floors[1].generated, generated);
+  assert.deepEqual(merged.instances[0].floors[1].tiles, []);
+  assert.equal(merged.instances[0].floors[1].width, 0);
+  assert.equal(merged.instances[0].floors[1].mesh?.path, "3d/basement.glb");
+  assert.deepEqual(parseMapManifest(merged), merged);
+  const reused = structuredClone(merged.instances[0]);
+  reused.reusedFrom = { namespace: "forever", mapID: 43 };
+  reused.floors[1].renders!.path = "https://icons.chronicleclassic.com/forever/maps/renders/basement.png";
+  reused.floors[1].mesh!.path = "https://icons.chronicleclassic.com/forever/maps/3d/basement.glb";
+  assert.deepEqual(mergeMapManifests(source, { reuses: layer(reused) }).instances[0].floors[1].generated, generated);
+  const base = recoverMapManifestBase(merged, "forever");
+  assert.deepEqual(base.instances[0].floors, [nativeFloor(1)]);
+  assert.deepEqual(mergeMapManifests(base, recoverMapManifestLayers(merged)), merged);
+  assert.deepEqual(mergeMapManifests(merged).instances[0].floors, [nativeFloor(1)]);
+  assert.throws(() => mergeMapManifests(source, { meshes }), /unknown.*floor 2/);
+  assert.throws(() => mergeMapManifests(source, { renders: layer({ mapID: 43, floors: [{ floor: 1, generated, preferred2D: "renders" }] }) }), /cannot replace a native floor/);
+  assert.throws(() => parseMapLayer(layer({ mapID: 43, floors: [{ floor: 2, generated: { ...generated, name: " " } }] })), /name and calibrated bounds/);
+  assert.throws(() => parseMapLayer(layer({ mapID: 43, floors: [{ floor: 2, generated: { ...generated, bounds: { ...generated.bounds, maxX: -10 } } }] })), /name and calibrated bounds/);
+});
+
+test("large support binary validation does not exhaust the regex stack", () => {
+  const descriptor = parseFloorSupport(support);
+  const { path, sha256, validated, ...identity } = descriptor;
+  const payload = { ...identity, encoding: "indexed-f32-le-u32-le", floors: [{ floor: 0, positions: Buffer.alloc(12 * 500_000).toString("base64"), indices: Buffer.alloc(12).toString("base64") }] };
+  validateFloorSupportArtifact(payload, descriptor);
+  for (const positions of ["AAA", "=AAA", "AAAA===", "AAA!"]) {
+    assert.throws(() => validateFloorSupportArtifact({ ...payload, floors: [{ ...payload.floors[0], positions }] }, descriptor), /invalid support base64/);
+  }
+});
