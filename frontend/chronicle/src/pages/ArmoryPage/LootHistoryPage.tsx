@@ -145,7 +145,6 @@ export function LootHistoryItems({ items, iconBaseUrl }: { items: readonly Armor
   const [source, setSource] = useState("all");
   const [sort, setSort] = useState<LootSort>("recent");
   const [hover, setHover] = useState<{ itemId: number; pos: CursorPos } | null>(null);
-  const tooltip = useItemTooltip(hover ? { itemId: hover.itemId } : null);
 
   if (!items.length) {
     return (
@@ -253,13 +252,15 @@ export function LootHistoryItems({ items, iconBaseUrl }: { items: readonly Armor
         )}
       </section>
 
-      {hover && tooltip.data && (
-        <CursorTooltip pos={hover.pos}>
-          <ItemTooltip item={tooltip.data} />
-        </CursorTooltip>
-      )}
+      {hover && <HoverItemTooltip itemId={hover.itemId} pos={hover.pos} />}
     </div>
   );
+}
+
+function HoverItemTooltip({ itemId, pos }: { itemId: number; pos: CursorPos }) {
+  const tooltip = useItemTooltip(itemId > 0 ? { itemId } : null);
+  if (!tooltip.data) return null;
+  return <CursorTooltip pos={pos}><ItemTooltip item={tooltip.data} /></CursorTooltip>;
 }
 
 function Stat({ label, value, hint, color }: { label: string; value: string; hint?: string; color?: string }) {
@@ -319,7 +320,7 @@ function LootRow({ item, iconBaseUrl, onHover }: { item: ArmoryLootItem; iconBas
             {item.item_name}
           </span>
           {item.quantity > 1 && (
-            <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-2xs tabular-nums text-muted-foreground" title="Total quantity received">
+            <span className="shrink-0 rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-2xs tabular-nums text-foreground/80" title="Total quantity received">
               ×{item.quantity.toLocaleString()}
             </span>
           )}
