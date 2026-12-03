@@ -22,6 +22,22 @@ describe("matchRankings", () => {
     expect(matchRankings("rag", instances)[0].href).toBe(rankingHref("Molten Core", "performances", "Ragnaros"))
   })
 
+  it.each([
+    ["ZG", "Zul'Gurub"],
+    [" zg ", "Zul'Gurub"],
+    ["ZA", "Zul'Aman"],
+    [" za ", "Zul'Aman"],
+  ])("resolves %s to %s for suggestions and log searches", (query, name) => {
+    const catalog = [
+      { name: "Zul'Gurub", category: "raid", progression_bosses: ["Hakkar"] },
+      { name: "Zul'Aman", category: "raid", progression_bosses: ["Zul'jin"] },
+    ] as SupportedInstance[]
+    const rankings = matchRankings(query, catalog)
+    expect(rankings).toHaveLength(1)
+    expect(rankings[0]).toMatchObject({ instance: name, boss: undefined, href: rankingHref(name) })
+    expect(queryFromHref(raidSearchHref(query, catalog))).toEqual({ field: "instance.name", op: "=", value: name })
+  })
+
   it("puts raids ahead of equally strong dungeon matches before applying the limit", () => {
     const catalog = [
       { name: "Black Morass", category: "dungeon" },
