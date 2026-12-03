@@ -108,6 +108,7 @@ const GuildPageEditor = lazy(() => import("./pages/GuildPage").then(({ GuildPage
 const GuildRoster = lazy(() => import("./pages/GuildPage").then(({ GuildRoster }) => ({ default: GuildRoster })))
 const GuildSettings = lazy(() => import("./pages/GuildPage").then(({ GuildSettings }) => ({ default: GuildSettings })))
 const ArmoryAnalysisRedirect = lazy(() => import("./pages/ArmoryPage").then(({ ArmoryAnalysisRedirect }) => ({ default: ArmoryAnalysisRedirect })))
+const LootHistoryPage = lazy(() => import("./pages/ArmoryPage/LootHistoryPage").then(({ LootHistoryPage }) => ({ default: LootHistoryPage })))
 const ArmoryPage = lazy(() => import("./pages/ArmoryPage").then(({ ArmoryPage }) => ({ default: ArmoryPage })))
 const PerformanceComparisonPage = lazy(() => import("./pages/ArmoryPage").then(({ PerformanceComparisonPage }) => ({ default: PerformanceComparisonPage })))
 const ArmorySearchPage = lazy(() => import("./pages/ArmorySearch").then(({ ArmorySearchPage }) => ({ default: ArmorySearchPage })))
@@ -235,6 +236,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
         <Route path="/performance-history" element={<PerformanceComparisonPage />} />
         <Route path="/guild-history" element={<GuildHistoryPage />} />
         <Route path="/armory/:realmName/:playerIdentifier/analysis" element={<ArmoryAnalysisRedirect />} />
+        <Route path="/armory/:realmName/:playerIdentifier/loot" element={<LootHistoryPage />} />
         <Route path="/armory/:realmName/:playerIdentifier" element={<ArmoryPage />} />
         <Route path="/sim" element={<SimPage />} />
         <Route path="/raidplanner" element={<RaidPlannerPage />} />

@@ -776,6 +776,7 @@ func (api *API) Routes() chi.Router {
 			r.Get("/armory/{realm}/{player}", api.GetArmoryPlayer)
 			r.Get("/armory/{realm}/{player}/gear-history", api.GetArmoryPlayerGearHistory)
 			r.Get("/armory/{realm}/{player}/loot", api.GetArmoryPlayerLoot)
+			r.Get("/armory/{realm}/{player}/loot/history", api.GetArmoryPlayerLootHistory)
 			r.Get("/armory/{realm}/{player}/career", api.GetArmoryPlayerCareer)
 
 			// Public item pricing routes

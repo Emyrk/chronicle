@@ -394,6 +394,9 @@ type sqlcQuerier interface {
 	// rather than by timestamp. Two genuine drops of the same item in one
 	// night survive as drop 1 and drop 2.
 	GetCharacterLoot(ctx context.Context, arg GetCharacterLootParams) ([]GetCharacterLootRow, error)
+	// Lifetime public loot, grouped by item after the same run/nth-drop deduplication
+	// as recent loot. Keep the earliest acquisition and its instance together.
+	GetCharacterLootHistory(ctx context.Context, arg GetCharacterLootHistoryParams) ([]GetCharacterLootHistoryRow, error)
 	// Character history: ALL deduplicated parses over the lookback window.
 	// Returns every (run_id, encounter) parse — not just one best per encounter.
 	// Duplicate uploads of the same run collapse to one row per encounter even
