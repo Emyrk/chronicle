@@ -20,6 +20,34 @@ function timelineSettings(panelOption: string | undefined) {
 }
 
 describe("built-in Timeline settings", () => {
+  it("ties every built-in line chart series to the sidebar selection", () => {
+    const options = [
+      DEFAULT_INSTANCE_PANEL_OPTIONS["panel-1"],
+      ...PRESET_LAYOUTS.filter(isPanelPresetLayout).flatMap((preset) =>
+        Object.entries(preset.panelTypes)
+          .filter(([, type]) => type === "timeline")
+          .map(([id]) => preset.panelOptions[id]),
+      ),
+    ];
+    // Healing lines are healing taken: only the target follows the selection,
+    // so selecting a healer never narrows a line to their self-healing.
+    const expected = [
+      ["source_type:selected_players", "target_type:selected_enemies"],
+      ["source_type:player,pet", "target_type:selected_players"],
+      ["source_type:selected_enemies", "target_type:selected_players"],
+      ["source_type:player,pet", "target_type:selected_players"],
+      ["source_type:selected_players", "target_type:player,pet"],
+    ];
+
+    expect(options.length).toBeGreaterThan(1);
+    for (const option of options) {
+      const config = deserializeTimelineConfig(extractTimelineToken(option));
+      expect(config?.series.map((series) =>
+        series.filters.map((filter) => `${filter.type}:${[filter.value].flat().join(",")}`),
+      )).toEqual(option === DEFAULT_INSTANCE_PANEL_OPTIONS["panel-1"] ? expected.slice(0, 4) : expected);
+    }
+  });
+
   it("enables Raid Durability and player deaths for the default panel grid", () => {
     const settings = timelineSettings(DEFAULT_INSTANCE_PANEL_OPTIONS["panel-1"]);
 

@@ -94,11 +94,11 @@ export function resizeMapPresetForViewport(layoutItems: readonly GridEditorItem[
 
 const TIMELINE_SERIES = {
   series: [
-    { id: "s0", name: "Damage Done", stream: "damage", aggregation: "rolling_avg", color: "#117ae4", filters: [{ type: "source_type", value: ["pet", "player"], applyTo: ["damage"] }, { type: "target_type", value: ["enemy_pet", "enemy"], combinator: "and", applyTo: ["damage"] }] },
-    { id: "s1", name: "Healing", stream: "heal", aggregation: "rolling_avg", color: "#c1e194", filters: [{ type: "source_type", value: ["pet", "player"], applyTo: ["heal", "absorbed"] }, { type: "target_type", value: ["player", "pet"], combinator: "and", applyTo: ["heal", "absorbed"] }] },
-    { id: "s2", name: "Damage Taken", stream: "damage", aggregation: "rolling_avg", color: "#ec1337", filters: [{ type: "source_type", value: ["enemy", "enemy_pet"] }, { type: "target_type", value: ["player", "pet"], combinator: "and" }] },
-    { id: "s3", name: "Effective Healing", stream: "effective_heal", aggregation: "rolling_avg", color: "#85e203", filters: [{ type: "source_type", value: ["player", "pet"] }, { type: "target_type", value: ["pet", "player"], combinator: "and" }] },
-    { id: "s4", name: "Friendly Fire", stream: "damage", aggregation: "sum", color: "#FF7D0A", filters: [{ type: "source_type", value: ["player", "pet"] }, { type: "target_type", value: ["player", "pet"], combinator: "and" }] },
+    { id: "s0", name: "Damage Done", stream: "damage", aggregation: "rolling_avg", color: "#117ae4", filters: [{ type: "source_type", value: "selected_players", applyTo: ["damage"] }, { type: "target_type", value: "selected_enemies", combinator: "and", applyTo: ["damage"] }] },
+    { id: "s1", name: "Healing Taken", stream: "heal", aggregation: "rolling_avg", color: "#c1e194", filters: [{ type: "source_type", value: ["player", "pet"], applyTo: ["heal", "absorbed"] }, { type: "target_type", value: "selected_players", combinator: "and", applyTo: ["heal", "absorbed"] }] },
+    { id: "s2", name: "Damage Taken", stream: "damage", aggregation: "rolling_avg", color: "#ec1337", filters: [{ type: "source_type", value: "selected_enemies" }, { type: "target_type", value: "selected_players", combinator: "and" }] },
+    { id: "s3", name: "Effective Healing Taken", stream: "effective_heal", aggregation: "rolling_avg", color: "#85e203", filters: [{ type: "source_type", value: ["player", "pet"] }, { type: "target_type", value: "selected_players", combinator: "and" }] },
+    { id: "s4", name: "Friendly Fire", stream: "damage", aggregation: "sum", color: "#FF7D0A", filters: [{ type: "source_type", value: "selected_players" }, { type: "target_type", value: ["player", "pet"], combinator: "and" }] },
   ],
   settings: {
     binMs: 500,
