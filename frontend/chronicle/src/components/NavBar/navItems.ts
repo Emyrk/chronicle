@@ -1,4 +1,4 @@
-import { Castle, ChartSpline, Puzzle, Search, Shirt, Sparkles, Swords, Trophy, Users, UsersRound, type LucideIcon } from "lucide-react"
+import { Castle, ChartSpline, Hammer, Puzzle, Search, Shirt, Sparkles, Swords, Trophy, Users, UsersRound, type LucideIcon } from "lucide-react"
 import { serverCapabilities } from "@/config/serverCapabilities"
 
 /** One site destination. The desktop menus, the mobile menu, and search all read this list. */
@@ -23,7 +23,7 @@ export interface NavGroup {
   links: NavLink[]
 }
 
-export function navGroups(): NavGroup[] {
+export function navGroups(datasetFlavor: readonly string[] = []): NavGroup[] {
   return [
     {
       id: "discover",
@@ -32,10 +32,12 @@ export function navGroups(): NavGroup[] {
       links: [
         { id: "recent", title: "Recent raids", href: "/recent", icon: Castle, description: "The latest uploaded logs", keywords: ["logs", "latest", "uploads"] },
         ...(serverCapabilities.armory
-          ? [{ id: "armory", title: "Armory", href: "/armory", icon: Swords, featured: true, description: "Look up any character", keywords: ["player", "character", "gear", "profile"] }]
-          : []),
-        { id: "guilds", title: "Guilds", href: "/guilds", icon: UsersRound, description: "Rosters and raid nights", keywords: ["guild", "roster"] },
+          ? [{ id: "armory", title: "Armory & Guilds", href: "/armory", icon: Swords, featured: true, description: "Look up characters and guilds", keywords: ["player", "character", "gear", "profile", "guild", "roster"] }]
+          : [{ id: "guilds", title: "Guilds", href: "/guilds", icon: UsersRound, description: "Rosters and raid nights", keywords: ["guild", "roster"] }]),
         { id: "census", title: "Census", href: "/census", icon: Users, description: "Class and spec populations", keywords: ["population", "classes", "specs"] },
+        ...(datasetFlavor.includes("wow-forever")
+          ? [{ id: "community-workshop", title: "Community Workshop", href: "/tools", icon: Hammer, description: "Useful projects made by the Chronicle community.", keywords: ["tools", "pets", "stable", "workshop"] }]
+          : []),
       ],
     },
     {
