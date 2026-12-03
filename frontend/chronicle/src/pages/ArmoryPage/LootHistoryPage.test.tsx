@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { ArmoryLootItem, Session } from "@/api/typesGenerated";
 import { LootHistoryAccessError, lootHistoryPermissionQuery, lootHistoryQuery } from "@/api/armoryLootHistory";
 import { LootHistoryItems, LootHistoryPage } from "./LootHistoryPage";
-import { filterLootHistory, groupLootByMonth, sortLootHistory, summarizeLootHistory } from "./lootHistoryModel";
+import { filterLootHistory, groupLootByMonth, paginateLoot, sortLootHistory, summarizeLootHistory } from "./lootHistoryModel";
 import { LootCard } from "./overview/LootCard";
 
 const items: ArmoryLootItem[] = [
@@ -45,7 +45,8 @@ describe("LootHistoryPage", () => {
     expect(html).toContain("Ashkandi");
     expect(html).toContain('href="/instances/earliest-log"');
     expect(html).toContain('dateTime="2025-01-10T12:00:00Z"');
-    expect(html).toContain("×12");
+    expect(html).toContain("×12 total");
+    expect(html).toContain("First drop:");
     expect(html).toContain("First recorded source");
     expect(html).not.toContain("Get Revered");
   });
@@ -91,5 +92,15 @@ describe("loot sorting and summary", () => {
   it("summarizes lifetime totals and groups by month", () => {
     expect(summarizeLootHistory(items)).toEqual({ unique: 2, total: 42, epicPlus: 1, sources: 2, first: "2025-01-10T12:00:00Z" });
     expect(groupLootByMonth(sortLootHistory(items, "oldest")).map((g) => g.items.length)).toEqual([1, 1]);
+  });
+});
+
+describe("loot pagination", () => {
+  const many = Array.from({ length: 250 }, (_, i) => i);
+  it("slices pages and clamps out-of-range pages", () => {
+    expect(paginateLoot(many, 0)).toMatchObject({ page: 0, pageCount: 3, start: 0 });
+    expect(paginateLoot(many, 2).items).toHaveLength(50);
+    expect(paginateLoot(many, 9)).toMatchObject({ page: 2, start: 200 });
+    expect(paginateLoot([], 3)).toMatchObject({ page: 0, pageCount: 1, items: [] });
   });
 });

@@ -59,3 +59,13 @@ export function groupLootByMonth(items: readonly ArmoryLootItem[]) {
   }
   return groups;
 }
+
+export const LOOT_PAGE_SIZE = 100;
+
+/** Clamps the page so shrinking filters never strand the viewer on an empty page. */
+export function paginateLoot<T>(items: readonly T[], page: number, size = LOOT_PAGE_SIZE) {
+  const pageCount = Math.max(1, Math.ceil(items.length / size));
+  const current = Math.min(Math.max(0, page), pageCount - 1);
+  const start = current * size;
+  return { items: items.slice(start, start + size), page: current, pageCount, start };
+}
