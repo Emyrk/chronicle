@@ -43,7 +43,7 @@ export function CommunityWorkshop() {
                 Explore Forever’s hunter pets in 3D. Compare looks, abilities, diets, and more.
               </p>
               <a
-                href="https://spanking-ben-producer-tribute.trycloudflare.com/#/pet/crab"
+                href="https://pets.chronicle.toys/#/pet/crab"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-describedby="pet-stable-external"

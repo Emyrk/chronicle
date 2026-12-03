@@ -30,7 +30,7 @@ describe("Community Workshop", () => {
     expect(html).toContain("JollyGrin")
     expect(html).toContain("Explore Forever’s hunter pets in 3D. Compare looks, abilities, diets, and more.")
     expect(html).toContain("Explore Pet Stable")
-    expect(html).toContain('href="https://spanking-ben-producer-tribute.trycloudflare.com/#/pet/crab"')
+    expect(html).toContain('href="https://pets.chronicle.toys/#/pet/crab"')
     expect(html).toContain('target="_blank"')
     expect(html).toContain('rel="noopener noreferrer"')
     expect(html).toContain('aria-describedby="pet-stable-external"')
