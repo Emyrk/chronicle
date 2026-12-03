@@ -802,13 +802,15 @@ func (*Consume) isMessage()            {}
 // combat log. While Active is true, inactivity timeouts must not end the fight.
 type EncounterBoundary struct {
 	MessageBase
-	Active           bool
-	EncounterID      int32
-	Name             string
-	Difficulty       int32
-	GroupSize        int32
-	InstanceID       uint32
-	Success          *bool
+	Active      bool
+	EncounterID int32
+	Name        string
+	Difficulty  int32
+	GroupSize   int32
+	InstanceID  uint32
+	Success     *bool
+	// PreserveActivity adopts a delayed/joining START without resetting units.
+	// On END it also keeps timeout suppression while another marker is active.
 	PreserveActivity bool
 }
 

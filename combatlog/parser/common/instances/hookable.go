@@ -88,16 +88,19 @@ type Hookable struct {
 	derivedRankingRules     map[string]*rankings.Rankings
 
 	// Live tracking data
-	variantAuraSpells          map[int32]struct{}
-	variantBossAuraSpells      map[uint32][]int32
-	variantAuraEvidence        map[uuid.UUID][]variantAuraObservation
-	Auras                      *auras.Tracking
-	Characters                 *characters.Characters
-	currentFight               *ongoingFight
-	events                     *encounterevents.Events
-	lastActivity               time.Time
-	completedFights            []encounter.Fight
-	explicitEncounter          *messages.EncounterBoundary
+	variantAuraSpells     map[int32]struct{}
+	variantBossAuraSpells map[uint32][]int32
+	variantAuraEvidence   map[uuid.UUID][]variantAuraObservation
+	Auras                 *auras.Tracking
+	Characters            *characters.Characters
+	currentFight          *ongoingFight
+	events                *encounterevents.Events
+	lastActivity          time.Time
+	completedFights       []encounter.Fight
+	explicitEncounter     *messages.EncounterBoundary
+	// Concurrent boss markers belong to the same fight, but each end only
+	// retires its own marker. Keep the first marker as the routing anchor.
+	explicitEncounters         map[int32]*messages.EncounterBoundary
 	deferredEncounterEnd       *messages.EncounterBoundary
 	flushingDeferredEnd        bool
 	ignoredEncounterBoundaries map[int32]struct{}
@@ -458,6 +461,9 @@ func (h *Hookable) HasExplicitEncounter(encounterID int32) bool {
 	if h.explicitEncounter != nil && h.explicitEncounter.EncounterID == encounterID {
 		return true
 	}
+	if _, active := h.explicitEncounters[encounterID]; active {
+		return true
+	}
 	_, ignored := h.ignoredEncounterEnds[encounterID]
 	return ignored
 }
@@ -611,6 +617,78 @@ func (h *Hookable) FightActive() bool {
 	return h.currentFight != nil && h.currentFight.active()
 }
 
+// activeBossExcept checks live activity, not just the fight's historical roster.
+func (h *Hookable) activeBossExcept(except guid.GUID) bool {
+	if h.currentFight == nil || !h.currentFight.active() {
+		return false
+	}
+	for id := range h.currentFight.ActiveHostiles {
+		if id == except || !h.IdentifyUnit(id).Boss {
+			continue
+		}
+		if char, ok := h.Characters.Get(id); ok && char.IsActive() {
+			return true
+		}
+	}
+	return false
+}
+
+// retireExplicitEncounter leaves other bosses' markers active. Selection is
+// deterministic even when several overlapping markers remain.
+func (h *Hookable) retireExplicitEncounter(id int32) {
+	delete(h.explicitEncounters, id)
+	if h.explicitEncounter == nil || h.explicitEncounter.EncounterID != id {
+		return
+	}
+	h.explicitEncounter = nil
+	for _, boundary := range h.explicitEncounters {
+		if h.explicitEncounter == nil || boundary.Date().Before(h.explicitEncounter.Date()) ||
+			(boundary.Date().Equal(h.explicitEncounter.Date()) && boundary.EncounterID < h.explicitEncounter.EncounterID) {
+			h.explicitEncounter = boundary
+		}
+	}
+}
+
+// A joining boss's START can precede its first damage event. Do not discard
+// that marker merely because all bosses observed so far have died.
+func (h *Hookable) hasPendingBossMarker() bool {
+	observed := make(map[uint32]bool)
+	for id := range h.currentFight.ActiveHostiles {
+		if entry, ok := id.GetEntry(); ok && h.IdentifyUnit(id).Boss {
+			observed[entry] = false
+		}
+	}
+	unknownMarkers := 0
+	for _, boundary := range h.explicitEncounters {
+		known, participated := false, false
+		for entry, identity := range h.HostileEntries() {
+			if !identity.Boss || (identity.Name != boundary.Name && identity.EncounterName != boundary.Name) {
+				continue
+			}
+			known = true
+			if _, ok := observed[entry]; ok {
+				observed[entry] = true
+				participated = true
+			}
+		}
+		if known && !participated {
+			return true
+		}
+		if !known {
+			unknownMarkers++
+		}
+	}
+	// Localized/unknown marker names cannot be mapped to canonical entries.
+	// Conservatively require an otherwise unclaimed observed boss per marker,
+	// rather than discard a joining marker before its first combat event.
+	for _, claimed := range observed {
+		if !claimed {
+			unknownMarkers--
+		}
+	}
+	return unknownMarkers > 0
+}
+
 func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 	slain, ok := m.(*messages.Slain)
 	if !ok || !h.bossDeathEndsExplicitFight || h.currentFight == nil || !h.currentFight.active() || h.explicitEncounter == nil {
@@ -620,14 +698,14 @@ func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 		return false
 	}
 	identity := h.IdentifyUnit(slain.Victim)
-	return identity.Boss && !identity.BossDeathDoesNotEndEncounter
+	return identity.Boss && !identity.BossDeathDoesNotEndEncounter && !h.activeBossExcept(slain.Victim) && !h.hasPendingBossMarker()
 }
 
 // WoW Forever can emit a successful ENCOUNTER_END a few milliseconds before
 // the killing damage and UNIT_DIED records. Briefly hold that boundary so the
 // boss death remains part of the encounter instead of starting a duplicate.
 func (h *Hookable) shouldDeferEncounterEnd(boundary *messages.EncounterBoundary) bool {
-	if h.flushingDeferredEnd || boundary.Active || boundary.Success == nil || !*boundary.Success || !h.bossDeathEndsExplicitFight ||
+	if h.flushingDeferredEnd || boundary.Active || len(h.explicitEncounters) > 1 || boundary.Success == nil || !*boundary.Success || !h.bossDeathEndsExplicitFight ||
 		h.currentFight == nil || !h.currentFight.active() || h.explicitEncounter == nil ||
 		h.explicitEncounter.EncounterID != boundary.EncounterID {
 		return false
@@ -652,9 +730,12 @@ func (h *Hookable) flushDeferredEncounterEndBefore(m messages.Message) error {
 		return nil
 	}
 
-	_, nextIsBoundary := m.(*messages.EncounterBoundary)
+	nextBoundary, nextIsBoundary := m.(*messages.EncounterBoundary)
 	delay := m.Date().Sub(boundary.Date())
-	if !nextIsBoundary && delay >= 0 && delay <= bossDeathEncounterEndGrace {
+	// A joining START inside the death-reordering grace must be adopted before
+	// the deferred END can reset the original boss's still-live activity.
+	joiningBoss := nextIsBoundary && nextBoundary.Active && h.activeBossExcept(0)
+	if (!nextIsBoundary || joiningBoss) && delay >= 0 && delay <= bossDeathEncounterEndGrace {
 		return nil
 	}
 
@@ -738,24 +819,43 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		if msg.Active {
 			if h.currentFight != nil && h.currentFight.active() {
 				lead := msg.Date().Sub(h.currentFight.Start.Timestamp.Date())
-				if lead >= 0 && lead <= time.Second {
-					msg.PreserveActivity = true
+				// Delayed markers adopt the opening activity. A boss joining an
+				// ongoing boss fight never resets the bosses already being fought.
+				msg.PreserveActivity = (lead >= 0 && lead <= 5*time.Second) || h.activeBossExcept(0)
+			}
+			if !msg.PreserveActivity {
+				// Retire superseded markers so a late END cannot close the new fight.
+				for id := range h.explicitEncounters {
+					if id == msg.EncounterID {
+						continue // A reused ID belongs to the new attempt's END.
+					}
+					if h.ignoredEncounterEnds == nil {
+						h.ignoredEncounterEnds = make(map[int32]struct{})
+					}
+					h.ignoredEncounterEnds[id] = struct{}{}
 				}
+				clear(h.explicitEncounters)
+				h.explicitEncounter = nil
 			}
 			boundary := *msg
-			h.explicitEncounter = &boundary
-			if h.currentFight != nil && (!h.currentFight.active() || msg.PreserveActivity) {
-				h.currentFight.AuthoritativeStart = h.explicitEncounter
-				h.currentFight.AuthoritativeName = h.explicitEncounter.Name
-				if msg.PreserveActivity {
-					h.currentFight.Start = &period.Moment{Timestamp: msg, Reason: "encounter start"}
+			if h.explicitEncounters == nil {
+				h.explicitEncounters = make(map[int32]*messages.EncounterBoundary)
+			}
+			h.explicitEncounters[msg.EncounterID] = &boundary
+			if h.explicitEncounter == nil {
+				h.explicitEncounter = &boundary
+				if h.currentFight != nil && (!h.currentFight.active() || msg.PreserveActivity) {
+					h.currentFight.AuthoritativeStart = h.explicitEncounter
+					h.currentFight.AuthoritativeName = h.explicitEncounter.Name
+					// Keep the observed start: the marker may arrive seconds late.
 				}
 			}
 		} else {
-			if h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
+			h.retireExplicitEncounter(msg.EncounterID)
+			msg.PreserveActivity = h.explicitEncounter != nil
+			if !msg.PreserveActivity && h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
 				h.currentFight.AuthoritativeSuccess = msg.Success
 			}
-			h.explicitEncounter = nil
 		}
 	case *messages.Versions:
 		h.SetVersions(msg.Versions, msg.Player)
@@ -785,15 +885,16 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		encounterID := int32(0)
 		if h.explicitEncounter != nil {
 			encounterID = h.explicitEncounter.EncounterID
-			endAlreadyObserved := h.deferredEncounterEnd != nil && h.deferredEncounterEnd.EncounterID == encounterID
-			if endAlreadyObserved {
-				h.deferredEncounterEnd = nil
-			} else {
-				if h.ignoredEncounterEnds == nil {
-					h.ignoredEncounterEnds = make(map[int32]struct{})
-				}
-				h.ignoredEncounterEnds[encounterID] = struct{}{}
+			if h.ignoredEncounterEnds == nil {
+				h.ignoredEncounterEnds = make(map[int32]struct{})
 			}
+			for id := range h.explicitEncounters {
+				if h.deferredEncounterEnd == nil || h.deferredEncounterEnd.EncounterID != id {
+					h.ignoredEncounterEnds[id] = struct{}{}
+				}
+			}
+			clear(h.explicitEncounters)
+			h.deferredEncounterEnd = nil
 			success := true
 			h.currentFight.AuthoritativeSuccess = &success
 			h.explicitEncounter = nil
