@@ -1,0 +1,71 @@
+{
+  "passed": false,
+  "measurements": {
+    "sourceGLBBytes": 38947492,
+    "supportJSONBytes": 16850068,
+    "supportGzipBytes": 4802177,
+    "candidateMismatches": 0
+  },
+  "evaluationScope": "Single reported run; local unpublished floor-2 asset and preview-only path. No held-out floor accuracy claim.",
+  "heldOutValidated": false,
+  "version": 1,
+  "datasetID": "2e080ee0-ca21-47d3-a7f9-8c3ba638e1c4",
+  "mapID": 309,
+  "options": {
+    "evidenceWindowMs": 2000,
+    "continuityMs": 15000,
+    "lookaheadMs": 5000
+  },
+  "geometry": [
+    {
+      "floor": 1,
+      "path": "3d/309-a5ca5828ca9b1161-zul-gurub-v002-open-top.glb",
+      "sha256": "a5ca5828ca9b1161cce706780b9d8d003b8bae72b6a171155247438cd5f56600"
+    },
+    {
+      "floor": 2,
+      "path": "3d/local-zg-basement-25d7cd0a2253b57a.glb",
+      "sha256": "25d7cd0a2253b57a543308065c3f1c063fbdb499f7fd765ae9a4f91fcc51274a"
+    }
+  ],
+  "telemetry": {
+    "totalSamples": 38554,
+    "partySamplesWithZ": 20891,
+    "partySamplesWithMap": 20891,
+    "partySamplesWithFloor": 0
+  },
+  "samples": 20891,
+  "uncovered": 296,
+  "ambiguous": 0,
+  "labels": [
+    {
+      "encounterID": "78823917-4240-4973-81dc-eec248e485e5",
+      "startOffsetSeconds": 599,
+      "verifiedStartOffsetSeconds": 599.573,
+      "floor": 2,
+      "verifiedOffsetSeconds": 599.573,
+      "estimates": {
+        "2": 141
+      },
+      "atStart": null,
+      "encounterEstimate": {
+        "encounterID": "78823917-4240-4973-81dc-eec248e485e5",
+        "floor": 2,
+        "source": "geometry",
+        "uncertain": false,
+        "freshSamples": 213,
+        "candidateCounts": {
+          "2": 213
+        }
+      }
+    }
+  ],
+  "runtimeSummary": {
+    "encountersWithPartySamples": 66,
+    "basementEncounters": 1,
+    "outdoorEncounters": 65,
+    "uncertainEncounters": 0,
+    "note": "Selections observed on one run, not independent ground-truth labels for all encounters."
+  },
+  "publicationStatus": "Local preview only. Source path for floor 2 is provisional. Descriptor remains validated:false."
+}
