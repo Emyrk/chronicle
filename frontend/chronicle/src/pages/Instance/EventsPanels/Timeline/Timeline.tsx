@@ -7,7 +7,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { TrendingUp } from "lucide-react";
+import { Link2, TrendingUp } from "lucide-react";
 import { ResponsiveLine, type LineSeries, type LineCustomSvgLayerProps } from "@nivo/line";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -40,6 +40,8 @@ import { getTimelineHoverSnapshot, type TimelineHoverSnapshot } from "./timeline
 import { getSeriesConfigs, getTimelineSettings, hydrateFromPanelOption, serializeTimelineConfig } from "./timelineTypes";
 
 import { useTimeRangeContextOptional } from "../../TimeRangeContext";
+import { describeEntityFilterSides, followedSelections, otherFiltersLabel, resolveEntityScope, selectionBadge } from "../entityScope";
+import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
 
 /**
  * Create the Timeline panel definition.
@@ -288,14 +290,23 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     return series;
   }, [result, totalBins, activeSeriesIds]);
   // Build legend from all series (before filtering hidden ones)
+  const entityScope = useMemo(() => resolveEntityScope(context), [context]);
   const legendData = useMemo(() => {
-    return data.map((s) => ({
-      id: s.id,
-      label: result.seriesMeta.get(String(s.id))?.name ?? String(s.id),
-      color: s.color ?? "#888",
-      hidden: hiddenSeries.has(String(s.id)),
-    }));
-  }, [data, result.seriesMeta, hiddenSeries]);
+    const configs = new Map(getSeriesConfigs(pc).map((cfg) => [cfg.id, cfg]));
+    return data.map((s) => {
+      const label = result.seriesMeta.get(String(s.id))?.name ?? String(s.id);
+      const filters = configs.get(String(s.id))?.filters ?? [];
+      return {
+        id: s.id,
+        label,
+        color: s.color ?? "#888",
+        hidden: hiddenSeries.has(String(s.id)),
+        badge: selectionBadge(filters, entityScope),
+        sides: describeEntityFilterSides(filters, entityScope),
+        follows: followedSelections(filters).size > 0,
+      };
+    });
+  }, [data, result.seriesMeta, hiddenSeries, pc, entityScope]);
 
   // Filter hidden series from chart data
   const visibleData = useMemo(() => {
@@ -764,8 +775,9 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         onMouseMove={(event) => event.stopPropagation()}
       >
         {legendData.map((item) => (
+          <HintTooltip key={String(item.id)} delayDuration={120}>
+          <TooltipTrigger asChild>
           <button
-            key={String(item.id)}
             type="button"
             className="flex items-center gap-1.5 text-[11px] leading-4 px-1 py-px rounded hover:bg-zinc-800/60 transition-colors cursor-pointer"
             onMouseDown={(e) => e.stopPropagation()}
@@ -779,7 +791,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
               }}
             />
             <span
-              className="truncate max-w-[90px]"
+              className="truncate max-w-[140px]"
               style={{
                 color: item.hidden ? "#52525b" : "#a1a1aa",
                 textDecoration: item.hidden ? "line-through" : "none",
@@ -787,7 +799,36 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             >
               {item.label}
             </span>
+            {item.badge && !item.hidden && (
+              <span className="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1 text-[10px] leading-4 text-sky-300">
+                <Link2 className="h-2.5 w-2.5" />
+                {item.badge}
+              </span>
+            )}
           </button>
+          </TooltipTrigger>
+          <TooltipContent side="left" hideArrow className="max-w-72 px-2.5 py-2">
+            <div className="flex items-center gap-1.5 font-medium text-zinc-100">
+              <span className="inline-block h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+              {item.label}
+            </div>
+            <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[11px]">
+              <dt className="text-zinc-500">From</dt>
+              <dd className="text-zinc-200">{item.sides.source}</dd>
+              <dt className="text-zinc-500">To</dt>
+              <dd className="text-zinc-200">{item.sides.target}</dd>
+            </dl>
+            {item.sides.otherFilters > 0 && (
+              <div className="mt-1 text-[11px] text-zinc-500">+{otherFiltersLabel(item.sides.otherFilters)}</div>
+            )}
+            {item.follows && (
+              <div className="mt-1.5 flex items-center gap-1 border-t border-white/10 pt-1.5 text-[10px] text-sky-300">
+                <Link2 className="h-3 w-3" />
+                Follows your player/enemy selection
+              </div>
+            )}
+          </TooltipContent>
+          </HintTooltip>
         ))}
       </div>
 

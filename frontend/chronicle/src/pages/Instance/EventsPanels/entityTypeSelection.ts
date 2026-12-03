@@ -35,3 +35,31 @@ export function toggleEntityTypeSelection(values: string[], value: string): stri
   const types = values.filter((v) => SOURCE_TYPE_KEYS.has(v) && !SOURCE_TYPE_IDENTITY_KEYS.has(v));
   return types.includes(value) ? types.filter((v) => v !== value) : [...types, value];
 }
+
+export type EntityFilterMode = "follow" | "type" | "custom";
+
+export const ENTITY_FILTER_MODE_OPTIONS = [
+  { label: "Follow selection", value: "follow" },
+  { label: "By type", value: "type" },
+  { label: "Custom", value: "custom" },
+] as const;
+
+export const FOLLOW_SELECTION_OPTIONS = [
+  { label: "Players", value: "selected_players" },
+  { label: "Enemies", value: "selected_enemies" },
+] as const;
+
+/** Which editor mode a saved value list belongs to; null when nothing is chosen. */
+export function entityFilterMode(values: readonly string[]): EntityFilterMode | null {
+  if (values.includes("selected_players") || values.includes("selected_enemies")) return "follow";
+  if (values.includes("custom") || values.some((v) => !SOURCE_TYPE_KEYS.has(v))) return "custom";
+  if (values.length > 0) return "type";
+  return null;
+}
+
+/** Starting values when the user switches the editor to a mode. */
+export function entityFilterModeDefault(mode: EntityFilterMode): string[] {
+  if (mode === "follow") return ["selected_players"];
+  if (mode === "custom") return ["custom"];
+  return ["player", "pet"];
+}

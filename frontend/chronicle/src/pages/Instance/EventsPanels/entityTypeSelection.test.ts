@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toggleEntityTypeSelection } from "./entityTypeSelection";
+import { entityFilterMode, entityFilterModeDefault, toggleEntityTypeSelection } from "./entityTypeSelection";
 
 describe("toggleEntityTypeSelection", () => {
   it.each(["selected_players", "selected_enemies", "custom"])("selecting %s clears types", (identity) => {
@@ -31,5 +31,24 @@ describe("toggleEntityTypeSelection", () => {
   it("normalizes a legacy mixed selection on the next toggle", () => {
     expect(toggleEntityTypeSelection(["selected_players", "player", "pet"], "selected_players")).toEqual([]);
     expect(toggleEntityTypeSelection(["selected_players", "player", "pet"], "player")).toEqual(["pet"]);
+  });
+});
+
+describe("entityFilterMode", () => {
+  it.each([
+    [["selected_players"], "follow"],
+    [["selected_enemies"], "follow"],
+    [["custom", "Wolf"], "custom"],
+    [["Wolf"], "custom"],
+    [["player", "pet"], "type"],
+    [[], null],
+  ] as const)("%j is %s", (values, mode) => {
+    expect(entityFilterMode([...values])).toBe(mode);
+  });
+
+  it("round-trips each mode's default", () => {
+    for (const mode of ["follow", "type", "custom"] as const) {
+      expect(entityFilterMode(entityFilterModeDefault(mode))).toBe(mode);
+    }
   });
 });

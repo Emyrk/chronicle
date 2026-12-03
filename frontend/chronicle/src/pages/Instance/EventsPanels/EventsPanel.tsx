@@ -98,6 +98,8 @@ import { createGuildsPanel } from "./Guilds/Guilds";
 import { createCompanionStatsPanel } from "./CompanionStats/CompanionStats";
 import { createPlayerTimelinePanel } from "./PlayerTimeline/PlayerTimeline";
 import { createPullsAndCleanupPanel } from "./PullsAndCleanup/PullsAndCleanup";
+import { resolveEntityScope } from "./entityScope";
+import { EntityScopeContext } from "./entityScopeContext";
 // TODO: Avoidance panel requires spell school data which isn't available yet
 // import { createAvoidancePanel } from "./Avoidance/Avoidance";
 
@@ -1166,9 +1168,11 @@ function BuiltinEventsPanel({
   );
 
   const panelPortalContainer = panelPopup?.container ?? inheritedPortalContainer;
+  const entityScope = useMemo(() => resolveEntityScope(context), [context]);
 
   return (
     <PortalContainerProvider container={panelPortalContainer}>
+      <EntityScopeContext.Provider value={entityScope}>
       <BreakoutHoverProvider>
         {panelPopup ? (
         <>
@@ -1199,6 +1203,7 @@ function BuiltinEventsPanel({
         </>
         ) : renderedPanel}
       </BreakoutHoverProvider>
+      </EntityScopeContext.Provider>
     </PortalContainerProvider>
   );
 }
