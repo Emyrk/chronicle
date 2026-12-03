@@ -20914,6 +20914,98 @@ func (q *sqlQuerier) ReserveLogFilePart(ctx context.Context, arg ReserveLogFileP
 	return i, err
 }
 
+const getCharacterLootHistory = `-- name: GetCharacterLootHistory :many
+WITH ranked AS (
+  SELECT
+    il.instance_id, il.received_ts, il.item_id, il.item_name, il.loot_suffix, il.quantity,
+    li.name AS instance_name,
+    li.hashed_slug AS instance_slug,
+    COALESCE(li.duplicate_group_id, il.instance_id) AS run_key,
+    ROW_NUMBER() OVER (
+      PARTITION BY il.instance_id, il.item_id
+      ORDER BY il.received_ts, il.source_ts, il.loot_suffix, il.quantity
+    ) AS drop_idx
+  FROM instance_loot il
+  JOIN log_instances li ON li.id = il.instance_id
+  JOIN wow_log_groups log_group ON log_group.id = li.log_group_id AND NOT log_group.unlisted
+  WHERE il.realm_id = $2
+    AND il.received_guid = $3
+),
+deduped AS (
+  SELECT DISTINCT ON (run_key, item_id, drop_idx)
+    instance_id, received_ts, item_id, item_name, loot_suffix, quantity,
+    instance_name, instance_slug
+  FROM ranked
+  ORDER BY run_key, item_id, drop_idx, received_ts, instance_id
+),
+items AS (
+  SELECT DISTINCT ON (item_id)
+    instance_id, received_ts, item_id, item_name, instance_name, instance_slug,
+    (SUM(quantity) OVER (PARTITION BY item_id))::INT AS quantity
+  FROM deduped
+  ORDER BY item_id, received_ts, instance_id
+)
+SELECT
+  d.instance_id, d.received_ts, d.item_id, d.item_name, d.instance_name, d.instance_slug, d.quantity,
+  COALESCE(wit.quality, 0)::INT as quality,
+  COALESCE(NULLIF(wit.icon, ''), NULLIF(wdi.icon, ''), dbi.inventory_icon ->> 0, '')::TEXT as icon
+FROM items d
+  LEFT JOIN world_item_template wit ON wit.dataset_id = $1 AND wit.entry = d.item_id
+  LEFT JOIN world_display_info wdi ON wdi.dataset_id = $1 AND wdi.id = wit.display_id
+  LEFT JOIN dbc_item_display_info dbi ON dbi.dataset_id = $1 AND dbi.id = wit.display_id
+ORDER BY d.received_ts DESC, d.item_id
+`
+
+type GetCharacterLootHistoryParams struct {
+	DatasetID    uuid.UUID `db:"dataset_id" json:"dataset_id"`
+	RealmID      uuid.UUID `db:"realm_id" json:"realm_id"`
+	ReceivedGuid int64     `db:"received_guid" json:"received_guid"`
+}
+
+type GetCharacterLootHistoryRow struct {
+	InstanceID   uuid.UUID          `db:"instance_id" json:"instance_id"`
+	ReceivedTs   pgtype.Timestamptz `db:"received_ts" json:"received_ts"`
+	ItemID       int32              `db:"item_id" json:"item_id"`
+	ItemName     string             `db:"item_name" json:"item_name"`
+	InstanceName string             `db:"instance_name" json:"instance_name"`
+	InstanceSlug pgtype.Text        `db:"instance_slug" json:"instance_slug"`
+	Quantity     int32              `db:"quantity" json:"quantity"`
+	Quality      int32              `db:"quality" json:"quality"`
+	Icon         string             `db:"icon" json:"icon"`
+}
+
+// Lifetime public loot, grouped by item after the same run/nth-drop deduplication
+// as recent loot. Keep the earliest acquisition and its instance together.
+func (q *sqlQuerier) GetCharacterLootHistory(ctx context.Context, arg GetCharacterLootHistoryParams) ([]GetCharacterLootHistoryRow, error) {
+	rows, err := q.db.Query(ctx, getCharacterLootHistory, arg.DatasetID, arg.RealmID, arg.ReceivedGuid)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetCharacterLootHistoryRow
+	for rows.Next() {
+		var i GetCharacterLootHistoryRow
+		if err := rows.Scan(
+			&i.InstanceID,
+			&i.ReceivedTs,
+			&i.ItemID,
+			&i.ItemName,
+			&i.InstanceName,
+			&i.InstanceSlug,
+			&i.Quantity,
+			&i.Quality,
+			&i.Icon,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getCharacterLoot = `-- name: GetCharacterLoot :many
 WITH ranked AS (
   SELECT
