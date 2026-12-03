@@ -7,6 +7,7 @@ import { useSpell } from "@/api/queries";
 import { useDatasetId } from "@/hooks/useDatasetId";
 import { SpellIconWithTooltip } from "@/components/ui/SpellIconWithTooltip";
 import type { PanelFilter, PanelFilterType } from "./processors/filters";
+import { SOURCE_TYPE_IDENTITY_OPTIONS, SOURCE_TYPE_TYPE_OPTIONS, SOURCE_TYPE_KEYS, toggleEntityTypeSelection } from "./entityTypeSelection";
 import { useTimeRangeContextOptional } from "../TimeRangeContext";
 
 const FILTER_TYPES: { value: PanelFilterType; label: string }[] = [
@@ -56,30 +57,6 @@ const HITTYPE_OPTIONS = [
   { label: "Off-hand", value: "offhand" },
   { label: "Split", value: "split" },
 ] as const;
-
-const SOURCE_TYPE_IDENTITY_OPTIONS = [
-  { label: "Selected Players", value: "selected_players" },
-  { label: "Selected Enemies", value: "selected_enemies" },
-  { label: "Custom", value: "custom" },
-] as const;
-
-const SOURCE_TYPE_TYPE_OPTIONS = [
-  { label: "Player", value: "player" },
-  { label: "Pet", value: "pet" },
-  { label: "Enemy Pet", value: "enemy_pet" },
-  { label: "Enemy", value: "enemy" },
-  { label: "Vehicle", value: "vehicle" },
-  { label: "Object", value: "object" },
-  { label: "None", value: "none" },
-] as const;
-
-const SOURCE_TYPE_ALL_OPTIONS = [...SOURCE_TYPE_IDENTITY_OPTIONS, ...SOURCE_TYPE_TYPE_OPTIONS];
-
-/** Known toggle option keys — anything else in the value array is a custom entry */
-const SOURCE_TYPE_KEYS: Set<string> = new Set(SOURCE_TYPE_ALL_OPTIONS.map((o) => o.value));
-
-/** Identity option keys — single-select within this group */
-const SOURCE_TYPE_IDENTITY_KEYS: Set<string> = new Set(SOURCE_TYPE_IDENTITY_OPTIONS.map((o) => o.value));
 
 const APPLY_TO_OPTIONS = [
   { label: "Damage", value: "damage" },
@@ -403,29 +380,9 @@ function EntityTypeEditor({ filter, onChange }: { filter: PanelFilter; onChange:
   const showCustomInput = toggleValues.includes("custom");
 
   const toggleValue = useCallback((val: string) => {
-    const isIdentity = SOURCE_TYPE_IDENTITY_KEYS.has(val);
-    if (isIdentity) {
-      // Identity options are single-select — replace any existing identity, keep type toggles + custom
-      if (toggleValues.includes(val)) {
-        // Deselect: keep type toggles + custom entries
-        const typeToggles = toggleValues.filter((v) => !SOURCE_TYPE_IDENTITY_KEYS.has(v));
-        onChange({ ...filter, value: [...typeToggles, ...customValues] });
-      } else {
-        // Replace any existing identity selection
-        const typeToggles = toggleValues.filter((v) => !SOURCE_TYPE_IDENTITY_KEYS.has(v));
-        const next = val === "custom"
-          ? [val, ...typeToggles, ...customValues]
-          : [val, ...typeToggles];
-        onChange({ ...filter, value: next });
-      }
-    } else {
-      // Type options are multi-select — toggle individually
-      const next = arrayValues.includes(val)
-        ? arrayValues.filter((v) => v !== val)
-        : [...arrayValues, val];
-      onChange({ ...filter, value: next });
-    }
-  }, [toggleValues, customValues, arrayValues, filter, onChange]);
+    onChange({ ...filter, value: toggleEntityTypeSelection(arrayValues, val) });
+    setCustomInput("");
+  }, [arrayValues, filter, onChange, setCustomInput]);
 
   const addCustomEntry = useCallback((raw: string) => {
     const entry = raw.trim();
