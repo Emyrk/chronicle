@@ -1268,8 +1268,6 @@ func ScholomanceHostiles() map[uint32]Identity {
 		11439: "Illusion of Jandice Barov",
 	})
 	LoadBosses(hostile, map[uint32]string{
-		10432: "Vectus",
-		10433: "Marduk Blackpool",
 		10506: "Kirtonos the Herald",
 		11622: "Rattlegore",
 		10508: "Ras Frostwhisper",
@@ -1284,6 +1282,26 @@ func ScholomanceHostiles() map[uint32]Identity {
 		// Paladin mount boss
 		14516: "Death Knight Darkreaver",
 	})
+	vectusAndMarduk := func(f encounter.Fight) *identifier.EncounterFuncResult {
+		hasVectus := false
+		hasMarduk := false
+		for _, host := range f.Hostiles {
+			entry, _ := host.ID.GetEntry()
+			if entry == 10432 {
+				hasVectus = true
+			}
+			if entry == 10433 {
+				hasMarduk = true
+			}
+		}
+		if hasVectus && hasMarduk {
+			return &identifier.EncounterFuncResult{EncounterName: "Vectus & Marduk Blackpool"}
+		}
+		return nil
+	}
+	hostile[10432] = Identity{Affiliation: types.AffiliationHostile, Name: "Vectus", Boss: true, EncounterNameFn: vectusAndMarduk}
+	hostile[10433] = Identity{Affiliation: types.AffiliationHostile, Name: "Marduk Blackpool", Boss: true, EncounterNameFn: vectusAndMarduk}
+
 	// Students are neutral before the Dawn's Gambit event changes their faction.
 	hostile[10475] = Identity{Name: "Scholomance Student", Affiliation: types.AffiliationNeutral}
 	return hostile
