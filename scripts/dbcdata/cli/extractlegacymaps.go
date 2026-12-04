@@ -552,6 +552,7 @@ func dungeonFloorBounds(bounds map[[2]int32]wowMapFloorBounds, mapID, floor int3
 
 func buildLegacyMapInstances(maps []wowdataMap, files []legacyMapFile, dungeonBounds map[[2]int32]wowMapFloorBounds) []wowMapInstance {
 	assets := make(map[string]*wowMapInstanceAsset)
+	unnumberedTiles := make(map[string]map[int32]wowMapTile)
 	for _, file := range files {
 		directory, floor, tileIndex, ok := parseLegacyMapInstanceTile(file.FileName)
 		if !ok {
@@ -563,12 +564,28 @@ func buildLegacyMapInstances(maps []wowdataMap, files []legacyMapFile, dungeonBo
 			asset = &wowMapInstanceAsset{Directory: directory, Floors: make(map[int32]map[int32]wowMapTile)}
 			assets[key] = asset
 		}
+		tile := wowMapTile{
+			Row: (tileIndex - 1) / 4, Column: (tileIndex - 1) % 4,
+			FileDataID: file.FileDataID, Path: fmt.Sprintf("original/%d.webp", file.FileDataID),
+		}
+		stem := strings.TrimSuffix(filepath.Base(normalizeLegacyMapPath(file.FileName)), ".blp")
+		if normalizeWowMapName(strings.TrimSuffix(stem, strconvFormatInt32(tileIndex))) == normalizeWowMapName(directory) {
+			if unnumberedTiles[key] == nil {
+				unnumberedTiles[key] = make(map[int32]wowMapTile)
+			}
+			unnumberedTiles[key][tileIndex] = tile
+			continue
+		}
 		if asset.Floors[floor] == nil {
 			asset.Floors[floor] = make(map[int32]wowMapTile)
 		}
-		asset.Floors[floor][tileIndex] = wowMapTile{
-			Row: (tileIndex - 1) / 4, Column: (tileIndex - 1) % 4,
-			FileDataID: file.FileDataID, Path: fmt.Sprintf("original/%d.webp", file.FileDataID),
+		asset.Floors[floor][tileIndex] = tile
+	}
+	// Unnumbered images can be a different overview, not aliases for floor 1.
+	// Use them only when there is no numbered floor 1, never to fill its gaps.
+	for key, tiles := range unnumberedTiles {
+		if assets[key].Floors[1] == nil {
+			assets[key].Floors[1] = tiles
 		}
 	}
 

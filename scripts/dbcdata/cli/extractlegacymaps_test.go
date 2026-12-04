@@ -84,6 +84,42 @@ func TestBuildLegacyMapManifest(t *testing.T) {
 	require.Len(t, sourcePaths, 26)
 }
 
+func TestBuildLegacyMapInstancesKeepsFloorTileSetsSeparate(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct {
+		reverse    bool
+		incomplete bool
+	}{{}, {reverse: true}, {incomplete: true}} {
+		t.Run(fmt.Sprintf("reverse=%t/incomplete=%t", tc.reverse, tc.incomplete), func(t *testing.T) {
+			t.Parallel()
+			var files []legacyMapFile
+			for tile := int32(1); tile <= 12; tile++ {
+				if !tc.incomplete || tile != 12 {
+					files = append(files, legacyMapFile{FileDataID: tile, FileName: fmt.Sprintf("interface/worldmap/ulduar/ulduar1_%d.blp", tile)})
+				}
+				files = append(files, legacyMapFile{FileDataID: 100 + tile, FileName: fmt.Sprintf("interface/worldmap/ulduar/ulduar%d.blp", tile)})
+			}
+			if tc.reverse {
+				for i, j := 0, len(files)-1; i < j; i, j = i+1, j-1 {
+					files[i], files[j] = files[j], files[i]
+				}
+			}
+			instances := buildLegacyMapInstances([]wowdataMap{{ID: 603, Name: "Ulduar", Directory: "Ulduar", InstanceType: 2}}, files, nil)
+			require.Len(t, instances, 1)
+			if tc.incomplete {
+				require.Empty(t, instances[0].Floors, "incomplete numbered floors must not be patched with overview tiles")
+				return
+			}
+			require.Len(t, instances[0].Floors, 1)
+			require.Len(t, instances[0].Floors[0].Tiles, 12)
+			for tile, asset := range instances[0].Floors[0].Tiles {
+				require.Equal(t, int32(tile+1), asset.FileDataID, "numbered floor tiles must never be replaced by unnumbered overview tiles")
+			}
+		})
+	}
+}
+
 func TestLegacyDungeonMapBounds(t *testing.T) {
 	t.Parallel()
 

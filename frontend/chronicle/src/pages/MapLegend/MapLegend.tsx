@@ -203,7 +203,8 @@ export function MapLegend() {
           When several encounters are selected, the earliest chronological encounter anchors the entire view.
           Whole-run views use that same anchor until the selection changes.
           When separate dungeon wings share one map, such as Scarlet Monastery, the instance name selects the matching wing.
-          Otherwise, recorded floor telemetry, geometry and player positions can help estimate the floor, but overlapping levels may remain ambiguous.
+          Otherwise, recorded floor telemetry takes priority over geometry estimates, including for legacy floor-relative map coordinates.
+          Without recorded floors, world-coordinate player positions can help estimate the floor, but overlapping levels may remain ambiguous.
         </p>
         <p className="text-sm text-muted-foreground">
           If the map says &quot;Floor uncertain · choose a floor&quot;, use the floating floor picker at the bottom-left of the map, beside the camera controls, to choose the artwork that fits.

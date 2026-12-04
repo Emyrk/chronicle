@@ -29,6 +29,28 @@ describe("encounter floor selection", () => {
     expect(estimate([{ x: 2, floor: 3 }, { x: 2 }]).floor).toBe(3);
     expect(estimate([{ x: 1, synthetic: true }]).uncertain).toBe(true);
   });
+  it("uses recorded UI-map floors even when the legacy UI map ID differs from the world map", () => {
+    // Ulduar reports UI map 530 in the addon, while encounters and artwork use world map 603.
+    const positions = encounter([{ mapId: 530, floor: 2, x: 0.1656, y: 0.5425 }]);
+    expect(estimateEncounterFloor(positions, 603, [1, 2, 3], players, undefined, null, "ui-map-normalized"))
+      .toMatchObject({ floor: 2, source: "telemetry", uncertain: false, freshSamples: 1 });
+    expect(estimateEncounterFloor(positions, 603, [1, 2, 3], players, undefined, null, "world"))
+      .toMatchObject({ floor: 1, source: "fallback", uncertain: true, freshSamples: 0 });
+  });
+  it("retains recorded floors from synthetic-tagged legacy addon measurements", () => {
+    // WoTLK sidecar measurements are synthetic because they are injected into the combat log.
+    const positions = encounter([{ mapId: 530, floor: 3, synthetic: true }]);
+    expect(estimateEncounterFloor(positions, 603, [1, 2, 3], players, undefined, null, "ui-map-normalized"))
+      .toMatchObject({ floor: 3, source: "telemetry", uncertain: false });
+    expect(estimateEncounterFloor(encounter([{ mapId: 603, floor: 3, synthetic: true }]), 603, [1, 2, 3], players, support, null))
+      .toMatchObject({ floor: 1, source: "fallback", freshSamples: 0 });
+    expect(estimateEncounterFloor(encounter([{ mapId: 530, synthetic: true }]), 603, [1, 2, 3], players, undefined, null, "ui-map-normalized"))
+      .toMatchObject({ floor: 1, source: "fallback", freshSamples: 0 });
+  });
+  it("never probes world geometry using normalized UI-map positions", () => {
+    expect(estimateEncounterFloor(encounter([{ x: 2 }]), 90, [1, 2, 3], players, support, null, "ui-map-normalized"))
+      .toMatchObject({ floor: 1, source: "fallback", uncertain: true, candidateCounts: {} });
+  });
   it("uses a plausible previous floor for ties, never overriding clear support", () => {
     expect(estimate([{ x: 9 }], 2)).toMatchObject({ floor: 2, uncertain: true, source: "previous" });
     expect(estimate([{ x: 9 }], 3).floor).toBe(1);
