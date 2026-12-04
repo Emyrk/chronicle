@@ -162,7 +162,7 @@ Do not copy mesh bounds from examples or the 2D PNG: derive and verify them from
 
 Ruins of Lordaeron (map 2999, Forever) is a terrain mesh: open sky over a ~570 × 530 yd walled city, exported with `--kind terrain` and published as a floorless instance. The manifest `bounds` are the exact POSITION extent of the GLB and roofs are kept (nothing is ceiling-culled), so without a logged height (see [Unit heights](#unit-heights)) a unit standing inside a building is probed onto its roof.
 
-Zul'Gurub (map 309) is a terrain mesh in the **turtle** namespace, which OctoWoW and Cappy logs read as well as Turtle's: the 1.12 terrain (~1,333 yd square) with its WMOs kept whole (city walls, bridges, huts, the ziggurat), no M2 doodads (trees, small props). Its entry sits on the native instance next to the floor artwork and a calibrated `renders` PNG; bounds x −12600..−11266.67, y −2166.67..−833.33, z −21.85..292.94. The GLB is 38 MB (about half WebP textures, half geometry). Bridges and roofs stand up to ~33 yd over the paths beneath them, so on logs without z, units walking under them are drawn on top. Turtle's own ZG has not been checked against the 1.12 model.
+Zul'Gurub (map 309) is a terrain mesh in the **turtle** namespace, which OctoWoW and Cappy logs read as well as Turtle's: the 1.12 terrain (~1,333 yd square) with its WMOs kept whole (city walls, bridges, huts, the ziggurat), no M2 doodads (trees, small props). Its entry sits on the native instance next to the floor artwork and a calibrated `renders` PNG; bounds x −12600..−11266.67, y −2166.67..−833.33, z −21.85..292.94. The published GLB is 29.3 MB, down from 38.2 MB with Meshopt compression and vertex quantization disabled. Its regenerated floor-support artifact preserves the baseline observations and encounter choices, including the existing `validated:false` status and coverage limitations. Bridges and roofs stand up to ~33 yd over the paths beneath them, so on logs without z, units walking under them are drawn on top. Turtle's own ZG has not been checked against the 1.12 model.
 
 ### Unit heights
 
@@ -188,6 +188,23 @@ Meshes are produced outside this repository by the `rendered-maps` pipeline (`re
 | `zMax`         | `bounds_wow.max[2]`    |
 
 Check the result against the GLB before publishing: read the `POSITION` accessors' `min`/`max`, map them with `(wow_x, wow_y, wow_z) = (-x, z, y)`, and the centre should match the entry's centre to within a yard (the open-top cull trims a few yards off the full model's edges, which is fine).
+
+### Compressing a mesh before publishing
+
+Publish one compressed GLB per mesh, not parallel raw/compressed reader variants. Keep the
+uncompressed export locally as the comparison baseline. The existing replay loader supports
+Meshopt compression. Use `gltfpack@0.24.0 -cc -kn -km -vp 16` without mesh simplification or
+texture recompression, then compare decoded geometry, floor probes, liquid nodes and embedded
+texture payloads before publishing. See
+[`scripts/mesh-compression`](../frontend/chronicle/scripts/mesh-compression/README.md)
+for the compression and quality-check commands, thresholds, and limitations.
+
+A passing sampled check is not proof of visual equivalence. Start the linked-camera local viewer
+from that README and give the operator its URL, byte savings, and comparison report. Get explicit
+approval per map/floor and namespace; the viewer does not record approval. Also preview the selected
+candidate in the real replay before publishing, especially bridges, stairs, water, and multi-level areas.
+Keep calibration unchanged and publish under a new content-addressed URL; never overwrite an
+immutable URL. Only the compressed candidate needs to be uploaded or referenced by the manifest.
 
 ### Adding a dungeon
 

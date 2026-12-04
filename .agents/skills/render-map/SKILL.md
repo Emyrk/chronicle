@@ -140,6 +140,41 @@ holes where floor should be?) and reporting it.
    - **Publish** — only on the operator's explicit go, naming the map and the namespace. See
      "Publishing through the Map Foundry" below; never with R2 tokens.
 
+## GLB size and quality gate
+
+Before uploading **any map GLB**, including bundle imports and replacement meshes, check whether
+compression reduces its size. Keep source exports and comparison artifacts outside Git. Do not
+upload a second raw variant or add a reader toggle; publish one selected GLB per mesh.
+
+1. Preserve the uncompressed export as a local baseline. Read
+   `frontend/chronicle/scripts/mesh-compression/README.md` for the commands and limitations.
+   Try pinned `gltfpack@0.24.0 -cc -kn -km -vp 16`, without simplification or texture recompression.
+   Record source/candidate SHA-256, byte counts, tool version and exact arguments.
+2. Run `compare.mjs` on baseline and candidate. Require exit 0 and inspect its JSON report:
+   sampled floor heights/coverage, bounds, triangle preservation, liquid names and image hashes.
+   If quantization fails, try `-cc -kn -km -noq`. Do not relax gates merely to make a candidate pass.
+   `-vp` is capped at 16 bits in this version. If no passing candidate is smaller (or the input is
+   already compressed), report the results and propose retaining the original; do not recompress blindly.
+   Check the live instance for `floorSupport` before changing a mesh path/hash. Support artifacts pin
+   their source GLBs, including floor-level aliases. If present, follow `dungeon-floor-onboarding` to
+   regenerate and revalidate support against the candidate, then stage mesh and support together.
+   Never retain stale support or merely repin its provenance; preserve existing validation status
+   and compare against the baseline's known limitations.
+3. Start the local side-by-side viewer documented in that README. Give the operator its URL,
+   per-map sizes/savings and numerical results. Inspect matched views of floors, stairs, bridges,
+   walls, textures, water and multi-level areas. The operator approves/rejects each map or floor
+   in chat; opening the viewer or passing numerical checks is not approval. Keep the server alive
+   while review is requested, then stop it when review ends.
+4. A sampled pass does not verify lower floors, UVs, normals or material appearance. Preserve the
+   real-replay preview and real-log checks below; the side-by-side viewer does not replace them.
+   On rejection, revise compression and repeat numerical and visual review. Before upload, confirm
+   the file's SHA-256 still matches the reviewed candidate. For bundles, update the selected path,
+   byte count and SHA-256 before building the archive. Keep calibration unchanged.
+5. Only after explicit approval for the map/floor and namespace, upload the selected smaller passing
+   candidate (or the explicitly accepted original), under a new content-addressed URL. Never overwrite
+   an immutable URL. Record the selected recipe, comparison report, visual approval and source baseline
+   with the publish record. Do not delete old live objects as part of compression.
+
 ## Publishing through the Map Foundry
 
 The Foundry is the telemetry worker (`frontend/telemetry/src/routes/maps.ts`, schema in
