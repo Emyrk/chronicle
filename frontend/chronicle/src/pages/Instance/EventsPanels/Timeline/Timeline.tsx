@@ -7,7 +7,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Minus, TrendingUp } from "lucide-react";
+import { ChevronDown, ChevronUp, TrendingUp } from "lucide-react";
 import { ResponsiveLine, type LineSeries, type LineCustomSvgLayerProps } from "@nivo/line";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -874,10 +874,11 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             type="button"
             title="Show legend"
             aria-label="Show legend"
-            className="pointer-events-auto flex items-center gap-1 rounded px-1 py-0.5 hover:bg-zinc-800/60"
+            className="pointer-events-auto flex cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100"
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); setLegendCollapsed(false); }}
           >
+            <span className="mr-0.5">Legend</span>
             {legendData.map((item) => (
               <span
                 key={String(item.id)}
@@ -888,19 +889,22 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
                 }}
               />
             ))}
+            <ChevronDown className="h-3 w-3" />
           </button>
         ) : (
         <>
-        <div className="flex justify-end">
+        <div className="mb-0.5 flex items-center justify-between gap-3 border-b border-white/10 pb-0.5 pl-1">
+          <span className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Legend</span>
           <button
             type="button"
             title="Minimize legend"
             aria-label="Minimize legend"
-            className="pointer-events-auto cursor-pointer rounded p-0.5 text-zinc-400 hover:bg-zinc-700/60 hover:text-zinc-100"
+            className="pointer-events-auto flex cursor-pointer items-center gap-0.5 rounded px-1 text-[10px] text-zinc-400 hover:bg-zinc-700/60 hover:text-zinc-100"
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); setLegendCollapsed(true); }}
           >
-            <Minus className="h-3 w-3" />
+            Hide
+            <ChevronUp className="h-3 w-3" />
           </button>
         </div>
         {legendData.map((item) => (
