@@ -475,8 +475,9 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       return (
         <g aria-label={`${durabilityUsesActual ? "Actual" : "Estimated"} raid durability background`}>
           {durabilityBars.map((bar, index) => {
-            const x1 = scale(bar.startSec);
-            const x2 = scale(bar.endSec);
+            const x1 = Math.max(0, scale(bar.startSec));
+            const x2 = Math.min(innerWidth, scale(bar.endSec));
+            if (x2 <= x1) return null;
             const height = Math.max(1, innerHeight * bar.percent / 100);
             return (
               <rect
@@ -510,15 +511,16 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
   );
 
   const phaseAnnotationLayer = useCallback(
-    ({ innerHeight, xScale }: LineCustomSvgLayerProps<ColoredSeries>) => {
+    ({ innerHeight, innerWidth, xScale }: LineCustomSvgLayerProps<ColoredSeries>) => {
       if (phaseAnnotations.length === 0) return null;
       const scale = xScale as unknown as D3ScaleLinear;
 
       return (
         <g aria-label="Timeline annotations">
           {phaseAnnotations.map((phase, index) => {
-            const startX = scale(phase.startSec);
-            const endX = scale(phase.endSec);
+            const startX = Math.max(0, scale(phase.startSec));
+            const endX = Math.min(innerWidth, scale(phase.endSec));
+            if (endX <= startX) return null;
             const width = Math.max(1, endX - startX);
             return (
               <g key={phase.id}>
@@ -570,6 +572,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         <g aria-label="Player death annotations">
           {deathAnnotations.map((annotation) => {
             const x = scale(annotation.offsetSec);
+            if (x < 0 || x > innerWidth) return null;
             const label = formatTimelineDeathAnnotation(annotation);
             const hovered = hoveredDeathOffsetSec === annotation.offsetSec;
             const tooltipLines = annotation.deaths.map((death) => `${death.playerName} died`);
@@ -728,7 +731,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
   return (
     <div
-      className="relative w-full h-full"
+      className="relative w-full h-full select-none"
       style={{ cursor: "crosshair" }}
       data-lesson-target="time-range"
       ref={containerRef}
