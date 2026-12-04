@@ -187,7 +187,7 @@ export function getCopiedLine(): TimelineSeriesConfig | null {
 /** Remember the line for pasting and put it on the system clipboard (for other tabs). */
 export function copyLine(series: TimelineSeriesConfig): void {
   copiedLine = structuredClone(series);
-  void navigator.clipboard?.writeText(JSON.stringify({ kind: CLIPBOARD_KIND, series })).catch(() => {});
+  void globalThis.navigator?.clipboard?.writeText(JSON.stringify({ kind: CLIPBOARD_KIND, series })).catch(() => {});
 }
 
 /** Parse a line copied by {@link copyLine}; null for anything else. */

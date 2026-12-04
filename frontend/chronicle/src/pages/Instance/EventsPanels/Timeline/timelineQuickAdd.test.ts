@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { FALLBACK_SERIES_CONFIG } from "./timelineTypes";
 import {
   KNOWN_LINES,
@@ -54,6 +54,30 @@ describe("line chart quick add", () => {
   it("gives every built-in line a distinct sentence", () => {
     const keys = KNOWN_LINES.map((l) => JSON.stringify(l.sentence));
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each([undefined, {}])("keeps a local copy when navigator is %j", (navigator) => {
+    vi.stubGlobal("navigator", navigator);
+    const line = buildSentenceSeries(KNOWN_LINES[0].sentence, []);
+
+    expect(() => copyLine(line)).not.toThrow();
+    expect(getCopiedLine()).toEqual(line);
+    expect(getCopiedLine()).not.toBe(line);
+  });
+
+  it("writes a copied line to the system clipboard when available", () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    const line = buildSentenceSeries(KNOWN_LINES[0].sentence, []);
+
+    copyLine(line);
+
+    expect(writeText).toHaveBeenCalledOnce();
+    expect(parseCopiedLine(writeText.mock.calls[0][0])).toEqual(line);
   });
 
   it("round-trips a copied line and re-ids it on paste when taken", () => {
