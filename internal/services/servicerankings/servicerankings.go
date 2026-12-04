@@ -54,6 +54,7 @@ type Service struct {
 
 	SummaryDispatchWorker         *WorkerRefreshRankingsSummaries
 	SummaryTenantWorker           *WorkerRefreshRankingsSummaryTenant
+	SartharionHistoryWorker       *WorkerRepairSartharionHistory
 	RankingRunRefreshWorker       *WorkerRefreshRankingRuns
 	RankingRunRepairWorker        *WorkerRepairRankingRuns
 	ComputeParseScoresWorker      *WorkerComputeParseScores
@@ -86,6 +87,7 @@ func (s *Service) Start(_ context.Context) error {
 	logger := services.NamedLogger(s.logger, s.Name())
 	s.SummaryDispatchWorker = &WorkerRefreshRankingsSummaries{Store: store, Logger: logger}
 	s.SummaryTenantWorker = &WorkerRefreshRankingsSummaryTenant{Store: store, Logger: logger}
+	s.SartharionHistoryWorker = &WorkerRepairSartharionHistory{Store: store}
 	s.RankingRunRefreshWorker = &WorkerRefreshRankingRuns{Store: store, Logger: logger}
 	s.RankingRunRepairWorker = &WorkerRepairRankingRuns{Store: store, Logger: logger}
 	s.ComputeParseScoresWorker = &WorkerComputeParseScores{Store: store, Logger: logger}

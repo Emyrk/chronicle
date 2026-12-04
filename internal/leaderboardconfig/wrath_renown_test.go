@@ -34,7 +34,7 @@ func wrathAwards() map[string]map[string][2]float64 {
 			"Hodir": {2, 3}, "Thorim": {2, 3}, "Freya": {2, 3}, "Mimiron": {2, 3}, "General Vezax": {2, 3},
 			"Yogg-Saron": {6, 9}, "Algalon the Observer": {8, 12},
 		},
-		"Obsidian Sanctum":  {"Sartharion": {1, 2}, "Sartharion (1 Drake)": {1, 2}, "Sartharion (2 Drakes)": {2, 3}, "Sartharion (3 Drakes)": {3, 4}},
+		"Obsidian Sanctum":  {"Sartharion": {7, 11}},
 		"Eye of Eternity":   {"Malygos": {2, 4}},
 		"Vault of Archavon": {"Archavon the Stone Watcher": {1, 2}, "Emalon the Storm Watcher": {1, 2}, "Koralon the Flame Watcher": {1, 2}, "Toravon the Ice Watcher": {1, 2}},
 	}
@@ -107,12 +107,12 @@ func TestWrathRenown(t *testing.T) {
 				totals[r.InstanceName] = total
 			}
 		}
-		require.Equal(t, 78, seen)
+		require.Equal(t, 72, seen)
 		require.Equal(t, [2]float64{20, 30}, totals["Naxxramas"])
 		require.Equal(t, [2]float64{3, 4.5}, totals["Onyxia's Lair"])
 		require.Equal(t, [2]float64{36, 54}, totals["Ulduar"])
 		require.Equal(t, [2]float64{38, 57}, allTotals["Ulduar"])
-		require.Equal(t, [2]float64{1, 2}, totals["Obsidian Sanctum"])
+		require.Equal(t, [2]float64{7, 11}, totals["Obsidian Sanctum"])
 		require.Equal(t, [2]float64{2, 4}, totals["Eye of Eternity"])
 		require.Equal(t, [2]float64{}, totals["Vault of Archavon"])
 		require.Equal(t, [2]float64{4, 8}, allTotals["Vault of Archavon"])
@@ -160,6 +160,10 @@ func TestWrathMigrationRoundTrip(t *testing.T) {
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
 	db := database.New(pool)
+	// Exercise immutable seed 344 at its original calibration; migration 401
+	// deliberately changes these awards and is not a rollback of seed 344.
+	_, err := pool.Exec(ctx, `UPDATE leaderboard_variant_renown SET points = CASE max_players WHEN 10 THEN 1 ELSE 2 END WHERE layer_key = 'wrath' AND instance_name = 'Obsidian Sanctum' AND encounter_name = 'Sartharion'`)
+	require.NoError(t, err)
 	flavors := []database.WoWFlavor{{database.FlavorVanilla}, {database.FlavorVanilla, database.FlavorNightmareOfUrsol, database.FlavorTurtle}, {database.FlavorVanilla, database.FlavorVanillaPlus}, {database.FlavorWrath}}
 	before := make([][]database.ResolveLeaderboardConfigurationRow, len(flavors))
 	for i, flavor := range flavors {

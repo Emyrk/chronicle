@@ -66,12 +66,15 @@ describe("kill time leaderboard serialization", () => {
   });
 });
 
-describe("encounter variant scope", () => {
+describe.each([
+  { instance: "Ulduar", bosses: "Hodir,Freya", variants: { Hodir: "hard" as const } },
+  ...(["drakes_0", "drakes_1", "drakes_2", "drakes_3"] as const).map(variant => ({ instance: "Obsidian Sanctum", bosses: "Sartharion", variants: { Sartharion: variant } })),
+])("$instance encounter variant scope $variants", ({ instance, bosses, variants }) => {
   const leaderboard = useRankingsLeaderboard;
   const stats = useRankingsStats;
   const killTimes = useRankingsKillTimes;
   const successRates = useRankingsSuccessRates;
-  const scope = { encounter_names: "Hodir,Freya", difficulty_names: "", max_players: 10, exact_cohort: true, realm_names: "Realm", encounter_variants: { Hodir: "hard" as const } };
+  const scope = { encounter_names: bosses, difficulty_names: "", max_players: 10, exact_cohort: true, realm_names: "Realm", encounter_variants: variants };
   for (const kind of ["leaderboard", "stats", "kill-times", "success-rates"]) {
     it(`serializes the same scope and variant cache identity for ${kind}`, async () => {
       const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
@@ -79,10 +82,10 @@ describe("encounter variant scope", () => {
       const run = (variants: typeof scope.encounter_variants | undefined) => {
         const selected = { ...scope, encounter_variants: variants };
         const hooks = {
-          leaderboard: () => leaderboard({ instance_names: "Ulduar", ...selected }),
-          stats: () => stats({ instance_names: "Ulduar", ...selected }),
-          "kill-times": () => killTimes("Ulduar", undefined, true, selected),
-          "success-rates": () => successRates("Ulduar", undefined, selected),
+          leaderboard: () => leaderboard({ instance_names: instance, ...selected }),
+          stats: () => stats({ instance_names: instance, ...selected }),
+          "kill-times": () => killTimes(instance, undefined, true, selected),
+          "success-rates": () => successRates(instance, undefined, selected),
         };
         hooks[kind as keyof typeof hooks]();
         return vi.mocked(useQuery).mock.calls.at(-1)![0];
@@ -91,7 +94,7 @@ describe("encounter variant scope", () => {
       if (typeof exact.queryFn !== "function") throw new Error("Expected query function");
       await exact.queryFn({} as never);
       const params = new URL(String(fetcher.mock.calls[0][0]), "http://localhost").searchParams;
-      expect(Object.fromEntries(params)).toMatchObject({ encounter_names: "Hodir,Freya", difficulty_names: "", max_players: "10", exact_cohort: "true", realm_names: "Realm", encounter_variants: '{"Hodir":"hard"}' });
+      expect(Object.fromEntries(params)).toMatchObject({ encounter_names: bosses, difficulty_names: "", max_players: "10", exact_cohort: "true", realm_names: "Realm", encounter_variants: JSON.stringify(variants) });
       const combined = run(undefined);
       expect(combined.queryKey).not.toEqual(exact.queryKey);
       if (typeof combined.queryFn !== "function") throw new Error("Expected query function");

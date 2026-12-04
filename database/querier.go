@@ -93,6 +93,8 @@ type sqlcQuerier interface {
 	ClearLogInstanceInvalidation(ctx context.Context, arg ClearLogInstanceInvalidationParams) (int64, error)
 	ClearRealmsCreatedByUser(ctx context.Context, userID uuid.UUID) error
 	ClearResetToken(ctx context.Context, userAuthID uuid.UUID) error
+	// Both independent worker short circuits (receipt AND results) must be cleared.
+	ClearSartharionHistoryScores(ctx context.Context, instanceID uuid.UUID) error
 	// Servers, realms, and upload keys hold other players' data, so a purge only
 	// removes the user as their creator.
 	ClearServersCreatedByUser(ctx context.Context, userID uuid.UUID) error
@@ -110,6 +112,9 @@ type sqlcQuerier interface {
 	CompleteLeaderboardCareer(ctx context.Context, arg CompleteLeaderboardCareerParams) error
 	CompleteLeaderboardOperation(ctx context.Context, arg CompleteLeaderboardOperationParams) error
 	CompleteProofEvidenceCleanup(ctx context.Context, arg CompleteProofEvidenceCleanupParams) error
+	CompleteSartharionHistoryGroup(ctx context.Context, logGroupID uuid.UUID) error
+	CompleteSartharionHistoryInstance(ctx context.Context, instanceID uuid.UUID) error
+	CompleteSartharionHistorySummaries(ctx context.Context) error
 	ComputeLeaderboardGuildBossBenchmark(ctx context.Context, arg []ComputeLeaderboardGuildBossBenchmarkParams) *ComputeLeaderboardGuildBossBenchmarkBatchResults
 	ComputeLeaderboardGuildBossSubject(ctx context.Context, arg []ComputeLeaderboardGuildBossSubjectParams) *ComputeLeaderboardGuildBossSubjectBatchResults
 	ComputeLeaderboardGuildClearBenchmark(ctx context.Context, arg []ComputeLeaderboardGuildClearBenchmarkParams) *ComputeLeaderboardGuildClearBenchmarkBatchResults
@@ -1188,6 +1193,7 @@ type sqlcQuerier interface {
 	// Serialize submissions by the same account across all tenants. Locking the
 	// applicant, not a proof row, also works for their first request.
 	LockProofApplicant(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
+	LockSartharionHistoryRepair(ctx context.Context) error
 	LockUserStorageQuota(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockUsersForUpdate(ctx context.Context, ids []uuid.UUID) ([]uuid.UUID, error)
 	LockWoWLogGroupParseGeneration(ctx context.Context, id uuid.UUID) (int64, error)
@@ -1207,6 +1213,8 @@ type sqlcQuerier interface {
 	ModerateBlogFeedback(ctx context.Context, arg ModerateBlogFeedbackParams) (BlogFeedback, error)
 	MoveDiscordAnnouncementSources(ctx context.Context, arg MoveDiscordAnnouncementSourcesParams) error
 	NextLeaderboardOperationRealm(ctx context.Context, arg NextLeaderboardOperationRealmParams) (uuid.UUID, error)
+	NextSartharionHistoryGroup(ctx context.Context) (uuid.UUID, error)
+	NextSartharionHistoryInstance(ctx context.Context) (SartharionHistoryInstance, error)
 	PauseEphemeralInferenceRun(ctx context.Context, arg PauseEphemeralInferenceRunParams) (InferenceRun, error)
 	PauseInferenceRun(ctx context.Context, arg PauseInferenceRunParams) (InferenceRun, error)
 	PauseLeaderboardOperation(ctx context.Context, arg PauseLeaderboardOperationParams) (LeaderboardOperation, error)
@@ -1425,6 +1433,10 @@ type sqlcQuerier interface {
 	RevokeActiveSidekickOAuthGrants(ctx context.Context, sidekickID uuid.UUID) ([]string, error)
 	RevokeOAuthTokenSessions(ctx context.Context, arg RevokeOAuthTokenSessionsParams) (int64, error)
 	RotateOAuthRefreshToken(ctx context.Context, arg RotateOAuthRefreshTokenParams) (int64, error)
+	SartharionHistoryScoreTenants(ctx context.Context, instanceID uuid.UUID) ([]uuid.UUID, error)
+	SartharionHistoryScoringBlocked(ctx context.Context, instanceID uuid.UUID) (bool, error)
+	SartharionHistorySummariesPending(ctx context.Context) (bool, error)
+	SartharionHistorySummaryTenants(ctx context.Context) ([]uuid.UUID, error)
 	SearchCreatureTemplates(ctx context.Context, arg SearchCreatureTemplatesParams) ([]SearchCreatureTemplatesRow, error)
 	SearchGamePlayers(ctx context.Context, arg SearchGamePlayersParams) ([]SearchGamePlayersRow, error)
 	SearchItemSets(ctx context.Context, arg SearchItemSetsParams) ([]SearchItemSetsRow, error)

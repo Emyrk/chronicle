@@ -335,17 +335,9 @@ func TestRankingEncounterSets(t *testing.T) {
 	wrath := RegistryForFlavor(nil, database.WoWFlavor{database.FlavorWrath})
 	obsidianSanctum := instanceDetailByName(t, wrath, "Obsidian Sanctum")
 	require.Equal(t, []instances.RankingEncounterSet{
-		{Label: "0D", Encounters: []string{"Sartharion"}},
-		{ID: "1d", Label: "1D", Encounters: []string{"Sartharion (1 Drake)"}},
-		{ID: "2d", Label: "2D", Encounters: []string{"Sartharion (2 Drakes)"}},
-		{ID: "3d", Label: "3D", Encounters: []string{"Sartharion (3 Drakes)"}},
+		{Label: "All", Encounters: []string{"Sartharion"}},
 	}, obsidianSanctum.RankingEncounterSets)
-	require.Equal(t, []string{
-		"Sartharion",
-		"Sartharion (1 Drake)",
-		"Sartharion (2 Drakes)",
-		"Sartharion (3 Drakes)",
-	}, obsidianSanctum.ProgressionBosses)
+	require.Equal(t, []string{"Sartharion"}, obsidianSanctum.ProgressionBosses)
 	require.Nil(t, obsidianSanctum.SpeedrunRules)
 	require.NotContains(t, wrath.SpeedrunRules(), "Obsidian Sanctum")
 

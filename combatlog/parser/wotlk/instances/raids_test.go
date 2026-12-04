@@ -1003,7 +1003,7 @@ func TestObsidianSanctumSartharionEncounterFlavor(t *testing.T) {
 
 			result := resolver(fight)
 			require.NotNil(t, result)
-			require.Equal(t, expected, result.EncounterName)
+			require.Equal(t, "Sartharion", result.EncounterName)
 		})
 	}
 }
@@ -1082,7 +1082,8 @@ func TestObsidianSanctumSartharionKillFinalizesDrakes(t *testing.T) {
 			require.Len(t, result.Encounters, 1)
 
 			got := result.Encounters[0]
-			require.Equal(t, "Sartharion (3 Drakes)", got.Name)
+			require.Equal(t, "Sartharion", got.Name)
+			require.Equal(t, "drakes_3", got.Variant)
 			require.True(t, got.Boss)
 			require.Equal(t, encounter.KillTypeClean, got.KillType)
 			require.Empty(t, got.Remaining)

@@ -13,7 +13,7 @@ old migration files during deployment. It does not scan historical log data.
   and VanillaPlus raid factories.
 - `combatlog/parser/common/registry/registry.go`: canonical progression encounter
   names, ordered ranking sets, and derived-instance speedrun rules.
-- `combatlog/parser/wotlk/instances/raids.go`: Ulduar and exact Sartharion sets.
+- `combatlog/parser/wotlk/instances/raids.go`: Ulduar and the canonical Sartharion All set.
 - `combatlog/parser/wotlk/instances/tbc.go`: verified Gruul's Lair,
   Serpentshrine Cavern, and Tempest Keep ordered groups.
 - Migration `000313`, VALUES authoring reference only: all 104 explicit Renown
@@ -37,8 +37,11 @@ Ursol and VanillaPlus layers require their custom tag **and** `vanilla`, making
 shared-property overrides strict supersets rather than incomparable singleton
 assignments. Server identity tags never select these layers.
 
-The default Obsidian Sanctum set selects only `Sartharion` (0D). The `1d`, `2d`,
-and `3d` sets select separate exact bosses. The default Ulduar set excludes Flame
+The default Obsidian Sanctum All set selects canonical `Sartharion`, pooling all
+four drake variants. Migration 401 disables the legacy `1d`, `2d`, and `3d` sets;
+exact drake tiers now use encounter-variant selection. Sartharion awards 7/11
+Renown regardless of tier. Migration 402 converts historical stored evidence
+without raw logs. The default Ulduar set excludes Flame
 Leviathan; the boss itself remains enabled. Emerald Sanctum's `hard` set selects
 `Solnius (Hard Mode)` without alternative-selection semantics.
 

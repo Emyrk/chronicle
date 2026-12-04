@@ -5,7 +5,7 @@ import { EncounterVariantChips, EncounterVariantMark, EncounterVariantTooltipCon
 import { activeEncounterVariants, encounterVariantLabel, encounterVariantOptions, encounterVariantsEnabled, highestEncounterVariant, isEncounterVariant, isHardEncounterVariant, supportsEncounterVariant, withHighestEncounterVariants } from "./encounterVariant";
 
 describe("encounter variant presentation", () => {
-  it("only exposes proven Ulduar support", () => {
+  it("only exposes proven boss support", () => {
     expect(supportsEncounterVariant("Ulduar", "Hodir")).toBe(true);
     expect(supportsEncounterVariant("Ulduar", "XT-002 Deconstructor")).toBe(true);
     expect(supportsEncounterVariant("Ulduar", "Ignis the Furnace Master")).toBe(false);
@@ -56,8 +56,8 @@ it("retains inactive choices across unsupported tabs without enabling filters", 
   expect(retained).toEqual({ Hodir: "hard" });
 });
 
-it("hides exact success rates and attempt counts even if cached data exists", () => {
-  const html = renderToStaticMarkup(<StatisticsTab instanceName="Ulduar" bosses={["Hodir"]} optional={new Set()} selection={{ kind: "bosses", bosses: ["Hodir"] }} view="success" onView={() => {}} scope={{}} role="dps" onScope={() => {}} live={{ successUnavailable: "Success rates require variant classification for unsuccessful attempts.", successRates: { status: "ready", data: [] } }} />);
+it.each([{ instance: "Ulduar", boss: "Hodir" }, { instance: "Obsidian Sanctum", boss: "Sartharion" }])("hides exact $boss success rates and attempt counts even if cached data exists", ({ instance, boss }) => {
+  const html = renderToStaticMarkup(<StatisticsTab instanceName={instance} bosses={[boss]} optional={new Set()} selection={{ kind: "bosses", bosses: [boss] }} view="success" onView={() => {}} scope={{}} role="dps" onScope={() => {}} live={{ successUnavailable: "Success rates require variant classification for unsuccessful attempts.", successRates: { status: "ready", data: [] } }} />);
   expect(html).toContain("require variant classification for unsuccessful attempts");
   expect(html).not.toContain("100%");
   expect(html).not.toContain("Attempts");
@@ -243,4 +243,36 @@ it("exposes four exact Freya tree cohorts with only three trees hard", () => {
   expect(activeEncounterVariants("Ulduar", ["Hodir"], { Hodir: "trees_3" })).toBeUndefined();
   expect(isEncounterVariant("trees_4")).toBe(false);
   expect(isEncounterVariant("trees_-1")).toBe(false);
+});
+
+
+describe("Sartharion drake variants", () => {
+  const tiers = ["drakes_0", "drakes_1", "drakes_2", "drakes_3"] as const;
+  it("registers only the base boss in Obsidian Sanctum and selects 3 drakes as highest", () => {
+    expect(supportsEncounterVariant("Obsidian Sanctum", "Sartharion")).toBe(true);
+    expect(supportsEncounterVariant("Ulduar", "Sartharion")).toBe(false);
+    expect(supportsEncounterVariant("Obsidian Sanctum", "Sartharion (3 Drakes)")).toBe(false);
+    expect(encounterVariantOptions("Sartharion")).toEqual(tiers);
+    expect(highestEncounterVariant("Obsidian Sanctum", "Sartharion")).toBe("drakes_3");
+    expect(withHighestEncounterVariants("Obsidian Sanctum", ["Sartharion"], { Sartharion: "drakes_1" })).toEqual({ Sartharion: "drakes_3" });
+    expect(withHighestEncounterVariants("Obsidian Sanctum", ["Sartharion"], { Sartharion: "drakes_3" }, true)).toEqual({});
+  });
+  it.each(tiers)("preserves the exact %s tier in labels, badges and selection", variant => {
+    expect(isEncounterVariant(variant)).toBe(true);
+    expect(isHardEncounterVariant(variant)).toBe(variant === "drakes_3");
+    expect(encounterVariantLabel(variant)).toBe(`${variant.slice(-1)} ${variant === "drakes_1" ? "Drake" : "Drakes"}`);
+    expect(renderToStaticMarkup(<EncounterVariantMark variant={variant} />)).toContain(encounterVariantLabel(variant));
+    const html = renderToStaticMarkup(<EncounterVariantChips boss="Sartharion" active={variant} onSelect={() => {}} />);
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(html).toContain('aria-label="Sartharion Combined"');
+    expect(html).toContain(`aria-label="Sartharion ${encounterVariantLabel(variant)}"`);
+    expect(activeEncounterVariants("Obsidian Sanctum", ["Sartharion"], { Sartharion: variant })).toEqual({ Sartharion: variant });
+  });
+  it("keeps Combined omitted and rejects another boss's tier", () => {
+    expect(activeEncounterVariants("Obsidian Sanctum", ["Sartharion"], {})).toBeUndefined();
+    expect(activeEncounterVariants("Obsidian Sanctum", ["Sartharion"], { Sartharion: "hard" })).toBeUndefined();
+    expect(activeEncounterVariants("Ulduar", ["Hodir"], { Hodir: "drakes_3" })).toBeUndefined();
+    expect(isEncounterVariant("drakes_4")).toBe(false);
+    expect(isEncounterVariant("combined")).toBe(false);
+  });
 });

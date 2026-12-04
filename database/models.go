@@ -3518,6 +3518,30 @@ type RiverQueue struct {
 	UpdatedAt pgtype.Timestamptz `db:"updated_at" json:"updated_at"`
 }
 
+type SartharionHistoryEncounter struct {
+	EncounterID uuid.UUID   `db:"encounter_id" json:"encounter_id"`
+	OldName     string      `db:"old_name" json:"old_name"`
+	Variant     pgtype.Text `db:"variant" json:"variant"`
+}
+
+type SartharionHistoryGroup struct {
+	LogGroupID      uuid.UUID `db:"log_group_id" json:"log_group_id"`
+	MembershipsDone bool      `db:"memberships_done" json:"memberships_done"`
+}
+
+type SartharionHistoryInstance struct {
+	InstanceID     uuid.UUID `db:"instance_id" json:"instance_id"`
+	LogGroupID     uuid.UUID `db:"log_group_id" json:"log_group_id"`
+	RunID          uuid.UUID `db:"run_id" json:"run_id"`
+	TenantID       uuid.UUID `db:"tenant_id" json:"tenant_id"`
+	ScoresEnqueued bool      `db:"scores_enqueued" json:"scores_enqueued"`
+}
+
+type SartharionHistoryState struct {
+	Singleton         bool `db:"singleton" json:"singleton"`
+	SummariesEnqueued bool `db:"summaries_enqueued" json:"summaries_enqueued"`
+}
+
 type ServerApplication struct {
 	ID          uuid.UUID          `db:"id" json:"id"`
 	InitiatedBy uuid.UUID          `db:"initiated_by" json:"initiated_by"`

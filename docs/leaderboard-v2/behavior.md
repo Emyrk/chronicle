@@ -246,9 +246,11 @@ metric value, benchmark, Peak, Mastery, or clear completion.
 
 The catalog contains instances, instance variants (difficulty and raid size),
 flat bosses, named ordered encounter sets, and explicit ordered memberships.
-There is no logical boss parent or boss-variant entity. Sartharion 0D, 1D, 2D,
-and 3D are distinct bosses. Sets select exact bosses; the default Sartharion
-selection is 0D. Never substitute a subject's best variant for that selection.
+Sartharion is one canonical boss with four exact encounter variants, `drakes_0`
+through `drakes_3`. Its default All set pools all four; an exact selection uses
+only that tier. The Hard mode shortcut selects `drakes_3`. Never substitute a
+subject's best variant for an exact selection. Renown is a single base-boss
+award of 7/11 for 10/25-player, independent of the selected drake tier.
 
 Leaderboard-relevant flavors are explicitly classified in `database/flavor.go`:
 initially `vanilla`, `tbc`, `wrath`, `nightmare-of-ursol`, and `vanillaplus`.
@@ -369,7 +371,8 @@ Later projection, algorithm, and read tests must prove:
    no Renown; parsed history is untouched.
 4. Explicit zero Renown overrides a boss default. Set membership changes do not
    alter awards; Vanilla awards remain unless explicitly overridden.
-5. A default Sartharion 0D set never substitutes 1D, 2D, or 3D evidence.
+5. Sartharion All pools all four drake tiers; each exact tier excludes adjacent
+   tiers, and Hard mode selects only 3 Drakes.
 6. Reviewed explicit seeds match historical calibration fixtures, with no
    deployment dependency on executing or reading old migrations or retired
    tables, and no invented awards or difficulty variants.

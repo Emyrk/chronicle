@@ -19200,11 +19200,11 @@ UNION ALL
 
 UNION ALL
 (SELECT DISTINCT ON (s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.encounter_variant,s.player_guid,s.player_class,s.player_spec,s.player_sub_spec,s.metric) 7::integer AS kind, s.tenant_id AS tenant_id, s.run_id AS run_id, s.source_instance_id AS source_instance_id, s.realm_id AS realm_id, s.instance_name AS instance_name, s.encounter_difficulty_name AS difficulty_name, s.encounter_max_players AS max_players, s.encounter_name AS encounter_name, s.encounter_variant AS encounter_variant, s.player_guid AS player_guid, s.player_class AS player_class, s.player_spec AS player_spec, s.player_sub_spec AS player_sub_spec, s.metric AS metric, s.metric_value AS metric_value, '00000000-0000-0000-0000-000000000000'::uuid AS guild_id, s.encounter_id AS source_encounter_id, s.ranking_id AS source_ranking_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_time_parse_score_id, 0::bigint AS duration_ms
- FROM player_metrics s WHERE s.variant_consistent AND s.encounter_variant IN ('normal', 'medium', 'hard', 'lights_0', 'lights_1', 'lights_2', 'lights_3', 'lights_4') AND s.metric_value>=0 AND s.metric_value<'Infinity'::double precision
+ FROM player_metrics s WHERE s.variant_consistent AND s.encounter_variant IN ('normal', 'medium', 'hard', 'lights_0', 'lights_1', 'lights_2', 'lights_3', 'lights_4', 'towers_0', 'towers_1', 'towers_2', 'towers_3', 'towers_4', 'trees_0', 'trees_1', 'trees_2', 'trees_3', 'drakes_0', 'drakes_1', 'drakes_2', 'drakes_3') AND s.metric_value>=0 AND s.metric_value<'Infinity'::double precision
  ORDER BY s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.encounter_variant,s.player_guid,s.player_class,s.player_spec,s.player_sub_spec,metric,metric_value DESC,source_encounter_id,source_ranking_id)
 UNION ALL
 (SELECT DISTINCT ON (s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.encounter_variant) 8::integer AS kind, s.tenant_id AS tenant_id, s.run_id AS run_id, s.source_instance_id AS source_instance_id, s.realm_id AS realm_id, s.instance_name AS instance_name, s.encounter_difficulty_name AS difficulty_name, s.encounter_max_players AS max_players, s.encounter_name AS encounter_name, s.encounter_variant AS encounter_variant, ''::text AS player_guid, ''::text AS player_class, ''::text AS player_spec, ''::text AS player_sub_spec, ''::text AS metric, 0::double precision AS metric_value, s.guild_id AS guild_id, s.encounter_id AS source_encounter_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_ranking_id, s.time_score_id AS source_time_parse_score_id, s.duration_ms AS duration_ms
- FROM guild_bosses s WHERE s.encounter_variant IN ('normal', 'medium', 'hard', 'lights_0', 'lights_1', 'lights_2', 'lights_3', 'lights_4')
+ FROM guild_bosses s WHERE s.encounter_variant IN ('normal', 'medium', 'hard', 'lights_0', 'lights_1', 'lights_2', 'lights_3', 'lights_4', 'towers_0', 'towers_1', 'towers_2', 'towers_3', 'towers_4', 'trees_0', 'trees_1', 'trees_2', 'trees_3', 'drakes_0', 'drakes_1', 'drakes_2', 'drakes_3')
  ORDER BY s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.encounter_variant,s.duration_ms,s.encounter_id)
 ) SELECT kind, tenant_id, run_id, source_instance_id, realm_id, instance_name, difficulty_name, max_players, encounter_name, encounter_variant, player_guid, player_class, player_spec, player_sub_spec, metric, metric_value, guild_id, source_encounter_id, source_ranking_id, source_time_parse_score_id, duration_ms FROM projected
 `
@@ -32234,6 +32234,165 @@ func (q *sqlQuerier) ListRiverQueueMetrics(ctx context.Context) ([]ListRiverQueu
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const clearSartharionHistoryScores = `-- name: ClearSartharionHistoryScores :exec
+WITH receipts AS (DELETE FROM parse_score_receipts WHERE instance_id= $1::uuid),
+ combined AS (DELETE FROM parse_score_results WHERE instance_id= $1::uuid),
+ exact AS (DELETE FROM parse_variant_results WHERE instance_id= $1::uuid)
+DELETE FROM time_parse_scores WHERE instance_id= $1::uuid
+`
+
+// Both independent worker short circuits (receipt AND results) must be cleared.
+func (q *sqlQuerier) ClearSartharionHistoryScores(ctx context.Context, instanceID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearSartharionHistoryScores, instanceID)
+	return err
+}
+
+const completeSartharionHistoryGroup = `-- name: CompleteSartharionHistoryGroup :exec
+UPDATE sartharion_history_groups SET memberships_done=true WHERE log_group_id= $1::uuid
+`
+
+func (q *sqlQuerier) CompleteSartharionHistoryGroup(ctx context.Context, logGroupID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, completeSartharionHistoryGroup, logGroupID)
+	return err
+}
+
+const completeSartharionHistoryInstance = `-- name: CompleteSartharionHistoryInstance :exec
+UPDATE sartharion_history_instances SET scores_enqueued=true WHERE instance_id= $1::uuid
+`
+
+func (q *sqlQuerier) CompleteSartharionHistoryInstance(ctx context.Context, instanceID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, completeSartharionHistoryInstance, instanceID)
+	return err
+}
+
+const completeSartharionHistorySummaries = `-- name: CompleteSartharionHistorySummaries :exec
+UPDATE sartharion_history_state SET summaries_enqueued=true WHERE singleton
+`
+
+func (q *sqlQuerier) CompleteSartharionHistorySummaries(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, completeSartharionHistorySummaries)
+	return err
+}
+
+const lockSartharionHistoryRepair = `-- name: LockSartharionHistoryRepair :exec
+SELECT pg_advisory_xact_lock(hashtextextended('sartharion-history-402',0))
+`
+
+func (q *sqlQuerier) LockSartharionHistoryRepair(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, lockSartharionHistoryRepair)
+	return err
+}
+
+const nextSartharionHistoryGroup = `-- name: NextSartharionHistoryGroup :one
+SELECT log_group_id FROM sartharion_history_groups WHERE NOT memberships_done ORDER BY log_group_id LIMIT 1 FOR UPDATE
+`
+
+func (q *sqlQuerier) NextSartharionHistoryGroup(ctx context.Context) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, nextSartharionHistoryGroup)
+	var log_group_id uuid.UUID
+	err := row.Scan(&log_group_id)
+	return log_group_id, err
+}
+
+const nextSartharionHistoryInstance = `-- name: NextSartharionHistoryInstance :one
+SELECT instance_id, log_group_id, run_id, tenant_id, scores_enqueued FROM sartharion_history_instances WHERE NOT scores_enqueued ORDER BY instance_id LIMIT 1 FOR UPDATE
+`
+
+func (q *sqlQuerier) NextSartharionHistoryInstance(ctx context.Context) (SartharionHistoryInstance, error) {
+	row := q.db.QueryRow(ctx, nextSartharionHistoryInstance)
+	var i SartharionHistoryInstance
+	err := row.Scan(
+		&i.InstanceID,
+		&i.LogGroupID,
+		&i.RunID,
+		&i.TenantID,
+		&i.ScoresEnqueued,
+	)
+	return i, err
+}
+
+const sartharionHistoryScoreTenants = `-- name: SartharionHistoryScoreTenants :many
+SELECT tenant_id FROM sartharion_history_instances WHERE instance_id= $1::uuid
+UNION SELECT tenant_id FROM parse_score_receipts WHERE instance_id= $1::uuid
+UNION SELECT tenant_id FROM parse_score_results WHERE instance_id= $1::uuid
+UNION SELECT tenant_id FROM parse_variant_results WHERE instance_id= $1::uuid
+UNION SELECT tenant_id FROM time_parse_scores WHERE instance_id= $1::uuid
+ORDER BY tenant_id
+`
+
+func (q *sqlQuerier) SartharionHistoryScoreTenants(ctx context.Context, instanceID uuid.UUID) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, sartharionHistoryScoreTenants, instanceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var tenant_id uuid.UUID
+		if err := rows.Scan(&tenant_id); err != nil {
+			return nil, err
+		}
+		items = append(items, tenant_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const sartharionHistoryScoringBlocked = `-- name: SartharionHistoryScoringBlocked :one
+SELECT EXISTS (
+ SELECT 1 FROM log_instances li WHERE li.id= $1::uuid
+ AND (li.name='Obsidian Sanctum' OR EXISTS(SELECT 1 FROM sartharion_history_instances h WHERE h.instance_id=li.id))
+ AND (EXISTS(SELECT 1 FROM sartharion_history_groups WHERE NOT memberships_done)
+ OR EXISTS(SELECT 1 FROM sartharion_history_instances h WHERE h.instance_id=li.id AND NOT h.scores_enqueued))
+)::boolean
+`
+
+func (q *sqlQuerier) SartharionHistoryScoringBlocked(ctx context.Context, instanceID uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, sartharionHistoryScoringBlocked, instanceID)
+	var column_1 bool
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
+const sartharionHistorySummariesPending = `-- name: SartharionHistorySummariesPending :one
+SELECT COALESCE((SELECT NOT summaries_enqueued FROM sartharion_history_state WHERE singleton), false)::boolean
+`
+
+func (q *sqlQuerier) SartharionHistorySummariesPending(ctx context.Context) (bool, error) {
+	row := q.db.QueryRow(ctx, sartharionHistorySummariesPending)
+	var column_1 bool
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
+const sartharionHistorySummaryTenants = `-- name: SartharionHistorySummaryTenants :many
+SELECT tenant_id FROM sartharion_history_instances
+UNION SELECT '00000000-0000-0000-0000-000000000000'::uuid AS tenant_id
+ORDER BY tenant_id
+`
+
+func (q *sqlQuerier) SartharionHistorySummaryTenants(ctx context.Context) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, sartharionHistorySummaryTenants)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var tenant_id uuid.UUID
+		if err := rows.Scan(&tenant_id); err != nil {
+			return nil, err
+		}
+		items = append(items, tenant_id)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err

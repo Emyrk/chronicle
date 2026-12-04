@@ -32,8 +32,8 @@ uses the shared transport and cross-raid literals with the explicitly approved
 
 Canonical identities come from `combatlog/parser/wotlk/instances/raids.go`:
 `Eye of Eternity` / `Malygos`, `Vault of Archavon` and its four exact Watcher
-encounters, Ulduar's ordered progression bosses, and the four separate
-Sartharion encounters. Existing Naxxramas and Onyxia identities are reused.
+encounters, Ulduar's ordered progression bosses, and canonical Sartharion with
+four drake-count variants. Existing Naxxramas and Onyxia identities are reused.
 
 ## Awards
 
@@ -49,17 +49,17 @@ Sartharion encounters. Existing Naxxramas and Onyxia identities are reused.
 | Algalon the Observer | 8 | 12 |
 | **Ulduar default total** | **36** | **54** |
 | Flame Leviathan, independent of default set | 2 | 3 |
-| Sartharion, 0D | 1 | 2 |
-| Sartharion (1 Drake) | 1 | 2 |
-| Sartharion (2 Drakes) | 2 | 3 |
-| Sartharion (3 Drakes) | 3 | 4 |
+| Sartharion, any drake count | 7 | 11 |
 | Malygos | 2 | 4 |
 | Each Vault Watcher | 1 | 2 |
 | **Vault default total / all bosses total** | **0 / 4** | **0 / 8** |
 
-All 78 awards are explicit instance-variant records under the existing `wrath`
-layer. No multiplier is applied, particularly to Sartharion. No generic boss
-Renown defaults are inserted or rewritten. Existing Vanilla Naxxramas/Onyxia
+Migration 344 originally seeded 78 explicit instance-variant awards under the
+existing `wrath` layer. Migration 401 disables the three legacy suffixed
+Sartharion identities and gives canonical Sartharion the full former total of
+7/11 points. Migration 402 rebuilds historical evidence without raw logs.
+No multiplier is applied, particularly to Sartharion. No generic boss Renown
+defaults are inserted or rewritten. Existing Vanilla Naxxramas/Onyxia
 boss defaults therefore cannot conflict with these variant properties, and
 flavors without `wrath`, including Turtle, remain unchanged.
 

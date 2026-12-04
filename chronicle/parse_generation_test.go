@@ -354,6 +354,34 @@ func TestParseGenerationSameGenerationRetryResetsOutput(t *testing.T) {
 	require.True(t, visible)
 }
 
+// Variant cutovers require source reparse, not just rating reprojection. A prior
+// authoritative parse receipt must disappear so exact cohorts can be recomputed.
+func TestParseGenerationReparseClearsAuthoritativeParseReceipt(t *testing.T) {
+	t.Parallel()
+	ctx := testutil.Context(t, testutil.WaitLong)
+	store, logID := parseGenerationFixture(t, ctx)
+	require.NoError(t, stageAndFinalizeGeneration(ctx, store, logID, 1))
+	_, realmID := insertVisibilityTestOwnerAndRealm(t, ctx, store)
+	start := time.Date(2026, time.December, 1, 3, 0, 0, 0, time.UTC)
+	instanceID := insertVisibilityTestInstance(t, ctx, store, logID, realmID, "Obsidian Sanctum", start)
+	_, err := store.InsertWindowedParseScoreReceipt(ctx, database.InsertWindowedParseScoreReceiptParams{
+		TenantID: uuid.New(), InstanceID: instanceID,
+		PolicyVersion: 1, QueryVersion: 1, LookbackDays: 60,
+		Cutoff: database.Timestamptz(start), WindowStart: database.Timestamptz(start.AddDate(0, 0, -60)),
+		CohortMode: "spec",
+	})
+	require.NoError(t, err)
+	receipts, err := store.GetParseScoreReceiptForInstance(ctx, instanceID)
+	require.NoError(t, err)
+	require.Len(t, receipts, 1)
+
+	_, err = advanceGenerationTx(ctx, store, logID, true)
+	require.NoError(t, err)
+	receipts, err = store.GetParseScoreReceiptForInstance(ctx, instanceID)
+	require.NoError(t, err)
+	require.Empty(t, receipts)
+}
+
 func parseGenerationFixture(t *testing.T, ctx context.Context) (database.Store, uuid.UUID) {
 	t.Helper()
 	pool, _ := dbtestutil.NewPGXPool(t)
