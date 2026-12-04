@@ -16,7 +16,6 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
-	"github.com/Emyrk/chronicle/database/gamedb/talents"
 	"github.com/Emyrk/chronicle/internal/ptr"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -38,7 +37,6 @@ const respecAuraSpellID = 57734
 type Tracker struct {
 	instancehook.BaseHook
 
-	talentData     *talents.TalentTreeData
 	capstones      map[string]map[int32]capstone
 	units          *unitdb.Units
 	Guilds         map[string]map[guid.GUID]struct{}

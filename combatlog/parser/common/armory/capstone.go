@@ -11,26 +11,14 @@ import (
 // SetTalentData enables dataset-specific capstone evidence. Missing or ambiguous
 // datasets fail closed; spell names are never used as cast evidence.
 func (g *Tracker) SetTalentData(data *talents.TalentTreeData) {
-	g.talentData = data
 	g.capstones = make(map[string]map[int32]capstone)
-	if data == nil {
-		return
-	}
-	for class, id := range capstoneClassIDs {
-		g.capstones[class] = make(map[int32]capstone)
-		for _, tab := range data.Classes[id].Tabs {
-			for _, node := range tab.Talents {
-				for _, spellID := range node.SpellRanks {
-					if cap, ok := g.resolveCapstone(class, spellID); ok {
-						g.capstones[class][spellID] = cap
-					}
-				}
-			}
+	for _, trigger := range wowspec.CapstoneCatalog(data) {
+		if g.capstones[trigger.ClassName] == nil {
+			g.capstones[trigger.ClassName] = make(map[int32]capstone)
 		}
+		g.capstones[trigger.ClassName][trigger.SpellID] = capstone{spec: trigger.Spec, tree: trigger.Tree, node: trigger.Node}
 	}
 }
-
-var capstoneClassIDs = map[string]int32{"WARRIOR": 1, "PALADIN": 2, "HUNTER": 3, "ROGUE": 4, "PRIEST": 5, "DEATHKNIGHT": 6, "SHAMAN": 7, "MAGE": 8, "WARLOCK": 9, "DRUID": 11}
 
 func (g *Tracker) capstone(class string, spellID int32) (capstone, bool) {
 	cap, ok := g.capstones[class][spellID]
@@ -40,67 +28,6 @@ func (g *Tracker) capstone(class string, spellID int32) (capstone, bool) {
 type capstone struct {
 	spec       string
 	tree, node int
-}
-
-func (g *Tracker) resolveCapstone(class string, spellID int32) (capstone, bool) {
-	if g.talentData == nil || len(g.talentData.LegacyTrees) != 0 || spellID <= 0 {
-		return capstone{}, false
-	}
-	id, ok := capstoneClassIDs[class]
-	if !ok {
-		return capstone{}, false
-	}
-	if class == "DEATHKNIGHT" {
-		class = "DEATH_KNIGHT"
-	}
-	names := wowspec.TreeNames(class)
-	tabs := g.talentData.Classes[id].Tabs
-	if len(tabs) != 3 {
-		return capstone{}, false
-	}
-	var result capstone
-	matches := 0
-	seen := map[int32]bool{}
-	for _, tab := range tabs {
-		name := tab.Name
-		if class == "DRUID" && name == "Feral Combat" {
-			name = "Feral"
-		}
-		if tab.OrderIndex < 0 || tab.OrderIndex > 2 || seen[tab.OrderIndex] || name != names[tab.OrderIndex] {
-			return capstone{}, false
-		}
-		seen[tab.OrderIndex] = true
-		maxTier := int32(-1)
-		for _, node := range tab.Talents {
-			// Modern trait-node layouts do not use the classic indexed rank contract.
-			if len(node.TraitNodeEntryIDs) != 0 {
-				return capstone{}, false
-			}
-			if node.TierID > maxTier {
-				maxTier = node.TierID
-			}
-		}
-		terminal := 0
-		for _, node := range tab.Talents {
-			if node.TierID == maxTier {
-				terminal++
-			}
-		}
-		for _, node := range tab.Talents {
-			for _, rank := range node.SpellRanks {
-				if rank != spellID {
-					continue
-				}
-				// A shallow/truncated or multi-capstone tree cannot establish exclusivity.
-				if maxTier < 6 || terminal != 1 || node.TierID != maxTier || node.TabIndex < 0 {
-					return capstone{}, false
-				}
-				matches++
-				result = capstone{names[tab.OrderIndex], int(tab.OrderIndex), int(node.TabIndex)}
-			}
-		}
-	}
-	return result, matches == 1
 }
 
 func (g *Tracker) observeCapstone(msg *messages.SpellGo) {

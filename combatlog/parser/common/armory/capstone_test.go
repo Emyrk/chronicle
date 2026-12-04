@@ -12,6 +12,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/Emyrk/chronicle/database/gamedb/talents"
+	"github.com/Emyrk/chronicle/internal/wowspec"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 )
@@ -185,4 +186,25 @@ func TestPendingTalentsCannotCrossRespecBeforeMetadata(t *testing.T) {
 	require.Nil(t, tracker.Players[id].Talents)
 	require.Nil(t, units.Players[id].Talents)
 	require.Equal(t, uint64(1), units.Players[id].TalentEpoch)
+}
+
+func TestParserCapstoneCatalogParity(t *testing.T) {
+	t.Parallel()
+	data := capstoneDataset()
+	tracker := New(unitdb.New(nil))
+	tracker.SetTalentData(data)
+	catalog := wowspec.CapstoneCatalog(data)
+	require.Len(t, catalog, 3)
+	for _, entry := range catalog {
+		cap, ok := tracker.capstone(entry.ClassName, entry.SpellID)
+		require.True(t, ok)
+		require.Equal(t, entry.Spec, cap.spec)
+		require.Equal(t, entry.Tree, cap.tree)
+		require.Equal(t, entry.Node, cap.node)
+	}
+	count := 0
+	for _, spells := range tracker.capstones {
+		count += len(spells)
+	}
+	require.Equal(t, len(catalog), count)
 }
