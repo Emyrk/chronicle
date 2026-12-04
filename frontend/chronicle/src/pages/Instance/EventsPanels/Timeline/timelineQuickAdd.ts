@@ -99,10 +99,18 @@ export function knownLineFor(sentence: QuickAddSentence): KnownLine | undefined 
   return KNOWN_LINES.find((line) => sameSentence(line.sentence, sentence));
 }
 
-/** "Damage from selected players to any enemy". */
+const SHORT_METRIC: Record<QuickAddMetric, string> = { damage: "Dmg", heal: "Heal", effective_heal: "Eff heal" };
+const SHORT_GROUP: Record<QuickAddGroup, string> = {
+  selected_players: "sel players",
+  selected_enemies: "sel enemies",
+  all_players: "players",
+  all_enemies: "enemies",
+};
+
+/** A short line name, "Dmg players → sel enemies"; the legend tooltip spells out From/To. */
 export function describeSentence(sentence: QuickAddSentence, units?: QuickAddUnits): string {
-  const metric = QUICK_ADD_METRICS.find((m) => m.value === sentence.metric)?.label ?? sentence.metric;
-  return `${metric} from ${whoLabel(sentence.from, units)} to ${whoLabel(sentence.to, units)}`;
+  const short = (who: QuickAddWho) => (who in SHORT_GROUP ? SHORT_GROUP[who as QuickAddGroup] : whoLabel(who, units));
+  return `${SHORT_METRIC[sentence.metric]} ${short(sentence.from)} → ${short(sentence.to)}`;
 }
 
 /** The next free "sN" id. */

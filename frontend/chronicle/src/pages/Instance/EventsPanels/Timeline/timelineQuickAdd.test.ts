@@ -25,7 +25,7 @@ describe("line chart quick add", () => {
   it("describes any other sentence and avoids used colors", () => {
     const first = buildSentenceSeries({ metric: "damage", from: "all_enemies", to: "all_players" }, []);
     const second = buildSentenceSeries({ metric: "damage", from: "all_enemies", to: "all_players" }, [first]);
-    expect(first.name).toBe("Damage from any enemy to any player");
+    expect(first.name).toBe("Dmg enemies → players");
     expect(second.id).toBe("s2");
     expect(second.color).not.toBe(first.color);
   });
@@ -43,12 +43,12 @@ describe("line chart quick add", () => {
     expect(done.filters[0]).toEqual({ type: "source_type", value: ["0xP1", "0xPET"] });
 
     const moroes = buildSentenceSeries({ metric: "damage", from: "enemy:Moroes", to: "player:0xP1" }, [done], units);
-    expect(moroes.name).toBe("Damage from Moroes to Fyros");
+    expect(moroes.name).toBe("Dmg Moroes → Fyros");
     expect(moroes.filters[0]).toEqual({ type: "source_type", value: ["Moroes"] });
     expect(moroes.color).not.toBe(done.color);
 
     const odd = buildSentenceSeries({ metric: "heal", from: "enemy:Moroes", to: "all_enemies" }, [], units);
-    expect(odd.name).toBe("Healing from Moroes to any enemy");
+    expect(odd.name).toBe("Heal Moroes → enemies");
   });
 
   it("gives every built-in line a distinct sentence", () => {
