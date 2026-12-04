@@ -388,6 +388,12 @@ func CombatantInfo(from time.Time, idx int32, msg *messages.Combatant) *chronicl
 	for _, g := range msg.GearSetups {
 		ci.Gear = append(ci.Gear, GearSlot(g))
 	}
+	if msg.InferredSpecialization != nil {
+		ci.InferredSpecialization = &chronicleproto.InferredSpecialization{
+			Spec:    msg.InferredSpecialization.Spec,
+			SpellId: msg.InferredSpecialization.SpellID,
+		}
+	}
 	if msg.Talents != nil {
 		ci.Talents = TalentSummary(msg.Talents)
 	}

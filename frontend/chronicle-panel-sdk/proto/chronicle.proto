@@ -272,6 +272,7 @@ message CombatantInfo {
   repeated CombatantGearSlot gear = 8;
   optional CombatantTalents talents = 9;
   optional CombatantInfoV22 v22 = 10;
+  optional InferredSpecialization inferred_specialization = 11;
 }
 
 // CombatantInfoV22 contains fields only emitted by v22 combat logs. The
@@ -411,3 +412,9 @@ message RaidGroup {
   repeated string group_member_guids = 2; // exactly 40 entries
 }
 
+
+// Capstone evidence when talent data is missing, never a talent allocation.
+message InferredSpecialization {
+  string spec = 1;
+  int32 spell_id = 2;
+}
