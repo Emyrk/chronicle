@@ -97,3 +97,10 @@ it("collapses the inference explainer by default so the class picker stays visib
   expect(html).toMatch(/<details class="group">/)
   expect(html.indexOf("Specialization inference")).toBeLessThan(html.indexOf("Choose a class"))
 })
+
+it("ranks recorded talents as primary and inference as the fallback", () => {
+  const html = renderPage()
+  expect(html).toContain("secondary to recorded talents")
+  expect(html.indexOf("Recorded talents")).toBeLessThan(html.indexOf("Inferred from a talent spell"))
+  expect(html.indexOf("Primary")).toBeLessThan(html.indexOf("Fallback<"))
+})

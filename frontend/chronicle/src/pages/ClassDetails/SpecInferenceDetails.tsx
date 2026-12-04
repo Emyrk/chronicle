@@ -29,17 +29,44 @@ export function SpecInferenceDetails({
         <summary className="flex cursor-pointer list-none items-center gap-4 bg-sky-400/5 p-4 transition-colors hover:bg-sky-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-300/70 sm:px-6 [&::-webkit-details-marker]:hidden">
           <span className="min-w-0 flex-1">
             <span className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky-300">
-              <ScanSearch className="h-4 w-4" aria-hidden="true" /> Evidence, not talent points
+              <ScanSearch className="h-4 w-4" aria-hidden="true" /> Fallback · secondary to recorded talents
             </span>
             <h2 id="spec-inference-heading" className="text-xl font-bold">Specialization inference</h2>
             <span className="mt-0.5 block text-sm text-muted-foreground">
-              How a talent spell cast identifies a spec when talent data is missing
+              Recorded talents always decide a spec first. Inference only fills in when they are missing.
             </span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-90 group-open:text-sky-200" aria-hidden="true" />
         </summary>
 
         <div className="space-y-5 border-t border-border/70 p-5 sm:p-6">
+          <ol aria-label="How Chronicle determines a specialization" className="grid gap-3 sm:grid-cols-2">
+            <li className="flex gap-3 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-sm font-bold text-emerald-200">1</span>
+              <span>
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold">Recorded talents</span>
+                  <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-200">Primary</span>
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  The player&apos;s actual talent build is the source of truth whenever Chronicle has it.
+                </span>
+              </span>
+            </li>
+            <li className="flex gap-3 rounded-xl border border-border bg-muted/20 p-4">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-bold text-muted-foreground">2</span>
+              <span>
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold">Inferred from a talent spell</span>
+                  <span className="rounded-full bg-sky-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">Fallback</span>
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  Used only when the recorded build is missing or does not own the talent that was cast.
+                </span>
+              </span>
+            </li>
+          </ol>
+
           <p className="leading-relaxed text-muted-foreground">
             A successful cast of a qualifying talent spell can identify a specialization when the
             recorded build is missing or does not own that talent. Chronicle labels this
