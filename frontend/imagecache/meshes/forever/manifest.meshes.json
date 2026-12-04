@@ -8,7 +8,7 @@
       "mapID": 33,
       "name": "Shadowfang Keep",
       "mesh": {
-        "path": "3d/33-9ac0a79949c7f117-shadowfang-keep-open-top.glb",
+        "path": "3d/33-5ef0ad8af10f3fb1-5ef0ad8af10f3fb1-meshopt.glb",
         "bounds": {
           "minX": -309.4287,
           "maxX": -65.5721,
@@ -24,7 +24,7 @@
       "mapID": 34,
       "name": "The Stockade",
       "mesh": {
-        "path": "3d/34-9e01861771933721-the-stockade-open-top.glb",
+        "path": "3d/34-b88f4401ef8c35ca-b88f4401ef8c35ca-meshopt.glb",
         "bounds": {
           "minX": -8.1085,
           "maxX": 197.271,
@@ -40,7 +40,7 @@
       "mapID": 36,
       "name": "Deadmines",
       "mesh": {
-        "path": "3d/36-6f8b8f10e24436fd-deadmines-open-top.glb",
+        "path": "3d/36-507d8fc78d16a57e-507d8fc78d16a57e-meshopt.glb",
         "bounds": {
           "minX": -317.0507,
           "maxX": 33.334,
@@ -74,7 +74,7 @@
         {
           "floor": 1,
           "mesh": {
-            "path": "3d/47-floor-1-302a89ef838a6731-razorfen-kraul-floor-1-open-top.glb",
+            "path": "3d/47-3b758ef9f90da4f6-3b758ef9f90da4f6-meshopt.glb",
             "bounds": {
               "minX": 1866.6667,
               "maxX": 2266.667,
@@ -92,7 +92,7 @@
       "mapID": 48,
       "name": "Blackfathom Deeps",
       "mesh": {
-        "path": "3d/48-cc8860998e6e38ee-blackfathom-deeps-open-top.glb",
+        "path": "3d/48-d4be5cd363f89695-d4be5cd363f89695-meshopt.glb",
         "bounds": {
           "minX": -887.9683,
           "maxX": -76.8456,
@@ -111,7 +111,7 @@
         {
           "floor": 1,
           "mesh": {
-            "path": "3d/90-floor-1-e27a6431b0e3a625-gnomeregan-floor-1-open-top.glb",
+            "path": "3d/90-2197a7da3cc53a88-2197a7da3cc53a88-meshopt.glb",
             "bounds": {
               "minX": -666.4304,
               "maxX": -200.9161,
@@ -126,7 +126,7 @@
         {
           "floor": 2,
           "mesh": {
-            "path": "3d/90-floor-2-13a2aa5f4e83fdf7-gnomeregan-floor-2-open-top.glb",
+            "path": "3d/90-8a8f98f052db03c0-8a8f98f052db03c0-meshopt.glb",
             "bounds": {
               "minX": -664.5627,
               "maxX": -353.6407,
@@ -141,7 +141,7 @@
         {
           "floor": 3,
           "mesh": {
-            "path": "3d/90-floor-3-df49a1ec14810d06-gnomeregan-floor-3-open-top.glb",
+            "path": "3d/90-6bc18a870e3f36f8-6bc18a870e3f36f8-meshopt.glb",
             "bounds": {
               "minX": -913.972,
               "maxX": -470.3798,
@@ -156,7 +156,7 @@
         {
           "floor": 4,
           "mesh": {
-            "path": "3d/90-floor-4-33d1daf31e7ccf84-gnomeregan-floor-4-open-top.glb",
+            "path": "3d/90-94f418a6d80a47f9-94f418a6d80a47f9-meshopt.glb",
             "bounds": {
               "minX": -890.8753,
               "maxX": -442.4849,
@@ -177,7 +177,7 @@
         {
           "floor": 1,
           "mesh": {
-            "path": "3d/189-floor-1-b077e364686eb610-scarlet-monastery-graveyard-floor-1-open-top.glb",
+            "path": "3d/189-d264eb20373ed0af-d264eb20373ed0af-meshopt.glb",
             "bounds": {
               "minX": 1616.9543,
               "maxX": 2030.1477,
@@ -192,7 +192,7 @@
         {
           "floor": 2,
           "mesh": {
-            "path": "3d/189-floor-2-0baba8a75a75d1db-scarlet-monastery-library-floor-2-open-top.glb",
+            "path": "3d/189-ac56bf7abf56c42f-ac56bf7abf56c42f-meshopt.glb",
             "bounds": {
               "minX": 111.4235,
               "maxX": 289.8492,
@@ -207,7 +207,7 @@
         {
           "floor": 3,
           "mesh": {
-            "path": "3d/189-floor-3-ea686fcbddf20452-scarlet-monastery-floor-3-open-top.glb",
+            "path": "3d/189-109c4d5a9a95b52a-109c4d5a9a95b52a-meshopt.glb",
             "bounds": {
               "minX": 1517.5814,
               "maxX": 1992.226,
@@ -222,7 +222,7 @@
         {
           "floor": 4,
           "mesh": {
-            "path": "3d/189-floor-4-a9831b6d17b90dab-scarlet-monastery-cathedral-floor-4-open-top.glb",
+            "path": "3d/189-0dc1072c13b13a63-0dc1072c13b13a63-meshopt.glb",
             "bounds": {
               "minX": 762.5209,
               "maxX": 1223.8159,
@@ -240,7 +240,7 @@
       "mapID": 389,
       "name": "Ragefire Chasm",
       "mesh": {
-        "path": "3d/ragefire-chasm-open-top.glb",
+        "path": "3d/389-075656edab92740a-075656edab92740a-meshopt.glb",
         "bounds": {
           "minX": -416.2582,
           "maxX": 102.9279,
@@ -257,7 +257,7 @@
       "mapID": 2970,
       "name": "The Drowned City",
       "mesh": {
-        "path": "3d/2970-0b144670c59f9bf4-the-drowned-city-open-top.glb",
+        "path": "3d/2970-ae3addd85350cf6e-ae3addd85350cf6e-meshopt.glb",
         "bounds": {
           "minX": -13866.665,
           "maxX": -12866.666,
@@ -273,7 +273,7 @@
       "mapID": 2998,
       "name": "Excavation Site: Wetlands",
       "mesh": {
-        "path": "3d/2998-d4bbfe58fe247b15-excavation-site-wetlands-open-top.glb",
+        "path": "3d/2998-551b110d82e07dcb-551b110d82e07dcb-meshopt.glb",
         "bounds": {
           "minX": -4133.3335,
           "maxX": -3633.334,
@@ -289,7 +289,7 @@
       "mapID": 2999,
       "name": "Ruins of Lordaeron",
       "mesh": {
-        "path": "3d/ruins-of-lordaeron-open-top.glb",
+        "path": "3d/2999-6d5be0c422265317-6d5be0c422265317-meshopt.glb",
         "bounds": {
           "minX": 1333.3337,
           "maxX": 1900.0,
@@ -305,7 +305,7 @@
       "mapID": 3039,
       "name": "Krol'dok Stronghold",
       "mesh": {
-        "path": "3d/kroldok-stronghold-open-top.glb",
+        "path": "3d/3039-c0df33e8d5907ba6-c0df33e8d5907ba6-meshopt.glb",
         "bounds": {
           "minX": -7733.3335,
           "maxX": -6633.334,
