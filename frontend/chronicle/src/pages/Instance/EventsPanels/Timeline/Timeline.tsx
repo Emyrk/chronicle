@@ -748,7 +748,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         animate={false}
         colors={(d) => (d as ColoredSeries).color ?? "#888"}
         margin={CHART_MARGIN}
-        xScale={{ type: "linear", min: zoomRange?.lo ?? 0, max: zoomRange?.hi ?? totalSec }}
+        xScale={{ type: "linear", min: zoomRange?.lo ?? 0, max: zoomRange?.hi ?? totalSec, nice: false }}
         yScale={{ type: "linear", min: 0, stacked: false }}
         axisBottom={{
           tickSize: 5,
