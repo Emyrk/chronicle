@@ -53,11 +53,11 @@ export function EntityScopeDetails({ label, color, sides, follows }: {
 }
 
 /** Small link chip shown when an active selection narrows what a series or panel counts. */
+/** A blue link icon: the line follows the sidebar selection; `text` ("2 players") is its label. */
 export function SelectionBadge({ text }: { text: string }) {
   return (
-    <span className="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1 text-[10px] leading-4 text-sky-300">
-      <Link2 className="h-2.5 w-2.5" />
-      {text}
+    <span role="img" aria-label={`Follows selection: ${text}`} className="inline-flex shrink-0 items-center text-sky-400">
+      <Link2 className="h-3 w-3" />
     </span>
   );
 }

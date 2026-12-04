@@ -8,6 +8,8 @@ import {
   parseCopiedLine,
   prepareSeriesForPaste,
   quickAddUnits,
+  sentenceFromSeries,
+  applySentence,
 } from "./timelineQuickAdd";
 
 describe("line chart quick add", () => {
@@ -66,5 +68,41 @@ describe("line chart quick add", () => {
     expect(pasted.color).not.toBe(line.color);
     expect(pasted.name).toBe("Damage Done (copy)");
     expect(prepareSeriesForPaste(line, [])).toEqual(line);
+  });
+});
+
+describe("editing a line", () => {
+  const units = quickAddUnits(
+    { "0xP1": { name: "Fyros", class: "Mage" }, "0xP2": { name: "Rodent", class: "Rogue" } },
+    { "0xPET": { name: "Imp", owner: "0xP1" }, "0xE1": { name: "Moroes" } },
+  );
+
+  it("reads back the sentence of a built line, including a meter row line", () => {
+    for (const sentence of [
+      KNOWN_LINES[2].sentence,
+      { metric: "damage", from: "player:0xP1", to: "enemy:Moroes" },
+    ] as const) {
+      expect(sentenceFromSeries(buildSentenceSeries(sentence, [], units), units)).toEqual(sentence);
+    }
+    const rowLine = {
+      ...buildSentenceSeries(KNOWN_LINES[0].sentence, []),
+      filters: [
+        { type: "target_type", value: "selected_enemies" },
+        { type: "source_type", value: ["0xP1", "0xPET"], combinator: "and" },
+      ],
+    } as Parameters<typeof sentenceFromSeries>[0];
+    expect(sentenceFromSeries(rowLine, units)).toEqual({ metric: "damage", from: "player:0xP1", to: "selected_enemies" });
+  });
+
+  it("gives up on filters a sentence cannot say", () => {
+    const line = buildSentenceSeries(KNOWN_LINES[0].sentence, []);
+    expect(sentenceFromSeries({ ...line, filters: [...line.filters, { type: "ability_name", value: "Fireball" }] }, units)).toBeNull();
+    expect(sentenceFromSeries({ ...line, stream: "slain" }, units)).toBeNull();
+  });
+
+  it("keeps the id and takes the new player's class color", () => {
+    const line = buildSentenceSeries({ metric: "damage", from: "player:0xP1", to: "selected_enemies" }, [], units);
+    const edited = applySentence(line, { metric: "damage", from: "player:0xP2", to: "selected_enemies" }, [], units);
+    expect(edited).toMatchObject({ id: line.id, name: "Rodent Damage Done", color: "#FFF569" });
   });
 });

@@ -44,7 +44,7 @@ import { useTimeRangeContextOptional } from "../../TimeRangeContext";
 import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
 import { TimelineOverview, type TimelineRange } from "./TimelineOverview";
 import { TimelineLegendMenu, type LegendPlayer } from "./TimelineLegendMenu";
-import { TimelineQuickAdd } from "./TimelineQuickAdd";
+import { TimelineLineEditor, TimelineQuickAdd } from "./TimelineQuickAdd";
 import { copyLine, quickAddUnits } from "./timelineQuickAdd";
 import { toast } from "sonner";
 import { pinnedPlayer, retargetSeries, unitWithPets } from "../lineChartLink";
@@ -159,7 +159,7 @@ const TIMELINE_DURABILITY_PANEL: PanelDefinition<StatusResult, StatusProcessorEv
   render: () => null,
 };
 
-function TimelineContent({ result, durationMs, panelContext: pc, panelOption, setPanelContext, setPanelOption, context, headerSlot }: PanelRenderProps<TimelineResult>) {
+function TimelineContent({ result, durationMs, panelContext: pc, panelOption, setPanelContext, setPanelOption, context, headerSlot, flipCard }: PanelRenderProps<TimelineResult>) {
   const isMobile = useIsMobile();
   const CHART_MARGIN = isMobile ? CHART_MARGIN_MOBILE : CHART_MARGIN_DESKTOP;
 
@@ -340,6 +340,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     [context.instance.players],
   );
   const [legendMenuId, setLegendMenuId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [legendCollapsed, setLegendCollapsed] = useState(false);
 
   // Persist a new series list (and hidden set) to panelContext + panelOption.
@@ -370,6 +371,10 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     () => quickAddUnits(context.instance.players, context.instance.units),
     [context.instance.players, context.instance.units],
   );
+
+  const saveEditedSeries = useCallback((edited: TimelineSeriesConfig) => {
+    saveSeries(getSeriesConfigs(pc).map((cfg) => (cfg.id === edited.id ? edited : cfg)), hiddenSeries);
+  }, [pc, hiddenSeries, saveSeries]);
 
   const copySeries = useCallback((seriesId: string) => {
     const target = getSeriesConfigs(pc).find((cfg) => cfg.id === seriesId);
@@ -872,8 +877,10 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           </button>
           </div>
         </div>
-        {legendData.map((item) => (
-          <div key={String(item.id)} className="group flex items-center justify-end gap-0.5 [&>*]:pointer-events-auto">
+        {legendData.map((item) => {
+          const config = getSeriesConfigs(pc).find((cfg) => cfg.id === String(item.id));
+          const row = (
+          <div className="group flex items-center justify-end gap-0.5 [&>*]:pointer-events-auto">
           <HintTooltip delayDuration={120}>
           <TooltipTrigger asChild>
           <button
@@ -921,13 +928,30 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             onToggle={() => toggleSeries(String(item.id))}
             onRemove={() => removeSeries(String(item.id))}
             onCopy={() => copySeries(String(item.id))}
+            onEdit={() => setEditingId(String(item.id))}
             canRemove={legendData.length > 1}
             players={item.pinnedGuid ? legendPlayers : undefined}
             currentPlayer={item.pinnedGuid}
             onChangePlayer={(guid) => changeSeriesPlayer(String(item.id), guid)}
           />
           </div>
-        ))}
+          );
+          if (!config) return <div key={String(item.id)}>{row}</div>;
+          return (
+            <TimelineLineEditor
+              key={String(item.id)}
+              line={config}
+              others={getSeriesConfigs(pc).filter((cfg) => cfg.id !== config.id)}
+              units={lineUnits}
+              open={editingId === config.id}
+              onOpenChange={(open) => setEditingId(open ? config.id : null)}
+              onSave={saveEditedSeries}
+              onOpenSettings={flipCard}
+            >
+              {row}
+            </TimelineLineEditor>
+          );
+        })}
         </>
         )}
       </div>

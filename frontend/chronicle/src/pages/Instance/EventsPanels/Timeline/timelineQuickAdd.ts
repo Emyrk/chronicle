@@ -212,3 +212,60 @@ export function prepareSeriesForPaste(series: TimelineSeriesConfig, existing: re
   const name = existing.some((c) => c.name === series.name) ? `${series.name} (copy)` : series.name;
   return { ...structuredClone(series), id, name, color: unusedColor(series.color, existing) };
 }
+
+// ── Editing an existing line ────────────────────────────────────────────────
+
+function sameSet(values: readonly string[], expected: readonly string[]): boolean {
+  return values.length === expected.length && expected.every((v) => values.includes(v));
+}
+
+function whoFromValue(value: string | string[], units: QuickAddUnits | undefined): QuickAddWho | null {
+  const values = Array.isArray(value) ? value : [value];
+  if (values.length === 1 && (values[0] === "selected_players" || values[0] === "selected_enemies")) return values[0];
+  if (sameSet(values, ["player", "pet"])) return "all_players";
+  if (sameSet(values, ["enemy", "enemy_pet"])) return "all_enemies";
+  if (values.every((v) => v.startsWith("0x"))) {
+    const player = values.find((v) => units?.players.some((p) => p.guid === v));
+    if (player && values.every((v) => v === player || units?.units[v]?.owner === player)) return `player:${player}`;
+    return null;
+  }
+  if (values.length === 1 && !QUICK_ADD_WHO.some((w) => w.value === values[0]) && !["player", "pet", "enemy", "enemy_pet"].includes(values[0])) {
+    return `enemy:${values[0]}`;
+  }
+  return null;
+}
+
+/** The sentence a line was built from, or null when its filters say more than a sentence can. */
+export function sentenceFromSeries(series: TimelineSeriesConfig, units: QuickAddUnits | undefined): QuickAddSentence | null {
+  if (!QUICK_ADD_METRICS.some((m) => m.value === series.stream)) return null;
+  const source = series.filters.filter((f) => f.type === "source_type");
+  const target = series.filters.filter((f) => f.type === "target_type");
+  if (source.length !== 1 || target.length !== 1 || series.filters.length !== 2) return null;
+  if (source[0].negate || target[0].negate) return null;
+  if (series.filters.some((f, i) => i > 0 && f.combinator === "or")) return null;
+  const from = whoFromValue(source[0].value, units);
+  const to = whoFromValue(target[0].value, units);
+  if (!from || !to) return null;
+  return { metric: series.stream as QuickAddMetric, from, to };
+}
+
+/**
+ * The line rebuilt from an edited sentence: same id; the sentence's filters,
+ * name and (for a player) class color when the sentence changed.
+ */
+export function applySentence(
+  series: TimelineSeriesConfig,
+  sentence: QuickAddSentence,
+  others: readonly TimelineSeriesConfig[],
+  units: QuickAddUnits | undefined,
+): TimelineSeriesConfig {
+  const built = buildSentenceSeries(sentence, others, units);
+  return {
+    ...series,
+    name: built.name,
+    stream: built.stream,
+    aggregation: built.aggregation,
+    filters: built.filters,
+    color: sentencePlayerClass(sentence, units) ? built.color : series.color,
+  };
+}
