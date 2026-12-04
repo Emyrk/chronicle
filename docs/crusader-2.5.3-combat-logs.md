@@ -43,13 +43,11 @@ The Crusader 2.5.3 adapter accepts that hexadecimal representation too. Typed
 GUID normalization runs before attribution and Companion player accumulation,
 including fragmented payloads, pet ownership, vehicle controllers, and raid
 rosters. Native legacy player IDs, non-player GUIDs, and other servers are intact.
-Both `crusader_2_5_3_cc` and `2.4.3-cc-addon` reports in the scoped Crusader realm
-are included in the offline repair and event verification.
 
 The first adapter version incorrectly retained the server component, creating
-`0x00000001000007F5` as a second armory identity. Existing reports require the
-staged offline migration in `database/migrations/offline/crusader_player_guids.md`.
-A player-table rename alone cannot repair compressed event streams.
+`0x00000001000007F5` as a second armory identity. This parser correction prevents
+new duplicate identities but does not rewrite existing reports. Historical repair
+is separate work: a player-table rename alone cannot repair compressed events.
 
 ## Native versus addon data
 
