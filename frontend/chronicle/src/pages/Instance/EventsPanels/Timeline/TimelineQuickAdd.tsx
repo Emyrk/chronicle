@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { ClipboardPaste, Plus } from "lucide-react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Check, ChevronDown, ClipboardPaste, Plus, Search } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { toast } from "sonner";
 import type { TimelineSeriesConfig } from "./timelineTypes";
@@ -12,8 +13,10 @@ import {
   knownLineFor,
   prepareSeriesForPaste,
   readCopiedLine,
+  whoLabel,
   type QuickAddSentence,
   type QuickAddUnits,
+  type QuickAddWho,
 } from "./timelineQuickAdd";
 
 interface TimelineQuickAddProps {
@@ -22,27 +25,128 @@ interface TimelineQuickAddProps {
   onAdd: (series: TimelineSeriesConfig) => void;
 }
 
-/** Groups first, then each player and each enemy (typing a name jumps to it). */
-function WhoOptions({ units }: { units: QuickAddUnits }) {
+function classColor(className: string | undefined): string {
+  return `var(--color-class-${(className ?? "unknown").toLowerCase()})`;
+}
+
+interface WhoOption {
+  value: QuickAddWho;
+  label: string;
+  group: "Any" | "Players" | "Enemies";
+  color?: string;
+}
+
+function whoOptions(units: QuickAddUnits): WhoOption[] {
+  return [
+    ...QUICK_ADD_WHO.map((w) => ({ value: w.value, label: w.label, group: "Any" as const })),
+    ...units.players.map((p) => ({ value: `player:${p.guid}` as const, label: p.name, group: "Players" as const, color: classColor(p.className) })),
+    ...units.enemies.map((name) => ({ value: `enemy:${name}` as const, label: name, group: "Enemies" as const })),
+  ];
+}
+
+/** The From/To combo box: type to search groups, players (in class color) and enemies. */
+function WhoPicker({ label, value, units, onChange }: {
+  label: string;
+  value: QuickAddWho;
+  units: QuickAddUnits;
+  onChange: (value: QuickAddWho) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
+  const options = useMemo(() => whoOptions(units), [units]);
+  const q = query.trim().toLowerCase();
+  const filtered = q ? options.filter((o) => o.label.toLowerCase().includes(q)) : options;
+  const current = options.find((o) => o.value === value);
+
+  const choose = (option: WhoOption | undefined) => {
+    if (!option) return;
+    onChange(option.value);
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const next = Math.max(0, Math.min(filtered.length - 1, active + (e.key === "ArrowDown" ? 1 : -1)));
+      setActive(next);
+      listRef.current?.querySelector(`[data-index="${next}"]`)?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      choose(filtered[active]);
+    }
+  };
+
   return (
-    <>
-      {QUICK_ADD_WHO.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}
-      {units.players.length > 0 && (
-        <optgroup label="Player">
-          {units.players.map((p) => <option key={p.guid} value={`player:${p.guid}`}>{p.name}</option>)}
-        </optgroup>
-      )}
-      {units.enemies.length > 0 && (
-        <optgroup label="Enemy">
-          {units.enemies.map((name) => <option key={name} value={`enemy:${name}`}>{name}</option>)}
-        </optgroup>
-      )}
-    </>
+    <PopoverPrimitive.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        setQuery("");
+        setActive(0);
+      }}
+    >
+      <PopoverPrimitive.Trigger asChild>
+        <button type="button" role="combobox" aria-expanded={open} aria-label={label} className={cn(SELECT_CLASS, "flex items-center gap-1")}>
+          <span className="truncate" style={current?.color ? { color: current.color } : undefined}>
+            {whoLabel(value, units)}
+          </span>
+          <ChevronDown className="h-3 w-3 shrink-0 text-zinc-400" />
+        </button>
+      </PopoverPrimitive.Trigger>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          align="start"
+          sideOffset={4}
+          className="z-50 w-56 rounded-md border border-zinc-700 bg-zinc-950 text-xs text-zinc-200 shadow-lg outline-none"
+          onMouseDown={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center gap-1.5 border-b border-white/10 px-2 py-1.5">
+            <Search className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+            <input
+              autoFocus
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setActive(0); }}
+              onKeyDown={onKeyDown}
+              placeholder="Search players and enemies…"
+              aria-label={`Search ${label.toLowerCase()}`}
+              className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-zinc-500"
+            />
+          </div>
+          <div ref={listRef} role="listbox" className="max-h-72 overflow-y-auto p-1 styled-scrollbar">
+            {filtered.length === 0 && <div className="px-2 py-3 text-center text-zinc-500">No matches</div>}
+            {filtered.map((option, index) => (
+              <div key={option.value}>
+                {(index === 0 || filtered[index - 1].group !== option.group) && option.group !== "Any" && (
+                  <div className="px-2 pt-1.5 pb-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500">{option.group}</div>
+                )}
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={option.value === value}
+                  data-index={index}
+                  className={cn(
+                    "flex w-full cursor-pointer items-center justify-between gap-2 rounded px-2 py-1 text-left",
+                    index === active && "bg-zinc-800",
+                  )}
+                  onMouseEnter={() => setActive(index)}
+                  onClick={() => choose(option)}
+                >
+                  <span className="truncate" style={option.color ? { color: option.color } : undefined}>{option.label}</span>
+                  {option.value === value && <Check className="h-3 w-3 shrink-0 text-zinc-400" />}
+                </button>
+              </div>
+            ))}
+          </div>
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
   );
 }
 
 const SELECT_CLASS =
-  "max-w-40 cursor-pointer rounded border border-zinc-700 bg-zinc-900 px-1 py-0.5 text-xs font-medium text-zinc-100 outline-none hover:border-zinc-500 focus:border-blue-500";
+  "max-w-full cursor-pointer rounded border border-zinc-700 bg-zinc-900 px-1 py-0.5 text-xs font-medium text-zinc-100 outline-none hover:border-zinc-500 focus:border-blue-500";
 
 /** "+ Add" on the line chart legend: one-click built-in lines, a sentence builder, and paste. */
 export function TimelineQuickAdd({ series, units, onAdd }: TimelineQuickAddProps) {
@@ -95,7 +199,7 @@ export function TimelineQuickAdd({ series, units, onAdd }: TimelineQuickAddProps
         <PopoverPrimitive.Content
           align="end"
           sideOffset={4}
-          className="z-50 w-[23rem] rounded-md border border-zinc-700 bg-zinc-950 p-3 text-xs text-zinc-200 shadow-lg outline-none"
+          className="z-50 w-80 rounded-md border border-zinc-700 bg-zinc-950 p-3 text-xs text-zinc-200 shadow-lg outline-none"
           onMouseDown={(e) => e.stopPropagation()}
         >
           {missing.length > 0 && (
@@ -118,19 +222,15 @@ export function TimelineQuickAdd({ series, units, onAdd }: TimelineQuickAddProps
           )}
 
           <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500">Build a line</div>
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 leading-6">
-            <span>Show</span>
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5 [&>*:nth-child(even)]:justify-self-start">
+            <span className="text-zinc-400">Show</span>
             <select aria-label="Metric" className={SELECT_CLASS} value={sentence.metric} onChange={(e) => pick("metric", e.target.value)}>
               {QUICK_ADD_METRICS.map((m) => <option key={m.value} value={m.value}>{m.label.toLowerCase()}</option>)}
             </select>
-            <span>from</span>
-            <select aria-label="From" className={SELECT_CLASS} value={sentence.from} onChange={(e) => pick("from", e.target.value)}>
-              <WhoOptions units={units} />
-            </select>
-            <span>to</span>
-            <select aria-label="To" className={SELECT_CLASS} value={sentence.to} onChange={(e) => pick("to", e.target.value)}>
-              <WhoOptions units={units} />
-            </select>
+            <span className="text-zinc-400">from</span>
+            <WhoPicker label="From" value={sentence.from} units={units} onChange={(v) => pick("from", v)} />
+            <span className="text-zinc-400">to</span>
+            <WhoPicker label="To" value={sentence.to} units={units} onChange={(v) => pick("to", v)} />
           </div>
           <div className="mt-2 flex items-center justify-between gap-2">
             <span className="truncate text-[11px] text-zinc-500">{known ? `= ${known.name}` : ""}</span>
