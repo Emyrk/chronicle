@@ -78,7 +78,7 @@ export const PANEL_CATEGORIES: PanelCategory[] = [
   },
   {
     label: "Utility",
-    items: ["roles", "raid_composition", "timeline", "rotations", "spell_count", "comparison", "all_activity", "metrics", "periods", "pulls_and_cleanup", "possession", "vehicle", "unit_lookup", "equipment", "guilds", "loot", "logging_metadata", "companion_stats", "leaderboard", "ranking_records", "rating_evidence", "empty"],
+    items: ["roles", "raid_composition", "timeline", "rotations", "spell_count", "comparison", "event_log", "all_activity", "metrics", "periods", "pulls_and_cleanup", "possession", "vehicle", "unit_lookup", "equipment", "guilds", "loot", "logging_metadata", "companion_stats", "leaderboard", "ranking_records", "rating_evidence", "empty"],
     icon: <Toolbox className="h-4 w-4" />,
   },
 ];
@@ -128,6 +128,7 @@ const PANEL_DESCRIPTIONS: Partial<Record<BuiltinPanelType, string>> = {
   rotations: "Each player's casts laid out on a timeline.",
   spell_count: "How many times each spell was cast.",
   comparison: "Compare values from other panels side by side.",
+  event_log: "The raw events behind the line chart's lines.",
   all_activity: "Every raw event, for debugging.",
   metrics: "Panel timing and processing diagnostics.",
   periods: "When enemies were active across encounters.",

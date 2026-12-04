@@ -148,6 +148,37 @@ const FIVE_PANEL_TALL_GRID: GridEditorItem[] = FIVE_PANEL_GRID.map((item) => {
   return item;
 });
 
+/** Rows the collapsed Events group takes under the line chart. */
+const EVENTS_GROUP_ROWS = 7;
+
+/**
+ * Put a collapsed "Events" group holding an Event Log right under the line
+ * chart (panel-1), moving the rest of the grid down to make room.
+ */
+function withEventsGroup(grid: readonly GridEditorItem[], logId: string): GridEditorItem[] {
+  const chart = grid.find((item) => item.id === "panel-1");
+  const y = chart ? chart.y + chart.h : 0;
+  return [
+    ...grid.map((item) => (item.y >= y ? { ...item, y: item.y + EVENTS_GROUP_ROWS } : item)),
+    {
+      id: "group-events",
+      kind: "group",
+      title: "Events",
+      description: "The raw events behind the line chart",
+      collapsedByDefault: true,
+      x: 0,
+      y,
+      w: 12,
+      h: EVENTS_GROUP_ROWS,
+      minW: 12,
+      maxW: 12,
+    },
+    { id: logId, title: "Event Log", groupId: "group-events", kind: "panel", x: 0, y: 0, w: 12, h: 6, minW: 4, minH: 4, maxW: 12, maxH: 20 },
+  ];
+}
+
+const EVENT_LOG_FILTERS: PanelFilter[] = [{ type: "time_range", value: "controller" }];
+
 // ── Standard damage filters ─────────────────────────────────────────────────
 
 const DAMAGE_TIME_RANGE_FILTER: PanelFilter = { type: "time_range", value: "controller", applyTo: ["damage"] };
@@ -185,11 +216,12 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "damage",
     label: "Dmg Done",
     kind: "panels",
-    layoutItems: LINE_CHART_WIDE_NARROW_GRID,
+    layoutItems: withEventsGroup(LINE_CHART_WIDE_NARROW_GRID, "panel-4"),
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_done",
       "panel-3": "damage_done_friendly_fire",
+      "panel-4": "event_log",
     },
     panelOptions: {
       "panel-1": timelineOption(["s4"], { background: "none" }, ["s1", "s2", "s3"]),  // Damage Done (+ hidden Friendly Fire), no durability
@@ -200,17 +232,19 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
         DAMAGE_TIME_RANGE_FILTER,
         { type: "target_type", value: "selected_players", applyTo: ["damage"] },
       ],
+      "panel-4": EVENT_LOG_FILTERS,
     },
   },
   {
     id: "damage_taken",
     label: "Dmg Taken",
     kind: "panels",
-    layoutItems: LINE_CHART_WIDE_NARROW_GRID.map((item) => (item.id === "panel-3" ? { ...item, title: "Enemy Damage" } : item)),
+    layoutItems: withEventsGroup(LINE_CHART_WIDE_NARROW_GRID.map((item) => (item.id === "panel-3" ? { ...item, title: "Enemy Damage" } : item)), "panel-4"),
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_taken",
       "panel-3": "enemy_damage_done",
+      "panel-4": "event_log",
     },
     panelOptions: {
       "panel-1": timelineOption([], {}, ["s0", "s1", "s3", "s4"]),  // only Damage Taken, over raid durability
@@ -222,19 +256,21 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
         DAMAGE_TIME_RANGE_FILTER,
         { type: "target_type", value: "selected_players", applyTo: ["damage"] },
       ],
+      "panel-4": EVENT_LOG_FILTERS,
     },
   },
   {
     id: "healing",
     label: "Healing",
     kind: "panels",
-    layoutItems: FIVE_PANEL_TALL_GRID,
+    layoutItems: withEventsGroup(FIVE_PANEL_TALL_GRID, "panel-6"),
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "healing_done",
       "panel-3": "healing_taken",
       "panel-4": "damage_taken",
       "panel-5": "judgement",
+      "panel-6": "event_log",
     },
     panelOptions: {
       "panel-1": timelineOption([], {}, ["s0", "s2", "s4"]),  // Healing Taken + Effective Healing only
@@ -248,6 +284,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
         DAMAGE_TIME_RANGE_FILTER,
         DAMAGE_SOURCE_ENEMIES_FILTER,
       ],
+      "panel-6": EVENT_LOG_FILTERS,
     },
   },
   {

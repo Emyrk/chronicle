@@ -54,6 +54,7 @@ import { raidCompositionProcessor } from "../RaidComposition/raidComposition.pro
 import { friendlyClassBuffsProcessor } from "../FriendlyClassBuffs/friendlyClassBuffs.processor";
 import { raidFramesProcessor } from "../RaidFrames/raidFrames.processor";
 import { activityLogProcessor } from "../ActivityLog/activityLog.processor";
+import { eventLogProcessor } from "../EventLog/eventLog.processor";
 import { threatProcessor } from "../Threat/threat.processor";
 
 // Export individual processors
@@ -107,6 +108,7 @@ export { friendlyClassBuffsProcessor } from "../FriendlyClassBuffs/friendlyClass
 export { raidFramesProcessor } from "../RaidFrames/raidFrames.processor";
 export { threatProcessor } from "../Threat/threat.processor";
 export { activityLogProcessor } from "../ActivityLog/activityLog.processor";
+export { eventLogProcessor } from "../EventLog/eventLog.processor";
 export type { RaidCompositionResult } from "../RaidComposition/raidComposition.processor";
 export type { FriendlyClassBuffsResult } from "../FriendlyClassBuffs/friendlyClassBuffs.processor";
 
@@ -217,6 +219,7 @@ export const processorRegistry: Record<string, PanelProcessor<any, any>> = {
   raid_frames: raidFramesProcessor,
   threat: threatProcessor,
   activity_log: activityLogProcessor,
+  event_log: eventLogProcessor,
   actual_raid_health: actualRaidHealthProcessor,
   status: statusProcessor,
   healer_casts: healerCastsProcessor,

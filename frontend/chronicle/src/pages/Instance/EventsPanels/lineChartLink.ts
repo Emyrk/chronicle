@@ -29,6 +29,8 @@ export interface LineChartLink {
   usedColors: readonly string[];
   /** Add the series, or remove it when one with the same id is already there. */
   toggle: (series: TimelineSeriesConfig) => void;
+  /** The lines the chart shows (hidden ones left out), for the Event Log. */
+  visibleLines: readonly TimelineSeriesConfig[];
 }
 
 /** Provided by the panel grid when its layout has a line chart. */

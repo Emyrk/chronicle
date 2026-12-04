@@ -17,8 +17,10 @@ export function LineChartLinkProvider({ itemIds, panelTypesById, panelOptionsByI
 
   const link = useMemo<LineChartLink | null>(() => {
     if (!chartId) return null;
-    const { series } = readLineChartConfig(chartOption);
+    const { series, settings } = readLineChartConfig(chartOption);
+    const hidden = new Set(settings.hiddenSeries ?? []);
     return {
+      visibleLines: series.filter((s) => !hidden.has(s.id)),
       seriesIds: new Set(series.map((s) => s.id)),
       usedColors: series.map((s) => s.color),
       toggle: (next) => onPanelOptionChange(chartId, toggleLineChartSeries(chartOption, next)),

@@ -46,6 +46,9 @@ import { isLuaPanelRef, type LuaPanelRef } from "./LuaPanel/luaPanelRegistry";
 // Import panel definitions
 import { createDamageDonePanel } from "./DamageDone/DamageDone";
 import { assemblyDamageDoneProcessor } from "./DamageDone/assemblyDamageDone.processor";
+import { eventLogProcessor } from "./EventLog/eventLog.processor";
+import type { TimelineSeriesConfig } from "./Timeline/timelineTypes";
+
 import { createVulnerabilityEffectPanel } from "./VulnerabilityEffect/VulnerabilityEffect";
 import { createDamageTakenPanel } from "./DamageTaken/DamageTaken";
 import { createHealingDonePanel } from "./HealingDone/HealingDone";
@@ -89,6 +92,7 @@ import { createMapPanel } from "./Map/Map";
 import { createFriendlyClassBuffsPanel } from "./FriendlyClassBuffs/FriendlyClassBuffs";
 import { createRaidFramesPanel } from "./RaidFrames/RaidFrames";
 import { createActivityLogPanel } from "./ActivityLog/ActivityLog";
+import { createEventLogPanel } from "./EventLog/EventLog";
 
 import { createDispelsDonePanel, createDispelsReceivedPanel } from "./Dispel/Dispel";
 import { createInterruptsPanel } from "./Interrupt/Interrupt";
@@ -103,6 +107,8 @@ import { createPullsAndCleanupPanel } from "./PullsAndCleanup/PullsAndCleanup";
 import { describeEntityFilterSides, resolveEntityScope, selectionBadge } from "./entityScope";
 import { EntityScopeDetails } from "./EntityScopeDetails";
 import { EntityScopeContext } from "./entityScopeContext";
+
+const EMPTY_LINES: readonly TimelineSeriesConfig[] = [];
 // TODO: Avoidance panel requires spell school data which isn't available yet
 // import { createAvoidancePanel } from "./Avoidance/Avoidance";
 
@@ -157,6 +163,7 @@ const BUILTIN_PANELS = {
   mini_map: createMapPanel({ mini: true }),
   raid_frames: createRaidFramesPanel(),
   activity_log: createActivityLogPanel(),
+  event_log: createEventLogPanel(),
   status: createStatusPanel(),
   healer_casts: createHealerCastsPanel(),
   spell_count: createSpellCountPanel(),
@@ -882,17 +889,25 @@ function BuiltinEventsPanel({
   // Only show explainer button on desktop, if hints are enabled, and if panel has an explainer
   const showExplainerButton = showHints && !isMobile && hasExplainer(panelType) && onExplainerClick;
 
+  const lineChartLink = useContext(LineChartLinkContext);
+  // The Event Log lists the events behind the layout's visible line chart lines.
+  const eventLogLines = useMemo(
+    () => (panel.id === eventLogProcessor.id ? lineChartLink?.visibleLines ?? EMPTY_LINES : null),
+    [panel.id, lineChartLink],
+  );
+  const eventLogLinesKey = eventLogLines ? JSON.stringify(eventLogLines.map(({ id, stream, filters }) => [id, stream, filters])) : "";
   const aggregationPanelContext = useMemo(() => {
+    if (eventLogLines) return { ...(panelContext ?? {}), lineSeries: eventLogLines };
     if (panel.id !== assemblyDamageDoneProcessor.id) return panelContext;
     return {
       ...(panelContext ?? {}),
       assemblyEncounterIds,
       assemblyStaticMode: !isSyncActive,
     };
-  }, [assemblyEncounterIds, isSyncActive, panel.id, panelContext]);
+  }, [assemblyEncounterIds, isSyncActive, panel.id, panelContext, eventLogLines]);
   const aggregationPanelContextKey = panel.id === assemblyDamageDoneProcessor.id
     ? `${panelContextVersion}:${isSyncActive ? "replay" : "static"}`
-    : panelContextVersion;
+    : eventLogLines ? `${panelContextVersion}:${eventLogLinesKey}` : panelContextVersion;
 
   // Only run aggregation if panel doesn't manage its own
   const {
@@ -923,7 +938,6 @@ function BuiltinEventsPanel({
   const panelSelectionBadge = selectionBadge(appliedFilters, entityScope);
 
   // Alt+click a row → add that unit as a line on the layout's line chart.
-  const lineChartLink = useContext(LineChartLinkContext);
   const lineChartRow = panel.lineChartRow;
   const units = context.instance.units;
   const lineChartActions = useMemo<EntityActionProvider | null>(() => {
