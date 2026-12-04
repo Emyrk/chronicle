@@ -11,7 +11,7 @@ import (
 
 func TestObservedGUIDsForeverSleepingBag(t *testing.T) {
 	t.Parallel()
-	for _, flavor := range []database.WoWFlavor{nil, {database.FlavorVanilla}, {database.FlavorVanilla, database.FlavorWoWForever}, {database.FlavorTurtle}, {database.FlavorWrath}} {
+	for _, flavor := range []database.WoWFlavor{nil, {database.FlavorVanilla}, {database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}, {database.FlavorWoWForever, database.FlavorNightmareOfUrsol}, {database.FlavorTurtle}, {database.FlavorWrath}} {
 		units := unitdb.New(flavor)
 		for _, entry := range []uint32{214589, 214588, 10719, 1938, 4949} {
 			for _, high := range []uint64{0xF130000000000000, 0xF150000000000000, 0xF110000000000000, 0xF140000000000000} {

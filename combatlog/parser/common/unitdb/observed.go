@@ -5,7 +5,6 @@ import (
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
-	"github.com/Emyrk/chronicle/database"
 )
 
 // ignoredForeverObservedCreatures are utility summons, not instance inhabitants.
@@ -18,7 +17,7 @@ var ignoredForeverObservedCreatures = map[uint32]string{
 // observation rules. Original events and unit metadata remain untouched.
 func (us *Units) ObservedGUIDs(m messages.Message) []guid.GUID {
 	ids := messages.ObservedGUIDs(m)
-	if !us.flavor.Has(database.FlavorWoWForever) {
+	if len(us.ignoredObservedCreatures) == 0 {
 		return ids
 	}
 	return slices.DeleteFunc(ids, func(id guid.GUID) bool {
@@ -29,7 +28,7 @@ func (us *Units) ObservedGUIDs(m messages.Message) []guid.GUID {
 		if !ok {
 			return false
 		}
-		_, ignored := ignoredForeverObservedCreatures[entry]
+		_, ignored := us.ignoredObservedCreatures[entry]
 		return ignored
 	})
 }

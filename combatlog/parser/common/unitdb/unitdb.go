@@ -16,6 +16,8 @@ type Units struct {
 	playerRealmLookup PlayerRealmLookup
 	playerNames       map[guid.GUID]map[string]struct{}
 	flavor            database.WoWFlavor
+	// Shared read-only lookup selected from the parse flavor at construction.
+	ignoredObservedCreatures map[uint32]string
 	// TODO: Slain to remove units?
 	Info         map[guid.GUID]unitinfo.Info
 	Players      map[guid.GUID]combatant.Combatant
@@ -32,14 +34,19 @@ type Units struct {
 }
 
 func New(flavor database.WoWFlavor) *Units {
+	var ignoredObservedCreatures map[uint32]string
+	if flavor.Has(database.FlavorWoWForever) {
+		ignoredObservedCreatures = ignoredForeverObservedCreatures
+	}
 	return &Units{
-		flavor:               slices.Clone(flavor),
-		Info:                 make(map[guid.GUID]unitinfo.Info),
-		Players:              make(map[guid.GUID]combatant.Combatant),
-		PlayerByName:         make(map[string]guid.GUID),
-		Possessed:            make(map[guid.GUID]PossessionState),
-		injectedAffiliations: make(map[guid.GUID]Affiliation),
-		directOwners:         make(map[guid.GUID]guid.GUID),
+		ignoredObservedCreatures: ignoredObservedCreatures,
+		flavor:                   slices.Clone(flavor),
+		Info:                     make(map[guid.GUID]unitinfo.Info),
+		Players:                  make(map[guid.GUID]combatant.Combatant),
+		PlayerByName:             make(map[string]guid.GUID),
+		Possessed:                make(map[guid.GUID]PossessionState),
+		injectedAffiliations:     make(map[guid.GUID]Affiliation),
+		directOwners:             make(map[guid.GUID]guid.GUID),
 	}
 }
 
