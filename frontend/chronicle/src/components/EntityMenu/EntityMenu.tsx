@@ -309,7 +309,11 @@ export function EntityMenuProvider({ children }: { children: ReactNode }) {
       };
     },
     setRaid,
-  }), []);
+    openMenu: (target, x, y) => {
+      const hit = closestEntity(target);
+      if (hit) openMenuFor(hit, x, y);
+    },
+  }), [openMenuFor]);
 
   return (
     <EntityMenuContext.Provider value={value}>

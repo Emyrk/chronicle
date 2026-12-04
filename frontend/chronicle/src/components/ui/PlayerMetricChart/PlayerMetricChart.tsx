@@ -1,4 +1,4 @@
-import { useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect, type ReactNode } from 'react'
+import { useContext, useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import {
   Tooltip,
@@ -13,10 +13,11 @@ import { cn } from '@/lib/utils';
 import { BreakoutIdentity } from '@/components/ui/BreakoutPanel/BreakoutIdentity';
 import { playerClassLabel } from '@/components/ui/BreakoutPanel/playerClassLabel';
 import { usePortalContainer } from '@/components/ui/PortalContainerContext';
-import { X, GripHorizontal } from 'lucide-react';
+import { X, GripHorizontal, MoreHorizontal } from 'lucide-react';
 import { usePlayerSpecializations } from './PlayerSpecializationContext';
 import { mergePlayerCosmetics, usePlayerCosmetics } from './PlayerCosmeticsContext';
 import { entityAttributes, type EntityRef } from "@/components/EntityMenu/entity";
+import { EntityMenuContext } from "@/components/EntityMenu/entityMenuContext";
 import { usePanelVariant } from '@/pages/Instance/EventsPanels/PanelVariantContext';
 import {
   createPlayerMetricChartModel,
@@ -550,6 +551,10 @@ export function PlayerMetricRow({
     </TooltipProvider>
   ) : null
 
+  // Hovering a row swaps its rank for a button that opens the entity menu (as Alt+click does).
+  const entityMenu = useContext(EntityMenuContext);
+  const showRowMenu = Boolean(entity && entityMenu && !dense);
+
   const rowContent = (
     <div
       ref={setRefs}
@@ -570,7 +575,7 @@ export function PlayerMetricRow({
         transition: 'opacity 0.2s ease',
         cursor: hasBreakout ? 'pointer' : 'default',
       } as React.CSSProperties}
-      className={cn(isPinned && "ring-2 ring-primary ring-inset")}
+      className={cn("group/row", isPinned && "ring-2 ring-primary ring-inset")}
     >
       {/* Colored bar background */}
       <div
@@ -694,7 +699,24 @@ export function PlayerMetricRow({
             fontWeight: 500,
           }}
         >
-          {dense ? `${player.rank}.` : `#${player.rank}`}
+          {showRowMenu ? (
+            <>
+              <span className="group-hover/row:hidden">#{player.rank}</span>
+              <button
+                type="button"
+                aria-label={`${player.playerName} actions`}
+                title="Actions (same as Alt+click)"
+                className="hidden h-5 w-6 items-center justify-center rounded bg-black/35 text-white/90 hover:bg-black/60 hover:text-white group-hover/row:inline-flex"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  entityMenu?.openMenu(event.currentTarget, rect.left, rect.bottom + 2);
+                }}
+              >
+                <MoreHorizontal className="h-3.5 w-3.5" />
+              </button>
+            </>
+          ) : dense ? `${player.rank}.` : `#${player.rank}`}
         </span>
         )}
 
