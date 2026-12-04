@@ -838,3 +838,48 @@ func TestRankedDamageTargetTemplateNamespaces(t *testing.T) {
 	require.False(t, tracker.isRankedDamageTarget(makeCreatureGUID(101, 1)))
 	require.True(t, tracker.isRankedDamageTarget(guid.GUID(0xF110000000000001|uint64(101)<<24)))
 }
+
+func TestDPSTracker_InferredSnapshotsAndEpochFence(t *testing.T) {
+	t.Parallel()
+	tracker, units := setupDPSTracker()
+	player := makePlayerGUID(1)
+	units.Info[player] = unitinfo.Info{Guid: player, IsPlayer: true}
+	units.Players[player] = combatant.Combatant{Guid: player}
+	snapshot := func() *UnitCombatStats {
+		id := uuid.New()
+		tracker.FightStarted(id, nil)
+		tracker.damageDone[player] = 100
+		tracker.FightEnded(id, nil)
+		return tracker.Result()[id].Units[player]
+	}
+	unknownBefore := snapshot()
+	inferred := &combatant.InferredSpecialization{Spec: "Holy", SpellID: 20473}
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 1, InferredSpecialization: inferred}
+	holy := snapshot()
+	require.Equal(t, inferred, holy.InferredSpecialization)
+	require.NotSame(t, inferred, holy.InferredSpecialization)
+	require.Equal(t, uint64(1), holy.TalentEpoch)
+	// Later conflicting evidence cannot alter the completed Holy fight.
+	inferred.Spec = "Unknown"
+	conflict := snapshot()
+	require.Equal(t, "Holy", holy.InferredSpecialization.Spec)
+	require.Equal(t, "Unknown", conflict.InferredSpecialization.Spec)
+	// Repair within the inference epoch must not replace inferred snapshots.
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 1, Talents: &combatant.Talents{Summary: [3]uint8{31, 20, 0}}}
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, &messages.CombatantTalents{Guid: player}))
+	require.Nil(t, holy.Talents)
+	require.Nil(t, conflict.Talents)
+	require.Nil(t, unknownBefore.Talents)
+	// A respec opens another epoch. Only its missing snapshot may be filled.
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 2}
+	unknownAfter := snapshot()
+	fresh := &combatant.Talents{Summary: [3]uint8{11, 9, 31}}
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 2, Talents: fresh}
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, &messages.CombatantTalents{Guid: player}))
+	require.Nil(t, unknownBefore.Talents)
+	require.Nil(t, unknownBefore.InferredSpecialization)
+	require.Nil(t, holy.Talents)
+	require.Nil(t, conflict.Talents)
+	require.Equal(t, fresh, unknownAfter.Talents)
+	require.NotSame(t, fresh, unknownAfter.Talents)
+}

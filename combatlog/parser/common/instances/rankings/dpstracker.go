@@ -39,7 +39,9 @@ type UnitCombatStats struct {
 	OwnerGUID       *guid.GUID // Non-nil if this unit is a pet/totem/summon.
 	// Talents snapshot at fight end. Nil if the player had no talent data
 	// (e.g., talents were invalidated by a respec, or addon didn't report).
-	Talents *combatant.Talents
+	Talents                *combatant.Talents
+	InferredSpecialization *combatant.InferredSpecialization
+	TalentEpoch            uint64
 	// ObservedForm is the dominant Cat/Bear form during the encounter. It is
 	// empty when neither form was observed or their observed durations tie.
 	ObservedForm string
@@ -84,7 +86,7 @@ type DPSTracker struct {
 	// Results across all encounters.
 	results map[uuid.UUID]*DPSResult
 	// pendingTalentSnapshots contains encounter snapshots finalized while talent
-	// data was unavailable. The next fresh talent update repairs those snapshots.
+	// data was unavailable. Fresh talents repair only snapshots in the same epoch.
 	pendingTalentSnapshots map[guid.GUID][]*UnitCombatStats
 }
 
@@ -373,8 +375,16 @@ func (t *DPSTracker) FightEnded(encounterID uuid.UUID, m messages.Message) {
 		isPlayer := cls.Type == unitdb.UnitTypePlayer
 		// Snapshot talents for players from the unitdb at fight end.
 		var talents *combatant.Talents
+		var inferred *combatant.InferredSpecialization
+		var epoch uint64
 		if isPlayer {
-			if p, ok := t.units.Players[g]; ok && p.Talents != nil {
+			p := t.units.Players[g]
+			epoch = p.TalentEpoch
+			if p.InferredSpecialization != nil {
+				cp := *p.InferredSpecialization
+				inferred = &cp
+			}
+			if p.Talents != nil {
 				// Deep copy the summary so it's not mutated later.
 				cp := *p.Talents
 				talents = &cp
@@ -389,22 +399,24 @@ func (t *DPSTracker) FightEnded(encounterID uuid.UUID, m messages.Message) {
 			observedForm = t.forms.Dominant(g, fightEnd).String()
 		}
 		stats := &UnitCombatStats{
-			DamageDone:         t.damageDone[g],
-			RankedDamageDone:   t.rankedDamageDone[g],
-			UnrankedDamageDone: t.damageDone[g] - t.rankedDamageDone[g],
-			DamageTaken:        t.damageTaken[g],
-			HealingDone:        t.healingDone[g],
-			HealingAbsorbed:    t.absorbDone[g],
-			IsPlayer:           isPlayer,
-			Talents:            talents,
-			ObservedForm:       observedForm,
+			DamageDone:             t.damageDone[g],
+			RankedDamageDone:       t.rankedDamageDone[g],
+			UnrankedDamageDone:     t.damageDone[g] - t.rankedDamageDone[g],
+			DamageTaken:            t.damageTaken[g],
+			HealingDone:            t.healingDone[g],
+			HealingAbsorbed:        t.absorbDone[g],
+			IsPlayer:               isPlayer,
+			Talents:                talents,
+			InferredSpecialization: inferred,
+			TalentEpoch:            epoch,
+			ObservedForm:           observedForm,
 		}
 		if cls.Relation.HasOwner() {
 			owner := *cls.Relation.Owner
 			stats.OwnerGUID = &owner
 		}
 		result.Units[g] = stats
-		if isPlayer && talents == nil {
+		if isPlayer && talents == nil && inferred == nil {
 			t.pendingTalentSnapshots[g] = append(t.pendingTalentSnapshots[g], stats)
 		}
 	}
@@ -423,6 +435,11 @@ func (t *DPSTracker) repairPendingTalentSnapshots(player guid.GUID) {
 	}
 
 	for _, stats := range pending {
+		// Only missing data from the same talent era can be repaired. Capstone
+		// evidence and respecs must never rewrite completed encounters.
+		if stats.TalentEpoch != combatantInfo.TalentEpoch || stats.InferredSpecialization != nil {
+			continue
+		}
 		copy := *combatantInfo.Talents
 		stats.Talents = &copy
 	}

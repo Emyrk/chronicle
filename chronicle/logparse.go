@@ -1670,7 +1670,9 @@ func insertDPSRankings(
 					playerLevel = *player.Level
 				}
 			}
-			if stats.Talents != nil && class != "" {
+			if stats.InferredSpecialization != nil {
+				spec = stats.InferredSpecialization.Spec
+			} else if stats.Talents != nil && class != "" {
 				spec = wowspec.InferSpecAtLevel(class, stats.Talents.Summary, playerLevel)
 			}
 			playerMetrics[unitGUID] = wowspec.PlayerMetrics{
@@ -1696,7 +1698,7 @@ func insertDPSRankings(
 			// Use the per-encounter talent snapshot from the DPS tracker,
 			// not the armory tracker's final state, so mid-raid respecs
 			// and respec invalidation are correctly captured.
-			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.ObservedForm, player.Level, flavor, talentTreeData)
+			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.InferredSpecialization, stats.ObservedForm, player.Level, flavor, talentTreeData)
 
 			var talentBuildID uuid.NullUUID
 			if talentLayout != "" {
@@ -1864,7 +1866,7 @@ func insertTrashRankings(
 			}
 			player := finalized.Guilds.Players[unitGUID]
 			className := string(db2sdk.HeroClassToDB(player.HeroClass))
-			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.ObservedForm, player.Level, flavor, talentTreeData)
+			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.InferredSpecialization, stats.ObservedForm, player.Level, flavor, talentTreeData)
 
 			key := trashPlayerKey{GUID: unitGUID, Spec: spec, SubSpec: subSpec}
 			a, ok := accum[key]
@@ -1999,7 +2001,10 @@ func insertTrashRankings(
 
 // extractTalentInfoFromSnapshot returns the inferred spec, sub-spec, talent layout,
 // and talent summary from a per-encounter talent snapshot.
-func extractTalentInfoFromSnapshot(className string, playerTalents *combatant.Talents, observedForm string, playerLevel *int32, flavor database.WoWFlavor, treeData *talents.TalentTreeData) (spec string, subSpec string, layout string, summary []int16) {
+func extractTalentInfoFromSnapshot(className string, playerTalents *combatant.Talents, inferred *combatant.InferredSpecialization, observedForm string, playerLevel *int32, flavor database.WoWFlavor, treeData *talents.TalentTreeData) (spec string, subSpec string, layout string, summary []int16) {
+	if inferred != nil {
+		return inferred.Spec, "", "", nil
+	}
 	if playerTalents == nil {
 		return "Unknown", "", "", nil
 	}
