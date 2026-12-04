@@ -863,7 +863,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
       {/* Clickable legend — click to toggle series visibility */}
       <div
-        className="absolute top-2 right-2 flex flex-col gap-0.5 select-none rounded-md border border-white/5 bg-zinc-950/75 p-1 shadow-sm backdrop-blur-sm"
+        className="absolute top-2 right-2 flex flex-col gap-0.5 select-none rounded-md border border-transparent bg-zinc-950/35 p-1 transition-colors duration-150 hover:border-white/5 hover:bg-zinc-950/80 hover:shadow-sm hover:backdrop-blur-sm"
         data-lesson-target="legend"
         onMouseEnter={() => setTimelineHover(null)}
         onMouseMove={(event) => event.stopPropagation()}
