@@ -30,11 +30,20 @@ creature, gear, or talent dataset. Those remain tenant/server configuration.
 ## Cross-client player identity
 
 Crusader's modern `Player-1-000007F5` identifies the same character as the
-2.4.3 GUID `0x00000000000007F5`. Only `NewCrusader253` drops the modern server
-component from player IDs. Combat events and embedded Companion payloads share
-this normalization. World-object IDs and other modern formats are unchanged.
-Conflicting modern player IDs within one log still fail rather than silently
-aliasing two characters.
+2.4.3 GUID `0x00000000000007F5`. `NewCrusader253` enables the generic
+`stripPlayerRealm` policy. The shared legacy-v9 adapter also enables it when the
+resolved server flavor includes `crusader-storm` or `kronos`. Combat events and
+embedded Companion payloads share this normalization. World-object IDs and
+normal Blizzard modern formats are unchanged. Conflicting modern player IDs
+within one log still fail rather than silently aliasing two characters.
+
+Kronos HermesProxy logs have the same cross-client identity issue. Madok on
+Kronos V has both `0x0000000100019890` and legacy `0x0000000000019890` armory
+records. The proxy parser now drops the modern player realm component for Kronos;
+regular 1.12 parsing is unchanged. Hexadecimal compatibility normalization strips
+only the known `Player-1` encoding, not arbitrary upper bits of legacy IDs. Other
+server flavors retain their existing HermesProxy identities. This correction
+does not merge historical Kronos records.
 
 Community 2.5.3-to-2.4.3 converters also retained the hexadecimal player ID
 `0x00000001000007F5` in otherwise legacy-shaped logs. The 2.4.3 parser removes

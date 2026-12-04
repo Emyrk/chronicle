@@ -14,7 +14,7 @@ import (
 func TestCrusaderRaidGroupIDs(t *testing.T) {
 	t.Parallel()
 	p := New(slog.Default())
-	p.SetGUIDNormalizer(guid.CrusaderPlayerID)
+	p.SetGUIDNormalizer(guid.StripProxyPlayerRealm)
 	fields := make([]string, 40)
 	fields[0] = "00000001000007F5"
 	fields[1] = "00000000000007F6"
@@ -30,7 +30,7 @@ func TestCrusaderRaidGroupIDs(t *testing.T) {
 func TestCrusaderVehicleIDs(t *testing.T) {
 	t.Parallel()
 	p := New(slog.Default())
-	p.SetGUIDNormalizer(guid.CrusaderPlayerID)
+	p.SetGUIDNormalizer(guid.StripProxyPlayerRealm)
 	result, err := p.Feed(time.Time{}, "[1V1700000000000,A,0xF15000812400008F,0x00000001000007F5,Vehicle,Player]")
 	require.NoError(t, err)
 	require.Len(t, result, 1)

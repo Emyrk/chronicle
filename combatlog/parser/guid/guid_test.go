@@ -160,7 +160,7 @@ func TestFromString(t *testing.T) {
 	require.Equal(t, expectedGUID.String(), guidStr)
 }
 
-func TestCrusaderPlayerID(t *testing.T) {
+func TestStripProxyPlayerRealm(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct{ raw, want guid.GUID }{
 		{0x00000001000007F5, 0x7F5},
@@ -172,6 +172,6 @@ func TestCrusaderPlayerID(t *testing.T) {
 		{0xF1400001000007F5, 0xF1400001000007F5},
 		{0, 0},
 	} {
-		require.Equal(t, tc.want, guid.CrusaderPlayerID(tc.raw))
+		require.Equal(t, tc.want, guid.StripProxyPlayerRealm(tc.raw))
 	}
 }

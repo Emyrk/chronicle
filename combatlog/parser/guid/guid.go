@@ -14,10 +14,13 @@ import (
 // GUID represents a World of Warcraft GUID as a 64-bit unsigned integer
 type GUID uint64
 
-// CrusaderPlayerID removes the synthetic Player-1 realm component retained by
-// community 2.5.3-to-2.4.3 converters. Call only for Crusader input; the same bits
-// may identify a different player on other servers. Other namespaces are intact.
-func CrusaderPlayerID(id GUID) GUID {
+// StripProxyPlayerRealm removes the known synthetic Player-1 realm component
+// from legacy hexadecimal GUIDs produced by proxies or community converters.
+// Enable only for servers whose character IDs are unique within the stored realm,
+// such as Kronos and Crusader. Other prefixes and world-object namespaces stay
+// intact: hexadecimal input alone does not prove that arbitrary high bits encode
+// a realm rather than a native legacy character ID.
+func StripProxyPlayerRealm(id GUID) GUID {
 	if uint64(id)>>32 == 1 {
 		return GUID(uint32(id))
 	}

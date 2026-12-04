@@ -73,7 +73,7 @@ func NewTBC(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.
 	if flavor.Has(database.FlavorCrusaderStorm) {
 		// Converted Crusader logs use legacy CLEU but retain modern player IDs.
 		// Apply before name/ownership caches and synthetic attribution see the IDs.
-		p.SetGUIDNormalizer(guid.CrusaderPlayerID)
+		p.SetGUIDNormalizer(guid.StripProxyPlayerRealm)
 	}
 	return p, nil
 }

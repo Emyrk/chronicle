@@ -127,8 +127,7 @@ func NewCrusader253(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB
 	}
 	// No input is consumed until Advance. Configure the shared normalizer before
 	// it sees either combat events or embedded Companion player/pet-owner GUIDs.
-	p.guids.crusaderPlayerIDs = true
-	p.inner.SetGUIDNormalizer(guid.CrusaderPlayerID)
+	p.stripPlayerRealm()
 	// Crusader reports Earth Shield and Lifebloom blooms as recipient heals.
 	// Native damage supplies absorbed totals but no shield-caster attribution;
 	// infer ownership from active shields, preserving the synthetic marker.
@@ -150,7 +149,19 @@ func newLegacyV9Parser(ctx context.Context, logger *slog.Logger, r io.Reader, wo
 	}
 	p.guids = transformer.guids
 	p.version = 9
+	// Both servers accept legacy clients whose character IDs omit the modern
+	// realm component. Configure before events or Companion state are consumed.
+	if p.flavor.Has(database.FlavorKronos) || p.flavor.Has(database.FlavorCrusaderStorm) {
+		p.stripPlayerRealm()
+	}
 	return p, nil
+}
+
+// stripPlayerRealm keeps combat events and embedded Companion identities aligned.
+// Only call before Advance, while neither parser has accumulated identity state.
+func (p *Parser) stripPlayerRealm() {
+	p.guids.stripPlayerRealm = true
+	p.inner.SetGUIDNormalizer(guid.StripProxyPlayerRealm)
 }
 
 func newParser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {

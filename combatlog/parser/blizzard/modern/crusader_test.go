@@ -166,7 +166,7 @@ func TestCrusader253ShieldAttribution(t *testing.T) {
 }
 
 // Crusader must share character identity with its 2.4.3 client without changing
-// HermesProxy or the other modern formats that use the same transport adapter.
+// unconfigured HermesProxy or the other modern formats sharing the adapter.
 func TestCrusader253PlayerIdentity(t *testing.T) {
 	t.Parallel()
 	crusader, err := NewCrusader253(context.Background(), slog.Default(), strings.NewReader(""), hermesProxyTestDB{}, hermesProxyTestDB{}, nil)
