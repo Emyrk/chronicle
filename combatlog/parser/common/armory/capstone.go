@@ -43,7 +43,7 @@ type capstone struct {
 }
 
 func (g *Tracker) resolveCapstone(class string, spellID int32) (capstone, bool) {
-	if g.talentData == nil || spellID <= 0 {
+	if g.talentData == nil || len(g.talentData.LegacyTrees) != 0 || spellID <= 0 {
 		return capstone{}, false
 	}
 	id, ok := capstoneClassIDs[class]
@@ -72,6 +72,10 @@ func (g *Tracker) resolveCapstone(class string, spellID int32) (capstone, bool) 
 		seen[tab.OrderIndex] = true
 		maxTier := int32(-1)
 		for _, node := range tab.Talents {
+			// Modern trait-node layouts do not use the classic indexed rank contract.
+			if len(node.TraitNodeEntryIDs) != 0 {
+				return capstone{}, false
+			}
 			if node.TierID > maxTier {
 				maxTier = node.TierID
 			}

@@ -121,3 +121,27 @@ func TestCapstoneFailClosedAndOwnership(t *testing.T) {
 	_, ok := tracker.capstone("PALADIN", 53563)
 	require.False(t, ok)
 }
+
+func TestCapstoneRankIDsAndUnsupportedLayouts(t *testing.T) {
+	t.Parallel()
+	data := capstoneDataset()
+	data.Classes[2].Tabs[0].Talents[0].SpellRanks = []int32{53563, 53564}
+	tracker := New(unitdb.New(nil))
+	tracker.SetTalentData(data)
+	for _, id := range []int32{53563, 53564} {
+		cap, ok := tracker.capstone("PALADIN", id)
+		require.True(t, ok)
+		require.Equal(t, "Holy", cap.spec)
+	}
+	_, ok := tracker.capstone("PALADIN", 53565)
+	require.False(t, ok, "unlisted learned ranks must not be guessed")
+	data.Classes[2].Tabs[0].Talents[0].TraitNodeEntryIDs = []int32{1}
+	tracker.SetTalentData(data)
+	_, ok = tracker.capstone("PALADIN", 53563)
+	require.False(t, ok, "modern trait layouts are unsupported")
+	data = capstoneDataset()
+	data.LegacyTrees = []talents.LegacyTalentTreeData{{ID: 1}}
+	tracker.SetTalentData(data)
+	_, ok = tracker.capstone("PALADIN", 53563)
+	require.False(t, ok, "account-wide legacy layouts are unsupported")
+}
