@@ -393,6 +393,7 @@ export interface CombatantInfoProcessorEvent extends EventMeta {
   }[];
   gearCount: number;
   talents: { summary: number[]; trees: string[] } | null;
+  inferredSpecialization?: { spec: string; spellId: number } | null;
   v22: CombatantInfoV22ProcessorData | null;
 }
 
