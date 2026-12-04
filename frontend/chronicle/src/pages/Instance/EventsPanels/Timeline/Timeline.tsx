@@ -869,18 +869,6 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       >
         {legendData.map((item) => (
           <div key={String(item.id)} className="group flex items-center justify-end gap-0.5">
-          <TimelineLegendMenu
-            label={item.label}
-            hidden={item.hidden}
-            open={legendMenuId === String(item.id)}
-            onOpenChange={(open) => setLegendMenuId(open ? String(item.id) : null)}
-            onToggle={() => toggleSeries(String(item.id))}
-            onRemove={() => removeSeries(String(item.id))}
-            canRemove={legendData.length > 1}
-            players={item.pinnedGuid ? legendPlayers : undefined}
-            currentPlayer={item.pinnedGuid}
-            onChangePlayer={(guid) => changeSeriesPlayer(String(item.id), guid)}
-          />
           <HintTooltip delayDuration={120}>
           <TooltipTrigger asChild>
           <button
@@ -915,6 +903,18 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             <EntityScopeDetails label={item.label} color={item.color} sides={item.sides} follows={item.follows} />
           </TooltipContent>
           </HintTooltip>
+          <TimelineLegendMenu
+            label={item.label}
+            hidden={item.hidden}
+            open={legendMenuId === String(item.id)}
+            onOpenChange={(open) => setLegendMenuId(open ? String(item.id) : null)}
+            onToggle={() => toggleSeries(String(item.id))}
+            onRemove={() => removeSeries(String(item.id))}
+            canRemove={legendData.length > 1}
+            players={item.pinnedGuid ? legendPlayers : undefined}
+            currentPlayer={item.pinnedGuid}
+            onChangePlayer={(guid) => changeSeriesPlayer(String(item.id), guid)}
+          />
           </div>
         ))}
       </div>
