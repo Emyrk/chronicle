@@ -76,6 +76,10 @@ func TestCapstoneEvidenceLifecycle(t *testing.T) {
 	require.Nil(t, units.Players[id].Talents)
 	require.Nil(t, units.Players[id].InferredSpecialization)
 	require.Greater(t, units.Players[id].TalentEpoch, epoch)
+	epoch = units.Players[id].TalentEpoch
+	process(&messages.Aura{Target: id, SpellData: &chrondbc.Spell{ID: respecAuraSpellID}, State: types.AuraStateAdded})
+	require.Equal(t, epoch, units.Players[id].TalentEpoch)
+
 	fresh := player
 	fresh.Talents = &combatant.Talents{Summary: [3]uint8{51, 0, 0}, Trees: [3][]uint8{{0, 0, 1}, {0}, {0}}}
 	process(&messages.Combatant{Combatant: fresh})

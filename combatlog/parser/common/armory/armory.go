@@ -44,9 +44,9 @@ type Tracker struct {
 	Players        map[guid.GUID]combatant.Combatant
 	ByName         map[string]guid.GUID
 	PendingTalents map[guid.GUID]pendingTalent
-	// InvalidatedTalents tracks players who have respecced but haven't yet
-	// received a fresh talent update. Their Talents field is set to nil so
-	// downstream consumers (DPS rankings) see "Unknown" spec.
+	// InvalidatedTalents tracks players awaiting fresh talent data after a
+	// respec or contradictory capstone. Talents stays nil; optional cast
+	// evidence can identify a spec without inventing a build.
 	InvalidatedTalents map[guid.GUID]struct{}
 	// observedRespecAura prevents a persistent UNIT_INFO aura snapshot from
 	// repeatedly invalidating talents after a fresh talent update repairs them.
@@ -477,8 +477,10 @@ func (g *Tracker) ProcessMessage(active bool, encounterID uuid.UUID, msg message
 		if ty.SpellData != nil && int(ty.SpellData.ID) == respecAuraSpellID && ty.Target.IsPlayer() {
 			switch ty.State {
 			case types.AuraStateAdded:
-				g.observedRespecAura[ty.Target] = struct{}{}
-				g.respec(ty.Target)
+				if _, observed := g.observedRespecAura[ty.Target]; !observed {
+					g.observedRespecAura[ty.Target] = struct{}{}
+					g.respec(ty.Target)
+				}
 			case types.AuraStateRemoved:
 				g.finishRespecAura(ty.Target)
 			}
