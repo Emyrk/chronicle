@@ -863,7 +863,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
       {/* Clickable legend — click to toggle series visibility */}
       <div
-        className="absolute top-2 right-2 flex flex-col gap-0.5 select-none"
+        className="absolute top-2 right-2 flex flex-col gap-0.5 select-none rounded-md border border-white/5 bg-zinc-950/75 p-1 shadow-sm backdrop-blur-sm"
         data-lesson-target="legend"
         onMouseEnter={() => setTimelineHover(null)}
         onMouseMove={(event) => event.stopPropagation()}
@@ -889,7 +889,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             <span
               className="truncate max-w-[140px]"
               style={{
-                color: item.hidden ? "#52525b" : item.empty ? "#f87171" : "#a1a1aa",
+                color: item.hidden ? "#71717a" : item.empty ? "#f87171" : "#d4d4d8",
                 textDecoration: item.hidden ? "line-through" : "none",
               }}
             >
