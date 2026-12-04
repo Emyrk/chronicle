@@ -41,6 +41,7 @@ import { getSeriesConfigs, getTimelineSettings, hydrateFromPanelOption, serializ
 
 import { useTimeRangeContextOptional } from "../../TimeRangeContext";
 import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
+import { TimelineOverview, type TimelineRange } from "./TimelineOverview";
 import { describeEntityFilterSides, followedSelections, resolveEntityScope, selectionBadge } from "../entityScope";
 import { EntityScopeDetails, SelectionBadge } from "../EntityScopeDetails";
 import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
@@ -318,12 +319,15 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
   // Zoom to the selected time range: the x-axis spans only the selection and
   // lines are clipped to it so the y-axis scales to the visible values.
-  const zoomRange = useMemo(() => {
+  const committedZoom = useMemo(() => {
     if (!timeRange?.enabled || timeRange.startOffsetMs == null || timeRange.endOffsetMs == null) return null;
     const lo = Math.max(0, Math.min(timeRange.startOffsetMs, timeRange.endOffsetMs) / 1000);
     const hi = Math.min(totalSec, Math.max(timeRange.startOffsetMs, timeRange.endOffsetMs) / 1000);
     return hi > lo ? { lo, hi } : null;
   }, [timeRange, totalSec]);
+  // Live range while dragging the overview strip; committed on release.
+  const [previewZoom, setPreviewZoom] = useState<TimelineRange | null>(null);
+  const zoomRange = previewZoom ?? committedZoom;
 
   const chartData = useMemo(() => {
     if (!zoomRange) return visibleData;
@@ -730,8 +734,9 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
   }
 
   return (
+    <div className="flex h-full w-full flex-col">
     <div
-      className="relative w-full h-full select-none"
+      className="relative min-h-0 w-full flex-1 select-none"
       style={{ cursor: "crosshair" }}
       data-lesson-target="time-range"
       ref={containerRef}
@@ -844,6 +849,18 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           Reset Selection
         </button>
       )}
+    </div>
+    {committedZoom && timeRange && (
+      <TimelineOverview
+        series={visibleData}
+        totalSec={totalSec}
+        range={committedZoom}
+        onPreview={setPreviewZoom}
+        onCommit={(r) => timeRange.setRange(r.lo * 1000, r.hi * 1000)}
+        marginLeft={CHART_MARGIN.left}
+        marginRight={CHART_MARGIN.right}
+      />
+    )}
     </div>
   );
 }
