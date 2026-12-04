@@ -254,8 +254,9 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 		hooks = append(hooks, unitTelemetryEmitter)
 	}
 	switch format {
-	case database.LogFormat112aCcAddon, database.LogFormat112aSuperwowAddon, database.LogFormat243CcAddon:
-		// 1.12 and 2.4.3 do not record overheals in the logs, so this hook
+	case database.LogFormat112aCcAddon, database.LogFormat112aSuperwowAddon, database.LogFormat243CcAddon, database.LogFormatCrusader253Cc:
+		// 1.12 and 2.4.3 omit overheals; Crusader 2.5.3 reports unreliable
+		// values that the parser discards. For these formats, this hook
 		// derives msg.Overheal from tracked health deficits. It MUST run before any
 		// hook that reads Overheal (e.g. the DPS tracker's effective-healing
 		// accumulation): hooks execute in slice order, and mutating hooks
