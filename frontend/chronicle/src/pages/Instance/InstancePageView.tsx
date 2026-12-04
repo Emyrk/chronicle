@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useSearchParams, Link } from "react-router-dom";
 import { useSession, useCreateShare, fetchInstanceSpeedrun, fetchSharedView, toastError, type UserPanelLayout } from "@/api/queries";
 import { buildUIUsagePayload, createPanelChoiceBatcher, reportUIUsage, uiUsageSignature } from "@/api/uiUsage";
-import { Skull, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard } from "lucide-react";
+import { Skull, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -39,7 +39,8 @@ import {
 } from "@/components/ui/DropdownMenu/DropdownMenu";
 import { cn } from "@/lib/utils";
 import { entityAttributes, type EntityRef } from "@/components/EntityMenu/entity";
-import { EntityActionScope, type EntityAction } from "@/components/EntityMenu/EntityMenu";
+import { EntityActionScope, type EntityAction, type EntityActionProvider } from "@/components/EntityMenu/EntityMenu";
+import { PlayerRoleShortcuts } from "./PlayerRoleShortcuts";
 import { pullDurationMs } from "./encounterKillTimes";
 import { getArmoryUrl, instanceEntityAttributes, instanceGuildEntity } from "@/components/ui/PlayerMetricChart/instanceEntity";
 import { SeamlessLayoutContext } from "./EventsPanels/SeamlessLayoutContext";
@@ -1649,7 +1650,22 @@ function EncounterDetail({
   );
   // Active tab and collapsible state
   const [activeTab, setActiveTab] = useState<'enemies' | 'players'>('enemies');
-  const [isEntityPanelOpen, setIsEntityPanelOpen] = useState(false);
+  const [isEntityPanelOpen, setIsEntityPanelOpenState] = useState(false);
+  const [unitQuery, setUnitQuery] = useState("");
+  const entityAnchorRef = useRef<HTMLDivElement>(null);
+  const setIsEntityPanelOpen = useCallback((open: boolean) => {
+    setIsEntityPanelOpenState(open);
+    if (!open) setUnitQuery("");
+  }, []);
+  // Clicking a tab opens the picker on it; clicking the open tab again closes it.
+  const handleEntityTabClick = (tab: 'enemies' | 'players') => {
+    if (tab === activeTab && isEntityPanelOpen) {
+      setIsEntityPanelOpen(false);
+      return;
+    }
+    setActiveTab(tab);
+    setIsEntityPanelOpen(true);
+  };
   // Merge enemies across all selected encounters
   const mergedEnemies = mergeEnemies(encounters);
 
@@ -1801,6 +1817,42 @@ function EncounterDetail({
   const selectedPlayerCount = entitySelection.playerIds.size;
   const totalSelectionCount = selectedEnemyCount + selectedPlayerCount;
 
+  const normalizedQuery = unitQuery.trim().toLowerCase();
+  const visibleEnemyGroups = normalizedQuery
+    ? enemyGroups.filter((group) => group.name.toLowerCase().includes(normalizedQuery))
+    : enemyGroups;
+  const visiblePlayersByClass = normalizedQuery
+    ? playersByClass
+        .map(({ className, players: classPlayers }) => ({
+          className,
+          players: classPlayers.filter((p) => p.name.toLowerCase().includes(normalizedQuery)),
+        }))
+        .filter(({ players: classPlayers }) => classPlayers.length > 0)
+    : playersByClass;
+  // Enter in the search box toggles the match when there is exactly one.
+  const toggleOnlyMatch = () => {
+    if (activeTab === "players") {
+      const matches = visiblePlayersByClass.flatMap((c) => c.players);
+      if (matches.length === 1) onTogglePlayer(matches[0].guid);
+    } else if (visibleEnemyGroups.length === 1) {
+      const group = visibleEnemyGroups[0];
+      if (group.enemies.length === 1) onToggleEnemy(group.enemies[0].id);
+      else toggleEnemyGroup(group.enemies.map((e) => e.id));
+    }
+  };
+
+  // Select/deselect any player from its entity menu (Alt+click or a row's ⋯), anywhere on the page.
+  const selectPlayerActions: EntityActionProvider = (entity) => {
+    if (entity.kind !== "character" || !players[entity.guid]) return [];
+    const selected = entitySelection.playerIds.has(entity.guid);
+    return [{
+      id: "select-unit",
+      label: selected ? `Deselect ${entity.name}` : `Select ${entity.name}`,
+      icon: selected ? UserMinus : UserCheck,
+      onSelect: () => onTogglePlayer(entity.guid),
+    }];
+  };
+
   // Selected encounters are shown in the sidebar; only durations are surfaced here.
   const durations = (
     <div className={cn("flex items-center whitespace-nowrap text-muted-foreground", isMobile ? "gap-3 text-xs" : "gap-4 text-sm")}>
@@ -1845,13 +1897,11 @@ function EncounterDetail({
   );
 
   return (
+    <EntityActionScope actions={selectPlayerActions}>
     <div className={cn("flex-1 min-w-0", focused && "flex min-h-0 flex-col")}>
       {!focused && (<>
-      {/* Entity selection - Enemies and Players tabs */}
-      <Tabs value={activeTab} onValueChange={(v) => {
-        setActiveTab(v as 'enemies' | 'players');
-        setIsEntityPanelOpen(true);
-      }} className="mb-3 flex-row items-start gap-3">
+      {/* Entity selection - Enemies and Players tabs; the lists open in a popover over the page. */}
+      <Tabs value={activeTab} onValueChange={() => {}} className="mb-3 flex-row items-start gap-3">
         {!focused && onShowSidebar && (
           <Button
             variant="outline"
@@ -1864,12 +1914,19 @@ function EncounterDetail({
             <PanelLeft className="h-5 w-5" />
           </Button>
         )}
-        <Collapsible className="min-w-0 flex-1" open={isEntityPanelOpen} onOpenChange={setIsEntityPanelOpen}>
-          <Card className={isMobile ? "p-3 gap-2" : "p-4"} data-help-entity-panel>
+        <PopoverPrimitive.Root open={isEntityPanelOpen} onOpenChange={setIsEntityPanelOpen}>
+          <PopoverPrimitive.Anchor asChild>
+          <Card ref={entityAnchorRef} className={cn("min-w-0 flex-1", isMobile ? "p-3 gap-2" : "p-4")} data-help-entity-panel>
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <TabsList>
-                  <TabsTrigger value="enemies" className="gap-1.5">
+                  <TabsTrigger
+                    value="enemies"
+                    className="gap-1.5 data-[picker-open]:ring-1 data-[picker-open]:ring-primary/60"
+                    data-picker-open={isEntityPanelOpen && activeTab === "enemies" ? "" : undefined}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handleEntityTabClick("enemies")}
+                  >
                     <Skull className="h-4 w-4" />
                     Enemies ({mergedEnemies.length})
                     {selectedEnemyCount > 0 && (
@@ -1878,7 +1935,13 @@ function EncounterDetail({
                       </span>
                     )}
                   </TabsTrigger>
-                  <TabsTrigger value="players" className="gap-1.5">
+                  <TabsTrigger
+                    value="players"
+                    className="gap-1.5 data-[picker-open]:ring-1 data-[picker-open]:ring-primary/60"
+                    data-picker-open={isEntityPanelOpen && activeTab === "players" ? "" : undefined}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handleEntityTabClick("players")}
+                  >
                     <Users className="h-4 w-4" />
                     Players ({playerList.length})
                     {selectedPlayerCount > 0 && (
@@ -1912,36 +1975,86 @@ function EncounterDetail({
               </div>
               <div className="flex items-center gap-2">
                 {!isMobile && durations}
-                <CollapsibleTrigger asChild>
-                  <button className="flex items-center px-2 py-2 -mr-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
-                    <ChevronRight className="h-4 w-4 transition-transform duration-200 [[data-state=open]_&]:rotate-90" />
-                    <span className="sr-only">Toggle entity list</span>
-                  </button>
-                </CollapsibleTrigger>
+                <button
+                  onClick={() => setIsEntityPanelOpen(!isEntityPanelOpen)}
+                  className="flex items-center px-2 py-2 -mr-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", isEntityPanelOpen && "rotate-180")} />
+                  <span className="sr-only">Toggle entity list</span>
+                </button>
               </div>
             </div>
             {isMobile && durations}
+          </Card>
+          </PopoverPrimitive.Anchor>
 
-            <CollapsibleContent>
-              <div>
-                <TabsContent value="enemies" className="mt-0">
-                  {mergedEnemies.length > 0 && (
-                    <div className="flex items-center gap-2 mb-2">
-                      {mergedEnemies.some(e => e.boss) && (
-                        <button
-                          onClick={() => onSelectEnemies(mergedEnemies.filter(e => e.boss).map(e => e.id))}
-                          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-                        >
-                          Select Bosses
-                        </button>
-                      )}
-                    </div>
+          <PopoverPrimitive.Portal>
+            <PopoverPrimitive.Content
+              side="bottom"
+              align="start"
+              sideOffset={6}
+              collisionPadding={16}
+              style={{ width: "var(--radix-popper-anchor-width)" }}
+              onOpenAutoFocus={(e) => {
+                if (isMobile) e.preventDefault();
+              }}
+              onInteractOutside={(e) => {
+                // The tab bar drives the picker itself; clicks there must not dismiss it first.
+                if (entityAnchorRef.current?.contains(e.target as Node)) e.preventDefault();
+              }}
+              className={cn(
+                "z-40 flex max-h-[min(60vh,32rem)] flex-col overflow-hidden rounded-lg border border-primary/50 bg-[oklch(0.315_0_0)] text-card-foreground shadow-[0_18px_50px_-8px_rgba(0,0,0,0.75)] ring-1 ring-black/40",
+                "animate-in fade-in-0 slide-in-from-top-1",
+                "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+              )}
+            >
+            <EntityActionScope actions={selectPlayerActions}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-primary/25 bg-primary/10 px-3 py-2">
+                <label className="flex min-w-48 flex-1 items-center gap-2 rounded-md border border-border bg-background/60 px-2 py-1 focus-within:border-primary/60">
+                  <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                  <input
+                    value={unitQuery}
+                    onChange={(e) => setUnitQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") toggleOnlyMatch();
+                    }}
+                    placeholder={activeTab === "players" ? "Search players…" : "Search enemies…"}
+                    className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                  />
+                  {unitQuery && (
+                    <button onClick={() => setUnitQuery("")} aria-label="Clear search" className="text-muted-foreground hover:text-foreground">
+                      <X className="h-3.5 w-3.5" />
+                    </button>
                   )}
+                </label>
+                {activeTab === "players" ? (
+                  <PlayerRoleShortcuts context={panelContext} isSelected={isPlayerSelected} onTogglePlayers={onTogglePlayers} />
+                ) : (
+                  mergedEnemies.some(e => e.boss) && (
+                    <button
+                      onClick={() => onSelectEnemies(mergedEnemies.filter(e => e.boss).map(e => e.id))}
+                      className="flex items-center gap-1 rounded border border-border bg-muted/40 px-2 py-0.5 text-xs transition-colors hover:bg-muted"
+                    >
+                      <Crown className="h-3 w-3 text-yellow-500" />
+                      Select Bosses
+                    </button>
+                  )
+                )}
+                <PopoverPrimitive.Close asChild>
+                  <button className="ml-auto text-2xs text-muted-foreground hover:text-foreground transition-colors">
+                    Done
+                  </button>
+                </PopoverPrimitive.Close>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto styled-scrollbar p-3">
+                <TabsContent value="enemies" className="mt-0">
                   <div className="flex flex-wrap gap-2">
-                    {enemyGroups.length === 0 ? (
-                      <p className="text-sm text-muted-foreground">No enemies in this encounter</p>
+                    {visibleEnemyGroups.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">
+                        {normalizedQuery ? "No enemies match" : "No enemies in this encounter"}
+                      </p>
                     ) : (
-                      enemyGroups.map((group) => {
+                      visibleEnemyGroups.map((group) => {
                         // Single enemy — render as before, no grouping chrome
                         if (group.enemies.length === 1) {
                           const enemy = group.enemies[0];
@@ -2089,11 +2202,13 @@ function EncounterDetail({
                 </TabsContent>
 
                 <TabsContent value="players" className="mt-0">
-                  {playerList.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No players in this instance</p>
+                  {visiblePlayersByClass.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      {normalizedQuery ? "No players match" : "No players in this instance"}
+                    </p>
                   ) : (
                     <div className="flex flex-wrap gap-x-3 gap-y-2">
-                      {playersByClass.map(({ className, players: classPlayers }) => (
+                      {visiblePlayersByClass.map(({ className, players: classPlayers }) => (
                         <div key={className} className="flex items-center gap-1">
                           {showHints ? (
                             <HintTooltip>
@@ -2189,9 +2304,10 @@ function EncounterDetail({
                   )}
                 </TabsContent>
               </div>
-            </CollapsibleContent>
-          </Card>
-        </Collapsible>
+            </EntityActionScope>
+            </PopoverPrimitive.Content>
+          </PopoverPrimitive.Portal>
+        </PopoverPrimitive.Root>
       </Tabs>
       </>)}
 
@@ -2371,6 +2487,7 @@ function EncounterDetail({
         layoutPopup.container,
       )}
     </div>
+    </EntityActionScope>
   );
 }
 
