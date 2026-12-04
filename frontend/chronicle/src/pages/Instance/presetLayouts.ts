@@ -213,7 +213,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-3": "enemy_damage_done",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s3"], {}, ["s0", "s1", "s4"]),  // Damage Taken (+ hidden Effective Healing), over raid durability
+      "panel-1": timelineOption([], {}, ["s0", "s1", "s3", "s4"]),  // only Damage Taken, over raid durability
       "panel-2": "g:default,p:individual",
     },
     panelFilters: {
