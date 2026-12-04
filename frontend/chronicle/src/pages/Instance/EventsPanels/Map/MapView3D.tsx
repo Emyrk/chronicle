@@ -391,7 +391,7 @@ export default function MapView3D({
         flapWings: shouldFlapWings(marker.entry, model?.kind),
         mapScale: model?.mapScale ?? 1,
         worldHeight: model?.worldHeight,
-        z: sample.z,
+        z: ground.positionOnly ? undefined : sample.z,
         atMs: sample.timestampMs,
         icon: specializations.get(marker.guid)?.iconUrl ?? marker.icon,
         boss: bossGuids?.has(marker.guid) ?? false,
@@ -403,7 +403,7 @@ export default function MapView3D({
       }];
     });
     scene.setUnits(units);
-  }, [bossGuids, dispelOf, effectSettings.trailSeconds, frozen, markers, projectSample, showBars, smoothMs, specializations, unitCallouts, unitModelUrls, worldCoordinates]);
+  }, [bossGuids, dispelOf, effectSettings.trailSeconds, frozen, ground.positionOnly, markers, projectSample, showBars, smoothMs, specializations, unitCallouts, unitModelUrls, worldCoordinates]);
 
   useEffect(() => {
     sceneRef.current?.setUnitRoles(unitRoles ?? NO_ROLES);

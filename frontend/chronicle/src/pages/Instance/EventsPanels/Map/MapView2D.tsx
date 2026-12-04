@@ -36,7 +36,11 @@ const WHEEL_ZOOM_SPEED = 0.0015;
 // A wheel gesture is many events; report the viewport once it settles.
 const WHEEL_REPORT_DELAY_MS = 150;
 
-function MapTiles({ ground: { canvas, iconBaseUrl, overlays } }: { ground: MapSceneGround }) {
+function MapTiles({ ground: { canvas, iconBaseUrl, overlays, positionOnly } }: { ground: MapSceneGround }) {
+  if (positionOnly) return <div className="absolute inset-0 bg-[#151a20]" style={{
+    backgroundImage: "linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px)",
+    backgroundSize: "5% 5%",
+  }} />;
   if ("source" in canvas) {
     // A rendered instance map is one image covering the whole canvas.
     return (

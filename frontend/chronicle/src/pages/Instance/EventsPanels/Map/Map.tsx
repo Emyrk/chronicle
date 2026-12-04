@@ -549,7 +549,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
   // A mesh-only instance (no map artwork) has nothing but the mesh to show:
   // the switch is on and stays on.
   const meshOnly = ready?.meshOnly ?? false;
-  const meshWanted = show3D && (meshOn || meshOnly);
+  const meshWanted = show3D && !ready?.ground.positionOnly && (meshOn || meshOnly);
   const iconBaseUrl = props.context.instance.iconBaseUrl;
   // The manifest's mesh entry (one object per cached manifest, not rebuilt
   // per render) keys the request: a changed entry re-requests the mesh.
@@ -727,7 +727,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
     ? "Walk mode: waiting for the 3D map to load"
     : "Walk mode unavailable: this map has no world scale";
   // Planning only needs the rendered floor; it does not depend on yard calibration.
-  const canPlan = show3D && (!meshWanted || meshState === "ready");
+  const canPlan = show3D && (!ready.ground.positionOnly || worldCoordinates) && (!meshWanted || meshState === "ready");
   // A unit frame's Follow: the cinematic camera on that unit (resumed if the
   // user had pinned a framing); again, or taking the camera, stops it.
   const followUnit = (guid: string) => {
@@ -883,6 +883,12 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
       {!mobile && (props.headerSlot ? createPortal(headerControls, props.headerSlot) : <div className="flex justify-end px-1">{headerControls}</div>)}
       {/* The card has no padding (hoverHeader): the full map keeps a thin window frame a hair inside it, the mini map runs to the edges. */}
       <div className={cn("group/map relative min-h-0 flex-1 overflow-hidden bg-black/70", !mini && !mobile && !immersive && "rounded-sm border border-white/15")}>
+        {ready.ground.positionOnly && (
+          <div className="pointer-events-none absolute left-2 top-2 z-30 rounded bg-black/80 px-2 py-1 text-xs text-white/80">
+            Map unavailable · showing position-only replay
+            <span className="block text-white/60">Flat map{!worldCoordinates ? " · relative positions, yard scale unavailable" : ""}</span>
+          </div>
+        )}
         {mobile && !mobileWorldOpen ? (
           <>
             <div className="pointer-events-none absolute inset-0">{view2D}</div>
@@ -928,7 +934,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
               cutKey={cutKey}
               onUnitClick={setTarget}
               effectSettings={effectSettings}
-              topDownKey={topDownKey}
+              topDownKey={topDownKey + (ready.ground.positionOnly ? 1 : 0)}
               walking={walking}
               onWalkingChange={setWalking}
               mobileInput={mobileWorldOpen ? mobileInput : null}
@@ -1147,7 +1153,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
               }}
               disabled={!canPlan}
               aria-pressed={planOpen}
-              title={canPlan ? planOpen ? "Close planning" : "Plan: draw markers, arrows, ranges and player spots on the floor" : "Planning needs the 3D map (Map settings → World → 3D map)"}
+              title={canPlan ? planOpen ? "Close planning" : "Plan: draw markers, arrows, ranges and player spots on the floor" : ready.ground.positionOnly && !worldCoordinates ? "Planning unavailable: position-only replay has no yard scale" : "Planning needs the 3D map (Map settings → World → 3D map)"}
               aria-label="Plan"
               className={cn(
                 "absolute right-2 top-[4.5rem] z-40 grid h-7 w-7 place-items-center rounded-sm border border-black/80 shadow-[0_4px_16px_rgba(0,0,0,.5)] disabled:opacity-40",

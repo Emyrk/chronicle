@@ -1483,7 +1483,7 @@ export class MapScene3D {
   setGround(ground: MapSceneGround) {
     const { canvas, overlays, iconBaseUrl } = ground;
     const rendered = "source" in canvas;
-    const key = `${iconBaseUrl}|${canvas.width}x${canvas.height}|${rendered ? canvas.path : canvas.tiles.map((tile) => tile.fileDataID).join(",")}|${overlays?.map((overlay) => overlay.id).join(",") ?? ""}`;
+    const key = `${ground.positionOnly ?? false}|${iconBaseUrl}|${canvas.width}x${canvas.height}|${rendered ? canvas.path : canvas.tiles.map((tile) => tile.fileDataID).join(",")}|${overlays?.map((overlay) => overlay.id).join(",") ?? ""}`;
     if (key === this.groundKey) return;
     const aspectChanged = this.groundKey === "" || canvas.height / canvas.width !== this.aspect;
     this.groundKey = key;
@@ -1493,10 +1493,24 @@ export class MapScene3D {
     const depth = GROUND_WIDTH * this.aspect;
     const backdrop = new THREE.Mesh(
       new THREE.PlaneGeometry(GROUND_WIDTH, depth).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ color: 0x11100d }),
+      new THREE.MeshBasicMaterial({ color: ground.positionOnly ? 0x151a20 : 0x11100d }),
     );
     backdrop.position.y = -0.02;
     this.groundGroup.add(backdrop);
+    if (ground.positionOnly) {
+      // Decorative flat grid only. It deliberately has no yard markings.
+      for (let i = 0; i <= 20; i++) {
+        for (const vertical of [false, true]) {
+          const line = new THREE.Mesh(
+            new THREE.PlaneGeometry(vertical ? 0.025 : GROUND_WIDTH, vertical ? depth : 0.025).rotateX(-Math.PI / 2),
+            new THREE.MeshBasicMaterial({ color: 0x30363d }),
+          );
+          line.position.set(vertical ? (i / 20 - 0.5) * GROUND_WIDTH : 0, -0.01, vertical ? 0 : (i / 20 - 0.5) * depth);
+          this.groundGroup.add(line);
+        }
+      }
+    }
+
 
     // Same fractions as tilePlacement / overlayTilePlacement in mapGallery.
     const addTile = (path: string, left: number, top: number, width: number, height: number, y: number) => {
