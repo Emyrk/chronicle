@@ -15,6 +15,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/database"
+	"github.com/Emyrk/chronicle/database/gamedb/talents"
 	"github.com/Emyrk/chronicle/internal/ptr"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -35,6 +36,8 @@ const respecAuraSpellID = 57734
 type Tracker struct {
 	instancehook.BaseHook
 
+	talentData     *talents.TalentTreeData
+	capstones      map[string]map[int32]capstone
 	units          *unitdb.Units
 	Guilds         map[string]map[guid.GUID]struct{}
 	Participant    map[guid.GUID]struct{}
@@ -57,6 +60,13 @@ type Tracker struct {
 }
 
 func New(units *unitdb.Units) *Tracker {
+	rejected := make(map[guid.GUID]*combatant.Talents)
+	if units != nil {
+		if units.RejectedTalentBuilds == nil {
+			units.RejectedTalentBuilds = rejected
+		}
+		rejected = units.RejectedTalentBuilds
+	}
 	return &Tracker{
 		units:                  units,
 		Guilds:                 make(map[string]map[guid.GUID]struct{}),
@@ -66,7 +76,7 @@ func New(units *unitdb.Units) *Tracker {
 		PendingTalents:         make(map[guid.GUID]pendingTalent),
 		InvalidatedTalents:     make(map[guid.GUID]struct{}),
 		observedRespecAura:     make(map[guid.GUID]struct{}),
-		invalidatedTalentBuild: make(map[guid.GUID]*combatant.Talents),
+		invalidatedTalentBuild: rejected,
 		PlayerLevel:            make(map[guid.GUID]int32),
 	}
 }
@@ -411,6 +421,8 @@ func (g *Tracker) ObserveAura(notification auras.Notification) {
 
 func (g *Tracker) ProcessMessage(active bool, encounterID uuid.UUID, msg messages.Message) error {
 	switch ty := msg.(type) {
+	case *messages.SpellGo:
+		g.observeCapstone(ty)
 	case *messages.Damage:
 		if !active {
 			return nil
@@ -432,7 +444,7 @@ func (g *Tracker) ProcessMessage(active bool, encounterID uuid.UUID, msg message
 			if hasUnitAura(ty, respecAuraSpellID) {
 				if !observed {
 					g.observedRespecAura[ty.Guid] = struct{}{}
-					g.invalidateTalents(ty.Guid)
+					g.respec(ty.Guid)
 				}
 			} else if observed && len(ty.Buffs) > 0 {
 				// Non-empty UNIT_INFO buff lists are authoritative snapshots. Empty
@@ -466,7 +478,7 @@ func (g *Tracker) ProcessMessage(active bool, encounterID uuid.UUID, msg message
 			switch ty.State {
 			case types.AuraStateAdded:
 				g.observedRespecAura[ty.Target] = struct{}{}
-				g.invalidateTalents(ty.Target)
+				g.respec(ty.Target)
 			case types.AuraStateRemoved:
 				g.finishRespecAura(ty.Target)
 			}
@@ -488,7 +500,7 @@ func hasUnitAura(unit *messages.Unit, spellID int) bool {
 }
 
 func (g *Tracker) invalidateTalents(player guid.GUID) {
-	if _, invalidated := g.InvalidatedTalents[player]; !invalidated {
+	if _, invalidated := g.invalidatedTalentBuild[player]; !invalidated {
 		if p, ok := g.Players[player]; ok {
 			g.invalidatedTalentBuild[player] = cloneTalents(p.Talents)
 		} else if p, ok := g.units.Players[player]; ok {
@@ -511,10 +523,15 @@ func (g *Tracker) invalidateTalents(player guid.GUID) {
 // Keep the talents nil until that snapshot arrives so stale data is not ranked.
 func (g *Tracker) finishRespecAura(player guid.GUID) {
 	delete(g.observedRespecAura, player)
+	// Aura expiry cannot make a build contradicted by a later capstone fresh.
+	if live, ok := g.units.GetPlayer(player); ok && live.InferredSpecialization != nil {
+		return
+	}
 	delete(g.invalidatedTalentBuild, player)
 }
 
 func (g *Tracker) repairTalents(player guid.GUID) {
+	g.setInference(player, nil, false)
 	delete(g.InvalidatedTalents, player)
 	delete(g.invalidatedTalentBuild, player)
 }
@@ -594,6 +611,12 @@ func (g *Tracker) Player(msg *messages.Combatant) {
 		return
 	}
 	c := msg.Combatant
+	if g.units != nil {
+		if live, ok := g.units.GetPlayer(gid); ok {
+			c.TalentEpoch = live.TalentEpoch
+			c.InferredSpecialization = live.InferredSpecialization
+		}
+	}
 	// Do not let tentative scouting enrichment survive a late identity mismatch.
 	// The final reconciled direct scouting write owns these supplemental fields.
 	if msg.ScoutingRace {
@@ -673,13 +696,15 @@ func (g *Tracker) CombatantTalents(msg *messages.CombatantTalents) {
 		tls.Summary[i] = sum
 	}
 
+	// Repair parse-wide talent state even before this instance has a local player.
+	g.units.UpdatePlayerTalents(gid, tls)
+
 	// If we already have this player, merge talents in.
 	// We only update the Talents field — COMBATANT_TALENTS does not carry
 	// class/race/gender/gear, so those must come from COMBATANT_INFO.
 	if pl, ok := g.Players[gid]; ok {
 		pl.Talents = tls
 		g.Players[gid] = pl
-		g.units.UpdatePlayerTalents(gid, tls)
 		return
 	}
 

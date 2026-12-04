@@ -1,0 +1,119 @@
+package armory
+
+import (
+	"testing"
+	"time"
+
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
+	"github.com/Emyrk/chronicle/combatlog/parser/types"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
+	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
+	"github.com/Emyrk/chronicle/database/gamedb/talents"
+	"github.com/google/uuid"
+	"github.com/stretchr/testify/require"
+)
+
+func capstoneDataset() *talents.TalentTreeData {
+	return &talents.TalentTreeData{Classes: map[int32]talents.ClassTalentData{2: {Tabs: []talents.TalentTabData{
+		{Name: "Holy", OrderIndex: 0, Talents: []talents.TalentEntry{{TierID: 10, TabIndex: 2, SpellRanks: []int32{53563}}}},
+		{Name: "Protection", OrderIndex: 1, Talents: []talents.TalentEntry{{TierID: 10, TabIndex: 0, SpellRanks: []int32{53595}}}},
+		{Name: "Retribution", OrderIndex: 2, Talents: []talents.TalentEntry{{TierID: 10, TabIndex: 0, SpellRanks: []int32{53385}}}},
+	}}}}
+}
+
+func TestCapstoneEvidenceLifecycle(t *testing.T) {
+	t.Parallel()
+	units := unitdb.New(nil)
+	tracker := New(units)
+	tracker.SetTalentData(capstoneDataset())
+	id := guid.GUID(10)
+	stale := &combatant.Talents{Summary: [3]uint8{0, 0, 51}, Trees: [3][]uint8{{0, 0, 0}, {0}, {1}}}
+	player := combatant.Combatant{Guid: id, Name: "Paladin", HeroClass: types.HeroClassesPALADIN, Talents: stale}
+	process := func(m messages.Message) {
+		require.NoError(t, units.ProcessMessage(m))
+		require.NoError(t, tracker.ProcessMessage(true, uuid.Nil, m))
+	}
+	process(&messages.Combatant{Combatant: player})
+	process(&messages.SpellStart{Caster: id, SpellID: 53563})
+	process(&messages.SpellFail{Caster: id})
+	require.Equal(t, stale, units.Players[id].Talents)
+	// Receiving an aura is not proof of the recipient's specialization.
+	process(&messages.Aura{Target: id, SpellData: &chrondbc.Spell{ID: 53563}, State: types.AuraStateAdded})
+	require.Equal(t, stale, units.Players[id].Talents)
+	process(&messages.SpellGo{Caster: id, SpellID: 53563})
+	require.Nil(t, units.Players[id].Talents)
+	require.Nil(t, tracker.Players[id].Talents)
+	require.Equal(t, "Holy", units.Players[id].InferredSpecialization.Spec)
+	epoch := units.Players[id].TalentEpoch
+	process(&messages.SpellGo{Caster: id, SpellID: 53563})
+	require.Equal(t, epoch, units.Players[id].TalentEpoch)
+	cached := &messages.Combatant{Combatant: player}
+	process(cached)
+	require.Nil(t, units.Players[id].Talents)
+	require.Equal(t, "Holy", units.Players[id].InferredSpecialization.Spec)
+	require.Equal(t, epoch, units.Players[id].TalentEpoch)
+	// A different instance tracker must retain the parse-wide stale-build guard.
+	tracker = New(units)
+	tracker.SetTalentData(capstoneDataset())
+	process(&messages.Combatant{Combatant: player})
+	require.Nil(t, units.Players[id].Talents)
+	require.Equal(t, "Holy", units.Players[id].InferredSpecialization.Spec)
+	// Conflicting successful capstones do not use last-wins inference.
+	process(&messages.SpellGo{Caster: id, SpellID: 53595})
+	require.Equal(t, "Unknown", units.Players[id].InferredSpecialization.Spec)
+	process(&messages.SpellGo{Caster: id, SpellID: 53563})
+	require.Equal(t, "Unknown", units.Players[id].InferredSpecialization.Spec)
+	// Direct authoritative evidence repairs even the previously rejected build.
+	process(&messages.CombatantTalents{Guid: id})
+	require.NotNil(t, units.Players[id].Talents)
+	require.Nil(t, units.Players[id].InferredSpecialization)
+	process(&messages.SpellGo{Caster: id, SpellID: 53563})
+	require.Equal(t, "Holy", units.Players[id].InferredSpecialization.Spec)
+	epoch = units.Players[id].TalentEpoch
+	process(&messages.Aura{MessageBase: messages.Base(time.Unix(10, 0)), Target: id, SpellData: &chrondbc.Spell{ID: respecAuraSpellID}, State: types.AuraStateAdded})
+	require.Nil(t, units.Players[id].Talents)
+	require.Nil(t, units.Players[id].InferredSpecialization)
+	require.Greater(t, units.Players[id].TalentEpoch, epoch)
+	fresh := player
+	fresh.Talents = &combatant.Talents{Summary: [3]uint8{51, 0, 0}, Trees: [3][]uint8{{0, 0, 1}, {0}, {0}}}
+	process(&messages.Combatant{Combatant: fresh})
+	process(&messages.SpellGo{Caster: id, SpellID: 53563})
+	require.Equal(t, fresh.Talents, units.Players[id].Talents)
+	require.Nil(t, units.Players[id].InferredSpecialization)
+}
+
+func TestCapstoneFailClosedAndOwnership(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name     string
+		class    types.HeroClasses
+		data     *talents.TalentTreeData
+		build    *combatant.Talents
+		inferred bool
+	}{
+		{"missing dataset", types.HeroClassesPALADIN, nil, nil, false},
+		{"wrong class", types.HeroClassesMAGE, capstoneDataset(), nil, false},
+		{"unknown build", types.HeroClassesPALADIN, capstoneDataset(), nil, true},
+		{"truncated layout", types.HeroClassesPALADIN, capstoneDataset(), &combatant.Talents{Trees: [3][]uint8{{1}}}, true},
+		{"owns indexed node", types.HeroClassesPALADIN, capstoneDataset(), &combatant.Talents{Trees: [3][]uint8{{0, 0, 1}}}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			units := unitdb.New(nil)
+			tracker := New(units)
+			tracker.SetTalentData(tc.data)
+			id := guid.GUID(10)
+			units.Players[id] = combatant.Combatant{Guid: id, HeroClass: tc.class, Talents: tc.build}
+			require.NoError(t, tracker.ProcessMessage(true, uuid.Nil, &messages.SpellGo{Caster: id, SpellID: 53563}))
+			require.Equal(t, tc.inferred, units.Players[id].InferredSpecialization != nil)
+		})
+	}
+	data := capstoneDataset()
+	data.Classes[2].Tabs[1].Talents[0].SpellRanks = []int32{53563}
+	tracker := New(unitdb.New(nil))
+	tracker.SetTalentData(data)
+	_, ok := tracker.capstone("PALADIN", 53563)
+	require.False(t, ok)
+}

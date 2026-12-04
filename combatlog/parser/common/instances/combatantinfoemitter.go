@@ -2,6 +2,7 @@ package instances
 
 import (
 	"context"
+	"reflect"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/armory"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
@@ -35,6 +36,7 @@ type CombatantInfoEmitter struct {
 	units      *unitdb.Units
 	emit       func(*messages.Combatant)
 	strategy   EmitStrategy
+	emitted    map[guid.GUID]combatant.Combatant
 }
 
 // characters.SetHook — emit combatant info when a player becomes active mid-fight.
@@ -47,7 +49,7 @@ func (ce *CombatantInfoEmitter) ActivityChange(m messages.Message, chars ...char
 		if !ok {
 			continue
 		}
-		ce.emit(&messages.Combatant{
+		ce.emitSnapshot(&messages.Combatant{
 			MessageBase: messages.Base(m.Date()),
 			Combatant:   player,
 		})
@@ -57,9 +59,43 @@ func (ce *CombatantInfoEmitter) ActivityChange(m messages.Message, chars ...char
 // characters.SetHook — no-op.
 func (ce *CombatantInfoEmitter) CharacterAdded(_ messages.Message, _ ...characters.Character) {}
 
-// instancehook.Hook — no-op for messages (armory tracker handles COMBATANT_INFO).
-func (ce *CombatantInfoEmitter) ProcessMessage(_ bool, _ uuid.UUID, _ messages.Message) error {
+// instancehook.Hook emits corrections after armory resolves new talent evidence.
+func (ce *CombatantInfoEmitter) ProcessMessage(active bool, _ uuid.UUID, m messages.Message) error {
+	if !active {
+		return nil
+	}
+	switch m.(type) {
+	case *messages.SpellGo, *messages.Combatant, *messages.CombatantTalents, *messages.Unit, *messages.Aura:
+	default:
+		return nil
+	}
+	// Armory runs first. Revisit only affected players, not the raid on each event.
+	for _, id := range m.Affects() {
+		if !id.IsPlayer() {
+			continue
+		}
+		player, ok := ce.player(id)
+		if !ok {
+			continue
+		}
+		previous, emitted := ce.emitted[id]
+		if emitted && previous.TalentEpoch == player.TalentEpoch && reflect.DeepEqual(previous.Talents, player.Talents) && reflect.DeepEqual(previous.InferredSpecialization, player.InferredSpecialization) {
+			continue
+		}
+		if !emitted && player.InferredSpecialization == nil {
+			continue
+		}
+		ce.emitSnapshot(&messages.Combatant{MessageBase: messages.Base(m.Date()), Combatant: player})
+	}
 	return nil
+}
+
+func (ce *CombatantInfoEmitter) emitSnapshot(m *messages.Combatant) {
+	if ce.emitted == nil {
+		ce.emitted = make(map[guid.GUID]combatant.Combatant)
+	}
+	ce.emitted[m.Guid] = m.Combatant
+	ce.emit(m)
 }
 
 // instancehook.Hook
@@ -67,12 +103,14 @@ func (ce *CombatantInfoEmitter) Finalize(_ context.Context) error { return nil }
 
 // instancehook.Hook — emit combatant info for all active players when a fight starts.
 func (ce *CombatantInfoEmitter) FightStarted(_ uuid.UUID, m messages.Message) {
+	ce.emitted = make(map[guid.GUID]combatant.Combatant)
 	switch ce.strategy {
 	case EmitAllActive:
 		ce.emitAllActive(m)
 	case EmitAllPlayers:
-		for _, player := range ce.armory.Players {
-			ce.emit(&messages.Combatant{
+		for id := range ce.armory.Players {
+			player, _ := ce.player(id)
+			ce.emitSnapshot(&messages.Combatant{
 				MessageBase: messages.Base(m.Date()),
 				Combatant:   player,
 			})
@@ -96,6 +134,10 @@ func (ce *CombatantInfoEmitter) player(id guid.GUID) (combatant.Combatant, bool)
 	}
 	if parseWideOK {
 		player.MergeExisting(parseWide)
+		// Talent state is parse-wide and may explicitly clear an instance's old build.
+		player.Talents = parseWide.Talents
+		player.InferredSpecialization = parseWide.InferredSpecialization
+		player.TalentEpoch = parseWide.TalentEpoch
 	}
 	player.RawRealm = ce.units.PlayerRawRealm(id, player.Name, player.RawRealm)
 	return player, true
@@ -113,7 +155,7 @@ func (ce *CombatantInfoEmitter) emitAllActive(m messages.Message) {
 		if !ok {
 			return nil
 		}
-		ce.emit(&messages.Combatant{
+		ce.emitSnapshot(&messages.Combatant{
 			MessageBase: messages.Base(m.Date()),
 			Combatant:   player,
 		})

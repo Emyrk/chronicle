@@ -17,10 +17,13 @@ type Units struct {
 	playerNames       map[guid.GUID]map[string]struct{}
 	flavor            database.WoWFlavor
 	// TODO: Slain to remove units?
-	Info         map[guid.GUID]unitinfo.Info
-	Players      map[guid.GUID]combatant.Combatant
-	PlayerByName map[string]guid.GUID
-	Possessed    map[guid.GUID]PossessionState
+	Info    map[guid.GUID]unitinfo.Info
+	Players map[guid.GUID]combatant.Combatant
+	// RejectedTalentBuilds is parse-wide so cached metadata cannot revive a
+	// contradicted build when the log moves to another instance tracker.
+	RejectedTalentBuilds map[guid.GUID]*combatant.Talents
+	PlayerByName         map[string]guid.GUID
+	Possessed            map[guid.GUID]PossessionState
 
 	// injectedAffiliations stores authoritative instance-registry classifications
 	// for units whose runtime metadata cannot express affiliation, such as vehicles.
@@ -36,6 +39,7 @@ func New(flavor database.WoWFlavor) *Units {
 		flavor:               slices.Clone(flavor),
 		Info:                 make(map[guid.GUID]unitinfo.Info),
 		Players:              make(map[guid.GUID]combatant.Combatant),
+		RejectedTalentBuilds: make(map[guid.GUID]*combatant.Talents),
 		PlayerByName:         make(map[string]guid.GUID),
 		Possessed:            make(map[guid.GUID]PossessionState),
 		injectedAffiliations: make(map[guid.GUID]Affiliation),
@@ -361,6 +365,8 @@ func (us *Units) UpdatePlayer(c combatant.Combatant) {
 	us.ObservePlayerName(c.Guid, c.Name)
 	existing, ok := us.Players[c.Guid]
 	if ok {
+		c.TalentEpoch = existing.TalentEpoch
+		c.InferredSpecialization = existing.InferredSpecialization
 		c.MergeExisting(existing)
 	}
 
