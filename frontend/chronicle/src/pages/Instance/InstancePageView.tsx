@@ -1919,10 +1919,10 @@ function EncounterDetail({
           <Card ref={entityAnchorRef} className={cn("min-w-0 flex-1", isMobile ? "p-3 gap-2" : "p-4")} data-help-entity-panel>
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <TabsList>
+                <TabsList className="h-auto gap-2 bg-transparent p-0">
                   <TabsTrigger
                     value="enemies"
-                    className="gap-1.5 data-[picker-open]:ring-1 data-[picker-open]:ring-primary/60"
+                    className={"h-8 gap-1.5 border-border bg-muted/40 px-3 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer"}
                     data-picker-open={isEntityPanelOpen && activeTab === "enemies" ? "" : undefined}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleEntityTabClick("enemies")}
@@ -1934,10 +1934,11 @@ function EncounterDetail({
                         {selectedEnemyCount}
                       </span>
                     )}
+                  <ChevronDown className={cn("ml-0.5 h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", isEntityPanelOpen && activeTab === "enemies" && "rotate-180 text-primary")} />
                   </TabsTrigger>
                   <TabsTrigger
                     value="players"
-                    className="gap-1.5 data-[picker-open]:ring-1 data-[picker-open]:ring-primary/60"
+                    className={"h-8 gap-1.5 border-border bg-muted/40 px-3 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer"}
                     data-picker-open={isEntityPanelOpen && activeTab === "players" ? "" : undefined}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleEntityTabClick("players")}
@@ -1949,6 +1950,7 @@ function EncounterDetail({
                         {selectedPlayerCount}
                       </span>
                     )}
+                  <ChevronDown className={cn("ml-0.5 h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", isEntityPanelOpen && activeTab === "players" && "rotate-180 text-primary")} />
                   </TabsTrigger>
                 </TabsList>
                 {showHints && !isMobile && (
