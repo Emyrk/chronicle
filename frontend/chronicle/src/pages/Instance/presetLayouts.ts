@@ -148,6 +148,13 @@ const LINE_CHART_WIDE_NARROW_GRID: GridEditorItem[] = [
   { id: "panel-3", title: "Friendly Fire", x: 8, y: 4, w: 4, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
 ];
 
+/** Summary's grid with the first row of half-width panels one row taller (6). */
+const FIVE_PANEL_TALL_GRID: GridEditorItem[] = FIVE_PANEL_GRID.map((item) => {
+  if (item.id === "panel-2" || item.id === "panel-3") return { ...item, h: 6 };
+  if (item.id === "panel-4" || item.id === "panel-5") return { ...item, y: item.y + 1 };
+  return item;
+});
+
 // ── Standard damage filters ─────────────────────────────────────────────────
 
 const DAMAGE_TIME_RANGE_FILTER: PanelFilter = { type: "time_range", value: "controller", applyTo: ["damage"] };
@@ -228,7 +235,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "healing",
     label: "Healing",
     kind: "panels",
-    layoutItems: FIVE_PANEL_GRID,
+    layoutItems: FIVE_PANEL_TALL_GRID,
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "healing_done",
