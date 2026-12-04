@@ -18,6 +18,7 @@ import { useSyncModeContextOptional } from "../SyncModeContext";
 import { processIncrementally, timestampMovedBackward, type IncrementalProcessorState } from "./mainThreadProcessor";
 import { usePanelTimingContext } from "./PanelTimingContext";
 import type { PanelFilter } from "./processors/filters";
+import { isPlayerGuidFast } from "./processors/guidCache";
 import { useTimeRangeContextOptional } from "../TimeRangeContext";
 
 export interface UsePanelAggregationOptions<TResult> {
@@ -75,6 +76,19 @@ export function toSerializableContext(
     }
   }
   
+  // Older vehicle-only reports may omit drivers from the roster. Retain their
+  // recorded names as a display fallback without inventing class or level data.
+  for (const interval of ctx.instance.vehicleControlIntervals?.intervals ?? []) {
+    const guid = interval.controller_guid;
+    if (!interval.controller_name || guid === "0x0000000000000000" || !isPlayerGuidFast(guid)) continue;
+    if (players[guid]?.name) continue;
+    players[guid] = {
+      ...players[guid],
+      name: units[guid]?.name || interval.controller_name,
+      class: players[guid]?.class || "UNKNOWN",
+    };
+  }
+
   const vehicleControlIntervals = ctx.instance.vehicleControlIntervals?.intervals?.map((interval) => ({
     vehicleGuid: interval.vehicle_guid,
     controllerGuid: interval.controller_guid,

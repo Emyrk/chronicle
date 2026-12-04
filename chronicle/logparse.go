@@ -777,9 +777,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 			for _, id := range finalized.PersistedUnits {
 				builder.seen(id)
 			}
-			for id := range finalized.Guilds.Participant {
-				builder.participate(id)
-			}
+			builder.participateFinalized(finalized)
 
 			// Store the encounters into the database
 			sdkEncounters := make([]chroniclesdk.WoWEncounter, 0, len(finalized.Encounters))
@@ -1271,7 +1269,7 @@ func newInstanceBuilder(db *unitdb.Units, instanceID uuid.UUID) *logParseInstanc
 
 		units: make([]database.InsertInstanceUnitsParams, 0),
 		// players can include extra players seen but not active.
-		// participants are those who did damage or healing in the zone.
+		// participants did damage or healing, or controlled a vehicle in the zone.
 		players:      make([]database.InsertInstancePlayersParams, 0),
 		participants: make([]database.InsertInstancePlayersParams, 0),
 	}
@@ -1295,6 +1293,20 @@ func (w *logParseInstanceBuilder) insert(ctx context.Context, tx database.Store)
 		return fmt.Errorf("insert instance players: %w", err)
 	}
 	return nil
+}
+
+func (w *logParseInstanceBuilder) participateFinalized(finalized *instances.FinalizedInstance) {
+	for id := range finalized.Guilds.Participant {
+		w.participate(id)
+	}
+	// Vehicle-only players need a roster entry even without direct damage or
+	// healing. Finalized intervals are already scoped to this instance. Reuse
+	// known Combatants through participate, without changing ranking attribution.
+	for _, interval := range finalized.VehicleMetadata.Intervals {
+		if interval.ControllerGUID != 0 && interval.ControllerGUID.IsPlayer() {
+			w.participate(interval.ControllerGUID)
+		}
+	}
 }
 
 func (w *logParseInstanceBuilder) participate(ids ...guid.GUID) {
