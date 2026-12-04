@@ -104,6 +104,7 @@ func TestCapstoneFailClosedAndOwnership(t *testing.T) {
 		{"unknown build", types.HeroClassesPALADIN, capstoneDataset(), nil, true},
 		{"truncated layout", types.HeroClassesPALADIN, capstoneDataset(), &combatant.Talents{Trees: [3][]uint8{{1}}}, true},
 		{"owns indexed node", types.HeroClassesPALADIN, capstoneDataset(), &combatant.Talents{Trees: [3][]uint8{{0, 0, 1}}}, false},
+		{"matching spec does not own indexed node", types.HeroClassesPALADIN, capstoneDataset(), &combatant.Talents{Summary: [3]uint8{51, 0, 0}, Trees: [3][]uint8{{0, 0, 0}}}, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
