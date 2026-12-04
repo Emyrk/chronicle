@@ -549,6 +549,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 		}
 
 		instReport.EncounterCount = len(finalized.Encounters)
+		instReport.TalentCoverage = buildTalentCoverage(finalized)
 		if len(finalized.UnknownUnits) > 0 {
 			instReport.UnknownUnits = make(map[uint32]chroniclesdk.UnknownUnit, len(finalized.UnknownUnits))
 			for entryID, u := range finalized.UnknownUnits {

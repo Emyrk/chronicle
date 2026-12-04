@@ -3534,6 +3534,10 @@ export interface InstanceReport {
      * UnknownUnits groups finalized uncategorized GUIDs with valid, nonzero entry IDs.
      */
     readonly unknown_units?: Record<number, UnknownUnit>;
+    /**
+     * TalentCoverage is absent on older reports or when combat stats are unavailable.
+     */
+    readonly talent_coverage?: TalentCoverageReport;
 }
 
 // From chroniclesdk/instance_search.go
@@ -6963,6 +6967,40 @@ export interface TalentBuild {
     readonly sub_spec?: string;
     readonly talent_summary: readonly number[];
     readonly talent_layout: string;
+}
+
+// From chroniclesdk/log.go
+/**
+ * TalentCoverageIssue identifies an absent or short talent snapshot for one fight.
+ * Point counts are absent when no snapshot or no known player level is available.
+ */
+export interface TalentCoverageIssue {
+    readonly encounter_id: string;
+    readonly encounter_name: string;
+    readonly player_guid: string;
+    readonly player_name: string;
+    readonly status: string; // "missing_snapshot" or "incomplete_build"
+    readonly recorded_points?: number;
+    readonly expected_points?: number;
+    readonly missing_points?: number;
+}
+
+// From chroniclesdk/log.go
+/**
+ * TalentCoverageReport measures player-fight snapshots in retained encounters with
+ * combat stats, including trash and wipes. Pets and NPCs are excluded. A shortfall
+ * is diagnostic only: the player may genuinely have unspent points. Unknown levels
+ * cannot be checked for completeness. Percentages use PlayerFights as denominator.
+ */
+export interface TalentCoverageReport {
+    readonly player_fights: number;
+    readonly missing_snapshots: number;
+    readonly incomplete_builds: number;
+    readonly unknown_level_builds: number;
+    readonly affected_players: number;
+    readonly missing_snapshot_percent: number;
+    readonly incomplete_build_percent: number;
+    readonly issues?: readonly TalentCoverageIssue[];
 }
 
 // From chroniclesdk/telemetry_notice.go

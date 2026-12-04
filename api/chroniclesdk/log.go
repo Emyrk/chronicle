@@ -331,6 +331,36 @@ type InstanceReport struct {
 	EncounterCount   int      `json:"encounter_count"`
 	// UnknownUnits groups finalized uncategorized GUIDs with valid, nonzero entry IDs.
 	UnknownUnits map[uint32]UnknownUnit `json:"unknown_units,omitempty"`
+	// TalentCoverage is absent on older reports or when combat stats are unavailable.
+	TalentCoverage *TalentCoverageReport `json:"talent_coverage,omitempty"`
+}
+
+// TalentCoverageReport measures player-fight snapshots in retained encounters with
+// combat stats, including trash and wipes. Pets and NPCs are excluded. A shortfall
+// is diagnostic only: the player may genuinely have unspent points. Unknown levels
+// cannot be checked for completeness. Percentages use PlayerFights as denominator.
+type TalentCoverageReport struct {
+	PlayerFights           int                   `json:"player_fights"`
+	MissingSnapshots       int                   `json:"missing_snapshots"`
+	IncompleteBuilds       int                   `json:"incomplete_builds"`
+	UnknownLevelBuilds     int                   `json:"unknown_level_builds"`
+	AffectedPlayers        int                   `json:"affected_players"`
+	MissingSnapshotPercent float64               `json:"missing_snapshot_percent"`
+	IncompleteBuildPercent float64               `json:"incomplete_build_percent"`
+	Issues                 []TalentCoverageIssue `json:"issues,omitempty"`
+}
+
+// TalentCoverageIssue identifies an absent or short talent snapshot for one fight.
+// Point counts are absent when no snapshot or no known player level is available.
+type TalentCoverageIssue struct {
+	EncounterID    uuid.UUID  `json:"encounter_id"`
+	EncounterName  string     `json:"encounter_name"`
+	PlayerGUID     GUIDString `json:"player_guid"`
+	PlayerName     string     `json:"player_name"`
+	Status         string     `json:"status"` // "missing_snapshot" or "incomplete_build"
+	RecordedPoints *int       `json:"recorded_points,omitempty"`
+	ExpectedPoints *int       `json:"expected_points,omitempty"`
+	MissingPoints  *int       `json:"missing_points,omitempty"`
 }
 
 // UnknownUnit counts unique observed GUIDs within one finalized instance.
