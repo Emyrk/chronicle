@@ -2,11 +2,13 @@
  * EventsPanel - Container component for event aggregation panels
  */
 
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import ReactDOM from "react-dom";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
-import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2 } from "lucide-react";
+import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2, TrendingUp } from "lucide-react";
+import { EntityActionScope, type EntityActionProvider } from "@/components/EntityMenu/EntityMenu";
+import { LineChartLinkContext, buildRowSeries, rowSeriesId } from "./lineChartLink";
 import { toast } from "sonner";
 import {
   DropdownMenu,
@@ -920,6 +922,36 @@ function BuiltinEventsPanel({
   const entityScope = useMemo(() => resolveEntityScope(context), [context]);
   const panelSelectionBadge = selectionBadge(appliedFilters, entityScope);
 
+  // Alt+click a row → add that unit as a line on the layout's line chart.
+  const lineChartLink = useContext(LineChartLinkContext);
+  const lineChartRow = panel.lineChartRow;
+  const units = context.instance.units;
+  const lineChartActions = useMemo<EntityActionProvider | null>(() => {
+    if (!lineChartLink || !lineChartRow) return null;
+    return (entity) => {
+      if (entity.kind !== "character") return [];
+      const id = rowSeriesId(panelType, entity.guid);
+      const onChart = lineChartLink.seriesIds.has(id);
+      const pets = Object.entries(units ?? {})
+        .filter(([, unit]) => unit.owner === entity.guid)
+        .map(([guid]) => guid);
+      return [{
+        id: "line-chart",
+        label: onChart ? "Remove from line chart" : "Add to line chart",
+        icon: TrendingUp,
+        onSelect: () => lineChartLink.toggle(buildRowSeries({
+          id,
+          name: `${entity.name} ${panel.label}`,
+          spec: lineChartRow,
+          panelFilters: appliedFilters,
+          guids: [entity.guid, ...pets],
+          className: entity.className,
+          usedColors: lineChartLink.usedColors,
+        })),
+      }];
+    };
+  }, [lineChartLink, lineChartRow, units, panelType, panel.label, appliedFilters]);
+
   const effectiveDurationMs = useMemo(() => {
     const filteredDurationMs = getTimeRangeDurationMs(
       [...fixedFilters, ...userFilters],
@@ -1121,7 +1153,7 @@ function BuiltinEventsPanel({
             </div>}
 
             <div className={cn(panel.heightMode !== "content" && "flex-1 min-h-0")}>
-              {panel.render({
+              {wrapLineChartActions(lineChartActions, panel.render({
                 result,
                 totalEvents,
                 processingTimeMs,
@@ -1143,7 +1175,7 @@ function BuiltinEventsPanel({
                 hasCustomFilters,
                 flipCard,
                 headerSlot,
-              })}
+              }))}
             </div>
           </>
         )}
@@ -1243,4 +1275,8 @@ export function EventsPanel(props: EventsPanelProps) {
     );
   }
   return <BuiltinEventsPanel {...props} />;
+}
+
+function wrapLineChartActions(actions: EntityActionProvider | null, content: React.ReactNode): React.ReactNode {
+  return actions ? <EntityActionScope actions={actions}>{content}</EntityActionScope> : content;
 }

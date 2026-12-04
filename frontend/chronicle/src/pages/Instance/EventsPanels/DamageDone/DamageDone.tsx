@@ -75,6 +75,7 @@ export function createDamageDonePanel(
     supportsPerSecond: true,
     supportsFiltering: true,
     fixedFilters,
+    lineChartRow: { side: "source", stream: "damage" },
     defaultFilters: [{ type: "time_range" as const, value: "controller", applyTo:["damage"]}, ...defaultFilters],
     groupingOptions: sourceType === "pets" ? PET_PANEL_GROUPING_OPTIONS : MERGED_GROUPING_OPTIONS,
     petOptions: PET_GROUPING_OPTIONS,

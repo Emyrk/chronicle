@@ -86,6 +86,7 @@ export function createDamageTakenPanel(
     supportsPerSecond: true,
     supportsFiltering: true,
     fixedFilters,
+    lineChartRow: { side: "target", stream: "damage" },
     groupingOptions,
     petOptions,
     defaultFilters: [{ type: "time_range" as const, value: "controller", applyTo:["damage"]}, ...defaultFilters],

@@ -43,6 +43,7 @@ import { EntityActionScope, type EntityAction } from "@/components/EntityMenu/En
 import { pullDurationMs } from "./encounterKillTimes";
 import { getArmoryUrl, instanceEntityAttributes, instanceGuildEntity } from "@/components/ui/PlayerMetricChart/instanceEntity";
 import { SeamlessLayoutContext } from "./EventsPanels/SeamlessLayoutContext";
+import { LineChartLinkProvider } from "./EventsPanels/LineChartLinkProvider";
 import { useFocusMode } from "@/hooks/useFocusMode";
 import type { Instance, Encounter, EnemyUnit } from "./InstancePage";
 import { EncounterPhaseStrip } from "./EncounterPhaseStrip";
@@ -2318,6 +2319,12 @@ function EncounterDetail({
               </div>
             ) : (
             <div className={cn(focused && "min-h-0 flex-1 overflow-auto styled-scrollbar")}>
+            <LineChartLinkProvider
+              itemIds={renderableLayoutItems(visibleLayoutItems).map((item) => item.id)}
+              panelTypesById={panelTypesById}
+              panelOptionsById={panelOptionsById}
+              onPanelOptionChange={onPanelOptionChange}
+            >
             <EventsPanelGrid
               layoutItems={visibleLayoutItems}
               panelTypesById={panelTypesById}
@@ -2336,6 +2343,7 @@ function EncounterDetail({
               seamless={layoutAppearance.seamless}
               fit={focused && layoutAppearance.fit}
             />
+            </LineChartLinkProvider>
             </div>
             )}
           </PortalContainerProvider>

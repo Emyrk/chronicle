@@ -10,6 +10,7 @@ import type { ReusableDamage } from "@/api/protodecode/decode";
 import type { PanelFilter } from "./processors/filters";
 import type { GroupingOption } from "./processors/resolveEntity";
 import type { InstanceKeybind } from "../InstanceKeybinds";
+import type { LineChartRowSpec } from "./lineChartLink";
 export type { GroupingOption };
 
 /**
@@ -165,6 +166,9 @@ export interface PanelDefinition<TResult, TEvent extends ProcessorEvent = Proces
 
   /** Fixed filters that are always active and cannot be edited by the user. */
   fixedFilters?: PanelFilter[];
+
+  /** Rows are units that can be added to the layout's line chart (Alt+click menu). */
+  lineChartRow?: LineChartRowSpec;
 
   /** Default filters pre-populated in the user filter list. Editable and removable.
    *  Reset restores these instead of clearing to empty. */

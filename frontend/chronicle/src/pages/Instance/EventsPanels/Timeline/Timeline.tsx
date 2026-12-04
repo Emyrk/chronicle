@@ -197,6 +197,16 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     hydrated.current = true;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- intentionally runs once
 
+  // Re-read the series when the stored option changes from outside this panel
+  // (e.g. "Add to line chart" from a meter row's Alt+click menu).
+  useEffect(() => {
+    if (!setPanelContext) return;
+    const restored = hydrateFromPanelOption(panelOption);
+    if (!restored) return;
+    if (JSON.stringify(restored.timelineSeries) === JSON.stringify(pc?.timelineSeries)) return;
+    setPanelContext({ ...(pc ?? {}), ...restored });
+  }, [panelOption]); // eslint-disable-line react-hooks/exhaustive-deps -- only external option changes
+
   // Sync hiddenSeries when panelContext is hydrated externally (e.g. by parent hydrateContext
   // or preset switch). Track the serialised series config so we re-apply when it changes.
   const lastSyncedSeriesRef = useRef<string | null>(null);
