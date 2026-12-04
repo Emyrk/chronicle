@@ -216,7 +216,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <Route path="/debug/assistant" element={<AssistantDebugPage />} />
       <Route element={<Layout />}>
         <Route path="/" element={<HomeRoute landing={homeLanding} />} />
-        <Route path="/tools" element={<CommunityWorkshopRoute fallback={<CatchAllRoute />} />} />
+        <Route path="/community-workshop" element={<CommunityWorkshopRoute fallback={<CatchAllRoute />} />} />
         <Route path="/start2" element={<Start2Route />} />
         <Route path="/recent" element={<RecentRaids />} />
         <Route path="/search" element={<InstanceSearchPage />} />

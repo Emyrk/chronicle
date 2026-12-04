@@ -46,23 +46,23 @@ describe("Community Workshop", () => {
   it.each([undefined, [], ["turtle"], ["epoch"], ["wow-wrath"]])("hides the direct route and every navigation entry for %j", (flavors) => {
     config.data = flavors ? { dataset_flavor: flavors } : undefined
     expect(renderRoute()).toBe("<p>Unavailable</p>")
-    expect(allNavLinks(navGroups(flavors)).some((link) => link.href === "/tools")).toBe(false)
+    expect(allNavLinks(navGroups(flavors)).some((link) => link.href === "/community-workshop")).toBe(false)
   })
 
   it("renders no workshop while the runtime configuration is pending", () => {
     config.isPending = true
     expect(renderRoute()).toBe("")
-    expect(allNavLinks(navGroups()).some((link) => link.href === "/tools")).toBe(false)
+    expect(allNavLinks(navGroups()).some((link) => link.href === "/community-workshop")).toBe(false)
   })
 
   it("lists the workshop under Discover for runtime Forever, including search links", () => {
     const groups = navGroups(["vanilla", "wow-forever"])
     expect(groups.find((group) => group.id === "discover")?.links).toEqual(expect.arrayContaining([
-      expect.objectContaining({ title: "Community Workshop", href: "/tools" }),
+      expect.objectContaining({ title: "Community Workshop", href: "/community-workshop" }),
     ]))
     expect(groups[0].links.at(-1)).toMatchObject({
-      href: "/tools", description: "Useful projects made by the Chronicle community.",
+      href: "/community-workshop", description: "Useful projects made by the Chronicle community.",
     })
-    expect(allNavLinks(groups).filter((link) => link.href === "/tools")).toHaveLength(1)
+    expect(allNavLinks(groups).filter((link) => link.href === "/community-workshop")).toHaveLength(1)
   })
 })
