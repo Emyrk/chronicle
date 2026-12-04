@@ -50,6 +50,7 @@ export function estimateEncounterFloor(
   players: ReadonlySet<string>,
   support: FloorSupportIndex | undefined,
   previousFloor: number | null,
+  coordinateSpace: "world" | "ui-map-normalized" = "world",
 ): EncounterFloorEstimate {
   const available = [...new Set(floors)].sort((a, b) => a - b);
   const counts: Record<number, number> = {};
@@ -61,13 +62,22 @@ export function estimateEncounterFloor(
     if (!players.has(unit)) continue;
     const seen = new Set<string>();
     for (const sample of samples) {
-      if (sample.synthetic || (sample.mapId !== 0 && sample.mapId !== mapID)) continue;
+      // Legacy normalized samples carry a UI map area ID, not the encounter's
+      // world map ID. Their recorded floors still belong to this encounter.
+      if (coordinateSpace === "world" && sample.mapId !== 0 && sample.mapId !== mapID) continue;
+      const recordedFloor = sample.floor !== undefined && available.includes(sample.floor) ? sample.floor : null;
+      // WoTLK sidecar measurements and cached snapshots both use the synthetic
+      // flag. Retain their recorded floors, but never treat them as fresh world
+      // geometry evidence. Historical streams cannot distinguish the two sources.
+      if (sample.synthetic && !(coordinateSpace === "ui-map-normalized" && recordedFloor !== null)) continue;
       const key = JSON.stringify([sample.timestampMs, sample.x, sample.y, sample.z, sample.floor]);
       if (seen.has(key)) continue;
       seen.add(key);
-      freshSamples++;
-      if (sample.floor !== undefined && available.includes(sample.floor)) explicit.set(sample.floor, (explicit.get(sample.floor) ?? 0) + 1);
-      const candidates = [...new Set(support?.candidates(sample.x, sample.y, sample.z) ?? [])].filter(floor => available.includes(floor));
+      if (!sample.synthetic) freshSamples++;
+      if (recordedFloor !== null) explicit.set(recordedFloor, (explicit.get(recordedFloor) ?? 0) + 1);
+      const candidates = coordinateSpace === "world"
+        ? [...new Set(support?.candidates(sample.x, sample.y, sample.z) ?? [])].filter(floor => available.includes(floor))
+        : [];
       if (candidates.length === 1) singleton.set(candidates[0], (singleton.get(candidates[0]) ?? 0) + 1);
       for (const floor of candidates) {
         counts[floor] = (counts[floor] ?? 0) + 1;

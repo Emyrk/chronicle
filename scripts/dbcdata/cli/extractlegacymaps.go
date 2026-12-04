@@ -476,7 +476,7 @@ func parseLegacyMapInstanceTile(fileName string) (directory string, floor, tileI
 		floorValue, floorOK := parseTrailingWowMapNumber(base[:underscore])
 		tileValue, tileOK := parseWowMapNumber(base[underscore+1:])
 		if floorOK && tileOK && tileValue >= 1 && tileValue <= 12 {
-			return directory, floorValue, tileValue, true
+			return directory, legacyDungeonArtworkFloor(directory, floorValue), tileValue, true
 		}
 		return "", 0, 0, false
 	}
@@ -497,7 +497,19 @@ func parseLegacyMapInstanceTile(fileName string) (directory string, floor, tileI
 	if normalizeWowMapName(stem[:len(stem)-floorDigits]) != normalizeWowMapName(directory) {
 		return "", 0, 0, false
 	}
-	return directory, floorValue, tileValue, true
+	return directory, legacyDungeonArtworkFloor(directory, floorValue), tileValue, true
+}
+
+// The 3.3.5 client subtracts one from GetCurrentMapDungeonLevel for dungeons
+// using terrain artwork (WorldMapFrame.lua, DungeonUsesTerrainMap):
+// https://github.com/tekkub/wow-ui-source/blob/3.3.5/FrameXML/WorldMapFrame.lua#L252-L263
+// Ulduar's unnumbered exterior is native floor 1; texture Ulduar1_* is native floor 2.
+// Do not infer this rule from the mere presence of unnumbered overview tiles.
+func legacyDungeonArtworkFloor(directory string, textureFloor int32) int32 {
+	if normalizeWowMapName(directory) == "ulduar" {
+		return textureFloor + 1
+	}
+	return textureFloor
 }
 
 func strconvFormatInt32(value int32) string {
@@ -552,6 +564,7 @@ func dungeonFloorBounds(bounds map[[2]int32]wowMapFloorBounds, mapID, floor int3
 
 func buildLegacyMapInstances(maps []wowdataMap, files []legacyMapFile, dungeonBounds map[[2]int32]wowMapFloorBounds) []wowMapInstance {
 	assets := make(map[string]*wowMapInstanceAsset)
+	unnumberedTiles := make(map[string]map[int32]wowMapTile)
 	for _, file := range files {
 		directory, floor, tileIndex, ok := parseLegacyMapInstanceTile(file.FileName)
 		if !ok {
@@ -563,12 +576,28 @@ func buildLegacyMapInstances(maps []wowdataMap, files []legacyMapFile, dungeonBo
 			asset = &wowMapInstanceAsset{Directory: directory, Floors: make(map[int32]map[int32]wowMapTile)}
 			assets[key] = asset
 		}
+		tile := wowMapTile{
+			Row: (tileIndex - 1) / 4, Column: (tileIndex - 1) % 4,
+			FileDataID: file.FileDataID, Path: fmt.Sprintf("original/%d.webp", file.FileDataID),
+		}
+		stem := strings.TrimSuffix(filepath.Base(normalizeLegacyMapPath(file.FileName)), ".blp")
+		if normalizeWowMapName(strings.TrimSuffix(stem, strconvFormatInt32(tileIndex))) == normalizeWowMapName(directory) {
+			if unnumberedTiles[key] == nil {
+				unnumberedTiles[key] = make(map[int32]wowMapTile)
+			}
+			unnumberedTiles[key][tileIndex] = tile
+			continue
+		}
 		if asset.Floors[floor] == nil {
 			asset.Floors[floor] = make(map[int32]wowMapTile)
 		}
-		asset.Floors[floor][tileIndex] = wowMapTile{
-			Row: (tileIndex - 1) / 4, Column: (tileIndex - 1) % 4,
-			FileDataID: file.FileDataID, Path: fmt.Sprintf("original/%d.webp", file.FileDataID),
+		asset.Floors[floor][tileIndex] = tile
+	}
+	// Unnumbered images can be a different overview, not aliases for floor 1.
+	// Use them only when there is no numbered floor 1, never to fill its gaps.
+	for key, tiles := range unnumberedTiles {
+		if assets[key].Floors[1] == nil {
+			assets[key].Floors[1] = tiles
 		}
 	}
 

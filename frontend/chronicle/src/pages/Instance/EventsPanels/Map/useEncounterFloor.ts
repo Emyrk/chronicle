@@ -38,7 +38,7 @@ export function useEncounterFloor(props: PanelRenderProps<MapResult>, map: WowMa
   // result before clearing processing, so first-frame partial data is not frozen.
   const estimate = memory.choose(anchorID, Date.parse(anchor?.start_time ?? ""), previous => estimateEncounterFloor(
     positions, map?.mapID ?? 0, floors,
-    new Set(Object.keys(instance.players ?? {})), enabled ? query.data : undefined, previous,
+    new Set(Object.keys(instance.players ?? {})), enabled ? query.data : undefined, previous, instance.positionCoordinateSpace,
   ), Boolean(map && positions) && !props.loading && !props.processing && !props.error && !pending);
   return {
     anchor,

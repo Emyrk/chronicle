@@ -54,6 +54,7 @@ import {
   medianHeight,
 } from "./dungeonMeshes";
 import { MAP_CURSOR, MAP_HOSTILE_CURSOR, MAP_UNIT_CURSOR } from "./mapCursors";
+import { isDungeonSurfaceWalkable } from "./dungeonSurfaces";
 import { FLOOR_SLICE_MS, FLOOR_TRACK_TOLERANCE_YARDS, floorTrackAt, startFloorTrackBuild, type FloorTrackBuild, type FloorTracks } from "./walkableFloors";
 import { flatArtworkUnitScale, FOCUS_RADIUS_YARDS, FULL_MAP_VIEWPORT, healthBarColor, interpolateViewport, mapPointToScene, MAX_HEALTH_BARS, MAX_PLAYER_HEALTH_BARS, PLAYER_BAR_SCALE, topDownMapDistance, type MapPoint, type MapViewport } from "./mapModel";
 import { deepBreathPathForPrimarySpell, ONYXIA_DEEP_BREATH_RADIUS_YARDS } from "./deepBreathLanes";
@@ -454,6 +455,8 @@ export interface MapSceneFocus {
 }
 
 interface DungeonMeshCave {
+  /** Decorative ceilings still block the camera, but never support units. */
+  walkable: boolean;
   mesh: THREE.Mesh;
   bvh: MeshBVH;
   /** World -> mesh-local, for floor probes. */
@@ -466,7 +469,7 @@ interface DungeonMesh {
   /** The entry's world bounds: the plan layer's world <-> scene transform. */
   bounds: WowMapFloorBounds;
   group: THREE.Group;
-  /** The walkable geometry (everything but the water planes). */
+  /** Solid geometry, including non-walkable decorations (but not water planes). */
   caves: DungeonMeshCave[];
   /** Water (and other liquid) planes: units stand on them, but they never block the camera. */
   liquids: DungeonMeshCave[];
@@ -2220,7 +2223,9 @@ export class MapScene3D {
     // The flat artwork is the floor everywhere.
     if (!mesh) return 0;
     let best: number | null = null;
-    for (const cave of mesh.caves) best = this.highestHit(cave, x, z, fromY, THREE.FrontSide, best);
+    for (const cave of mesh.caves) {
+      if (cave.walkable) best = this.highestHit(cave, x, z, fromY, THREE.FrontSide, best);
+    }
     // Liquid planes may be wound either way up.
     for (const liquid of mesh.liquids) best = this.highestHit(liquid, x, z, fromY, THREE.DoubleSide, best);
     return best;
@@ -2307,7 +2312,9 @@ export class MapScene3D {
     const mesh = this.dungeonMesh;
     if (!mesh) return [];
     const floors: number[] = [];
-    for (const cave of mesh.caves) this.collectFloors(cave, x, z, THREE.FrontSide, floors);
+    for (const cave of mesh.caves) {
+      if (cave.walkable) this.collectFloors(cave, x, z, THREE.FrontSide, floors);
+    }
     for (const liquid of mesh.liquids) this.collectFloors(liquid, x, z, THREE.DoubleSide, floors);
     return floors.sort((a, b) => b - a);
   }
@@ -5856,11 +5863,11 @@ async function parseDungeonMesh(request: DungeonMeshRequest): Promise<ParsedDung
           }
         }
         mesh.renderOrder = 1;
-        liquids.push({ mesh, bvh: new MeshBVH(mesh.geometry), inverse: mesh.matrixWorld.clone().invert() });
+        liquids.push({ walkable: true, mesh, bvh: new MeshBVH(mesh.geometry), inverse: mesh.matrixWorld.clone().invert() });
         return;
       }
       // Probes use the template's fixed transforms, which every clone shares.
-      caves.push({ mesh, bvh: new MeshBVH(mesh.geometry), inverse: mesh.matrixWorld.clone().invert() });
+      caves.push({ walkable: isDungeonSurfaceWalkable(mesh, gltf.scene), mesh, bvh: new MeshBVH(mesh.geometry), inverse: mesh.matrixWorld.clone().invert() });
     });
     if (caves.length === 0) return null;
     const radius = new THREE.Box3().setFromObject(template).getBoundingSphere(new THREE.Sphere()).radius;
