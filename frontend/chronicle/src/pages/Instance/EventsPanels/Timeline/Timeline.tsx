@@ -40,6 +40,7 @@ import { getTimelineHoverSnapshot, type TimelineHoverSnapshot } from "./timeline
 import { getSeriesConfigs, getTimelineSettings, hydrateFromPanelOption, serializeTimelineConfig } from "./timelineTypes";
 
 import { useTimeRangeContextOptional } from "../../TimeRangeContext";
+import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
 import { describeEntityFilterSides, followedSelections, resolveEntityScope, selectionBadge } from "../entityScope";
 import { EntityScopeDetails, SelectionBadge } from "../EntityScopeDetails";
 import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
@@ -315,6 +316,20 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     return data.filter((s) => !hiddenSeries.has(String(s.id)));
   }, [data, hiddenSeries]);
 
+  // Zoom to the selected time range: the x-axis spans only the selection and
+  // lines are clipped to it so the y-axis scales to the visible values.
+  const zoomRange = useMemo(() => {
+    if (!timeRange?.enabled || timeRange.startOffsetMs == null || timeRange.endOffsetMs == null) return null;
+    const lo = Math.max(0, Math.min(timeRange.startOffsetMs, timeRange.endOffsetMs) / 1000);
+    const hi = Math.min(totalSec, Math.max(timeRange.startOffsetMs, timeRange.endOffsetMs) / 1000);
+    return hi > lo ? { lo, hi } : null;
+  }, [timeRange, totalSec]);
+
+  const chartData = useMemo(() => {
+    if (!zoomRange) return visibleData;
+    return visibleData.map((s) => ({ ...s, data: clipTimelinePoints(s.data as TimelinePoint[], zoomRange.lo, zoomRange.hi) }));
+  }, [visibleData, zoomRange]);
+
   const toggleSeries = useCallback((seriesId: string) => {
     setHiddenSeries((prev) => {
       const next = new Set(prev);
@@ -450,6 +465,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
   const dragStartSec = drag?.startSec ?? 0;
   const dragCurrentSec = drag?.currentSec ?? 0;
   const dragActive = drag?.active ?? false;
+  const zoomed = zoomRange != null;
 
   const durabilityLayer = useCallback(
     ({ innerHeight, innerWidth, xScale }: LineCustomSvgLayerProps<ColoredSeries>) => {
@@ -643,8 +659,8 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       const scale = xScale as unknown as D3ScaleLinear;
       const elements: React.ReactNode[] = [];
 
-      // Saved time-range highlight
-      if (trEnabled && trStart != null && trEnd != null) {
+      // Saved time-range highlight (the zoomed view already shows only the range)
+      if (trEnabled && trStart != null && trEnd != null && !zoomed) {
         const x1 = scale(trStart / 1000);
         const x2 = scale(trEnd / 1000);
         elements.push(
@@ -681,7 +697,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
       return elements.length > 0 ? <>{elements}</> : null;
     },
-    [trEnabled, trStart, trEnd, dragActive, dragStartSec, dragCurrentSec],
+    [trEnabled, trStart, trEnd, zoomed, dragActive, dragStartSec, dragCurrentSec],
   );
 
   if (isMobile && context.selectedEncounterIds.length > 1) {
@@ -723,10 +739,13 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       onDoubleClick={handleDoubleClick}
     >
       <ResponsiveLine
-        data={visibleData}
+        data={chartData}
+        // Path morphing between different point counts (zoom in/out) leaves
+        // stale, misplaced lines, so changes render immediately.
+        animate={false}
         colors={(d) => (d as ColoredSeries).color ?? "#888"}
         margin={CHART_MARGIN}
-        xScale={{ type: "linear", min: 0, max: totalSec }}
+        xScale={{ type: "linear", min: zoomRange?.lo ?? 0, max: zoomRange?.hi ?? totalSec }}
         yScale={{ type: "linear", min: 0, stacked: false }}
         axisBottom={{
           tickSize: 5,
