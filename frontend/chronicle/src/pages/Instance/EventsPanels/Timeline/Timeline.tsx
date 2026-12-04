@@ -42,6 +42,9 @@ import { getSeriesConfigs, getTimelineSettings, hydrateFromPanelOption, serializ
 import { useTimeRangeContextOptional } from "../../TimeRangeContext";
 import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
 import { TimelineOverview, type TimelineRange } from "./TimelineOverview";
+import { TimelineLegendMenu, type LegendPlayer } from "./TimelineLegendMenu";
+import { pinnedPlayer, retargetSeries, unitWithPets } from "../lineChartLink";
+import type { TimelineSeriesConfig } from "./timelineTypes";
 import { describeEntityFilterSides, followedSelections, resolveEntityScope, selectionBadge } from "../entityScope";
 import { EntityScopeDetails, SelectionBadge } from "../EntityScopeDetails";
 import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
@@ -317,9 +320,61 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         badge: selectionBadge(filters, entityScope),
         sides: describeEntityFilterSides(filters, entityScope),
         follows: followedSelections(filters).size > 0,
+        pinnedGuid: (() => {
+          const cfg = configs.get(String(s.id));
+          return cfg ? pinnedPlayer(cfg, context.instance.players)?.guid : undefined;
+        })(),
       };
     });
-  }, [data, result.seriesMeta, hiddenSeries, pc, entityScope]);
+  }, [data, result.seriesMeta, hiddenSeries, pc, entityScope, context.instance.players]);
+
+  const legendPlayers = useMemo<LegendPlayer[]>(
+    () => Object.entries(context.instance.players ?? {})
+      .map(([guid, player]) => ({ guid, name: player.name, className: player.class }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    [context.instance.players],
+  );
+  const [legendMenuId, setLegendMenuId] = useState<string | null>(null);
+
+  // Persist a new series list (and hidden set) to panelContext + panelOption.
+  const saveSeries = useCallback((configs: TimelineSeriesConfig[], hidden: Set<string>) => {
+    const settings = getTimelineSettings(pc);
+    const newSettings = { ...settings, hiddenSeries: hidden.size > 0 ? [...hidden] : undefined };
+    setHiddenSeries(hidden);
+    setPanelContext?.({ ...(pc ?? {}), timelineSeries: configs, timelineSettings: newSettings });
+    if (setPanelOption) {
+      const tokens = (panelOption ?? "").split(",").filter((t) => t && !t.startsWith("tl:"));
+      tokens.push(`tl:${serializeTimelineConfig(configs, newSettings)}`);
+      setPanelOption(tokens.join(","));
+    }
+  }, [pc, panelOption, setPanelContext, setPanelOption]);
+
+  const removeSeries = useCallback((seriesId: string) => {
+    const configs = getSeriesConfigs(pc).filter((cfg) => cfg.id !== seriesId);
+    const hidden = new Set(hiddenSeries);
+    hidden.delete(seriesId);
+    saveSeries(configs, hidden);
+  }, [pc, hiddenSeries, saveSeries]);
+
+  const changeSeriesPlayer = useCallback((seriesId: string, guid: string) => {
+    const configs = getSeriesConfigs(pc);
+    const target = configs.find((cfg) => cfg.id === seriesId);
+    const players = context.instance.players;
+    const pin = target ? pinnedPlayer(target, players) : null;
+    const player = players?.[guid];
+    if (!target || !pin || !player) return;
+    const next = retargetSeries(
+      target,
+      pin,
+      { guid, name: player.name, className: player.class, guids: unitWithPets(guid, context.instance.units) },
+      players?.[pin.guid]?.name,
+      configs.map((cfg) => cfg.color),
+    );
+    // Switching to a player already on the chart under the same id would duplicate it.
+    if (next.id !== seriesId && configs.some((cfg) => cfg.id === next.id)) return;
+    const hidden = new Set([...hiddenSeries].map((id) => (id === seriesId ? next.id : id)));
+    saveSeries(configs.map((cfg) => (cfg.id === seriesId ? next : cfg)), hidden);
+  }, [pc, hiddenSeries, saveSeries, context.instance.players, context.instance.units]);
 
   // Filter hidden series from chart data
   const visibleData = useMemo(() => {
@@ -813,13 +868,27 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         onMouseMove={(event) => event.stopPropagation()}
       >
         {legendData.map((item) => (
-          <HintTooltip key={String(item.id)} delayDuration={120}>
+          <div key={String(item.id)} className="group flex items-center justify-end gap-0.5">
+          <TimelineLegendMenu
+            label={item.label}
+            hidden={item.hidden}
+            open={legendMenuId === String(item.id)}
+            onOpenChange={(open) => setLegendMenuId(open ? String(item.id) : null)}
+            onToggle={() => toggleSeries(String(item.id))}
+            onRemove={() => removeSeries(String(item.id))}
+            canRemove={legendData.length > 1}
+            players={item.pinnedGuid ? legendPlayers : undefined}
+            currentPlayer={item.pinnedGuid}
+            onChangePlayer={(guid) => changeSeriesPlayer(String(item.id), guid)}
+          />
+          <HintTooltip delayDuration={120}>
           <TooltipTrigger asChild>
           <button
             type="button"
             className="flex items-center gap-1.5 text-[11px] leading-4 px-1 py-px rounded hover:bg-zinc-800/60 transition-colors cursor-pointer"
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); toggleSeries(String(item.id)); }}
+            onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setLegendMenuId(String(item.id)); }}
           >
             <span
               className="inline-block h-2 w-2 rounded-full shrink-0"
@@ -846,6 +915,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             <EntityScopeDetails label={item.label} color={item.color} sides={item.sides} follows={item.follows} />
           </TooltipContent>
           </HintTooltip>
+          </div>
         ))}
       </div>
 

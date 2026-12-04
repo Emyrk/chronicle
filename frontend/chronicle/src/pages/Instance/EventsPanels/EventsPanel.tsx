@@ -8,7 +8,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
 import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2, TrendingUp, X } from "lucide-react";
 import { EntityActionScope, type EntityActionProvider } from "@/components/EntityMenu/EntityMenu";
-import { LineChartLinkContext, buildRowSeries, rowSeriesId } from "./lineChartLink";
+import { LineChartLinkContext, buildRowSeries, rowSeriesId, unitWithPets } from "./lineChartLink";
 import { toast } from "sonner";
 import {
   DropdownMenu,
@@ -932,9 +932,6 @@ function BuiltinEventsPanel({
       if (entity.kind !== "character") return [];
       const id = rowSeriesId(panelType, entity.guid);
       const onChart = lineChartLink.seriesIds.has(id);
-      const pets = Object.entries(units ?? {})
-        .filter(([, unit]) => unit.owner === entity.guid)
-        .map(([guid]) => guid);
       return [{
         id: "line-chart",
         label: onChart ? "Remove from line chart" : "Add to line chart",
@@ -945,7 +942,7 @@ function BuiltinEventsPanel({
           name: `${entity.name} ${panel.label}`,
           spec: lineChartRow,
           panelFilters: appliedFilters,
-          guids: [entity.guid, ...pets],
+          guids: unitWithPets(entity.guid, units),
           className: entity.className,
           usedColors: lineChartLink.usedColors,
         })),

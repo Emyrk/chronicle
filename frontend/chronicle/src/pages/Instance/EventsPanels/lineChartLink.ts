@@ -129,3 +129,44 @@ export function toggleLineChartSeries(panelOption: string | null | undefined, se
   tokens.push(`tl:${serializeTimelineConfig(nextSeries, nextSettings)}`);
   return tokens.join(",");
 }
+
+/** A player GUID and the GUIDs of their pets, for pinning a series side to them. */
+export function unitWithPets(guid: string, units: Record<string, { owner?: string }> | undefined): string[] {
+  const pets = Object.entries(units ?? {})
+    .filter(([, unit]) => unit.owner === guid)
+    .map(([petGuid]) => petGuid);
+  return [guid, ...pets];
+}
+
+/** The player a series is pinned to: a source/target filter listing only unit GUIDs, one of them a player. */
+export function pinnedPlayer(
+  series: TimelineSeriesConfig,
+  players: Record<string, unknown> | undefined,
+): { filterIndex: number; guid: string } | null {
+  for (let i = 0; i < series.filters.length; i++) {
+    const filter = series.filters[i];
+    if ((filter.type !== "source_type" && filter.type !== "target_type") || filter.negate) continue;
+    const values = Array.isArray(filter.value) ? filter.value : [filter.value];
+    if (values.length === 0 || !values.every((v) => v.startsWith("0x"))) continue;
+    const guid = values.find((v) => players?.[v] != null);
+    if (guid) return { filterIndex: i, guid };
+  }
+  return null;
+}
+
+/** The series pinned to another player: filter, name, color and (for row lines) id follow. */
+export function retargetSeries(
+  series: TimelineSeriesConfig,
+  pin: { filterIndex: number; guid: string },
+  next: { guid: string; name: string; className?: string; guids: readonly string[] },
+  previousName: string | undefined,
+  usedColors: readonly string[],
+): TimelineSeriesConfig {
+  const filters = series.filters.map((filter, i) => (i === pin.filterIndex ? { ...filter, value: [...next.guids] } : filter));
+  const name = previousName && series.name.includes(previousName) ? series.name.replace(previousName, next.name) : series.name;
+  const id = series.id.startsWith("row:") && series.id.endsWith(`:${pin.guid}`)
+    ? `${series.id.slice(0, -pin.guid.length)}${next.guid}`
+    : series.id;
+  const color = pickRowColor(next.className, usedColors.filter((c) => c !== series.color));
+  return { ...series, id, name, color, filters };
+}

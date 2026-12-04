@@ -57,3 +57,31 @@ describe("pickRowColor", () => {
     expect(pickRowColor("MAGE", ["#69CCF0", shade])).not.toBe(shade);
   });
 });
+
+describe("retargetSeries", () => {
+  it("moves a row line to another player: filter, name, id and class color", async () => {
+    const { pinnedPlayer, retargetSeries } = await import("./lineChartLink");
+    const series = buildRowSeries({
+      id: rowSeriesId("damage_done", "0xA"),
+      name: "Hungrig Damage Done",
+      spec: { side: "source", stream: "damage" },
+      panelFilters: [{ type: "target_type", value: "selected_enemies" }],
+      guids: ["0xA", "0xPET"],
+      className: "HUNTER",
+      usedColors: [],
+    });
+    const players = { "0xA": {}, "0xB": {} };
+    const pin = pinnedPlayer(series, players);
+    expect(pin).toEqual({ filterIndex: 1, guid: "0xA" });
+    const next = retargetSeries(series, pin!, { guid: "0xB", name: "Malal", className: "ROGUE", guids: ["0xB"] }, "Hungrig", [series.color]);
+    expect(next.id).toBe("row:damage_done:0xB");
+    expect(next.name).toBe("Malal Damage Done");
+    expect(next.color).toBe("#FFF569");
+    expect(next.filters[1].value).toEqual(["0xB"]);
+  });
+
+  it("does not pin built-in selection series", async () => {
+    const { pinnedPlayer } = await import("./lineChartLink");
+    expect(pinnedPlayer({ ...FALLBACK_SERIES_CONFIG[0] }, { "0xA": {} })).toBeNull();
+  });
+});
