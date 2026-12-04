@@ -215,6 +215,7 @@ export function MapLegend() {
         <p className="text-sm text-muted-foreground">
           In 3D, reviewed encounter references can seed inferred height for a single selected encounter.
           They never replace logged Z, and movement still follows walkable geometry, including drops.
+          Decorative ceilings marked as non-walkable remain visible and block the camera, but cannot support player tokens or walk mode.
           Whole-run and multiple-encounter views do not use these references. Missing references or a changed
           mesh revision fall back to ordinary height inference.
         </p>

@@ -172,6 +172,19 @@ A unit stands on the mesh at a probed floor height. When its position samples ca
 
 The exporter's liquid planes (`liquid_*` nodes) are plain translucent blue. Where the dungeon's liquid is not water, add `liquid` to the mesh entry: `color` is a CSS hex colour (`#rrggbb`) and `opacity` a number in (0, 1]; the frontend sets both on the liquid materials when the mesh loads. Without `liquid` the GLB's own blue shows. The merge rejects any other shape (a named or short colour, an opacity of 0 or above 1, extra fields); the frontend ignores a malformed tint and keeps the mesh.
 
+### Decorative surfaces that cannot support units
+
+A GLB node or mesh can set `extras: { "chronicleWalkable": false }` to keep a
+ceiling or dome visible and camera-solid while excluding it from height snapping,
+no-Z floor tracks, and walk-mode ground probes. The exclusion applies to its
+descendants. Unannotated geometry keeps its existing behavior. Split decorative
+triangles from real walkways before annotating; do not exclude an entire material
+that contains both. Use **node or mesh extras**, not primitive extras: Three.js can
+share geometry between primitives, so primitive annotations are not isolated.
+These annotations do not replace recorded heights or alter the selected native
+floor. Changed GLBs still require the usual real-log checks and separate asset
+publication approval.
+
 ### Where the GLB comes from
 
 Meshes are produced outside this repository by the `rendered-maps` pipeline (`render_set.py <slug> glb --glb`), which writes `<slug>-open-top.glb` (the WMO with ceilings culled, Blizzard textures embedded, glTF Y-up, centred) and `height.json` beside it. The frontend zeroes the GLB's centring node translations, so the file is used as exported.
