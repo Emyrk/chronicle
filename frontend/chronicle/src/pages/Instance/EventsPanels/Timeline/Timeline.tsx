@@ -319,13 +319,15 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         badge: selectionBadge(filters, entityScope),
         sides: describeEntityFilterSides(filters, entityScope),
         follows: followedSelections(filters).size > 0,
+        // The processor only creates a series once an event matches it.
+        empty: !result.series.has(String(s.id)),
         pinnedGuid: (() => {
           const cfg = configs.get(String(s.id));
           return cfg ? pinnedPlayer(cfg, context.instance.players)?.guid : undefined;
         })(),
       };
     });
-  }, [data, seriesMeta, hiddenSeries, pc, entityScope, context.instance.players]);
+  }, [data, seriesMeta, hiddenSeries, pc, entityScope, context.instance.players, result.series]);
 
   const legendPlayers = useMemo<LegendPlayer[]>(
     () => Object.entries(context.instance.players ?? {})
@@ -887,7 +889,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             <span
               className="truncate max-w-[140px]"
               style={{
-                color: item.hidden ? "#52525b" : "#a1a1aa",
+                color: item.hidden ? "#52525b" : item.empty ? "#f87171" : "#a1a1aa",
                 textDecoration: item.hidden ? "line-through" : "none",
               }}
             >
@@ -900,6 +902,11 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           </TooltipTrigger>
           <TooltipContent side="left" hideArrow className="max-w-72 px-2.5 py-2">
             <EntityScopeDetails label={item.label} color={item.color} sides={item.sides} follows={item.follows} />
+            {item.empty && (
+              <div className="mt-1.5 border-t border-white/10 pt-1.5 text-[11px] text-red-400">
+                No data in the selected fights
+              </div>
+            )}
           </TooltipContent>
           </HintTooltip>
           <TimelineLegendMenu
