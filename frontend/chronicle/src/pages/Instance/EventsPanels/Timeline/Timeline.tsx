@@ -223,12 +223,6 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     setHiddenSeries(new Set(settings.hiddenSeries ?? []));
   }, [pc]);
 
-  // Current series IDs from config — used to filter stale results during reprocessing
-  const activeSeriesIds = useMemo(() => {
-    const configs = getSeriesConfigs(pc);
-    return new Set(configs.map((c) => c.id));
-  }, [pc]);
-
   // Total duration in seconds — use encounter duration, not last-event time
   const totalSec = durationMs > 0 ? durationMs / 1000 : (result.binCount * result.binMs) / 1000;
   const totalBins = durationMs > 0
@@ -283,14 +277,19 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
   // Convert processor result → nivo series, applying per-series aggregation.
   // Filters out stale series that no longer exist in config (e.g., after deletion).
+  // Name/color/aggregation come from the current config, so every configured
+  // line (even one with no matching events, e.g. a player who did no damage in
+  // this fight) gets a legend entry and a flat line instead of vanishing.
+  const seriesMeta = useMemo(
+    () => new Map(getSeriesConfigs(pc).map((cfg) => [cfg.id, { name: cfg.name, color: cfg.color, aggregation: cfg.aggregation }])),
+    [pc],
+  );
+
   const data = useMemo(() => {
     const series: ColoredSeries[] = [];
 
-    for (const [seriesId, rawBins] of result.series.entries()) {
-      if (!activeSeriesIds.has(seriesId)) continue;
-
-      const meta = result.seriesMeta.get(seriesId);
-      if (!meta) continue;
+    for (const [seriesId, meta] of seriesMeta.entries()) {
+      const rawBins = result.series.get(seriesId) ?? [];
 
       // Apply aggregation (runs on raw sums, instant — no reprocessing)
       const displayBins = applyAggregation(rawBins, result.binMs, meta.aggregation);
@@ -304,13 +303,13 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     }
 
     return series;
-  }, [result, totalBins, activeSeriesIds]);
+  }, [result, totalBins, seriesMeta]);
   // Build legend from all series (before filtering hidden ones)
   const entityScope = useMemo(() => resolveEntityScope(context), [context]);
   const legendData = useMemo(() => {
     const configs = new Map(getSeriesConfigs(pc).map((cfg) => [cfg.id, cfg]));
     return data.map((s) => {
-      const label = result.seriesMeta.get(String(s.id))?.name ?? String(s.id);
+      const label = seriesMeta.get(String(s.id))?.name ?? String(s.id);
       const filters = configs.get(String(s.id))?.filters ?? [];
       return {
         id: s.id,
@@ -326,7 +325,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         })(),
       };
     });
-  }, [data, result.seriesMeta, hiddenSeries, pc, entityScope, context.instance.players]);
+  }, [data, seriesMeta, hiddenSeries, pc, entityScope, context.instance.players]);
 
   const legendPlayers = useMemo<LegendPlayer[]>(
     () => Object.entries(context.instance.players ?? {})
@@ -468,7 +467,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         return;
       }
 
-      const snapshot = getTimelineHoverSnapshot(visibleData, scale.invert(plotX), result.binMs, result.seriesMeta);
+      const snapshot = getTimelineHoverSnapshot(visibleData, scale.invert(plotX), result.binMs, seriesMeta);
       if (!snapshot) {
         setTimelineHover(null);
         return;
@@ -493,7 +492,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           : { x, plotWidth, snapshot };
       });
     },
-    [CHART_MARGIN, drag?.active, clientXToSec, result.binMs, result.seriesMeta, visibleData],
+    [CHART_MARGIN, drag?.active, clientXToSec, result.binMs, seriesMeta, visibleData],
   );
 
   const handleMouseUp = useCallback(
@@ -780,7 +779,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     );
   }
 
-  if (visibleData.length === 0 && data.length === 0) {
+  if (result.series.size === 0) {
     const durabilityNeedsSingleEncounter = durabilitySelected && context.selectedEncounterIds.length > 1;
     return (
       <div className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center">
