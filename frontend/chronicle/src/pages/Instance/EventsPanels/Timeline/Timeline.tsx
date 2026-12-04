@@ -43,6 +43,9 @@ import { useTimeRangeContextOptional } from "../../TimeRangeContext";
 import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
 import { TimelineOverview, type TimelineRange } from "./TimelineOverview";
 import { TimelineLegendMenu, type LegendPlayer } from "./TimelineLegendMenu";
+import { TimelineQuickAdd } from "./TimelineQuickAdd";
+import { copyLine } from "./timelineQuickAdd";
+import { toast } from "sonner";
 import { pinnedPlayer, retargetSeries, unitWithPets } from "../lineChartLink";
 import type { TimelineSeriesConfig } from "./timelineTypes";
 import { describeEntityFilterSides, followedSelections, resolveEntityScope, selectionBadge } from "../entityScope";
@@ -357,6 +360,17 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     hidden.delete(seriesId);
     saveSeries(configs, hidden);
   }, [pc, hiddenSeries, saveSeries]);
+
+  const addSeries = useCallback((series: TimelineSeriesConfig) => {
+    saveSeries([...getSeriesConfigs(pc), series], hiddenSeries);
+  }, [pc, hiddenSeries, saveSeries]);
+
+  const copySeries = useCallback((seriesId: string) => {
+    const target = getSeriesConfigs(pc).find((cfg) => cfg.id === seriesId);
+    if (!target) return;
+    copyLine(target);
+    toast.success(`Copied "${target.name}". Paste it from a line chart's + Add menu.`);
+  }, [pc]);
 
   const changeSeriesPlayer = useCallback((seriesId: string, guid: string) => {
     const configs = getSeriesConfigs(pc);
@@ -895,6 +909,8 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         <>
         <div className="mb-0.5 flex items-center justify-between gap-3 border-b border-white/10 pb-0.5 pl-1">
           <span className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Legend</span>
+          <div className="flex items-center gap-0.5">
+          <TimelineQuickAdd series={getSeriesConfigs(pc)} onAdd={addSeries} />
           <button
             type="button"
             title="Minimize legend"
@@ -906,6 +922,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             Hide
             <ChevronUp className="h-3 w-3" />
           </button>
+          </div>
         </div>
         {legendData.map((item) => (
           <div key={String(item.id)} className="group flex items-center justify-end gap-0.5 [&>*]:pointer-events-auto">
@@ -955,6 +972,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
             onOpenChange={(open) => setLegendMenuId(open ? String(item.id) : null)}
             onToggle={() => toggleSeries(String(item.id))}
             onRemove={() => removeSeries(String(item.id))}
+            onCopy={() => copySeries(String(item.id))}
             canRemove={legendData.length > 1}
             players={item.pinnedGuid ? legendPlayers : undefined}
             currentPlayer={item.pinnedGuid}

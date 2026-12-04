@@ -1,4 +1,4 @@
-import { Eye, EyeOff, MoreHorizontal, UserRound, X } from "lucide-react";
+import { Copy, Eye, EyeOff, MoreHorizontal, UserRound, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +23,7 @@ interface TimelineLegendMenuProps {
   onOpenChange: (open: boolean) => void;
   onToggle: () => void;
   onRemove: () => void;
+  onCopy: () => void;
   /** False for the last line (an empty chart would fall back to the default lines). */
   canRemove: boolean;
   /** Present when the line is pinned to a player; lists who it can switch to. */
@@ -35,7 +36,7 @@ function classColor(className: string | undefined): string {
   return `var(--color-class-${(className ?? "unknown").toLowerCase()})`;
 }
 
-/** The "…" menu on a line chart legend row: show/hide, change player, remove. */
+/** The "…" menu on a line chart legend row: show/hide, change player, copy, remove. */
 export function TimelineLegendMenu({
   label,
   hidden,
@@ -43,6 +44,7 @@ export function TimelineLegendMenu({
   onOpenChange,
   onToggle,
   onRemove,
+  onCopy,
   canRemove,
   players,
   currentPlayer,
@@ -84,6 +86,10 @@ export function TimelineLegendMenu({
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         )}
+        <DropdownMenuItem onSelect={onCopy}>
+          <Copy className="h-3.5 w-3.5" />
+          Copy line
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={!canRemove}
