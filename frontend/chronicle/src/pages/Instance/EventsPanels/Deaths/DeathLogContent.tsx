@@ -264,7 +264,7 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
           {loading || processing ? "Loading..." : mode === "players" ? "No deaths or resurrections recorded" : "No deaths recorded"}
         </div>
       ) : (
-        <ScrollArea className="max-h-panel">
+        <ScrollArea className="min-h-0 flex-1">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-card">
               <tr className="border-b border-border text-muted-foreground">
