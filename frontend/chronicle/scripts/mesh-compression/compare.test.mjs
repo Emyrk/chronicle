@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { compare, parseArgs } from './compare.mjs';
 
 // Fully synthetic static GLBs. Y changes live in vertices, not centered root translations.
-function fixture({ y = 0, liquid = true, images = [Buffer.from('synthetic image bytes')], reverse = false, downward = false, empty = false, external = false, rootY = 0, width = 8, triangleCount = 2, quantized = false, nested = false } = {}) {
+function fixture({ y = 0, liquid = true, images = [Buffer.from('synthetic image bytes')], reverse = false, downward = false, empty = false, external = false, rootY = 0, width = 8, triangleCount = 2, quantized = false, nested = false, copies = 1 } = {}) {
   const vertices = reverse
     ? [width,y,width, width,y,0, 0,y,0, 0,y,width]
     : [0,y,0, width,y,0, width,y,width, 0,y,width];
@@ -42,6 +42,7 @@ function fixture({ y = 0, liquid = true, images = [Buffer.from('synthetic image 
     images: imageDefs, textures: imageDefs.map((_, source) => ({ source })),
     materials: images.length ? [{ pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }] : [],
   };
+  json.meshes[0].primitives = Array.from({ length: copies }, () => structuredClone(json.meshes[0].primitives[0]));
   if (quantized) {
     json.extensionsUsed = ['KHR_mesh_quantization'];
     json.extensionsRequired = ['KHR_mesh_quantization'];
@@ -162,4 +163,12 @@ test('coverage examples include nullable lost/gained heights and cap at 20', asy
   assert.ok(capped.lostHits>20);
   assert.equal(capped.coverageOutliers.length,20);
   assert.deepEqual((await compare(fixture(),fixture())).coverageOutliers,[]);
+});
+
+test('many material primitives share probe geometry without changing sampled heights', async () => {
+  const result = await compare(fixture({ copies: 32 }), fixture({ copies: 32, reverse: true }));
+  assert.equal(result.acceptable, true);
+  assert.equal(result.hitBoth, 25);
+  assert.equal(result.maxAbsDy, 0);
+  assert.deepEqual(result.triangles, { original: 64, compressed: 64 });
 });

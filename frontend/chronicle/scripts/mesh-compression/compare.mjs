@@ -7,6 +7,7 @@ import { Box3, Float32BufferAttribute, FrontSide, Ray, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { MeshBVH } from 'three-mesh-bvh';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export function parseArgs(args) {
   let step = 2;
@@ -80,7 +81,7 @@ async function decode(bytes) {
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(metadata.data, '');
   for (const node of gltf.scene.children) node.position.set(0, 0, 0);
   gltf.scene.updateMatrixWorld(true);
-  const bounds = new Box3(), bvhs = [];
+  const bounds = new Box3(), geometries = [];
   let triangles = 0;
   gltf.scene.traverse(node => {
     if (!node.isMesh) return;
@@ -111,10 +112,17 @@ async function decode(bytes) {
     triangles += count / 3;
     geometry.computeBoundingBox();
     bounds.union(geometry.boundingBox);
-    bvhs.push(new MeshBVH(geometry));
+    for (const name of Object.keys(geometry.attributes)) if (name !== 'position') geometry.deleteAttribute(name);
+    geometry.clearGroups();
+    if (!geometry.index) geometry.setIndex(Array.from({ length: geometry.getAttribute('position').count }, (_, i) => i));
+    geometries.push(geometry);
   });
   if (!triangles || bounds.isEmpty() || ![...bounds.min, ...bounds.max].every(Number.isFinite)) throw new Error('Empty or nonfinite bounds');
-  return { ...metadata, bounds, bvhs, triangles };
+  // Materials can split one dungeon into hundreds of primitives. A single
+  // position-only BVH avoids probing every primitive separately at every grid point.
+  const merged = mergeGeometries(geometries, false);
+  if (!merged) throw new Error('Cannot merge probe geometry');
+  return { ...metadata, bounds, bvhs: [new MeshBVH(merged)], triangles };
 }
 
 export async function compare(originalBytes, compressedBytes, { step = 2 } = {}) {
