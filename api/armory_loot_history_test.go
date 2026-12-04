@@ -50,6 +50,8 @@ func TestArmoryLootHistoryPermissions(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
+			// Start the request timeout after the parallel subtest resumes, not during setup.
+			ctx := testutil.Context(t, testutil.WaitLong)
 			// An eligible viewer reaches character lookup; the character deliberately does not exist.
 			req := httptest.NewRequest(http.MethodGet, "/armory/"+uuid.NewString()+"/42/loot/history", nil)
 			req = req.WithContext(chronauth.WithClaims(ctx, &claims.Claims{Subject: tc.user}))
