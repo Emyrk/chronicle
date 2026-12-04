@@ -6629,6 +6629,26 @@ export interface SocketBonus {
     readonly name: string;
 }
 
+// From chroniclesdk/spec_inference.go
+/**
+ * SpecInferenceTrigger identifies a dataset-backed successful-cast trigger.
+ * It is not a talent build; actual talent-node ownership takes precedence.
+ */
+export interface SpecInferenceTrigger {
+    readonly class_id: number;
+    readonly class_name: string;
+    readonly spec: string;
+    readonly spell_id: number;
+    readonly talent_name: string;
+    readonly icon_texture?: string;
+}
+
+// From chroniclesdk/spec_inference.go
+export interface SpecInferenceTriggersResponse {
+    readonly dataset_id: string;
+    readonly triggers: readonly SpecInferenceTrigger[];
+}
+
 // From chroniclesdk/log.go
 /**
  * SpeedrunBoardRecord is the fastest ranked full clear of one board.
