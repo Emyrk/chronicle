@@ -14,6 +14,19 @@ import (
 // GUID represents a World of Warcraft GUID as a 64-bit unsigned integer
 type GUID uint64
 
+// StripProxyPlayerRealm removes the known synthetic Player-1 realm component
+// from legacy hexadecimal GUIDs produced by proxies or community converters.
+// Enable only for servers whose character IDs are unique within the stored realm,
+// such as Kronos and Crusader. Other prefixes and world-object namespaces stay
+// intact: hexadecimal input alone does not prove that arbitrary high bits encode
+// a realm rather than a native legacy character ID.
+func StripProxyPlayerRealm(id GUID) GUID {
+	if uint64(id)>>32 == 1 {
+		return GUID(uint32(id))
+	}
+	return id
+}
+
 func FromString(gid string) (GUID, error) {
 	if len(gid) != 18 || gid[0:2] != "0x" {
 		return 0, fmt.Errorf("invalid guid: %s", gid)

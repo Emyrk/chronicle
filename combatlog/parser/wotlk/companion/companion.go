@@ -21,7 +21,8 @@ const vehicleTrackingAddonVersion = "0.6"
 //   - ~...              — continuation of current message
 //   - Multiple [N...] can be bin-packed in a single failedType field
 type Parser struct {
-	logger *slog.Logger
+	normalizeGUID func(guid.GUID) guid.GUID
+	logger        *slog.Logger
 
 	// Framing reassembly state
 	state          assemblyState
@@ -51,6 +52,27 @@ func New(logger *slog.Logger) *Parser {
 		logger:  logger,
 		players: make(map[guid.GUID]*PlayerData),
 	}
+}
+
+// SetGUIDNormalizer configures server-specific identity compatibility. Call before
+// Feed so player accumulation and owner/group references use the same identities.
+func (p *Parser) SetGUIDNormalizer(normalize func(guid.GUID) guid.GUID) {
+	p.normalizeGUID = normalize
+}
+
+func (p *Parser) canonicalGUID(id guid.GUID) guid.GUID {
+	if p.normalizeGUID != nil {
+		return p.normalizeGUID(id)
+	}
+	return id
+}
+
+func (p *Parser) parseGUID(raw string) (guid.GUID, error) {
+	id, err := guid.FromString(raw)
+	if err != nil {
+		return 0, err
+	}
+	return p.canonicalGUID(id), nil
 }
 
 func (p *Parser) supportsVehicleTracking() bool {
