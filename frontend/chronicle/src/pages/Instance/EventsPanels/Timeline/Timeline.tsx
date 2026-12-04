@@ -7,7 +7,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link2, TrendingUp } from "lucide-react";
+import { TrendingUp } from "lucide-react";
 import { ResponsiveLine, type LineSeries, type LineCustomSvgLayerProps } from "@nivo/line";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -40,7 +40,8 @@ import { getTimelineHoverSnapshot, type TimelineHoverSnapshot } from "./timeline
 import { getSeriesConfigs, getTimelineSettings, hydrateFromPanelOption, serializeTimelineConfig } from "./timelineTypes";
 
 import { useTimeRangeContextOptional } from "../../TimeRangeContext";
-import { describeEntityFilterSides, followedSelections, otherFiltersLabel, resolveEntityScope, selectionBadge } from "../entityScope";
+import { describeEntityFilterSides, followedSelections, resolveEntityScope, selectionBadge } from "../entityScope";
+import { EntityScopeDetails, SelectionBadge } from "../EntityScopeDetails";
 import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
 
 /**
@@ -800,33 +801,12 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
               {item.label}
             </span>
             {item.badge && !item.hidden && (
-              <span className="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1 text-[10px] leading-4 text-sky-300">
-                <Link2 className="h-2.5 w-2.5" />
-                {item.badge}
-              </span>
+              <SelectionBadge text={item.badge} />
             )}
           </button>
           </TooltipTrigger>
           <TooltipContent side="left" hideArrow className="max-w-72 px-2.5 py-2">
-            <div className="flex items-center gap-1.5 font-medium text-zinc-100">
-              <span className="inline-block h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-              {item.label}
-            </div>
-            <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[11px]">
-              <dt className="text-zinc-500">From</dt>
-              <dd className="text-zinc-200">{item.sides.source}</dd>
-              <dt className="text-zinc-500">To</dt>
-              <dd className="text-zinc-200">{item.sides.target}</dd>
-            </dl>
-            {item.sides.otherFilters > 0 && (
-              <div className="mt-1 text-[11px] text-zinc-500">+{otherFiltersLabel(item.sides.otherFilters)}</div>
-            )}
-            {item.follows && (
-              <div className="mt-1.5 flex items-center gap-1 border-t border-white/10 pt-1.5 text-[10px] text-sky-300">
-                <Link2 className="h-3 w-3" />
-                Follows your player/enemy selection
-              </div>
-            )}
+            <EntityScopeDetails label={item.label} color={item.color} sides={item.sides} follows={item.follows} />
           </TooltipContent>
           </HintTooltip>
         ))}

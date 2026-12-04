@@ -98,7 +98,8 @@ import { createGuildsPanel } from "./Guilds/Guilds";
 import { createCompanionStatsPanel } from "./CompanionStats/CompanionStats";
 import { createPlayerTimelinePanel } from "./PlayerTimeline/PlayerTimeline";
 import { createPullsAndCleanupPanel } from "./PullsAndCleanup/PullsAndCleanup";
-import { resolveEntityScope } from "./entityScope";
+import { describeEntityFilterSides, resolveEntityScope, selectionBadge } from "./entityScope";
+import { EntityScopeDetails, SelectionBadge } from "./EntityScopeDetails";
 import { EntityScopeContext } from "./entityScopeContext";
 // TODO: Avoidance panel requires spell school data which isn't available yet
 // import { createAvoidancePanel } from "./Avoidance/Avoidance";
@@ -915,6 +916,10 @@ function BuiltinEventsPanel({
   const isDone = panel.selfManagesAggregation || processingTimeMs !== null;
   usePanelTiming(`panel-${panelIndex}`, isDone);
 
+  const appliedFilters = useMemo(() => [...fixedFilters, ...userFilters], [fixedFilters, userFilters]);
+  const entityScope = useMemo(() => resolveEntityScope(context), [context]);
+  const panelSelectionBadge = selectionBadge(appliedFilters, entityScope);
+
   const effectiveDurationMs = useMemo(() => {
     const filteredDurationMs = getTimeRangeDurationMs(
       [...fixedFilters, ...userFilters],
@@ -1040,6 +1045,22 @@ function BuiltinEventsPanel({
                     )}
                   </TooltipContent>
                 </HintTooltip>}
+                {panelSelectionBadge && (
+                  <HintTooltip delayDuration={120}>
+                    <TooltipTrigger asChild>
+                      <span className="cursor-default" data-testid="panel-selection-badge">
+                        <SelectionBadge text={panelSelectionBadge} />
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent side="top" hideArrow className="max-w-72 px-2.5 py-2">
+                      <EntityScopeDetails
+                        label={customTitle || panel.label}
+                        sides={describeEntityFilterSides(appliedFilters, entityScope)}
+                        follows
+                      />
+                    </TooltipContent>
+                  </HintTooltip>
+                )}
                 {!panel.disableCardFlip && filterContextMenu && (
                   <FilterContextMenu
                     position={filterContextMenu}
@@ -1168,7 +1189,6 @@ function BuiltinEventsPanel({
   );
 
   const panelPortalContainer = panelPopup?.container ?? inheritedPortalContainer;
-  const entityScope = useMemo(() => resolveEntityScope(context), [context]);
 
   return (
     <PortalContainerProvider container={panelPortalContainer}>
