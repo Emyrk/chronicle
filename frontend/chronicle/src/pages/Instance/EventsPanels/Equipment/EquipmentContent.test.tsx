@@ -8,6 +8,12 @@ vi.mock("@/components/ui/TalentTreeViewer/TalentTreeViewer", () => ({
   TalentTreeViewerLegacy: () => <div>Recorded talent tree</div>,
 }));
 
+vi.mock("@/components/ui/SpellIdTooltip", () => ({
+  SpellIdTooltip: ({ spellId, name }: { spellId: number; name: string }) => (
+    <span data-spell-tooltip={spellId}>{name}</span>
+  ),
+}));
+
 function renderTalents(overrides: Partial<PlayerSnapshot> = {}) {
   const player: PlayerSnapshot = {
     guid: "player", name: "Dubanevicz", heroClass: "PALADIN", offsetMilli: 0,
@@ -23,6 +29,7 @@ describe("Equipment talent inference", () => {
     expect(html).toContain("Holy");
     expect(html).toContain("inferred by spell cast");
     expect(html).toContain('href="/wowdb/spell/53563"');
+    expect(html).toContain('data-spell-tooltip="53563"');
     expect(html).toContain("Talent allocation is unavailable");
     expect(html).not.toContain("No talent data available for this player");
     expect(html).not.toContain("Open in talent builder");

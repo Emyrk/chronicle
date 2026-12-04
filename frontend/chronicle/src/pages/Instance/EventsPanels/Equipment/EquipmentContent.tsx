@@ -1,6 +1,7 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import { iconUrl } from "@/config/iconUrl";
 import { specializationIconUrl } from "@/config/specializationIcon";
+import { SpellIdTooltip } from "@/components/ui/SpellIdTooltip";
 import type { PanelRenderProps } from "../types";
 import type { EquipmentResult, PlayerSnapshot } from "./equipment.processor";
 import { useCachedValue } from "@/hooks/useCachedValue";
@@ -226,7 +227,9 @@ export function PlayerTalentsView({
             <p className="font-medium">{inferred.spec}</p>
             <p className="text-sm text-muted-foreground">
               inferred by spell cast
-              {inferred.spellId > 0 && <> <Link to={`/wowdb/spell/${inferred.spellId}`} className="text-primary hover:underline">#{inferred.spellId}</Link></>}
+              {inferred.spellId > 0 && <> <Link to={`/wowdb/spell/${inferred.spellId}`} className="inline-flex align-middle text-primary hover:underline">
+                <SpellIdTooltip spellId={inferred.spellId} name={`#${inferred.spellId}`} size={20} />
+              </Link></>}
             </p>
             {inferred.spec === "Unknown" && <p className="text-sm text-muted-foreground">Conflicting spell casts prevent a reliable specialization.</p>}
             <p className="text-sm text-muted-foreground">Talent allocation is unavailable.</p>
