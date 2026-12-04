@@ -57,6 +57,8 @@ export interface EntityAction {
   onSelect?: () => void;
   /** Why the action can't be used right now; shown instead of running it. */
   disabled?: string;
+  /** "danger" tints the row red, e.g. undoing something the menu added. */
+  tone?: "danger";
   /** A small tag at the end of the row, e.g. the supporter tier that unlocks it. */
   badge?: { label: string; color: string };
 }
@@ -506,7 +508,11 @@ function EntityMenuPopover({ menu, actions, onClose }: { menu: OpenMenu; actions
                 role="menuitem"
                 aria-disabled={action.disabled ? true : undefined}
                 title={action.disabled}
-                className={cn(itemClass, action.disabled && "cursor-not-allowed opacity-50 hover:bg-transparent")}
+                className={cn(
+                  itemClass,
+                  action.tone === "danger" && "border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200 focus-visible:bg-red-500/20 focus-visible:text-red-200",
+                  action.disabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
+                )}
                 onClick={() => {
                   if (action.disabled) return;
                   action.onSelect?.();

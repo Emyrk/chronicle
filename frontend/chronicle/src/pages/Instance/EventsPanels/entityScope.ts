@@ -6,7 +6,21 @@ import { SOURCE_TYPE_KEYS } from "./entityTypeSelection";
 export interface EntityScope {
   players: string[];
   enemies: string[];
+  /** Resolves a unit GUID (custom filter values) to a display name and class. */
+  lookup?: (guid: string) => { name: string; className?: string; owner?: string } | undefined;
 }
+
+/** A unit named in a filter, shown in its class color. */
+export interface UnitLabel {
+  guid: string;
+  name: string;
+  className?: string;
+  /** The filter also lists this unit's pets. */
+  withPets: boolean;
+}
+
+/** Text and units, in reading order. */
+export type SidePart = string | UnitLabel;
 
 export const EMPTY_ENTITY_SCOPE: EntityScope = { players: [], enemies: [] };
 
@@ -16,6 +30,12 @@ export function resolveEntityScope(context: Pick<PanelContext, "instance" | "ent
   return {
     players: [...context.entitySelection.playerIds].map(name),
     enemies: [...context.entitySelection.enemyIds].map(name),
+    lookup: (guid) => {
+      const player = instance.players?.[guid];
+      if (player) return { name: player.name, className: player.class };
+      const unit = instance.units?.[guid];
+      return unit ? { name: unit.name, owner: unit.owner } : undefined;
+    },
   };
 }
 
@@ -75,42 +95,85 @@ export function describeSelection(kind: FollowedSelection, scope: EntityScope): 
   return `selected ${kind} (${listNames(names)})`;
 }
 
+/** Custom filter values as units: names and classes, pets folded into their owner. */
+function customUnitParts(custom: readonly string[], scope: EntityScope): SidePart[] {
+  const listed = new Set(custom);
+  const labels: UnitLabel[] = [];
+  const unknown: string[] = [];
+  const petOwners = new Set<string>();
+  for (const value of custom) {
+    const info = value.startsWith("0x") ? scope.lookup?.(value) : undefined;
+    if (!info) {
+      unknown.push(value);
+      continue;
+    }
+    if (info.owner && listed.has(info.owner)) {
+      petOwners.add(info.owner);
+      continue;
+    }
+    labels.push({ guid: value, name: info.name, className: info.className, withPets: false });
+  }
+  for (const label of labels) label.withPets = petOwners.has(label.guid);
+  const parts: SidePart[] = [];
+  labels.slice(0, 3).forEach((label, index) => {
+    if (index > 0) parts.push(", ");
+    parts.push(label);
+  });
+  if (labels.length > 3) parts.push(` +${labels.length - 3}`);
+  if (unknown.length > 0) {
+    if (parts.length > 0) parts.push(", ");
+    parts.push(listNames(unknown, 3));
+  }
+  return parts;
+}
+
+function describeEntityValueParts(values: readonly string[], scope: EntityScope): SidePart[] {
+  const groups: SidePart[][] = [];
+  if (values.includes("selected_players")) groups.push([describeSelection("players", scope)]);
+  if (values.includes("selected_enemies")) groups.push([describeSelection("enemies", scope)]);
+  const custom = values.filter((v) => !SOURCE_TYPE_KEYS.has(v));
+  if (custom.length > 0) groups.push(customUnitParts(custom, scope));
+  const types = values.filter((v) => v in TYPE_PHRASES).map((v) => TYPE_PHRASES[v]);
+  if (types.length > 0) groups.push([types.join(", ")]);
+  if (groups.length === 0) return ["anyone"];
+  return groups.flatMap((group, index) => (index > 0 ? [" or ", ...group] : group));
+}
+
+/** Plain text for side parts (units by name, "+ pets" when their pets count too). */
+export function sideText(parts: readonly SidePart[]): string {
+  return parts.map((part) => (typeof part === "string" ? part : part.withPets ? `${part.name} + pets` : part.name)).join("");
+}
+
 /** Plain-English phrase for one entity filter's values. */
 export function describeEntityValues(values: readonly string[], scope: EntityScope): string {
-  const parts: string[] = [];
-  if (values.includes("selected_players")) parts.push(describeSelection("players", scope));
-  if (values.includes("selected_enemies")) parts.push(describeSelection("enemies", scope));
-  const custom = values.filter((v) => !SOURCE_TYPE_KEYS.has(v));
-  if (custom.length > 0) parts.push(listNames(custom, 3));
-  const types = values.filter((v) => v in TYPE_PHRASES).map((v) => TYPE_PHRASES[v]);
-  if (types.length > 0) parts.push(types.join(", "));
-  return parts.length > 0 ? parts.join(" or ") : "anyone";
+  return sideText(describeEntityValueParts(values, scope));
 }
 
 export interface EntityFilterSides {
-  source: string;
-  target: string;
+  source: SidePart[];
+  target: SidePart[];
   /** Count of non-entity filters (ability, school, …) that also apply. */
   otherFilters: number;
 }
 
 /** Who a set of filters counts on each side, in plain English. */
 export function describeEntityFilterSides(filters: readonly PanelFilter[], scope: EntityScope): EntityFilterSides {
-  const sides: Record<"source_type" | "target_type", string[]> = { source_type: [], target_type: [] };
+  const sides: Record<"source_type" | "target_type", SidePart[]> = { source_type: [], target_type: [] };
   let otherFilters = 0;
   for (const filter of filters) {
     if (filter.type !== "source_type" && filter.type !== "target_type") {
       otherFilters++;
       continue;
     }
-    const phrase = describeEntityValues(filterValues(filter), scope);
+    const phrase = describeEntityValueParts(filterValues(filter), scope);
     const side = sides[filter.type];
-    if (side.length > 0) side.push(filter.combinator === "or" ? "or" : "and");
-    side.push(filter.negate ? `not ${phrase}` : phrase);
+    if (side.length > 0) side.push(filter.combinator === "or" ? " or " : " and ");
+    if (filter.negate) side.push("not ");
+    side.push(...phrase);
   }
   return {
-    source: sides.source_type.length > 0 ? sides.source_type.join(" ") : "anyone",
-    target: sides.target_type.length > 0 ? sides.target_type.join(" ") : "anyone",
+    source: sides.source_type.length > 0 ? sides.source_type : ["anyone"],
+    target: sides.target_type.length > 0 ? sides.target_type : ["anyone"],
     otherFilters,
   };
 }
@@ -126,5 +189,5 @@ export function otherFiltersLabel(n: number): string {
 export function describeEntityFilters(subject: string, filters: readonly PanelFilter[], scope: EntityScope): string {
   const { source, target, otherFilters } = describeEntityFilterSides(filters, scope);
   const extra = otherFilters > 0 ? ` (+${otherFiltersLabel(otherFilters)})` : "";
-  return `${subject} from ${source} to ${target}${extra}`;
+  return `${subject} from ${sideText(source)} to ${sideText(target)}${extra}`;
 }

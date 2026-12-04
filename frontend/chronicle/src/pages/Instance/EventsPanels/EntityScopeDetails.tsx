@@ -1,5 +1,24 @@
 import { Link2 } from "lucide-react";
-import { otherFiltersLabel, type EntityFilterSides } from "./entityScope";
+import { otherFiltersLabel, type EntityFilterSides, type SidePart } from "./entityScope";
+
+function SideParts({ parts }: { parts: readonly SidePart[] }) {
+  return (
+    <>
+      {parts.map((part, index) =>
+        typeof part === "string" ? (
+          <span key={index}>{part}</span>
+        ) : (
+          <span key={index}>
+            <span className="font-medium" style={{ color: `var(--color-class-${(part.className ?? "unknown").toLowerCase()})` }}>
+              {part.name}
+            </span>
+            {part.withPets && <span className="text-zinc-500"> + pets</span>}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
 
 /** Tooltip body explaining who a series or panel counts, and whether it follows the selection. */
 export function EntityScopeDetails({ label, color, sides, follows }: {
@@ -16,9 +35,9 @@ export function EntityScopeDetails({ label, color, sides, follows }: {
       </div>
       <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[11px]">
         <dt className="text-zinc-500">From</dt>
-        <dd className="text-zinc-200">{sides.source}</dd>
+        <dd className="text-zinc-200"><SideParts parts={sides.source} /></dd>
         <dt className="text-zinc-500">To</dt>
-        <dd className="text-zinc-200">{sides.target}</dd>
+        <dd className="text-zinc-200"><SideParts parts={sides.target} /></dd>
       </dl>
       {sides.otherFilters > 0 && (
         <div className="mt-1 text-[11px] text-zinc-500">+{otherFiltersLabel(sides.otherFilters)}</div>

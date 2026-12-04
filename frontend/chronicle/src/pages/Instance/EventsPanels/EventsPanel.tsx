@@ -6,7 +6,7 @@ import { lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, us
 import ReactDOM from "react-dom";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
-import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2, TrendingUp } from "lucide-react";
+import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2, TrendingUp, X } from "lucide-react";
 import { EntityActionScope, type EntityActionProvider } from "@/components/EntityMenu/EntityMenu";
 import { LineChartLinkContext, buildRowSeries, rowSeriesId } from "./lineChartLink";
 import { toast } from "sonner";
@@ -938,7 +938,8 @@ function BuiltinEventsPanel({
       return [{
         id: "line-chart",
         label: onChart ? "Remove from line chart" : "Add to line chart",
-        icon: TrendingUp,
+        icon: onChart ? X : TrendingUp,
+        tone: onChart ? "danger" as const : undefined,
         onSelect: () => lineChartLink.toggle(buildRowSeries({
           id,
           name: `${entity.name} ${panel.label}`,

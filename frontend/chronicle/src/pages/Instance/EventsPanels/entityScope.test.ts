@@ -56,3 +56,19 @@ describe("describeEntityFilters", () => {
     ], none)).toBe("Damage from Wolf or not pets to anyone");
   });
 });
+
+describe("unit names in filters", () => {
+  it("names custom GUIDs and folds their pets in", () => {
+    const scope: EntityScope = {
+      players: [],
+      enemies: [],
+      lookup: (guid) => ({
+        "0xA": { name: "Ravis", className: "PALADIN" },
+        "0xP": { name: "Wolf", owner: "0xA" },
+      } as Record<string, { name: string; className?: string; owner?: string }>)[guid],
+    };
+    expect(describeEntityFilters("Damage Taken", [
+      { type: "target_type", value: ["0xA", "0xP"] },
+    ], scope)).toBe("Damage Taken from anyone to Ravis + pets");
+  });
+});
