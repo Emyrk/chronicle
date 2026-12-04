@@ -1181,12 +1181,10 @@ func RuinsOfAhnQirajHostiles() map[uint32]Identity {
 		15391: "Captain Qeez",
 		15386: "Major Yeggeth",
 		15514: "Buru Egg",
-		15473: "Kaldorei Elite",
 		15388: "Major Pakkon",
 		15521: "Hive'Zara Hatchling",
 		15555: "Hive'Zara Larva",
 		15546: "Hive'Zara Swarmer",
-		15471: "Lieutenant General Andorov",
 		15392: "Captain Tuubid",
 		15385: "Colonel Zerran",
 		15335: "Flesh Hunter",
@@ -1208,6 +1206,10 @@ func RuinsOfAhnQirajHostiles() map[uint32]Identity {
 		15340: "Moam",
 		15369: "Ayamiss the Hunter",
 	})
+
+	// Rajaxx's allies must not participate in hostile fight tracking.
+	hostile[15471] = Identity{Name: "Lieutenant General Andorov", Affiliation: types.AffiliationFriendly}
+	hostile[15473] = Identity{Name: "Kaldorei Elite", Affiliation: types.AffiliationFriendly}
 	return hostile
 }
 
