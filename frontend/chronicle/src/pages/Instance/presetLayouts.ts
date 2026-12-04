@@ -175,21 +175,43 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
   },
   {
     id: "damage",
-    label: "Damage",
+    label: "Dmg Done",
+    kind: "panels",
+    layoutItems: THREE_PANEL_GRID,
+    panelTypes: {
+      "panel-1": "timeline",
+      "panel-2": "damage_done",
+      "panel-3": "enemy_damage_taken",
+    },
+    panelOptions: {
+      "panel-1": timelineOption(["s1", "s2", "s3", "s4"]),  // only Damage Done
+    },
+    panelFilters: {
+      "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_TARGET_ENEMIES_FILTER],
+      "panel-3": [
+        DAMAGE_TIME_RANGE_FILTER,
+        { type: "source_type", value: "selected_players", applyTo: ["damage"] },
+      ],
+    },
+  },
+  {
+    id: "damage_taken",
+    label: "Dmg Taken",
     kind: "panels",
     layoutItems: FIVE_PANEL_GRID,
     panelTypes: {
       "panel-1": "timeline",
-      "panel-2": "damage_done",
+      "panel-2": "damage_taken",
       "panel-3": "enemy_damage_done",
       "panel-4": "damage_done_friendly_fire",
-      "panel-5": "enemy_damage_taken",
+      "panel-5": "deaths",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s1", "s3"]),  // hide Healing, Effective Healing
+      "panel-1": timelineOption(["s0", "s1", "s3"]),  // Damage Taken and Friendly Fire
+      "panel-2": "g:default,p:individual",
     },
     panelFilters: {
-      "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_TARGET_ENEMIES_FILTER],
+      "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_SOURCE_ENEMIES_FILTER],
       "panel-3": [
         DAMAGE_TIME_RANGE_FILTER,
         { type: "target_type", value: "selected_players", applyTo: ["damage"] },
@@ -197,10 +219,6 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-4": [
         DAMAGE_TIME_RANGE_FILTER,
         { type: "target_type", value: "selected_players", applyTo: ["damage"] },
-      ],
-      "panel-5": [
-        DAMAGE_TIME_RANGE_FILTER,
-        { type: "source_type", value: "selected_players", applyTo: ["damage"] },
       ],
     },
   },

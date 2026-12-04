@@ -60,7 +60,7 @@ describe("built-in Timeline settings", () => {
       Object.values(preset.panelTypes).includes("timeline"),
     );
 
-    expect(timelinePresets.map((preset) => preset.label)).toEqual(["Summary", "Damage", "Healing"]);
+    expect(timelinePresets.map((preset) => preset.label)).toEqual(["Summary", "Dmg Done", "Dmg Taken", "Healing"]);
     for (const preset of timelinePresets) {
       const timelinePanelId = Object.entries(preset.panelTypes).find(([, type]) => type === "timeline")?.[0];
       const settings = timelineSettings(timelinePanelId ? preset.panelOptions[timelinePanelId] : undefined);
