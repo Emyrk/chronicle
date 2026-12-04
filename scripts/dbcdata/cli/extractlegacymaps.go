@@ -476,7 +476,7 @@ func parseLegacyMapInstanceTile(fileName string) (directory string, floor, tileI
 		floorValue, floorOK := parseTrailingWowMapNumber(base[:underscore])
 		tileValue, tileOK := parseWowMapNumber(base[underscore+1:])
 		if floorOK && tileOK && tileValue >= 1 && tileValue <= 12 {
-			return directory, floorValue, tileValue, true
+			return directory, legacyDungeonArtworkFloor(directory, floorValue), tileValue, true
 		}
 		return "", 0, 0, false
 	}
@@ -497,7 +497,19 @@ func parseLegacyMapInstanceTile(fileName string) (directory string, floor, tileI
 	if normalizeWowMapName(stem[:len(stem)-floorDigits]) != normalizeWowMapName(directory) {
 		return "", 0, 0, false
 	}
-	return directory, floorValue, tileValue, true
+	return directory, legacyDungeonArtworkFloor(directory, floorValue), tileValue, true
+}
+
+// The 3.3.5 client subtracts one from GetCurrentMapDungeonLevel for dungeons
+// using terrain artwork (WorldMapFrame.lua, DungeonUsesTerrainMap):
+// https://github.com/tekkub/wow-ui-source/blob/3.3.5/FrameXML/WorldMapFrame.lua#L252-L263
+// Ulduar's unnumbered exterior is native floor 1; texture Ulduar1_* is native floor 2.
+// Do not infer this rule from the mere presence of unnumbered overview tiles.
+func legacyDungeonArtworkFloor(directory string, textureFloor int32) int32 {
+	if normalizeWowMapName(directory) == "ulduar" {
+		return textureFloor + 1
+	}
+	return textureFloor
 }
 
 func strconvFormatInt32(value int32) string {

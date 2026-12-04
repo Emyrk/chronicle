@@ -96,16 +96,16 @@ func TestBuildLegacyMapInstancesKeepsFloorTileSetsSeparate(t *testing.T) {
 			var files []legacyMapFile
 			for tile := int32(1); tile <= 12; tile++ {
 				if !tc.incomplete || tile != 12 {
-					files = append(files, legacyMapFile{FileDataID: tile, FileName: fmt.Sprintf("interface/worldmap/ulduar/ulduar1_%d.blp", tile)})
+					files = append(files, legacyMapFile{FileDataID: tile, FileName: fmt.Sprintf("interface/worldmap/naxxramas/naxxramas1_%d.blp", tile)})
 				}
-				files = append(files, legacyMapFile{FileDataID: 100 + tile, FileName: fmt.Sprintf("interface/worldmap/ulduar/ulduar%d.blp", tile)})
+				files = append(files, legacyMapFile{FileDataID: 100 + tile, FileName: fmt.Sprintf("interface/worldmap/naxxramas/naxxramas%d.blp", tile)})
 			}
 			if tc.reverse {
 				for i, j := 0, len(files)-1; i < j; i, j = i+1, j-1 {
 					files[i], files[j] = files[j], files[i]
 				}
 			}
-			instances := buildLegacyMapInstances([]wowdataMap{{ID: 603, Name: "Ulduar", Directory: "Ulduar", InstanceType: 2}}, files, nil)
+			instances := buildLegacyMapInstances([]wowdataMap{{ID: 533, Name: "Naxxramas", Directory: "Naxxramas", InstanceType: 2}}, files, nil)
 			require.Len(t, instances, 1)
 			if tc.incomplete {
 				require.Empty(t, instances[0].Floors, "incomplete numbered floors must not be patched with overview tiles")
@@ -118,6 +118,31 @@ func TestBuildLegacyMapInstancesKeepsFloorTileSetsSeparate(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestBuildLegacyUlduarArtworkUsesNativeTerrainFloors(t *testing.T) {
+	t.Parallel()
+
+	var files []legacyMapFile
+	for tile := int32(1); tile <= 12; tile++ {
+		files = append(files, legacyMapFile{FileDataID: tile, FileName: fmt.Sprintf("interface/worldmap/ulduar/ulduar%d.blp", tile)})
+		for textureFloor := int32(1); textureFloor <= 5; textureFloor++ {
+			files = append(files, legacyMapFile{FileDataID: textureFloor*100 + tile, FileName: fmt.Sprintf("interface/worldmap/ulduar/ulduar%d_%d.blp", textureFloor, tile)})
+		}
+	}
+	bounds := map[[2]int32]wowMapFloorBounds{{603, 2}: {MinX: -445, MaxX: 224, MinY: 1392, MaxY: 1839}}
+	instances := buildLegacyMapInstances([]wowdataMap{{ID: 603, Name: "Ulduar", Directory: "Ulduar", InstanceType: 2}}, files, bounds)
+	require.Len(t, instances, 1)
+	require.Len(t, instances[0].Floors, 6)
+	for index, floor := range instances[0].Floors {
+		require.Equal(t, int32(index+1), floor.Floor)
+		require.Len(t, floor.Tiles, 12)
+		for tile, asset := range floor.Tiles {
+			require.Equal(t, int32(index*100+tile+1), asset.FileDataID)
+		}
+	}
+	require.Equal(t, &wowMapFloorBounds{MinX: -445, MaxX: 224, MinY: 1392, MaxY: 1839}, instances[0].Floors[1].Bounds)
+	require.Nil(t, instances[0].Floors[5].Bounds, "The Mind's Eye must not inherit another floor's calibration")
 }
 
 func TestLegacyDungeonMapBounds(t *testing.T) {
