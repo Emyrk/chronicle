@@ -114,7 +114,7 @@ func TestCrusader253Attribution(t *testing.T) {
 					switch m := msg.(type) {
 					case *messages.Heal:
 						heals++
-						assert.Equal(t, uint64(0x0000000100000001), uint64(m.Caster))
+						assert.Equal(t, uint64(0x0000000000000001), uint64(m.Caster))
 						assert.Equal(t, int32(800), m.Amount)
 					case *messages.Zone:
 						zones++
@@ -149,8 +149,8 @@ func TestCrusader253ShieldAttribution(t *testing.T) {
 		for _, msg := range batch {
 			if m, ok := msg.(*messages.Absorbed); ok {
 				absorbed++
-				assert.Equal(t, uint64(0x0000000100000001), uint64(m.Caster))
-				assert.Equal(t, uint64(0x0000000100000002), uint64(m.Target))
+				assert.Equal(t, uint64(0x0000000000000001), uint64(m.Caster))
+				assert.Equal(t, uint64(0x0000000000000002), uint64(m.Target))
 				assert.Equal(t, int32(100), m.Amount)
 				require.NotNil(t, m.AbsorbSpell)
 				assert.Equal(t, chrondbc.SpellID(25218), m.AbsorbSpell.ID)
@@ -163,6 +163,44 @@ func TestCrusader253ShieldAttribution(t *testing.T) {
 		require.NoError(t, err)
 	}
 	assert.Equal(t, 1, absorbed, "native absorbed totals must gain shield-caster attribution")
+}
+
+// Crusader must share character identity with its 2.4.3 client without changing
+// HermesProxy or the other modern formats that use the same transport adapter.
+func TestCrusader253PlayerIdentity(t *testing.T) {
+	t.Parallel()
+	crusader, err := NewCrusader253(context.Background(), slog.Default(), strings.NewReader(""), hermesProxyTestDB{}, hermesProxyTestDB{}, nil)
+	require.NoError(t, err)
+	hermes, err := NewHermesProxy(context.Background(), slog.Default(), strings.NewReader(""), hermesProxyTestDB{}, hermesProxyTestDB{}, nil)
+	require.NoError(t, err)
+	for _, tc := range []struct {
+		raw, crusader, modern string
+	}{
+		{"Player-1-000007F5", "0x00000000000007F5", "0x00000001000007F5"},
+		{"Player-42-FFFFFFFF", "0x00000000FFFFFFFF", "0x0000002AFFFFFFFF"},
+		{"0x00000000000007F5", "0x00000000000007F5", "0x00000000000007F5"},
+		{"0000000000000000", "0x0000000000000000", "0x0000000000000000"},
+	} {
+		got, err := crusader.guids.normalize(tc.raw)
+		require.NoError(t, err)
+		assert.Equal(t, tc.crusader, got)
+		got, err = hermes.guids.normalize(tc.raw)
+		require.NoError(t, err)
+		assert.Equal(t, tc.modern, got)
+		got, err = newGUIDNormalizer().normalize(tc.raw)
+		require.NoError(t, err)
+		assert.Equal(t, tc.modern, got)
+	}
+	// Removing the server component must never silently alias two modern IDs.
+	_, err = crusader.guids.normalize("Player-2-000007F5")
+	require.ErrorContains(t, err, "conflicts")
+	for _, raw := range []string{"Creature-0-1-0-0-21221-0000539E7C", "Pet-0-1-0-0-416-0000539E7C"} {
+		want, err := hermes.guids.normalize(raw)
+		require.NoError(t, err)
+		got, err := crusader.guids.normalize(raw)
+		require.NoError(t, err)
+		assert.Equal(t, want, got, "world identities must not change")
+	}
 }
 
 func TestCrusader253Companion(t *testing.T) {
@@ -192,7 +230,7 @@ func TestCrusader253Companion(t *testing.T) {
 				assert.Equal(t, "Berennock", m.Name)
 				require.NotNil(t, m.Level)
 				assert.Equal(t, int32(70), *m.Level)
-				assert.Equal(t, uint64(0x00000001000041AF), uint64(m.Guid))
+				assert.Equal(t, uint64(0x00000000000041AF), uint64(m.Guid))
 			case *messages.UnparsedLine:
 				t.Errorf("unparsed addon event: %+v", m)
 			}

@@ -27,6 +27,20 @@ combat events; the existing 3.3.5a Companion decoder handles optional addon data
 Neither format selection nor the version header supplies the correct spell,
 creature, gear, or talent dataset. Those remain tenant/server configuration.
 
+## Cross-client player identity
+
+Crusader's modern `Player-1-000007F5` identifies the same character as the
+2.4.3 GUID `0x00000000000007F5`. Only `NewCrusader253` drops the modern server
+component from player IDs. Combat events and embedded Companion payloads share
+this normalization. World-object IDs and other modern formats are unchanged.
+Conflicting modern player IDs within one log still fail rather than silently
+aliasing two characters.
+
+The first adapter version incorrectly retained the server component, creating
+`0x00000001000007F5` as a second armory identity. Existing reports require the
+staged offline migration in `database/migrations/offline/crusader_player_guids.md`.
+A player-table rename alone cannot repair compressed event streams.
+
 ## Native versus addon data
 
 These findings describe the supplied file, not an exhaustive client protocol

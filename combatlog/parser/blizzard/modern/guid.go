@@ -26,12 +26,16 @@ type GUIDMapping struct {
 }
 
 // guidNormalizer converts Blizzard's modern string GUIDs into Chronicle's
-// legacy 64-bit GUID representation. Player GUIDs are lossless. World-object
+// legacy 64-bit GUID representation. Player GUIDs retain the server component
+// except on Crusader, where the legacy character ID is authoritative. World-object
 // GUIDs preserve the entity type and template entry, with a per-log unique
 // 24-bit identity initially derived from the complete modern GUID.
 type guidNormalizer struct {
-	rawToValue map[string]uint64
-	valueToRaw map[uint64]string
+	// Crusader's 2.5.3 client adds a realm component to the same character ID
+	// used by its 2.4.3 client. Realm identity is stored separately by Chronicle.
+	crusaderPlayerIDs bool
+	rawToValue        map[string]uint64
+	valueToRaw        map[uint64]string
 }
 
 func newGUIDNormalizer() *guidNormalizer {
@@ -90,6 +94,9 @@ func (n *guidNormalizer) normalize(raw string) (string, error) {
 			return "", fmt.Errorf("parse player id in %q: %w", raw, err)
 		}
 		value = server<<32 | id
+		if n.crusaderPlayerIDs {
+			value = id
+		}
 		if existing, occupied := n.valueToRaw[value]; occupied && existing != raw {
 			return "", fmt.Errorf("blizzard GUID %q conflicts with %q", raw, existing)
 		}
