@@ -579,9 +579,14 @@ func TestParserMessages(t *testing.T) {
 			},
 		)
 
-		testCase[*messages.SpellFail](t, wowDB,
-			"1771770885937|SPELL_FAIL|0x000000000001C80A|15237|false",
-			nil,
+		testCase(t, wowDB,
+			"1771770885937|SPELL_FAIL|0x000000000001C80A|15237|false|97",
+			&messages.SpellFail{
+				MessageBase:    messages.Base(time.UnixMilli(1771770885937)),
+				SpellData:      nil, // ignored in comparison
+				Caster:         guid.GUID(0x000000000001C80A),
+				FailedByServer: false,
+			},
 		)
 		testCase[*messages.SpellFail](t, wowDB,
 			"1771770885937|SPELL_FAIL|15237|false|35",

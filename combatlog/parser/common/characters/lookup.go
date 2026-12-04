@@ -72,6 +72,23 @@ type Characters struct {
 	// explicitEncounter is set while a combat-log supplied encounter window is
 	// active. Character inactivity timeouts are suppressed until its END record.
 	explicitEncounter bool
+
+	lastServerActivity time.Time
+}
+
+// Only a sustained absence of messages can justify extending activity from
+// local cast failures. Conservatively treat every other recorded message as
+// server progress, including non-combat observations and unknown records.
+const clientCastFailureQuietPeriod = 25 * time.Second
+
+func isServerActivity(m messages.Message) bool {
+	if m.IsSynthetic() {
+		return false
+	}
+	if failure, ok := m.(*messages.SpellFail); ok {
+		return failure.FailedByServer
+	}
+	return true
 }
 
 func NewCharacters(db *unitdb.Units, factories []CharacterFactory, id *identifier.Identifier) *Characters {
@@ -252,6 +269,11 @@ func (c *Characters) Process(m messages.Message) (bool, error) {
 	defer func() { c.activityChanged = nil }()
 	c.processNewCharacters(m)
 
+	if isServerActivity(m) && m.Date().After(c.lastServerActivity) {
+		c.lastServerActivity = m.Date()
+	}
+	serverQuiet := !c.lastServerActivity.IsZero() && m.Date().Sub(c.lastServerActivity) >= clientCastFailureQuietPeriod
+
 	boundary, isBoundary := m.(*messages.EncounterBoundary)
 	if isBoundary {
 		c.explicitEncounter = boundary.Active || boundary.PreserveActivity
@@ -269,6 +291,15 @@ func (c *Characters) Process(m messages.Message) (bool, error) {
 			}); ok {
 				ender.End(reason, m, period.EndStateReset)
 			}
+		}
+
+		// During a recording/network stall, local cast failures may continue while
+		// all other recorded messages disappear. Only extend after 25 seconds
+		// of silence; a single other message restarts that wait.
+		// Bump only existing creature activity; normal timeout processing still
+		// runs first, so a late failure cannot revive an expired period.
+		if failure, ok := m.(*messages.SpellFail); ok && !failure.FailedByServer && !failure.IsSynthetic() && serverQuiet && before && char.ID().IsCreature() {
+			failure.MarkActivityBump("client-side cast failure keepalive", char.ID())
 		}
 
 		// TODO: Dead characters that will never return should be removed from processing?
