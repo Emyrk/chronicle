@@ -3,6 +3,8 @@
 Example: PGDATABASE=crusader_migration_test PGHOST=localhost PGPORT=55439 python3 this.py
 Fixtures remain for inspection; never point this at a shared or production DB.
 """
+import gzip
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -25,7 +27,7 @@ def sql(text, success=True):
 def cleanup(attest=True, manifest=True):
     return sql(("SET chronicle.crusader_decoded_validation='verified';\n" if attest else "")
                + "CREATE TEMP TABLE crusader_expected_groups(log_group_id uuid PRIMARY KEY);\n"
-               + ("INSERT INTO crusader_expected_groups VALUES ('00000000-0000-0000-0000-000000000003');\n" if manifest else "")
+               + ("INSERT INTO crusader_expected_groups VALUES ('00000000-0000-0000-0000-000000000003'), ('00000000-0000-0000-0000-000000000005');\n" if manifest else "")
                + f"\\i {HERE / 'crusader_player_guids_cleanup.sql'}\n", success=False)
 
 
@@ -44,6 +46,24 @@ def main():
     assert sql("SELECT count(*) FROM wow_servers").stdout.strip() == "0", "EMPTY full-schema DB required"
     sql(f"\\i {HERE / 'crusader_player_guids_test.sql'}\n")
     sql(f"\\i {HERE / 'crusader_player_guids_preview.sql'}\n")
+    inventory = sql(f"\\i {HERE / 'crusader_player_guids_scope.sql'}\nSELECT id FROM crusader_groups ORDER BY id;").stdout.strip().splitlines()
+    assert inventory == ["00000000-0000-0000-0000-000000000003", "00000000-0000-0000-0000-000000000005"], inventory
+    # Validate real SQL format selection, not only decompression helpers: both
+    # groups must appear, and a stale converted stream must block verification.
+    for instance in (INSTANCE, "00000000-0000-0000-0000-000000000006"):
+        payload = gzip.compress(b"0x00000000000007F5").hex()
+        sql(f"INSERT INTO log_instance_events(instance_id,type,events) VALUES ('{instance}','damage',decode('{payload}','hex'))")
+    verifier = subprocess.run(["python3", str(HERE / "crusader_player_guids_verify.py")], text=True, capture_output=True)
+    assert verifier.returncode == 0, verifier.stderr
+    assert {r["instance_id"] for r in json.loads(verifier.stdout)["verified_streams"]} == {INSTANCE, "00000000-0000-0000-0000-000000000006"}
+    stale = gzip.compress(OLD.encode()).hex()
+    sql(f"UPDATE log_instance_events SET events=decode('{stale}','hex') WHERE instance_id='00000000-0000-0000-0000-000000000006'")
+    verifier = subprocess.run(["python3", str(HERE / "crusader_player_guids_verify.py")], text=True, capture_output=True)
+    assert verifier.returncode != 0 and "obsolete player GUID" in verifier.stderr, verifier.stderr
+    clean = gzip.compress(b"0x00000000000007F5").hex()
+    sql(f"UPDATE log_instance_events SET events=decode('{clean}','hex')")
+    refuses("log_instance_players", f"INSERT INTO log_instance_players(instance_id,unit_guid,name,level,class,race,realm_id) VALUES ('00000000-0000-0000-0000-000000000006','{OLD}','Converted',70,'WARRIOR','Human','{REALM}')",
+            "DELETE FROM log_instance_players")
     refuses("attestation required", attest=False)
     refuses("Saved group manifest", manifest=False)
     refuses("Canonical target missing", "DELETE FROM user_favorite_players WHERE character_guid='0x00000000000007F5'; UPDATE game_players SET id='0x00000000000007F6' WHERE id='0x00000000000007F5'",

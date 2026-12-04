@@ -214,11 +214,11 @@ func (p *Parser) parseVehicle(observedAt time.Time, data string, ordinal uint64)
 	if parts[2] == "" || parts[3] == "" {
 		return nil, fmt.Errorf("vehicle: vehicle and controller GUIDs are required")
 	}
-	vehicleGUID, err := guid.FromString(parts[2])
+	vehicleGUID, err := p.parseGUID(parts[2])
 	if err != nil {
 		return nil, fmt.Errorf("vehicle: invalid vehicle GUID %q: %w", parts[2], err)
 	}
-	controllerGUID, err := guid.FromString(parts[3])
+	controllerGUID, err := p.parseGUID(parts[3])
 	if err != nil {
 		return nil, fmt.Errorf("vehicle: invalid controller GUID %q: %w", parts[3], err)
 	}
@@ -262,7 +262,7 @@ func (p *Parser) parseRaidGroup(ts time.Time, data string) ([]messages.Message, 
 		if err != nil || value == 0 {
 			return nil, fmt.Errorf("raid group: invalid GUID %q at field %d", field, i+1)
 		}
-		result.Groups[i/messages.RaidGroupSize][i%messages.RaidGroupSize] = guid.GUID(value)
+		result.Groups[i/messages.RaidGroupSize][i%messages.RaidGroupSize] = p.canonicalGUID(guid.GUID(value))
 	}
 
 	p.sawRaidGroup = true

@@ -14,6 +14,16 @@ import (
 // GUID represents a World of Warcraft GUID as a 64-bit unsigned integer
 type GUID uint64
 
+// CrusaderPlayerID removes the synthetic Player-1 realm component retained by
+// community 2.5.3-to-2.4.3 converters. Call only for Crusader input; the same bits
+// may identify a different player on other servers. Other namespaces are intact.
+func CrusaderPlayerID(id GUID) GUID {
+	if uint64(id)>>32 == 1 {
+		return GUID(uint32(id))
+	}
+	return id
+}
+
 func FromString(gid string) (GUID, error) {
 	if len(gid) != 18 || gid[0:2] != "0x" {
 		return 0, fmt.Errorf("invalid guid: %s", gid)

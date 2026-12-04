@@ -4,7 +4,7 @@ import base64
 import gzip
 import unittest
 
-from crusader_player_guids_verify import verify_rows, verify_stream
+from crusader_player_guids_verify import SQL, verify_rows, verify_stream
 
 
 def encoded(data):
@@ -12,6 +12,11 @@ def encoded(data):
 
 
 class VerifyCrusaderEvents(unittest.TestCase):
+    def test_query_covers_both_formats_in_exact_server_and_realm(self):
+        self.assertIn("g.format IN ('crusader_2_5_3_cc', '2.4.3-cc-addon')", SQL)
+        self.assertIn("r.id = '679d5523-5a22-40e2-b827-61e21ed68e79'", SQL)
+        self.assertIn("r.server_id = 'f95650f7-d6cf-442c-a920-272f1d74ab6f'", SQL)
+
     def test_canonical_player_and_creature_are_unchanged(self):
         result = verify_stream(encoded(b'\x12\x120x00000000000007F5\x120xF130000001000001'))
         self.assertGreater(result['decompressed_bytes'], 0)

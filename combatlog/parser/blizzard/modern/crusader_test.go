@@ -178,6 +178,7 @@ func TestCrusader253PlayerIdentity(t *testing.T) {
 	}{
 		{"Player-1-000007F5", "0x00000000000007F5", "0x00000001000007F5"},
 		{"Player-42-FFFFFFFF", "0x00000000FFFFFFFF", "0x0000002AFFFFFFFF"},
+		{"0x00000001000007F5", "0x00000000000007F5", "0x00000001000007F5"},
 		{"0x00000000000007F5", "0x00000000000007F5", "0x00000000000007F5"},
 		{"0000000000000000", "0x0000000000000000", "0x0000000000000000"},
 	} {
@@ -205,10 +206,20 @@ func TestCrusader253PlayerIdentity(t *testing.T) {
 
 func TestCrusader253Companion(t *testing.T) {
 	t.Parallel()
+	for _, raw := range []string{"Player-1-000041AF", "0x00000001000041AF"} {
+		t.Run(raw, func(t *testing.T) {
+			t.Parallel()
+			testCrusader253Companion(t, raw)
+		})
+	}
+}
+
+func testCrusader253Companion(t *testing.T, raw string) {
+	t.Helper()
 	const header = "0.3-tbc253-test4,Crusader-Storm TBC,enUS,2.5.3,42328,c176,1796322623,120"
 	const failed = `12/3 20:35:15.948  SPELL_CAST_FAILED,Player-1-000041AF,"Berennock-",0x511,0x0,0000000000000000,nil,0x80000000,0x80000000,27215,"Immolate",0x4,`
 	input := "12/3 20:18:05.361  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,0,BUILD_VERSION,2.5.3,PROJECT_ID,5\n" +
-		failed + `"[2H:` + header + `][3PPlayer-1-000041AF;IBerennock,WARLOCK,Gnome,3,70]"` + "\n"
+		failed + `"[2H:` + header + `][3P` + raw + `;IBerennock,WARLOCK,Gnome,3,70]"` + "\n"
 	p, err := NewCrusader253(context.Background(), slog.Default(), strings.NewReader(input), hermesProxyTestDB{}, hermesProxyTestDB{}, nil)
 	require.NoError(t, err)
 	clock, err := companion.ParseHeaderClock(header)

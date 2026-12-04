@@ -3,7 +3,7 @@
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 TABLE crusader_scope;
 TABLE crusader_map;
--- Only the target format is eligible; legacy Crusader logs remain untouched.
+-- Both native 2.5.3 and converted 2.4.3 Crusader groups are eligible.
 SELECT format, count(*) AS groups FROM crusader_groups GROUP BY format;
 SELECT count(*) AS players_to_retire FROM crusader_map;
 SELECT g.id AS log_group_id, g.format, f.id AS file_id, f.hash, f.size_bytes,
@@ -31,7 +31,7 @@ SELECT m.old_id, m.new_id,
 FROM crusader_map m ORDER BY m.old_id;
 -- One deliberately small API request per group. Review before sending; never auto-apply.
 SELECT g.id AS log_group_id, jsonb_build_object('log_ids', jsonb_build_array(g.id)) AS request_body
-FROM crusader_groups g WHERE g.format = 'crusader_2_5_3_cc' ORDER BY g.id;
+FROM crusader_groups g WHERE g.format IN ('crusader_2_5_3_cc', '2.4.3-cc-addon') ORDER BY g.id;
 -- Footprint estimates are not a runtime/WAL estimate; the scans can be expensive.
 SELECT c.relname, c.reltuples::bigint AS estimated_rows,
        pg_table_size(c.oid) AS table_bytes, pg_indexes_size(c.oid) AS index_bytes,

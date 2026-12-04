@@ -71,6 +71,13 @@ func (n *guidNormalizer) normalize(raw string) (string, error) {
 		return "0x0000000000000000", nil
 	}
 	if strings.HasPrefix(raw, "0x") {
+		if n.crusaderPlayerIDs {
+			id, err := guid.FromString(raw)
+			if err != nil {
+				return "", err
+			}
+			return guid.CrusaderPlayerID(id).String(), nil
+		}
 		return raw, nil
 	}
 

@@ -36,6 +36,16 @@ this normalization. World-object IDs and other modern formats are unchanged.
 Conflicting modern player IDs within one log still fail rather than silently
 aliasing two characters.
 
+Community 2.5.3-to-2.4.3 converters also retained the hexadecimal player ID
+`0x00000001000007F5` in otherwise legacy-shaped logs. The 2.4.3 parser removes
+that prefix only when the resolved server flavor includes `crusader-storm`.
+The Crusader 2.5.3 adapter accepts that hexadecimal representation too. Typed
+GUID normalization runs before attribution and Companion player accumulation,
+including fragmented payloads, pet ownership, vehicle controllers, and raid
+rosters. Native legacy player IDs, non-player GUIDs, and other servers are intact.
+Both `crusader_2_5_3_cc` and `2.4.3-cc-addon` reports in the scoped Crusader realm
+are included in the offline repair and event verification.
+
 The first adapter version incorrectly retained the server component, creating
 `0x00000001000007F5` as a second armory identity. Existing reports require the
 staged offline migration in `database/migrations/offline/crusader_player_guids.md`.

@@ -9,7 +9,7 @@ INSERT INTO wow_log_groups(id,owner,format) VALUES
 INSERT INTO parsed_log_group(id) VALUES ('00000000-0000-0000-0000-000000000003');
 INSERT INTO log_instances(id,realm_id,log_group_id,name) VALUES
 ('00000000-0000-0000-0000-000000000004','679d5523-5a22-40e2-b827-61e21ed68e79','00000000-0000-0000-0000-000000000003','test');
--- A valid legacy-format log in the same realm must not be enqueued/rejected.
+-- Converted 2.5.3-to-2.4.3 uploads share the identity bug and must be reparsed.
 INSERT INTO wow_log_groups(id,owner,format)
 SELECT '00000000-0000-0000-0000-000000000005',owner,
   '2.4.3-cc-addon'::log_format FROM wow_log_groups LIMIT 1;

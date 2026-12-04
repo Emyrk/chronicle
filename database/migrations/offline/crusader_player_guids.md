@@ -2,7 +2,10 @@
 
 **Not a startup migration. No production writes are authorized by these files.**
 Target only server `f95650f7-d6cf-442c-a920-272f1d74ab6f`, realm
-`679d5523-5a22-40e2-b827-61e21ed68e79`, format `crusader_2_5_3_cc`.
+`679d5523-5a22-40e2-b827-61e21ed68e79`, formats `crusader_2_5_3_cc` and `2.4.3-cc-addon`.
+The latter includes converted 2.5.3 uploads with prefixed hexadecimal player IDs;
+both formats in this exact server/realm require the corrected parser and reparse.
+Other servers/realms are outside this repair.
 Example: `0x00000001000007F5` → `0x00000000000007F5`.
 Original raw log files must remain unchanged. SQL renames alone are incomplete:
 `log_instance_events.events` contains gzip-compressed protobuf, including GUIDs.
@@ -40,7 +43,7 @@ SELECT DISTINCT groups.log_group_id FROM (
  UNION SELECT m.log_group_id FROM server_upload_meta m
  WHERE m.realm_id='679d5523-5a22-40e2-b827-61e21ed68e79'
 ) groups JOIN wow_log_groups g ON g.id=groups.log_group_id
-WHERE g.format::text='crusader_2_5_3_cc' ORDER BY groups.log_group_id;
+WHERE g.format::text IN ('crusader_2_5_3_cc', '2.4.3-cc-addon') ORDER BY groups.log_group_id;
 ```
 
 Use `psql -X -At` to export the query. Verify server/realm relation with preview
@@ -49,7 +52,10 @@ first. This manifest must not be regenerated after reparsing to hide missing gro
 ## 2. Deploy parser correction, reparse original files
 
 Deploy the Crusader-only parser fix before enqueuing work; stop old-version
-workers. Pause new uploads/scouting/external-link mutations for this tenant;
+workers. Confirm the resolved flavor includes `crusader-storm` for 2.4.3 reparses;
+that server tag gates hexadecimal ID normalization, so do not reparse hybrids
+with a generic TBC flavor alone. Tenant additional flavors are merged during
+normal worker resolution. Pause new uploads/scouting/external-link mutations for this tenant;
 allow corrected parser and projection workers to run until drained. Submit only
 the reviewed preview manifest through authenticated, authorized admin API:
 
@@ -161,5 +167,8 @@ Load `database/dump.sql` into a fresh empty disposable database whose name ends
 in `_test`, then run `crusader_player_guids_test.py` with standard libpq environment
 variables. It loads `crusader_player_guids_test.sql` fixtures and exercises preview,
 refusal/rollback cases and final identity retirement against the full schema.
-The fixture intentionally includes an unaffected `2.4.3-cc-addon` log in the realm.
+The fixtures include both native `crusader_2_5_3_cc` and converted
+`2.4.3-cc-addon` logs in the realm. Both belong in the saved manifest and verifier;
+converted hexadecimal GUIDs are canonicalized during reparse, while original raw
+files remain unchanged. Tests also preserve another server’s prefixed identity.
 Never run the test against production/shared data.

@@ -15,7 +15,7 @@ END $$;
 CREATE TEMP VIEW crusader_groups AS
 SELECT DISTINCT g.id, g.format::text AS format
 FROM public.wow_log_groups g
-WHERE g.format::text = 'crusader_2_5_3_cc' AND g.id IN (
+WHERE g.format::text IN ('crusader_2_5_3_cc', '2.4.3-cc-addon') AND g.id IN (
   SELECT i.log_group_id FROM public.log_instances i JOIN crusader_scope s USING (realm_id)
   UNION
   SELECT m.log_group_id FROM public.server_upload_meta m JOIN crusader_scope s USING (realm_id)

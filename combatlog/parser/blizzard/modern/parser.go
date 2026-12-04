@@ -128,6 +128,7 @@ func NewCrusader253(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB
 	// No input is consumed until Advance. Configure the shared normalizer before
 	// it sees either combat events or embedded Companion player/pet-owner GUIDs.
 	p.guids.crusaderPlayerIDs = true
+	p.inner.SetGUIDNormalizer(guid.CrusaderPlayerID)
 	// Crusader reports Earth Shield and Lifebloom blooms as recipient heals.
 	// Native damage supplies absorbed totals but no shield-caster attribution;
 	// infer ownership from active shields, preserving the synthetic marker.

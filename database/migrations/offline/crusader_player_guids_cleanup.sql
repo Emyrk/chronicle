@@ -21,16 +21,6 @@ LOCK TABLE public.game_players, public.user_character_links,
 DO $$
 DECLARE t record; predicate text; bad boolean; col text;
 BEGIN
-  -- Legitimate older-format logs are not reparsed. Bad IDs there need explicit
-  -- investigation rather than silently widening this Crusader 2.5.3 repair.
-  IF EXISTS (SELECT 1 FROM public.log_instances i JOIN crusader_scope s USING(realm_id)
-    JOIN public.wow_log_groups g ON g.id=i.log_group_id
-    WHERE g.format::text IS DISTINCT FROM 'crusader_2_5_3_cc'
-      AND (i.recorder_guid ~ '^0x00000001[0-9A-Fa-f]{8}$' OR EXISTS (
-        SELECT 1 FROM public.log_instance_players p WHERE p.instance_id=i.id
-          AND p.unit_guid::text ~ '^0x00000001[0-9A-Fa-f]{8}$'))) THEN
-    RAISE EXCEPTION 'Bad GUID evidence in non-target format; investigate separately';
-  END IF;
   PERFORM 1 FROM public.log_instances i JOIN crusader_scope s USING(realm_id) FOR UPDATE OF i;
   -- Saved before reparse: fail closed if a failed reparse removed all source
   -- instances and would otherwise disappear from the current scope inventory.

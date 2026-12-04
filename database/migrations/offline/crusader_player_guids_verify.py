@@ -35,7 +35,7 @@ COPY (
   LEFT JOIN log_instance_events e ON e.instance_id = i.id
   WHERE r.id = '679d5523-5a22-40e2-b827-61e21ed68e79'
     AND r.server_id = 'f95650f7-d6cf-442c-a920-272f1d74ab6f'
-    AND g.format = 'crusader_2_5_3_cc'
+    AND g.format IN ('crusader_2_5_3_cc', '2.4.3-cc-addon')
   ORDER BY i.id, e.type
 ) TO STDOUT WITH (FORMAT csv);
 ROLLBACK;
@@ -75,7 +75,7 @@ def verify_rows(rows):
             raise ValueError(f"{instance_id}/{event_type}: {exc}") from exc
         results.append({"instance_id": instance_id, "type": event_type, **result})
     if not results:
-        raise ValueError("no Crusader 2.5.3 instances found; refusing vacuous verification")
+        raise ValueError("no scoped Crusader 2.5.3/2.4.3 instances found; refusing vacuous verification")
     return results
 
 
