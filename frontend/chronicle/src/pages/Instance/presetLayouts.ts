@@ -107,10 +107,11 @@ const TIMELINE_SERIES = {
   },
 };
 
-/** Build the full panel-1 option string for the timeline with the given hidden series. */
-function timelineOption(hiddenSeries: string[], settings: Partial<typeof TIMELINE_SERIES.settings> = {}): string {
+/** Build the full panel-1 option string for the timeline with the given hidden series. Series in `omitSeries` are left out entirely. */
+function timelineOption(hiddenSeries: string[], settings: Partial<typeof TIMELINE_SERIES.settings> = {}, omitSeries: string[] = []): string {
   const obj = {
     ...TIMELINE_SERIES,
+    series: TIMELINE_SERIES.series.filter((s) => !omitSeries.includes(s.id)),
     settings: {
       ...TIMELINE_SERIES.settings,
       ...settings,
@@ -191,7 +192,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-3": "damage_done_friendly_fire",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s1", "s2", "s3", "s4"], { background: "none" }),  // only Damage Done, no durability
+      "panel-1": timelineOption(["s4"], { background: "none" }, ["s1", "s2", "s3"]),  // Damage Done (+ hidden Friendly Fire), no durability
     },
     panelFilters: {
       "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_TARGET_ENEMIES_FILTER],
@@ -212,7 +213,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-3": "enemy_damage_done",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s0", "s1", "s3", "s4"]),  // only Damage Taken, over raid durability
+      "panel-1": timelineOption(["s3"], {}, ["s0", "s1", "s4"]),  // Damage Taken (+ hidden Effective Healing), over raid durability
       "panel-2": "g:default,p:individual",
     },
     panelFilters: {
@@ -236,7 +237,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-5": "judgement",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s0", "s2", "s4"]),  // hide Damage Done, Damage Taken, Friendly Fire
+      "panel-1": timelineOption([], {}, ["s0", "s2", "s4"]),  // Healing Taken + Effective Healing only
       "panel-2": "g:merged,p:owner",
       "panel-3": "g:merged,p:owner",
     },

@@ -31,20 +31,21 @@ describe("built-in Timeline settings", () => {
     ];
     // Healing lines are healing taken: only the target follows the selection,
     // so selecting a healer never narrows a line to their self-healing.
-    const expected = [
-      ["source_type:selected_players", "target_type:selected_enemies"],
-      ["source_type:player,pet", "target_type:selected_players"],
-      ["source_type:selected_enemies", "target_type:selected_players"],
-      ["source_type:player,pet", "target_type:selected_players"],
-      ["source_type:selected_players", "target_type:player,pet"],
-    ];
+    const expected: Record<string, string[]> = {
+      s0: ["source_type:selected_players", "target_type:selected_enemies"],
+      s1: ["source_type:player,pet", "target_type:selected_players"],
+      s2: ["source_type:selected_enemies", "target_type:selected_players"],
+      s3: ["source_type:player,pet", "target_type:selected_players"],
+      s4: ["source_type:selected_players", "target_type:player,pet"],
+    };
 
     expect(options.length).toBeGreaterThan(1);
     for (const option of options) {
       const config = deserializeTimelineConfig(extractTimelineToken(option));
-      expect(config?.series.map((series) =>
-        series.filters.map((filter) => `${filter.type}:${[filter.value].flat().join(",")}`),
-      )).toEqual(option === DEFAULT_INSTANCE_PANEL_OPTIONS["panel-1"] ? expected.slice(0, 4) : expected);
+      expect(config?.series.length).toBeGreaterThan(0);
+      for (const series of config?.series ?? []) {
+        expect(series.filters.map((filter) => `${filter.type}:${[filter.value].flat().join(",")}`)).toEqual(expected[series.id]);
+      }
     }
   });
 
