@@ -113,6 +113,32 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 // event payloads use Blizzard's v9 layout, while timestamps use the legacy
 // month/day layout and ChronicleCompanion data is relayed through cast failures.
 func NewHermesProxy(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
+	return newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg)
+}
+
+// NewCrusader253 creates a parser for Crusader Storm's 2.5.3 client. Like
+// HermesProxy, it writes yearless timestamps and a 16-field advanced block,
+// even with ADVANCED_LOG_ENABLED=0. Companion payloads are optional and use the
+// same SPELL_CAST_FAILED framing as the 3.3.5a addon.
+func NewCrusader253(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
+	p, err := newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg)
+	if err != nil {
+		return nil, err
+	}
+	// Crusader reports Earth Shield and Lifebloom blooms as recipient heals.
+	// Native damage supplies absorbed totals but no shield-caster attribution;
+	// infer ownership from active shields, preserving the synthetic marker.
+	// Native ZONE_CHANGE records make synthetic zone detection unnecessary.
+	p.inner.ConfigureSynthetics(ctx, reg, wotlksynthetic.Options{
+		CreditEarthShield: true,
+		CreditLifebloom:   true,
+		GenerateAbsorbs:   true,
+		DetectZone:        false,
+	})
+	return p, nil
+}
+
+func newLegacyV9Parser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
 	transformer := newHermesProxyTransformReader(r)
 	p, err := newParser(ctx, logger, transformer, wowDB, gear, reg)
 	if err != nil {

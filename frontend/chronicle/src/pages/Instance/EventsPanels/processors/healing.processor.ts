@@ -299,7 +299,9 @@ export function createUnifiedHealingProcessor(): PanelProcessor<UnifiedHealingRe
       const healOrRcEvent = event as HealProcessorEvent | ResourceChangeProcessorEvent;
       const casterGuid = isAbsorbed ? (event as AbsorbedProcessorEvent).caster : healOrRcEvent.caster;
       const targetGuid = isAbsorbed ? (event as AbsorbedProcessorEvent).target : healOrRcEvent.target;
-      if (!casterGuid) return;
+      // A zero caster is unknown, not a healer. Keep its prevented-damage
+      // evidence in Absorbed Damage rather than inventing a healing source.
+      if (!casterGuid || (isAbsorbed && casterGuid === "0x0000000000000000")) return;
 
       // Resolve caster via resolveEntity (handles players, pets, objects)
       const grouping = extractGroupingFromPanelOption(context.panelOption, "merged");

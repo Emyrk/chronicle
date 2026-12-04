@@ -30,6 +30,7 @@ const (
 	SidekickLogFormatV9Cleu            SidekickLogFormat = "v9-cleu"
 	SidekickLogFormatHermesproxy1142Cc SidekickLogFormat = "hermesproxy_1_14_2_cc"
 	SidekickLogFormatV22Cleu           SidekickLogFormat = "v22-cleu"
+	SidekickLogFormatCrusader253Cc     SidekickLogFormat = "crusader_2_5_3_cc"
 
 	SidekickAutoUploadDisabled   SidekickAutoUploadMode = "disabled"
 	SidekickAutoUploadOnGameExit SidekickAutoUploadMode = "on_game_exit"
@@ -52,7 +53,8 @@ func (f SidekickLogFormat) Valid() bool {
 		SidekickLogFormat243CcAddon,
 		SidekickLogFormatV9Cleu,
 		SidekickLogFormatHermesproxy1142Cc,
-		SidekickLogFormatV22Cleu:
+		SidekickLogFormatV22Cleu,
+		SidekickLogFormatCrusader253Cc:
 		return true
 	default:
 		return false
