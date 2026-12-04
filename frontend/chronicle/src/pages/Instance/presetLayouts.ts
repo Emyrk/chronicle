@@ -126,14 +126,6 @@ function timelineOption(hiddenSeries: string[], settings: Partial<typeof TIMELIN
 /** 5-panel grid: 1 full-width top + 2×2 below */
 const FIVE_PANEL_GRID = DEFAULT_INSTANCE_LAYOUT_ITEMS;
 
-/** 4-panel grid: 2×2 */
-const FOUR_PANEL_GRID: GridEditorItem[] = [
-  { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 6, h: 5, minW: 4 },
-  { id: "panel-2", title: "Panel 2", x: 6, y: 0, w: 6, h: 5, minW: 4 },
-  { id: "panel-3", title: "Panel 3", x: 0, y: 5, w: 6, h: 5, minW: 4 },
-  { id: "panel-4", title: "Panel 4", x: 6, y: 5, w: 6, h: 5, minW: 4 },
-];
-
 /** 3-panel grid: 1 full-width + 2 half-width */
 const THREE_PANEL_GRID: GridEditorItem[] = [
   { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 12, h: 5, minW: 4 },
@@ -290,21 +282,18 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "deaths",
     label: "Deaths",
     kind: "panels",
-    layoutItems: FOUR_PANEL_GRID,
+    layoutItems: [
+      { id: "panel-1", title: "Death Log", x: 0, y: 0, w: 8, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+      { id: "panel-2", title: "Deaths", x: 8, y: 0, w: 4, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+    ],
     panelTypes: {
-      "panel-1": "deaths",
-      "panel-2": "death_log",
-      "panel-3": "damage_taken",
-      "panel-4": "death_log",
+      "panel-1": "death_log",
+      "panel-2": "deaths",
     },
     panelOptions: {
-      "panel-2": "m:players",
-      "panel-3": "g:default,p:individual",
-      "panel-4": "m:enemies",
+      "panel-1": "m:players",
     },
-    panelFilters: {
-      "panel-3": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_SOURCE_ENEMIES_FILTER],
-    },
+    panelFilters: {},
   },
   {
     id: "player_timeline",
