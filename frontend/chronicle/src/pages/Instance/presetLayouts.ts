@@ -148,6 +148,13 @@ const LINE_CHART_WIDE_NARROW_GRID: GridEditorItem[] = [
   { id: "panel-3", title: "Friendly Fire", x: 8, y: 4, w: 4, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
 ];
 
+/** The wide/narrow grid plus two half-width panels underneath */
+const LINE_CHART_WIDE_NARROW_PLUS_TWO_GRID: GridEditorItem[] = [
+  ...LINE_CHART_WIDE_NARROW_GRID.map((item) => (item.id === "panel-3" ? { ...item, title: "Panel 3" } : item)),
+  { id: "panel-4", title: "Panel 4", x: 0, y: 10, w: 6, h: 5, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+  { id: "panel-5", title: "Panel 5", x: 6, y: 10, w: 6, h: 5, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+];
+
 // ── Standard damage filters ─────────────────────────────────────────────────
 
 const DAMAGE_TIME_RANGE_FILTER: PanelFilter = { type: "time_range", value: "controller", applyTo: ["damage"] };
@@ -206,7 +213,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "damage_taken",
     label: "Dmg Taken",
     kind: "panels",
-    layoutItems: FIVE_PANEL_GRID,
+    layoutItems: LINE_CHART_WIDE_NARROW_PLUS_TWO_GRID,
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_taken",
@@ -215,7 +222,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-5": "deaths",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s0", "s1", "s3"]),  // Damage Taken and Friendly Fire
+      "panel-1": timelineOption(["s0", "s1", "s3", "s4"]),  // only Damage Taken, over raid durability
       "panel-2": "g:default,p:individual",
     },
     panelFilters: {
