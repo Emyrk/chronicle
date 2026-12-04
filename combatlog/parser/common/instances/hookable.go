@@ -172,6 +172,8 @@ func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db
 func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z zone.Zone, ip InstanceParams) *Hookable {
 	p := participants.New()
 	g := armory.New(db)
+	_, talentData := parsectx.DatasetTalents(ctx)
+	g.SetTalentData(talentData)
 
 	combatantStrategy := EmitAllActive
 
@@ -950,6 +952,17 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		})
 	}
 
+	// Armory can reject cached COMBATANT_INFO talents. Serialize resolved state
+	// without mutating source messages, which another instance may also consume.
+	if raw, ok := m.(*messages.Combatant); ok {
+		if live, exists := h.units.GetPlayer(raw.Guid); exists {
+			resolved := *raw
+			resolved.Talents = live.Talents
+			resolved.InferredSpecialization = live.InferredSpecialization
+			resolved.TalentEpoch = live.TalentEpoch
+			m = &resolved
+		}
+	}
 	err = timings.Do1(h.timings, timingsProcessOngoingFightProcess, func() error {
 		return h.currentFight.Process(m)
 	})

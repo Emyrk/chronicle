@@ -7,6 +7,7 @@ interface BreakoutIdentityProps {
   className: string;
   specialization?: string;
   subSpec?: string;
+  inferredSpecialization?: boolean;
   compact?: boolean;
 }
 
@@ -16,6 +17,7 @@ export function BreakoutIdentity({
   className,
   specialization,
   subSpec,
+  inferredSpecialization,
   compact = true,
 }: BreakoutIdentityProps) {
   return (
@@ -42,7 +44,7 @@ export function BreakoutIdentity({
         )}
         data-breakout-identity-class
       >
-        {playerClassLabel(className, specialization, subSpec)}
+        {playerClassLabel(className, specialization, subSpec, inferredSpecialization)}
       </span>
     </div>
   );

@@ -22,6 +22,7 @@ export interface PlayerSnapshot {
   }[];
   gearCount: number;
   talents: { summary: number[]; trees: string[] } | null;
+  inferredSpecialization?: { spec: string; spellId: number } | null;
 }
 
 export interface EquipmentResult {
@@ -51,6 +52,8 @@ function cloneSnapshot(event: CombatantInfoProcessorEvent): PlayerSnapshot {
       gems: g.gems.map(gem => ({ ...gem })),
     })),
     gearCount: event.gearCount,
+    // Decoder objects are reused; keep evidence independent of later events.
+    inferredSpecialization: event.inferredSpecialization ? { ...event.inferredSpecialization } : null,
     talents: event.talents ? {
       summary: event.talents.summary.slice(),
       trees: event.talents.trees.slice(),
@@ -59,7 +62,7 @@ function cloneSnapshot(event: CombatantInfoProcessorEvent): PlayerSnapshot {
 }
 
 function snapshotStateKey(snapshot: PlayerSnapshot): string {
-  return JSON.stringify([snapshot.gear, snapshot.talents]);
+  return JSON.stringify([snapshot.gear, snapshot.talents, snapshot.inferredSpecialization ?? null]);
 }
 
 export const equipmentProcessor: PanelProcessor<EquipmentResult, CombatantInfoProcessorEvent> = {

@@ -1,7 +1,7 @@
 import { create, toBinary } from '@bufbuild/protobuf';
 import { AuraSchema, AuraTransition, CombatantGearGemSchema, CombatantGearSlotSchema, CombatantInfoSchema, CombatantInfoV22Schema, ConsumeSchema, DamageSchema, EventMetaSchema, EvidenceConfidence, EvidenceKind, ExtraAttackSchema, ResourceChangeSchema, ResurrectionSchema, UnitPositionSchema, UnitResourcesSchema, School, SlainSchema, SpellDataSchema } from '@/api/proto/chronicle_pb';
 import { describe, it, expect } from 'vitest';
-import { AuraDecoder, FastCombatantInfoCursor, FastConsumeCursor, FastDamageCursor, FastExtraAttackCursor, FastResourceChangeCursor, FastResurrectionCursor, FastUnitPositionCursor, FastUnitResourcesCursor, FastSlainCursor, readVarint, readVarint64, parseAllHeaders } from './decode';
+import { CombatantInfoDecoder, AuraDecoder, FastCombatantInfoCursor, FastConsumeCursor, FastDamageCursor, FastExtraAttackCursor, FastResourceChangeCursor, FastResurrectionCursor, FastUnitPositionCursor, FastUnitResourcesCursor, FastSlainCursor, readVarint, readVarint64, parseAllHeaders } from './decode';
 
 describe('readVarint', () => {
   it('reads single-byte varints', () => {
@@ -627,3 +627,16 @@ function buildPayload(
   result.set(messageData, parts.length);
   return result;
 }
+
+describe('inferred combatant specialization', () => {
+  it('decodes evidence without talents and resets it on the next event', () => {
+    const decoder = new CombatantInfoDecoder();
+    const data = toBinary(CombatantInfoSchema, create(CombatantInfoSchema, {
+      inferredSpecialization: { spec: 'Retribution', spellId: 35395 },
+    }));
+    const decoded = decoder.decode(data, 0, data.length);
+    expect(decoded.inferredSpecialization).toEqual({ spec: 'Retribution', spellId: 35395 });
+    expect(decoded.talents).toBeNull();
+    expect(decoder.decode(new Uint8Array(), 0, 0).inferredSpecialization).toBeNull();
+  });
+});

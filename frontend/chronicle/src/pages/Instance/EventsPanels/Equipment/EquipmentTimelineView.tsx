@@ -131,11 +131,13 @@ function SpecMarker({
   context: PanelContext;
 }) {
   const { data } = useTalentTrees(context.instance.datasetId);
-  const specialization = data && segment.talents ? resolvePlayerSpecialization({
+  const specialization = resolvePlayerSpecialization({
     heroClass: player.heroClass,
-    summary: segment.talents.summary,
-    trees: segment.talents.trees,
-  }, data.classes, context.instance.flavor ?? []) : null;
+    summary: segment.talents?.summary ?? [],
+    trees: segment.talents?.trees ?? [],
+    hasTalents: segment.talents !== null,
+    inferredSpecialization: segment.inferredSpecialization,
+  }, data?.classes ?? {}, context.instance.flavor ?? []);
   const label = specialization
     ? `${specialization.name}${specialization.subSpec ? ` (${specialization.subSpec})` : ""}`
     : segment.talents?.summary.join("/") ?? "Unknown spec";
@@ -159,7 +161,9 @@ function SpecMarker({
           <TooltipContent side="bottom">
             <div className="text-xs font-medium">{label}</div>
             <div className="font-mono text-[11px] text-muted-foreground">
-              {segment.talents ? `${segment.talents.summary.join("/")} talents` : "No talent data"}
+              {segment.talents ? `${segment.talents.summary.join("/")} talents` : specialization?.inferred
+                ? `inferred by spell cast #${segment.inferredSpecialization!.spellId}`
+                : "No talent data"}
             </div>
           </TooltipContent>
         </Tooltip>
@@ -171,13 +175,15 @@ function SpecMarker({
 function CurrentSpec({ player, segment, context }: { player: PlayerSnapshot; segment: EquipmentSpecSegment | null; context: PanelContext }) {
   const { data } = useTalentTrees(context.instance.datasetId);
   if (!segment) return <span className="text-xs text-muted-foreground">—</span>;
-  const specialization = data && segment.talents ? resolvePlayerSpecialization({
+  const specialization = resolvePlayerSpecialization({
     heroClass: player.heroClass,
-    summary: segment.talents.summary,
-    trees: segment.talents.trees,
-  }, data.classes, context.instance.flavor ?? []) : null;
+    summary: segment.talents?.summary ?? [],
+    trees: segment.talents?.trees ?? [],
+    hasTalents: segment.talents !== null,
+    inferredSpecialization: segment.inferredSpecialization,
+  }, data?.classes ?? {}, context.instance.flavor ?? []);
   return (
-    <span className="flex min-w-0 items-center gap-1.5 text-xs">
+    <span className="flex min-w-0 items-center gap-1.5 text-xs" title={specialization?.inferred ? `${specialization.name}, inferred by spell cast #${segment.inferredSpecialization!.spellId}` : undefined}>
       {specialization && <img src={specialization.iconUrl} alt="" className="size-4 rounded" />}
       <span className="truncate">
         {specialization?.name ?? "Unknown spec"}

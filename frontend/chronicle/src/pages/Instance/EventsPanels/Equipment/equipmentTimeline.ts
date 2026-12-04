@@ -38,6 +38,7 @@ export interface EquipmentSlotTimeline {
 
 export interface EquipmentSpecSegment {
   talents: PlayerSnapshot["talents"];
+  inferredSpecialization?: PlayerSnapshot["inferredSpecialization"];
   start: number;
   end: number;
   lastSeen: number;
@@ -129,7 +130,7 @@ export function buildEquipmentTimeline(snapshots: readonly PlayerSnapshot[]): Eq
   let activeSpec: EquipmentSpecSegment | null = null;
   let activeSpecKey = "";
   for (const snapshot of normalized) {
-    const key = talentsKey(snapshot.talents);
+    const key = JSON.stringify([talentsKey(snapshot.talents), snapshot.inferredSpecialization ?? null]);
     const observedUntil = snapshot.endOffsetMilli ?? snapshot.offsetMilli;
     if (activeSpec && key === activeSpecKey) {
       activeSpec.end = observedUntil;
@@ -139,6 +140,7 @@ export function buildEquipmentTimeline(snapshots: readonly PlayerSnapshot[]): Eq
     if (activeSpec) activeSpec.end = snapshot.offsetMilli;
     activeSpec = {
       talents: snapshot.talents,
+      inferredSpecialization: snapshot.inferredSpecialization,
       start: snapshot.offsetMilli,
       end: observedUntil,
       lastSeen: observedUntil,

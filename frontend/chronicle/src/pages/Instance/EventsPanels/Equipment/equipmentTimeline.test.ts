@@ -70,6 +70,25 @@ describe("buildEquipmentTimeline", () => {
     expect(timeline?.slots.find((slot) => slot.slot === 0)?.segments).toHaveLength(2);
   });
 
+  it("preserves inferred specs, evidence changes, and clearing as separate segments", () => {
+    const timeline = buildEquipmentTimeline([
+      { ...snapshot(0, { talents: null }), inferredSpecialization: { spec: "Holy", spellId: 53563 } },
+      { ...snapshot(1000, { talents: null }), inferredSpecialization: { spec: "Holy", spellId: 53563 } },
+      { ...snapshot(2000, { talents: null }), inferredSpecialization: { spec: "Holy", spellId: 53564 } },
+      { ...snapshot(3000, { talents: null }), inferredSpecialization: { spec: "Unknown", spellId: 35395 } },
+      snapshot(4000, { talents: null }),
+      snapshot(5000),
+    ]);
+    expect(timeline?.specs.map(segment => segment.inferredSpecialization ?? null)).toEqual([
+      { spec: "Holy", spellId: 53563 },
+      { spec: "Holy", spellId: 53564 },
+      { spec: "Unknown", spellId: 35395 },
+      null,
+      null,
+    ]);
+    expect(timeline?.specs[0]).toMatchObject({ start: 0, end: 2000, lastSeen: 1000 });
+  });
+
   it("returns a single full-state timeline for one snapshot", () => {
     const only = snapshot(5_000);
     only.endOffsetMilli = 15_000;

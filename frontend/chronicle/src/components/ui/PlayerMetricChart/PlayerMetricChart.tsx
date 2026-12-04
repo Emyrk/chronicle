@@ -139,6 +139,7 @@ export function PlayerMetricChart({
       return {
         ...player,
         specialization: specialization.name,
+        inferredSpecialization: specialization.inferred,
         subSpec: specialization.subSpec,
         specializationIconUrl: specialization.iconUrl,
       };
@@ -337,6 +338,7 @@ function DraggablePinnedTooltip({ player, initialPosition, positionOverride, onC
               name={player.playerName}
               className={player.className}
               specialization={player.specialization}
+              inferredSpecialization={player.inferredSpecialization}
               subSpec={subSpec}
             />
             {panelTitle && (
@@ -390,6 +392,7 @@ function DraggablePinnedTooltip({ player, initialPosition, positionOverride, onC
           name={player.playerName}
           className={player.className}
           specialization={player.specialization}
+          inferredSpecialization={player.inferredSpecialization}
           subSpec={subSpec}
         />
         {panelTitle && (
@@ -724,6 +727,7 @@ export function PlayerMetricRow({
         {!dense && <img
           src={player.specializationIconUrl ?? `${classIconBasePath}/class_${player.className.toLowerCase()}.png`}
           alt={player.specialization || player.className}
+          title={playerClassLabel(player.className, player.specialization, player.subSpec, player.inferredSpecialization)}
           data-player-icon={player.specializationIconUrl ? "specialization" : "class"}
           style={{
             width: '24px',
@@ -861,7 +865,7 @@ export function PlayerMetricRow({
               />
               <span className="font-medium">{player.playerName}</span>
               <span className="text-muted-foreground text-xs ml-auto">
-                {playerClassLabel(player.className, player.specialization, player.subSpec ?? parsePill?.subSpec)}
+                {playerClassLabel(player.className, player.specialization, player.inferredSpecialization ? undefined : (player.subSpec ?? parsePill?.subSpec), player.inferredSpecialization)}
               </span>
             </div>
           </div>
@@ -879,7 +883,7 @@ export function PlayerMetricRow({
         onClose={handleClose}
         panelTitle={panelTitle}
         breakout={breakout}
-        subSpec={player.subSpec ?? parsePill?.subSpec}
+        subSpec={player.inferredSpecialization ? undefined : (player.subSpec ?? parsePill?.subSpec)}
       />
     )}
   </>

@@ -9,6 +9,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/castv2"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/combatlog/parser/vanilla/creatures"
 	"github.com/Emyrk/chronicle/database"
@@ -148,4 +149,63 @@ func TestCombatantInfoEmitter_NoDataInArmory(t *testing.T) {
 
 func intPtr(i int) *int {
 	return &i
+}
+
+func TestCombatantInfoEmitter_TalentCorrections(t *testing.T) {
+	t.Parallel()
+	id := mustGUID(t, "0x0000000000000001")
+	units := unitdb.New(nil)
+	original := combatant.Combatant{Guid: id, Name: "Paladin", Talents: &combatant.Talents{Summary: [3]uint8{0, 0, 51}}}
+	units.UpdatePlayer(original)
+	tracker := armory.New(units)
+	tracker.Players[id] = original
+	var emitted []*messages.Combatant
+	ce := &CombatantInfoEmitter{armory: tracker, units: units, strategy: EmitAllPlayers, emit: func(m *messages.Combatant) { emitted = append(emitted, m) }}
+	msg := &messages.SpellGo{Caster: id}
+	ce.FightStarted(uuid.Nil, msg)
+	require.Len(t, emitted, 1)
+	inferred := original
+	inferred.Talents = nil
+	inferred.InferredSpecialization = &combatant.InferredSpecialization{Spec: "Holy", SpellID: 53563}
+	inferred.TalentEpoch = 1
+	units.Players[id] = inferred
+	require.NoError(t, ce.ProcessMessage(true, uuid.Nil, msg))
+	require.Len(t, emitted, 2)
+	require.Nil(t, emitted[1].Talents)
+	require.Equal(t, "Holy", emitted[1].InferredSpecialization.Spec)
+	require.NoError(t, ce.ProcessMessage(true, uuid.Nil, msg))
+	require.Len(t, emitted, 2)
+	// A respec is an explicit clearing correction, not a missing update.
+	inferred.InferredSpecialization = nil
+	inferred.TalentEpoch++
+	units.Players[id] = inferred
+	require.NoError(t, ce.ProcessMessage(true, uuid.Nil, msg))
+	require.Len(t, emitted, 3)
+	require.Nil(t, emitted[2].Talents)
+	require.Nil(t, emitted[2].InferredSpecialization)
+	inferred.Talents = &combatant.Talents{Summary: [3]uint8{51, 0, 0}}
+	units.Players[id] = inferred
+	require.NoError(t, ce.ProcessMessage(true, uuid.Nil, msg))
+	require.Len(t, emitted, 4)
+	require.Equal(t, inferred.Talents, emitted[3].Talents)
+	require.Equal(t, original.Talents, emitted[0].Talents)
+	require.Equal(t, "Holy", emitted[1].InferredSpecialization.Spec)
+	// An inactive interval cannot append corrections to the completed fight.
+	units.Players[id] = original
+	require.NoError(t, ce.ProcessMessage(false, uuid.Nil, msg))
+	require.Len(t, emitted, 4)
+}
+
+func TestCombatantInfoEmitter_LegacyCastCorrection(t *testing.T) {
+	t.Parallel()
+	id := mustGUID(t, "0x000000000000000A")
+	units := unitdb.New(nil)
+	units.Players[id] = combatant.Combatant{Guid: id, InferredSpecialization: &combatant.InferredSpecialization{Spec: "Holy", SpellID: 53563}, TalentEpoch: 1}
+	var emitted []*messages.Combatant
+	ce := &CombatantInfoEmitter{armory: armory.New(units), units: units, emit: func(m *messages.Combatant) { emitted = append(emitted, m) }}
+	cast, err := castv2.ParseCast("CAST: 0x000000000000000A(Paladin) casts Beacon of Light(53563).")
+	require.NoError(t, err)
+	require.NoError(t, ce.ProcessMessage(true, uuid.Nil, &messages.Cast{CastV2: cast})) //nolint:staticcheck // Deliberate support for the legacy CAST transport.
+	require.Len(t, emitted, 1)
+	require.Equal(t, "Holy", emitted[0].InferredSpecialization.Spec)
 }

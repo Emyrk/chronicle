@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 import { useSiteConfig } from "@/api/queries"
 import { ToolsBackLink } from "@/pages/Tools/ToolsBackLink"
 import { AbsorbAttributionDetails } from "./AbsorbAttributionDetails"
+import { SpecInferenceDetails } from "./SpecInferenceDetails"
 import { hasWrathFlavor } from "./classDetails"
 import { specializationIconUrl } from "@/config/specializationIcon"
 
@@ -67,7 +68,7 @@ function AttributionBars({ creditedClass }: { creditedClass: CreditedClass }) {
 }
 
 export function ClassDetailsPage() {
-  const { data: siteConfig } = useSiteConfig()
+  const { data: siteConfig, isPending: siteLoading, isError: siteError } = useSiteConfig()
   const showWrathDetails = hasWrathFlavor(siteConfig?.dataset_flavor ?? [])
   const [selectedClass, setSelectedClass] = useState<string | null>(null)
   const paladinSelected = selectedClass === "PALADIN"
@@ -89,6 +90,8 @@ export function ClassDetailsPage() {
           handling beyond the raw combat log.
         </p>
       </div>
+
+      <SpecInferenceDetails datasetId={siteConfig?.tenant?.default_dataset_id ?? undefined} siteLoading={siteLoading} siteError={siteError} />
 
       <section aria-labelledby="choose-class" className="mb-8">
         <h2 id="choose-class" className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">

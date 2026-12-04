@@ -2354,19 +2354,20 @@ func (x *Dispel) GetDispelType() DispelType {
 }
 
 type CombatantInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Meta          *EventMeta             `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
-	Guid          string                 `protobuf:"bytes,2,opt,name=guid,proto3" json:"guid,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	HeroClass     string                 `protobuf:"bytes,4,opt,name=heroClass,proto3" json:"heroClass,omitempty"`
-	Race          string                 `protobuf:"bytes,5,opt,name=race,proto3" json:"race,omitempty"`
-	Gender        int32                  `protobuf:"varint,6,opt,name=gender,proto3" json:"gender,omitempty"`
-	GuildName     *string                `protobuf:"bytes,7,opt,name=guildName,proto3,oneof" json:"guildName,omitempty"`
-	Gear          []*CombatantGearSlot   `protobuf:"bytes,8,rep,name=gear,proto3" json:"gear,omitempty"`
-	Talents       *CombatantTalents      `protobuf:"bytes,9,opt,name=talents,proto3,oneof" json:"talents,omitempty"`
-	V22           *CombatantInfoV22      `protobuf:"bytes,10,opt,name=v22,proto3,oneof" json:"v22,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                  protoimpl.MessageState  `protogen:"open.v1"`
+	Meta                   *EventMeta              `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
+	Guid                   string                  `protobuf:"bytes,2,opt,name=guid,proto3" json:"guid,omitempty"`
+	Name                   string                  `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	HeroClass              string                  `protobuf:"bytes,4,opt,name=heroClass,proto3" json:"heroClass,omitempty"`
+	Race                   string                  `protobuf:"bytes,5,opt,name=race,proto3" json:"race,omitempty"`
+	Gender                 int32                   `protobuf:"varint,6,opt,name=gender,proto3" json:"gender,omitempty"`
+	GuildName              *string                 `protobuf:"bytes,7,opt,name=guildName,proto3,oneof" json:"guildName,omitempty"`
+	Gear                   []*CombatantGearSlot    `protobuf:"bytes,8,rep,name=gear,proto3" json:"gear,omitempty"`
+	Talents                *CombatantTalents       `protobuf:"bytes,9,opt,name=talents,proto3,oneof" json:"talents,omitempty"`
+	V22                    *CombatantInfoV22       `protobuf:"bytes,10,opt,name=v22,proto3,oneof" json:"v22,omitempty"`
+	InferredSpecialization *InferredSpecialization `protobuf:"bytes,11,opt,name=inferred_specialization,json=inferredSpecialization,proto3,oneof" json:"inferred_specialization,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *CombatantInfo) Reset() {
@@ -2465,6 +2466,13 @@ func (x *CombatantInfo) GetTalents() *CombatantTalents {
 func (x *CombatantInfo) GetV22() *CombatantInfoV22 {
 	if x != nil {
 		return x.V22
+	}
+	return nil
+}
+
+func (x *CombatantInfo) GetInferredSpecialization() *InferredSpecialization {
+	if x != nil {
+		return x.InferredSpecialization
 	}
 	return nil
 }
@@ -3399,6 +3407,59 @@ func (x *RaidGroup) GetGroupMemberGuids() []string {
 	return nil
 }
 
+// Capstone evidence when talent data is missing, never a talent allocation.
+type InferredSpecialization struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Spec          string                 `protobuf:"bytes,1,opt,name=spec,proto3" json:"spec,omitempty"`
+	SpellId       int32                  `protobuf:"varint,2,opt,name=spell_id,json=spellId,proto3" json:"spell_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InferredSpecialization) Reset() {
+	*x = InferredSpecialization{}
+	mi := &file_chronicle_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InferredSpecialization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InferredSpecialization) ProtoMessage() {}
+
+func (x *InferredSpecialization) ProtoReflect() protoreflect.Message {
+	mi := &file_chronicle_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InferredSpecialization.ProtoReflect.Descriptor instead.
+func (*InferredSpecialization) Descriptor() ([]byte, []int) {
+	return file_chronicle_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *InferredSpecialization) GetSpec() string {
+	if x != nil {
+		return x.Spec
+	}
+	return ""
+}
+
+func (x *InferredSpecialization) GetSpellId() int32 {
+	if x != nil {
+		return x.SpellId
+	}
+	return 0
+}
+
 var File_chronicle_proto protoreflect.FileDescriptor
 
 const file_chronicle_proto_rawDesc = "" +
@@ -3629,7 +3690,7 @@ const file_chronicle_proto_rawDesc = "" +
 	"dispelType\x18\x05 \x01(\x0e2\x1a.chronicleproto.DispelTypeR\n" +
 	"dispelTypeB\f\n" +
 	"\n" +
-	"_spellData\"\xa6\x03\n" +
+	"_spellData\"\xa8\x04\n" +
 	"\rCombatantInfo\x12-\n" +
 	"\x04meta\x18\x01 \x01(\v2\x19.chronicleproto.EventMetaR\x04meta\x12\x12\n" +
 	"\x04guid\x18\x02 \x01(\tR\x04guid\x12\x12\n" +
@@ -3641,12 +3702,14 @@ const file_chronicle_proto_rawDesc = "" +
 	"\x04gear\x18\b \x03(\v2!.chronicleproto.CombatantGearSlotR\x04gear\x12?\n" +
 	"\atalents\x18\t \x01(\v2 .chronicleproto.CombatantTalentsH\x01R\atalents\x88\x01\x01\x127\n" +
 	"\x03v22\x18\n" +
-	" \x01(\v2 .chronicleproto.CombatantInfoV22H\x02R\x03v22\x88\x01\x01B\f\n" +
+	" \x01(\v2 .chronicleproto.CombatantInfoV22H\x02R\x03v22\x88\x01\x01\x12d\n" +
+	"\x17inferred_specialization\x18\v \x01(\v2&.chronicleproto.InferredSpecializationH\x03R\x16inferredSpecialization\x88\x01\x01B\f\n" +
 	"\n" +
 	"_guildNameB\n" +
 	"\n" +
 	"\b_talentsB\x06\n" +
-	"\x04_v22\"\xab\v\n" +
+	"\x04_v22B\x1a\n" +
+	"\x18_inferred_specialization\"\xab\v\n" +
 	"\x10CombatantInfoV22\x12\x1b\n" +
 	"\x06teamId\x18\x01 \x01(\x05H\x00R\x06teamId\x88\x01\x01\x12\x1f\n" +
 	"\bstrength\x18\x02 \x01(\x05H\x01R\bstrength\x88\x01\x01\x12\x1d\n" +
@@ -3783,7 +3846,10 @@ const file_chronicle_proto_rawDesc = "" +
 	"\abuckets\x18\x03 \x03(\x05R\abuckets\"h\n" +
 	"\tRaidGroup\x12-\n" +
 	"\x04meta\x18\x01 \x01(\v2\x19.chronicleproto.EventMetaR\x04meta\x12,\n" +
-	"\x12group_member_guids\x18\x02 \x03(\tR\x10groupMemberGuids*p\n" +
+	"\x12group_member_guids\x18\x02 \x03(\tR\x10groupMemberGuids\"G\n" +
+	"\x16InferredSpecialization\x12\x12\n" +
+	"\x04spec\x18\x01 \x01(\tR\x04spec\x12\x19\n" +
+	"\bspell_id\x18\x02 \x01(\x05R\aspellId*p\n" +
 	"\x06School\x12\v\n" +
 	"\aUnknown\x10\x00\x12\b\n" +
 	"\x04None\x10\x01\x12\f\n" +
@@ -3861,47 +3927,48 @@ func file_chronicle_proto_rawDescGZIP() []byte {
 }
 
 var file_chronicle_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_chronicle_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_chronicle_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_chronicle_proto_goTypes = []any{
-	(School)(0),                // 0: chronicleproto.School
-	(CastAction)(0),            // 1: chronicleproto.CastAction
-	(AuraApplication)(0),       // 2: chronicleproto.AuraApplication
-	(AuraState)(0),             // 3: chronicleproto.AuraState
-	(AuraTransition)(0),        // 4: chronicleproto.AuraTransition
-	(DispelType)(0),            // 5: chronicleproto.DispelType
-	(EvidenceKind)(0),          // 6: chronicleproto.EvidenceKind
-	(EvidenceConfidence)(0),    // 7: chronicleproto.EvidenceConfidence
-	(*SpellData)(nil),          // 8: chronicleproto.SpellData
-	(*Tailer)(nil),             // 9: chronicleproto.Tailer
-	(*ActivityEntry)(nil),      // 10: chronicleproto.ActivityEntry
-	(*EventMeta)(nil),          // 11: chronicleproto.EventMeta
-	(*Heal)(nil),               // 12: chronicleproto.Heal
-	(*Damage)(nil),             // 13: chronicleproto.Damage
-	(*UnitPosition)(nil),       // 14: chronicleproto.UnitPosition
-	(*UnitResources)(nil),      // 15: chronicleproto.UnitResources
-	(*ResourceChange)(nil),     // 16: chronicleproto.ResourceChange
-	(*ExtraAttack)(nil),        // 17: chronicleproto.ExtraAttack
-	(*Slain)(nil),              // 18: chronicleproto.Slain
-	(*Resurrection)(nil),       // 19: chronicleproto.Resurrection
-	(*Spell)(nil),              // 20: chronicleproto.Spell
-	(*Cast)(nil),               // 21: chronicleproto.Cast
-	(*Aura)(nil),               // 22: chronicleproto.Aura
-	(*AuraCast)(nil),           // 23: chronicleproto.AuraCast
-	(*SpellGo)(nil),            // 24: chronicleproto.SpellGo
-	(*SpellStart)(nil),         // 25: chronicleproto.SpellStart
-	(*SpellFail)(nil),          // 26: chronicleproto.SpellFail
-	(*UnitClassification)(nil), // 27: chronicleproto.UnitClassification
-	(*Dispel)(nil),             // 28: chronicleproto.Dispel
-	(*CombatantInfo)(nil),      // 29: chronicleproto.CombatantInfo
-	(*CombatantInfoV22)(nil),   // 30: chronicleproto.CombatantInfoV22
-	(*Interrupt)(nil),          // 31: chronicleproto.Interrupt
-	(*Absorbed)(nil),           // 32: chronicleproto.Absorbed
-	(*Consume)(nil),            // 33: chronicleproto.Consume
-	(*CombatantGearSlot)(nil),  // 34: chronicleproto.CombatantGearSlot
-	(*CombatantGearGem)(nil),   // 35: chronicleproto.CombatantGearGem
-	(*CombatantTalents)(nil),   // 36: chronicleproto.CombatantTalents
-	(*CompanionStats)(nil),     // 37: chronicleproto.CompanionStats
-	(*RaidGroup)(nil),          // 38: chronicleproto.RaidGroup
+	(School)(0),                    // 0: chronicleproto.School
+	(CastAction)(0),                // 1: chronicleproto.CastAction
+	(AuraApplication)(0),           // 2: chronicleproto.AuraApplication
+	(AuraState)(0),                 // 3: chronicleproto.AuraState
+	(AuraTransition)(0),            // 4: chronicleproto.AuraTransition
+	(DispelType)(0),                // 5: chronicleproto.DispelType
+	(EvidenceKind)(0),              // 6: chronicleproto.EvidenceKind
+	(EvidenceConfidence)(0),        // 7: chronicleproto.EvidenceConfidence
+	(*SpellData)(nil),              // 8: chronicleproto.SpellData
+	(*Tailer)(nil),                 // 9: chronicleproto.Tailer
+	(*ActivityEntry)(nil),          // 10: chronicleproto.ActivityEntry
+	(*EventMeta)(nil),              // 11: chronicleproto.EventMeta
+	(*Heal)(nil),                   // 12: chronicleproto.Heal
+	(*Damage)(nil),                 // 13: chronicleproto.Damage
+	(*UnitPosition)(nil),           // 14: chronicleproto.UnitPosition
+	(*UnitResources)(nil),          // 15: chronicleproto.UnitResources
+	(*ResourceChange)(nil),         // 16: chronicleproto.ResourceChange
+	(*ExtraAttack)(nil),            // 17: chronicleproto.ExtraAttack
+	(*Slain)(nil),                  // 18: chronicleproto.Slain
+	(*Resurrection)(nil),           // 19: chronicleproto.Resurrection
+	(*Spell)(nil),                  // 20: chronicleproto.Spell
+	(*Cast)(nil),                   // 21: chronicleproto.Cast
+	(*Aura)(nil),                   // 22: chronicleproto.Aura
+	(*AuraCast)(nil),               // 23: chronicleproto.AuraCast
+	(*SpellGo)(nil),                // 24: chronicleproto.SpellGo
+	(*SpellStart)(nil),             // 25: chronicleproto.SpellStart
+	(*SpellFail)(nil),              // 26: chronicleproto.SpellFail
+	(*UnitClassification)(nil),     // 27: chronicleproto.UnitClassification
+	(*Dispel)(nil),                 // 28: chronicleproto.Dispel
+	(*CombatantInfo)(nil),          // 29: chronicleproto.CombatantInfo
+	(*CombatantInfoV22)(nil),       // 30: chronicleproto.CombatantInfoV22
+	(*Interrupt)(nil),              // 31: chronicleproto.Interrupt
+	(*Absorbed)(nil),               // 32: chronicleproto.Absorbed
+	(*Consume)(nil),                // 33: chronicleproto.Consume
+	(*CombatantGearSlot)(nil),      // 34: chronicleproto.CombatantGearSlot
+	(*CombatantGearGem)(nil),       // 35: chronicleproto.CombatantGearGem
+	(*CombatantTalents)(nil),       // 36: chronicleproto.CombatantTalents
+	(*CompanionStats)(nil),         // 37: chronicleproto.CompanionStats
+	(*RaidGroup)(nil),              // 38: chronicleproto.RaidGroup
+	(*InferredSpecialization)(nil), // 39: chronicleproto.InferredSpecialization
 }
 var file_chronicle_proto_depIdxs = []int32{
 	10, // 0: chronicleproto.EventMeta.activity:type_name -> chronicleproto.ActivityEntry
@@ -3948,26 +4015,27 @@ var file_chronicle_proto_depIdxs = []int32{
 	34, // 41: chronicleproto.CombatantInfo.gear:type_name -> chronicleproto.CombatantGearSlot
 	36, // 42: chronicleproto.CombatantInfo.talents:type_name -> chronicleproto.CombatantTalents
 	30, // 43: chronicleproto.CombatantInfo.v22:type_name -> chronicleproto.CombatantInfoV22
-	11, // 44: chronicleproto.Interrupt.meta:type_name -> chronicleproto.EventMeta
-	0,  // 45: chronicleproto.Interrupt.extra_school:type_name -> chronicleproto.School
-	0,  // 46: chronicleproto.Interrupt.extra_schools:type_name -> chronicleproto.School
-	11, // 47: chronicleproto.Absorbed.meta:type_name -> chronicleproto.EventMeta
-	8,  // 48: chronicleproto.Absorbed.damageSpellData:type_name -> chronicleproto.SpellData
-	8,  // 49: chronicleproto.Absorbed.absorbSpellData:type_name -> chronicleproto.SpellData
-	0,  // 50: chronicleproto.Absorbed.absorbSchool:type_name -> chronicleproto.School
-	0,  // 51: chronicleproto.Absorbed.absorb_schools:type_name -> chronicleproto.School
-	11, // 52: chronicleproto.Consume.meta:type_name -> chronicleproto.EventMeta
-	8,  // 53: chronicleproto.Consume.spellData:type_name -> chronicleproto.SpellData
-	6,  // 54: chronicleproto.Consume.kind:type_name -> chronicleproto.EvidenceKind
-	7,  // 55: chronicleproto.Consume.confidence:type_name -> chronicleproto.EvidenceConfidence
-	35, // 56: chronicleproto.CombatantGearSlot.gems:type_name -> chronicleproto.CombatantGearGem
-	11, // 57: chronicleproto.CompanionStats.meta:type_name -> chronicleproto.EventMeta
-	11, // 58: chronicleproto.RaidGroup.meta:type_name -> chronicleproto.EventMeta
-	59, // [59:59] is the sub-list for method output_type
-	59, // [59:59] is the sub-list for method input_type
-	59, // [59:59] is the sub-list for extension type_name
-	59, // [59:59] is the sub-list for extension extendee
-	0,  // [0:59] is the sub-list for field type_name
+	39, // 44: chronicleproto.CombatantInfo.inferred_specialization:type_name -> chronicleproto.InferredSpecialization
+	11, // 45: chronicleproto.Interrupt.meta:type_name -> chronicleproto.EventMeta
+	0,  // 46: chronicleproto.Interrupt.extra_school:type_name -> chronicleproto.School
+	0,  // 47: chronicleproto.Interrupt.extra_schools:type_name -> chronicleproto.School
+	11, // 48: chronicleproto.Absorbed.meta:type_name -> chronicleproto.EventMeta
+	8,  // 49: chronicleproto.Absorbed.damageSpellData:type_name -> chronicleproto.SpellData
+	8,  // 50: chronicleproto.Absorbed.absorbSpellData:type_name -> chronicleproto.SpellData
+	0,  // 51: chronicleproto.Absorbed.absorbSchool:type_name -> chronicleproto.School
+	0,  // 52: chronicleproto.Absorbed.absorb_schools:type_name -> chronicleproto.School
+	11, // 53: chronicleproto.Consume.meta:type_name -> chronicleproto.EventMeta
+	8,  // 54: chronicleproto.Consume.spellData:type_name -> chronicleproto.SpellData
+	6,  // 55: chronicleproto.Consume.kind:type_name -> chronicleproto.EvidenceKind
+	7,  // 56: chronicleproto.Consume.confidence:type_name -> chronicleproto.EvidenceConfidence
+	35, // 57: chronicleproto.CombatantGearSlot.gems:type_name -> chronicleproto.CombatantGearGem
+	11, // 58: chronicleproto.CompanionStats.meta:type_name -> chronicleproto.EventMeta
+	11, // 59: chronicleproto.RaidGroup.meta:type_name -> chronicleproto.EventMeta
+	60, // [60:60] is the sub-list for method output_type
+	60, // [60:60] is the sub-list for method input_type
+	60, // [60:60] is the sub-list for extension type_name
+	60, // [60:60] is the sub-list for extension extendee
+	0,  // [0:60] is the sub-list for field type_name
 }
 
 func init() { file_chronicle_proto_init() }
@@ -4003,7 +4071,7 @@ func file_chronicle_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chronicle_proto_rawDesc), len(file_chronicle_proto_rawDesc)),
 			NumEnums:      8,
-			NumMessages:   31,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
