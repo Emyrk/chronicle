@@ -2,7 +2,13 @@ import { ScanSearch } from "lucide-react"
 import { Link } from "react-router-dom"
 import { iconUrl } from "@/config/iconUrl"
 import { useIconBaseUrl } from "@/hooks/useDatasetId"
+import { specializationIconUrl } from "@/config/specializationIcon"
+import { getClassColorVar } from "@/pages/ArmoryPage/types"
 import { useSpecInferenceTriggers } from "./useSpecInferenceTriggers"
+
+function classIconToken(className: string): string {
+  return className.toLowerCase().replace(/[^a-z0-9]/g, "")
+}
 
 export function SpecInferenceDetails({
   datasetId,
@@ -80,9 +86,25 @@ export function SpecInferenceDetails({
                 </thead>
                 <tbody className="divide-y divide-border">
                   {catalog.data.triggers.map((trigger) => (
-                    <tr key={`${trigger.class_id}:${trigger.spec}:${trigger.spell_id}`}>
-                      <td className="whitespace-nowrap px-4 py-3">{trigger.class_name}</td>
-                      <td className="whitespace-nowrap px-4 py-3">{trigger.spec}</td>
+                    <tr key={`${trigger.class_id}:${trigger.spec}:${trigger.spell_id}`} className="transition-colors hover:bg-muted/30">
+                      <td className="whitespace-nowrap px-4 py-3">
+                        <span className="inline-flex items-center gap-2 font-semibold" style={{ color: getClassColorVar(trigger.class_name) }}>
+                          <img src={`/c/icons/class_${classIconToken(trigger.class_name)}.png`} alt="" className="h-6 w-6 rounded border border-white/10 object-cover" loading="lazy" />
+                          {trigger.class_name}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3">
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2.5 text-xs font-medium text-foreground"
+                          style={{
+                            borderColor: `color-mix(in srgb, ${getClassColorVar(trigger.class_name)} 35%, transparent)`,
+                            backgroundColor: `color-mix(in srgb, ${getClassColorVar(trigger.class_name)} 12%, transparent)`,
+                          }}
+                        >
+                          <img src={specializationIconUrl(trigger.class_name, trigger.spec)} alt="" className="h-5 w-5 rounded-full object-cover" loading="lazy" />
+                          {trigger.spec}
+                        </span>
+                      </td>
                       <td className="px-4 py-3">
                         <Link to={`/wowdb/spell/${trigger.spell_id}`} title={`View spell ${trigger.spell_id}`} className="inline-flex items-center gap-2 text-primary hover:underline focus-visible:underline">
                           {trigger.icon_texture && <img src={iconUrl(trigger.icon_texture, iconBaseUrl)} alt="" className="h-6 w-6 rounded border border-border" loading="lazy" />}
