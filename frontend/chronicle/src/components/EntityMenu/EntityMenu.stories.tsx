@@ -255,7 +255,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Revered on a log page (Naxxramas, four bosses selected): Alt+click a name and pick Add to compare. */
+/** Revered on a log page (Naxxramas, four bosses selected): Alt+click a name and pick Add to compare tray. */
 export const Default: Story = {
   render: () => <OnLogPage />,
 };
@@ -272,8 +272,8 @@ export const EncounterKillTimes: Story = {
     const menu = await body.findByRole("menu", { name: "Patchwerk actions" });
     await expect(within(menu).getByText("Encounter")).toBeInTheDocument();
     const items = within(menu).getAllByRole("menuitem").map((item) => item.textContent);
-    await expect(items).toEqual(["Go to overview", "Add to compare", "Kill time leaderboard", "Copy name"]);
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare" }));
+    await expect(items).toEqual(["Go to overview", "Add to compare tray", "Kill time leaderboard", "Copy name"]);
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare tray" }));
     const tray = await body.findByRole("region", { name: "Compare tray" });
     await waitFor(() => expect(tray.querySelectorAll("[data-kill-box]")).toHaveLength(3), { timeout: 5000 });
     await waitFor(() => expect(tray.querySelector('[data-kill-parse="server"]')).toHaveTextContent("89"));
@@ -315,7 +315,7 @@ export const BossName: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await altClick(canvasElement.querySelector('[data-entity*="boss:Naxxramas:Thaddius"]')!, 120, 260);
     const menu = await body.findByRole("menu", { name: "Thaddius actions" });
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare" }));
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare tray" }));
     const tray = await body.findByRole("region", { name: "Compare tray" });
     await expect(await within(tray).findByText("Server, last 90 days")).toBeInTheDocument();
     await waitFor(() => expect(tray.querySelectorAll("[data-kill-lane]")).toHaveLength(1));
@@ -329,7 +329,7 @@ export const PinOrigin: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await altClick(canvasElement.querySelector('[data-entity*="Patchwerk"]')!, 120, 200);
     const menu = await body.findByRole("menu", { name: "Patchwerk actions" });
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare" }));
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare tray" }));
     const tray = await body.findByRole("region", { name: "Compare tray" });
     await userEvent.hover(within(within(tray).getByRole("list")).getByRole("button", { name: "Patchwerk" }));
     // Radix renders tooltip text twice (once for screen readers).
@@ -345,8 +345,8 @@ export const RaidClear: Story = {
     await altClick(canvasElement.querySelector('[data-entity-kind="raid"][data-entity*="log-naxx"]')!, 120, 260);
     const menu = await body.findByRole("menu", { name: "Naxxramas actions" });
     const items = within(menu).getAllByRole("menuitem").map((item) => item.textContent);
-    await expect(items).toEqual(["Add to compare", "Open log overview", "Speedrun leaderboard", "Statistics leaderboard", "Copy name"]);
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare" }));
+    await expect(items).toEqual(["Add to compare tray", "Open log overview", "Speedrun leaderboard", "Statistics leaderboard", "Copy name"]);
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare tray" }));
     const tray = await body.findByRole("region", { name: "Compare tray" });
     await waitFor(() => expect(tray.querySelectorAll("[data-kill-box]")).toHaveLength(3), { timeout: 5000 });
     await waitFor(() => expect(tray.querySelector('[data-kill-parse="guild"]')).toHaveTextContent("88"));
@@ -383,7 +383,7 @@ export const RaidName: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await altClick(canvasElement.querySelector('[data-entity*="raid:Molten Core"]')!, 120, 280);
     const menu = await body.findByRole("menu", { name: "Molten Core actions" });
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare" }));
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare tray" }));
     const tray = await body.findByRole("region", { name: "Compare tray" });
     await waitFor(() => expect(tray.querySelectorAll("[data-kill-box]")).toHaveLength(1), { timeout: 5000 });
     await expect(within(tray).getByText("Server, last 90 days")).toBeInTheDocument();
@@ -421,7 +421,7 @@ export const LongPress: Story = {
   },
 };
 
-/** Alt+click a meter row: the panel's Focus comes first, then Add to compare and the site-wide actions. */
+/** Alt+click a meter row: the panel's Focus comes first, then Add to compare tray and the site-wide actions. */
 export const MeterRow: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -429,7 +429,7 @@ export const MeterRow: Story = {
     await altClick(canvasElement.querySelector('[data-entity*="Morthul"]')!);
     const menu = await body.findByRole("menu", { name: "Morthul actions" });
     const items = within(menu).getAllByRole("menuitem").map((item) => item.textContent);
-    await expect(items).toEqual(["Focus Morthul", "Add to compare", "View armory", "Performance history", "Copy name"]);
+    await expect(items).toEqual(["Focus Morthul", "Add to compare tray", "View armory", "Performance history", "Copy name"]);
     await expect(within(menu).getByRole("menuitem", { name: "View armory" })).toHaveAttribute("href", "/armory/Nordanaar/0x00000000000A0002");
     await userEvent.click(within(menu).getByRole("menuitem", { name: "Focus Morthul" }));
     await expect(await canvas.findByText(/Focused on Morthul/)).toBeInTheDocument();
@@ -444,7 +444,7 @@ export const GuildName: Story = {
     await altClick(within(canvasElement).getByRole("link", { name: "Once Upon" }), 200, 300);
     const menu = await body.findByRole("menu", { name: "Once Upon actions" });
     const items = within(menu).getAllByRole("menuitem").map((item) => item.textContent);
-    await expect(items).toEqual(["Add to compare", "Guild page", "Clear-time history", "Copy name"]);
+    await expect(items).toEqual(["Add to compare tray", "Guild page", "Clear-time history", "Copy name"]);
   },
 };
 
@@ -458,7 +458,7 @@ export const OnePlayer: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await altClick(canvasElement.querySelector('[data-entity*="Morthul"]')!);
     const menu = await body.findByRole("menu", { name: "Morthul actions" });
-    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare" }));
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Add to compare tray" }));
     const tray = await body.findByRole("region", { name: "Compare tray" });
     await expect(await within(tray).findByText("This log", {}, { timeout: 5000 })).toBeInTheDocument();
     await expect(within(tray).getByText(/same fights as this page/)).toBeInTheDocument();

@@ -143,7 +143,7 @@ export function useComparePins() {
   return { pins, hidden, toggle, toggleHidden, clear, clearAll };
 }
 
-/** The menu's "Add to compare" entry, for everyone; disabled once that kind is full. */
+/** The menu's "Add to compare tray" entry, for everyone; disabled once that kind is full. */
 export function compareAction(
   entity: EntityRef,
   pins: EntityRef[],
@@ -152,12 +152,12 @@ export function compareAction(
 ): EntityAction {
   const key = entityKey(entity);
   if (pins.some((pin) => entityKey(pin) === key)) {
-    return { id: "compare", label: "Remove from compare", icon: Minus, onSelect: () => toggle(entity) };
+    return { id: "compare", label: "Remove from compare tray", icon: Minus, onSelect: () => toggle(entity) };
   }
   const full = pins.filter((pin) => pin.kind === entity.kind).length >= MAX_COMPARE;
   return {
     id: "compare",
-    label: "Add to compare",
+    label: "Add to compare tray",
     icon: Plus,
     onSelect: () => toggle(entity, origin()),
     disabled: full ? `Compare holds ${MAX_COMPARE} ${KIND_LABEL[entity.kind].many}` : undefined,
