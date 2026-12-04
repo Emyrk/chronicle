@@ -15,6 +15,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/database"
+	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/Emyrk/chronicle/database/gamedb/talents"
 	"github.com/Emyrk/chronicle/internal/ptr"
 	"github.com/google/uuid"
@@ -24,6 +25,7 @@ import (
 var _ instancehook.Hook = (*Tracker)(nil)
 
 type pendingTalent struct {
+	epoch   uint64
 	name    string
 	talents *combatant.Talents
 }
@@ -61,11 +63,16 @@ type Tracker struct {
 
 func New(units *unitdb.Units) *Tracker {
 	rejected := make(map[guid.GUID]*combatant.Talents)
+	observedRespec := make(map[guid.GUID]struct{})
 	if units != nil {
 		if units.RejectedTalentBuilds == nil {
 			units.RejectedTalentBuilds = rejected
 		}
 		rejected = units.RejectedTalentBuilds
+		if units.ObservedRespecAuras == nil {
+			units.ObservedRespecAuras = observedRespec
+		}
+		observedRespec = units.ObservedRespecAuras
 	}
 	return &Tracker{
 		units:                  units,
@@ -75,7 +82,7 @@ func New(units *unitdb.Units) *Tracker {
 		ByName:                 make(map[string]guid.GUID),
 		PendingTalents:         make(map[guid.GUID]pendingTalent),
 		InvalidatedTalents:     make(map[guid.GUID]struct{}),
-		observedRespecAura:     make(map[guid.GUID]struct{}),
+		observedRespecAura:     observedRespec,
 		invalidatedTalentBuild: rejected,
 		PlayerLevel:            make(map[guid.GUID]int32),
 	}
@@ -423,6 +430,12 @@ func (g *Tracker) ProcessMessage(active bool, encounterID uuid.UUID, msg message
 	switch ty := msg.(type) {
 	case *messages.SpellGo:
 		g.observeCapstone(ty)
+	case *messages.Cast: //nolint:staticcheck // Deliberate support for the legacy CAST transport.
+		// The legacy CAST transport also carries numeric spell identity. Only the
+		// completed "casts" action is authoritative, not starts, failures or channels.
+		if ty.Action == types.CastActionsCasts && ty.Spell.ID > 0 {
+			g.observeCapstone(&messages.SpellGo{Caster: ty.Caster.Gid, SpellID: chrondbc.SpellID(ty.Spell.ID)})
+		}
 	case *messages.Damage:
 		if !active {
 			return nil
@@ -503,9 +516,10 @@ func hasUnitAura(unit *messages.Unit, spellID int) bool {
 
 func (g *Tracker) invalidateTalents(player guid.GUID) {
 	if _, invalidated := g.invalidatedTalentBuild[player]; !invalidated {
-		if p, ok := g.Players[player]; ok {
+		// Outdoor talent evidence can be newer than this instance's local copy.
+		if p, ok := g.units.Players[player]; ok {
 			g.invalidatedTalentBuild[player] = cloneTalents(p.Talents)
-		} else if p, ok := g.units.Players[player]; ok {
+		} else if p, ok := g.Players[player]; ok {
 			g.invalidatedTalentBuild[player] = cloneTalents(p.Talents)
 		} else {
 			g.invalidatedTalentBuild[player] = nil
@@ -634,7 +648,9 @@ func (g *Tracker) Player(msg *messages.Combatant) {
 	// If COMBATANT_TALENTS arrived before COMBATANT_INFO, merge the
 	// detailed talent data (which includes tab names) into this player.
 	if pending, ok := g.PendingTalents[gid]; ok {
-		c.Talents = pending.talents
+		if pending.epoch == g.units.PlayerTalentEpoch(gid) {
+			c.Talents = pending.talents
+		}
 		delete(g.PendingTalents, gid)
 	}
 
@@ -715,6 +731,7 @@ func (g *Tracker) CombatantTalents(msg *messages.CombatantTalents) {
 	// minimal Combatant here because it would lack class/race/gender and
 	// could be written to the DB with empty required fields.
 	g.PendingTalents[gid] = pendingTalent{
+		epoch:   g.units.PlayerTalentEpoch(gid),
 		name:    msg.PlayerName,
 		talents: tls,
 	}

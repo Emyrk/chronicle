@@ -9,6 +9,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/castv2"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/combatlog/parser/vanilla/creatures"
 	"github.com/Emyrk/chronicle/database"
@@ -193,4 +194,18 @@ func TestCombatantInfoEmitter_TalentCorrections(t *testing.T) {
 	units.Players[id] = original
 	require.NoError(t, ce.ProcessMessage(false, uuid.Nil, msg))
 	require.Len(t, emitted, 4)
+}
+
+func TestCombatantInfoEmitter_LegacyCastCorrection(t *testing.T) {
+	t.Parallel()
+	id := mustGUID(t, "0x000000000000000A")
+	units := unitdb.New(nil)
+	units.Players[id] = combatant.Combatant{Guid: id, InferredSpecialization: &combatant.InferredSpecialization{Spec: "Holy", SpellID: 53563}, TalentEpoch: 1}
+	var emitted []*messages.Combatant
+	ce := &CombatantInfoEmitter{armory: armory.New(units), units: units, emit: func(m *messages.Combatant) { emitted = append(emitted, m) }}
+	cast, err := castv2.ParseCast("CAST: 0x000000000000000A(Paladin) casts Beacon of Light(53563).")
+	require.NoError(t, err)
+	require.NoError(t, ce.ProcessMessage(true, uuid.Nil, &messages.Cast{CastV2: cast})) //nolint:staticcheck // Deliberate support for the legacy CAST transport.
+	require.Len(t, emitted, 1)
+	require.Equal(t, "Holy", emitted[0].InferredSpecialization.Spec)
 }

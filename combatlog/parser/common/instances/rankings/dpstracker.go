@@ -379,7 +379,7 @@ func (t *DPSTracker) FightEnded(encounterID uuid.UUID, m messages.Message) {
 		var epoch uint64
 		if isPlayer {
 			p := t.units.Players[g]
-			epoch = p.TalentEpoch
+			epoch = t.units.PlayerTalentEpoch(g)
 			if p.InferredSpecialization != nil {
 				cp := *p.InferredSpecialization
 				inferred = &cp

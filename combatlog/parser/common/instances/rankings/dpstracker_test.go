@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/armory"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
@@ -16,6 +17,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/unitinfo"
+	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 )
 
 func setupDPSTracker() (*DPSTracker, *unitdb.Units) {
@@ -882,4 +884,32 @@ func TestDPSTracker_InferredSnapshotsAndEpochFence(t *testing.T) {
 	require.Nil(t, conflict.Talents)
 	require.Equal(t, fresh, unknownAfter.Talents)
 	require.NotSame(t, fresh, unknownAfter.Talents)
+}
+
+func TestTalentEpochBeforeFirstMetadataFencesBackfill(t *testing.T) {
+	t.Parallel()
+	tracker, units := setupDPSTracker()
+	player := makePlayerGUID(1)
+	boss := makeCreatureGUID(100, 1)
+	arm := armory.New(units)
+	units.Info[boss] = unitinfo.Info{Guid: boss, Boss: true}
+	finish := func() uuid.UUID {
+		id := uuid.New()
+		tracker.FightStarted(id, nil)
+		require.NoError(t, tracker.ProcessMessage(true, id, &messages.Damage{Caster: &player, Target: boss, Amount: 10}))
+		tracker.FightEnded(id, nil)
+		return id
+	}
+	before := finish()
+	respec := &messages.Aura{Target: player, SpellData: &chrondbc.Spell{ID: 57734}, State: types.AuraStateAdded}
+	require.NoError(t, arm.ProcessMessage(false, uuid.Nil, respec))
+	require.NotContains(t, arm.Players, player, "fencing cannot manufacture armory metadata")
+	after := finish()
+	fresh := &messages.Combatant{Combatant: combatant.Combatant{Guid: player, Talents: &combatant.Talents{Summary: [3]uint8{0, 0, 51}}}}
+	require.NoError(t, units.ProcessMessage(fresh))
+	require.NoError(t, arm.ProcessMessage(false, uuid.Nil, fresh))
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, fresh))
+	require.Nil(t, tracker.Result()[before].Units[player].Talents, "post-respec metadata must not rewrite an earlier fight")
+	require.NotNil(t, tracker.Result()[after].Units[player].Talents, "same-epoch late metadata can repair the post-respec fight")
+	require.Greater(t, tracker.Result()[after].Units[player].TalentEpoch, tracker.Result()[before].Units[player].TalentEpoch)
 }

@@ -65,7 +65,7 @@ func (ce *CombatantInfoEmitter) ProcessMessage(active bool, _ uuid.UUID, m messa
 		return nil
 	}
 	switch m.(type) {
-	case *messages.SpellGo, *messages.Combatant, *messages.CombatantTalents, *messages.Unit, *messages.Aura:
+	case *messages.SpellGo, *messages.Cast, *messages.Combatant, *messages.CombatantTalents, *messages.Unit, *messages.Aura: //nolint:staticcheck // Deliberate support for the legacy CAST transport.
 	default:
 		return nil
 	}

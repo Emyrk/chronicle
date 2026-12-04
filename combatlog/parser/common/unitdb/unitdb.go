@@ -22,8 +22,13 @@ type Units struct {
 	// RejectedTalentBuilds is parse-wide so cached metadata cannot revive a
 	// contradicted build when the log moves to another instance tracker.
 	RejectedTalentBuilds map[guid.GUID]*combatant.Talents
-	PlayerByName         map[string]guid.GUID
-	Possessed            map[guid.GUID]PossessionState
+	// ObservedRespecAuras deduplicates the same respec across instance boundaries.
+	ObservedRespecAuras map[guid.GUID]struct{}
+	// talentEpochs exists independently of player metadata: a respec before the
+	// first COMBATANT_INFO must still fence earlier missing-talent snapshots.
+	talentEpochs map[guid.GUID]uint64
+	PlayerByName map[string]guid.GUID
+	Possessed    map[guid.GUID]PossessionState
 
 	// injectedAffiliations stores authoritative instance-registry classifications
 	// for units whose runtime metadata cannot express affiliation, such as vehicles.
@@ -361,11 +366,25 @@ func (us *Units) UpdatePlayerTalents(gid guid.GUID, talents *combatant.Talents) 
 	us.Players[gid] = player
 }
 
+// PlayerTalentEpoch returns the current evidence era, including before metadata.
+func (us *Units) PlayerTalentEpoch(id guid.GUID) uint64 {
+	return max(us.talentEpochs[id], us.Players[id].TalentEpoch)
+}
+
+func (us *Units) AdvanceTalentEpoch(id guid.GUID) uint64 {
+	if us.talentEpochs == nil {
+		us.talentEpochs = make(map[guid.GUID]uint64)
+	}
+	next := us.PlayerTalentEpoch(id) + 1
+	us.talentEpochs[id] = next
+	return next
+}
+
 func (us *Units) UpdatePlayer(c combatant.Combatant) {
+	c.TalentEpoch = max(c.TalentEpoch, us.PlayerTalentEpoch(c.Guid))
 	us.ObservePlayerName(c.Guid, c.Name)
 	existing, ok := us.Players[c.Guid]
 	if ok {
-		c.TalentEpoch = existing.TalentEpoch
 		c.InferredSpecialization = existing.InferredSpecialization
 		c.MergeExisting(existing)
 	}

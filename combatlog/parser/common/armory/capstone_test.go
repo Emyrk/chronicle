@@ -8,6 +8,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/castv2"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/Emyrk/chronicle/database/gamedb/talents"
@@ -144,4 +145,44 @@ func TestCapstoneRankIDsAndUnsupportedLayouts(t *testing.T) {
 	tracker.SetTalentData(data)
 	_, ok = tracker.capstone("PALADIN", 53563)
 	require.False(t, ok, "account-wide legacy layouts are unsupported")
+}
+
+func TestLegacyCapstoneCastActions(t *testing.T) {
+	t.Parallel()
+	for _, action := range []types.CastActions{types.CastActionsCasts, types.CastActionsBeginsToCast, types.CastActionsFailsCasting, types.CastActionsChannels} {
+		t.Run(string(action), func(t *testing.T) {
+			t.Parallel()
+			units := unitdb.New(nil)
+			tracker := New(units)
+			tracker.SetTalentData(capstoneDataset())
+			id := guid.GUID(10)
+			units.Players[id] = combatant.Combatant{Guid: id, HeroClass: types.HeroClassesPALADIN, Talents: &combatant.Talents{Trees: [3][]uint8{{0, 0, 0}}}}
+			cast, err := castv2.ParseCast("CAST: 0x000000000000000A(Paladin) " + string(action) + " Beacon of Light(53563).")
+			require.NoError(t, err)
+			require.NoError(t, tracker.ProcessMessage(true, uuid.Nil, &messages.Cast{CastV2: cast})) //nolint:staticcheck // Deliberate support for the legacy CAST transport.
+			if action == types.CastActionsCasts {
+				require.Nil(t, units.Players[id].Talents)
+				require.NotNil(t, units.Players[id].InferredSpecialization)
+				require.Equal(t, "Holy", units.Players[id].InferredSpecialization.Spec)
+			} else {
+				require.NotNil(t, units.Players[id].Talents)
+				require.Nil(t, units.Players[id].InferredSpecialization)
+			}
+		})
+	}
+}
+
+func TestPendingTalentsCannotCrossRespecBeforeMetadata(t *testing.T) {
+	t.Parallel()
+	units := unitdb.New(nil)
+	tracker := New(units)
+	id := guid.GUID(10)
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, &messages.CombatantTalents{Guid: id, Tabs: [3]messages.CombatantTalentTab{{RankDigits: "1"}}}))
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, &messages.Aura{Target: id, SpellData: &chrondbc.Spell{ID: 57734}, State: types.AuraStateAdded}))
+	raw := &messages.Combatant{Combatant: combatant.Combatant{Guid: id, Name: "Paladin", HeroClass: types.HeroClassesPALADIN}}
+	require.NoError(t, units.ProcessMessage(raw))
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, raw))
+	require.Nil(t, tracker.Players[id].Talents)
+	require.Nil(t, units.Players[id].Talents)
+	require.Equal(t, uint64(1), units.Players[id].TalentEpoch)
 }

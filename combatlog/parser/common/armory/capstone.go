@@ -143,8 +143,9 @@ func (g *Tracker) setInference(id guid.GUID, inferred *combatant.InferredSpecial
 	if !ok {
 		player = g.Players[id]
 	}
+	player.TalentEpoch = g.units.PlayerTalentEpoch(id)
 	if advance {
-		player.TalentEpoch++
+		player.TalentEpoch = g.units.AdvanceTalentEpoch(id)
 	}
 	player.InferredSpecialization = inferred
 	if _, ok := g.units.Players[id]; ok {
