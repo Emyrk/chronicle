@@ -55,7 +55,7 @@ describe("built-in Timeline settings", () => {
     expect(settings?.annotations).toEqual(["player_deaths"]);
   });
 
-  it("enables Raid Durability and player deaths for every preset tab containing a line chart", () => {
+  it("enables player deaths on every preset line chart and Raid Durability on all but Dmg Done", () => {
     const timelinePresets = PRESET_LAYOUTS.filter(isPanelPresetLayout).filter((preset) =>
       Object.values(preset.panelTypes).includes("timeline"),
     );
@@ -65,7 +65,7 @@ describe("built-in Timeline settings", () => {
       const timelinePanelId = Object.entries(preset.panelTypes).find(([, type]) => type === "timeline")?.[0];
       const settings = timelineSettings(timelinePanelId ? preset.panelOptions[timelinePanelId] : undefined);
 
-      expect(settings?.background).toBe("raid_durability");
+      expect(settings?.background).toBe(preset.id === "damage" ? "none" : "raid_durability");
       expect(settings?.annotations).toEqual(["player_deaths"]);
     }
   });
