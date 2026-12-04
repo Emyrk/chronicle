@@ -7,7 +7,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { TrendingUp } from "lucide-react";
+import { Minus, TrendingUp } from "lucide-react";
 import { ResponsiveLine, type LineSeries, type LineCustomSvgLayerProps } from "@nivo/line";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -336,6 +336,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     [context.instance.players],
   );
   const [legendMenuId, setLegendMenuId] = useState<string | null>(null);
+  const [legendCollapsed, setLegendCollapsed] = useState(false);
 
   // Persist a new series list (and hidden set) to panelContext + panelOption.
   const saveSeries = useCallback((configs: TimelineSeriesConfig[], hidden: Set<string>) => {
@@ -863,13 +864,47 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
       {/* Clickable legend — click to toggle series visibility */}
       <div
-        className="absolute top-2 right-2 flex flex-col gap-0.5 select-none rounded-md border border-transparent bg-zinc-950/35 p-1 transition-colors duration-150 hover:border-white/5 hover:bg-zinc-950/80 hover:shadow-sm hover:backdrop-blur-sm"
+        className="pointer-events-none absolute top-2 right-2 flex flex-col gap-0.5 select-none rounded-md border border-transparent bg-zinc-950/35 p-1 transition-colors duration-150 hover:border-white/5 hover:bg-zinc-950/80 hover:shadow-sm hover:backdrop-blur-sm"
         data-lesson-target="legend"
         onMouseEnter={() => setTimelineHover(null)}
         onMouseMove={(event) => event.stopPropagation()}
       >
+        {legendCollapsed ? (
+          <button
+            type="button"
+            title="Show legend"
+            aria-label="Show legend"
+            className="pointer-events-auto flex items-center gap-1 rounded px-1 py-0.5 hover:bg-zinc-800/60"
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); setLegendCollapsed(false); }}
+          >
+            {legendData.map((item) => (
+              <span
+                key={String(item.id)}
+                className="inline-block h-2 w-2 rounded-full"
+                style={{
+                  backgroundColor: item.hidden ? "transparent" : item.color,
+                  border: item.hidden ? `1.5px solid ${item.color}` : "none",
+                }}
+              />
+            ))}
+          </button>
+        ) : (
+        <>
+        <div className="flex justify-end">
+          <button
+            type="button"
+            title="Minimize legend"
+            aria-label="Minimize legend"
+            className="pointer-events-auto cursor-pointer rounded p-0.5 text-zinc-400 hover:bg-zinc-700/60 hover:text-zinc-100"
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); setLegendCollapsed(true); }}
+          >
+            <Minus className="h-3 w-3" />
+          </button>
+        </div>
         {legendData.map((item) => (
-          <div key={String(item.id)} className="group flex items-center justify-end gap-0.5">
+          <div key={String(item.id)} className="group flex items-center justify-end gap-0.5 [&>*]:pointer-events-auto">
           <HintTooltip delayDuration={120}>
           <TooltipTrigger asChild>
           <button
@@ -923,6 +958,8 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           />
           </div>
         ))}
+        </>
+        )}
       </div>
 
       {/* Hint when time range is active */}
