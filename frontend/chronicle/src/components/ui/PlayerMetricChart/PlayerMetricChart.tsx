@@ -706,7 +706,7 @@ export function PlayerMetricRow({
                 type="button"
                 aria-label={`${player.playerName} actions`}
                 title="Actions (same as Alt+click)"
-                className="hidden h-5 w-6 items-center justify-center rounded bg-black/35 text-white/90 hover:bg-black/60 hover:text-white group-hover/row:inline-flex"
+                className="hidden h-5 w-6 cursor-context-menu items-center justify-center rounded bg-black/35 text-white/90 hover:bg-black/60 hover:text-white group-hover/row:inline-flex"
                 onClick={(event) => {
                   event.stopPropagation();
                   const rect = event.currentTarget.getBoundingClientRect();

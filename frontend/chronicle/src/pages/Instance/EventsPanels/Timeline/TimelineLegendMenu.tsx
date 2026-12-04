@@ -54,7 +54,7 @@ export function TimelineLegendMenu({
         <button
           type="button"
           aria-label={`${label} options`}
-          className="rounded p-0.5 text-zinc-400 transition-colors hover:bg-zinc-700/60 hover:text-zinc-100 group-hover:text-zinc-200 data-[state=open]:bg-zinc-700/60 data-[state=open]:text-zinc-100"
+          className="cursor-context-menu rounded p-0.5 text-zinc-400 transition-colors hover:bg-zinc-700/60 hover:text-zinc-100 group-hover:text-zinc-200 data-[state=open]:bg-zinc-700/60 data-[state=open]:text-zinc-100"
           onMouseDown={(e) => e.stopPropagation()}
         >
           <MoreHorizontal className="h-3.5 w-3.5" />
