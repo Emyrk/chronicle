@@ -1600,6 +1600,11 @@ interface EncounterDetailProps {
   };
 }
 
+/** Short class label for the unit picker; Warlock gets LOK so it doesn't collide with Warrior's WAR. */
+function classAbbreviation(className: string): string {
+  return className === "WARLOCK" ? "LOK" : className.slice(0, 3);
+}
+
 function EncounterDetail({
   instance,
   encounters,
@@ -1977,13 +1982,6 @@ function EncounterDetail({
               </div>
               <div className="flex items-center gap-2">
                 {!isMobile && durations}
-                <button
-                  onClick={() => setIsEntityPanelOpen(!isEntityPanelOpen)}
-                  className="flex items-center px-2 py-2 -mr-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                >
-                  <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", isEntityPanelOpen && "rotate-180")} />
-                  <span className="sr-only">Toggle entity list</span>
-                </button>
               </div>
             </div>
             {isMobile && durations}
@@ -2220,7 +2218,7 @@ function EncounterDetail({
                                   style={{ color: `var(--color-class-${className.toLowerCase()})` }}
                                   onClick={() => onTogglePlayers(classPlayers.map(p => p.guid))}
                                 >
-                                  {className.slice(0, 3)}:
+                                  {classAbbreviation(className)}:
                                 </span>
                               </TooltipTrigger>
                               <TooltipContent side="top" className="max-w-[180px]">
@@ -2234,7 +2232,7 @@ function EncounterDetail({
                               onClick={() => onTogglePlayers(classPlayers.map(p => p.guid))}
                               title={`Toggle all ${className.toLowerCase()}s`}
                             >
-                              {className.slice(0, 3)}:
+                              {classAbbreviation(className)}:
                             </span>
                           )}
                           {classPlayers.map((player) => {
