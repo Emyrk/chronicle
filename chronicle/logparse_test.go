@@ -39,6 +39,7 @@ func TestInitialLogCapabilities(t *testing.T) {
 		[]string{"overheal", "absorb"},
 		initialLogCapabilities(database.LogFormatV9Cleu),
 	)
+	require.Equal(t, []string{"overheal", "absorb"}, initialLogCapabilities(database.LogFormatCrusader253Cc))
 }
 
 func TestObservedUnitTelemetryCapabilities(t *testing.T) {

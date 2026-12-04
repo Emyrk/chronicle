@@ -87,13 +87,28 @@ describe("absorbedDamageProcessor", () => {
     expect(attribution?.bySource.get(PRIEST_ID)).toBe(700);
   });
 
-  it("uses unknown buckets when an attributed event lacks spell or caster data", () => {
+  it("retains prevented totals and known shield ability when the caster is zero", () => {
+    const state = absorbedDamageProcessor.createState();
+    const context = createContext();
+    absorbedDamageProcessor.processEvent(state, createDamageEvent(200), "enc1", new Date(0), "damage", context);
+    absorbedDamageProcessor.processEvent(state, createAbsorbedEvent({
+      caster: "0x0000000000000000", absorbSpellId: 37515,
+      absorbSpellName: "Blade Turning", amount: 200,
+    }), "enc1", new Date(0), "absorbed", context);
+    expect(state.EncounterAbsorbed.get("enc1")?.get(PLAYER_ID)?.totalAbsorbed).toBe(200);
+    const attribution = state.EncounterAttribution.get("enc1")?.get(PLAYER_ID);
+    expect(attribution?.byAbility.get("Blade Turning")?.amount).toBe(200);
+    expect(attribution?.bySource.get("__unknown__")).toBe(200);
+    expect(attribution?.bySource.has("0x0000000000000000")).toBe(false);
+  });
+
+  it.each(["", "0x0000000000000000"])("uses unknown buckets for missing or zero caster %s", (caster) => {
     const state = absorbedDamageProcessor.createState();
     const context = createContext();
 
     absorbedDamageProcessor.processEvent(
       state,
-      createAbsorbedEvent({ caster: "", absorbSpellId: null, absorbSpellName: null, amount: 250 }),
+      createAbsorbedEvent({ caster, absorbSpellId: null, absorbSpellName: null, amount: 250 }),
       "enc1",
       new Date(),
       "absorbed",

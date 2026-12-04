@@ -25,7 +25,8 @@ CREATE TYPE log_format AS ENUM (
     '2.4.3-cc-addon',
     'v9-cleu',
     'hermesproxy_1_14_2_cc',
-    'v22-cleu'
+    'v22-cleu',
+    'crusader_2_5_3_cc'
 );
 
 CREATE TYPE log_instance_event_type AS ENUM (
