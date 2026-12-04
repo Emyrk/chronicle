@@ -141,6 +141,13 @@ const THREE_PANEL_GRID: GridEditorItem[] = [
   { id: "panel-3", title: "Panel 3", x: 6, y: 5, w: 6, h: 5, minW: 4 },
 ];
 
+/** Line chart at Summary's height (4 rows) + 2 half-width panels */
+const LINE_CHART_TWO_PANEL_GRID: GridEditorItem[] = [
+  { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 12, h: 4, minW: 4 },
+  { id: "panel-2", title: "Panel 2", x: 0, y: 4, w: 6, h: 5, minW: 4 },
+  { id: "panel-3", title: "Panel 3", x: 6, y: 4, w: 6, h: 5, minW: 4 },
+];
+
 // ── Standard damage filters ─────────────────────────────────────────────────
 
 const DAMAGE_TIME_RANGE_FILTER: PanelFilter = { type: "time_range", value: "controller", applyTo: ["damage"] };
@@ -178,7 +185,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "damage",
     label: "Dmg Done",
     kind: "panels",
-    layoutItems: THREE_PANEL_GRID,
+    layoutItems: LINE_CHART_TWO_PANEL_GRID,
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_done",
