@@ -4,10 +4,13 @@
  */
 
 import type { PanelFilter } from "../processors/filters";
+import { pickRowColor, unitWithPets } from "../lineChartLink";
 import { SERIES_COLORS, type AggregationType, type TimelineSeriesConfig } from "./timelineTypes";
 
 export type QuickAddMetric = "damage" | "heal" | "effective_heal";
-export type QuickAddWho = "selected_players" | "selected_enemies" | "all_players" | "all_enemies";
+export type QuickAddGroup = "selected_players" | "selected_enemies" | "all_players" | "all_enemies";
+/** A group, one player (with their pets) by GUID, or every enemy with a name. */
+export type QuickAddWho = QuickAddGroup | `player:${string}` | `enemy:${string}`;
 
 export interface QuickAddSentence {
   metric: QuickAddMetric;
@@ -21,7 +24,7 @@ export const QUICK_ADD_METRICS: ReadonlyArray<{ value: QuickAddMetric; label: st
   { value: "effective_heal", label: "Effective healing" },
 ];
 
-export const QUICK_ADD_WHO: ReadonlyArray<{ value: QuickAddWho; label: string }> = [
+export const QUICK_ADD_WHO: ReadonlyArray<{ value: QuickAddGroup; label: string }> = [
   { value: "selected_players", label: "selected players" },
   { value: "selected_enemies", label: "selected enemies" },
   { value: "all_players", label: "any player" },
@@ -44,10 +47,48 @@ export const KNOWN_LINES: readonly KnownLine[] = [
   { name: "Friendly Fire", color: "#FF7D0A", aggregation: "sum", sentence: { metric: "damage", from: "selected_players", to: "all_players" } },
 ];
 
-function whoValue(who: QuickAddWho): string | string[] {
+export interface QuickAddPlayer {
+  guid: string;
+  name: string;
+  className?: string;
+}
+
+/** The players and enemies a sentence can name, from the instance. */
+export interface QuickAddUnits {
+  players: readonly QuickAddPlayer[];
+  /** Distinct enemy names, sorted. */
+  enemies: readonly string[];
+  /** Every unit, to find a player's pets. */
+  units: Record<string, { owner?: string }>;
+}
+
+export function quickAddUnits(
+  players: Record<string, { name: string; class?: string }> | undefined,
+  units: Record<string, { name?: string; owner?: string }> | undefined,
+): QuickAddUnits {
+  const playerList = Object.entries(players ?? {})
+    .map(([guid, p]) => ({ guid, name: p.name, className: p.class }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const enemies = new Set<string>();
+  for (const [guid, unit] of Object.entries(units ?? {})) {
+    if (players?.[guid] || unit.owner || !unit.name || unit.name === guid) continue;
+    enemies.add(unit.name);
+  }
+  return { players: playerList, enemies: [...enemies].sort((a, b) => a.localeCompare(b)), units: units ?? {} };
+}
+
+function whoValue(who: QuickAddWho, units: QuickAddUnits | undefined): string | string[] {
   if (who === "all_players") return ["player", "pet"];
   if (who === "all_enemies") return ["enemy", "enemy_pet"];
+  if (who.startsWith("player:")) return unitWithPets(who.slice(7), units?.units);
+  if (who.startsWith("enemy:")) return [who.slice(6)];
   return who;
+}
+
+export function whoLabel(who: QuickAddWho, units: QuickAddUnits | undefined): string {
+  if (who.startsWith("player:")) return units?.players.find((p) => p.guid === who.slice(7))?.name ?? "unknown player";
+  if (who.startsWith("enemy:")) return who.slice(6);
+  return QUICK_ADD_WHO.find((w) => w.value === who)?.label ?? who;
 }
 
 function sameSentence(a: QuickAddSentence, b: QuickAddSentence): boolean {
@@ -59,10 +100,9 @@ export function knownLineFor(sentence: QuickAddSentence): KnownLine | undefined 
 }
 
 /** "Damage from selected players to any enemy". */
-export function describeSentence(sentence: QuickAddSentence): string {
+export function describeSentence(sentence: QuickAddSentence, units?: QuickAddUnits): string {
   const metric = QUICK_ADD_METRICS.find((m) => m.value === sentence.metric)?.label ?? sentence.metric;
-  const label = (who: QuickAddWho) => QUICK_ADD_WHO.find((w) => w.value === who)?.label ?? who;
-  return `${metric} from ${label(sentence.from)} to ${label(sentence.to)}`;
+  return `${metric} from ${whoLabel(sentence.from, units)} to ${whoLabel(sentence.to, units)}`;
 }
 
 /** The next free "sN" id. */
@@ -77,19 +117,50 @@ function unusedColor(preferred: string | undefined, existing: readonly TimelineS
   return SERIES_COLORS.find((c) => !used.has(c.toUpperCase())) ?? SERIES_COLORS[existing.length % SERIES_COLORS.length];
 }
 
-/** Build the series a sentence describes, with an id and color not already on the chart. */
-export function buildSentenceSeries(sentence: QuickAddSentence, existing: readonly TimelineSeriesConfig[]): TimelineSeriesConfig {
+/**
+ * "Fyros Damage Done" when the sentence is a built-in line with one player in
+ * place of "selected players", matching lines added from meter rows.
+ */
+function playerLineName(sentence: QuickAddSentence, units: QuickAddUnits | undefined): string | undefined {
+  for (const side of ["from", "to"] as const) {
+    const who = sentence[side];
+    if (!who.startsWith("player:")) continue;
+    const known = knownLineFor({ ...sentence, [side]: "selected_players" });
+    const player = units?.players.find((p) => p.guid === who.slice(7));
+    if (known && player) return `${player.name} ${known.name}`;
+  }
+  return undefined;
+}
+
+/** The class of the player a sentence names (the source first), for the line color. */
+function sentencePlayerClass(sentence: QuickAddSentence, units: QuickAddUnits | undefined): string | undefined {
+  for (const who of [sentence.from, sentence.to]) {
+    if (who.startsWith("player:")) return units?.players.find((p) => p.guid === who.slice(7))?.className;
+  }
+  return undefined;
+}
+
+/**
+ * Build the series a sentence describes, with an id and color not already on
+ * the chart. A line naming a player uses their class color, like meter rows do.
+ */
+export function buildSentenceSeries(
+  sentence: QuickAddSentence,
+  existing: readonly TimelineSeriesConfig[],
+  units?: QuickAddUnits,
+): TimelineSeriesConfig {
   const known = knownLineFor(sentence);
   const filters: PanelFilter[] = [
-    { type: "source_type", value: whoValue(sentence.from) },
-    { type: "target_type", value: whoValue(sentence.to), combinator: "and" },
+    { type: "source_type", value: whoValue(sentence.from, units) },
+    { type: "target_type", value: whoValue(sentence.to, units), combinator: "and" },
   ];
+  const className = sentencePlayerClass(sentence, units);
   return {
     id: nextSeriesId(existing),
-    name: known?.name ?? describeSentence(sentence),
+    name: known?.name ?? playerLineName(sentence, units) ?? describeSentence(sentence, units),
     stream: sentence.metric,
     aggregation: known?.aggregation ?? "rolling_avg",
-    color: unusedColor(known?.color, existing),
+    color: className ? pickRowColor(className, existing.map((c) => c.color)) : unusedColor(known?.color, existing),
     filters,
   };
 }

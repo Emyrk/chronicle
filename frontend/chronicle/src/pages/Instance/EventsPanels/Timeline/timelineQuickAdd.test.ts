@@ -7,6 +7,7 @@ import {
   getCopiedLine,
   parseCopiedLine,
   prepareSeriesForPaste,
+  quickAddUnits,
 } from "./timelineQuickAdd";
 
 describe("line chart quick add", () => {
@@ -25,6 +26,27 @@ describe("line chart quick add", () => {
     expect(first.name).toBe("Damage from any enemy to any player");
     expect(second.id).toBe("s2");
     expect(second.color).not.toBe(first.color);
+  });
+
+  it("names and colors a line for one player like a meter row line", () => {
+    const units = quickAddUnits(
+      { "0xP1": { name: "Fyros", class: "Mage" } },
+      { "0xPET": { name: "Imp", owner: "0xP1" }, "0xE1": { name: "Moroes" }, "0xE2": { name: "Moroes" } },
+    );
+    expect(units.enemies).toEqual(["Moroes"]);
+
+    const done = buildSentenceSeries({ metric: "damage", from: "player:0xP1", to: "selected_enemies" }, [], units);
+    expect(done.name).toBe("Fyros Damage Done");
+    expect(done.color).toBe("#69CCF0");
+    expect(done.filters[0]).toEqual({ type: "source_type", value: ["0xP1", "0xPET"] });
+
+    const moroes = buildSentenceSeries({ metric: "damage", from: "enemy:Moroes", to: "player:0xP1" }, [done], units);
+    expect(moroes.name).toBe("Damage from Moroes to Fyros");
+    expect(moroes.filters[0]).toEqual({ type: "source_type", value: ["Moroes"] });
+    expect(moroes.color).not.toBe(done.color);
+
+    const odd = buildSentenceSeries({ metric: "heal", from: "enemy:Moroes", to: "all_enemies" }, [], units);
+    expect(odd.name).toBe("Healing from Moroes to any enemy");
   });
 
   it("gives every built-in line a distinct sentence", () => {

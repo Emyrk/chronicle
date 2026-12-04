@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, TrendingUp } from "lucide-react";
+import { createPortal } from "react-dom";
 import { ResponsiveLine, type LineSeries, type LineCustomSvgLayerProps } from "@nivo/line";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -44,7 +45,7 @@ import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
 import { TimelineOverview, type TimelineRange } from "./TimelineOverview";
 import { TimelineLegendMenu, type LegendPlayer } from "./TimelineLegendMenu";
 import { TimelineQuickAdd } from "./TimelineQuickAdd";
-import { copyLine } from "./timelineQuickAdd";
+import { copyLine, quickAddUnits } from "./timelineQuickAdd";
 import { toast } from "sonner";
 import { pinnedPlayer, retargetSeries, unitWithPets } from "../lineChartLink";
 import type { TimelineSeriesConfig } from "./timelineTypes";
@@ -158,7 +159,7 @@ const TIMELINE_DURABILITY_PANEL: PanelDefinition<StatusResult, StatusProcessorEv
   render: () => null,
 };
 
-function TimelineContent({ result, durationMs, panelContext: pc, panelOption, setPanelContext, setPanelOption, context }: PanelRenderProps<TimelineResult>) {
+function TimelineContent({ result, durationMs, panelContext: pc, panelOption, setPanelContext, setPanelOption, context, headerSlot }: PanelRenderProps<TimelineResult>) {
   const isMobile = useIsMobile();
   const CHART_MARGIN = isMobile ? CHART_MARGIN_MOBILE : CHART_MARGIN_DESKTOP;
 
@@ -364,6 +365,11 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
   const addSeries = useCallback((series: TimelineSeriesConfig) => {
     saveSeries([...getSeriesConfigs(pc), series], hiddenSeries);
   }, [pc, hiddenSeries, saveSeries]);
+
+  const lineUnits = useMemo(
+    () => quickAddUnits(context.instance.players, context.instance.units),
+    [context.instance.players, context.instance.units],
+  );
 
   const copySeries = useCallback((seriesId: string) => {
     const target = getSeriesConfigs(pc).find((cfg) => cfg.id === seriesId);
@@ -814,71 +820,13 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     );
   }
 
-  return (
-    <div className="flex h-full w-full flex-col">
-    <div
-      className="relative min-h-0 w-full flex-1 select-none"
-      style={{ cursor: "crosshair" }}
-      data-lesson-target="time-range"
-      ref={containerRef}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseLeave}
-      onDoubleClick={handleDoubleClick}
-    >
-      <ResponsiveLine
-        data={chartData}
-        // Path morphing between different point counts (zoom in/out) leaves
-        // stale, misplaced lines, so changes render immediately.
-        animate={false}
-        colors={(d) => (d as ColoredSeries).color ?? "#888"}
-        margin={CHART_MARGIN}
-        xScale={{ type: "linear", min: zoomRange?.lo ?? 0, max: zoomRange?.hi ?? totalSec, nice: false }}
-        yScale={{ type: "linear", min: 0, stacked: false }}
-        axisBottom={{
-          tickSize: 5,
-          tickPadding: 5,
-          format: (v) => `${v}s`,
-          tickValues: 8,
-        }}
-        axisLeft={{
-          tickSize: 5,
-          tickPadding: 5,
-          format: (v) =>
-            Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : String(v),
-          tickValues: 5,
-        }}
-        enablePoints={false}
-        enableGridX={false}
-        curve="monotoneX"
-        theme={{
-          background: "transparent",
-          text: { fill: "#a1a1aa" },
-          grid: { line: { stroke: "rgba(255,255,255,0.06)" } },
-          axis: {
-            ticks: { text: { fill: "#a1a1aa", fontSize: 11 } },
-          },
-          crosshair: { line: { stroke: "#71717a" } },
-        }}
-        enableCrosshair={false}
-        enableSlices={false}
-        layers={[
-          durabilityLayer,
-          "grid",
-          phaseAnnotationLayer,
-          "axes",
-          overlayLayer,
-          "lines",
-          deathAnnotationLayer,
-        ]}
-      />
-
-      <TimelineHoverOverlay hover={dragActive ? null : timelineHover} margin={CHART_MARGIN} />
-
-      {/* Clickable legend — click to toggle series visibility */}
+  // The legend floats in the title row's empty right side when the panel has one,
+  // hanging down over the chart, so it covers less of the plot.
+  const legendInHeader = Boolean(headerSlot) && !isMobile;
+  // Click a row to toggle the line; its ⋯ menu copies, retargets or removes it.
+  const legend = (
       <div
-        className="pointer-events-none absolute top-2 right-2 flex flex-col gap-0.5 select-none rounded-md border border-transparent bg-zinc-950/35 p-1 transition-colors duration-150 hover:border-white/5 hover:bg-zinc-950/80 hover:shadow-sm hover:backdrop-blur-sm"
+        className={cn("pointer-events-none absolute flex flex-col gap-0.5 select-none rounded-md border border-transparent bg-zinc-950/35 p-1 transition-colors duration-150 hover:border-white/5 hover:bg-zinc-950/80 hover:shadow-sm hover:backdrop-blur-sm", legendInHeader ? "right-0 -top-3.5 z-20" : "top-2 right-2")}
         data-lesson-target="legend"
         onMouseEnter={() => setTimelineHover(null)}
         onMouseMove={(event) => event.stopPropagation()}
@@ -910,7 +858,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         <div className="mb-0.5 flex items-center justify-between gap-3 border-b border-white/10 pb-0.5 pl-1">
           <span className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Legend</span>
           <div className="flex items-center gap-0.5">
-          <TimelineQuickAdd series={getSeriesConfigs(pc)} onAdd={addSeries} />
+          <TimelineQuickAdd series={getSeriesConfigs(pc)} units={lineUnits} onAdd={addSeries} />
           <button
             type="button"
             title="Minimize legend"
@@ -983,6 +931,72 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         </>
         )}
       </div>
+  );
+
+  return (
+    <div className="flex h-full w-full flex-col">
+    {legendInHeader && headerSlot && createPortal(<div className="relative w-0 self-start">{legend}</div>, headerSlot)}
+    <div
+      className="relative min-h-0 w-full flex-1 select-none"
+      style={{ cursor: "crosshair" }}
+      data-lesson-target="time-range"
+      ref={containerRef}
+      onMouseDown={handleMouseDown}
+      onMouseMove={handleMouseMove}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseLeave}
+      onDoubleClick={handleDoubleClick}
+    >
+      <ResponsiveLine
+        data={chartData}
+        // Path morphing between different point counts (zoom in/out) leaves
+        // stale, misplaced lines, so changes render immediately.
+        animate={false}
+        colors={(d) => (d as ColoredSeries).color ?? "#888"}
+        margin={CHART_MARGIN}
+        xScale={{ type: "linear", min: zoomRange?.lo ?? 0, max: zoomRange?.hi ?? totalSec, nice: false }}
+        yScale={{ type: "linear", min: 0, stacked: false }}
+        axisBottom={{
+          tickSize: 5,
+          tickPadding: 5,
+          format: (v) => `${v}s`,
+          tickValues: 8,
+        }}
+        axisLeft={{
+          tickSize: 5,
+          tickPadding: 5,
+          format: (v) =>
+            Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : String(v),
+          tickValues: 5,
+        }}
+        enablePoints={false}
+        enableGridX={false}
+        curve="monotoneX"
+        theme={{
+          background: "transparent",
+          text: { fill: "#a1a1aa" },
+          grid: { line: { stroke: "rgba(255,255,255,0.06)" } },
+          axis: {
+            ticks: { text: { fill: "#a1a1aa", fontSize: 11 } },
+          },
+          crosshair: { line: { stroke: "#71717a" } },
+        }}
+        enableCrosshair={false}
+        enableSlices={false}
+        layers={[
+          durabilityLayer,
+          "grid",
+          phaseAnnotationLayer,
+          "axes",
+          overlayLayer,
+          "lines",
+          deathAnnotationLayer,
+        ]}
+      />
+
+      <TimelineHoverOverlay hover={dragActive ? null : timelineHover} margin={CHART_MARGIN} />
+
+      {!legendInHeader && legend}
 
       {/* Hint when time range is active */}
       {trEnabled && (

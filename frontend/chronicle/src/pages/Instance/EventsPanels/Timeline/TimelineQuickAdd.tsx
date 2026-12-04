@@ -13,18 +13,39 @@ import {
   prepareSeriesForPaste,
   readCopiedLine,
   type QuickAddSentence,
+  type QuickAddUnits,
 } from "./timelineQuickAdd";
 
 interface TimelineQuickAddProps {
   series: readonly TimelineSeriesConfig[];
+  units: QuickAddUnits;
   onAdd: (series: TimelineSeriesConfig) => void;
 }
 
+/** Groups first, then each player and each enemy (typing a name jumps to it). */
+function WhoOptions({ units }: { units: QuickAddUnits }) {
+  return (
+    <>
+      {QUICK_ADD_WHO.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}
+      {units.players.length > 0 && (
+        <optgroup label="Player">
+          {units.players.map((p) => <option key={p.guid} value={`player:${p.guid}`}>{p.name}</option>)}
+        </optgroup>
+      )}
+      {units.enemies.length > 0 && (
+        <optgroup label="Enemy">
+          {units.enemies.map((name) => <option key={name} value={`enemy:${name}`}>{name}</option>)}
+        </optgroup>
+      )}
+    </>
+  );
+}
+
 const SELECT_CLASS =
-  "cursor-pointer rounded border border-zinc-700 bg-zinc-900 px-1 py-0.5 text-xs font-medium text-zinc-100 outline-none hover:border-zinc-500 focus:border-blue-500";
+  "max-w-40 cursor-pointer rounded border border-zinc-700 bg-zinc-900 px-1 py-0.5 text-xs font-medium text-zinc-100 outline-none hover:border-zinc-500 focus:border-blue-500";
 
 /** "+ Add" on the line chart legend: one-click built-in lines, a sentence builder, and paste. */
-export function TimelineQuickAdd({ series, onAdd }: TimelineQuickAddProps) {
+export function TimelineQuickAdd({ series, units, onAdd }: TimelineQuickAddProps) {
   const [open, setOpen] = useState(false);
   const [sentence, setSentence] = useState<QuickAddSentence>(KNOWN_LINES[0].sentence);
   const [copied, setCopied] = useState<TimelineSeriesConfig | null>(null);
@@ -104,11 +125,11 @@ export function TimelineQuickAdd({ series, onAdd }: TimelineQuickAddProps) {
             </select>
             <span>from</span>
             <select aria-label="From" className={SELECT_CLASS} value={sentence.from} onChange={(e) => pick("from", e.target.value)}>
-              {QUICK_ADD_WHO.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}
+              <WhoOptions units={units} />
             </select>
             <span>to</span>
             <select aria-label="To" className={SELECT_CLASS} value={sentence.to} onChange={(e) => pick("to", e.target.value)}>
-              {QUICK_ADD_WHO.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}
+              <WhoOptions units={units} />
             </select>
           </div>
           <div className="mt-2 flex items-center justify-between gap-2">
@@ -116,7 +137,7 @@ export function TimelineQuickAdd({ series, onAdd }: TimelineQuickAddProps) {
             <button
               type="button"
               className="cursor-pointer rounded bg-blue-600 px-2 py-1 font-medium text-white hover:bg-blue-500"
-              onClick={() => add(buildSentenceSeries(sentence, series))}
+              onClick={() => add(buildSentenceSeries(sentence, series, units))}
             >
               Add line
             </button>
