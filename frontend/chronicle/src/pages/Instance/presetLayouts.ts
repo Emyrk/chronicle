@@ -141,11 +141,11 @@ const THREE_PANEL_GRID: GridEditorItem[] = [
   { id: "panel-3", title: "Panel 3", x: 6, y: 5, w: 6, h: 5, minW: 4 },
 ];
 
-/** Line chart at Summary's height (4 rows) + 2 half-width panels */
-const LINE_CHART_TWO_PANEL_GRID: GridEditorItem[] = [
-  { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 12, h: 4, minW: 4 },
-  { id: "panel-2", title: "Panel 2", x: 0, y: 4, w: 6, h: 5, minW: 4 },
-  { id: "panel-3", title: "Panel 3", x: 6, y: 4, w: 6, h: 5, minW: 4 },
+/** Line chart at Summary's height (4 rows), a wide panel (8 cols) and a narrow one (4 cols) below */
+const LINE_CHART_WIDE_NARROW_GRID: GridEditorItem[] = [
+  { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 12, h: 4, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+  { id: "panel-2", title: "Panel 2", x: 0, y: 4, w: 8, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+  { id: "panel-3", title: "Friendly Fire", x: 8, y: 4, w: 4, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
 ];
 
 // ── Standard damage filters ─────────────────────────────────────────────────
@@ -185,11 +185,11 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "damage",
     label: "Dmg Done",
     kind: "panels",
-    layoutItems: LINE_CHART_TWO_PANEL_GRID,
+    layoutItems: LINE_CHART_WIDE_NARROW_GRID,
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_done",
-      "panel-3": "enemy_damage_taken",
+      "panel-3": "damage_done_friendly_fire",
     },
     panelOptions: {
       "panel-1": timelineOption(["s1", "s2", "s3", "s4"], { background: "none" }),  // only Damage Done, no durability
@@ -198,7 +198,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
       "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_TARGET_ENEMIES_FILTER],
       "panel-3": [
         DAMAGE_TIME_RANGE_FILTER,
-        { type: "source_type", value: "selected_players", applyTo: ["damage"] },
+        { type: "target_type", value: "selected_players", applyTo: ["damage"] },
       ],
     },
   },
