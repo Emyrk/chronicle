@@ -91,3 +91,9 @@ it("displays the authoritative response dataset identity once loaded", () => {
   state.catalog.data.dataset_id = "dataset-resolved"
   expect(renderPage()).toContain("Dataset: dataset-resolved")
 })
+
+it("collapses the inference explainer by default so the class picker stays visible", () => {
+  const html = renderPage()
+  expect(html).toMatch(/<details class="group">/)
+  expect(html.indexOf("Specialization inference")).toBeLessThan(html.indexOf("Choose a class"))
+})
