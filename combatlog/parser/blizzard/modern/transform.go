@@ -51,6 +51,7 @@ type transformReader struct {
 	combatLogVersion            int
 	advancedCombatFields        int
 	preserveAdvancedFieldLayout bool
+	ignoreOverhealing           bool
 	// zoneArgs holds the last ZONE_CHANGE arguments and copyID the per-copy
 	// identifier observed in creature GUIDs for that zone's map. Repeated runs
 	// of one dungeon share a map ID but use a new copy ID after each reset.
@@ -566,7 +567,13 @@ func (r *transformReader) normalizeSuffix(event string, fields []string) ([]stri
 				return []string{fields[1], fields[2], fields[3], fields[4]}, nil
 			}
 			// v9: amount, effectiveAmount, overhealing, absorbed, critical.
-			return []string{fields[0], fields[2], fields[3], fields[4]}, nil
+			overheal := fields[2]
+			if r.ignoreOverhealing {
+				// Crusader 2.5.3 reports unreliable overhealing. Keep the total
+				// amount and let the instance hook estimate overheal from deficits.
+				overheal = "0"
+			}
+			return []string{fields[0], overheal, fields[3], fields[4]}, nil
 		}
 	case strings.HasSuffix(event, "_ENERGIZE"):
 		if len(fields) >= 3 {

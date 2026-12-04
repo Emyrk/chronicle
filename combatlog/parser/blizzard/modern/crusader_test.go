@@ -73,6 +73,49 @@ func TestCrusader253Native(t *testing.T) {
 	assert.Equal(t, map[string]int{"damage": 2, "heal": 1, "resource": 1, "cast": 1, "aura": 1, "death": 1, "dispel": 1}, counts)
 }
 
+// Crusader's raw overhealing is unreliable. Preserve total healing, but clear
+// overhealing before the instance hook estimates it from health deficits.
+func TestCrusader253DiscardsRawOverhealing(t *testing.T) {
+	t.Parallel()
+	const unit = `Player-1-00000001,"Healer-",0x514,0x0,`
+	const advanced = `0000000000000000,0000000000000000,0,0,0,0,0,-1,0,0,0,0.00,0.00,332,0.0000,0,`
+	for _, event := range []string{"SPELL_HEAL", "SPELL_PERIODIC_HEAL"} {
+		t.Run(event, func(t *testing.T) {
+			t.Parallel()
+			input := strings.Join([]string{
+				`12/3 20:00:00.000  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,0,BUILD_VERSION,2.5.3,PROJECT_ID,5`,
+				`12/3 20:00:01.000  ` + event + `,` + unit + unit + `2061,"Flash Heal",0x2,` + advanced + `800,300,500,0,nil`,
+			}, "\n")
+			for _, crusader := range []bool{true, false} {
+				newParser := NewHermesProxy
+				wantOverheal := int32(500)
+				if crusader {
+					newParser = NewCrusader253
+					wantOverheal = 0
+				}
+				p, err := newParser(context.Background(), slog.Default(), strings.NewReader(input), hermesProxyTestDB{}, hermesProxyTestDB{}, nil)
+				require.NoError(t, err)
+				heals := 0
+				for {
+					batch, err := p.Advance(context.Background())
+					for _, msg := range batch {
+						if heal, ok := msg.(*messages.Heal); ok {
+							heals++
+							assert.Equal(t, int32(800), heal.Amount)
+							assert.Equal(t, wantOverheal, heal.Overheal, "crusader=%t", crusader)
+						}
+					}
+					if err == io.EOF {
+						break
+					}
+					require.NoError(t, err)
+				}
+				assert.Equal(t, 1, heals)
+			}
+		})
+	}
+}
+
 type crusaderShieldTestDB struct{ hermesProxyTestDB }
 
 func (crusaderShieldTestDB) Spell(_ context.Context, id chrondbc.SpellID) (*chrondbc.Spell, error) {

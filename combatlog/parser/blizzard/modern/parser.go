@@ -113,7 +113,7 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 // event payloads use Blizzard's v9 layout, while timestamps use the legacy
 // month/day layout and ChronicleCompanion data is relayed through cast failures.
 func NewHermesProxy(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
-	return newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg)
+	return newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg, false)
 }
 
 // NewCrusader253 creates a parser for Crusader Storm's 2.5.3 client. Like
@@ -121,7 +121,7 @@ func NewHermesProxy(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB
 // even with ADVANCED_LOG_ENABLED=0. Companion payloads are optional and use the
 // same SPELL_CAST_FAILED framing as the 3.3.5a addon.
 func NewCrusader253(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
-	p, err := newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg)
+	p, err := newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg, true)
 	if err != nil {
 		return nil, err
 	}
@@ -138,8 +138,9 @@ func NewCrusader253(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB
 	return p, nil
 }
 
-func newLegacyV9Parser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
+func newLegacyV9Parser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry, ignoreOverhealing bool) (*Parser, error) {
 	transformer := newHermesProxyTransformReader(r)
+	transformer.ignoreOverhealing = ignoreOverhealing
 	p, err := newParser(ctx, logger, transformer, wowDB, gear, reg)
 	if err != nil {
 		return nil, err
