@@ -99,7 +99,7 @@ import { createCompanionStatsPanel } from "./CompanionStats/CompanionStats";
 import { createPlayerTimelinePanel } from "./PlayerTimeline/PlayerTimeline";
 import { createPullsAndCleanupPanel } from "./PullsAndCleanup/PullsAndCleanup";
 import { describeEntityFilterSides, resolveEntityScope, selectionBadge } from "./entityScope";
-import { EntityScopeDetails, SelectionBadge } from "./EntityScopeDetails";
+import { EntityScopeDetails } from "./EntityScopeDetails";
 import { EntityScopeContext } from "./entityScopeContext";
 // TODO: Avoidance panel requires spell school data which isn't available yet
 // import { createAvoidancePanel } from "./Avoidance/Avoidance";
@@ -1025,42 +1025,42 @@ function BuiltinEventsPanel({
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                {!panel.disableCardFlip && <HintTooltip>
+                {!panel.disableCardFlip && <HintTooltip delayDuration={panelSelectionBadge ? 120 : undefined}>
                   <TooltipTrigger asChild>
                     <span
-                      className={hasCustomFilters ? "text-emerald-500 cursor-pointer" : "text-muted-foreground cursor-pointer"}
+                      className={cn(
+                        "relative cursor-pointer",
+                        hasCustomFilters ? "text-emerald-500" : panelSelectionBadge ? "text-sky-400" : "text-muted-foreground",
+                      )}
                       onClick={(e) => {
                         setFilterContextMenu({ x: e.clientX, y: e.clientY });
                       }}
                       data-lesson-target="filters"
+                      data-selection-scope={panelSelectionBadge ?? undefined}
                     >
                       <Filter className="h-3.5 w-3.5" />
+                      {hasCustomFilters && panelSelectionBadge && (
+                        <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-sky-400 ring-1 ring-card" />
+                      )}
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent side="top" hideArrow className="p-3 bg-card text-card-foreground border border-border">
+                  <TooltipContent side="top" hideArrow className="max-w-80 p-3 bg-card text-card-foreground border border-border">
+                    {panelSelectionBadge && (
+                      <EntityScopeDetails
+                        label={`${customTitle || panel.label} · ${panelSelectionBadge}`}
+                        sides={describeEntityFilterSides(appliedFilters, entityScope)}
+                        follows
+                      />
+                    )}
                     {hasCustomFilters ? (
-                      <FilterSummaryCard filters={customFilters ?? []} />
-                    ) : (
+                      <div className={panelSelectionBadge ? "mt-2 border-t border-border pt-2" : undefined}>
+                        <FilterSummaryCard filters={customFilters ?? []} />
+                      </div>
+                    ) : !panelSelectionBadge && (
                       <span className="text-xs text-muted-foreground">No custom filters</span>
                     )}
                   </TooltipContent>
                 </HintTooltip>}
-                {panelSelectionBadge && (
-                  <HintTooltip delayDuration={120}>
-                    <TooltipTrigger asChild>
-                      <span className="cursor-default" data-testid="panel-selection-badge">
-                        <SelectionBadge text={panelSelectionBadge} />
-                      </span>
-                    </TooltipTrigger>
-                    <TooltipContent side="top" hideArrow className="max-w-72 px-2.5 py-2">
-                      <EntityScopeDetails
-                        label={customTitle || panel.label}
-                        sides={describeEntityFilterSides(appliedFilters, entityScope)}
-                        follows
-                      />
-                    </TooltipContent>
-                  </HintTooltip>
-                )}
                 {!panel.disableCardFlip && filterContextMenu && (
                   <FilterContextMenu
                     position={filterContextMenu}
