@@ -35791,6 +35791,15 @@ func (q *sqlQuerier) ListSpellRangesByDataset(ctx context.Context, datasetID uui
 	return items, nil
 }
 
+const deleteDatasetSpellRankChains = `-- name: DeleteDatasetSpellRankChains :exec
+DELETE FROM world_spell_chain WHERE dataset_id = $1
+`
+
+func (q *sqlQuerier) DeleteDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteDatasetSpellRankChains, datasetID)
+	return err
+}
+
 const getDatasetSpellRankChains = `-- name: GetDatasetSpellRankChains :many
 SELECT spell_id, prev_spell, first_spell, rank, req_spell, dataset_id FROM world_spell_chain WHERE dataset_id = $1 ORDER BY first_spell, rank, spell_id
 `
@@ -35820,6 +35829,41 @@ func (q *sqlQuerier) GetDatasetSpellRankChains(ctx context.Context, datasetID uu
 		return nil, err
 	}
 	return items, nil
+}
+
+const insertDatasetSpellRankChain = `-- name: InsertDatasetSpellRankChain :exec
+INSERT INTO world_spell_chain (dataset_id, spell_id, prev_spell, first_spell, rank)
+VALUES ($1, $2, $3, $4, $5)
+`
+
+type InsertDatasetSpellRankChainParams struct {
+	DatasetID  uuid.UUID `db:"dataset_id" json:"dataset_id"`
+	SpellID    int32     `db:"spell_id" json:"spell_id"`
+	PrevSpell  int32     `db:"prev_spell" json:"prev_spell"`
+	FirstSpell int32     `db:"first_spell" json:"first_spell"`
+	Rank       int32     `db:"rank" json:"rank"`
+}
+
+func (q *sqlQuerier) InsertDatasetSpellRankChain(ctx context.Context, arg InsertDatasetSpellRankChainParams) error {
+	_, err := q.db.Exec(ctx, insertDatasetSpellRankChain,
+		arg.DatasetID,
+		arg.SpellID,
+		arg.PrevSpell,
+		arg.FirstSpell,
+		arg.Rank,
+	)
+	return err
+}
+
+const lockDatasetSpellRankSnapshot = `-- name: LockDatasetSpellRankSnapshot :one
+SELECT id FROM datasets WHERE id = $1 FOR UPDATE
+`
+
+func (q *sqlQuerier) LockDatasetSpellRankSnapshot(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lockDatasetSpellRankSnapshot, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
 }
 
 const deleteAllTelemetryNotices = `-- name: DeleteAllTelemetryNotices :exec

@@ -6904,6 +6904,12 @@ export interface SpeedrunRulesResponse {
     readonly level_range?: SpeedrunLevelRangeRequirement;
 }
 
+// From chroniclesdk/spell_ranks.go
+export interface SpellRankLink {
+    readonly previous: number;
+    readonly next: number;
+}
+
 // From chroniclesdk/account.go
 export interface StartAccountPurgeRequest {
     /**
@@ -7650,6 +7656,15 @@ export interface UploadKey {
      * Secret is only populated on creation response (shown once).
      */
     readonly secret?: string;
+}
+
+// From chroniclesdk/spell_ranks.go
+/**
+ * UploadSpellRanksRequest is a complete snapshot of explicit client rank links.
+ * A non-nil, empty list explicitly replaces the snapshot with no chains.
+ */
+export interface UploadSpellRanksRequest {
+    readonly links: readonly SpellRankLink[];
 }
 
 // From chroniclesdk/user.go

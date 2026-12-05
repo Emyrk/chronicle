@@ -68,6 +68,28 @@ Preserve modern source data losslessly in the normalized tables. The three-slot 
 
 Do not reduce normalized data to fit the legacy model. Update consumers to use `Spell.Effects`, `Spell.Powers`, and `Spell.Variants` incrementally as concrete semantic gaps arise. A consumer fix should define its intended difficulty, power, and effect-index behavior rather than applying a repository-wide lossy rule.
 
+## Client spell ranks
+
+`dbcdata import` includes `spell-ranks` by default, including calls from
+`scripts/upload-dbc/legacy.sh`. It reads explicit `SkillLineAbility.dbc`
+`SupercededBySpell` or `SupercedesSpell` links using the client build's layout.
+It does not infer ranks from names, levels, descriptions, or talent positions.
+Missing files, unsupported layouts, malformed records, branches, merges, and
+cycles fail the import before uploads begin.
+
+`PUT /game-data/datasets/{datasetID}/spell-ranks` accepts a complete `links`
+snapshot under the existing world-data admin permission. A successful upload
+replaces that dataset's `world_spell_chain` rows (including stale rows), with
+`req_spell = 0`, and publishes the talent cache generation in the same
+transaction. A validated empty list explicitly clears the snapshot; an absent
+or null list is an error. Client links are authoritative, with no source
+precedence or second chain table. The obsolete world-dump importer is unchanged
+and must not be used to refresh these snapshots.
+
+Talent-point `spellRanks` and `maxRank` remain unchanged. For example, Octo's
+Repentance talent still grants only spell 20066 with one talent point, while
+its client spell chain is 20066 → 51557 → 51558.
+
 ## Relevant implementation files
 
 - `database/gamedb/chrondbc/convert.go`

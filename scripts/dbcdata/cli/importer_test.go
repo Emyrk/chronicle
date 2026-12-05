@@ -89,3 +89,9 @@ func TestSpellCompanionImportersPrecedeSpells(t *testing.T) {
 		require.Less(t, index, spellIndex, "%s must upload before Spell.dbc", key)
 	}
 }
+
+func TestSpellRankImporterRegistered(t *testing.T) {
+	t.Parallel()
+	_, ok := ImporterByKey("spell-ranks")
+	require.True(t, ok, "default import must include client spell ranks")
+}
