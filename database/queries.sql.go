@@ -35791,6 +35791,37 @@ func (q *sqlQuerier) ListSpellRangesByDataset(ctx context.Context, datasetID uui
 	return items, nil
 }
 
+const getDatasetSpellRankChains = `-- name: GetDatasetSpellRankChains :many
+SELECT spell_id, prev_spell, first_spell, rank, req_spell, dataset_id FROM world_spell_chain WHERE dataset_id = $1 ORDER BY first_spell, rank, spell_id
+`
+
+func (q *sqlQuerier) GetDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) ([]WorldSpellChain, error) {
+	rows, err := q.db.Query(ctx, getDatasetSpellRankChains, datasetID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []WorldSpellChain
+	for rows.Next() {
+		var i WorldSpellChain
+		if err := rows.Scan(
+			&i.SpellID,
+			&i.PrevSpell,
+			&i.FirstSpell,
+			&i.Rank,
+			&i.ReqSpell,
+			&i.DatasetID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const deleteAllTelemetryNotices = `-- name: DeleteAllTelemetryNotices :exec
 DELETE FROM telemetry_notices
 `

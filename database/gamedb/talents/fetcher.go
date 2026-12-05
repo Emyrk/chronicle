@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/internal/lrucache"
 	"github.com/Emyrk/chronicle/internal/services/servicecache"
 	"github.com/google/uuid"
@@ -29,6 +30,7 @@ type TalentFetcher interface {
 // database.Store satisfies this implicitly.
 type TalentQuerier interface {
 	GetDatasetTalentTrees(ctx context.Context, datasetID uuid.UUID) ([]byte, error)
+	GetDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) ([]database.WorldSpellChain, error)
 }
 
 type fetcher struct {
@@ -73,6 +75,13 @@ func (f *fetcher) TalentTrees(ctx context.Context, datasetID uuid.UUID) (*Talent
 		return nil, fmt.Errorf("unmarshal talent trees for dataset %s: %w", datasetID, err)
 	}
 
+	chains, err := f.db.GetDatasetSpellRankChains(ctx, datasetID)
+	if err != nil {
+		return nil, fmt.Errorf("get spell rank chains for dataset %s: %w", datasetID, err)
+	}
+	for _, chain := range chains {
+		data.SpellRankChains = append(data.SpellRankChains, SpellRankChain{SpellID: chain.SpellID, PrevSpell: chain.PrevSpell, FirstSpell: chain.FirstSpell, Rank: chain.Rank})
+	}
 	f.cache.Add(datasetID, &data)
 	return &data, nil
 }

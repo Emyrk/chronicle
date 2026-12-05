@@ -27,6 +27,11 @@ func TestSpecInferenceTriggersHTTP(t *testing.T) {
 		{Name: "Holy", OrderIndex: 0, Talents: []talents.TalentEntry{{Name: "Beacon", TierID: 10, TabIndex: 7, SpellRanks: []int32{53564, 53563}}}},
 		{Name: "Protection", OrderIndex: 1}, {Name: "Retribution", OrderIndex: 2},
 	}}}}
+	data.SpellRankChains = []talents.SpellRankChain{
+		{SpellID: 53563, FirstSpell: 53563, Rank: 1},
+		{SpellID: 99999, FirstSpell: 53563, PrevSpell: 53563, Rank: 2},
+	}
+	require.Len(t, wowspec.CapstoneCatalog(data), 3)
 	for _, tc := range []struct {
 		name, query string
 		data        *talents.TalentTreeData

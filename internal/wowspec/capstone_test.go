@@ -61,3 +61,52 @@ func TestCapstoneCatalogFailsClosed(t *testing.T) {
 		require.NotEqual(t, int32(53385), trigger.SpellID)
 	}
 }
+
+func TestCapstoneVerifiedRanks(t *testing.T) {
+	t.Parallel()
+	fixture := func() *talents.TalentTreeData {
+		d := catalogFixture()
+		d.Classes[2].Tabs[0].Talents[0].SpellRanks = []int32{20066}
+		d.SpellRankChains = []talents.SpellRankChain{{SpellID: 20066, FirstSpell: 20066, Rank: 1}, {SpellID: 51557, PrevSpell: 20066, FirstSpell: 20066, Rank: 2}, {SpellID: 51558, PrevSpell: 51557, FirstSpell: 20066, Rank: 3}}
+		return d
+	}
+	d := fixture()
+	for _, spell := range []int32{20066, 51557, 51558} {
+		cap, ok := ResolveCapstone(d, "PALADIN", spell)
+		require.True(t, ok)
+		require.Equal(t, spell, cap.SpellID)
+		require.Equal(t, "Retribution", cap.Spec)
+		require.Equal(t, 4, cap.Node)
+		require.Contains(t, CapstoneCatalog(d), cap)
+	}
+	// Multiple ranks listed by the same node are one owner, not ambiguity.
+	d.Classes[2].Tabs[0].Talents[0].SpellRanks = []int32{20066, 51557}
+	_, ok := ResolveCapstone(d, "PALADIN", 51558)
+	require.True(t, ok)
+	for _, tc := range []struct {
+		name  string
+		alter func(*talents.TalentTreeData)
+	}{
+		{"no dataset chain", func(d *talents.TalentTreeData) { d.SpellRankChains = nil }},
+		{"missing predecessor", func(d *talents.TalentTreeData) { d.SpellRankChains = d.SpellRankChains[1:] }},
+		{"wrong predecessor", func(d *talents.TalentTreeData) { d.SpellRankChains[2].PrevSpell = 999 }},
+		{"cycle", func(d *talents.TalentTreeData) { d.SpellRankChains[0].PrevSpell = 51558 }},
+		{"duplicate rank", func(d *talents.TalentTreeData) { d.SpellRankChains[2].Rank = 2 }},
+		{"duplicate ID", func(d *talents.TalentTreeData) { d.SpellRankChains = append(d.SpellRankChains, d.SpellRankChains[2]) }},
+		{"unrelated talent owner", func(d *talents.TalentTreeData) { d.Classes[2].Tabs[1].Talents[0].SpellRanks = []int32{51557} }},
+		{"nonterminal owner", func(d *talents.TalentTreeData) {
+			d.Classes[2].Tabs[0].Talents = append(d.Classes[2].Tabs[0].Talents, talents.TalentEntry{TierID: 1, TabIndex: 1, SpellRanks: []int32{51557}})
+		}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			d := fixture()
+			tc.alter(d)
+			_, ok := ResolveCapstone(d, "PALADIN", 51558)
+			require.False(t, ok)
+			for _, cap := range CapstoneCatalog(d) {
+				require.NotEqual(t, int32(51558), cap.SpellID)
+			}
+		})
+	}
+}

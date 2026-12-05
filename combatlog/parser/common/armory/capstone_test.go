@@ -1,6 +1,7 @@
 package armory
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -208,4 +209,37 @@ func TestParserCapstoneCatalogParity(t *testing.T) {
 		count += len(spells)
 	}
 	require.Equal(t, len(catalog), count)
+}
+
+func TestCapstoneHigherRankOwnershipAndEvidence(t *testing.T) {
+	t.Parallel()
+	for _, owned := range []bool{false, true} {
+		t.Run(fmt.Sprint(owned), func(t *testing.T) {
+			t.Parallel()
+			data := capstoneDataset()
+			data.Classes[2].Tabs[2].Talents[0].SpellRanks = []int32{20066}
+			data.SpellRankChains = []talents.SpellRankChain{{SpellID: 20066, FirstSpell: 20066, Rank: 1}, {SpellID: 51557, PrevSpell: 20066, FirstSpell: 20066, Rank: 2}, {SpellID: 51558, PrevSpell: 51557, FirstSpell: 20066, Rank: 3}}
+			units := unitdb.New(nil)
+			tracker := New(units)
+			tracker.SetTalentData(data)
+			id := guid.GUID(10)
+			build := &combatant.Talents{Trees: [3][]uint8{{0, 0, 0}, {0}, {0}}}
+			if owned {
+				build.Trees[2][0] = 1
+			}
+			units.Players[id] = combatant.Combatant{Guid: id, HeroClass: types.HeroClassesPALADIN, Talents: build}
+			tracker.observeCapstone(&messages.SpellGo{Caster: id, SpellID: 51558})
+			if owned {
+				require.Equal(t, build, units.Players[id].Talents)
+				require.Nil(t, units.Players[id].InferredSpecialization)
+			} else {
+				require.Nil(t, units.Players[id].Talents)
+				require.Equal(t, &combatant.InferredSpecialization{Spec: "Retribution", SpellID: 51558}, units.Players[id].InferredSpecialization)
+				epoch := units.Players[id].TalentEpoch
+				tracker.observeCapstone(&messages.SpellGo{Caster: id, SpellID: 51557})
+				require.Equal(t, epoch, units.Players[id].TalentEpoch)
+				require.Equal(t, int32(51558), units.Players[id].InferredSpecialization.SpellID)
+			}
+		})
+	}
 }

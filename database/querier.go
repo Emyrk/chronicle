@@ -425,6 +425,7 @@ type sqlcQuerier interface {
 	// Returns row counts for each per-dataset data table, plus whether talent
 	// trees have been imported. Used by the dataset management UI.
 	GetDatasetImportSummary(ctx context.Context, datasetID uuid.UUID) (GetDatasetImportSummaryRow, error)
+	GetDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) ([]WorldSpellChain, error)
 	GetDatasetTalentTrees(ctx context.Context, datasetID uuid.UUID) ([]byte, error)
 	GetDeploymentInfo(ctx context.Context) (DeploymentInfo, error)
 	GetDiscordAnnouncement(ctx context.Context, id uuid.UUID) (GuildDiscordLogAnnouncement, error)
