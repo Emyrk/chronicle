@@ -43,8 +43,8 @@ describe("Class details inference catalog", () => {
     expect(html).toContain("actual indexed talent allocation")
     expect(html).toContain("matching specialization label alone is not enough")
     expect(html).toContain("Earlier encounters are never rewritten")
-    expect(html).toContain("Dataset reimport is not required")
-    expect(html).toContain("reparsed")
+    expect(html).not.toContain("Dataset reimport is not required")
+    expect(html).not.toContain("Existing logs may need to be reparsed")
     expect(html).toContain("inferred; talent data missing")
   })
 

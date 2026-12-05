@@ -153,12 +153,6 @@ export function SpecInferenceDetails({
               </div>
             )}
           </div>
-
-          <p className="rounded-lg border border-border bg-muted/30 p-3 text-sm leading-relaxed text-muted-foreground">
-            Dataset reimport is not required: the existing importer already stores the fields used
-            by this catalog. Existing logs may need to be reparsed to apply inference; opening this
-            page does not change previously processed logs.
-          </p>
         </div>
       </details>
     </section>
