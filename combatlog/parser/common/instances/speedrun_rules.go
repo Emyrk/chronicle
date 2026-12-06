@@ -187,7 +187,7 @@ func MoltenCoreDamageTargets(fl database.WoWFlavor) map[string]rankings.DamageTa
 		"Ragnaros":                 entries(11502, 12143),        // Son of Flame
 	}
 	if fl.Has(database.FlavorTurtle, database.FlavorNightmareOfUrsol, database.FlavorOctoWoW) {
-		rules["Incindis"] = bossOnly
+		rules["Incindis"] = entries(52145, 52146, 52148, 52149) // Incindis Egg, Spawn of Incindis, Flameskin Incendosaur
 		rules["Basalthar & Smoldaris"] = bossOnly
 		rules["Sorcerer-Thane Thaurissan"] = entries(57642, 57643) // Image of Sorcerer-Thane
 	} else {

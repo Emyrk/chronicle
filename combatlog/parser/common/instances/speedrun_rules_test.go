@@ -39,17 +39,17 @@ func TestMoltenCoreDamageTargets(t *testing.T) {
 			"Gehennas": entries(12259, 11661),
 		}},
 		{name: "turtle", flavor: database.WoWFlavor{database.FlavorTurtle}, extra: map[string]rankings.DamageTargets{
-			"Incindis":                  bossOnly,
+			"Incindis":                  entries(52145, 52146, 52148, 52149),
 			"Basalthar & Smoldaris":     bossOnly,
 			"Sorcerer-Thane Thaurissan": entries(57642, 57643),
 		}},
 		{name: "nightmare", flavor: database.WoWFlavor{database.FlavorNightmareOfUrsol}, extra: map[string]rankings.DamageTargets{
-			"Incindis":                  bossOnly,
+			"Incindis":                  entries(52145, 52146, 52148, 52149),
 			"Basalthar & Smoldaris":     bossOnly,
 			"Sorcerer-Thane Thaurissan": entries(57642, 57643),
 		}},
 		{name: "octowow", flavor: database.WoWFlavor{database.FlavorOctoWoW}, extra: map[string]rankings.DamageTargets{
-			"Incindis":                  bossOnly,
+			"Incindis":                  entries(52145, 52146, 52148, 52149),
 			"Basalthar & Smoldaris":     bossOnly,
 			"Sorcerer-Thane Thaurissan": entries(57642, 57643),
 		}},
