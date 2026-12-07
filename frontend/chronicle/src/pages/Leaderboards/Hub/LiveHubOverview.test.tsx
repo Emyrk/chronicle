@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { MemoryRouter } from "react-router-dom"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { RankingsBoxPlotStats } from "@/api/typesGenerated"
-import { useRankingsLeaderboard } from "@/api/rankingsQueries"
+import { useRankingsLeaderboard, useRankingsStats } from "@/api/rankingsQueries"
 import type { HubSummary } from "./hubSummaryAdapter"
 import type { HubLiveTabContext } from "./LeaderboardHub"
 import { LiveHubOverview } from "./LiveHubOverview"
@@ -73,6 +73,32 @@ describe("live Hub overview", () => {
     // Peak carries the DPS behind it, on the ratings card and the boss cards.
     expect(html).toContain("1,312 dps")
     expect(html).toContain("1,312/s")
+  })
+
+  it.each([
+    { label: "whole raid", selected: [], expected: "Ragnaros,Golemagg" },
+    { label: "single boss", selected: ["Ragnaros"], expected: "Ragnaros" },
+    { label: "multiple bosses", selected: ["Golemagg", "Ragnaros"], expected: "Golemagg,Ragnaros" },
+    { label: "bosses with Trash", selected: ["Ragnaros", "Trash"], expected: "Ragnaros" },
+  ])("excludes Trash from overview statistics for $label", ({ selected, expected }) => {
+    renderToStaticMarkup(
+      <MemoryRouter>
+        <LiveHubOverview
+          context={context({
+            scope: { cls: "MAGE", boss: selected.length === 1 ? selected[0] : undefined },
+            ...(selected.length ? { selection: { kind: "bosses", bosses: selected } } : {}),
+          })}
+          summary={summary}
+          realmIDs={[]}
+          bosses={["Ragnaros", "Golemagg", "Trash"]}
+        />
+      </MemoryRouter>,
+    )
+    // Both the selected role and the class's off-role distribution use the same boss-only population.
+    expect(vi.mocked(useRankingsStats).mock.calls).toEqual([
+      [{ instance_names: "Molten Core", encounter_names: expected, realm_names: undefined, difficulty_names: "", max_players: 0, exact_cohort: true, metric: "dps" }, true, { retry: false }],
+      [{ instance_names: "Molten Core", encounter_names: expected, realm_names: undefined, difficulty_names: "", max_players: 0, exact_cohort: true, metric: "hps" }, true, { retry: false }],
+    ])
   })
 
   it("renders published dungeon ratings and performances for the default cohort", () => {

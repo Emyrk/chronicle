@@ -67,7 +67,9 @@ export function LiveHubOverview({
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
-  const pickedNames = (chosen.length ? chosen : bosses).join(",") || undefined;
+  const pickedNames = (chosen.length ? chosen : bosses)
+    .filter((name) => name !== "Trash")
+    .join(",") || undefined;
   const performance = useRankingsLeaderboard(
     {
       instance_names: instanceName,
@@ -101,10 +103,10 @@ export function LiveHubOverview({
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
-  // Shared with the Statistics tab's queries, so switching tabs reuses them.
+  // Match the Statistics tab's explicit boss selection. An unfiltered request includes Trash.
   const statsParams = {
     instance_names: instanceName,
-    encounter_names: scope.boss,
+    encounter_names: pickedNames,
     realm_names: realmName,
     ...exact,
   };
