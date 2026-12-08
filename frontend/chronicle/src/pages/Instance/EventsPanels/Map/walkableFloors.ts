@@ -344,7 +344,7 @@ export function buildFloorTracks(options: FloorTrackOptions): FloorTracks {
  * `tolerance` from the path it was built from (other data: the caller falls
  * back to probing).
  */
-export function floorTrackAt(track: FloorTrack, ms: number, x: number, z: number, tolerance: number): number | null {
+export function floorTrackAt(track: FloorTrack, ms: number, x: number, z: number, tolerance: number, strictSupport = false): number | null {
   const last = track.ms.length - 1;
   if (last < 0) return null;
   // The last step at or before `ms`.
@@ -367,10 +367,12 @@ export function floorTrackAt(track: FloorTrack, ms: number, x: number, z: number
     if (Math.hypot(px - x, pz - z) <= tolerance) {
       const a = floorOf(low);
       const b = floorOf(next);
-      if (a === null || b === null) return a ?? b;
+      if (strictSupport && t === 0) return a;
+      if (strictSupport && t === 1) return b;
+      if (a === null || b === null) return strictSupport ? null : a ?? b;
       return a + (b - a) * t;
     }
-    if (near(next)) return floorOf(next);
+    if (!strictSupport && near(next)) return floorOf(next);
   }
   // Samples logged at the same time: any of their steps.
   for (let i = low; i >= 0 && track.ms[i] === track.ms[low]; i--) if (near(i)) return floorOf(i);

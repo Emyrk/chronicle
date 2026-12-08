@@ -1,3 +1,5 @@
+import { dungeonMeshDigestMatches } from "./encounterMeshCalibration";
+import { unitFloorPlacement } from "./unitFloorPlacement";
 import { dungeonMeshSHA256, encounterReferenceY, type EncounterHeightReference } from "./encounterHeightCalibration";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -355,6 +357,10 @@ export type DungeonMeshState = "loading" | "ready" | "failed";
 
 export interface DungeonMeshRequest {
   url: string;
+  /** Only reviewed encounter overrides require exact asset integrity. */
+  expectedSHA256?: string;
+  /** Hide unmeasured units without validated track support instead of guessing. */
+  strictFloorSupport?: boolean;
   /** The mesh entry's world-axis bounds: the ground the units project onto, which places the mesh under them. */
   bounds: WowMapFloorBounds;
   /** Tint for the `liquid_*` planes (lava); null keeps the GLB's own water. */
@@ -464,6 +470,8 @@ interface DungeonMeshCave {
 }
 
 interface DungeonMesh {
+  requestKey: string;
+  strictFloorSupport: boolean;
   sha256?: string;
   url: string;
   /** The entry's world bounds: the plan layer's world <-> scene transform. */
@@ -653,6 +661,8 @@ interface UnitObject {
   sampleMs: number | undefined;
   /** `floorY` came from the unit's floor track (no logged height), not a probe. */
   floorTracked: boolean;
+  floorSupported: boolean;
+  deathVisible: boolean;
   health: MapUnitHealth | null;
   /** The declutter gives it a health bar (hidden while it has a nameplate). */
   bar: boolean;
@@ -950,10 +960,11 @@ export class MapScene3D {
   // The real dungeon mesh while "3D map" is on; `dungeonMeshRequest` is the
   // load in flight (a later request or toggle-off abandons it).
   private dungeonMesh: DungeonMesh | null = null;
+  private conservativeFloorPlacement = false;
   // On the flat artwork: the map-percent step of one yard along world x and
   // world y (setFlatYards), for walking there.
   private flatYards: { x: MapPoint; y: MapPoint } | null = null;
-  private dungeonMeshRequest: { url: string } | null = null;
+  private dungeonMeshRequest: { url: string; key: string } | null = null;
   private readonly meshLight = new THREE.HemisphereLight(0xfff4e0, 0x6b5a48, 1.2);
   private focus: MapSceneFocus | null = null;
   // Scene point of `focus` at its floor height while the mesh is on.
@@ -1748,8 +1759,12 @@ export class MapScene3D {
    * through `onDungeonMesh`; a failed load leaves the tiles showing.
    */
   setDungeonMesh(request: DungeonMeshRequest | null) {
-    const current = this.dungeonMesh?.url ?? this.dungeonMeshRequest?.url ?? null;
-    if ((request?.url ?? null) === current) return;
+    const current = this.dungeonMesh?.requestKey ?? this.dungeonMeshRequest?.key ?? null;
+    const key = request ? JSON.stringify(request) : null;
+    const strictSupport = request?.strictFloorSupport === true;
+    const strictChanged = this.conservativeFloorPlacement !== strictSupport;
+    this.conservativeFloorPlacement = strictSupport;
+    if (key === current && !strictChanged) return;
     this.dungeonMeshRequest = null;
     this.directorRunning = false;
     this.directorSubject = null;
@@ -1764,8 +1779,9 @@ export class MapScene3D {
       this.placeCamera(this.viewport, ANGLED_OFFSET.clone().normalize());
       return;
     }
-    const pending = { url: request.url };
+    const pending = { url: request.url, key: key! };
     this.dungeonMeshRequest = pending;
+    if (strictSupport) for (const [guid, object] of this.units) this.placeUnit(guid, object, object.base.x, object.base.z);
     this.onDungeonMesh("loading");
     void this.loadDungeonMesh(request).then((mesh) => {
       if (this.disposed || this.dungeonMeshRequest !== pending) return;
@@ -1923,13 +1939,14 @@ export class MapScene3D {
       speed: inputs.speed,
       initialYaw: this.cameraYaw(),
       probe: this.followYawProbe(inputs.scale),
-      unitsAt: (ms) => source.unitsAt(ms).map((unit): DirectorUnit => {
+      unitsAt: (ms) => source.unitsAt(ms).flatMap((unit): DirectorUnit[] => {
         const { x, z } = mapPointToScene(unit.point, aspect, GROUND_WIDTH);
         // The sample's own height: logged, or the unit's floor track then (no-Z logs).
         const track = unit.z === undefined ? inputs.floors?.units.get(unit.guid) : undefined;
-        const floor = track ? floorTrackAt(track, ms, x, z, FLOOR_TRACK_TOLERANCE_YARDS * inputs.scale) : null;
+        const floor = track ? floorTrackAt(track, ms, x, z, FLOOR_TRACK_TOLERANCE_YARDS * inputs.scale, this.dungeonMesh?.strictFloorSupport) : null;
         const height = unit.z ?? (floor === null ? undefined : floor / inputs.scale);
-        return { guid: unit.guid, x, z, player: unit.player, boss: unit.boss, dead: unit.dead, height };
+        if (this.dungeonMesh?.strictFloorSupport && height === undefined) return [];
+        return [{ guid: unit.guid, x, z, player: unit.player, boss: unit.boss, dead: unit.dead, height }];
       }),
     });
     const slice = () => {
@@ -2166,7 +2183,18 @@ export class MapScene3D {
     const mesh = this.dungeonMesh;
     const loggedZ = object.loggedZ;
     const tracked = mesh && loggedZ === undefined ? this.trackedFloor(guid, object, x, z, mesh.scale) : null;
-    const floor = !mesh ? 0 : tracked ?? this.unitFloorHeights.heightAt(guid, x, z, this.probeCeiling(loggedZ, mesh.scale));
+    const floor = !mesh ? (this.conservativeFloorPlacement ? null : 0) : unitFloorPlacement(tracked, mesh.strictFloorSupport && loggedZ === undefined,
+      () => this.unitFloorHeights.heightAt(guid, x, z, this.probeCeiling(loggedZ, mesh.scale)));
+    object.floorSupported = floor !== null;
+    object.group.visible = object.floorSupported && object.deathVisible;
+    if (floor === null) {
+      object.floorTracked = false;
+      // Retain the current horizontal sample while hidden so completing the
+      // track can look it up at the same point, not at the previous position.
+      object.base.x = x;
+      object.base.z = z;
+      return;
+    }
     object.floorTracked = tracked !== null;
     const logged = mesh && loggedZ !== undefined ? loggedZ * mesh.scale : null;
     const y = mesh && logged !== null && logged - floor > AIRBORNE_YARDS * mesh.scale ? logged : floor;
@@ -2250,7 +2278,7 @@ export class MapScene3D {
   private trackedFloor(guid: string, object: UnitObject, x: number, z: number, scale: number): number | null {
     const track = this.floorTracks?.units.get(guid);
     if (!track || object.sampleMs === undefined) return null;
-    return floorTrackAt(track, object.sampleMs, x, z, FLOOR_TRACK_TOLERANCE_YARDS * scale);
+    return floorTrackAt(track, object.sampleMs, x, z, FLOOR_TRACK_TOLERANCE_YARDS * scale, this.dungeonMesh?.strictFloorSupport);
   }
 
   // Keeps the no-Z floor tracks current: a new source, aspect or mesh drops
@@ -2362,8 +2390,8 @@ export class MapScene3D {
   // copy of the node tree, which shares the parsed geometry and materials.
   private async loadDungeonMesh(request: DungeonMeshRequest): Promise<DungeonMesh | null> {
     const parsed = await parsedDungeonMesh(request);
-    if (!parsed) return null;
-    return { url: request.url, sha256: parsed.sha256, bounds: request.bounds, group: parsed.template.clone(), caves: parsed.caves, liquids: parsed.liquids, scale: parsed.scale, radius: parsed.radius };
+    if (!parsed || !dungeonMeshDigestMatches(request.expectedSHA256, parsed.sha256)) return null;
+    return { requestKey: JSON.stringify(request), strictFloorSupport: request.strictFloorSupport === true, url: request.url, sha256: parsed.sha256, bounds: request.bounds, group: parsed.template.clone(), caves: parsed.caves, liquids: parsed.liquids, scale: parsed.scale, radius: parsed.radius };
   }
 
   // Shows the mesh or the tiles, re-grounds every unit and re-applies the
@@ -2972,7 +3000,7 @@ export class MapScene3D {
       -((event.clientY - rect.top) / rect.height) * 2 + 1,
     );
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    const unitHit = this.raycaster.intersectObjects([...this.units.values()].map((unit) => unit.body), false)[0];
+    const unitHit = this.raycaster.intersectObjects([...this.units.values()].filter((unit) => unit.floorSupported).map((unit) => unit.body), false)[0];
     if (unitHit) {
       const guid = (unitHit.object.userData.guid as string | undefined) ?? null;
       const object = guid ? this.units.get(guid) : undefined;
@@ -3196,6 +3224,8 @@ export class MapScene3D {
       loggedZ: unit.z,
       sampleMs: unit.atMs,
       floorTracked: false,
+      floorSupported: true,
+      deathVisible: true,
       health: unit.health,
       bar: Boolean(unit.bar),
       miniatureUrl: unit.miniatureUrl,
@@ -3906,7 +3936,9 @@ export class MapScene3D {
     for (let index = 0; index < active.length; index++) {
       const effect = active[index];
       const target = this.units.get(effect.target);
-      if (!target) continue;
+      if (!target || !target.floorSupported) continue;
+      const sourceUnit = effect.source ? this.units.get(effect.source) : undefined;
+      if (sourceUnit && !sourceUnit.floorSupported) continue;
       const color = this.effectColor(effect.color);
       const fade = 1 - effect.progress;
       if (effect.type === "beam" || effect.type === "streak") {
@@ -4455,7 +4487,8 @@ export class MapScene3D {
       hostileModel,
       totem: object.kind === "pet" && guardianWell(object.name) === "totem",
     });
-    object.group.visible = state.unitVisible;
+    object.deathVisible = state.unitVisible;
+    object.group.visible = state.unitVisible && object.floorSupported;
     if (!hostileModel) return;
     object.body.visible = state.modelOpacity > 0;
     for (const material of object.bodyMaterials) {
@@ -4641,7 +4674,7 @@ export class MapScene3D {
       -((event.clientY - rect.top) / rect.height) * 2 + 1,
     );
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    const hit = this.raycaster.intersectObjects([...this.units.values()].map((unit) => unit.body), false)[0];
+    const hit = this.raycaster.intersectObjects([...this.units.values()].filter((unit) => unit.floorSupported).map((unit) => unit.body), false)[0];
     const guid = (hit?.object.userData.guid as string | undefined) ?? null;
     this.pointerInside = true;
     // The next frame re-picks the effect under the pointer.
@@ -5151,7 +5184,10 @@ export class MapScene3D {
     let count = 0;
     for (const object of this.units.values()) {
       const trail = object.trail;
-      if (!trail || object.dead) continue;
+      if (!trail || object.dead || !object.floorSupported) continue;
+      // Trail points carry no replay timestamps, so a reviewed no-Z track
+      // cannot authorize their height. Do not paint guessed trails across gaps.
+      if (mesh?.strictFloorSupport && object.loggedZ === undefined) continue;
       this.color.set(object.color);
       const opacity = TRAIL_LINE.opacity * (object.muted ? TRAIL_LINE.mutedFactor : 1);
       const last = trail.length - 1;
@@ -5182,7 +5218,7 @@ export class MapScene3D {
     for (const [guid, guardian] of this.units) {
       if (!guardian.owner || count >= MAX_OWNER_LINES) continue;
       const owner = this.units.get(guardian.owner);
-      if (!owner || owner.dead || guardian.dead) continue;
+      if (!owner || owner.dead || guardian.dead || !owner.floorSupported || !guardian.floorSupported) continue;
       const offset = count * 6;
       const from = guardian.group.position;
       const to = owner.group.position;
@@ -5828,12 +5864,13 @@ const parsedDungeonMeshes = new Map<string, Promise<ParsedDungeonMesh | null>>()
 const MAX_PARSED_DUNGEON_MESHES = 2;
 
 function parsedDungeonMesh(request: DungeonMeshRequest): Promise<ParsedDungeonMesh | null> {
-  let parsed = parsedDungeonMeshes.get(request.url);
+  const key = JSON.stringify(request);
+  let parsed = parsedDungeonMeshes.get(key);
   if (!parsed) {
     parsed = parseDungeonMesh(request);
-    parsedDungeonMeshes.set(request.url, parsed);
+    parsedDungeonMeshes.set(key, parsed);
     void parsed.then((result) => {
-      if (!result) parsedDungeonMeshes.delete(request.url);
+      if (!result) parsedDungeonMeshes.delete(key);
     });
     for (const oldest of parsedDungeonMeshes.keys()) {
       if (parsedDungeonMeshes.size <= MAX_PARSED_DUNGEON_MESHES) break;

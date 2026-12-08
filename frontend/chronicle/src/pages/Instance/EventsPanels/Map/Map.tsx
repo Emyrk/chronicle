@@ -562,9 +562,15 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
   useEffect(() => {
     if (prefetchUrl) dungeonMeshBytes(prefetchUrl).catch(() => {});
   }, [prefetchUrl]);
+  const meshCalibration = ready?.meshCalibration;
+  const strictFloorSupport = meshCalibration !== undefined;
   const dungeonMesh = useMemo((): DungeonMeshRequest | null =>
-    meshWanted && mesh && meshUrl ? { url: meshUrl, bounds: mesh.bounds, liquid: dungeonMeshLiquid(mesh) } : null,
-  [mesh, meshUrl, meshWanted]);
+    meshWanted && mesh && meshUrl ? {
+      url: meshUrl, bounds: mesh.bounds, liquid: dungeonMeshLiquid(mesh),
+      expectedSHA256: meshCalibration?.sha256,
+      strictFloorSupport,
+    } : null,
+  [mesh, meshUrl, meshWanted, meshCalibration?.sha256, strictFloorSupport]);
   const focusCentre = ready?.focusCentre ?? null;
   const fitZoom = ready?.fitByDefault ? ready.autoFit?.zoom ?? null : null;
   const focus = useMemo((): MapSceneFocus | null =>

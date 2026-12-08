@@ -1,0 +1,98 @@
+import type { WowMapFloorBounds, WowMapMeshInstance } from "@/pages/Technical/mapGallery";
+import type { EncounterHeightContext } from "./encounterHeightCalibration";
+
+/** A reviewed exception for one encounter, never a replacement for its shared floor. */
+export interface EncounterMeshCalibration {
+  id: string;
+  datasetId: string;
+  mapID: number;
+  positionMapID: number;
+  floor: number;
+  encounterName: string;
+  enemyEntry: number;
+  nativeBounds: WowMapFloorBounds;
+  sourceMeshPath: string;
+  mesh: WowMapMeshInstance;
+  meshSHA256: string;
+  axes: { x: 1 | -1; y: 1 | -1 };
+}
+
+export interface EncounterMeshContext extends EncounterHeightContext {
+  positionMapId: number | null;
+  floor: number | null;
+  nativeBounds?: WowMapFloorBounds;
+  sourceMesh: WowMapMeshInstance | null;
+}
+
+// Reviewed against the Auriaya patrol and real raid tracks; preserve shared-floor placement.
+const calibrations: readonly EncounterMeshCalibration[] = [
+  {
+    "id": "chromie-ulduar-auriaya-patrol-v1",
+    "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+    "mapID": 603,
+    "positionMapID": 530,
+    "floor": 3,
+    "encounterName": "Auriaya",
+    "enemyEntry": 33515,
+    "nativeBounds": {
+      "minX": -674.739990234375,
+      "maxX": 653.7210083007813,
+      "minY": 1679.0400390625,
+      "maxY": 2564.679931640625
+    },
+    "sourceMeshPath": "3d/603-floor-3-1fd7380c0e9a3216-mesh.glb",
+    "mesh": {
+      "path": "3d/603-ecffbdea7b6e66da-auriaya-source2-patrol-support.glb",
+      "bounds": {
+        "minX": 1411.2215576171875,
+        "maxX": 2260.505615234375,
+        "minY": -465.2095031738281,
+        "maxY": 399.60089111328125
+      },
+      "zMin": 108.33589935302734,
+      "zMax": 712.6275024414063,
+      "frame": "wow-yup-mirrored-x"
+    },
+    "meshSHA256": "ecffbdea7b6e66dac9b2d28198397293ec4a8d55aaad06f540bcc0608175d663",
+    "axes": {
+      "x": 1,
+      "y": -1
+    }
+  }
+];
+
+export function encounterMeshCalibration(
+  context: EncounterMeshContext,
+  candidates: readonly EncounterMeshCalibration[] = calibrations,
+): EncounterMeshCalibration | undefined {
+  const active = context.activeEncounter;
+  if (context.wholeRun || context.coordinateSpace !== "ui-map-normalized"
+    || context.selectedEncounterIds.length !== 1
+    || context.selectedEncounterIds[0] !== active?.id
+    || context.frame !== "wow-yup-mirrored-x") return undefined;
+  return candidates.find((calibration) => {
+    const bounds = context.nativeBounds;
+    return Boolean(calibration.id && calibration.datasetId
+      && context.datasetId === calibration.datasetId
+      && context.mapId === calibration.mapID && active?.mapId === calibration.mapID
+      && context.positionMapId === calibration.positionMapID && context.floor === calibration.floor
+      && active?.name === calibration.encounterName && active.enemyEntries.includes(calibration.enemyEntry)
+      && context.sourceMesh?.path === calibration.sourceMeshPath
+      && bounds && (["minX", "maxX", "minY", "maxY"] as const)
+        .every((key) => bounds[key] === calibration.nativeBounds[key])
+      && calibration.mesh.frame === context.frame
+      && Object.values(calibration.mesh.bounds).every(Number.isFinite)
+      && Number.isFinite(calibration.mesh.zMin) && Number.isFinite(calibration.mesh.zMax)
+      && calibration.mesh.zMax > calibration.mesh.zMin
+      && calibration.mesh.bounds.maxX > calibration.mesh.bounds.minX
+      && calibration.mesh.bounds.maxY > calibration.mesh.bounds.minY
+      && /^[a-f0-9]{64}$/.test(calibration.meshSHA256)
+      && calibration.mesh.path.includes(calibration.meshSHA256.slice(0, 16))
+      && [1, -1].includes(calibration.axes.x) && [1, -1].includes(calibration.axes.y));
+  });
+}
+
+/** An unavailable digest must fail closed for a mesh with reviewed registration. */
+export function dungeonMeshDigestMatches(expected: string | undefined, actual: string | undefined): boolean {
+  return expected === undefined || (/^[a-f0-9]{64}$/.test(expected) && expected === actual);
+}

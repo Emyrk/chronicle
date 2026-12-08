@@ -174,6 +174,27 @@ The exporter's liquid planes (`liquid_*` nodes) are plain translucent blue. Wher
 
 ### Decorative surfaces that cannot support units
 
+### Encounter-only replay calibration
+
+An encounter correction must not silently replace a shared native floor. The replay's
+`encounterMeshCalibration.ts` registry can bind a reviewed mesh and explicit normalized-map
+axis signs to one dataset UUID, world map, telemetry map, native floor and actual encounter
+name plus enemy entry. It also pins the shared source mesh path and native bounds; changes
+to either disable the exception. Whole-run and multiple-encounter selections keep shared
+placement. Native 2D artwork and recorded coordinates remain unchanged.
+
+The override is loaded under an immutable content-addressed URL and requires the exact
+reviewed SHA-256. A missing or mismatched digest rejects the mesh rather than authorizing
+the calibrated placement. Calibrated support uses the ordinary path solver, not a height
+clamp. Missing support (including while the asset or tracks load) hides unmeasured tokens
+and their positional effects; it must not fall back to unrelated geometry, cached heights
+or zero. Recorded relative positions remain available in the native 2D view.
+Other maps retain their existing best-effort fallback.
+
+Review and publish each such asset separately. Keep source and candidate hashes, independent
+anchor provenance, triangle/image preservation checks, coverage and unknown counts outside
+Git with the publish record. Numerical coverage is not a claim of complete floor accuracy.
+
 A GLB node or mesh can set `extras: { "chronicleWalkable": false }` to keep a
 ceiling or dome visible and camera-solid while excluding it from height snapping,
 no-Z floor tracks, and walk-mode ground probes. The exclusion applies to its

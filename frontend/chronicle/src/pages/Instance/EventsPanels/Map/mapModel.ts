@@ -756,12 +756,13 @@ export function uiMapDungeonMeshPoint(
   sample: MapPositionSample,
   uiBounds: WowMapFloorBounds,
   meshBounds: WowMapFloorBounds,
+  reviewedAxes?: { x: 1 | -1; y: 1 | -1 },
 ): MapPoint | null {
   if (uiBounds.maxX === uiBounds.minX || uiBounds.maxY === uiBounds.minY) return null;
   const rawX = uiBounds.maxY - sample.y * (uiBounds.maxY - uiBounds.minY);
   const rawY = uiBounds.maxX - sample.x * (uiBounds.maxX - uiBounds.minX);
-  const xSign = axisSignNearestBounds(uiBounds.minY, uiBounds.maxY, meshBounds.minX, meshBounds.maxX);
-  const ySign = axisSignNearestBounds(uiBounds.minX, uiBounds.maxX, meshBounds.minY, meshBounds.maxY);
+  const xSign = reviewedAxes?.x ?? axisSignNearestBounds(uiBounds.minY, uiBounds.maxY, meshBounds.minX, meshBounds.maxX);
+  const ySign = reviewedAxes?.y ?? axisSignNearestBounds(uiBounds.minX, uiBounds.maxX, meshBounds.minY, meshBounds.maxY);
   return renderedDungeonMapPoint({
     ...sample,
     x: xSign * rawX,

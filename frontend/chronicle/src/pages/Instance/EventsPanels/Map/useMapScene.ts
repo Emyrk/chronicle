@@ -1,5 +1,6 @@
 import { cachedEmptyWorld } from "./emptyWorld";
 import { encounterHeightReference } from "./encounterHeightCalibration";
+import { encounterMeshCalibration } from "./encounterMeshCalibration";
 import { firstFloorEncounter } from "./encounterFloor";
 import { useEncounterFloor } from "./useEncounterFloor";
 import { useMemo } from "react";
@@ -288,6 +289,8 @@ export type MapScene =
     fitByDefault: boolean;
     /** The instance's real dungeon mesh from the manifest (`instances[].mesh`), when the scene can place it. */
     mesh: WowMapMeshInstance | null;
+    /** Encounter-only asset integrity and conservative support policy. */
+    meshCalibration?: { id: string; sha256: string };
     /** The instance has no map artwork, only `mesh`: the ground is always the mesh's extent and there is no 2D map. */
     meshOnly: boolean;
     /** The run's first sample and last event, in whole-run mode. */
@@ -465,10 +468,30 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
   const candidateMesh = artwork?.kind === "instance"
     ? replayDungeonMesh(artwork.instance, selectedFloor)
     : null;
+  const activeEncounter = props.context.instance.encounters.find((candidate) => candidate.id === encounter.encounterId);
+  const meshCalibration = encounterMeshCalibration({
+    datasetId: props.context.instance.datasetId,
+    mapId: artwork?.kind === "instance" ? artwork.instance.mapID : undefined,
+    positionMapId: mapId,
+    floor: selectedFloorNumber,
+    nativeBounds: selectedFloor?.bounds,
+    sourceMesh: candidateMesh,
+    coordinateSpace: props.context.instance.positionCoordinateSpace,
+    frame: candidateMesh?.frame,
+    wholeRun,
+    selectedEncounterIds: props.context.selectedEncounterIds,
+    activeEncounter: activeEncounter ? {
+      id: activeEncounter.id, name: activeEncounter.name, mapId: activeEncounter.mapId,
+      enemyEntries: (activeEncounter.enemies ?? []).flatMap((enemy) => {
+        const entry = props.context.instance.units?.[enemy.id]?.entry;
+        return entry === undefined ? [] : [entry];
+      }),
+    } : undefined,
+  });
   // Normalized telemetry refers to the native DungeonMap frame, not a mesh's
   // cropped extent. Do not offer a misleading 3D placement until the manifest
   // supplies the floor bounds needed to register those two coordinate frames.
-  const mesh = normalizedUIMap && !selectedFloor?.bounds ? null : candidateMesh;
+  const mesh = normalizedUIMap && !selectedFloor?.bounds ? null : meshCalibration?.mesh ?? candidateMesh;
   const availableFlatCanvas = artwork?.kind === "instance"
     ? replayDungeonCanvasForCoordinates(
       artwork.instance,
@@ -514,7 +537,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     && (artwork?.kind !== "instance" || artwork.instance.mapID !== 43 || rawProjection || renderCanvas !== null || dungeonCalibration !== null));
   const projectSample = (sample: MapPositionSample): MapPoint | null => fallback ? fallback.project(sample) : normalizedUIMap
     ? meshCanvas && mesh && selectedFloor?.bounds
-      ? uiMapDungeonMeshPoint(sample, selectedFloor.bounds, mesh.bounds)
+      ? uiMapDungeonMeshPoint(sample, selectedFloor.bounds, mesh.bounds, meshCalibration?.axes)
       : uiMapPoint(sample)
     : artwork?.kind === "zone"
       ? zoneMapPoint(sample, artwork.assignment)
@@ -531,7 +554,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     : meshCanvas ? "mesh" : renderCanvas ? "render" : "calibrated";
   const projectionKey = fallback ? `empty:${mapId}:${selectedFloorNumber}:${fallback.key}` : artwork?.kind === "zone"
     ? `zone:${artwork.map.id}:${artwork.assignment.id}`
-    : `instance:${artwork?.kind === "instance" ? artwork.instance.mapID : mapId}:${selectedFloorNumber}:${overlayAvailable}:${projectionKind}`;
+    : `instance:${artwork?.kind === "instance" ? artwork.instance.mapID : mapId}:${selectedFloorNumber}:${overlayAvailable}:${projectionKind}:${meshCanvas ? meshCalibration?.id ?? "shared" : "native"}`;
 
   const selectedPlayers = props.context.entitySelection.playerIds;
   const bossGuids = new Set((wholeRun ? props.context.instance.encounters : instanceEncounter ? [instanceEncounter] : [])
@@ -624,7 +647,6 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
   const tankGuids = cachedTankGuids(encounter.effects, props.context.instance.players ?? {});
   // The same units the markers show (players and bosses on this map and
   // floor), at any replay time, for the Director to look ahead in.
-  const activeEncounter = props.context.instance.encounters.find((candidate) => candidate.id === encounter.encounterId);
   const heightReference = positionOnly ? undefined : encounterHeightReference({
     datasetId: props.context.instance.datasetId,
     mapId,
@@ -727,6 +749,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     autoFit: positionOnly ? { centerX: 0.5, centerY: 0.5, zoom: 1 } : wholeRun ? followViewport : focus?.autoFit ?? null,
     focusCentre: wholeRun ? followCentre : focus?.centre ?? null,
     mesh,
+    meshCalibration: meshCalibration ? { id: meshCalibration.id, sha256: meshCalibration.meshSHA256 } : undefined,
     meshOnly,
     fitByDefault: positionOnly || (wholeRun
       ? followViewport !== null
