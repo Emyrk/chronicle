@@ -1,0 +1,73 @@
+package registry
+
+import (
+	"log/slog"
+	"testing"
+
+	"github.com/Emyrk/chronicle/combatlog/parser/common/instances"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
+	"github.com/Emyrk/chronicle/database"
+	"github.com/stretchr/testify/require"
+)
+
+func TestForeverReleaseRaidZones(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
+	reg := RegistryForFlavor(slog.Default(), flavor)
+	vanilla := RegistryForFlavor(slog.Default(), database.WoWFlavor{database.FlavorVanilla})
+
+	for _, tc := range []struct {
+		name   string
+		alias  string
+		mapID  uint32
+		bosses int
+	}{
+		{"The Barrow Deeps", "Barrow Deeps", 3052, 8},
+		{"Hyjal Summit", "Hyjal Summit", 2981, 13},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			entry := reg.EntryByName(tc.name)
+			require.NotNil(t, entry)
+			require.Equal(t, instances.InstanceCategoryRaid, entry.Category)
+			require.NotEmpty(t, entry.Comment)
+			require.NotNil(t, entry.BossCount)
+			require.Equal(t, tc.bosses, *entry.BossCount)
+			// No speculative identities, progression order, or speedrun rules.
+			require.Empty(t, entry.HostileEntries)
+			require.Empty(t, entry.ProgressionBosses)
+			require.Nil(t, entry.SpeedrunRules)
+			require.Nil(t, vanilla.EntryByName(tc.name))
+
+			for _, z := range []zone.Zone{
+				{Name: tc.name, IsInstance: true, InstanceType: "raid"},
+				{Name: tc.alias, IsInstance: true, InstanceType: "raid"},
+				{Name: "localized raid name", MapID: tc.mapID, IsInstance: true, InstanceType: "raid"},
+			} {
+				instance := reg.GetInstance(t.Context(), false, z, unitdb.New(flavor), flavor)
+				require.NotNil(t, instance)
+				require.Equal(t, tc.name, instance.Name())
+			}
+			// Do not confuse the entrance's outdoor zone with the raid.
+			require.Nil(t, reg.GetInstance(t.Context(), false,
+				zone.Zone{Name: tc.alias, IsInstance: false, InstanceType: "none"},
+				unitdb.New(flavor), flavor))
+		})
+	}
+}
+
+func TestForeverReleaseOnyxiaBaseline(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
+	reg := RegistryForFlavor(slog.Default(), flavor)
+	entry := reg.EntryByName("Onyxia's Lair")
+	require.NotNil(t, entry)
+	require.Equal(t, "Onyxia", entry.HostileEntries[10184].EncounterName)
+	require.True(t, entry.HostileEntries[10184].Boss)
+	instance := reg.GetInstance(t.Context(), false,
+		zone.Zone{Name: "localized raid name", MapID: 249, IsInstance: true, InstanceType: "raid"},
+		unitdb.New(flavor), flavor)
+	require.NotNil(t, instance)
+	require.Equal(t, "Onyxia's Lair", instance.Name())
+}
