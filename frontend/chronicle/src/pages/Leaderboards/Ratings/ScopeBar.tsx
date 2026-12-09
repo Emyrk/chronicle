@@ -213,14 +213,16 @@ function ClassSpecPicker({
             title="Subspecs split a spec into ranking cohorts by detected talent build"
             className="flex flex-wrap items-center gap-1"
           >
-            {subSpecs.map((sub) => {
+            {/* An empty subspec is an exact cohort; undefined includes every subspec. */}
+            {["", ...subSpecs.filter(Boolean)].map((sub) => {
+              const label = sub || "None"
               const on = scope.subSpec === sub
               return (
                 <button
                   key={sub}
                   type="button"
                   aria-pressed={on}
-                  title={on ? `${scope.spec} (${sub}): click again for every ${scope.spec}` : `${scope.spec} (${sub})`}
+                  title={on ? `${scope.spec} (${label}): click again for every ${scope.spec}` : `${scope.spec} (${label})`}
                   onClick={() => onChange({ ...scope, subSpec: on ? undefined : sub })}
                   className={cn(
                     "flex h-8 cursor-pointer items-center rounded-md border px-2.5 text-xs transition-colors",
@@ -228,7 +230,7 @@ function ClassSpecPicker({
                   )}
                   style={on ? { borderColor: color, color } : undefined}
                 >
-                  {sub}
+                  {label}
                 </button>
               )
             })}
