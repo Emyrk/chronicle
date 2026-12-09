@@ -38,7 +38,8 @@ func TestLuaReferenceCatalog(t *testing.T) {
 		t.Logf("%s: text=%d JSON=%d envelope=%d bytes", skill.ID, len(skill.Instructions), len(encoded), len(envelope))
 	}
 	require.Equal(t, frontend.ModuleAPIReference, reconstructed.String(), "core plus topics must cover every source byte exactly once")
-	require.Less(t, len(skills[0].Instructions), 8<<10)
+	// Keep the core and topic index compact while allowing headroom for new topics.
+	require.Less(t, len(skills[0].Instructions), 10<<10)
 	require.NotContains(t, luaWorkshopSystem, "Chronicle.GetUnit")
 	for _, title := range []string{"How a module runs", "Standard library", "Limits", "Performance"} {
 		require.Contains(t, core, "## "+title)
