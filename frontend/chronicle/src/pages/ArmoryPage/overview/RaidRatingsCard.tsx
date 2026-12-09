@@ -178,8 +178,8 @@ function RaidRow({
             <div className="mt-1 text-xs text-muted-foreground">{subtitle.join(" · ")}</div>
           </div>
           <div className="flex items-end gap-5 text-right">
-            {raid.rated && <RowStat label="Mastery" value={fmt(raid.mastery)} color={MASTERY} big />}
-            {raid.rated && <RowStat label="Peak" value={fmt(raid.peak)} color={PEAK} />}
+            {raid.rated && <RowStat label="Peak" value={fmt(raid.peak)} color={PEAK} big />}
+            {raid.rated && <RowStat label="Mastery" value={fmt(raid.mastery)} color={MASTERY} />}
             <RowStat label="Renown" value={Math.round(raid.renown).toLocaleString()} color={RENOWN} />
           </div>
           {raid.rated ? <BossBars raid={raid} /> : <div className="hidden sm:block" />}
