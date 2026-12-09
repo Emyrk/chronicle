@@ -50,12 +50,12 @@ export function NewModulePage() {
           "You need Revered or Exalted supporter status, or the module_creator role, to create modules."}</p>}
     </div> : quota.isPending ? <div className={`${card} text-sm text-muted-foreground`}>Checking module resource limit…</div> :
       quota.isError ? <div className={`${card} text-sm text-destructive`} role="alert">Could not check your module resource limit. Please try again.</div> :
-      quota.data.owned >= quota.data.limit ? <div className={`${card} space-y-2 text-sm`}>
+      quota.data.limit >= 0 && quota.data.owned >= quota.data.limit ? <div className={`${card} space-y-2 text-sm`}>
         <h2 className="font-semibold">Module ownership limit</h2>
         <p>You own {quota.data.owned} of {quota.data.limit} modules.</p>
         <p className="text-xs text-muted-foreground">This limit keeps each account&apos;s use of shared storage and processing resources bounded. Delete a module before creating another.</p>
       </div> : <form onSubmit={create} className={`${card} space-y-4`}>
-      <p className="text-xs text-muted-foreground">{quota.data.owned} of {quota.data.limit} module slots used. The limit bounds shared storage and processing usage.</p>
+      <p className="text-xs text-muted-foreground">{quota.data.limit < 0 ? "Unlimited module slots" : `${quota.data.owned} of ${quota.data.limit} module slots used. The limit bounds shared storage and processing usage.`}</p>
       <fieldset className="min-w-0 space-y-4">
         <label className="block text-sm font-medium">Name<input className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={name} maxLength={120} required autoFocus
           onChange={event => setName(event.target.value)} /></label>

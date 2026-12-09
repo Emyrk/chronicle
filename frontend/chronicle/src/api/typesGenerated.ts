@@ -4978,7 +4978,7 @@ export interface LuaProjectPermissions {
  */
 export interface LuaProjectQuota {
     readonly owned: number;
-    readonly limit: number;
+    readonly limit: number; // -1 means unlimited ownership.
 }
 
 // From chroniclesdk/lua_project.go

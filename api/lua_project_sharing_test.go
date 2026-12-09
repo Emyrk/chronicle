@@ -37,7 +37,7 @@ func TestLuaProjectOwnershipQuotas(t *testing.T) {
 		limit int
 	}{
 		{name: "module creator", role: "module_creator", limit: 5},
-		{name: "technical admin", role: "technical_admin", limit: 5},
+		{name: "technical admin", role: "technical_admin", limit: -1},
 		{name: "revered", role: "revered", limit: 5},
 		{name: "exalted", role: "exalted", limit: 20},
 	} {
@@ -67,8 +67,12 @@ func TestLuaProjectOwnershipQuotas(t *testing.T) {
 				router.ServeHTTP(rec, req)
 				return rec
 			}
-			projects := make([]chroniclesdk.LuaProject, 0, tc.limit)
-			for i := range tc.limit {
+			count := tc.limit
+			if count < 0 {
+				count = 21 // Unlimited admins can exceed even the Exalted allowance.
+			}
+			projects := make([]chroniclesdk.LuaProject, 0, count)
+			for i := range count {
 				rec := call(http.MethodPost, "/me/lua-projects", `{"kind":"panel","name":"Module `+strconv.Itoa(i)+`","slug":"module-`+strconv.Itoa(i)+`"}`)
 				require.Equal(t, http.StatusCreated, rec.Code, rec.Body.String())
 				var project chroniclesdk.LuaProject
@@ -79,10 +83,14 @@ func TestLuaProjectOwnershipQuotas(t *testing.T) {
 			require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
 			var quota chroniclesdk.LuaProjectQuota
 			require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &quota))
-			require.Equal(t, chroniclesdk.LuaProjectQuota{Owned: int64(tc.limit), Limit: int64(tc.limit)}, quota)
+			require.Equal(t, chroniclesdk.LuaProjectQuota{Owned: int64(count), Limit: int64(tc.limit)}, quota)
 			rec = call(http.MethodPost, "/me/lua-projects", `{"kind":"panel","name":"Too Many","slug":"too-many"}`)
-			require.Equal(t, http.StatusConflict, rec.Code, rec.Body.String())
-			require.Contains(t, rec.Body.String(), "shared storage and processing resources")
+			if tc.limit < 0 {
+				require.Equal(t, http.StatusCreated, rec.Code, rec.Body.String())
+			} else {
+				require.Equal(t, http.StatusConflict, rec.Code, rec.Body.String())
+				require.Contains(t, rec.Body.String(), "shared storage and processing resources")
+			}
 
 			require.Equal(t, http.StatusNoContent, call(http.MethodDelete, "/me/lua-projects/"+projects[0].ID.String(), "").Code)
 			_, err = zed.GetLuaProject(ctx, projects[0].ID)

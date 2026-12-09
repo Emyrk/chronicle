@@ -8,10 +8,10 @@ import { NewModulePage } from "./NewModulePage"
 
 vi.mock("@/api/queries", () => ({ useAuthorizationCheck: vi.fn(), useSession: vi.fn() }))
 
-function render(element: ReactElement, author: string | null = "steven", owned = 0) {
+function render(element: ReactElement, author: string | null = "steven", owned = 0, limit = 5) {
   const client = new QueryClient()
   client.setQueryData(["module-author", "me"], author)
-  client.setQueryData(["module-project-quota", "me"], { owned, limit: 5 })
+  client.setQueryData(["module-project-quota", "me"], { owned, limit })
   return renderToStaticMarkup(<QueryClientProvider client={client}><MemoryRouter>{element}</MemoryRouter></QueryClientProvider>)
 }
 
@@ -37,6 +37,15 @@ describe("new module page", () => {
     expect(html).toContain("You own 5 of 5 modules")
     expect(html).toContain("shared storage and processing resources")
     expect(html).not.toContain("Create module</button>")
+  })
+
+  it("allows creation with an unlimited allowance", () => {
+    vi.mocked(useSession).mockReturnValue({ data: { user_id: "me" }, isLoading: false } as ReturnType<typeof useSession>)
+    vi.mocked(useAuthorizationCheck).mockReturnValue({ data: { createLuaProject: true }, isPending: false } as unknown as ReturnType<typeof useAuthorizationCheck>)
+    const html = render(<NewModulePage />, "steven", 21, -1)
+    expect(html).toContain("Unlimited module slots")
+    expect(html).toContain("Create module</button>")
+    expect(html).not.toContain("Module ownership limit")
   })
 
   it("lets an author pick a name and an optional description, with the address and type following along", () => {
