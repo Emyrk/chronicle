@@ -124,7 +124,40 @@ const calibrations: readonly EncounterMeshCalibration[] = [
       "x": 1,
       "y": 1
     }
-  }
+  },
+  {
+    "id": "chromie-ulduar-freya-v1",
+    "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+    "mapID": 603,
+    "positionMapID": 530,
+    "floor": 3,
+    "encounterName": "Freya",
+    "enemyEntry": 32906,
+    "nativeBounds": {
+      "minX": -674.739990234375,
+      "maxX": 653.7210083007813,
+      "minY": 1679.0400390625,
+      "maxY": 2564.679931640625
+    },
+    "sourceMeshPath": "3d/603-floor-3-1fd7380c0e9a3216-mesh.glb",
+    "mesh": {
+      "path": "3d/603-e37118d4e78c65da-freya-noq.glb",
+      "bounds": {
+        "minX": 2199.999755859375,
+        "maxX": 2466.6669921875,
+        "minY": -133.3332977294922,
+        "maxY": 100
+      },
+      "zMin": 413.8612976074219,
+      "zMax": 513.2471923828125,
+      "frame": "wow-yup-mirrored-x"
+    },
+    "meshSHA256": "e37118d4e78c65daf26ed2c320756040c4fb02b6afdf5ce8f78836a01622ff65",
+    "axes": {
+      "x": 1,
+      "y": 1
+    }
+  },
 ];
 
 export function encounterMeshCalibration(

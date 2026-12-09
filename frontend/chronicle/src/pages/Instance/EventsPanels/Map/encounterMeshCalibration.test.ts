@@ -52,7 +52,7 @@ describe("encounter-only mesh registration", () => {
     expect(selected?.meshSHA256).toBe("235503709b363fefd77561c44e9ef3206207aba5078d199061b9361675d86ff5");
     expect(selected?.axes).toEqual({ x: 1, y: 1 });
     expect(input.sourceMesh?.path).toBe("3d/603-floor-3-1fd7380c0e9a3216-mesh.glb");
-    for (const [name, enemyEntry] of [["Freya", 32906]] as const) {
+    for (const [name, enemyEntry] of [["Mimiron", 33350]] as const) {
       expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name, enemyEntries: [enemyEntry] } })).toBeUndefined();
     }
     expect(encounterMeshCalibration({ ...input, wholeRun: true })).toBeUndefined();
@@ -76,13 +76,57 @@ describe("encounter-only mesh registration", () => {
     expect(selected?.mesh.path).toBe("3d/603-235503709b363fef-registered-source-2.glb");
     expect(selected?.meshSHA256).toBe("235503709b363fefd77561c44e9ef3206207aba5078d199061b9361675d86ff5");
     expect(selected?.axes).toEqual({ x: 1, y: 1 });
-    for (const [name, entry, expected] of [["Hodir", 32845, "chromie-ulduar-hodir-v1"], ["Auriaya", 33515, "chromie-ulduar-auriaya-patrol-v1"], ["Freya", 32906, undefined]] as const) {
+    for (const [name, entry, expected] of [["Hodir", 32845, "chromie-ulduar-hodir-v1"], ["Auriaya", 33515, "chromie-ulduar-auriaya-patrol-v1"], ["Freya", 32906, "chromie-ulduar-freya-v1"]] as const) {
       expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name, enemyEntries: [entry] } })?.id).toBe(expected);
     }
     expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, enemyEntries: [32845] } })).toBeUndefined();
     expect(encounterMeshCalibration({ ...input, wholeRun: true })).toBeUndefined();
     expect(encounterMeshCalibration({ ...input, floor: 2 })).toBeUndefined();
     expect(encounterMeshCalibration({ ...input, datasetId: "other" })).toBeUndefined();
+  });
+
+  it("selects only the reviewed Freya terrain without changing other encounters or shared placement", () => {
+    const input: EncounterMeshContext = {
+      ...context(),
+      datasetId: "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+      sourceMesh: { ...calibration.mesh, path: "3d/603-floor-3-1fd7380c0e9a3216-mesh.glb" },
+      activeEncounter: { id: "encounter-uuid", name: "Freya", mapId: 603, enemyEntries: [32906] },
+    };
+    const selected = encounterMeshCalibration(input);
+    expect(selected?.id).toBe("chromie-ulduar-freya-v1");
+    expect(selected?.mesh.path).toBe("3d/603-e37118d4e78c65da-freya-noq.glb");
+    expect(selected?.meshSHA256).toBe("e37118d4e78c65daf26ed2c320756040c4fb02b6afdf5ce8f78836a01622ff65");
+    expect(selected?.axes).toEqual({ x: 1, y: 1 });
+    expect(selected?.mesh.bounds).toEqual({ minX: 2199.999755859375, maxX: 2466.6669921875, minY: -133.3332977294922, maxY: 100 });
+    expect(selected?.mesh.zMin).toBe(413.8612976074219);
+    expect(selected?.mesh.zMax).toBe(513.2471923828125);
+    expect(input.sourceMesh?.path).toBe("3d/603-floor-3-1fd7380c0e9a3216-mesh.glb");
+    for (const invalid of [
+      { wholeRun: true }, { floor: 2 }, { datasetId: "other" }, { mapId: 530 }, { positionMapId: 603 },
+      { selectedEncounterIds: ["encounter-uuid", "other"] },
+      { nativeBounds: { ...input.nativeBounds!, maxX: 654 } },
+      { sourceMesh: { ...input.sourceMesh!, path: "3d/replaced-floor.glb" } },
+      { activeEncounter: { ...input.activeEncounter!, enemyEntries: [32865] } },
+      { activeEncounter: { ...input.activeEncounter!, name: "Elder Brightleaf" } },
+    ]) expect(encounterMeshCalibration({ ...input, ...invalid })).toBeUndefined();
+    for (const [name, entry, id] of [
+      ["Hodir", 32845, "chromie-ulduar-hodir-v1"],
+      ["Thorim", 32865, "chromie-ulduar-thorim-v1"],
+      ["Auriaya", 33515, "chromie-ulduar-auriaya-patrol-v1"],
+      ["Mimiron", 33350, undefined],
+    ] as const) {
+      expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name, enemyEntries: [entry] } })?.id).toBe(id);
+    }
+    // Raw axes place the official Freya landmark without borrowing the crop's bounds as native coordinates.
+    const bounds = input.nativeBounds!;
+    const world = { timestampMs: 0, mapId: 530, floor: 3, x: 2338.46, y: -52.3255 };
+    const sample = { ...world, x: (bounds.maxX - world.y) / (bounds.maxX - bounds.minX), y: (bounds.maxY - world.x) / (bounds.maxY - bounds.minY) };
+    const projected = uiMapDungeonMeshPoint(sample, bounds, selected!.mesh.bounds, selected!.axes);
+    const expected = renderedDungeonMapPoint(world, selected!.mesh.bounds);
+    expect(projected).not.toBeNull();
+    expect(expected).not.toBeNull();
+    expect(projected!.leftPercent).toBeCloseTo(expected!.leftPercent);
+    expect(projected!.topPercent).toBeCloseTo(expected!.topPercent);
   });
 
   it.each([
