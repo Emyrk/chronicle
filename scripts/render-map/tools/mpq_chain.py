@@ -36,6 +36,23 @@ BASE = ["base.MPQ", "backup.MPQ", "dbc.MPQ", "fonts.MPQ", "interface.MPQ", "misc
         "speech.MPQ", "speech2.MPQ", "wmo.MPQ", "terrain.MPQ", "texture.MPQ", "model.MPQ"]
 
 
+
+# Explicit opt-in: the legacy default must not start loading a Wrath archive chain.
+PROFILES = {"vanilla-1.12": BASE,
+            "wrath-3.3.5": ["common.MPQ", "common-2.MPQ", "expansion.MPQ", "lichking.MPQ"]}
+
+
+def archive_order(paths, profile="vanilla-1.12"):
+    if profile not in PROFILES:
+        raise ValueError("unsupported MPQ profile: %s" % profile)
+    present = {os.path.basename(p).lower(): p for p in paths}
+    base = [present.pop(b.lower()) for b in PROFILES[profile] if b.lower() in present]
+    patch = [present.pop("patch.mpq")] if "patch.mpq" in present else []
+    lettered = sorted((k for k in present if fnmatch.fnmatch(k, "patch-?.mpq")), key=str.upper)
+    patch += [present.pop(k) for k in lettered]
+    return base + patch, sorted(present.values())
+
+
 def sha(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -74,16 +91,14 @@ def ensure_mpqget():
 class Chain:
     """The archives of one client's Data/, in load order, with every file resolved to its winner."""
 
-    def __init__(self, client):
+    def __init__(self, client, profile="vanilla-1.12"):
+        if profile not in PROFILES:
+            raise ValueError("unsupported MPQ profile: %s" % profile)
         ensure_mpqget()
         self.data = os.path.join(rmconfig.mpq_client(client), "Data")
-        present = {os.path.basename(p).lower(): p for p in glob.glob(os.path.join(self.data, "*.[mM][pP][qQ]"))}
-        base = [present.pop(b.lower()) for b in BASE if b.lower() in present]
-        patch = [present.pop("patch.mpq")] if "patch.mpq" in present else []
-        lettered = sorted((k for k in present if fnmatch.fnmatch(k, "patch-?.mpq")), key=lambda k: k.upper())
-        patch += [present.pop(k) for k in lettered]
-        self.unloaded = sorted(present.values())  # an .MPQ the client does not load (reported, not read)
-        self.archives = base + patch
+        self.profile = profile
+        self.archives, self.unloaded = archive_order(
+            glob.glob(os.path.join(self.data, "*.[mM][pP][qQ]")), profile)
         self.files = {}      # lower name -> [(archive basename, size, name as stored)]
         self.unnamed = {}
         for a in self.archives:
@@ -118,12 +133,13 @@ class Chain:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--client", required=True)
+    ap.add_argument("--profile", choices=PROFILES, default="vanilla-1.12")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("archives")
     l = sub.add_parser("list"); l.add_argument("pattern")
     g = sub.add_parser("get"); g.add_argument("name"); g.add_argument("out")
     a = ap.parse_args()
-    c = Chain(a.client)
+    c = Chain(a.client, a.profile)
     if a.cmd == "archives":
         for i, p in enumerate(c.archives):
             print("%2d %-16s unnamed=%d" % (i, os.path.basename(p), c.unnamed[os.path.basename(p)]))
