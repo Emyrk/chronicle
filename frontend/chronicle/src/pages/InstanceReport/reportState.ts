@@ -2,7 +2,7 @@
 export const REPORT_METRICS = ["summary", "damage", "healing", "damage-taken", "deaths"] as const;
 export type ReportMetric = typeof REPORT_METRICS[number];
 export interface ReportInterval {
-  /** Milliseconds relative to each selected encounter's start. */
+  /** Milliseconds from the first selected encounter's start, including gaps. */
   startMs: number;
   endMs: number;
 }
@@ -115,7 +115,9 @@ export function transitionReportState(state: ReportState, action: ReportAction):
         ...current, actorGuid: action.actorGuid, ability: null, targetGuid: null, deathId: null,
       });
     case "target": return canonicalize({ ...current, targetGuid: action.targetGuid });
-    case "ability": return canonicalize({ ...current, ability: action.ability });
+    case "ability": return canonicalize(action.ability === current.ability ? current : {
+      ...current, ability: action.ability, targetGuid: null,
+    });
     case "interval": return canonicalize({ ...current, interval: action.interval, deathId: null });
     case "death": return canonicalize({ ...current, deathId: action.deathId });
   }

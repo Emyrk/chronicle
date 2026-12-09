@@ -121,3 +121,13 @@ describe("report transitions", () => {
     expect(parseReportState(previous)).toEqual(damage);
   });
 });
+
+
+describe("ability drilldown parent transitions", () => {
+  it("clears the dependent target when changing or clearing an ability", () => {
+    const state = { ...DEFAULT_REPORT_STATE, metric: "damage" as const, actorGuid: "player", ability: "Fireball", targetGuid: "enemy" };
+    expect(transitionReportState(state, { type: "ability", ability: null }).targetGuid).toBeNull();
+    expect(transitionReportState(state, { type: "ability", ability: "Frostbolt" }).targetGuid).toBeNull();
+    expect(transitionReportState(state, { type: "ability", ability: "Fireball" }).targetGuid).toBe("enemy");
+  });
+});
