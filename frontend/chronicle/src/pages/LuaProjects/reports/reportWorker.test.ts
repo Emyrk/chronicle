@@ -1,6 +1,7 @@
 import { create, toBinary } from "@bufbuild/protobuf"
 import { describe, expect, it } from "vitest"
 import { DamageSchema } from "@/api/proto/chronicle_pb"
+import { initialEditorFiles, panelPackageFromWorkingCopy } from "../editorFiles"
 import type { PanelPackage } from "../../Guides/package/panelLoader"
 import { createReportWorkerHandler, type ReportCommand, type ReportSource } from "./reportWorker"
 
@@ -91,6 +92,20 @@ describe("report worker integration", () => {
     await rpc({ type: "initialize", reports: [{ id: "A", panel: panel(stopped), parameters: {} }, { id: "B", panel: panel(), parameters: {} }] })
     for (const reportId of ["A", "B"]) await rpc({ type: "process", reportId, source: source("one"), streams: { damage: damage(5) } })
     expect(await rpc({ type: "reduce" })).toEqual({ A: { total: 0, count: 1 }, B: { total: 5, count: 1 } })
+  })
+
+  it("runs the Workshop starter through processing, reduction and an interactive result", async () => {
+    const { rpc, messages } = harness()
+    const project = { kind: "report" as const, name: "Damage report", slug: "damage-report" }
+    const starter = panelPackageFromWorkingCopy(project, initialEditorFiles(project))
+    await rpc({ type: "initialize", reports: [{ id: "A", panel: starter, parameters: {} }] })
+    await rpc({ type: "process", reportId: "A", source: source("one"), streams: { damage: damage(5) } })
+    await rpc({ type: "process", reportId: "A", source: source("two"), streams: { damage: damage(7) } })
+    const results = await rpc({ type: "reduce" }) as Record<string, unknown>
+    expect(results.A).toMatchObject({ damage: 12, logs: 2 })
+    await rpc({ type: "view", reportId: "A", result: results.A })
+    await rpc({ type: "click", reportId: "A", nodeId: "next-log" })
+    expect(JSON.stringify(messages)).toContain("two: 7")
   })
 
   it("rejects undeclared and missing streams", async () => {

@@ -455,3 +455,43 @@ function Chronicle.OnReplayTime(callback) end
 ---Move the Replay playhead to `ms` from the start of the selected encounters; values past the end are clamped. Needs the input capability and works only inside an OnClick handler. Does nothing while Replay is off. OnReplayTime runs once the page has moved.
 ---@param ms number
 function Chronicle.SetReplayTime(ms) end
+
+---@class ChronicleReportDefinition
+---@field initShared fun(parameters: table): any
+---@field initInstance fun(source: table, shared: any): any
+---@field onEncounterStart? fun(state: any, shared: any, encounter: table)
+---@field onEncounterEnd? fun(state: any, shared: any, encounter: table)
+---@field completeInstance fun(state: any, shared: any): any
+---@field reduce fun(shared: any, payloads: table): any
+---@field view fun(result: any)
+
+---@class Report
+Report = {}
+
+---Register the report lifecycle exactly once at startup. Available only in report modules. Registration runs in fresh scopes for processing, reduction and viewing; do not draw or perform lookups at registration time.
+---@param definition ChronicleReportDefinition
+function Report:Register(definition) end
+
+---Return the current source's fresh processing state, or nil outside instance processing.
+---@return any state
+function Report.GetState() end
+
+---Return this report's shared working payload. Successful instance completion carries mutations to the next source. Reducer inputs are read-only; viewers receive only their final result.
+---@return any shared
+function Report.GetShared() end
+
+---Return the parameters frozen for this generation run.
+---@return table parameters
+function Report.GetParameters() end
+
+---Return the current lifecycle phase: registration, initShared, instance, completeInstance, reduce, or view.
+---@return string phase
+function Report.GetPhase() end
+
+---Mark a table as an array for serialization, including an empty array. Ordinary empty tables serialize as objects. Arrays must have contiguous positive integer keys and no string keys.
+---@param values table
+---@return table values
+function Report.Array(values) end
+
+---Explicit JSON null sentinel. Lua nil is not a serializable result or table value.
+Report.Null = {}

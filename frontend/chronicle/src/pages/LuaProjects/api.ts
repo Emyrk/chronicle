@@ -1,6 +1,6 @@
 /** Lua project (module) API. The browser never evaluates package contents. */
 import type { ModuleAuthor, InferenceContributorUsage, LuaProjectContributor, LuaProjectPermissions, LuaProjectQuota } from "@/api/typesGenerated"
-export type LuaProjectKind = "panel" | "guide"
+export type LuaProjectKind = "panel" | "guide" | "report"
 /** A tagged snapshot of main. Only the newest few keep their files; older ones are listed with available false. */
 export type LuaRelease = { tag: string; sha256?: string; available: boolean; icon?: string; published_at: string; published_by?: string; published_by_author?: string }
 /** The module's latest saved source. Anyone who can view the module can run it. */

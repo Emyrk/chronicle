@@ -6,7 +6,7 @@ Read this core first. The agent view appends a topic index; choose only the topi
 
 API topics group related explanations, examples, and generated signatures. Read **UI foundations** once when creating UI objects, then the specific widget topic. Read **events** and **units** when aggregating combat data. Do not guess omitted signatures or runtime behavior. If a topic does not cover what you need, say so instead of inventing an API.
 
-Chronicle modules are small Lua programs that extend Chronicle. This reference covers **instance panel** modules, which turn a raid log into your own panel on the instance page; guide, guild and armory modules will follow the same model. Modules run in a sandboxed browser worker (Lua 5.3 via Fengari) with no network, file or page access. Chronicle replays the log's events into your code, and your code draws the panel with a small WoW-style UI API.
+Chronicle modules are small Lua programs that extend Chronicle. This reference covers **instance panel** modules, which turn a raid log into your own panel on the instance page, and the **report module PoC**, which processes multiple logs into an independently viewed result. Guide, guild and armory modules will follow the same model. Modules run in a sandboxed browser worker (Lua 5.3 via Fengari) with no network, file or page access. Chronicle replays the log's events into your code, and your code draws the panel with a small WoW-style UI API.
 
 > **Note:** Chronicle modules run on Chronicle in your browser, not in the game client: they do not go in your `Interface/AddOns` folder.
 
@@ -1087,6 +1087,136 @@ Call `callback(ms)` whenever the Replay playhead moves, after the events up to i
 Move the Replay playhead to `ms` from the start of the selected encounters; values past the end are clamped. Needs the input capability and works only inside an OnClick handler. Does nothing while Replay is off. OnReplayTime runs once the page has moved.
 
 <!-- END GENERATED LUA API REFERENCE: time-replay -->
+
+<!-- LUA API TOPIC: reports | Report modules | Process multiple logs serially, reduce payloads, and view the serialized result. -->
+
+## Report modules (PoC)
+
+A `"kind": "report"` module uses the same Workshop, stream declarations, event
+subscriptions, event fields, and UI widgets as an instance panel. The report host
+adds state initialization, source completion, reduction, and independent viewing.
+Choose **Report** when creating a module. Its starter code runs as a damage report.
+See [the report specification](https://github.com/Emyrk/chronicle/blob/main/docs/report-modules.md)
+for the full contract and [PoC usage](https://github.com/Emyrk/chronicle/blob/main/docs/report-modules-poc.md).
+
+### Authoring and running
+
+In Preview, paste instance UUIDs or Chronicle instance URLs, or run an instance
+search JSON query and check the desired raids. Parameters are a JSON object.
+**Generate** starts a fresh run; **Append selected sources** processes new
+sources using retained working state. **Reset** discards the run. Editing source
+code, manifest, or parameters invalidates the current run. Editing the source list
+or search prepares an append or a new generation. Changing checked sources does
+not remove previously processed logs; reset to remove them.
+The PoC processes all encounters from each selected source.
+
+Declare required streams in `project.json` just as for panels. The host processes
+one log at a time, each participating report serially, and fetches overlapping
+streams only once. A report receives only its declared streams. The PoC UI hosts
+one report; the runner and scoped runtime also support multiple reports for future
+Page composition. No Lua HTTP or file access is added.
+
+### Lifecycle
+
+Register the lifecycle once with `Report:Register({...})`. Every phase starts the
+module's registration code in a fresh local scope. Do not put UI creation or spell
+lookups at top level. Processing scopes use the existing event subscription APIs.
+
+| Hook | Arguments | Return |
+| --- | --- | --- |
+| `initShared` | `parameters` | Initial shared payload |
+| `initInstance` | `source, shared` | Fresh per-source processing state |
+| `onEncounterStart` (optional) | `state, shared, encounter` | Ignored |
+| `onEncounterEnd` (optional) | `state, shared, encounter` | Ignored |
+| `completeInstance` | `state, shared` | This source's serializable payload |
+| `reduce` | `shared, payloads` | Final serializable result |
+| `view` | `result` | Ignored; draw with normal UI APIs |
+
+`source` contains `id`, `name`, `datasetId` (or JSON null), and `encounters` with
+`id` and `name`. Encounter hooks run for encounters that deliver declared events.
+An encounter with no declared events does not trigger them. Use
+`Report.GetState()` and `Report.GetShared()` from stream callbacks. Shared
+mutations survive successful completion and are visible to subsequent sources.
+Per-source globals and processing state do not survive to the next source.
+
+Existing `events.onComplete` / `Panel:OnComplete` runs after that source's events,
+not after the whole report. Pending `Chronicle.GetSpell` callbacks are drained
+before and after it, before `completeInstance` emits the payload. Spell lookup is
+supported only during source processing and `Panel:OnComplete`; initialization,
+registration, `completeInstance`, reduction, and viewing reject lookups. Include
+spell names and other facts needed for viewing in the result itself. Source-local
+unit lookup uses that source's units.
+
+Reduction runs at the end of the source queue. It receives all completed instance
+payloads and the latest shared state, cannot mutate either input, and returns a new
+result. Appending sources repeats reduction without rerunning completed sources.
+Replay and active panel filters are not supported on reports in this PoC.
+
+### Serialization and the viewer boundary
+
+Payloads support finite numbers, booleans, strings, objects with string keys, and
+contiguous arrays with positive integer keys. `{}` is an object; use
+`Report.Array({})` for an empty array and `Report.Null` for JSON null. Functions,
+cycles, metatables, sparse arrays, mixed string/numeric keys, and nil results are
+rejected. Values are transferred as JSON snapshots; object identity is not retained.
+Existing Lua numeric representation applies, so encode exact large identifiers as
+strings rather than relying on numbers. Payload serialization nesting is bounded
+for sandbox safety, independently of source-count quotas.
+
+The viewer starts in a fresh scope receiving only the serialized reduced result.
+It cannot use source units or request streams, and mutating its local copy cannot
+change the stored result. UI callbacks remain interactive using existing APIs.
+Include all drilldown data in the result explicitly. Shared and instance payloads
+remain generator working data and are not automatically included in the result.
+
+The PoC keeps working state and results in the current tab. It does not implement
+hosted saving, artifact links, durable pinned-viewer retention, export/import of
+interactive bundles, or download-format APIs. Existing report module source can be
+saved and released through the normal module flow; that is not saved result storage.
+Report startup checks work through the editor and connected tools; the existing
+single-instance `run_preview` and replay tools explicitly do not generate reports.
+Use the report Preview controls to generate one.
+
+<!-- BEGIN GENERATED LUA API REFERENCE: reports -->
+<!-- Do not edit this block by hand. Edit lua-panel-api.d.lua and run pnpm generate:lua-api. -->
+
+### `Report`
+
+#### `Report:Register(definition: ChronicleReportDefinition)`
+
+Register the report lifecycle exactly once at startup. Available only in report modules. Registration runs in fresh scopes for processing, reduction and viewing; do not draw or perform lookups at registration time.
+
+#### `Report.GetState()`
+
+Return the current source's fresh processing state, or nil outside instance processing.
+
+**Returns:** `any` state
+
+#### `Report.GetShared()`
+
+Return this report's shared working payload. Successful instance completion carries mutations to the next source. Reducer inputs are read-only; viewers receive only their final result.
+
+**Returns:** `any` shared
+
+#### `Report.GetParameters()`
+
+Return the parameters frozen for this generation run.
+
+**Returns:** `table` parameters
+
+#### `Report.GetPhase()`
+
+Return the current lifecycle phase: registration, initShared, instance, completeInstance, reduce, or view.
+
+**Returns:** `string` phase
+
+#### `Report.Array(values: table)`
+
+Mark a table as an array for serialization, including an empty array. Ordinary empty tables serialize as objects. Arrays must have contiguous positive integer keys and no string keys.
+
+**Returns:** `table` values
+
+<!-- END GENERATED LUA API REFERENCE: reports -->
 
 <!-- LUA API TOPIC: runtime-publishing | Runtime and publishing | Built-in modules, publishing, troubleshooting, and frequently asked questions. -->
 

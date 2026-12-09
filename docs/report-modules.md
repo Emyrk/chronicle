@@ -3,6 +3,12 @@
 Status: agreed product and execution contract; implementation proposal. This document
 starts the report-module PR stack. It does not describe shipped report APIs.
 
+The initial [report PoC](report-modules-poc.md) implements local authoring,
+processing, reduction, and result viewing. Hosted artifact persistence and durable
+version-pinned sharing remain follow-ups. The PoC stack groups the implementation
+into backend-kind, scoped-runtime, runner/host, and Workshop/documentation slices;
+the sequence below remains the finer-grained full-feature roadmap.
+
 ## Goal
 
 Advanced users compute reports from multiple Chronicle instances, save the results,

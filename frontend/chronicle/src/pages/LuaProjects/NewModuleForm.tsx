@@ -15,6 +15,7 @@ export function NewModuleForm({ author }: { author: string }) {
   const permission = useAuthorizationCheck({ createLuaProject: "chronicle:chronicle#create_lua_project" }, { enabled: !!session })
   const quota = useQuery({ queryKey: ["module-project-quota", session?.user_id], enabled: !!session, queryFn: getProjectQuota })
   const navigate = useNavigate()
+  const [kind, setKind] = useState<"panel" | "report">("panel")
   const [name, setName] = useState("")
   const [slug, setSlug] = useState("")
   const [busy, setBusy] = useState(false)
@@ -25,7 +26,7 @@ export function NewModuleForm({ author }: { author: string }) {
     setBusy(true); setError("")
     try {
       // Guides are hidden as a new module kind for now; existing guide modules still work.
-      const project = await createProject("panel", name.trim(), slug.trim())
+      const project = await createProject(kind, name.trim(), slug.trim())
       await quota.refetch()
       navigate(modulePath(project, "/edit"))
     } catch (e) { setError(errorMessage(e)); setBusy(false) }
@@ -52,6 +53,7 @@ export function NewModuleForm({ author }: { author: string }) {
     <fieldset className="min-w-0 space-y-4">
       <label className="block text-sm font-medium">Name<input className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={name} maxLength={120} required
         onChange={event => { setName(event.target.value); setSlug(urlName(event.target.value, 80)) }} /></label>
+      <label className="block text-sm font-medium">Type<select aria-label="Type" className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={kind} onChange={event => setKind(event.target.value as "panel" | "report")}><option value="panel">Instance panel</option><option value="report">Report</option></select></label>
       {/* A first module's address follows its name; afterwards authors may pick one, on /modules/new. */}
       <p className="break-all font-mono text-xs text-muted-foreground">/modules/{author}/<span className="text-foreground">{slug || "my-module"}</span></p>
       <button className={`${primaryButton} w-full`} disabled={busy || !slug} type="submit">{busy ? "Creating…" : "Create and open the Workshop"}</button>
