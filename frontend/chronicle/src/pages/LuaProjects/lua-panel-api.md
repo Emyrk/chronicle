@@ -41,6 +41,30 @@ These protect viewers' browsers from runaway modules. There is no limit on how m
 | `main.lua` in the browser editor | 64 KiB | shown in the editor |
 | Uploaded package | 8 MiB tar, 1 MiB of Lua, 128 files | shown on upload |
 
+### Checking your compute budget
+
+`Chronicle.GetInstructionUsage()` returns `used, limit` for the current startup or callback. It is not a cumulative replay counter. Each callback starts with a fresh budget. Code loaded with `require` and synchronous nested callbacks share the caller's budget.
+
+Usage updates every 100 Lua instructions by default, so it can undercount by up to 99 instructions. Check periodically during expensive loops and leave room for cleanup and drawing. Checking usage does not reset or extend the hard limit. It does not measure elapsed time, memory, or the other limits above.
+
+```lua budget
+local status = CreateFrame("FontString")
+local total = 0
+Panel:OnComplete(function()
+  for i = 1, 1000000 do
+    local used, limit = Chronicle.GetInstructionUsage()
+    if used >= limit - 5000 then
+      status:SetText("Partial result: " .. total)
+      return
+    end
+    total = total + i -- Replace with your bounded unit of work.
+  end
+  status:SetText("Result: " .. total)
+end)
+```
+
+The 5,000-instruction margin is illustrative, not a guarantee: a single unit of work could still exceed it. A normal `return` ends only the current callback. To stop receiving further combat events, call `Panel:StopEvents()` and return; `onComplete` still runs with its own callback budget.
+
 ## Performance
 
 The footer under every module panel shows events processed, events per second and the replay time, like the built-in panels. Hover the `?` for the full breakdown: your `onEvent` time, decoding, UI updates, `onComplete`, startup, transfer and drawing.
@@ -202,6 +226,12 @@ A package may also include a `README.md` at its root (Markdown, up to 64 KiB). T
 <!-- Do not edit this block by hand. Edit lua-panel-api.d.lua and run pnpm generate:lua-api. -->
 
 ### `Chronicle`
+
+#### `Chronicle.GetInstructionUsage()`
+
+Return instruction usage for the current startup or callback, not the whole replay. Usage updates in hook-sized steps (100 instructions by default) and can undercount by less than one step. Each callback gets a fresh budget; required modules and synchronous nested callbacks share the caller's budget. Leave a safety margin for unfinished work and cleanup. This query does not reset or extend the hard limit and does not measure time, memory or UI limits.
+
+**Returns:** `integer` used Instructions charged so far in this call.; `integer` limit Instruction budget for this call.
 
 #### `Chronicle.Filter(message: table)`
 

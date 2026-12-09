@@ -398,13 +398,13 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
     lua.lua_pop(state, 1)
     throw new GuideLuaError(message)
   }
-  let activeBudget: { remaining: number } | null = null
+  let activeBudget: { remaining: number; limit: number } | null = null
   const protectedCall = (state: LuaState, args: number, results: number, instructionBudget: number) => {
     // require() re-enters protectedCall on the same Lua state. Nested calls must
     // share the outer quota and must not clear its hook when they return.
     const outerBudget = activeBudget
     if (!outerBudget) {
-      const budget = { remaining: instructionBudget }
+      const budget = { remaining: instructionBudget, limit: instructionBudget }
       activeBudget = budget
       lua.lua_sethook(state, (hookState: LuaState) => {
         budget.remaining -= limits.instructionHookCount
@@ -515,6 +515,14 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
         for (const [key, value] of Object.entries(unit)) { pushArgument(state, value); setField(state, -2, key) }
       }
       lua.lua_createtable(L, 0, 2)
+      registerFunction(L, "GetInstructionUsage", (state) => {
+        // Reuse the enforcement counter without resetting the hook or granting more work.
+        // Nested require() and synchronous callbacks see the same outer budget.
+        const budget = activeBudget!
+        pushNumber(state, budget.limit - budget.remaining)
+        pushNumber(state, budget.limit)
+        return 2
+      })
       registerFunction(L, "GetUnit", (state) => {
         const guid = stringAt(state, lua.lua_istable(state, 1) ? 2 : 1, "guid")
         const unit = Object.hasOwn(units, guid) ? units[guid] : undefined

@@ -29,6 +29,13 @@ describe("Lua panel API reference", () => {
     expect(texts).toContain("Total damage: 1549")
   })
 
+  it("budget example returns partial results without exhausting its callback", () => {
+    const [example] = blocks("lua budget")
+    expect(example).toBeDefined()
+    const texts = run(example).filter(op => op.op === "set").map(op => (op as { props: { text?: string } }).props.text)
+    expect(texts).toEqual([expect.stringMatching(/^Partial result: \d+$/)])
+  })
+
   it("full example credits pets to owners and draws class-coloured bars", () => {
     const [example] = blocks("lua example")
     expect(example).toBeDefined()
