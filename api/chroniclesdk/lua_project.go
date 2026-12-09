@@ -8,7 +8,7 @@ import (
 // LuaProjectQuota is the caller's owned-module resource allowance.
 type LuaProjectQuota struct {
 	Owned int64 `json:"owned"`
-	Limit int64 `json:"limit"`
+	Limit int64 `json:"limit"` // -1 means unlimited ownership.
 }
 
 type CreateLuaProjectRequest struct {

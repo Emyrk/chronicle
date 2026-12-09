@@ -334,6 +334,13 @@ func (a *API) canLuaProjectViewOrUse(w http.ResponseWriter, r *http.Request, id 
 }
 
 func (a *API) luaProjectLimit(ctx context.Context, userID uuid.UUID) (int64, error) {
+	roles, err := a.Opts.Zed.UserChronicleRoles(ctx, userID)
+	if err != nil {
+		return 0, err
+	}
+	if slices.Contains(roles, "technical_admin") {
+		return -1, nil // Negative quota limits represent unlimited ownership.
+	}
 	exalted, err := a.Opts.Zed.CheckOne(ctx, nil, policy.New().GlobalChronicle().CanHas_exalted_User(policy.New().User(userID)))
 	if err != nil {
 		return 0, err
@@ -417,7 +424,7 @@ func (a *API) CreateLuaProject(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			return err
 		}
-		if owned >= limit {
+		if limit >= 0 && owned >= limit {
 			return &luaProjectQuotaError{owned: owned, limit: limit}
 		}
 		p, err = tx.CreateLuaProject(r.Context(), database.CreateLuaProjectParams{OwnerID: owner, Kind: req.Kind, Name: req.Name, Slug: req.Slug})
