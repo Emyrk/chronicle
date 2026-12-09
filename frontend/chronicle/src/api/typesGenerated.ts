@@ -1416,7 +1416,7 @@ export interface CreateLuaProjectReleaseRequest {
 
 // From chroniclesdk/lua_project.go
 export interface CreateLuaProjectRequest {
-    readonly kind: string;
+    readonly kind: string; // panel, guide, or report. Reports use the panel package format with main.lua.
     readonly name: string;
     readonly slug: string;
 }
@@ -4883,7 +4883,7 @@ export interface LogosPayload {
 export interface LuaProject {
     readonly id: string;
     readonly owner_id: string;
-    readonly kind: string;
+    readonly kind: string; // panel, guide, or report.
     readonly name: string;
     readonly slug: string;
     readonly revision: number;

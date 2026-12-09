@@ -66,7 +66,7 @@ RETURNING object_key;
 -- Tags the current main. Bumping the revision keeps a stale page from tagging a newer main by mistake.
 WITH project AS (
   UPDATE lua_projects SET revision = revision + 1, updated_at = now()
-  WHERE id = @id AND kind = 'panel' AND revision = @expected_revision AND draft_hash IS NOT NULL
+  WHERE id = @id AND kind IN ('panel', 'report') AND revision = @expected_revision AND draft_hash IS NOT NULL
   RETURNING id, draft_hash, draft_icon
 )
 INSERT INTO lua_project_releases (project_id, tag, hash, icon, published_by)

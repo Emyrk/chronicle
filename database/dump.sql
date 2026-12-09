@@ -3058,8 +3058,7 @@ CREATE TABLE lua_projects (
     description text DEFAULT ''::text NOT NULL,
     flavor text[] DEFAULT '{}'::text[] NOT NULL,
     published boolean DEFAULT false NOT NULL,
-    CONSTRAINT lua_projects_description_length CHECK ((char_length(description) <= 300)),
-    CONSTRAINT lua_projects_kind_check CHECK ((kind = ANY (ARRAY['panel'::text, 'guide'::text])))
+    CONSTRAINT lua_projects_description_length CHECK ((char_length(description) <= 300))
 );
 
 CREATE TABLE oauth_developer_apps (
@@ -4724,6 +4723,9 @@ ALTER TABLE ONLY lua_project_releases
 
 ALTER TABLE ONLY lua_project_stars
     ADD CONSTRAINT lua_project_stars_pkey PRIMARY KEY (project_id, user_id);
+
+ALTER TABLE lua_projects
+    ADD CONSTRAINT lua_projects_kind_check CHECK ((kind = ANY (ARRAY['panel'::text, 'guide'::text, 'report'::text]))) NOT VALID;
 
 ALTER TABLE ONLY lua_projects
     ADD CONSTRAINT lua_projects_owner_id_slug_key UNIQUE (owner_id, slug);
