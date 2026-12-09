@@ -17,7 +17,7 @@ func TestLuaReferenceCatalog(t *testing.T) {
 	skills, err := buildLuaReferenceSkills(frontend.ModuleAPIReference)
 	require.NoError(t, err)
 	require.Equal(t, luaReferenceSkills, skills)
-	expected := []string{"getting-started", "project-configuration", "events", "units", "ui-foundations", "text-textures-interaction", "player-metric-charts", "line-charts", "canvas", "breakout-panels", "time-replay", "runtime-publishing"}
+	expected := []string{"getting-started", "project-configuration", "events", "units", "ui-foundations", "text-textures-interaction", "player-metric-charts", "line-charts", "canvas", "breakout-panels", "time-replay", "reports", "runtime-publishing"}
 	require.Len(t, skills, len(expected)+1)
 	core := frontend.ModuleAPIReference[:strings.Index(frontend.ModuleAPIReference, "<!-- LUA API TOPIC:")]
 	require.True(t, strings.HasPrefix(skills[0].Instructions, core))
@@ -51,6 +51,7 @@ func TestLuaReferenceCatalog(t *testing.T) {
 		"player-metric-charts": {"local ui = require", "## Player metric chart", "#### `ChroniclePlayerMetricChart:SetData", "## Example: damage by player"},
 		"line-charts":          {"## Line chart", "#### `ChronicleLineChart:SetSeries"},
 		"events":               {"### Streams and fields", "#### `Panel:OnEvent", "#### `Panel:OnComplete"},
+		"reports":              {"## Report modules", "### Lifecycle", "#### `Report:Register", "#### `Report.GetShared"},
 	} {
 		for _, skill := range skills[1:] {
 			if skill.ID == "lua-module-api-"+id {

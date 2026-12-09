@@ -1,10 +1,13 @@
+import type { LuaProjectKind } from "./api"
 import type { PanelPackage } from "../Guides/package/panelLoader"
 import { parseWorkerMessage } from "../Guides/protocol/protocol"
 
 export type StartupCheckResult = { ok: boolean; message: string }
 
 /** Starts a fresh sandboxed worker with the package and reports Lua startup only; no events are sent. */
-export function runStartupCheck(panel: PanelPackage, signal?: AbortSignal, timeoutMs = 10_000): Promise<StartupCheckResult> {
+export function runStartupCheck(panel: PanelPackage, signal?: AbortSignal, timeoutMs = 10_000, kind: LuaProjectKind = "panel"): Promise<StartupCheckResult> {
+  if (kind === "report") return runReportStartupCheck(panel, signal)
+
   return new Promise((resolve, reject) => {
     let runtime: Worker
     try { runtime = new Worker(new URL("../Guides/runtime/panelWorker.ts", import.meta.url), { type: "module" }) }
@@ -35,4 +38,22 @@ export function runStartupCheck(panel: PanelPackage, signal?: AbortSignal, timeo
     try { runtime.postMessage({ type: "start", entrypoint: panel.entrypoint, sources: panel.sources, capabilities: panel.capabilities, streams: panel.streams, streamScope: panel.streamScope, maxEvents: panel.maxEvents }) }
     catch { finish({ ok: false, message: "Lua worker could not receive the source package." }) }
   })
+}
+
+/** Registration and initShared validation only. No source logs or result UI are executed. */
+async function runReportStartupCheck(panel: PanelPackage, signal?: AbortSignal): Promise<StartupCheckResult> {
+  signal?.throwIfAborted()
+  const { createReportRuntime } = await import("../Guides/runtime/reportRuntime")
+  signal?.throwIfAborted()
+  let runtime: Awaited<ReturnType<typeof createReportRuntime>> | undefined
+  try {
+    runtime = await createReportRuntime({ entrypoint: panel.entrypoint, sources: panel.sources, panelStreams: panel.streams, capabilities: panel.capabilities })
+    signal?.throwIfAborted()
+    await runtime.initialize({})
+    signal?.throwIfAborted()
+    return { ok: true, message: "Report registration and shared initialization passed. Generate a report to validate source processing and view." }
+  } catch (error) {
+    if (signal?.aborted) throw error
+    return { ok: false, message: `Report startup failed: ${error instanceof Error ? error.message : String(error)}` }
+  } finally { runtime?.stop() }
 }

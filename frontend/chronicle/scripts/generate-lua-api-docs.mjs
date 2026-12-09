@@ -18,6 +18,7 @@ const ownerTopics = {
   ChronicleLineChart: "line-charts",
   ChronicleCanvas: "canvas",
   Panel: "events",
+  Report: "reports",
 };
 const functionTopics = {
   "Chronicle.GetUnit": "units",

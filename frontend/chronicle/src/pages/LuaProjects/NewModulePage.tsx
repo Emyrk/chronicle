@@ -10,9 +10,13 @@ import { button, card, errorMessage, kindLabel, primaryButton } from "./moduleUi
 export function NewModulePage() {
   const { data: session, isLoading: sessionLoading } = useSession()
   const authorQuery = useQuery({ queryKey: ["module-author", session?.user_id], enabled: !!session, queryFn: getMyAuthor })
-  const permission = useAuthorizationCheck({ createLuaProject: "chronicle:chronicle#create_lua_project" }, { enabled: !!session })
+  const permission = useAuthorizationCheck({ createLuaProject: "chronicle:chronicle#create_lua_project", createReport: "chronicle:chronicle#administer_authz" }, { enabled: !!session })
   const quota = useQuery({ queryKey: ["module-project-quota", session?.user_id], enabled: !!session, queryFn: getProjectQuota })
   const navigate = useNavigate()
+  const [kind, setKind] = useState<"panel" | "report">("panel")
+  // Derive the submitted kind too, so a stale report selection cannot bypass the rollout.
+  const canCreateReport = permission.data?.createReport === true
+  const selectedKind = canCreateReport ? kind : "panel"
   const [name, setName] = useState("")
   const slug = urlName(name, 80)
   const [description, setDraftDescription] = useState("")
@@ -29,7 +33,7 @@ export function NewModulePage() {
     setBusy(true); setError("")
     try {
       // Guides are hidden as a new module kind for now; existing guide modules still work.
-      const project = await createProject("panel", name.trim(), slug.trim())
+      const project = await createProject(selectedKind, name.trim(), slug.trim())
       await quota.refetch()
       if (description.trim()) await setDescription(project.id, description.trim())
       navigate(modulePath(project, "/edit"))
@@ -60,10 +64,10 @@ export function NewModulePage() {
         <label className="block text-sm font-medium">Name<input className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={name} maxLength={120} required autoFocus
           onChange={event => setName(event.target.value)} /></label>
         <label className="block text-sm font-medium">Type
-          <select className="mt-1 w-full rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground disabled:cursor-not-allowed" value="panel" disabled aria-label="Type">
-            <option value="panel">{kindLabel("panel")}</option>
+          <select className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground [color-scheme:dark]" value={selectedKind} onChange={event => setKind(event.target.value as "panel" | "report")} aria-label="Type">
+            <option className="bg-background text-foreground" value="panel">{kindLabel("panel")}</option>{canCreateReport && <option className="bg-background text-foreground" value="report">{kindLabel("report")}</option>}
           </select>
-          <span className="mt-1 block text-xs text-muted-foreground">More module types are coming soon.</span></label>
+          {canCreateReport && <span className="mt-1 block text-xs text-muted-foreground">Reports combine multiple logs into one result.</span>}</label>
         <label className="block text-sm font-medium">Address
           <span className="mt-1 flex items-center rounded-md border bg-muted/40 font-mono text-sm text-muted-foreground">
             <span className="shrink-0 pl-3">/modules/{author}/</span>

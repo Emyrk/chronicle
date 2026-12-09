@@ -21313,7 +21313,7 @@ func (q *sqlQuerier) CreateLuaProject(ctx context.Context, arg CreateLuaProjectP
 const createLuaProjectRelease = `-- name: CreateLuaProjectRelease :one
 WITH project AS (
   UPDATE lua_projects SET revision = revision + 1, updated_at = now()
-  WHERE id = $3 AND kind = 'panel' AND revision = $4 AND draft_hash IS NOT NULL
+  WHERE id = $3 AND kind IN ('panel', 'report') AND revision = $4 AND draft_hash IS NOT NULL
   RETURNING id, draft_hash, draft_icon
 )
 INSERT INTO lua_project_releases (project_id, tag, hash, icon, published_by)

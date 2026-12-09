@@ -132,3 +132,22 @@ describe("Lua browser source model", () => {
     expect(files.readme).toContain("main.lua")
   })
 })
+
+ describe("report editor", () => {
+  const report = { kind: "report" as const, name: "Damage report", slug: "damage-report" }
+  it("rejects report replay and active panel filters before saving", () => {
+    const source = initialEditorFiles(report)
+    for (const invalid of [{ replay: "full" }, { replay_debounce_ms: 1 }, { filter_mode: "manual" }, { filter_mode: "prefilter" }]) {
+      expect(() => validateEditorFiles(report, { ...source, manifest: JSON.stringify({ ...JSON.parse(source.manifest), ...invalid }) })).toThrow(/report/i)
+    }
+  })
+  it("validates and round-trips report recipes with existing manifest fields", async () => {
+    const source = initialEditorFiles(report)
+    expect(() => validateEditorFiles(report, source)).not.toThrow()
+    expect(source.lua).toContain("Report:Register")
+    expect(source.lua).toContain("completeInstance")
+    expect(panelPackageFromWorkingCopy(report, source).streams).toEqual(["damage"])
+    expect(await readLuaDraftZip(zip(source.manifest, source.lua, { "README.md": encoder.encode(source.readme) }), report)).toEqual(source)
+    expect(tarEntries(new Uint8Array(await buildEditorTar(report, source).arrayBuffer())).map(file => file.name)).toEqual(["project.json", "main.lua", "README.md"])
+  })
+})

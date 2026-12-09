@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { createGuideRuntime } from "./runtime"
+import { createReportRuntime } from "./reportRuntime"
 import definitions from "../../LuaProjects/lua-panel-api.d.lua?raw"
 
 /**
@@ -39,6 +40,26 @@ function documentedApi(): string[] {
 }
 
 describe("Lua API definitions", () => {
+  it("documents every report lifecycle function", () => {
+    const runtime = createReportRuntime({ entrypoint: "main.lua", sources: { "main.lua": `
+      Report:Register({
+        initShared=function()
+          local names=Report.Array({})
+          for name,value in pairs(Report) do if type(value)=="function" then names[#names+1]=name end end
+          table.sort(names); return names
+        end,
+        initInstance=function() return {} end,
+        completeInstance=function(state) return state end,
+        reduce=function() return {} end,
+        view=function() end,
+      })
+    ` } })
+    try {
+      const documented = [...definitions.matchAll(/^function Report[:.](\w+)\(/gm)].map(match => match[1]).sort()
+      expect(runtime.initialize({})).toEqual(documented)
+    } finally { runtime.stop() }
+  })
+
   it("document every function a panel module can call, and nothing else", () => {
     const actual = panelApi().filter((name) => !MAP_ONLY_METHODS.includes(name.replace(/^method:/, "")))
     const documented = documentedApi()

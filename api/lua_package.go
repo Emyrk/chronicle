@@ -188,6 +188,22 @@ func canonicalLuaZIP(input io.Reader, kind, projectName, slug string) ([]byte, e
 	if manifest.ManifestVersion != 1 || manifest.Kind != kind || manifest.Name != projectName || manifest.Slug != slug {
 		return nil, errors.New("project.json metadata mismatch")
 	}
+	// Reports share panel package fields, but run once rather than participating
+	// in panel playback or selection filtering. Keep these opt-ins panel-only.
+	if kind == "report" {
+		if manifest.Entrypoint != "main.lua" {
+			return nil, errors.New("report entrypoint must be main.lua")
+		}
+		if manifest.Replay != nil || manifest.ReplayDebounce != nil {
+			return nil, errors.New("reports do not support panel replay")
+		}
+		if len(manifest.FilterMode) > 0 {
+			var mode string
+			if err := json.Unmarshal(manifest.FilterMode, &mode); err != nil || mode != "none" {
+				return nil, errors.New("reports only support filter_mode none")
+			}
+		}
+	}
 	seenStreams := map[string]bool{}
 	for _, stream := range manifest.Streams {
 		if !luaPanelStreams[stream] || seenStreams[stream] {
