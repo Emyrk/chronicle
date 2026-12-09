@@ -2,6 +2,9 @@
  * Registry of all panel processors (worker-safe).
  */
 
+import { instanceReportProcessor } from "../../../InstanceReport/instanceReport.processor";
+export { instanceReportProcessor } from "../../../InstanceReport/instanceReport.processor";
+
 import type { PanelProcessor } from "../processorTypes";
 import { rotationTimelineProcessor } from "../RotationTimeline/rotationTimeline.processor";
 import { assemblyDamageDoneProcessor } from "../DamageDone/assemblyDamageDone.processor";
@@ -168,6 +171,7 @@ export { isResourceChangeEvent, isHealingEvent, isDamageEvent } from "./events";
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const processorRegistry: Record<string, PanelProcessor<any, any>> = {
+  instance_report: instanceReportProcessor,
   player_life_state: playerLifeStateProcessor,
   friendly_class_buffs: friendlyClassBuffsProcessor,
   damage_done_assembly: assemblyDamageDoneProcessor,
