@@ -3,6 +3,10 @@ import type { PanelUnits } from "./panelUnits"
 
 export type ReportValue = null | boolean | number | string | ReportValue[] | { [key: string]: ReportValue }
 
+// Completion/reduction serialize whole-log payloads, unlike per-event callbacks.
+// This remains bounded and includes host JSON validation/serialization work.
+const REPORT_LIFECYCLE_INSTRUCTIONS = 10_000_000
+
 // Lua strings are byte strings. Decimal byte escapes avoid executable host data.
 function literal(value: ReportValue, ancestors = new Set<object>(), path = "$", depth = 0): string {
   if (depth > 64) throw new GuideLuaError(`${path}: report value exceeds depth 64`)
@@ -153,7 +157,7 @@ export function createReportRuntime(options: GuideRuntimeOptions, suppliedPool?:
       requirePhase("new")
       literal(value)
       parameters = structuredClone(value)
-      shared = parse(fresh().execute(`return __reportInitialize(${literal(parameters)})`))
+      shared = parse(fresh().execute(`return __reportInitialize(${literal(parameters)})`, REPORT_LIFECYCLE_INSTRUCTIONS))
       noPending(); phase = "ready"
       return structuredClone(shared)
     },
@@ -161,11 +165,11 @@ export function createReportRuntime(options: GuideRuntimeOptions, suppliedPool?:
       requirePhase("ready", "complete", "reduced", "view")
       const instance = fresh(false, units)
       instance.setSpellLookupsEnabled(true)
-      instance.execute(`__reportBegin(${literal(parameters)},${literal(shared!)},${literal(meta)})`)
+      instance.execute(`__reportBegin(${literal(parameters)},${literal(shared!)},${literal(meta)})`, REPORT_LIFECYCLE_INSTRUCTIONS)
       phase = "instance"
     },
-    encounterStart(meta: ReportValue) { requirePhase("instance"); current().execute(`__reportEncounter("onEncounterStart",${literal(meta)})`) },
-    encounterEnd(meta: ReportValue) { requirePhase("instance"); current().execute(`__reportEncounter("onEncounterEnd",${literal(meta)})`) },
+    encounterStart(meta: ReportValue) { requirePhase("instance"); current().execute(`__reportEncounter("onEncounterStart",${literal(meta)})`, REPORT_LIFECYCLE_INSTRUCTIONS) },
+    encounterEnd(meta: ReportValue) { requirePhase("instance"); current().execute(`__reportEncounter("onEncounterEnd",${literal(meta)})`, REPORT_LIFECYCLE_INSTRUCTIONS) },
     panelStreamEvent(...args: Parameters<ReturnType<typeof pool.create>["panelStreamEvent"]>) { requirePhase("instance"); current().panelStreamEvent(...args) },
     panelComplete() { requirePhase("instance"); current().panelComplete() },
     stopEventsRequested() { return current().stopEventsRequested() },
@@ -174,21 +178,21 @@ export function createReportRuntime(options: GuideRuntimeOptions, suppliedPool?:
     completeInstance() {
       requirePhase("instance"); noPending()
       current().setSpellLookupsEnabled(false)
-      const result = parse(current().execute("return __reportComplete()"))
+      const result = parse(current().execute("return __reportComplete()", REPORT_LIFECYCLE_INSTRUCTIONS))
       noPending()
-      shared = parse(current().execute("return __reportShared()"))
+      shared = parse(current().execute("return __reportShared()", REPORT_LIFECYCLE_INSTRUCTIONS))
       phase = "complete"
       return result
     },
     reduce(payloads: ReportValue[]) {
       requirePhase("ready", "complete", "reduced", "view")
-      const result = parse(fresh().execute(`return __reportReduce(${literal(parameters)},${literal(shared!)},${literal(payloads)})`))
+      const result = parse(fresh().execute(`return __reportReduce(${literal(parameters)},${literal(shared!)},${literal(payloads)})`, REPORT_LIFECYCLE_INSTRUCTIONS))
       noPending(); phase = "reduced"
       return result
     },
     view(result: ReportValue) {
       requirePhase("new", "ready", "complete", "reduced", "view")
-      fresh(true).execute(`__reportView(${literal(parameters)},${literal(result)})`)
+      fresh(true).execute(`__reportView(${literal(parameters)},${literal(result)})`, REPORT_LIFECYCLE_INSTRUCTIONS)
       phase = "view"
       return current().flush()
     },

@@ -889,9 +889,9 @@ function createRuntime(options: GuideRuntimeOptions, main?: LuaState) {
     setSpellLookupsEnabled(enabled: boolean) { spellLookupsEnabled = enabled },
     setRenderingEnabled(enabled: boolean) { renderingEnabled = enabled },
     pendingSpellCallbacks() { return spellWaiterCount },
-    /** Internal host hook bridge. Source executes in this instance's private environment. */
-    execute(source: string) {
-      ensureActive(); loadChunk(L, source, "report-host"); protectedCall(L, 0, 1, limits.callbackInstructions)
+    /** Internal host hook bridge. Only trusted hosts may select a larger phase budget. */
+    execute(source: string, instructionBudget = limits.callbackInstructions) {
+      ensureActive(); loadChunk(L, source, "report-host"); protectedCall(L, 0, 1, instructionBudget)
       const value = lua.lua_isnil(L, -1) ? undefined : lua.lua_tojsstring(L, -1) as string
       lua.lua_pop(L, 1)
       return value

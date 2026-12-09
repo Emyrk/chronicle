@@ -37,6 +37,62 @@ Report:Register({
 })`
 const report = (source = definition()) => createReportRuntime({ entrypoint: "main.lua", sources: { "main.lua": source }, panelStreams: ["damage"] })
 
+describe("report instruction budgets", () => {
+  it("completes, reduces and views raid-sized payloads without using the event-callback quota", () => {
+    const runtime = report(`Report:Register({
+      initShared=function() return {} end,
+      initInstance=function() return {} end,
+      completeInstance=function()
+        local rows=Report.Array({})
+        for i=1,500 do rows[i]={guid="player-"..i,name="Player "..i,attempts=1000,grants=20,rate=0.02,low=0.01,high=0.03} end
+        return {players=rows}
+      end,
+      reduce=function(shared,payloads) return {logs=payloads} end,
+      view=function(result)
+        local total=0
+        for i=1,100000 do total=total+1 end
+        CreateFrame("FontString","count",UIParent):SetText(tostring(#result.logs))
+      end,
+    })`)
+    try {
+      runtime.initialize()
+      const payloads=[]
+      for (const id of ["one","two","three"]) {
+        runtime.beginInstance({id})
+        payloads.push(runtime.completeInstance())
+      }
+      const result=runtime.reduce(payloads)
+      expect(result).toMatchObject({logs: [{players: expect.any(Array)}, {players: expect.any(Array)}, {players: expect.any(Array)}]})
+      expect(() => runtime.view(result)).not.toThrow()
+    } finally { runtime.stop() }
+  })
+
+  it("still terminates unbounded report lifecycle code", () => {
+    const runtime=report(definition("reduce=function() while true do end end,"))
+    try {
+      runtime.initialize()
+      expect(() => runtime.reduce([])).toThrow("instruction budget exceeded")
+    } finally { runtime.stop() }
+  })
+
+  it("keeps the lower instruction quota for each report event callback", () => {
+    const runtime=report(`Report:Register({
+      initShared=function() return {} end,
+      initInstance=function()
+        Panel:OnEvent(function() local n=0; for i=1,100000 do n=n+1 end end)
+        return {}
+      end,
+      completeInstance=function(state) return state end,
+      reduce=function() return {} end,
+      view=function() end,
+    })`)
+    try {
+      runtime.initialize(); runtime.beginInstance({id:"one"})
+      expect(() => runtime.panelStreamEvent("damage",{index:0,offsetMilli:0},"e",true)).toThrow("instruction budget exceeded")
+    } finally { runtime.stop() }
+  })
+})
+
 describe("report lifecycle", () => {
   it("carries shared state across logs and append, isolates reports, renders a copied result", () => {
     const runtime=report(), other=report()

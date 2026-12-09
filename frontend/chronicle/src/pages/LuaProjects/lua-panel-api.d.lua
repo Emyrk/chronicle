@@ -468,7 +468,7 @@ function Chronicle.SetReplayTime(ms) end
 ---@class Report
 Report = {}
 
----Register the report lifecycle exactly once at startup. Available only in report modules. Registration runs in fresh scopes for processing, reduction and viewing; do not draw or perform lookups at registration time.
+---Register the report lifecycle exactly once at startup. Available only in report modules. Registration runs in fresh scopes for processing, reduction and viewing; do not draw or perform lookups at registration time. Each lifecycle host call has a 10,000,000-instruction allowance including serialization; ordinary event callbacks keep 100,000. Startup keeps 250,000. No Lua API exposes consumed or remaining instructions.
 ---@param definition ChronicleReportDefinition
 function Report:Register(definition) end
 

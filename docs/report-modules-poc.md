@@ -30,7 +30,12 @@ This PoC implements the authoring and browser-computation portion of the
 Use source logs your account can access. Search uses the existing search endpoint,
 permissions, pagination, and rate limits. The PoC processes all encounters in each
 selected instance. No new source-count or report event-count quota is imposed.
-Existing module package limits and sandbox instruction/UI limits still apply.
+Existing module package and UI limits still apply. Report lifecycle host calls
+have a 10,000,000-instruction allowance, including serialization and reducer
+input-mutation checks. Module startup keeps 250,000 instructions; stream events,
+panel completion, spell callbacks, and viewer interactions keep 100,000 per
+callback. There is no Lua API for querying consumed or remaining instructions.
+The host watchdog remains active.
 
 Source can be saved and released through the existing module system. Saving source
 is not saving a computed report. Refreshing or leaving the page loses generator

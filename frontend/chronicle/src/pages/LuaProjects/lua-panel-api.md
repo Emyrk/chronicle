@@ -1152,6 +1152,19 @@ payloads and the latest shared state, cannot mutate either input, and returns a 
 result. Appending sources repeats reduction without rerunning completed sources.
 Replay and active panel filters are not supported on reports in this PoC.
 
+### Instruction budgets
+
+Each report lifecycle host call (initialization, encounter hooks, completion,
+reduction, and initial viewing) has a **10,000,000 Lua instruction** budget. That
+allowance includes host JSON validation, serialization, and reducer input-mutation
+checks within the call. It resets on the next host call, not on each loop iteration.
+Module startup retains its 250,000-instruction limit. Stream events,
+`Panel:OnComplete`, spell callbacks, and viewer interactions retain the ordinary
+100,000-instruction callback limit. Nested calls share the active outer allowance.
+These are host-owned limits, not configurable through the manifest. There is no
+Lua API for querying consumed or remaining instructions. The worker watchdog and
+other sandbox limits still apply; the larger lifecycle allowance is not unbounded.
+
 ### Serialization and the viewer boundary
 
 Payloads support finite numbers, booleans, strings, objects with string keys, and
@@ -1184,7 +1197,7 @@ Use the report Preview controls to generate one.
 
 #### `Report:Register(definition: ChronicleReportDefinition)`
 
-Register the report lifecycle exactly once at startup. Available only in report modules. Registration runs in fresh scopes for processing, reduction and viewing; do not draw or perform lookups at registration time.
+Register the report lifecycle exactly once at startup. Available only in report modules. Registration runs in fresh scopes for processing, reduction and viewing; do not draw or perform lookups at registration time. Each lifecycle host call has a 10,000,000-instruction allowance including serialization; ordinary event callbacks keep 100,000. Startup keeps 250,000. No Lua API exposes consumed or remaining instructions.
 
 #### `Report.GetState()`
 
