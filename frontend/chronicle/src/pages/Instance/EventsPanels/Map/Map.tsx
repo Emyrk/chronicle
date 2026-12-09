@@ -22,6 +22,7 @@ import { fetchUnitModelUrls } from "./bossMinis";
 import { dungeonMeshBytes, dungeonMeshLiquid, dungeonMeshUrl } from "./dungeonMeshes";
 import { mapProcessor, type MapProcessorEvent, type MapResult } from "./map.processor";
 import type { MapLivePresence } from "./MapView3D";
+import { MimironStaticMapNotice } from "./MimironStaticMapNotice";
 import { MapFloorPicker } from "./MapFloorPicker";
 import { EncounterFloorProvider } from "./EncounterFloorProvider";
 import { MapOverview2D } from "./MapOverview2D";
@@ -1297,6 +1298,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
           {immersive && <FullscreenReplayBar />}
         </>)}
       </div>
+      <MimironStaticMapNotice active={onMesh && (!mobile || mobileWorldOpen)} calibrationId={meshCalibration?.id} />
       {!mini && !mobile && jumps.length > 0 && ready.runStartMs !== null && (
         <div className="flex flex-col gap-1 px-3 py-2">
           <div className="relative h-1.5 rounded bg-white/10" aria-hidden>

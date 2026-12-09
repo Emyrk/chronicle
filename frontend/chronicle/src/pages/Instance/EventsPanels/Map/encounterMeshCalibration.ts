@@ -26,6 +26,40 @@ export interface EncounterMeshContext extends EncounterHeightContext {
 
 // Reviewed encounter-specific previews and real raid tracks; preserve shared-floor placement.
 const calibrations: readonly EncounterMeshCalibration[] = [
+  // Operator-approved static Opened pose; elevator phase changes are not replayed.
+  {
+    "id": "chromie-ulduar-mimiron-static-opened-v1",
+    "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+    "mapID": 603,
+    "positionMapID": 530,
+    "floor": 5,
+    "encounterName": "Mimiron",
+    "enemyEntry": 33432,
+    "nativeBounds": {
+      "minX": 1684.989990234375,
+      "maxX": 3254.449951171875,
+      "minY": 2122.530029296875,
+      "maxY": 3168.830078125
+    },
+    "sourceMeshPath": "3d/603-floor-5-fa4376f9a6c6606f-mesh.glb",
+    "mesh": {
+      "path": "3d/603-5706525acfca5bd0-mimiron-opened-textured-noq.glb",
+      "bounds": {
+        "minX": 2670.0702168376474,
+        "maxX": 2818.604718641272,
+        "minY": 2490.575557820874,
+        "maxY": 2649.9389716275
+      },
+      "zMin": 340.4610900878906,
+      "zMax": 391.4937744140625,
+      "frame": "wow-yup-mirrored-x"
+    },
+    "meshSHA256": "5706525acfca5bd0ffe4eae01fdc56fe20c7bc9c3667ede998edd9e889428514",
+    "axes": {
+      "x": 1,
+      "y": 1
+    }
+  },
   {
     "id": "chromie-ulduar-auriaya-patrol-v1",
     "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",

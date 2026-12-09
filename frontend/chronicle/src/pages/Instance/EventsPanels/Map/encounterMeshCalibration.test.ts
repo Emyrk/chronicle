@@ -129,6 +129,36 @@ describe("encounter-only mesh registration", () => {
     expect(projected!.topPercent).toBeCloseTo(expected!.topPercent);
   });
 
+  it("selects only the approved static Mimiron map on native floor 5", () => {
+    const input: EncounterMeshContext = {
+      ...context(), datasetId: "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b", floor: 5,
+      nativeBounds: { minX: 1684.989990234375, maxX: 3254.449951171875, minY: 2122.530029296875, maxY: 3168.830078125 },
+      sourceMesh: { ...calibration.mesh, path: "3d/603-floor-5-fa4376f9a6c6606f-mesh.glb" },
+      activeEncounter: { id: "encounter-uuid", name: "Mimiron", mapId: 603, enemyEntries: [33432, 33651, 33670] },
+    };
+    const selected = encounterMeshCalibration(input);
+    expect(selected?.id).toBe("chromie-ulduar-mimiron-static-opened-v1");
+    expect(selected?.mesh.path).toBe("3d/603-5706525acfca5bd0-mimiron-opened-textured-noq.glb");
+    expect(selected?.meshSHA256).toBe("5706525acfca5bd0ffe4eae01fdc56fe20c7bc9c3667ede998edd9e889428514");
+    expect(selected?.axes).toEqual({ x: 1, y: 1 });
+    expect(input.sourceMesh?.path).toBe("3d/603-floor-5-fa4376f9a6c6606f-mesh.glb");
+    for (const invalid of [
+      { wholeRun: true }, { floor: 3 }, { datasetId: "other" }, { mapId: 530 }, { positionMapId: 603 },
+      { selectedEncounterIds: ["encounter-uuid", "other"] },
+      { nativeBounds: { ...input.nativeBounds!, maxX: 3255 } },
+      { sourceMesh: { ...input.sourceMesh!, path: "3d/replaced-floor.glb" } },
+      { activeEncounter: { ...input.activeEncounter!, enemyEntries: [33350] } },
+      { activeEncounter: { ...input.activeEncounter!, name: "General Vezax" } },
+    ]) expect(encounterMeshCalibration({ ...input, ...invalid })).toBeUndefined();
+    const bounds = input.nativeBounds!;
+    const world = { timestampMs: 0, mapId: 530, floor: 5, x: 2744.65, y: 2569.46 };
+    const sample = { ...world, x: (bounds.maxX - world.y) / (bounds.maxX - bounds.minX), y: (bounds.maxY - world.x) / (bounds.maxY - bounds.minY) };
+    const projected = uiMapDungeonMeshPoint(sample, bounds, selected!.mesh.bounds, selected!.axes);
+    const expected = renderedDungeonMapPoint(world, selected!.mesh.bounds);
+    expect(projected!.leftPercent).toBeCloseTo(expected!.leftPercent);
+    expect(projected!.topPercent).toBeCloseTo(expected!.topPercent);
+  });
+
   it.each([
     { datasetId: undefined }, { datasetId: "other" }, { mapId: 530 }, { positionMapId: 603 },
     { floor: 2 }, { coordinateSpace: "world" }, { frame: "other" }, { wholeRun: true },

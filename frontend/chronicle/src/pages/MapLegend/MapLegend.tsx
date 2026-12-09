@@ -223,6 +223,7 @@ export function MapLegend() {
           Some single-encounter 3D views use reviewed mesh and coordinate calibration rather than changing the shared dungeon floor.
           These views require the exact reviewed mesh bytes. Without validated ground support,
           unmeasured units are temporarily hidden instead of being placed on a roof, another floor, or a guessed height.
+          Mimiron’s calibrated map shows the elevator in a fixed Opened pose as a static approximation; elevator phase changes are not replayed.
           Movement trails without recorded heights are also hidden in these calibrated views because their points lack replay timestamps.
           Switch to the native 2D map to see recorded relative positions. Other encounters, manual floor changes,
           whole-run views, and multiple-encounter selections retain the shared map placement.
