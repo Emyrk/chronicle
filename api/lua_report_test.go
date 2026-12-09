@@ -87,6 +87,7 @@ func TestLuaReportHTTPLifecycle(t *testing.T) {
 	owner := uuid.New()
 	_, err := zed.InsertUser(ctx, database.InsertUserParams{ID: owner, Username: owner.String()})
 	require.NoError(t, err)
+	require.NoError(t, zed.SetUserChronicleRoles(ctx, owner, []string{"technical_admin"}))
 	objects, err := storage.NewLocalStorageAt(t.TempDir())
 	require.NoError(t, err)
 	_, err = objects.CreateBucket(ctx, luaProjectBucket, storage.BucketOptions{Public: false})
