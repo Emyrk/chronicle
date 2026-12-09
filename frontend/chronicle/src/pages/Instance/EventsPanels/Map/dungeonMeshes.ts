@@ -174,6 +174,11 @@ export const LOGGED_Z_CLEARANCE_YARDS = 2.5;
  */
 export const AIRBORNE_YARDS = 2;
 
+/** Start top-down probes above the transformed geometry, including compact high-altitude crops. */
+export function dungeonFloorProbeHeight(maxY: number | undefined): number {
+  return maxY !== undefined && Number.isFinite(maxY) ? Math.max(100, maxY + 1) : 100;
+}
+
 /**
  * The floor under a point, from `cast` (the highest surface below a start
  * height, null for a miss). With a logged height (`ceiling`, the probe start

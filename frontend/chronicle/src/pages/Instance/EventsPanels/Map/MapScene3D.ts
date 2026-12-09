@@ -48,6 +48,7 @@ import {
   corsTextureUrl,
   dungeonMeshBytes,
   dungeonMeshPlacement,
+  dungeonFloorProbeHeight,
   floorBelow,
   releaseDungeonMeshBytes,
   FloorHeightCache,
@@ -222,8 +223,6 @@ const MESH_PAN_RADIUS_YARDS = FOCUS_RADIUS_YARDS;
 const MESH_FULL_MAP_DISTANCE_FACTOR = 3;
 // The camera stays at least this far (scene units) above the floor beneath it.
 const MESH_CAMERA_CLEARANCE = 0.3;
-// Floor probes span these scene heights, outside any published dungeon mesh.
-const FLOOR_PROBE_HEIGHT = 100;
 // A face steeper than this is a wall, not a floor a unit without a logged height can stand on.
 const FLOOR_MAX_SLOPE_DEG = 50;
 const FLOOR_MIN_UP = Math.cos((FLOOR_MAX_SLOPE_DEG * Math.PI) / 180);
@@ -485,6 +484,8 @@ interface DungeonMesh {
   scale: number;
   /** Bounding-sphere radius, for the full-map zoom limit. */
   radius: number;
+  /** Top-down probe origin above the transformed geometry, in scene units. */
+  floorProbeHeight: number;
 }
 
 export interface MapUnitCallout {
@@ -2255,7 +2256,7 @@ export class MapScene3D {
   // `ceiling` when given and hit, else the highest; null when every probe
   // misses the mesh (or the tiles show).
   private sampleFloor(x: number, z: number, ceiling: number | undefined): number | null {
-    return floorBelow((fromY) => this.castFloor(x, z, fromY), FLOOR_PROBE_HEIGHT, ceiling);
+    return floorBelow((fromY) => this.castFloor(x, z, fromY), this.dungeonMesh?.floorProbeHeight ?? dungeonFloorProbeHeight(undefined), ceiling);
   }
 
   // The highest cave or water surface below (x, fromY, z), or null for none:
@@ -2363,7 +2364,7 @@ export class MapScene3D {
 
   // Adds to `floors` every walkable surface a downward probe through (x, z) hits on `cave`.
   private collectFloors(cave: DungeonMeshCave, x: number, z: number, side: THREE.Side, floors: number[]) {
-    this.floorRay.origin.set(x, FLOOR_PROBE_HEIGHT, z);
+    this.floorRay.origin.set(x, this.dungeonMesh!.floorProbeHeight, z);
     this.floorRay.direction.set(0, -1, 0);
     this.floorRay.applyMatrix4(cave.inverse);
     for (const hit of cave.bvh.raycast(this.floorRay, side)) {
@@ -2391,7 +2392,7 @@ export class MapScene3D {
   private async loadDungeonMesh(request: DungeonMeshRequest): Promise<DungeonMesh | null> {
     const parsed = await parsedDungeonMesh(request);
     if (!parsed || !dungeonMeshDigestMatches(request.expectedSHA256, parsed.sha256)) return null;
-    return { requestKey: JSON.stringify(request), strictFloorSupport: request.strictFloorSupport === true, url: request.url, sha256: parsed.sha256, bounds: request.bounds, group: parsed.template.clone(), caves: parsed.caves, liquids: parsed.liquids, scale: parsed.scale, radius: parsed.radius };
+    return { requestKey: JSON.stringify(request), strictFloorSupport: request.strictFloorSupport === true, url: request.url, sha256: parsed.sha256, bounds: request.bounds, group: parsed.template.clone(), caves: parsed.caves, liquids: parsed.liquids, scale: parsed.scale, radius: parsed.radius, floorProbeHeight: parsed.floorProbeHeight };
   }
 
   // Shows the mesh or the tiles, re-grounds every unit and re-applies the
@@ -5363,7 +5364,7 @@ export class MapScene3D {
     this.planSurface = mesh ? {
       scale: mesh.scale,
       toScene: (point) => this.planToScene(point),
-      floorAt: (x, z, hintY) => this.castFloor(x, z, (hintY ?? this.cameraCeiling() ?? 1e4) + WALK_STEP_YARDS * mesh.scale) ?? hintY ?? 0,
+      floorAt: (x, z, hintY) => this.castFloor(x, z, (hintY ?? this.cameraCeiling() ?? mesh.floorProbeHeight) + WALK_STEP_YARDS * mesh.scale) ?? hintY ?? 0,
     } : null;
     this.planLayer.setItems(this.planItems, this.planSelected, this.planSurface);
   }
@@ -5859,6 +5860,8 @@ interface ParsedDungeonMesh {
   liquids: DungeonMeshCave[];
   scale: number;
   radius: number;
+  /** Top-down probe origin above the transformed geometry, in scene units. */
+  floorProbeHeight: number;
 }
 const parsedDungeonMeshes = new Map<string, Promise<ParsedDungeonMesh | null>>();
 const MAX_PARSED_DUNGEON_MESHES = 2;
@@ -5921,8 +5924,10 @@ async function parseDungeonMesh(request: DungeonMeshRequest): Promise<ParsedDung
       caves.push({ walkable: isDungeonSurfaceWalkable(mesh, gltf.scene), mesh, bvh: new MeshBVH(mesh.geometry), inverse: mesh.matrixWorld.clone().invert() });
     });
     if (caves.length === 0) return null;
-    const radius = new THREE.Box3().setFromObject(template).getBoundingSphere(new THREE.Sphere()).radius;
-    return { template, caves, liquids, scale: placement.scale, radius, sha256 };
+    const bounds = new THREE.Box3().setFromObject(template);
+    const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+    const floorProbeHeight = dungeonFloorProbeHeight(bounds.max.y);
+    return { template, caves, liquids, scale: placement.scale, radius, sha256, floorProbeHeight };
   } catch (error) {
     console.warn("Dungeon mesh unavailable, keeping the map tiles", request.url, error);
     return null;
