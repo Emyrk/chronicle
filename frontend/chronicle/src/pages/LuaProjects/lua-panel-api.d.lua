@@ -408,6 +408,11 @@ function Panel:StopEvents() end
 ---@class Chronicle
 Chronicle = {}
 
+---Return instruction usage for the current startup or callback, not the whole replay. Usage updates in hook-sized steps (100 instructions by default) and can undercount by less than one step. Each callback gets a fresh budget; required modules and synchronous nested callbacks share the caller's budget. Leave a safety margin for unfinished work and cleanup. This query does not reset or extend the hard limit and does not measure time, memory or UI limits.
+---@return integer used Instructions charged so far in this call.
+---@return integer limit Instruction budget for this call.
+function Chronicle.GetInstructionUsage() end
+
 ---Look up a unit by the GUID in an event's source or target.
 ---@param guid string
 ---@return ChronicleUnit? unit nil when the GUID is unknown.
