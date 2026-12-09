@@ -26,6 +26,40 @@ export interface EncounterMeshContext extends EncounterHeightContext {
 
 // Reviewed encounter-specific previews and real raid tracks; preserve shared-floor placement.
 const calibrations: readonly EncounterMeshCalibration[] = [
+  // Registered source3 and raw axes; the shared native floor4 remains unchanged.
+  {
+    "id": "chromie-ulduar-vezax-v1",
+    "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+    "mapID": 603,
+    "positionMapID": 530,
+    "floor": 4,
+    "encounterName": "General Vezax",
+    "enemyEntry": 33271,
+    "nativeBounds": {
+      "minX": -315.75,
+      "maxX": 594.75,
+      "minY": 1612,
+      "maxY": 2219
+    },
+    "sourceMeshPath": "3d/603-floor-4-c919d984f89cc257-mesh.glb",
+    "mesh": {
+      "path": "3d/603-695d995f7621740d-registered-source-3.glb",
+      "bounds": {
+        "minX": 1731.1053466796875,
+        "maxX": 2184.12158203125,
+        "minY": -130.78109741210938,
+        "maxY": 374.1086120605469
+      },
+      "zMin": 307.0513000488281,
+      "zMax": 485.30108642578125,
+      "frame": "wow-yup-mirrored-x"
+    },
+    "meshSHA256": "695d995f7621740d01ea41c47189bc00662bd3b46efda449cd6a9c373d4131e7",
+    "axes": {
+      "x": 1,
+      "y": 1
+    }
+  },
   // Operator-approved static Opened pose; elevator phase changes are not replayed.
   {
     "id": "chromie-ulduar-mimiron-static-opened-v1",
