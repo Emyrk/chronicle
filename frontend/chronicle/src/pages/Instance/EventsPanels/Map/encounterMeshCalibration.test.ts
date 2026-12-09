@@ -40,6 +40,30 @@ describe("encounter-only mesh registration", () => {
     expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name: "Champion of Hodir" } })).toBeUndefined();
   });
 
+  it("selects the reviewed Hodir mesh and raw axes without enabling other keepers", () => {
+    const input: EncounterMeshContext = {
+      ...context(),
+      datasetId: "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+      sourceMesh: { ...calibration.mesh, path: "3d/603-floor-3-1fd7380c0e9a3216-mesh.glb" },
+      activeEncounter: { id: "encounter-uuid", name: "Hodir", mapId: 603, enemyEntries: [32845] },
+    };
+    const selected = encounterMeshCalibration(input);
+    expect(selected?.mesh.path).toBe("3d/603-235503709b363fef-registered-source-2.glb");
+    expect(selected?.meshSHA256).toBe("235503709b363fefd77561c44e9ef3206207aba5078d199061b9361675d86ff5");
+    expect(selected?.axes).toEqual({ x: 1, y: 1 });
+    expect(input.sourceMesh?.path).toBe("3d/603-floor-3-1fd7380c0e9a3216-mesh.glb");
+    for (const [name, enemyEntry] of [["Thorim", 32865], ["Freya", 32906]] as const) {
+      expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name, enemyEntries: [enemyEntry] } })).toBeUndefined();
+    }
+    expect(encounterMeshCalibration({ ...input, wholeRun: true })).toBeUndefined();
+    expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, enemyEntries: [33515] } })).toBeUndefined();
+    const sample = { timestampMs: 0, mapId: 530, floor: 3, x: 0.6580816, y: 0.621224 };
+    const bounds = input.nativeBounds!;
+    const raw = { ...sample, x: bounds.maxY - sample.y * (bounds.maxY - bounds.minY), y: bounds.maxX - sample.x * (bounds.maxX - bounds.minX) };
+    expect(uiMapDungeonMeshPoint(sample, bounds, selected!.mesh.bounds, selected!.axes))
+      .toEqual(renderedDungeonMapPoint(raw, selected!.mesh.bounds));
+  });
+
   it.each([
     { datasetId: undefined }, { datasetId: "other" }, { mapId: 530 }, { positionMapId: 603 },
     { floor: 2 }, { coordinateSpace: "world" }, { frame: "other" }, { wholeRun: true },

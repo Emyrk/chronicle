@@ -24,7 +24,7 @@ export interface EncounterMeshContext extends EncounterHeightContext {
   sourceMesh: WowMapMeshInstance | null;
 }
 
-// Reviewed against the Auriaya patrol and real raid tracks; preserve shared-floor placement.
+// Reviewed encounter-specific previews and real raid tracks; preserve shared-floor placement.
 const calibrations: readonly EncounterMeshCalibration[] = [
   {
     "id": "chromie-ulduar-auriaya-patrol-v1",
@@ -57,6 +57,39 @@ const calibrations: readonly EncounterMeshCalibration[] = [
     "axes": {
       "x": 1,
       "y": -1
+    }
+  },
+  {
+    "id": "chromie-ulduar-hodir-v1",
+    "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+    "mapID": 603,
+    "positionMapID": 530,
+    "floor": 3,
+    "encounterName": "Hodir",
+    "enemyEntry": 32845,
+    "nativeBounds": {
+      "minX": -674.739990234375,
+      "maxX": 653.7210083007813,
+      "minY": 1679.0400390625,
+      "maxY": 2564.679931640625
+    },
+    "sourceMeshPath": "3d/603-floor-3-1fd7380c0e9a3216-mesh.glb",
+    "mesh": {
+      "path": "3d/603-235503709b363fef-registered-source-2.glb",
+      "bounds": {
+        "minX": 1411.2215576171875,
+        "maxX": 2260.505615234375,
+        "minY": -465.2095031738281,
+        "maxY": 399.60089111328125
+      },
+      "zMin": 108.33589935302734,
+      "zMax": 712.6275024414063,
+      "frame": "wow-yup-mirrored-x"
+    },
+    "meshSHA256": "235503709b363fefd77561c44e9ef3206207aba5078d199061b9361675d86ff5",
+    "axes": {
+      "x": 1,
+      "y": 1
     }
   }
 ];
