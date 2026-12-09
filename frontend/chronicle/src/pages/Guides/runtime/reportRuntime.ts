@@ -56,7 +56,8 @@ local function encode(value, seen, path, depth)
   if kind=="string" then return quote(value) end
   if kind=="number" then
     assert(value==value and value~=math.huge and value~=-math.huge, path..": nonfinite report number")
-    return tostring(value)
+    -- Lua tostring rounds floats; 17 significant digits preserve JSON double round trips.
+    return string.format("%.17g", value)
   end
   assert(kind=="table", path..": unsupported report "..kind.."; use Report.Null for null")
   assert(not seen[value], path..": cyclic report table")

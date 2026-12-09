@@ -62,6 +62,22 @@ describe("report lifecycle", () => {
       expect(other.reduce([])).toHaveProperty("total",0)
     } finally { runtime.stop(); other.stop() }
   })
+  it("round-trips Unicode, escaped strings, object keys and fractional numbers", () => {
+    const runtime = report(`Report:Register({
+      initShared=function(p) return p end,
+      initInstance=function(source,shared) return shared end,
+      completeInstance=function(state) return state end,
+      reduce=function(shared,payloads) return {shared=shared, computed=1/3} end,
+      view=function() end,
+    })`)
+    const input = { 'quoted"key': 'Tést 雪\\path\n\t"quoted"', fraction: 1 / 3 }
+    try {
+      expect(runtime.initialize(input)).toEqual(input)
+      runtime.beginInstance({ id: "one" })
+      expect(runtime.completeInstance()).toEqual(input)
+      expect(runtime.reduce([])).toEqual({ shared: input, computed: 1 / 3 })
+    } finally { runtime.stop() }
+  })
   it("supports append after reduction and repeated reduction", () => {
     const runtime=report()
     try {
