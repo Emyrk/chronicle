@@ -3,7 +3,7 @@ import { HitTypeCrit, HitTypeHit } from "@/lib/hittype/hittype";
 import type { ProcessorContext } from "../processorTypes";
 import type { TimelineSeriesConfig } from "../Timeline/timelineTypes";
 import { eventLogProcessor, type EventLogProcessorEvent } from "./eventLog.processor";
-import { formatLogTime, rowDetail, rowKind, visibleRows } from "./eventLogView";
+import { formatLogTime, rowDetail, rowKind, rowLine, visibleRows } from "./eventLogView";
 
 const PLAYER = "0x0000000000000001";
 const HEALER = "0x0000000000000002";
@@ -58,11 +58,28 @@ describe("eventLogProcessor", () => {
     ]);
     expect(state.lines.map((l) => l.name)).toEqual(["Damage Done", "Healing Taken"]);
     expect(state.time).toEqual([100, 200]);
-    expect(state.line).toEqual([0, 1]);
+    expect(state.lineMask).toEqual([0b01, 0b10]);
     expect(rowKind(state, 0)).toBe("damage");
     expect(state.guids[state.source[0]]).toBe(PLAYER);
     expect(state.spells[state.spell[1]]).toEqual({ id: 2054, name: "Heal" });
     expect(rowDetail(state, 1)).toBe("300 overheal");
+  });
+
+  it("shows a row while any line that counts it is shown", () => {
+    const fyros: TimelineSeriesConfig = { id: "s2", name: "Fyros Damage Done", stream: "damage", aggregation: "rolling_avg", color: "#3fc7eb", filters: [
+      { type: "source_type", value: [PLAYER] },
+    ] };
+    const state = run([LINES[0], fyros], [
+      [damage(100, PLAYER, BOSS, 500), "damage"],
+      [damage(200, HEALER, BOSS, 50), "damage"],
+    ]);
+    expect(state.time).toEqual([100, 200]);
+    expect(state.lineMask).toEqual([0b11, 0b01]);
+    const nameOf = () => "";
+    expect(visibleRows(state, new Set([0]), "", nameOf)).toEqual([0]);
+    expect(rowLine(state, 0, new Set([0]))).toBe(1);
+    expect(rowLine(state, 0, new Set())).toBe(0);
+    expect(visibleRows(state, new Set([0, 1]), "", nameOf)).toEqual([]);
   });
 
   it("follows the lines it is given", () => {

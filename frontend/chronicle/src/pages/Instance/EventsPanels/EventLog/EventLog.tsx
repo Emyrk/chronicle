@@ -14,7 +14,7 @@ import { GenericPanel } from "../GenericPanel";
 import { schoolColor } from "../Map/replayEffects";
 import type { PanelDefinition, PanelRenderProps } from "../types";
 import { eventLogProcessor, EVENT_LOG_MAX_ROWS, type EventLogProcessorEvent, type EventLogResult } from "./eventLog.processor";
-import { formatLogTime, outcomeLabels, rowDetail, rowKind, visibleRows } from "./eventLogView";
+import { formatLogTime, outcomeLabels, rowDetail, rowKind, rowLine, visibleRows } from "./eventLogView";
 
 const ROW_HEIGHT = 22;
 const OVERSCAN = 12;
@@ -116,7 +116,7 @@ function EventLogContent(props: PanelRenderProps<EventLogResult>) {
           <VirtualRows
             rows={rows}
             render={(row) => (
-              <LogRow result={result} row={row} nameOf={nameOf} colorOf={colorOf} instance={context.instance} />
+              <LogRow result={result} row={row} hiddenLines={hiddenLines} nameOf={nameOf} colorOf={colorOf} instance={context.instance} />
             )}
           />
         )}
@@ -174,15 +174,16 @@ function VirtualRows({ rows, render }: { rows: readonly number[]; render: (row: 
   );
 }
 
-function LogRow({ result, row, nameOf, colorOf, instance }: {
+function LogRow({ result, row, hiddenLines, nameOf, colorOf, instance }: {
   result: EventLogResult;
   row: number;
+  hiddenLines: ReadonlySet<number>;
   nameOf: (guid: string) => string;
   colorOf: (guid: string) => string;
   instance: PanelRenderProps<EventLogResult>["context"]["instance"];
 }) {
   const kind = rowKind(result, row);
-  const line = result.lines[result.line[row]];
+  const line = result.lines[rowLine(result, row, hiddenLines)];
   const unit = (index: number) => {
     if (index < 0) return <span />;
     const guid = result.guids[index];
