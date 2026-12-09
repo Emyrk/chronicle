@@ -40,7 +40,7 @@ describe("encounter-only mesh registration", () => {
     expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name: "Champion of Hodir" } })).toBeUndefined();
   });
 
-  it("selects the reviewed Hodir mesh and raw axes without enabling other keepers", () => {
+  it("selects the reviewed Hodir mesh and raw axes without enabling unreviewed keepers", () => {
     const input: EncounterMeshContext = {
       ...context(),
       datasetId: "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
@@ -52,7 +52,7 @@ describe("encounter-only mesh registration", () => {
     expect(selected?.meshSHA256).toBe("235503709b363fefd77561c44e9ef3206207aba5078d199061b9361675d86ff5");
     expect(selected?.axes).toEqual({ x: 1, y: 1 });
     expect(input.sourceMesh?.path).toBe("3d/603-floor-3-1fd7380c0e9a3216-mesh.glb");
-    for (const [name, enemyEntry] of [["Thorim", 32865], ["Freya", 32906]] as const) {
+    for (const [name, enemyEntry] of [["Freya", 32906]] as const) {
       expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name, enemyEntries: [enemyEntry] } })).toBeUndefined();
     }
     expect(encounterMeshCalibration({ ...input, wholeRun: true })).toBeUndefined();
@@ -62,6 +62,27 @@ describe("encounter-only mesh registration", () => {
     const raw = { ...sample, x: bounds.maxY - sample.y * (bounds.maxY - bounds.minY), y: bounds.maxX - sample.x * (bounds.maxX - bounds.minX) };
     expect(uiMapDungeonMeshPoint(sample, bounds, selected!.mesh.bounds, selected!.axes))
       .toEqual(renderedDungeonMapPoint(raw, selected!.mesh.bounds));
+  });
+
+  it("selects Thorim only for its reviewed identity and preserves Hodir and Auriaya", () => {
+    const input: EncounterMeshContext = {
+      ...context(),
+      datasetId: "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+      sourceMesh: { ...calibration.mesh, path: "3d/603-floor-3-1fd7380c0e9a3216-mesh.glb" },
+      activeEncounter: { id: "encounter-uuid", name: "Thorim", mapId: 603, enemyEntries: [32865] },
+    };
+    const selected = encounterMeshCalibration(input);
+    expect(selected?.id).toBe("chromie-ulduar-thorim-v1");
+    expect(selected?.mesh.path).toBe("3d/603-235503709b363fef-registered-source-2.glb");
+    expect(selected?.meshSHA256).toBe("235503709b363fefd77561c44e9ef3206207aba5078d199061b9361675d86ff5");
+    expect(selected?.axes).toEqual({ x: 1, y: 1 });
+    for (const [name, entry, expected] of [["Hodir", 32845, "chromie-ulduar-hodir-v1"], ["Auriaya", 33515, "chromie-ulduar-auriaya-patrol-v1"], ["Freya", 32906, undefined]] as const) {
+      expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, name, enemyEntries: [entry] } })?.id).toBe(expected);
+    }
+    expect(encounterMeshCalibration({ ...input, activeEncounter: { ...input.activeEncounter!, enemyEntries: [32845] } })).toBeUndefined();
+    expect(encounterMeshCalibration({ ...input, wholeRun: true })).toBeUndefined();
+    expect(encounterMeshCalibration({ ...input, floor: 2 })).toBeUndefined();
+    expect(encounterMeshCalibration({ ...input, datasetId: "other" })).toBeUndefined();
   });
 
   it.each([
