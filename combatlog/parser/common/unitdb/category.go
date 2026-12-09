@@ -43,6 +43,7 @@ var knownUrsolObjects = map[uint32]Category{
 }
 
 var knownForeverObjects = map[uint32]Category{
+	36727:  CategoryObject, // Summoning Portal, created by Ritual of Summoning (698)
 	656243: CategoryObject, // Portal To the Violet Chamber in the City of Dalaran
 	214589: CategoryObject, // Cozy Sleeping Bag
 }
@@ -50,6 +51,12 @@ var knownForeverObjects = map[uint32]Category{
 // knownForeverCreatures provides semantic categories only, not affiliation,
 // ownership, boss roles, or activity/lifetime rules.
 var knownForeverCreatures = map[uint32]Category{
+	14362:  CategoryGuardian, // Thornling, Plant Thornling (22792)
+	272012: CategoryGuardian, // Cat Familiar (1302303)
+	274297: CategoryGuardian, // Black Dragon Whelp, Zarla's Snack Pouch (1315190)
+	// Mana Tide Totem (1325256) summons this entry, which restores mana via
+	// Mana Tide (1325257). Category only: no inferred lifetime or modifiers.
+	277993: CategoryTotem,    // Mana Tide Totem IV
 	264850: CategoryGuardian, // Hawk
 	268744: CategoryGuardian, // Frog Familiar
 }
