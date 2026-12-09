@@ -78,6 +78,7 @@ type SidekickService interface {
 }
 
 type InferenceService interface {
+	ClientToolRoutes() http.Handler
 	Routes() http.Handler
 	AccountRoutes() http.Handler
 }
@@ -495,13 +496,10 @@ func (api *API) Routes() chi.Router {
 				r.Post("/share", api.CreateShare)
 			})
 			if api.Opts.Inference != nil {
-				r.Group(func(r chi.Router) {
-					r.Use(
-						api.Auth.Authenticated(false),
-						httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanUse_inference_chat_User),
-					)
-					r.Mount("/inference", api.Opts.Inference.Routes())
-				})
+				mountInferenceRoutes(r, api.Opts.Inference,
+					api.Auth.Authenticated(false),
+					httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanUse_inference_chat_User),
+				)
 			}
 			r.Group(api.publicLuaProjectRoutes)
 			r.Mount("/custom-panels", api.CustomPanels.Routes())
@@ -1058,4 +1056,13 @@ func (api *API) redirectToRankings(target string) http.HandlerFunc {
 
 func (api *API) Close() error {
 	return nil
+}
+
+// Local MCP tools require sign-in, but do not use Chronicle's model inference.
+func mountInferenceRoutes(r chi.Router, inference InferenceService, authenticate, canInfer func(http.Handler) http.Handler) {
+	r.Route("/inference", func(r chi.Router) {
+		r.Use(authenticate)
+		r.Mount("/client-tools", inference.ClientToolRoutes())
+		r.With(canInfer).Mount("/", inference.Routes())
+	})
 }
