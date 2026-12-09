@@ -19,6 +19,7 @@ import { parseRunPreviewArgs, runPreview, selectionBounds } from "./previewRun"
 import { usePreviewReplay } from "./PreviewReplayControls"
 import { parseReplayControlArgs, replayStatus } from "./previewReplay"
 import { runStartupCheck } from "./startupCheck"
+import { parseGenerateReportArgs, parseReadReportArgs, type ReportPreviewHandle } from "./reportTools"
 import { buildPanelUnits } from "../Guides/runtime/panelUnits"
 import { resolveInstanceUnits } from "../Instance/instanceUnits"
 import { transformToInstance } from "../Instance/transformInstance"
@@ -196,6 +197,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
   }), [])
 
   // AI tools and undo push whole-file proposals into the editor and wait for its revision check.
+  const reportPreviewRef = useRef<ReportPreviewHandle>(null)
   const copyRef = useRef(copy)
   copyRef.current = copy
   // run_preview replays against whatever the user has selected in the Preview pane.
@@ -264,9 +266,23 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
         const result = await editorHandle.current?.save(current.revision) ?? { ok: false, error: "The editor is still loading." }
         return { ...result, revision: current.revision, saved_to: "main", released: false }
       },
+      generate_report: (args, { signal }) => {
+        const current = requireCopy()
+        if (projectQuery.data?.kind !== "report") throw new Error("capability_unavailable: This module is not a report.")
+        const request = parseGenerateReportArgs(args)
+        if (request.expectedRevision !== current.revision) throw new Error("stale_state")
+        signal.throwIfAborted()
+        if (!current.valid || !reportPreviewRef.current) throw new Error("capability_unavailable: Fix source errors or wait for the report Preview to load.")
+        setLayout({ view: "preview" })
+        return { ...reportPreviewRef.current.generate(request), revision: current.revision }
+      },
+      read_report_output: args => {
+        if (projectQuery.data?.kind !== "report" || !reportPreviewRef.current) throw new Error("capability_unavailable: Report Preview is unavailable.")
+        return reportPreviewRef.current.read(parseReadReportArgs(args))
+      },
       run_preview: async (args, { signal }) => {
         const current = requireCopy()
-        if (projectQuery.data?.kind === "report") return { ok: false, error: "Use Generate in the report preview to run selected source logs. The single-instance run_preview tool does not execute reports." }
+        if (projectQuery.data?.kind === "report") return { ok: false, error: "Use generate_report and read_report_output for multi-log reports. The single-instance run_preview tool does not execute reports." }
         let requested: string[] | undefined
         let replayMs: number | undefined
         try { ({ encounterIds: requested, replayMs } = parseRunPreviewArgs(args)) }
@@ -417,7 +433,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
         {/* Preview and code stay mounted, so switching views keeps the editor's state and undo history. */}
         <div role="tabpanel" aria-label="Instance preview" hidden={view !== "preview"} className="min-h-0 flex-1 bg-black/20 [&:not([hidden])]:flex">
           {project.kind === "report" ? <Suspense fallback={<p role="status" className="p-4 text-xs">Loading report preview…</p>}>
-            {localPanel?.value ? <LuaReportPreview panel={localPanel.value} projectId={project.id} /> : <p role="alert" className="p-4 text-xs text-destructive">{localPanel?.error || "Fix the source errors to enable report previews."}</p>}
+            {localPanel?.value ? <LuaReportPreview panel={localPanel.value} projectId={project.id} handleRef={reportPreviewRef} /> : <p role="alert" className="p-4 text-xs text-destructive">{localPanel?.error || "Fix the source errors to enable report previews."}</p>}
           </Suspense> : <>
           {/* Collapsed, the sidebar leaves a full-height rail naming the selection, so it is easy to reopen. */}
           {sidebarInstance && !layout.encountersOpen && <button type="button" onClick={() => setLayout({ encountersOpen: true })}

@@ -8,7 +8,10 @@ This PoC implements the authoring and browser-computation portion of the
 1. Run the application from the top of the report PoC stack using the normal local
    development setup (`make services-up`, then `make develop`). The backend applies
    the new report-kind migration at startup. A frontend-only update is insufficient.
-2. Sign in with an account that has the existing Module Author permission.
+2. Sign in as a **technical admin** with the existing Module Author permission.
+   Report creation is gated on the backend and hidden from other users in both
+   creation forms. General admin status alone does not enable this module type.
+   Existing report viewing/editing permissions are unchanged.
 3. Open `/modules`, create a module, and choose **Report** as its kind.
 4. Open its Workshop. The starter reads the `damage` stream and produces total and
    per-log damage with a **Next source log** button in the result.
@@ -98,9 +101,25 @@ and mixed numeric/string keys. Encode large exact identifiers as strings.
 
 The [Module API reference](../frontend/chronicle/src/pages/LuaProjects/lua-panel-api.md)
 and [Lua definitions](../frontend/chronicle/src/pages/LuaProjects/lua-panel-api.d.lua)
-include the full lifecycle and supported APIs. Connected tools can edit source and
-check startup. Generate through Preview; single-instance preview/replay tools do
-not execute report generations yet.
+include the full lifecycle and supported APIs. Connected MCP tools can edit source,
+check startup, generate reports, and inspect their output in the authorized open
+Workshop tab:
+
+1. `read_lua_files` returns the current working-copy revision.
+2. `generate_report({"expected_revision": <revision>, "instance_ids": ["<uuid>"],
+   "parameters": {}})` starts a fresh visible generation and returns its
+   `generation_id`. Omit sources/parameters to use current Preview settings.
+3. `read_report_output({"generation_id": "<id>"})` returns running/ready/error
+   status, a bounded UI outline, and serialized result text. A running response
+   does not mean the report has finished. Inspect again after allowing it time to
+   process. No source or computed artifact is saved by either tool.
+4. If `next_offset` is non-null, pass it as `offset` to retrieve the next text
+   slice. Slices are not standalone JSON documents. Source/parameter edits, Reset,
+   and a new generation invalidate old IDs.
+
+The server-provided catalog advertises these tools automatically through the
+existing local MCP bridge. No daemon tool implementation is needed. Single-instance
+`run_preview` and replay controls remain panel-only.
 
 ## Implemented boundaries
 

@@ -1186,9 +1186,26 @@ The PoC keeps working state and results in the current tab. It does not implemen
 hosted saving, artifact links, durable pinned-viewer retention, export/import of
 interactive bundles, or download-format APIs. Existing report module source can be
 saved and released through the normal module flow; that is not saved result storage.
-Report startup checks work through the editor and connected tools; the existing
-single-instance `run_preview` and replay tools explicitly do not generate reports.
-Use the report Preview controls to generate one.
+Creating report modules is currently restricted to technical admins, in addition
+to the normal module-creation permission. This is a controlled rollout, not general
+feature availability. Existing report access permissions remain unchanged.
+
+Report startup checks work through the editor and connected tools. MCP discovers
+`generate_report` and `read_report_output` through the existing editor capability.
+Read the working copy first, then call `generate_report` with `expected_revision`;
+optional `instance_ids` (1 to 100 distinct UUIDs) and JSON-object `parameters`
+replace the visible Preview settings. Omit them to use the current selection.
+This starts a fresh visible generation and returns `generation_id` with status
+`running`, not a completed result. It does not save or release source.
+
+Use `read_report_output` with that ID to inspect progress, Lua errors, the rendered
+UI outline, and the serialized result. `offset` and `limit` page result text by
+JavaScript string offsets (up to 12,000 characters per page); concatenate the slices
+before parsing JSON. The UI outline is separately capped at 8,000 characters.
+Reads do not rerun processing or fetch event streams. Resetting, replacing a run,
+or editing recipe/parameters invalidates the ID. Tools need the authorized
+Workshop tab open. The single-instance `run_preview` and replay tools do not
+generate reports; use the report tools or Preview controls instead.
 
 <!-- BEGIN GENERATED LUA API REFERENCE: reports -->
 <!-- Do not edit this block by hand. Edit lua-panel-api.d.lua and run pnpm generate:lua-api. -->

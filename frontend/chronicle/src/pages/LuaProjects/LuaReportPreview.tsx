@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react"
 import type { InstanceSearchQuery, InstanceSearchResponse } from "@/api/typesGenerated"
 import type { PanelPackage } from "../Guides/package/panelLoader"
-import { ReportHost } from "./reports/ReportHost"
+import { ReportHost, type ReportHostHandle } from "./reports/ReportHost"
+import { reportOutput, type GenerateReportArgs, type ReportPreviewHandle } from "./reportTools"
+import { createInitialScene } from "../Guides/protocol/scene"
 import { appendReportSources, parseReportParameters, parseReportSources } from "./reportSources"
 import { errorMessage, smallButton } from "./moduleUi"
 
@@ -9,7 +11,7 @@ type Generation = { panel: PanelPackage; key: string; instanceIds: readonly stri
 const input = "styled-scrollbar mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-xs"
 
 /** A recipe and source selector. ReportHost owns execution, cancellation and result rendering. */
-export function LuaReportPreview({ panel, projectId }: { panel: PanelPackage; projectId: string }) {
+export function LuaReportPreview({ panel, projectId, handleRef }: { panel: PanelPackage; projectId: string; handleRef?: Ref<ReportPreviewHandle> }) {
   const [explicit, setExplicit] = useState("")
   const [query, setQuery] = useState("{}")
   const [parameters, setParameters] = useState("")
@@ -19,6 +21,7 @@ export function LuaReportPreview({ panel, projectId }: { panel: PanelPackage; pr
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [generation, setGeneration] = useState<Generation | null>(null)
+  const hostRef = useRef<ReportHostHandle>(null)
   const sequence = useRef(0)
   const searchController = useRef<AbortController | null>(null)
   useEffect(() => () => searchController.current?.abort(), [])
@@ -44,16 +47,31 @@ export function LuaReportPreview({ panel, projectId }: { panel: PanelPackage; pr
     } catch (error) { if (!controller.signal.aborted) setError(errorMessage(error)) }
     finally { if (searchController.current === controller) setBusy(false) }
   }
-  function generate(append: boolean) {
-    try {
-      const sources = appendReportSources(parseReportSources(explicit), selected)
-      if (!sources.length) throw new Error("Select at least one source log.")
-      const parsed = parseReportParameters(parameters)
-      setError("")
-      if (append && active) setGeneration({ ...active, instanceIds: appendReportSources(active.instanceIds, sources) })
-      else setGeneration({ panel, key: `${projectId}:${++sequence.current}`, instanceIds: sources, parameters: parsed, parameterText: parameters })
-    } catch (error) { setError(errorMessage(error)) }
+  function start(append: boolean, request?: GenerateReportArgs) {
+    if (new URLSearchParams(window.location.search).get("safe") === "1") throw new Error("Report execution is disabled by ?safe=1.")
+    const sources = request?.instanceIds ?? appendReportSources(parseReportSources(explicit), selected)
+    if (!sources.length) throw new Error("Select at least one source log.")
+    const parameterText = request?.parameters !== undefined ? JSON.stringify(request.parameters, null, 2) : parameters
+    const parsed = parseReportParameters(parameterText)
+    const next = append && active ? { ...active, instanceIds: appendReportSources(active.instanceIds, sources) }
+      : { panel, key: `${projectId}:${++sequence.current}`, instanceIds: sources, parameters: parsed, parameterText }
+    if (request?.instanceIds) { setExplicit(sources.join("\n")); setSelected([]) }
+    if (request?.parameters !== undefined) setParameters(parameterText)
+    setError(""); setGeneration(next)
+    return { ok: true as const, generation_id: next.key, status: "running" as const }
   }
+  function generate(append: boolean) {
+    try { start(append) } catch (error) { setError(errorMessage(error)) }
+  }
+  useImperativeHandle(handleRef, () => ({
+    generate: args => start(false, args),
+    read: args => {
+      if (!active || active.key !== args.generationId) throw new Error("stale_state: Report generation was reset, replaced, or invalidated by recipe/parameter edits.")
+      return reportOutput(active.key, hostRef.current?.read() ?? {
+        status: "running", progress: "Initializing report…", scene: createInitialScene(),
+      }, args)
+    },
+  }))
   return <div className="styled-scrollbar min-h-0 min-w-0 flex-1 space-y-4 overflow-auto p-4">
     <h2 className="text-sm font-semibold">Report sources</h2>
     <label className="block text-xs">Instance UUIDs or instance URLs<textarea aria-label="Report source logs" className={input} rows={3} value={explicit} onChange={event => setExplicit(event.target.value)} placeholder="One UUID or instance URL per line" /></label>
@@ -81,6 +99,6 @@ export function LuaReportPreview({ panel, projectId }: { panel: PanelPackage; pr
     </div>
     {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
     {!active && generation && <p role="status" className="text-xs text-muted-foreground">Recipe or parameters changed. Generate a new report.</p>}
-    {active && <ReportHost panel={active.panel} instanceIds={active.instanceIds} parameters={active.parameters} generationKey={active.key} />}
+    {active && <ReportHost key={active.key} panel={active.panel} instanceIds={active.instanceIds} parameters={active.parameters} generationKey={active.key} handleRef={hostRef} />}
   </div>
 }

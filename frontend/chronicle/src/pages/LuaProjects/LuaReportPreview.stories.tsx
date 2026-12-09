@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { create, toBinary } from "@bufbuild/protobuf"
@@ -6,6 +6,7 @@ import { http, HttpResponse } from "msw"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { DamageSchema } from "@/api/proto/chronicle_pb"
 import { LuaReportPreview } from "./LuaReportPreview"
+import type { ReportPreviewHandle } from "./reportTools"
 import { initialEditorFiles, panelPackageFromWorkingCopy } from "./editorFiles"
 
 const first = "11111111-1111-4111-8111-111111111111"
@@ -32,9 +33,16 @@ const handlers = [
   http.get("/api/v1/raidlogs/instances/:id", ({ params }) => HttpResponse.json({ id: params.id, name: "Fixture raid", dataset_id: null,
     encounters: [{ id: "e", name: "Fixture boss" }], players: {}, units: {}, names_by_entry: {}, summons_by_owner: {} })),
 ]
-function Harness({ invalidOutput = false }: { invalidOutput?: boolean }) {
+function Harness({ invalidOutput = false, agentTools = false }: { invalidOutput?: boolean; agentTools?: boolean }) {
   const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }))
-  return <QueryClientProvider client={client}><div className="min-h-screen bg-background text-foreground"><LuaReportPreview panel={invalidOutput ? invalid : starter} projectId="fixture-report" /></div></QueryClientProvider>
+  const report = useRef<ReportPreviewHandle>(null)
+  const generationId = useRef("")
+  const [toolOutput, setToolOutput] = useState("")
+  return <QueryClientProvider client={client}>{agentTools && <div>
+    <button onClick={() => { generationId.current = report.current!.generate({ expectedRevision: 0, instanceIds: [first], parameters: {} }).generation_id }}>Tool generate</button>
+    <button onClick={() => { try { setToolOutput(JSON.stringify(report.current!.read({ generationId: generationId.current, offset: 0, limit: 12000 }))) } catch (error) { setToolOutput(String(error)) } }}>Tool read</button>
+    <pre data-testid="tool-output">{toolOutput}</pre>
+  </div>}<div className="min-h-screen bg-background text-foreground"><LuaReportPreview panel={invalidOutput ? invalid : starter} projectId="fixture-report" handleRef={report} /></div></QueryClientProvider>
 }
 const meta = { title: "Pages/LuaProjects/ReportPreview", component: Harness, parameters: { layout: "fullscreen", msw: { handlers } } } satisfies Meta<typeof Harness>
 export default meta
@@ -65,5 +73,25 @@ export const InvalidViewerOutputIsContained: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Generate", exact: true }))
     await waitFor(() => expect(canvas.getByRole("alert")).toHaveTextContent("Invalid report viewer output"), { timeout: 15_000 })
     await expect(canvas.getByRole("button", { name: "Generate", exact: true })).toBeInTheDocument()
+  },
+}
+
+
+export const ToolGenerationInvalidation: Story = {
+  args: { agentTools: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Tool generate", exact: true }))
+    await waitFor(() => expect(canvas.getByText("Total damage: 5 across 1 logs")).toBeInTheDocument(), { timeout: 10_000 })
+    await userEvent.click(canvas.getByRole("button", { name: "Tool read", exact: true }))
+    expect(JSON.parse(canvas.getByTestId("tool-output").textContent!)).toMatchObject({ status: "ready", result_total_chars: expect.any(Number) })
+    await userEvent.click(canvas.getByRole("button", { name: "Reset", exact: true }))
+    await userEvent.click(canvas.getByRole("button", { name: "Tool read", exact: true }))
+    expect(canvas.getByTestId("tool-output")).toHaveTextContent("stale_state")
+    await userEvent.click(canvas.getByRole("button", { name: "Tool generate", exact: true }))
+    await waitFor(() => expect(canvas.getByText("Total damage: 5 across 1 logs")).toBeInTheDocument(), { timeout: 10_000 })
+    await userEvent.type(canvas.getByRole("textbox", { name: "Report parameters" }), " ")
+    await userEvent.click(canvas.getByRole("button", { name: "Tool read", exact: true }))
+    expect(canvas.getByTestId("tool-output")).toHaveTextContent("stale_state")
   },
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react"
 import { spellQueryOptions } from "@/api/queries"
 import type { WoWParsedInstance } from "@/api/typesGenerated"
 import { useQueryClient } from "@tanstack/react-query"
@@ -11,18 +11,23 @@ import { fetchPreviewStream } from "../previewStream"
 import { createReportRunner } from "./reportRunner"
 import type { ReportCommand, ReportSource } from "./reportWorker"
 
+import type { ReportSnapshot } from "../reportTools"
+
+export interface ReportHostHandle { read(): ReportSnapshot }
+
 export interface ReportHostProps {
   panel: PanelPackage
   instanceIds: readonly string[]
   parameters: unknown
   generationKey: string
+  handleRef?: Ref<ReportHostHandle>
 }
 
 const reportId = "preview"
 const noAssets = new Map<string, string>()
 
 /** Browser-only generation and a fresh result viewer. No hosted artifact storage in this PoC. */
-export function ReportHost({ panel, instanceIds, parameters, generationKey }: ReportHostProps) {
+export function ReportHost({ panel, instanceIds, parameters, generationKey, handleRef }: ReportHostProps) {
   const queryClient = useQueryClient()
   const [scene, setScene] = useState(createInitialScene)
   const sceneRef = useRef(scene)
@@ -36,6 +41,12 @@ export function ReportHost({ panel, instanceIds, parameters, generationKey }: Re
   const parametersKey = JSON.stringify(parameters)
   const sourceKey = JSON.stringify(instanceIds)
   const safeMode = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("safe") === "1"
+
+  useImperativeHandle(handleRef, () => ({
+    read: () => ({ status: error || safeMode ? "error" : busy ? "running" : "ready", progress: status,
+      ...(error || safeMode ? { error: error || "Report execution is disabled by ?safe=1." } : {}),
+      ...(result !== undefined ? { result } : {}), scene }),
+  }), [busy, error, result, safeMode, scene, status])
 
   useEffect(() => {
     if (safeMode) { setBusy(false); setStatus("Report execution is disabled by ?safe=1."); return }
