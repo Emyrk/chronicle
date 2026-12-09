@@ -394,9 +394,9 @@ func (a *API) CreateLuaProject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	owner := chronauth.MustAuthenticatedClaims(r.Context()).Subject
-	// Report creation is in technical-admin rollout; ordinary module creation
-	// permission is still required by the route middleware.
-	if req.Kind == "report" {
+	// Report and guide creation require technical-admin access; ordinary module
+	// creation permission is still required by the route middleware.
+	if req.Kind == "report" || req.Kind == "guide" {
 		allowed, err := a.Opts.Zed.CheckOne(r.Context(), nil, policy.New().GlobalChronicle().CanAdminister_authz_User(policy.New().User(owner)))
 		if err != nil {
 			httpapi.InternalServerError(w, err)

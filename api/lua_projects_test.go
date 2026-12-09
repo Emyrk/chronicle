@@ -512,8 +512,8 @@ func TestPublicLuaProjectsMostTrackedFirst(t *testing.T) {
 }
 
 // Exercise the same ordinary-create middleware as the production route. A crafted
-// report POST must not gain access just because the caller can create panels.
-func TestLuaProjectReportCreationGate(t *testing.T) {
+// report or guide POST must not gain access just because the caller can create panels.
+func TestLuaProjectRestrictedCreationGate(t *testing.T) {
 	t.Parallel()
 	for _, role := range []string{"module_creator", "revered", "exalted", "admin", "technical_admin", ""} {
 		t.Run("role-"+role, func(t *testing.T) {
@@ -535,13 +535,13 @@ func TestLuaProjectReportCreationGate(t *testing.T) {
 			api := &API{Opts: &Options{Zed: zed, Logger: slog.Default()}}
 			router := chi.NewRouter()
 			router.With(httpmw.Can(zed, policy.New().GlobalChronicle().CanCreate_lua_project_User)).Post("/projects", api.CreateLuaProject)
-			for _, kind := range []string{"report", "panel"} {
+			for _, kind := range []string{"report", "guide", "panel"} {
 				req := httptest.NewRequest(http.MethodPost, "/projects", strings.NewReader(`{"kind":"`+kind+`","name":"Example","slug":"`+kind+`"}`)).WithContext(authz.AsUser(chronauth.WithClaims(ctx, &claims.Claims{Subject: owner}), owner))
 				req.Header.Set("Content-Type", "application/json")
 				rec := httptest.NewRecorder()
 				router.ServeHTTP(rec, req)
 				expected := http.StatusCreated
-				if role == "" || (kind == "report" && role != "technical_admin") {
+				if role == "" || (kind != "panel" && role != "technical_admin") {
 					expected = http.StatusForbidden
 				}
 				require.Equal(t, expected, rec.Code, "role=%s kind=%s: %s", role, kind, rec.Body.String())
@@ -553,7 +553,7 @@ func TestLuaProjectReportCreationGate(t *testing.T) {
 			case "":
 				expectedCount = 0
 			case "technical_admin":
-				expectedCount = 2
+				expectedCount = 3
 			}
 			require.Equal(t, expectedCount, count, "denied requests must not create projects")
 		})
