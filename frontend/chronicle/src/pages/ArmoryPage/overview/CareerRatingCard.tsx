@@ -108,18 +108,18 @@ export function CareerRatingCard({ scope, onScopeChange, data, cohort, onCohortC
         {summary && (
           <div className="flex items-end gap-6">
             <Stat
-              label="Mastery"
-              value={formatScore(summary.mastery)}
-              color={METRIC_THEMES.mastery.accent}
+              label="Peak"
+              value={formatScore(summary.peak)}
+              color={METRIC_THEMES.peak.accent}
               big
-              breakdown={summary.mastery !== null && <WeightedBreakdown summary={summary} field="mastery" />}
+              breakdown={summary.peak !== null && <WeightedBreakdown summary={summary} field="peak" />}
             />
             <div className="flex grow gap-6 border-l border-border pl-6">
               <Stat
-                label="Peak"
-                value={formatScore(summary.peak)}
-                color={METRIC_THEMES.peak.accent}
-                breakdown={summary.peak !== null && <WeightedBreakdown summary={summary} field="peak" />}
+                label="Mastery"
+                value={formatScore(summary.mastery)}
+                color={METRIC_THEMES.mastery.accent}
+                breakdown={summary.mastery !== null && <WeightedBreakdown summary={summary} field="mastery" />}
               />
             </div>
           </div>
