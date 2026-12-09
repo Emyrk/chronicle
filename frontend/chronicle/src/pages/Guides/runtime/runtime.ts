@@ -114,9 +114,57 @@ function defaultProps(kind: NodeKind): Record<string, unknown> {
 }
 
 export function createGuideRuntime(options: GuideRuntimeOptions) {
+  return createRuntime(options)
+}
+
+/** Host-owned VM. Instances share allocation, never globals or host registries. */
+export function createGuideRuntimePool() {
+  const main = lauxlib.luaL_newstate()
+  const instances = new Set<ReturnType<typeof createRuntime>>()
+  let stopped = false
+  return {
+    create(options: GuideRuntimeOptions) {
+      if (stopped) throw new GuideLuaError("runtime pool is stopped")
+      const runtime = createRuntime(options, main)
+      instances.add(runtime)
+      const stop = runtime.stop
+      runtime.stop = () => { stop(); instances.delete(runtime) }
+      return runtime
+    },
+    stop() {
+      if (stopped) return
+      stopped = true
+      for (const runtime of instances) runtime.stop()
+      instances.clear()
+      lua.lua_close(main)
+    },
+  }
+}
+
+function createRuntime(options: GuideRuntimeOptions, main?: LuaState) {
   const limits = { ...DEFAULT_LIMITS, ...options.limits }
   const capabilities = new Set<GuideCapability>(options.capabilities ?? ["ui", "map", "input", "timers"])
-  const L = lauxlib.luaL_newstate()
+  const L = main ? lua.lua_newthread(main) : lauxlib.luaL_newstate()
+  const threadRef = main ? lauxlib.luaL_ref(main, lua.LUA_REGISTRYINDEX) : undefined
+  lua.lua_newtable(L)
+  const environmentRef = lauxlib.luaL_ref(L, lua.LUA_REGISTRYINDEX)
+  let stringMetatableRef: number | undefined
+  const enterEnvironment = () => {
+    lua.lua_rawgeti(L, lua.LUA_REGISTRYINDEX, lua.LUA_RIDX_GLOBALS)
+    const previous = lauxlib.luaL_ref(L, lua.LUA_REGISTRYINDEX)
+    lua.lua_rawgeti(L, lua.LUA_REGISTRYINDEX, environmentRef)
+    lua.lua_rawseti(L, lua.LUA_REGISTRYINDEX, lua.LUA_RIDX_GLOBALS)
+    if (stringMetatableRef !== undefined) {
+      lua.lua_pushstring(L, to_luastring(""))
+      lua.lua_rawgeti(L, lua.LUA_REGISTRYINDEX, stringMetatableRef)
+      lua.lua_setmetatable(L, -2); lua.lua_pop(L, 1)
+    }
+    return () => {
+      lua.lua_rawgeti(L, lua.LUA_REGISTRYINDEX, previous)
+      lua.lua_rawseti(L, lua.LUA_REGISTRYINDEX, lua.LUA_RIDX_GLOBALS)
+      lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, previous)
+    }
+  }
   const operations: SceneOperation[] = []
   const objects = new Map<string, ObjectState>([[UI_ROOT_ID, { kind: "root", shown: true, parentId: null }]])
   let canvas: { width: number | null; height: number | null } = { width: null, height: null }
@@ -194,7 +242,10 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
   // Whole numbers arrive as Lua integers so tostring/concatenation print "42", not "42.0". Fengari's
   // integers are 32-bit, so larger whole numbers stay floats.
   const pushNumber = (state: LuaState, value: number) => { if ((value | 0) === value) lua.lua_pushinteger(state, value); else lua.lua_pushnumber(state, value) }
+  let spellLookupsEnabled = true
+  let renderingEnabled = true
   const addOperation = (operation: SceneOperation) => {
+    if (!renderingEnabled) fail("UI is only available in report view phase")
     if (operations.length >= limits.maxOperations) fail("operation limit exceeded")
     operations.push(operation)
   }
@@ -411,10 +462,12 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
         if (budget.remaining <= 0) lauxlib.luaL_error(hookState, to_luastring("instruction budget exceeded"))
       }, lua.LUA_MASKCOUNT, limits.instructionHookCount)
     }
+    const leave = enterEnvironment()
     try {
       const status = lua.lua_pcall(state, args, results, 0)
       if (status !== lua.LUA_OK) throwLuaError(state)
     } finally {
+      leave()
       if (!outerBudget) {
         lua.lua_sethook(state, null, 0, 0)
         activeBudget = null
@@ -423,6 +476,8 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
   }
   const loadChunk = (state: LuaState, source: string, filename: string) => {
     const bytes = to_luastring(source); const status = lauxlib.luaL_loadbuffer(state, bytes, bytes.length, to_luastring(`@${filename}`)); if (status !== lua.LUA_OK) throwLuaError(state)
+    lua.lua_rawgeti(state, lua.LUA_REGISTRYINDEX, environmentRef)
+    lua.lua_setupvalue(state, -2, 1)
   }
   function requireModule(state: LuaState) {
     const requested = stringAt(state, 1, "module name")
@@ -448,8 +503,10 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
       ["math", lualib.luaopen_math],
       ["utf8", lualib.luaopen_utf8],
     ] as const) {
-      lauxlib.luaL_requiref(L, to_luastring(name), open, 1)
-      lua.lua_pop(L, 1)
+      lua.lua_pushcfunction(L, open)
+      lua.lua_pushstring(L, to_luastring(name))
+      lua.lua_call(L, 1, 1)
+      lua.lua_setglobal(L, to_luastring(name))
     }
     for (const name of ["dofile", "loadfile", "load", "collectgarbage", "fengari", "js", "window", "document", "fetch", "XMLHttpRequest", "WebSocket"]) { lua.lua_pushnil(L); lua.lua_setglobal(L, to_luastring(name)) }
     if (capabilities.has("ui")) {
@@ -622,6 +679,7 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
       // Spell data is fetched by the host, so answers arrive later as callbacks. A spell this
       // module already looked up calls back immediately, like WoW's ContinueOnSpellLoad.
       registerFunction(L, "GetSpell", (state) => {
+        if (!spellLookupsEnabled) return luaError(state, "GetSpell is unavailable in this report phase; request spells during instance processing and drain before completion")
         const offset = lua.lua_istable(state, 1) ? 1 : 0
         const spellId = positiveIdAt(state, 1 + offset, "spell ID")
         lauxlib.luaL_checktype(state, 2 + offset, lua.LUA_TFUNCTION)
@@ -717,7 +775,14 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
     protectedCall(L, count, 0, limits.callbackInstructions)
   }
   const flush = () => { ensureActive(); return operations.splice(0) }
-  installGlobals()
+  const leaveSetup = enterEnvironment()
+  try {
+    installGlobals()
+    lua.lua_pushstring(L, to_luastring(""))
+    lua.lua_getmetatable(L, -1)
+    stringMetatableRef = lauxlib.luaL_ref(L, lua.LUA_REGISTRYINDEX)
+    lua.lua_pop(L, 1)
+  } finally { leaveSetup() }
 
   return {
     start() { ensureActive(); const source = options.sources[options.entrypoint]; if (source === undefined) fail(`entrypoint '${options.entrypoint}' not found`); loadChunk(L, source, options.entrypoint); protectedCall(L, 0, 0, limits.startupInstructions); const batch = flush(); if (batch.length) options.emitBatch?.(batch); return batch },
@@ -821,8 +886,18 @@ export function createGuideRuntime(options: GuideRuntimeOptions) {
       if (!options.panelStreams) throw new GuideLuaError("panel profile is not enabled")
       if (completeCallback !== undefined) callRef(completeCallback, null, [])
     },
+    setSpellLookupsEnabled(enabled: boolean) { spellLookupsEnabled = enabled },
+    setRenderingEnabled(enabled: boolean) { renderingEnabled = enabled },
+    pendingSpellCallbacks() { return spellWaiterCount },
+    /** Internal host hook bridge. Source executes in this instance's private environment. */
+    execute(source: string) {
+      ensureActive(); loadChunk(L, source, "report-host"); protectedCall(L, 0, 1, limits.callbackInstructions)
+      const value = lua.lua_isnil(L, -1) ? undefined : lua.lua_tojsstring(L, -1) as string
+      lua.lua_pop(L, 1)
+      return value
+    },
     flush,
-    stop() { if (stopped) return; for (const ref of callbacks.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); for (const ref of timers.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); for (const ref of modules.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); for (const ref of panelCallbacks.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); if (completeCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, completeCallback); completeCallback = undefined; if (anyEventCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, anyEventCallback); anyEventCallback = undefined; if (timeRangeCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, timeRangeCallback); timeRangeCallback = undefined; if (replayTimeCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, replayTimeCallback); replayTimeCallback = undefined; for (const refs of spellWaiters.values()) for (const ref of refs) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); spellWaiters.clear(); spellRequests.clear(); callbacks.clear(); timers.clear(); modules.clear(); panelCallbacks.clear(); objects.clear(); operations.length = 0; lua.lua_close(L); stopped = true },
+    stop() { if (stopped) return; for (const ref of callbacks.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); for (const ref of timers.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); for (const ref of modules.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); for (const ref of panelCallbacks.values()) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); if (completeCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, completeCallback); completeCallback = undefined; if (anyEventCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, anyEventCallback); anyEventCallback = undefined; if (timeRangeCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, timeRangeCallback); timeRangeCallback = undefined; if (replayTimeCallback !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, replayTimeCallback); replayTimeCallback = undefined; for (const refs of spellWaiters.values()) for (const ref of refs) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, ref); spellWaiters.clear(); spellRequests.clear(); callbacks.clear(); timers.clear(); modules.clear(); panelCallbacks.clear(); objects.clear(); operations.length = 0; lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, environmentRef); if (stringMetatableRef !== undefined) lauxlib.luaL_unref(L, lua.LUA_REGISTRYINDEX, stringMetatableRef); if (main) lauxlib.luaL_unref(main, lua.LUA_REGISTRYINDEX, threadRef); else lua.lua_close(L); stopped = true },
     stats() { return { callbacks: callbacks.size, objects: Math.max(0, objects.size - 1), operations: operations.length, timers: timers.size, stopped } },
   }
 }
