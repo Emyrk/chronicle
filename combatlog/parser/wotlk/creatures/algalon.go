@@ -36,6 +36,9 @@ type algalonCharacter struct {
 
 func algalonDefeatConfig() characters.ScriptedDefeatConfig {
 	config := scriptedSurrenderWithAuraCleanupConfig(algalonAuraCleanupThreshold)
+	// Evades can precede Ascend on a wipe or occur during combat. They are not
+	// evidence of surrender, even when recorded damage exceeds maximum health.
+	config.Evade = false
 	config.AuraCleanup.DamageWindow = algalonAuraCleanupDamageWindow
 	return config
 }
@@ -100,9 +103,9 @@ func (c *algalonCharacter) Process(m messages.Message) error {
 	if !defeated {
 		return nil
 	}
-	// Debuff cleanup and evades can also occur before surrender, including
-	// during combat. Neither proves defeat without surrender confirmation.
-	if (signal == characters.ScriptedDefeatAuraCleanup || signal == characters.ScriptedDefeatEvade) && !c.surrenderConfirmed() {
+	// Algalon removes a similar burst of debuffs when resetting after a wipe.
+	// Apply the additional confirmation only to the aura-cleanup fallback.
+	if signal == characters.ScriptedDefeatAuraCleanup && !c.surrenderConfirmed() {
 		return nil
 	}
 
