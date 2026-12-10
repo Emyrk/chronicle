@@ -46,7 +46,7 @@ import { orderRecapRows, useRecapSortOrder } from "./recapSortOrder";
 const WINDOWS = [10, 20, 30, 60];
 const SPEEDS = [0.5, 1, 2, 4];
 const ICON_PX = 26;
-const ICON_LANES = 3;
+const ICON_LANES = 5;
 
 const KIND_STYLES: Record<RecapEventKind, { row: string; text: string; border: string; label: string }> = {
   damage: { row: "bg-red-500/[0.06]", text: "text-red-300", border: "border-red-500/80", label: "Damage" },
@@ -369,7 +369,7 @@ function HealthChart({ series, windowMilli, cursor, onSeek }: {
         )}
       </div>
       <div
-        className="relative mx-[13px] h-40 cursor-crosshair select-none"
+        className="relative mx-[22px] h-40 cursor-crosshair select-none"
         {...scrub}
         onMouseMove={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();
@@ -420,12 +420,12 @@ function SpellTimeline({ rows, windowMilli, cursor, onSeek }: {
   );
   const lanes = Math.max(1, ...icons.map((icon) => icon.lane + 1));
 
-  // Icons centre on their time; the 13px inset matches the health chart so playheads line up.
+  // Icons centre on their time; the 22px inset (half an icon plus padding) matches the health chart so playheads line up.
   return (
     <div className="py-2">
       <div
         ref={ref}
-        className="relative mx-[13px] cursor-crosshair select-none"
+        className="relative mx-[22px] cursor-crosshair select-none"
         style={{ height: lanes * (ICON_PX + 4) }}
         {...scrub}
         data-recap-spell-timeline
