@@ -126,9 +126,18 @@ export function relativeHealthMessagesAtCursor<T extends IncomingTimelineEvent>(
   // A sample just before the visible window still anchors actual HP. Only
   // replay events after the latest sample because it supersedes earlier deltas.
   const healthStartOffset = latestHealthSample?.offsetMilli ?? cutoff;
-  const includedEvents = events.filter(
+  return relativeHealthMessagesForEvents(events.filter(
     (event) => event.offsetMilli >= healthStartOffset && event.offsetMilli <= cursorOffset,
-  );
+  ));
+}
+
+/**
+ * Converts events to health messages. An absorb logged both on a damage event
+ * and as its own event is only counted once.
+ */
+export function relativeHealthMessagesForEvents<T extends IncomingTimelineEvent>(
+  includedEvents: T[],
+): RelativeHealthMessage[] {
   const attachedAbsorbs = new Set(
     includedEvents
       .filter((event) => event.type === "damage" && event.absorbed)

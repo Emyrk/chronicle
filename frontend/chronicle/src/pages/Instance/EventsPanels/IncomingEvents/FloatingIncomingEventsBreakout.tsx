@@ -5,6 +5,7 @@ import { usePortalContainer } from "@/components/ui/PortalContainerContext";
 import { cn } from "@/lib/utils";
 import {
   clampBreakoutBodyHeight,
+  clampBreakoutPosition,
   DEFAULT_BREAKOUT_BODY_HEIGHT,
 } from "./floatingIncomingEventsBreakoutLogic.ts";
 
@@ -32,8 +33,12 @@ export function FloatingIncomingEventsBreakout({
   const [position, setPosition] = useState(initialPosition);
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
-  const [bodyHeight, setBodyHeight] = useState(defaultBodyHeight);
+  // Start no taller than the space below the window's top edge.
+  const [bodyHeight, setBodyHeight] = useState(() => portalWindow
+    ? clampBreakoutBodyHeight(defaultBodyHeight, portalWindow.innerHeight - initialPosition.y)
+    : defaultBodyHeight);
   const dragStartRef = useRef<{ x: number; y: number; posX: number; posY: number } | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const resizeStartRef = useRef<{ y: number; height: number } | null>(null);
 
   const handleMouseDown = useCallback((event: React.MouseEvent) => {
@@ -67,10 +72,15 @@ export function FloatingIncomingEventsBreakout({
 
     const handleMouseMove = (event: MouseEvent) => {
       if (!dragStartRef.current) return;
-      setPosition({
-        x: dragStartRef.current.posX + event.clientX - dragStartRef.current.x,
-        y: dragStartRef.current.posY + event.clientY - dragStartRef.current.y,
-      });
+      setPosition(clampBreakoutPosition(
+        {
+          x: dragStartRef.current.posX + event.clientX - dragStartRef.current.x,
+          y: dragStartRef.current.posY + event.clientY - dragStartRef.current.y,
+        },
+        panelRef.current?.offsetWidth ?? 0,
+        portalWindow?.innerWidth ?? 0,
+        portalWindow?.innerHeight ?? 0,
+      ));
     };
     const handleMouseUp = () => {
       setIsDragging(false);
@@ -84,7 +94,7 @@ export function FloatingIncomingEventsBreakout({
       portalDocument.removeEventListener("mousemove", handleMouseMove);
       portalDocument.removeEventListener("mouseup", handleMouseUp);
     };
-  }, [isDragging, portalDocument]);
+  }, [isDragging, portalDocument, portalWindow]);
 
   useEffect(() => {
     if (!isResizing) return;
@@ -133,6 +143,7 @@ export function FloatingIncomingEventsBreakout({
 
   return createPortal(
     <div
+      ref={panelRef}
       data-breakout-panel
       className={cn("fixed z-[200]", className)}
       style={breakoutStyle}

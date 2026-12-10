@@ -1,5 +1,9 @@
-import { calculateRelativeHealth } from "@/components/ui/RelativeHealthBar/relativeHealth";
-import { relativeHealthMessagesAtCursor } from "../IncomingEvents/incomingEventsTimeline";
+import {
+  applyRelativeHealthMessage,
+  compareRelativeHealthMessages,
+  createRelativeHealthState,
+} from "@/components/ui/RelativeHealthBar/relativeHealth";
+import { relativeHealthMessagesForEvents } from "../IncomingEvents/incomingEventsTimeline";
 import type { DeathRecapEntry } from "./deaths.processor";
 
 export type RecapEventKind = "damage" | "heal" | "absorbed" | "resource_change" | "aura_cast";
@@ -51,9 +55,24 @@ export interface HealthSeries {
 /**
  * Health after each event in the window. With a unit-resources sample the
  * values are real HP; otherwise they are net change from the window start.
+ *
+ * One pass over the events: a health sample replaces everything before it, so
+ * replaying from the last sample at or before the window start gives the same
+ * value at every point as recomputing from that point's own latest sample.
  */
 export function healthSeries(recap: DeathRecapEntry[], deathOffsetMilli: number, windowMilli: number): HealthSeries {
   const cutoff = deathOffsetMilli - windowMilli;
+  let latestSampleBeforeWindow = -Infinity;
+  for (const entry of recap) {
+    if (entry.type === "unit_resources" && entry.offsetMilli <= cutoff) {
+      latestSampleBeforeWindow = Math.max(latestSampleBeforeWindow, entry.offsetMilli);
+    }
+  }
+  const startOffset = Number.isFinite(latestSampleBeforeWindow) ? latestSampleBeforeWindow : cutoff;
+  const messages = relativeHealthMessagesForEvents(
+    recap.filter((entry) => entry.offsetMilli >= startOffset && entry.offsetMilli <= deathOffsetMilli),
+  ).sort(compareRelativeHealthMessages);
+
   const times = new Set<number>([-windowMilli, 0]);
   for (const entry of recap) {
     if (entry.offsetMilli >= cutoff && entry.offsetMilli <= deathOffsetMilli) {
@@ -61,19 +80,22 @@ export function healthSeries(recap: DeathRecapEntry[], deathOffsetMilli: number,
     }
   }
 
+  const state = createRelativeHealthState();
+  const points: HealthPoint[] = [];
   let actual = false;
-  const points = Array.from(times)
-    .sort((a, b) => a - b)
-    .map((relativeMilli) => {
-      const state = calculateRelativeHealth(
-        relativeHealthMessagesAtCursor(recap, deathOffsetMilli, windowMilli, relativeMilli),
-      );
-      actual ||= state.actualHealth === true;
-      return { relativeMilli, health: state.current };
-    });
+  let next = 0;
+  let minimum = 0;
+  let maximum = 0;
+  for (const relativeMilli of Array.from(times).sort((x, y) => x - y)) {
+    while (next < messages.length && messages[next].timestamp <= deathOffsetMilli + relativeMilli) {
+      applyRelativeHealthMessage(state, messages[next++]);
+    }
+    actual ||= state.actualHealth === true;
+    points.push({ relativeMilli, health: state.current });
+    minimum = Math.min(minimum, state.current);
+    maximum = Math.max(maximum, state.current);
+  }
 
-  let minimum = Math.min(0, ...points.map((point) => point.health));
-  let maximum = Math.max(0, ...points.map((point) => point.health));
   if (actual) minimum = 0;
   if (maximum === minimum) maximum = minimum + 1;
   return { points, actual, minimum, maximum };

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { DeathRecapEntry } from "./deaths.processor";
 import { healthSeries, lastRowAtOrBefore, layoutTimelineIcons, recapRows, recapTotals } from "./deathRecapTimeline";
+import { calculateRelativeHealth } from "@/components/ui/RelativeHealthBar/relativeHealth";
+import { relativeHealthMessagesAtCursor } from "../IncomingEvents/incomingEventsTimeline";
 
 function entry(offsetMilli: number, type: DeathRecapEntry["type"], amount: number, extra: Partial<DeathRecapEntry> = {}): DeathRecapEntry {
   return {
@@ -67,6 +69,29 @@ describe("healthSeries", () => {
     expect(series.actual).toBe(true);
     expect(series.minimum).toBe(0);
     expect(series.points.at(-1)?.health).toBe(0);
+  });
+});
+
+describe("healthSeries single pass", () => {
+  it("matches recomputing health at every point", () => {
+    const recap = [
+      entry(15_000, "unit_resources", 0, { currentHealth: 4_000, maximumHealth: 5_000 }),
+      entry(19_000, "damage", 700),
+      entry(21_000, "heal", 1_500, { overheal: 400 }),
+      entry(22_000, "damage", 900, { absorbed: 100 }),
+      { ...entry(22_000, "absorbed", 100), eventIndex: 22_000 },
+      entry(24_000, "unit_resources", 0, { currentHealth: 2_500, maximumHealth: 5_000 }),
+      entry(25_000, "damage", 1_200),
+      entry(27_000, "heal", 3_000),
+      entry(29_500, "damage", 6_000),
+    ];
+    const series = healthSeries(recap, DEATH, 10_000);
+    const recomputed = series.points.map((point) => calculateRelativeHealth(
+      relativeHealthMessagesAtCursor(recap, DEATH, 10_000, point.relativeMilli),
+    ).current);
+
+    expect(series.actual).toBe(true);
+    expect(series.points.map((point) => point.health)).toEqual(recomputed);
   });
 });
 
