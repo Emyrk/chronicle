@@ -799,7 +799,8 @@ func (c Consume) Affects() []guid.GUID { return []guid.GUID{c.Player} }
 func (*Consume) isMessage()            {}
 
 // EncounterBoundary marks an authoritative encounter window supplied by the
-// combat log. While Active is true, inactivity timeouts must not end the fight.
+// combat log. Boss character deadlines still apply; START can bump existing
+// activity, but cannot revive a period that has already expired.
 type EncounterBoundary struct {
 	MessageBase
 	Active      bool
@@ -809,7 +810,7 @@ type EncounterBoundary struct {
 	GroupSize   int32
 	InstanceID  uint32
 	Success     *bool
-	// PreserveActivity adopts a delayed/joining START without resetting units.
+	// PreserveActivity adopts a delayed/joining/duplicate START without resetting units.
 	// On END it also keeps timeout suppression while another marker is active.
 	PreserveActivity bool
 }
