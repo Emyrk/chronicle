@@ -545,9 +545,6 @@ func OnyxiaHostiles(fl database.WoWFlavor) *identifier.Identifier {
 		LoadAdds(hostile, map[uint32]string{
 			267197: "Onyxian Lair Guard",
 		})
-		// Totemic Call (437009) summons this helper in the supplied Forever
-		// Onyxia log. Do not give it hostility or reuse other zones' stalker roles.
-		hostile[15214] = Identity{Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
 	}
 
 	if fl.Has(database.FlavorNightmareOfUrsol) {

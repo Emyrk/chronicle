@@ -22,7 +22,7 @@ func TestForeverOnyxiaCategories(t *testing.T) {
 		zoneOnly, hostile bool
 	}{
 		{"Thornling", "0xF13000381AE37E3C", 14362, unitdb.CategoryGuardian, false, false},
-		{"Invisible Stalker", "0xF130003B6E75226C", 15214, unitdb.CategoryScriptedObject, true, false},
+		{"Invisible Stalker", "0xF130003B6E75226C", 15214, unitdb.CategoryScriptedObject, false, false},
 		{"Summoning Portal", "0xF110008F77AA826D", 36727, unitdb.CategoryObject, false, false},
 		{"Onyxian Lair Guard", "0xF1300413BD8ABF6B", 267197, unitdb.CategoryOrdinary, true, true},
 		{"Cat Familiar", "0xF13004268C5DDF98", 272012, unitdb.CategoryGuardian, false, false},

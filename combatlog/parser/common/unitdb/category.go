@@ -51,9 +51,11 @@ var knownForeverObjects = map[uint32]Category{
 // knownForeverCreatures provides semantic categories only, not affiliation,
 // ownership, boss roles, or activity/lifetime rules.
 var knownForeverCreatures = map[uint32]Category{
-	14362:  CategoryGuardian, // Thornling, Plant Thornling (22792)
-	272012: CategoryGuardian, // Cat Familiar (1302303)
-	274297: CategoryGuardian, // Black Dragon Whelp, Zarla's Snack Pouch (1315190)
+	// Totemic Call (437009) summons this helper across all Forever instances.
+	15214:  CategoryScriptedObject, // Invisible Stalker
+	14362:  CategoryGuardian,       // Thornling, Plant Thornling (22792)
+	272012: CategoryGuardian,       // Cat Familiar (1302303)
+	274297: CategoryGuardian,       // Black Dragon Whelp, Zarla's Snack Pouch (1315190)
 	// Mana Tide Totem (1325256) summons this entry, which restores mana via
 	// Mana Tide (1325257). Category only: no inferred lifetime or modifiers.
 	277993: CategoryTotem,    // Mana Tide Totem IV
