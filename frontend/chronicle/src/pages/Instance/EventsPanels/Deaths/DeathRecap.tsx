@@ -9,26 +9,11 @@ import { Shield, Swords, Heart, ShieldBan, Ban } from "lucide-react";
 import { SpellIdTooltip } from "@/components/ui/SpellIdTooltip/SpellIdTooltip";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/Tooltip/tooltip";
 import { cn } from "@/lib/utils";
+import { getSchoolColor } from "./deathRecapTimeline";
 import { instanceEntityAttributes } from "@/components/ui/PlayerMetricChart/instanceEntity";
 import type { Instance } from "@/pages/Instance/InstancePage";
 
 type EntityInstance = Pick<Instance, "players" | "realm">;
-
-/**
- * Get school color for styling
- */
-function getSchoolColor(school: number): string {
-  const colors: Record<number, string> = {
-    2: "text-amber-200",      // Physical
-    3: "text-yellow-300",     // Holy
-    4: "text-orange-500",     // Fire
-    5: "text-green-400",      // Nature
-    6: "text-cyan-400",       // Frost
-    7: "text-purple-400",     // Shadow
-    8: "text-blue-400",       // Arcane
-  };
-  return colors[school] || "text-muted-foreground";
-}
 
 function formatRecapTime(entryOffsetMilli: number, deathOffsetMilli: number): string {
   const diff = (entryOffsetMilli - deathOffsetMilli) / 1000;
@@ -36,7 +21,7 @@ function formatRecapTime(entryOffsetMilli: number, deathOffsetMilli: number): st
 }
 
 /** Caster name styled by class (player) or red (hostile) */
-function CasterName({ entry, instance }: { entry: DeathRecapEntry; instance?: EntityInstance }) {
+export function CasterName({ entry, instance }: { entry: DeathRecapEntry; instance?: EntityInstance }) {
   if (entry.casterClass) {
     return (
       <span
@@ -290,7 +275,7 @@ export const DeathRecap = ({ recap, outgoingRecap, deathOffsetMilli, instance }:
 };
 
 /** Renders the amount cell with mitigation icons for damage, effective+overheal for heals */
-function RecapAmount({ entry }: { entry: DeathRecapEntry }) {
+export function RecapAmount({ entry }: { entry: DeathRecapEntry }) {
   if (entry.type === "aura_cast") {
     return <span className="text-yellow-400 italic">Cast</span>;
   }

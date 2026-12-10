@@ -3,18 +3,15 @@
  */
 
 import React, { useMemo, useCallback, useState } from "react";
-import { User, Skull, ChevronRight, ChevronDown, ExternalLink, HeartPulse } from "lucide-react";
+import { User, Skull, ChevronRight, ChevronDown, HeartPulse } from "lucide-react";
 import { GenericPanel } from "../GenericPanel";
 import { ScrollArea } from "@/components/ui/ScrollArea/ScrollArea";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/Tooltip/tooltip";
 import type { PanelRenderProps } from "../types";
-import type { DeathsResult, DeathEvent } from "./deaths.processor";
+import type { DeathsResult } from "./deaths.processor";
 import { DeathRecap } from "./DeathRecap";
-import {
-  IncomingEventsBreakout,
-  type IncomingEventsWindow,
-} from "../IncomingEvents/IncomingEventsBreakout";
-import { FloatingIncomingEventsBreakout } from "../IncomingEvents/FloatingIncomingEventsBreakout";
+import type { IncomingEventsWindow } from "../IncomingEvents/IncomingEventsBreakout";
+import { DeathRecapDialog } from "./DeathRecapDialog";
 import { useCachedValue } from "@/hooks/useCachedValue";
 import { useSyncModeContextOptional } from "../../SyncModeContext";
 import { hasDeathLogEvents, isDeathAheadOfSyncCursor } from "./deathLogSync";
@@ -101,18 +98,11 @@ function deathRecapKey(event: DeathLogEvent, index: number): string {
   return `${event.encounterID}:${event.playerID}:${event.offsetMilli}:${index}`;
 }
 
-interface FloatingDeathRecap {
-  death: DeathEvent;
-  initialPosition: { x: number; y: number };
-}
-
 export const DeathLogContent = (props: DeathLogContentProps) => {
   const { result, context, loading, processing, checkboxChecked, panelOption, setPanelOption } = props;
   const syncMode = useSyncModeContextOptional();
   const [mode, setModeLocal] = useState<DeathMode>(() => extractDeathMode(panelOption));
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-  const [floatingRecapMemory, setFloatingRecapMemory] = useState<Map<string, FloatingDeathRecap>>(() => new Map());
-  const [sharedFightOffsetMilli, setSharedFightOffsetMilli] = useState<number | null>(null);
   const [breakoutWindow, setBreakoutWindowLocal] = useState<IncomingEventsWindow>(() => extractDeathWindow(panelOption));
 
   const setMode = useCallback((next: DeathMode) => {
@@ -131,24 +121,13 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
     if (setPanelOption) setPanelOption(updateDeathWindow(panelOption, next));
   }, [panelOption, setPanelOption]);
 
-  const openFloatingRecap = useCallback((key: string, death: DeathEvent, target: HTMLElement) => {
-    const rect = target.getBoundingClientRect();
-    const x = Math.max(8, Math.min(rect.right + 8, window.innerWidth - 640));
-    const y = Math.max(8, Math.min(rect.top, window.innerHeight - 520));
-    const openKeys = extractOpenDeathRecaps(panelOption);
-    const next = new Map(Array.from(floatingRecapMemory).filter(([recapKey]) => openKeys.has(recapKey)));
-    next.set(key, { death, initialPosition: { x, y } });
-    setFloatingRecapMemory(next);
-    setPanelOption?.(updateOpenDeathRecaps(panelOption, next.keys()));
-  }, [floatingRecapMemory, panelOption, setPanelOption]);
+  const openRecap = useCallback((key: string) => {
+    setPanelOption?.(updateOpenDeathRecaps(panelOption, [key]));
+  }, [panelOption, setPanelOption]);
 
-  const closeFloatingRecap = useCallback((key: string) => {
-    const openKeys = extractOpenDeathRecaps(panelOption);
-    const next = new Map(Array.from(floatingRecapMemory).filter(([recapKey]) => openKeys.has(recapKey)));
-    next.delete(key);
-    setFloatingRecapMemory(next);
-    setPanelOption?.(updateOpenDeathRecaps(panelOption, next.keys()));
-  }, [floatingRecapMemory, panelOption, setPanelOption]);
+  const closeRecap = useCallback(() => {
+    setPanelOption?.(updateOpenDeathRecaps(panelOption, []));
+  }, [panelOption, setPanelOption]);
 
   // Build encounter name lookup
   const encounterNames = useMemo(() => {
@@ -176,22 +155,14 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
     () => getSortedDeathLogEvents(context.selectedEncounterIds, cachedResult, mode),
     [context.selectedEncounterIds, cachedResult, mode],
   );
-  const floatingRecaps = useMemo(() => {
+  // The open recap is kept in the panel option so it survives reloads and shares.
+  const openRecapDeath = useMemo(() => {
     const requestedKeys = extractOpenDeathRecaps(panelOption);
-    const next = new Map<string, FloatingDeathRecap>();
-    sortedEvents.forEach((death, index) => {
-      const key = deathRecapKey(death, index);
-      if (!requestedKeys.has(key) || isResurrectionEvent(death)) return;
-      next.set(key, floatingRecapMemory.get(key) ?? {
-        death,
-        initialPosition: {
-          x: Math.max(8, Math.min(32 + next.size * 18, window.innerWidth - 640)),
-          y: Math.max(8, Math.min(96 + next.size * 18, window.innerHeight - 520)),
-        },
-      });
-    });
-    return next;
-  }, [floatingRecapMemory, panelOption, sortedEvents]);
+    for (const [index, event] of sortedEvents.entries()) {
+      if (!isResurrectionEvent(event) && requestedKeys.has(deathRecapKey(event, index))) return event;
+    }
+    return null;
+  }, [panelOption, sortedEvents]);
 
   const resurrectionCount = useMemo(
     () => sortedEvents.filter(isResurrectionEvent).length,
@@ -443,14 +414,14 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
                             type="button"
                             onClick={(event) => {
                               event.stopPropagation();
-                              openFloatingRecap(rowKey, death, event.currentTarget);
+                              openRecap(rowKey);
                             }}
-                            className="shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                            className="shrink-0 rounded border border-border px-2 py-0.5 text-2xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                             data-lesson-target="floating-recap"
-                            title="Open floating death recap"
-                            aria-label={`Open floating death recap for ${death.playerName}`}
+                            title="Open the death recap: health chart, spell timeline and event log"
+                            aria-label={`Open death recap for ${death.playerName}`}
                           >
-                            <ExternalLink className="h-3 w-3" />
+                            Recap
                           </button>
                         </div>
                       </td>
@@ -475,27 +446,15 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
         </ScrollArea>
       )}
     </GenericPanel>
-    {Array.from(floatingRecaps.entries()).map(([key, { death, initialPosition }]) => (
-      <FloatingIncomingEventsBreakout
-        key={key}
-        initialPosition={initialPosition}
-        onClose={() => closeFloatingRecap(key)}
-      >
-        <IncomingEventsBreakout
-          unitName={death.playerName}
-          unitGuid={death.playerID} instance={context.instance}
-          className={death.className}
-          anchorOffsetMilli={death.offsetMilli}
-          anchorAbsoluteMilli={death.dateMilli}
-          events={death.recap}
-          window={breakoutWindow}
-          onWindowChange={setBreakoutWindow}
-          sharedFightOffsetMilli={sharedFightOffsetMilli}
-          onSharedFightOffsetChange={setSharedFightOffsetMilli}
-          onClose={() => closeFloatingRecap(key)}
-        />
-      </FloatingIncomingEventsBreakout>
-    ))}
+    {openRecapDeath && (
+      <DeathRecapDialog
+        death={openRecapDeath}
+        instance={context.instance}
+        window={breakoutWindow}
+        onWindowChange={setBreakoutWindow}
+        onClose={closeRecap}
+      />
+    )}
     </>
   );
 };

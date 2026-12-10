@@ -61,18 +61,18 @@ const deathRecap: L = {
 
 const floatingRecap: L = {
   id: "floating-recap",
-  title: "The floating death recap",
+  title: "The death recap",
   group: "essentials",
   description: () =>
-    "A draggable recap window with a scrubbable timeline and health bar.",
+    "A full recap with a health chart, a spell timeline and a filterable event log.",
   deriveState: (caps) => (caps.hasRecaps ? "available" : "limited"),
   instruction:
-    "The \u2197 button opens a floating recap you can drag anywhere \u2014 open several to compare deaths. Hovering the event list scrubs a shared fight cursor, and the health bar replays the final seconds.",
+    "The Recap button opens the full recap. Click or drag the health chart or the spell timeline to move the playhead, or press Play to replay the death; the event log highlights the event at the playhead.",
   bullets: [
-    "The \u2197 button opens a floating, draggable recap window",
-    "Open several to compare deaths side by side",
-    "The rail on the right previews the whole timeline",
-    "Scrubbing the list replays the health bar through the death",
+    "The Recap button on a death row opens the full recap",
+    "Health chart, spell timeline and event log share one playhead",
+    "Play replays the death at 0.5\u00d7 to 4\u00d7 speed",
+    "Filter the log by event type; hide spells from the timeline only",
   ],
   video: {
     load: () => import("./videos/FloatingRecap.video"),
