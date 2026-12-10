@@ -2,7 +2,8 @@
  * Event Log processor: the raw events behind the layout's line chart.
  *
  * Every visible line chart line (stream + filters) is matched against each
- * event; matching events become rows tagged with the first line they match.
+ * event; matching events become rows tagged with every line they match, so a
+ * row stays visible while any of its lines is shown.
  * Rows are stored as number columns with interned GUIDs, spells and notes so
  * a whole raid fits in one result without paging.
  */
@@ -30,6 +31,9 @@ export type EventLogProcessorEvent =
 export const EVENT_LOG_KINDS = ["damage", "heal", "resource", "extra_attack", "death"] as const;
 export type EventLogKind = (typeof EVENT_LOG_KINDS)[number];
 
+/** Lines past this many are not matched: a row's lines are a 32-bit mask. */
+export const EVENT_LOG_MAX_LINES = 31;
+
 /** More rows than this stop being useful in a list and start costing memory. */
 export const EVENT_LOG_MAX_ROWS = 250_000;
 
@@ -48,7 +52,8 @@ export interface EventLogResult {
   notes: string[];
   // One entry per row, in time order.
   time: number[];
-  line: number[];
+  /** Bit i set when line i counts the row. */
+  lineMask: number[];
   kind: number[];
   source: number[];
   target: number[];
@@ -112,7 +117,7 @@ function mitigationNote(event: DamageProcessorEvent | HealProcessorEvent): strin
 function pushRow(
   state: EventLogResult,
   event: EventLogProcessorEvent,
-  lineIndex: number,
+  lineMask: number,
   timeMs: number,
 ): void {
   const guid = (value: string | undefined) => (value ? intern(state.guids, state._guidIndex, value) : -1);
@@ -174,7 +179,7 @@ function pushRow(
   }
 
   state.time.push(timeMs);
-  state.line.push(lineIndex);
+  state.lineMask.push(lineMask);
   state.kind.push(EVENT_LOG_KINDS.indexOf(kind));
   state.source.push(source);
   state.target.push(target);
@@ -195,7 +200,7 @@ export const eventLogProcessor: PanelProcessor<EventLogResult, EventLogProcessor
     spells: [],
     notes: [],
     time: [],
-    line: [],
+    lineMask: [],
     kind: [],
     source: [],
     target: [],
@@ -214,11 +219,12 @@ export const eventLogProcessor: PanelProcessor<EventLogResult, EventLogProcessor
 
   processEvent(state, event, encounterID, _firstTimestamp, streamType, context) {
     if (!context.selectedEncounterIds.has(encounterID)) return;
-    const lines = eventLogLines(context);
+    const lines = eventLogLines(context).slice(0, EVENT_LOG_MAX_LINES);
     if (state.lines.length === 0 && lines.length > 0) {
       state.lines = lines.map(({ id, name, color }) => ({ id, name, color }));
     }
 
+    let mask = 0;
     for (let i = 0; i < lines.length; i++) {
       const cfg = lines[i];
       if (resolveStreamType(cfg.stream) !== streamType) continue;
@@ -227,13 +233,13 @@ export const eventLogProcessor: PanelProcessor<EventLogResult, EventLogProcessor
         predicate = compileFilters(cfg.filters, context);
         state._predicates.set(cfg.id, predicate);
       }
-      if (!predicate(event)) continue;
-      if (state.time.length >= EVENT_LOG_MAX_ROWS) {
-        state.truncated++;
-        return;
-      }
-      pushRow(state, event, i, event.globalOffsetMilli ?? event.offsetMilli);
+      if (predicate(event)) mask |= 1 << i;
+    }
+    if (mask === 0) return;
+    if (state.time.length >= EVENT_LOG_MAX_ROWS) {
+      state.truncated++;
       return;
     }
+    pushRow(state, event, mask, event.globalOffsetMilli ?? event.offsetMilli);
   },
 };

@@ -33,8 +33,17 @@ export function rowDetail(result: EventLogResult, row: number): string {
   return parts.join(" · ");
 }
 
+/** The first shown line that counts the row, or -1 when all of its lines are hidden. */
+export function rowLine(result: EventLogResult, row: number, hiddenLines: ReadonlySet<number>): number {
+  const mask = result.lineMask[row];
+  for (let i = 0; i < result.lines.length; i++) {
+    if (mask & (1 << i) && !hiddenLines.has(i)) return i;
+  }
+  return -1;
+}
+
 /**
- * Row indexes to show: rows of the shown lines whose source, target or ability
+ * Row indexes to show: rows counted by any shown line whose source, target or ability
  * name contains the search text.
  */
 export function visibleRows(
@@ -48,7 +57,7 @@ export function visibleRows(
   const spellMatches = query ? result.spells.map((spell) => spell.name.toLowerCase().includes(query)) : null;
   const out: number[] = [];
   for (let row = 0; row < result.time.length; row++) {
-    if (hiddenLines.has(result.line[row])) continue;
+    if (rowLine(result, row, hiddenLines) < 0) continue;
     if (guidMatches && spellMatches) {
       const source = result.source[row];
       const target = result.target[row];
