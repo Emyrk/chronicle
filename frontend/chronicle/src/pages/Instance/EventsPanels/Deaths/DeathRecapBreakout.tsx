@@ -38,6 +38,7 @@ import {
   clusterTimelineRows,
   iconSizeForMagnitude,
   rowMagnitude,
+  zoomRange,
   recapRows,
   recapTotals,
   type RecapEventKind,
@@ -53,16 +54,18 @@ import { orderRecapRows, useRecapSortOrder } from "./recapSortOrder";
 
 const WINDOWS = [10, 20, 30, 60];
 const SPEEDS = [0.5, 1, 2, 4];
+/** Seconds shown in the zoomed spell timeline. */
+const ZOOMS = [3, 5, 10];
 /** Timeline icons scale between these sizes by how much health the event moved. */
 const ICON_MIN_PX = 16;
 const ICON_MAX_PX = 30;
 
-const KIND_STYLES: Record<RecapEventKind, { row: string; text: string; border: string; label: string }> = {
-  damage: { row: "bg-red-500/[0.06]", text: "text-red-300", border: "border-red-500/80", label: "Damage" },
-  heal: { row: "bg-green-500/[0.06]", text: "text-green-300", border: "border-green-500/80", label: "Heal" },
-  absorbed: { row: "bg-blue-500/[0.06]", text: "text-blue-300", border: "border-blue-500/80", label: "Absorb" },
-  resource_change: { row: "bg-green-500/[0.04]", text: "text-green-300/80", border: "border-green-400/60", label: "Energize" },
-  aura_cast: { row: "bg-yellow-500/[0.05]", text: "text-yellow-300", border: "border-yellow-500/70", label: "Cast" },
+const KIND_STYLES: Record<RecapEventKind, { row: string; text: string; border: string; tick: string; label: string }> = {
+  damage: { row: "bg-red-500/[0.06]", text: "text-red-300", border: "border-red-500/80", tick: "bg-red-400/80", label: "Damage" },
+  heal: { row: "bg-green-500/[0.06]", text: "text-green-300", border: "border-green-500/80", tick: "bg-green-400/80", label: "Heal" },
+  absorbed: { row: "bg-blue-500/[0.06]", text: "text-blue-300", border: "border-blue-500/80", tick: "bg-blue-400/80", label: "Absorb" },
+  resource_change: { row: "bg-green-500/[0.04]", text: "text-green-300/80", border: "border-green-400/60", tick: "bg-green-300/60", label: "Energize" },
+  aura_cast: { row: "bg-yellow-500/[0.05]", text: "text-yellow-300", border: "border-yellow-500/70", tick: "bg-yellow-400/70", label: "Cast" },
 };
 
 function formatSeconds(milli: number): string {
@@ -119,6 +122,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
   const [localCursor, setLocalCursor] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [zoomSeconds, setZoomSeconds] = useState(5);
 
   const rows = useMemo(() => allRows.filter((row) => !hiddenKinds.has(row.type)), [allRows, hiddenKinds]);
   const kindCounts = useMemo(() => {
@@ -272,9 +276,24 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
               <span className="text-muted-foreground">Spell timeline</span>
               <SpellFilter spells={spells} hidden={hiddenSpells} onChange={setHiddenSpells} />
               <div className="flex-1" />
-              <span className="text-2xs text-muted-foreground">Hidden spells stay in the event log.</span>
+              <span className="text-2xs text-muted-foreground">Zoom</span>
+              {ZOOMS.map((seconds) => (
+                <button
+                  key={seconds}
+                  type="button"
+                  onClick={() => setZoomSeconds(seconds)}
+                  className={cn(
+                    "rounded border px-1.5 py-0.5 font-mono text-2xs",
+                    zoomSeconds === seconds
+                      ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
+                      : "border-border text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {seconds}s
+                </button>
+              ))}
             </div>
-            <SpellTimeline rows={timelineRows} windowMilli={windowMilli} cursor={cursor} onSeek={seek} />
+            <SpellTimeline rows={timelineRows} windowMilli={windowMilli} zoomMilli={zoomSeconds * 1000} cursor={cursor} onSeek={seek} />
           </div>
 
           <div className="rounded border border-border px-3 py-2">
@@ -312,30 +331,32 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
   );
 }
 
-function pointerMilli(event: PointerEvent<HTMLElement>, windowMilli: number): number {
+/** Time under the pointer, for a track spanning [startMilli, startMilli + spanMilli]. */
+function pointerMilli(event: PointerEvent<HTMLElement>, startMilli: number, spanMilli: number): number {
   const rect = event.currentTarget.getBoundingClientRect();
   const fraction = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(rect.width, 1)));
-  return -windowMilli + fraction * windowMilli;
+  return startMilli + fraction * spanMilli;
 }
 
-function useScrub(windowMilli: number, onSeek: (relativeMilli: number) => void) {
+/** Click and drag to seek along a track. */
+function useScrub(startMilli: number, spanMilli: number, onSeek: (relativeMilli: number) => void) {
   return {
     onPointerDown: (event: PointerEvent<HTMLElement>) => {
       event.currentTarget.setPointerCapture(event.pointerId);
-      onSeek(pointerMilli(event, windowMilli));
+      onSeek(pointerMilli(event, startMilli, spanMilli));
     },
     onPointerMove: (event: PointerEvent<HTMLElement>) => {
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) onSeek(pointerMilli(event, windowMilli));
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) onSeek(pointerMilli(event, startMilli, spanMilli));
     },
   };
 }
 
-function Playhead({ cursor, windowMilli }: { cursor: number | null; windowMilli: number }) {
+function Playhead({ cursor, startMilli, spanMilli }: { cursor: number | null; startMilli: number; spanMilli: number }) {
   if (cursor === null) return null;
   return (
     <div
       className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-amber-200 shadow-[0_0_8px_rgba(253,230,138,.6)]"
-      style={{ left: `${((cursor + windowMilli) / windowMilli) * 100}%` }}
+      style={{ left: `${((cursor - startMilli) / spanMilli) * 100}%` }}
       data-recap-playhead
     />
   );
@@ -348,7 +369,7 @@ function HealthChart({ series, windowMilli, cursor, onSeek }: {
   onSeek: (relativeMilli: number) => void;
 }) {
   const [hover, setHover] = useState<number | null>(null);
-  const scrub = useScrub(windowMilli, onSeek);
+  const scrub = useScrub(-windowMilli, windowMilli, onSeek);
   const width = 1000;
   const height = 160;
   const x = (relativeMilli: number) => ((relativeMilli + windowMilli) / windowMilli) * width;
@@ -409,36 +430,45 @@ function HealthChart({ series, windowMilli, cursor, onSeek }: {
         {hover !== null && (
           <div className="pointer-events-none absolute inset-y-0 w-px bg-white/30" style={{ left: `${((hover + windowMilli) / windowMilli) * 100}%` }} />
         )}
-        <Playhead cursor={cursor} windowMilli={windowMilli} />
+        <Playhead cursor={cursor} startMilli={-windowMilli} spanMilli={windowMilli} />
       </div>
     </div>
   );
 }
 
-function SpellTimeline({ rows, windowMilli, cursor, onSeek }: {
+function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek }: {
   rows: RecapRow[];
   windowMilli: number;
+  zoomMilli: number;
   cursor: number | null;
   onSeek: (relativeMilli: number) => void;
 }) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
-  const scrub = useScrub(windowMilli, onSeek);
+  const { startMilli, spanMilli } = zoomRange(cursor, zoomMilli, windowMilli);
+  const endMilli = startMilli + spanMilli;
+  // Sizes compare against the whole window so icons keep their size as the zoom moves.
   const maxMagnitude = useMemo(() => Math.max(0, ...rows.map(rowMagnitude)), [rows]);
-  const clusters = useMemo(
-    () => clusterTimelineRows(rows, windowMilli, Math.max(width, 1), ICON_MAX_PX),
-    [rows, windowMilli, width],
+  const zoomedRows = useMemo(
+    () => rows.filter((row) => row.relativeMilli >= startMilli && row.relativeMilli <= endMilli),
+    [rows, startMilli, endMilli],
   );
+  const clusters = useMemo(
+    () => clusterTimelineRows(zoomedRows, spanMilli, Math.max(width, 1), ICON_MAX_PX),
+    [zoomedRows, spanMilli, width],
+  );
+  const overviewScrub = useScrub(-windowMilli, windowMilli, onSeek);
+  const percentIn = (milli: number, from: number, span: number) => ((milli - from) / span) * 100;
 
-  // One row, like the player timeline: icons that would overlap stack into a
-  // cluster, sized by how much health they moved. The 22px inset (half an icon
+  // The zoomed row follows the playhead, so clicking it seeks without dragging:
+  // a drag would slide the view under the pointer. The 22px inset (half an icon
   // plus padding) matches the health chart so the playheads line up.
   return (
     <div className="py-2">
       <div
         ref={ref}
-        className="relative mx-[22px] cursor-crosshair select-none"
+        className="relative mx-[22px] cursor-pointer select-none"
         style={{ height: ICON_MAX_PX + 4 }}
-        {...scrub}
+        onPointerDown={(event) => onSeek(pointerMilli(event, startMilli, spanMilli))}
         data-recap-spell-timeline
       >
         {clusters.map((cluster) => {
@@ -453,7 +483,7 @@ function SpellTimeline({ rows, windowMilli, cursor, onSeek }: {
                 <div
                   className="absolute flex items-center"
                   style={{
-                    left: `${((cluster.startMilli + windowMilli) / windowMilli) * 100}%`,
+                    left: `${percentIn(cluster.startMilli, startMilli, spanMilli)}%`,
                     marginLeft: -ICON_MAX_PX / 2,
                     top: 2,
                     height: ICON_MAX_PX,
@@ -486,7 +516,38 @@ function SpellTimeline({ rows, windowMilli, cursor, onSeek }: {
             </Tooltip>
           );
         })}
-        <Playhead cursor={cursor} windowMilli={windowMilli} />
+        <Playhead cursor={cursor} startMilli={startMilli} spanMilli={spanMilli} />
+      </div>
+      <div className="mx-[22px] mt-1 flex justify-between font-mono text-[9px] text-muted-foreground/70">
+        <span>{formatSeconds(startMilli)}</span>
+        <span>{formatSeconds(endMilli)}</span>
+      </div>
+
+      {/* Overview: every event in the window as a tick, with the zoomed span boxed. */}
+      <div
+        className="relative mx-[22px] mt-1 h-4 cursor-crosshair select-none rounded-sm bg-white/[0.03]"
+        {...overviewScrub}
+        data-recap-overview
+      >
+        <div
+          className="pointer-events-none absolute inset-y-0 rounded-sm border border-amber-200/50 bg-amber-200/10"
+          style={{
+            left: `${percentIn(startMilli, -windowMilli, windowMilli)}%`,
+            width: `${(spanMilli / windowMilli) * 100}%`,
+          }}
+          data-recap-zoom-box
+        />
+        {rows.map((row) => (
+          <div
+            key={row.key}
+            className={cn("pointer-events-none absolute bottom-0 w-0.5 -translate-x-1/2 rounded-full", KIND_STYLES[row.type].tick)}
+            style={{
+              left: `${percentIn(row.relativeMilli, -windowMilli, windowMilli)}%`,
+              height: `${25 + 75 * Math.sqrt(maxMagnitude > 0 ? rowMagnitude(row) / maxMagnitude : 0)}%`,
+            }}
+          />
+        ))}
+        <Playhead cursor={cursor} startMilli={-windowMilli} spanMilli={windowMilli} />
       </div>
     </div>
   );

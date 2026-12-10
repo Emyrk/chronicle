@@ -128,6 +128,21 @@ export function iconSizeForMagnitude(magnitude: number, maxMagnitude: number, mi
   return Math.round(minPx + (maxPx - minPx) * Math.sqrt(Math.min(1, magnitude / maxMagnitude)));
 }
 
+/**
+ * The zoomed span of the spell timeline: zoomMilli wide, centred on the
+ * playhead (or ending at death without one), kept inside the window.
+ */
+export function zoomRange(
+  cursorMilli: number | null,
+  zoomMilli: number,
+  windowMilli: number,
+): { startMilli: number; spanMilli: number } {
+  const spanMilli = Math.min(zoomMilli, windowMilli);
+  const centre = cursorMilli ?? 0;
+  const startMilli = Math.max(-windowMilli, Math.min(-spanMilli, centre - spanMilli / 2));
+  return { startMilli, spanMilli };
+}
+
 export interface TimelineCluster {
   /** Rows in time order. */
   rows: RecapRow[];

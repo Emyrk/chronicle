@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeathRecapEntry } from "./deaths.processor";
-import { clusterTimelineRows, healthSeries, iconSizeForMagnitude, lastRowAtOrBefore, recapRows, recapTotals, rowMagnitude } from "./deathRecapTimeline";
+import { clusterTimelineRows, healthSeries, iconSizeForMagnitude, lastRowAtOrBefore, recapRows, recapTotals, rowMagnitude, zoomRange } from "./deathRecapTimeline";
 import { calculateRelativeHealth } from "@/components/ui/RelativeHealthBar/relativeHealth";
 import { relativeHealthMessagesAtCursor } from "../IncomingEvents/incomingEventsTimeline";
 
@@ -126,6 +126,14 @@ describe("timeline helpers", () => {
     const clusters = clusterTimelineRows(rows, 10_000, 1000, 20);
     expect(clusters.map((cluster) => cluster.rows.length)).toEqual([2, 1]);
     expect(clusters[0]).toMatchObject({ startMilli: -10_000, endMilli: -9_990 });
+  });
+
+  it("centres the zoom on the playhead and keeps it inside the window", () => {
+    expect(zoomRange(null, 5_000, 30_000)).toEqual({ startMilli: -5_000, spanMilli: 5_000 });
+    expect(zoomRange(-10_000, 5_000, 30_000)).toEqual({ startMilli: -12_500, spanMilli: 5_000 });
+    expect(zoomRange(-29_000, 5_000, 30_000)).toEqual({ startMilli: -30_000, spanMilli: 5_000 });
+    expect(zoomRange(-1_000, 5_000, 30_000)).toEqual({ startMilli: -5_000, spanMilli: 5_000 });
+    expect(zoomRange(-3_000, 10_000, 8_000)).toEqual({ startMilli: -8_000, spanMilli: 8_000 });
   });
 
   it("scales icons by magnitude", () => {
