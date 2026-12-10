@@ -117,12 +117,15 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
     return counts;
   }, [allRows]);
   const spells = useMemo(() => {
-    const names = new Map<string, number>();
+    const names = new Map<string, SpellOption>();
     for (const row of rows) {
-      const name = rowAbility(row).name;
-      names.set(name, (names.get(name) ?? 0) + 1);
+      const { name, spellId } = rowAbility(row);
+      const option = names.get(name) ?? { name, spellId, count: 0 };
+      option.spellId ??= spellId;
+      option.count++;
+      names.set(name, option);
     }
-    return Array.from(names).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return Array.from(names.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [rows]);
   const timelineRows = useMemo(
     () => rows.filter((row) => !hiddenSpells.has(rowAbility(row).name)),
@@ -460,12 +463,18 @@ function SpellTimeline({ rows, windowMilli, cursor, onSeek }: {
   );
 }
 
+interface SpellOption {
+  name: string;
+  spellId: number | null;
+  count: number;
+}
+
 function SpellFilter({ spells, hidden, onChange }: {
-  spells: [string, number][];
+  spells: SpellOption[];
   hidden: Set<string>;
   onChange: (hidden: Set<string>) => void;
 }) {
-  const shown = spells.filter(([name]) => !hidden.has(name)).length;
+  const shown = spells.filter(({ name }) => !hidden.has(name)).length;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -475,9 +484,9 @@ function SpellFilter({ spells, hidden, onChange }: {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="z-[300] max-h-80 overflow-y-auto styled-scrollbar">
         <DropdownMenuItem onSelect={(event) => { event.preventDefault(); onChange(new Set()); }}>Show all</DropdownMenuItem>
-        <DropdownMenuItem onSelect={(event) => { event.preventDefault(); onChange(new Set(spells.map(([name]) => name))); }}>Hide all</DropdownMenuItem>
+        <DropdownMenuItem onSelect={(event) => { event.preventDefault(); onChange(new Set(spells.map(({ name }) => name))); }}>Hide all</DropdownMenuItem>
         <DropdownMenuSeparator />
-        {spells.map(([name, count]) => (
+        {spells.map(({ name, spellId, count }) => (
           <DropdownMenuCheckboxItem
             key={name}
             checked={!hidden.has(name)}
@@ -489,7 +498,7 @@ function SpellFilter({ spells, hidden, onChange }: {
               onChange(next);
             }}
           >
-            <span className="flex-1">{name}</span>
+            <SpellIdTooltip spellId={spellId} name={name} size={16} className="flex-1" />
             <span className="ml-3 text-2xs text-muted-foreground">{count}</span>
           </DropdownMenuCheckboxItem>
         ))}
