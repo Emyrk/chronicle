@@ -1,4 +1,4 @@
-import type { MapEncounterPositions } from "./map.processor";
+import type { MapEncounterTrack } from "./map.processor";
 import type { FloorSupportIndex } from "./floorSupport";
 
 export interface FloorEncounter { id: string; start_time: string; mapId: number }
@@ -44,7 +44,7 @@ export function encounterFloorScope(datasetID: string | undefined, instanceID: s
 /** Best effort for display, not individual floor truth. Missing support is visible
  * uncertainty, never a reason to hide the manual picker. */
 export function estimateEncounterFloor(
-  encounter: MapEncounterPositions | undefined,
+  encounter: MapEncounterTrack | undefined,
   mapID: number,
   floors: readonly number[],
   players: ReadonlySet<string>,

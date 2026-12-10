@@ -30,6 +30,7 @@ import { comparisonProcessor } from "../ComparisonPanel/comparison.processor";
 import { timelineProcessor } from "../Timeline/timeline.processor";
 import { rotationsProcessor } from "../Rotations/rotations.processor";
 import { mapProcessor } from "../Map/map.processor";
+import { mapOverviewProcessor } from "../Map/mapOverview.processor";
 import { actualRaidHealthProcessor } from "../Status/actualRaidHealth.processor";
 import { statusProcessor } from "../Status/status.processor";
 import { replayControllerProcessor } from "../Strips/replayController.processor";
@@ -216,6 +217,7 @@ export const processorRegistry: Record<string, PanelProcessor<any, any>> = {
   rotation_timeline: rotationTimelineProcessor,
   // Replay
   map: mapProcessor,
+  map_overview: mapOverviewProcessor,
   raid_frames: raidFramesProcessor,
   threat: threatProcessor,
   activity_log: activityLogProcessor,

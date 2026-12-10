@@ -99,6 +99,9 @@ export interface PanelDefinition<TResult, TEvent extends ProcessorEvent = Proces
   
   /** Which streams this panel needs */
   streams: StreamType[];
+
+  /** Queue this panel's worker request behind normal ones (see PanelProcessor.lowPriority). */
+  lowPriority?: boolean;
   
   /** Whether this panel supports per-second display mode (shows checkbox when true) */
   supportsPerSecond?: boolean;

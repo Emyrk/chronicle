@@ -3,11 +3,11 @@ import { EncounterFloorContext } from "./encounterFloorContext";
 import { useQuery } from "@tanstack/react-query";
 import { mapAssetUrl, type WowMapInstance } from "@/pages/Technical/mapGallery";
 import type { PanelRenderProps } from "../types";
-import type { MapResult } from "./map.processor";
+import type { MapOverviewResult } from "./mapOverview.processor";
 import { EncounterFloorMemory, encounterFloorScope, estimateEncounterFloor, firstFloorEncounter, instanceNameFloor } from "./encounterFloor";
 import { fetchFloorSupport, usableFloorSupport } from "./floorSupport";
 
-export function useEncounterFloor(props: PanelRenderProps<MapResult>, map: WowMapInstance | undefined) {
+export function useEncounterFloor(props: PanelRenderProps<MapOverviewResult>, map: WowMapInstance | undefined) {
   const provided = useContext(EncounterFloorContext);
   const [fallback] = useState(() => new Map<string, EncounterFloorMemory>());
   const memories = provided ?? fallback;

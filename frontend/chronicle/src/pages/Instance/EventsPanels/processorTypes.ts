@@ -672,6 +672,12 @@ export interface PanelProcessor<TResult, TEvent extends ProcessorEvent = Process
   skipUnselectedEncounters?: boolean;
 
   /**
+   * If true, the worker pool runs this panel's request after every queued
+   * normal one, so heavy panels (the map) don't hold up the page's meters.
+   */
+  lowPriority?: boolean;
+
+  /**
    * Process a single event and update the state.
    */
   processEvent: (
@@ -705,6 +711,8 @@ export interface WorkerRequest {
     type: StreamType;
     data: Uint8Array;
   }[];
+  /** Queue behind normal requests (the processor's lowPriority). */
+  lowPriority?: boolean;
 }
 
 /**

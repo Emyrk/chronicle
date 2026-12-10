@@ -71,11 +71,15 @@ export interface MapDebuff {
   endMs: number;
 }
 
-export interface MapEncounterPositions {
+/** An encounter's position samples: all the 2D overview needs. */
+export interface MapEncounterTrack {
   encounterId: string;
   startMs: number;
   endMs: number;
   positionsByUnit: Map<string, MapPositionSample[]>;
+}
+
+export interface MapEncounterPositions extends MapEncounterTrack {
   /** Health changes per unit; a sample is kept only when a value changed. */
   healthByUnit: Map<string, MapHealthSample[]>;
   /** Combat events for the replay effects layer. */
@@ -251,6 +255,7 @@ export const mapProcessor: PanelProcessor<MapResult, MapProcessorEvent> = {
   // Each encounter is built on its own. One selected encounter is replayed
   // alone; whole-run mode (zero or several selected) still gets every encounter.
   skipUnselectedEncounters: true,
+  lowPriority: true,
   createState: () => ({ encounters: new Map() }),
   processEvent: (state, event, encounterId, firstTimestamp, _streamType, context) => {
     const timestampMs = firstTimestamp.getTime() + event.offsetMilli;
@@ -299,26 +304,31 @@ export const mapProcessor: PanelProcessor<MapResult, MapProcessorEvent> = {
       if (fx) addEffectEvent(encounter.effects, fx);
       return;
     }
-    encounter.endMs = Math.max(encounter.endMs, timestampMs);
-
-    let positions = encounter.positionsByUnit.get(event.unit);
-    if (!positions) {
-      positions = [];
-      encounter.positionsByUnit.set(event.unit, positions);
-    }
-    const sample: MapPositionSample = {
-      timestampMs,
-      x: event.x,
-      y: event.y,
-      mapId: event.mapId,
-    };
-    if (event.isSynthetic) sample.synthetic = true;
-    if (event.z !== undefined) sample.z = event.z;
-    if (event.floor !== undefined) sample.floor = event.floor;
-    if (event.facing !== undefined) sample.facing = event.facing;
-    positions.push(sample);
+    recordPosition(encounter, event, timestampMs);
   },
 };
+
+/** Adds a position sample to its unit's track and extends the encounter's end. */
+export function recordPosition(encounter: MapEncounterTrack, event: UnitPositionProcessorEvent, timestampMs: number) {
+  encounter.endMs = Math.max(encounter.endMs, timestampMs);
+
+  let positions = encounter.positionsByUnit.get(event.unit);
+  if (!positions) {
+    positions = [];
+    encounter.positionsByUnit.set(event.unit, positions);
+  }
+  const sample: MapPositionSample = {
+    timestampMs,
+    x: event.x,
+    y: event.y,
+    mapId: event.mapId,
+  };
+  if (event.isSynthetic) sample.synthetic = true;
+  if (event.z !== undefined) sample.z = event.z;
+  if (event.floor !== undefined) sample.floor = event.floor;
+  if (event.facing !== undefined) sample.facing = event.facing;
+  positions.push(sample);
+}
 
 // Opens a debuff when applied (a refresh keeps the open one) and closes it
 // when it fades (removed, or modified down to no stacks).

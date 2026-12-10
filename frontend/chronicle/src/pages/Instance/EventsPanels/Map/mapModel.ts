@@ -10,7 +10,7 @@ import {
   type WowMapManualRender,
   type WowMapRenderedInstance,
 } from "@/pages/Technical/mapGallery";
-import type { MapEncounterPositions, MapHealthSample, MapPositionSample } from "./map.processor";
+import type { MapEncounterPositions, MapEncounterTrack, MapHealthSample, MapPositionSample } from "./map.processor";
 
 export interface MapPoint {
   leftPercent: number;
@@ -428,13 +428,13 @@ export function selectMapEncounter(
   return selected[0];
 }
 
-export function selectMapJourneyEncounters(
-  encounters: Map<string, MapEncounterPositions>,
+export function selectMapJourneyEncounters<T extends MapEncounterTrack>(
+  encounters: Map<string, T>,
   selectedEncounterIds: string[],
-): MapEncounterPositions[] {
+): T[] {
   const selected = selectedEncounterIds
     .map((id) => encounters.get(id))
-    .filter((encounter): encounter is MapEncounterPositions => Boolean(encounter));
+    .filter((encounter): encounter is T => Boolean(encounter));
   if (selected.length === 0) return [];
 
   // The journey runs from the start of the run (the way to the first selected
@@ -462,7 +462,7 @@ function dominantFloor(samples: readonly MapPositionSample[]): number | undefine
 }
 
 export function encounterRouteSamples(
-  encounter: MapEncounterPositions,
+  encounter: MapEncounterTrack,
   includeUnit: (guid: string) => boolean,
   minimumBucketMs = 2_000,
   maximumPoints = 240,
@@ -865,7 +865,7 @@ function terminalMedianPosition(positions: MapPositionSample[]): MapPositionSamp
 
 export function resolveDungeonMapCalibration(
   mapId: number,
-  encounter: MapEncounterPositions,
+  encounter: MapEncounterTrack,
   unitEntry: (guid: string) => number | undefined,
 ): DungeonMapCalibration | null {
   if (mapId !== 43) return null;

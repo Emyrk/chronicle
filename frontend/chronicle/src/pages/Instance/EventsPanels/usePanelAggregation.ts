@@ -113,60 +113,6 @@ export function toSerializableContext(
   };
 }
 
-// Marker used by worker to identify serialized Maps
-const MAP_MARKER = "__serializedMap__";
-
-interface SerializedMap {
-  [MAP_MARKER]: true;
-  entries: [unknown, unknown][];
-}
-
-function isSerializedMap(value: unknown): value is SerializedMap {
-  return (
-    value !== null &&
-    typeof value === "object" &&
-    MAP_MARKER in value &&
-    (value as SerializedMap)[MAP_MARKER] === true
-  );
-}
-
-/**
- * Recursively deserialize a value from worker.
- * Objects with MAP_MARKER are converted back to Maps.
- */
-function deepDeserialize(value: unknown): unknown {
-  // Check for serialized Map marker
-  if (isSerializedMap(value)) {
-    return new Map(
-      value.entries.map(([k, v]) => [k, deepDeserialize(v)])
-    );
-  }
-  
-  // Recursively deserialize arrays
-  if (Array.isArray(value)) {
-    return value.map(deepDeserialize);
-  }
-  
-  // Recursively deserialize object properties
-  if (value !== null && typeof value === "object") {
-    const result: Record<string, unknown> = {};
-    for (const [key, val] of Object.entries(value)) {
-      result[key] = deepDeserialize(val);
-    }
-    return result;
-  }
-  
-  return value;
-}
-
-/**
- * Deserialize worker result back to the expected type.
- * Worker serializes Maps with a marker for identification.
- */
-function deserializeResult<TResult>(result: unknown): TResult {
-  return deepDeserialize(result) as TResult;
-}
-
 interface AggregationState<TResult> {
   panelId: string;
   result: TResult;
@@ -405,6 +351,7 @@ export function usePanelAggregation<TResult>(
           filters: mergedFilters,
         },
         streams: fetchedStreams,
+        lowPriority: panel.lowPriority,
       };
 
       const workerStartMs = performance.now();
@@ -422,9 +369,9 @@ export function usePanelAggregation<TResult>(
         return;
       }
 
-      const deserializeStartMs = performance.now();
-      const deserializedResult = deserializeResult<TResult>(response.result);
-      const deserializationTimeMs = performance.now() - deserializeStartMs;
+      // Structured clone already rebuilt the result (Maps included).
+      const deserializedResult = response.result as TResult;
+      const deserializationTimeMs = 0;
 
       const wallTimeMs = fetchTimeMs + workerRoundTripMs + deserializationTimeMs;
       const queueWaitMs = response.queueWaitMs;
