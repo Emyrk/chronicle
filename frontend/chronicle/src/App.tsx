@@ -29,6 +29,7 @@ const LogsList = lazy(() => import("./pages/Logs/LogsList").then(({ LogsList }) 
 const LogDetail = lazy(() => import("./pages/Logs/LogDetail").then(({ LogDetail }) => ({ default: LogDetail })))
 const LogDetailByHash = lazy(() => import("./pages/Logs/LogDetail").then(({ LogDetailByHash }) => ({ default: LogDetailByHash })))
 const InstancePage = lazy(() => import("./pages/Instance/InstancePage").then(({ InstancePage }) => ({ default: InstancePage })))
+const InstanceReportPage = lazy(() => import("./pages/InstanceReport/InstanceReportPage").then(({ InstanceReportPage }) => ({ default: InstanceReportPage })))
 const LeeroyPage = lazy(() => import("./pages/Instance/Leeroy/LeeroyPage").then(({ LeeroyPage }) => ({ default: LeeroyPage })))
 const PopulationComparisonPage = lazy(() => import("./pages/Instance/Overview/PopulationComparisonPage").then(({ PopulationComparisonPage }) => ({ default: PopulationComparisonPage })))
 const SharedViewRedirect = lazy(() => import("./pages/SharedViewRedirect").then(({ SharedViewRedirect }) => ({ default: SharedViewRedirect })))
@@ -230,6 +231,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
         <Route path="/instances/compare" element={<PopulationComparisonPage />} />
         <Route path="/instances/leeroy" element={<LeeroyPage />} />
         <Route path="/instances/:instanceId" element={<InstancePage />} />
+        <Route path="/instances/:instanceId/wcl" element={<InstanceReportPage />} />
         <Route path="/s/:code" element={<SharedViewRedirect />} />
         <Route path="/guilds" element={<GuildSearchPage />} />
         <Route path="/armory" element={<ArmorySearchPage />} />
