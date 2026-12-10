@@ -61,11 +61,16 @@ func (c *Common) WithTimeoutAsDeathIf(condition TimeoutAsDeathCondition) *Common
 func (c *Common) Process(m messages.Message) error {
 	// Timeouts should be checked on every timestamp
 	cur, ok := c.Activity.Current()
-	if ok && !c.Lookup().ExplicitEncounterActive() {
+	if ok && (!c.Lookup().ExplicitEncounterActive() || c.isBoss()) {
 		cur.HandleTimeout(m.Date())
 	}
 
 	return ProcessCommonActivity(c, m)
+}
+
+func (c *Common) isBoss() bool {
+	idf := c.Lookup().idf
+	return idf != nil && idf.IdentifyUnit(c.ID()).Boss
 }
 
 func (c *Common) Start(reason string, m messages.Message) {
@@ -119,6 +124,14 @@ func ProcessCommonActivity(c CharacterBase, m messages.Message) error {
 	}
 
 	switch data := m.(type) {
+	case *messages.EncounterBoundary:
+		// START is a weak keep-alive for participating bosses, not a resurrection.
+		// Common.Process has already evaluated the existing inactivity deadline.
+		if data.Active && data.PreserveActivity {
+			if idf := c.Lookup().idf; idf != nil && idf.IdentifyUnit(c.ID()).Boss {
+				c.Bump("encounter start", data)
+			}
+		}
 	case *messages.UnitCombatState:
 		if data.Unit == c.ID() && !data.InCombat {
 			// Bosses can leave combat during scripted transitions. Keep their

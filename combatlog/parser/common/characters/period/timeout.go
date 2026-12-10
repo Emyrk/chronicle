@@ -96,6 +96,13 @@ func (p *InactivityPeriod) CancelResetGracePeriod() {
 	p.Meta.ResetMessage = nil
 }
 
+// TimeoutDue reports whether an existing deadline needs processing. It does not
+// create a timer or alter activity, and retains HandleTimeout's equality rules.
+func (p *InactivityPeriod) TimeoutDue(now time.Time) bool {
+	return p.IsActive() && (now.After(p.Meta.NextTimeout) ||
+		(p.Meta.PendingReset && (!now.Before(p.Meta.ResetDeadline) || now.Equal(p.Meta.NextTimeout))))
+}
+
 // HandleTimeout closes the period if the inactivity deadline has passed. When a
 // timeout occurs, the period is ended due to inactivity and LastActive is left
 // unchanged.

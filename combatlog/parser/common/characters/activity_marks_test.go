@@ -48,7 +48,7 @@ func TestIgnoreActivityMarkPreventsDamageBump(t *testing.T) {
 	require.False(t, bossCharacter.IsActive(), "ignored damage must not extend the activity timeout")
 }
 
-func TestExplicitEncounterSuppressesTimeoutAndEndsActiveCharacters(t *testing.T) {
+func TestExplicitEncounterSuppressesNonBossTimeoutAndEndsActiveCharacters(t *testing.T) {
 	t.Parallel()
 
 	chars := NewCharacters(unitdb.New(database.WoWFlavor{}), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
@@ -76,7 +76,7 @@ func TestExplicitEncounterSuppressesTimeoutAndEndsActiveCharacters(t *testing.T)
 
 	_, err = chars.Process(messages.TimedOut(start.Add(2 * InactivityTimeout)))
 	require.NoError(t, err)
-	require.True(t, bossCharacter.IsActive(), "explicit encounter should suppress inactivity timeout")
+	require.True(t, bossCharacter.IsActive(), "explicit encounter should suppress non-boss inactivity timeout")
 
 	end := start.Add(3 * InactivityTimeout)
 	changed, err := chars.Process(&messages.EncounterBoundary{

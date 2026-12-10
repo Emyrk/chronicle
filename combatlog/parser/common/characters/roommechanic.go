@@ -114,7 +114,7 @@ func (c *RoomMechanic) WithPendingDeathWindow(window time.Duration) *RoomMechani
 
 func (c *RoomMechanic) Process(m messages.Message) error {
 	cur, ok := c.Activity.Current()
-	if ok && !c.Lookup().ExplicitEncounterActive() {
+	if ok && (!c.Lookup().ExplicitEncounterActive() || c.isBoss()) {
 		cur.HandleTimeout(m.Date())
 	}
 
