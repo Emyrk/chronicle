@@ -65,7 +65,7 @@ func (c *algalonCharacter) Process(m messages.Message) error {
 	}
 	// Common can start a new period internally without calling our Start method.
 	if len(c.Periods()) > periodCount {
-		c.ascended = false
+		c.resetAttempt()
 	}
 	c.observePlayerState(m)
 	c.observeIncomingDamage(m)
@@ -100,9 +100,9 @@ func (c *algalonCharacter) Process(m messages.Message) error {
 	if !defeated {
 		return nil
 	}
-	// Algalon removes a similar burst of debuffs when resetting after a wipe.
-	// Apply the additional confirmation only to the aura-cleanup fallback.
-	if signal == characters.ScriptedDefeatAuraCleanup && !c.surrenderConfirmed() {
+	// Debuff cleanup and evades can also occur before surrender, including
+	// during combat. Neither proves defeat without surrender confirmation.
+	if (signal == characters.ScriptedDefeatAuraCleanup || signal == characters.ScriptedDefeatEvade) && !c.surrenderConfirmed() {
 		return nil
 	}
 
@@ -117,13 +117,17 @@ func (c *algalonCharacter) Died(reason string, m messages.Message) {
 
 func (c *algalonCharacter) Start(reason string, m messages.Message) {
 	if !c.IsActive() {
-		clear(c.seenPlayers)
-		clear(c.deadPlayers)
-		c.incomingDamage = 0
-		c.ascended = false
-		c.defeat.Reset()
+		c.resetAttempt()
 	}
 	c.Common.Start(reason, m)
+}
+
+func (c *algalonCharacter) resetAttempt() {
+	clear(c.seenPlayers)
+	clear(c.deadPlayers)
+	c.incomingDamage = 0
+	c.ascended = false
+	c.defeat.Reset()
 }
 
 func (c *algalonCharacter) observePlayerState(m messages.Message) {

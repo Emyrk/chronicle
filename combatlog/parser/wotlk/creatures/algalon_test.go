@@ -172,6 +172,77 @@ func TestAlgalonEvadeMarksDefeat(t *testing.T) {
 	require.Equal(t, period.EndStateSlain, boss.LastEndState())
 }
 
+// Evades during combat must not split one attempt into multiple clean kills.
+func TestAlgalonEvadeRequiresSurrenderHealth(t *testing.T) {
+	t.Parallel()
+
+	for _, damage := range []int32{1, 94, 95} {
+		t.Run(fmt.Sprint(damage), func(t *testing.T) {
+			t.Parallel()
+			all := newAlgalonTestCharacters()
+			player := guid.GUID(1)
+			algalon := creatureGUID(algalonEntry)
+			all.DB().Update(unitinfo.Info{Guid: algalon, MaxHealth: 100})
+			start := time.Date(2026, time.December, 10, 3, 43, 28, 0, time.UTC)
+
+			hit := testDamage(start, player, algalon)
+			hit.Amount = damage
+			_, err := all.Process(hit)
+			require.NoError(t, err)
+			evade := testDamage(start.Add(6*time.Second), player, algalon)
+			evade.Amount = 0
+			evade.HitType = types.HitTypeEvade
+			_, err = all.Process(evade)
+			require.NoError(t, err)
+			_, err = all.Process(messages.TimedOut(evade.Date().Add(characters.ScriptedDefeatEvadeConfirmationWindow)))
+			require.NoError(t, err)
+
+			boss, ok := all.Get(algalon)
+			require.True(t, ok)
+			if damage < 95 {
+				require.True(t, boss.IsActive(), "evade before surrender health is not a kill")
+				require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
+			} else {
+				require.False(t, boss.IsActive())
+				require.Equal(t, period.EndStateSlain, boss.LastEndState())
+			}
+		})
+	}
+}
+
+func TestAlgalonEvadeDoesNotUsePreviousAttemptDamage(t *testing.T) {
+	t.Parallel()
+
+	all := newAlgalonTestCharacters()
+	player := guid.GUID(1)
+	algalon := creatureGUID(algalonEntry)
+	all.DB().Update(unitinfo.Info{Guid: algalon, MaxHealth: 100})
+	start := time.Date(2026, time.December, 10, 3, 40, 0, 0, time.UTC)
+	hit := testDamage(start, player, algalon)
+	hit.Amount = 95
+	_, err := all.Process(hit)
+	require.NoError(t, err)
+	_, err = all.Process(messages.TimedOut(start.Add(2 * time.Minute)))
+	require.NoError(t, err)
+
+	// Direct damage starts the next period inside Common, bypassing Algalon's Start.
+	_, err = all.Process(testDamage(start.Add(3*time.Minute), player, algalon))
+	require.NoError(t, err)
+	evade := testDamage(start.Add(3*time.Minute+6*time.Second), player, algalon)
+	evade.Amount = 0
+	evade.HitType = types.HitTypeEvade
+	_, err = all.Process(evade)
+	require.NoError(t, err)
+	_, err = all.Process(messages.TimedOut(evade.Date().Add(characters.ScriptedDefeatEvadeConfirmationWindow)))
+	require.NoError(t, err)
+
+	boss, ok := all.Get(algalon)
+	require.True(t, ok)
+	require.Len(t, boss.Periods(), 2)
+	require.True(t, boss.IsActive(), "damage from a previous attempt must not confirm surrender")
+	require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
+}
+
 func TestAlgalonAuraCleanupBelowThresholdRemainsActive(t *testing.T) {
 	t.Parallel()
 
