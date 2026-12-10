@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeathRecapEntry } from "./deaths.processor";
-import { healthSeries, lastRowAtOrBefore, layoutTimelineIcons, recapRows, recapTotals } from "./deathRecapTimeline";
+import { clusterTimelineRows, healthSeries, iconSizeForMagnitude, lastRowAtOrBefore, recapRows, recapTotals, rowMagnitude } from "./deathRecapTimeline";
 import { calculateRelativeHealth } from "@/components/ui/RelativeHealthBar/relativeHealth";
 import { relativeHealthMessagesAtCursor } from "../IncomingEvents/incomingEventsTimeline";
 
@@ -117,13 +117,29 @@ describe("timeline helpers", () => {
     expect(lastRowAtOrBefore(rows, -4_000)).toBe(1);
   });
 
-  it("drops overlapping icons into the next lane", () => {
+  it("stacks icons that would overlap into one cluster", () => {
     const rows = recapRows([
       entry(20_000, "damage", 1),
       entry(20_010, "damage", 1),
       entry(25_000, "damage", 1),
     ], DEATH, 10_000);
-    const icons = layoutTimelineIcons(rows, 10_000, 1000, 20, 3);
-    expect(icons.map((icon) => icon.lane)).toEqual([0, 1, 0]);
+    const clusters = clusterTimelineRows(rows, 10_000, 1000, 20);
+    expect(clusters.map((cluster) => cluster.rows.length)).toEqual([2, 1]);
+    expect(clusters[0]).toMatchObject({ startMilli: -10_000, endMilli: -9_990 });
+  });
+
+  it("scales icons by magnitude", () => {
+    expect(iconSizeForMagnitude(0, 1000, 16, 30)).toBe(16);
+    expect(iconSizeForMagnitude(1000, 1000, 16, 30)).toBe(30);
+    expect(iconSizeForMagnitude(250, 1000, 16, 30)).toBe(23);
+  });
+
+  it("measures effective healing and ignores casts", () => {
+    const [heal, cast] = recapRows([
+      entry(21_000, "heal", 500, { overheal: 200 }),
+      entry(22_000, "aura_cast", 0),
+    ], DEATH, 10_000);
+    expect(rowMagnitude(heal)).toBe(300);
+    expect(rowMagnitude(cast)).toBe(0);
   });
 });

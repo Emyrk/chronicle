@@ -4,6 +4,7 @@ import {
   createRelativeHealthState,
 } from "@/components/ui/RelativeHealthBar/relativeHealth";
 import { relativeHealthMessagesForEvents } from "../IncomingEvents/incomingEventsTimeline";
+import { stackWidthPx } from "../RotationTimeline/railClusters";
 import type { DeathRecapEntry } from "./deaths.processor";
 
 export type RecapEventKind = "damage" | "heal" | "absorbed" | "resource_change" | "aura_cast";
@@ -111,33 +112,46 @@ export function lastRowAtOrBefore(rows: RecapRow[], cursorMilli: number): number
   return index;
 }
 
-export interface TimelineIcon {
-  row: RecapRow;
-  /** 0–1 position across the window. */
-  position: number;
-  lane: number;
+/** Health moved by a row: damage taken, effective healing, absorbed or energized. Casts move none. */
+export function rowMagnitude(row: RecapRow): number {
+  if (row.type === "heal") return Math.max(0, row.amount - (row.overheal ?? 0));
+  if (row.type === "aura_cast") return 0;
+  return Math.max(0, row.amount);
 }
 
 /**
- * Places icons left to right, dropping each into the first lane where it does
- * not overlap the previous icon. Icons that fit nowhere stack in the last lane.
+ * Icon size scaled by magnitude against the window's largest event. The square
+ * root keeps small events readable next to big ones.
  */
-export function layoutTimelineIcons(
-  rows: RecapRow[],
-  windowMilli: number,
-  widthPx: number,
-  iconPx: number,
-  lanes: number,
-): TimelineIcon[] {
-  const laneEnds = new Array<number>(lanes).fill(-Infinity);
-  return rows.map((row) => {
-    const position = Math.max(0, Math.min(1, (row.relativeMilli + windowMilli) / windowMilli));
-    const x = position * widthPx;
-    let lane = laneEnds.findIndex((end) => x >= end);
-    if (lane === -1) lane = lanes - 1;
-    laneEnds[lane] = x + iconPx + 2;
-    return { row, position, lane };
-  });
+export function iconSizeForMagnitude(magnitude: number, maxMagnitude: number, minPx: number, maxPx: number): number {
+  if (maxMagnitude <= 0 || magnitude <= 0) return minPx;
+  return Math.round(minPx + (maxPx - minPx) * Math.sqrt(Math.min(1, magnitude / maxMagnitude)));
+}
+
+export interface TimelineCluster {
+  /** Rows in time order. */
+  rows: RecapRow[];
+  startMilli: number;
+  endMilli: number;
+}
+
+/**
+ * Groups rows whose icons would overlap into one stacked cluster, as the
+ * player timeline's rail does. rows must be oldest first.
+ */
+export function clusterTimelineRows(rows: RecapRow[], windowMilli: number, widthPx: number, iconPx: number): TimelineCluster[] {
+  const pxPerMilli = widthPx / Math.max(windowMilli, 1);
+  const clusters: TimelineCluster[] = [];
+  for (const row of rows) {
+    const last = clusters[clusters.length - 1];
+    if (last && (row.relativeMilli - last.startMilli) * pxPerMilli < stackWidthPx(last.rows.length + 1, iconPx)) {
+      last.rows.push(row);
+      last.endMilli = row.relativeMilli;
+      continue;
+    }
+    clusters.push({ rows: [row], startMilli: row.relativeMilli, endMilli: row.relativeMilli });
+  }
+  return clusters;
 }
 
 /**

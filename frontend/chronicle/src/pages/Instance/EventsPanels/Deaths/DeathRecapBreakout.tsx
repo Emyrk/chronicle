@@ -4,7 +4,7 @@
  * share one playhead. In replay (Sync) mode the replay head drives the playhead.
  */
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Filter, GripHorizontal, HeartPulse, Pause, Play, RotateCcw, Shield, Swords, X } from "lucide-react";
 import {
   DropdownMenu,
@@ -35,18 +35,27 @@ import {
   getSchoolColor,
   healthSeries,
   lastRowAtOrBefore,
-  layoutTimelineIcons,
+  clusterTimelineRows,
+  iconSizeForMagnitude,
+  rowMagnitude,
   recapRows,
   recapTotals,
   type RecapEventKind,
   type RecapRow,
+  type TimelineCluster,
 } from "./deathRecapTimeline";
+import { MAX_STACKED_ICONS } from "../RotationTimeline/railClusters";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
+import { useSpell } from "@/api/queries";
+import { getSpellIconUrl } from "@/api/wowdb";
+import { useDatasetId, useIconBaseUrl } from "@/hooks/useDatasetId";
 import { orderRecapRows, useRecapSortOrder } from "./recapSortOrder";
 
 const WINDOWS = [10, 20, 30, 60];
 const SPEEDS = [0.5, 1, 2, 4];
-const ICON_PX = 26;
-const ICON_LANES = 5;
+/** Timeline icons scale between these sizes by how much health the event moved. */
+const ICON_MIN_PX = 16;
+const ICON_MAX_PX = 30;
 
 const KIND_STYLES: Record<RecapEventKind, { row: string; text: string; border: string; label: string }> = {
   damage: { row: "bg-red-500/[0.06]", text: "text-red-300", border: "border-red-500/80", label: "Damage" },
@@ -414,54 +423,132 @@ function SpellTimeline({ rows, windowMilli, cursor, onSeek }: {
 }) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const scrub = useScrub(windowMilli, onSeek);
-  const icons = useMemo(
-    () => layoutTimelineIcons(rows, windowMilli, Math.max(width, 1), ICON_PX, ICON_LANES),
+  const maxMagnitude = useMemo(() => Math.max(0, ...rows.map(rowMagnitude)), [rows]);
+  const clusters = useMemo(
+    () => clusterTimelineRows(rows, windowMilli, Math.max(width, 1), ICON_MAX_PX),
     [rows, windowMilli, width],
   );
-  const lanes = Math.max(1, ...icons.map((icon) => icon.lane + 1));
 
-  // Icons centre on their time; the 22px inset (half an icon plus padding) matches the health chart so playheads line up.
+  // One row, like the player timeline: icons that would overlap stack into a
+  // cluster, sized by how much health they moved. The 22px inset (half an icon
+  // plus padding) matches the health chart so the playheads line up.
   return (
     <div className="py-2">
       <div
         ref={ref}
         className="relative mx-[22px] cursor-crosshair select-none"
-        style={{ height: lanes * (ICON_PX + 4) }}
+        style={{ height: ICON_MAX_PX + 4 }}
         {...scrub}
         data-recap-spell-timeline
       >
-        {icons.map(({ row, position, lane }) => {
-          const ability = rowAbility(row);
-          const past = cursor === null || row.relativeMilli <= cursor;
+        {clusters.map((cluster) => {
+          const stacked = [...cluster.rows]
+            .sort((a, b) => rowMagnitude(b) - rowMagnitude(a) || a.relativeMilli - b.relativeMilli)
+            .slice(0, MAX_STACKED_ICONS);
+          const hidden = cluster.rows.length - stacked.length;
+          const step = Math.round(ICON_MAX_PX * 0.5);
           return (
-            <div
-              key={row.key}
-              className={cn(
-                "absolute overflow-hidden rounded border-2 bg-black transition-opacity",
-                KIND_STYLES[row.type].border,
-                !past && "opacity-30",
-              )}
-              style={{
-                left: `${position * 100}%`,
-                marginLeft: -ICON_PX / 2,
-                top: lane * (ICON_PX + 4),
-                width: ICON_PX,
-                height: ICON_PX,
-              }}
-              title={`${formatSeconds(row.relativeMilli)} · ${ability.name} · ${row.casterName}`}
-              onPointerDown={(event) => event.stopPropagation()}
-              onClick={() => onSeek(row.relativeMilli)}
-            >
-              {/* The letter shows until the icon loads, or for spells without an ID. */}
-              <span className={cn("absolute inset-0 flex items-center justify-center text-2xs font-semibold", KIND_STYLES[row.type].text)}>
-                {ability.name.charAt(0)}
-              </span>
-              <SpellIdTooltip spellId={ability.spellId} name="" size={ICON_PX - 4} className="relative block leading-none" />
-            </div>
+            <Tooltip key={cluster.rows[0].key}>
+              <TooltipTrigger asChild>
+                <div
+                  className="absolute flex items-center"
+                  style={{
+                    left: `${((cluster.startMilli + windowMilli) / windowMilli) * 100}%`,
+                    marginLeft: -ICON_MAX_PX / 2,
+                    top: 2,
+                    height: ICON_MAX_PX,
+                  }}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={() => onSeek(cluster.startMilli)}
+                  data-recap-cluster={cluster.rows.length}
+                >
+                  {stacked.map((row, index) => {
+                    const size = iconSizeForMagnitude(rowMagnitude(row), maxMagnitude, ICON_MIN_PX, ICON_MAX_PX);
+                    const past = cursor === null || row.relativeMilli <= cursor;
+                    return (
+                      <RecapSpellIcon
+                        key={row.key}
+                        row={row}
+                        size={size}
+                        className={cn(!past && "opacity-30")}
+                        style={{ marginLeft: index === 0 ? 0 : -step, zIndex: MAX_STACKED_ICONS - index }}
+                      />
+                    );
+                  })}
+                  {hidden > 0 && (
+                    <span className="ml-0.5 rounded bg-black/70 px-1 font-mono text-[9px] text-foreground">+{hidden}</span>
+                  )}
+                </div>
+              </TooltipTrigger>
+              <TooltipContent side="top" hideArrow className="z-[300] w-72 border border-border bg-popover p-2 text-popover-foreground">
+                <ClusterList cluster={cluster} />
+              </TooltipContent>
+            </Tooltip>
           );
         })}
         <Playhead cursor={cursor} windowMilli={windowMilli} />
       </div>
+    </div>
+  );
+}
+
+/** Spell icon with a type-coloured border; a letter stands in until the icon loads. */
+function RecapSpellIcon({ row, size, className, style }: {
+  row: RecapRow;
+  size: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const ability = rowAbility(row);
+  const datasetId = useDatasetId();
+  const iconBaseUrl = useIconBaseUrl();
+  const { data: spell } = useSpell(ability.spellId?.toString() ?? "", datasetId, { enabled: ability.spellId != null });
+  const url = spell ? getSpellIconUrl(spell.spell_icon, iconBaseUrl) : "";
+  return (
+    <span
+      className={cn(
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-black bg-cover bg-center text-[9px] font-semibold transition-opacity",
+        KIND_STYLES[row.type].border,
+        KIND_STYLES[row.type].text,
+        className,
+      )}
+      style={{ ...style, width: size, height: size, backgroundImage: url ? `url(${url})` : undefined }}
+    >
+      {url ? null : ability.name.charAt(0)}
+    </span>
+  );
+}
+
+const CLUSTER_MAX_ROWS = 12;
+
+function ClusterList({ cluster }: { cluster: TimelineCluster }) {
+  const span = cluster.endMilli - cluster.startMilli;
+  return (
+    <div className="flex flex-col gap-1 text-2xs">
+      <div className="font-semibold">
+        {cluster.rows.length === 1 ? "1 event" : `${cluster.rows.length} events within ${(span / 1000).toFixed(2)}s`}
+      </div>
+      {cluster.rows.slice(0, CLUSTER_MAX_ROWS).map((row) => {
+        const magnitude = rowMagnitude(row);
+        const sign = row.type === "damage" ? "-" : row.type === "absorbed" ? "◇" : "+";
+        return (
+          <div key={row.key} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-1.5 border-t border-border pt-1">
+            <span className="font-mono text-muted-foreground">{formatSeconds(row.relativeMilli)}</span>
+            <span className={cn("flex min-w-0 items-center gap-1.5", KIND_STYLES[row.type].text)}>
+              <RecapSpellIcon row={row} size={16} />
+              <span className="truncate">{rowAbility(row).name}</span>
+            </span>
+            <span className={cn("font-mono", KIND_STYLES[row.type].text)}>
+              {row.type === "aura_cast" ? "Cast" : `${sign}${magnitude.toLocaleString()}`}
+            </span>
+          </div>
+        );
+      })}
+      {cluster.rows.length > CLUSTER_MAX_ROWS && (
+        <div className="border-t border-border pt-1 text-muted-foreground">
+          +{cluster.rows.length - CLUSTER_MAX_ROWS} more in the event log
+        </div>
+      )}
     </div>
   );
 }
