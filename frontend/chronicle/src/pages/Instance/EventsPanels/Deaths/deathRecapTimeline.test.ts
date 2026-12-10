@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeathRecapEntry } from "./deaths.processor";
-import { clusterTimelineRows, healthSeries, iconSizeForMagnitude, lastRowAtOrBefore, recapRows, recapTotals, rowMagnitude, zoomRange } from "./deathRecapTimeline";
+import { clusterTimelineRows, healthSeries, iconSizeForMagnitude, lastRowAtOrBefore, recapRows, recapTotals, rowMagnitude, timelineTicks, zoomRange } from "./deathRecapTimeline";
 import { calculateRelativeHealth } from "@/components/ui/RelativeHealthBar/relativeHealth";
 import { relativeHealthMessagesAtCursor } from "../IncomingEvents/incomingEventsTimeline";
 
@@ -134,6 +134,15 @@ describe("timeline helpers", () => {
     expect(zoomRange(-29_000, 5_000, 30_000)).toEqual({ startMilli: -30_000, spanMilli: 5_000 });
     expect(zoomRange(-1_000, 5_000, 30_000)).toEqual({ startMilli: -5_000, spanMilli: 5_000 });
     expect(zoomRange(-3_000, 10_000, 8_000)).toEqual({ startMilli: -8_000, spanMilli: 8_000 });
+  });
+
+  it("ticks every 100ms when there is room, coarser when not", () => {
+    const fine = timelineTicks(-2_000, 1_000, 500);
+    expect(fine).toHaveLength(11);
+    expect(fine.filter((tick) => tick.major).map((tick) => tick.milli)).toEqual([-2_000, -1_000]);
+    // 10s across 400px: 100ms is 4px, so 250ms (10px) is used.
+    const coarse = timelineTicks(-10_000, 10_000, 400);
+    expect(coarse[1].milli - coarse[0].milli).toBe(250);
   });
 
   it("scales icons by magnitude", () => {

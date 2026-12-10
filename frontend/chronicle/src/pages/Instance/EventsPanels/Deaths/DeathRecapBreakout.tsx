@@ -38,6 +38,7 @@ import {
   clusterTimelineRows,
   iconSizeForMagnitude,
   rowMagnitude,
+  timelineTicks,
   zoomRange,
   recapRows,
   recapTotals,
@@ -471,6 +472,7 @@ function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek, onHover }
     () => clusterTimelineRows(zoomedRows, spanMilli, Math.max(width, 1), ICON_MAX_PX),
     [zoomedRows, spanMilli, width],
   );
+  const ticks = useMemo(() => timelineTicks(startMilli, spanMilli, width), [startMilli, spanMilli, width]);
   const overviewScrub = useScrub(-windowMilli, windowMilli, onSeek);
   const percentIn = (milli: number, from: number, span: number) => ((milli - from) / span) * 100;
 
@@ -486,6 +488,18 @@ function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek, onHover }
         onPointerDown={(event) => onSeek(pointerMilli(event, startMilli, spanMilli))}
         data-recap-spell-timeline
       >
+        {/* Ruler: a faint line each second, short ticks between. */}
+        {ticks.map((tick) => (
+          <div
+            key={tick.milli}
+            className={cn(
+              "pointer-events-none absolute bottom-0 w-px -translate-x-1/2",
+              tick.major ? "top-0 bg-white/15" : "h-1.5 bg-white/20",
+            )}
+            style={{ left: `${percentIn(tick.milli, startMilli, spanMilli)}%` }}
+            data-recap-tick={tick.major ? "major" : "minor"}
+          />
+        ))}
         {clusters.map((cluster) => {
           const stacked = [...cluster.rows]
             .sort((a, b) => rowMagnitude(b) - rowMagnitude(a) || a.relativeMilli - b.relativeMilli)
@@ -533,9 +547,16 @@ function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek, onHover }
         })}
         <Playhead cursor={cursor} startMilli={startMilli} spanMilli={spanMilli} />
       </div>
-      <div className="mx-[22px] mt-1 flex justify-between font-mono text-[9px] text-muted-foreground/70">
-        <span>{formatSeconds(startMilli)}</span>
-        <span>{formatSeconds(endMilli)}</span>
+      <div className="relative mx-[22px] mt-0.5 h-3 font-mono text-[9px] text-muted-foreground/70">
+        {ticks.filter((tick) => tick.major).map((tick) => (
+          <span
+            key={tick.milli}
+            className="absolute -translate-x-1/2"
+            style={{ left: `${percentIn(tick.milli, startMilli, spanMilli)}%` }}
+          >
+            {tick.milli / 1000}s
+          </span>
+        ))}
       </div>
 
       {/* Overview: every event in the window as a tick, with the zoomed span boxed. */}

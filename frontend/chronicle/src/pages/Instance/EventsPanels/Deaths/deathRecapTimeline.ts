@@ -143,6 +143,31 @@ export function zoomRange(
   return { startMilli, spanMilli };
 }
 
+export interface TimelineTick {
+  milli: number;
+  /** Whole seconds; labelled. */
+  major: boolean;
+}
+
+/** Minor tick spacings to try, finest first. */
+const MINOR_TICK_STEPS = [100, 250, 500];
+const MIN_TICK_GAP_PX = 6;
+
+/**
+ * Ruler ticks for a span: a major tick every second and the finest minor
+ * spacing that keeps ticks at least MIN_TICK_GAP_PX apart.
+ */
+export function timelineTicks(startMilli: number, spanMilli: number, widthPx: number): TimelineTick[] {
+  if (spanMilli <= 0 || widthPx <= 0) return [];
+  const pxPerMilli = widthPx / spanMilli;
+  const minor = MINOR_TICK_STEPS.find((step) => step * pxPerMilli >= MIN_TICK_GAP_PX) ?? 1000;
+  const ticks: TimelineTick[] = [];
+  for (let milli = Math.ceil(startMilli / minor) * minor; milli <= startMilli + spanMilli; milli += minor) {
+    ticks.push({ milli, major: milli % 1000 === 0 });
+  }
+  return ticks;
+}
+
 export interface TimelineCluster {
   /** Rows in time order. */
   rows: RecapRow[];
