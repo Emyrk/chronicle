@@ -70,6 +70,11 @@ func (c *AdsGoWithBoss) Process(m messages.Message) error {
 	}
 
 	if wasActive && !c.IsActive() {
+		// A late event can discover an earlier timeout. Linked adds must end at
+		// the boss's recorded boundary, not at the event that noticed it.
+		if p, ok := c.CurrentPeriod(); ok && p.End != nil {
+			m = p.End.Timestamp
+		}
 		for _, ad := range c.adds {
 			for _, add := range c.all.ByEntry[ad] {
 				if com, ok := add.(CanDie); ok {

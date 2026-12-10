@@ -1,6 +1,8 @@
 package characters
 
 import (
+	"time"
+
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
@@ -49,6 +51,7 @@ func (c NeverActive) CurrentPeriod() (period.Period, bool) {
 func (c NeverActive) RecentlySlain(m messages.Message) bool {
 	return false
 }
+func (c NeverActive) ActivityTimeoutDue(time.Time) bool { return false }
 func (c NeverActive) IsActive() bool {
 	return false
 }

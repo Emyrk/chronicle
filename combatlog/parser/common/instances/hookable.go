@@ -692,6 +692,58 @@ func (h *Hookable) hasPendingBossMarker() bool {
 	return unknownMarkers > 0
 }
 
+// bossTimeoutDue reads existing boss period deadlines, not a separate encounter
+// timer. Only expired activity needs a preflight pass before the incoming event.
+func (h *Hookable) bossTimeoutDue(now time.Time) bool {
+	if h.explicitEncounter == nil || h.currentFight == nil || !h.currentFight.active() {
+		return false
+	}
+	for id := range h.currentFight.ActiveHostiles {
+		if !h.IdentifyUnit(id).Boss {
+			continue
+		}
+		if char, ok := h.Characters.Get(id); ok {
+			if char.ActivityTimeoutDue(now) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// expiredBossEncounterEnd reuses character-specific deadlines. A living boss or
+// an unobserved joining boss still owns the explicit window. Timeout-as-death
+// and reset-grace outcomes retain their existing character semantics.
+func (h *Hookable) expiredBossEncounterEnd() messages.Message {
+	if h.explicitEncounter == nil || h.currentFight == nil || !h.currentFight.active() || h.activeBossExcept(0) || h.hasPendingBossMarker() {
+		return nil
+	}
+	var end messages.Message
+	for id := range h.currentFight.ActiveHostiles {
+		if !h.IdentifyUnit(id).Boss {
+			continue
+		}
+		char, ok := h.Characters.Get(id)
+		if !ok {
+			continue
+		}
+		p, ok := char.CurrentPeriod()
+		if !ok || p.End == nil {
+			continue
+		}
+		_, candidateTimeout := p.End.Timestamp.(*messages.Timeout)
+		_, selectedTimeout := end.(*messages.Timeout)
+		if end == nil || p.End.Timestamp.Date().After(end.Date()) ||
+			(p.End.Timestamp.Date().Equal(end.Date()) && selectedTimeout && !candidateTimeout) {
+			end = p.End.Timestamp
+		}
+	}
+	if _, timedOut := end.(*messages.Timeout); !timedOut {
+		return nil
+	}
+	return end
+}
+
 func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 	slain, ok := m.(*messages.Slain)
 	if !ok || !h.bossDeathEndsExplicitFight || h.currentFight == nil || !h.currentFight.active() || h.explicitEncounter == nil {
@@ -778,6 +830,13 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 			return nil
 		}
 	}
+	// Resolve existing character deadlines before a START can bump activity or
+	// an END can claim an already expired fight. This uses no separate timer.
+	if _, tick := m.(*messages.Timeout); !tick && h.bossTimeoutDue(m.Date()) {
+		if err := h.process(messages.TimedOut(m.Date())); err != nil {
+			return err
+		}
+	}
 	if err := h.flushDeferredEncounterEndBefore(m); err != nil {
 		return err
 	}
@@ -820,14 +879,11 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 	switch msg := m.(type) {
 	case *messages.EncounterBoundary:
 		if msg.Active {
-			_, repeatedEncounter := h.explicitEncounters[msg.EncounterID]
 			if h.currentFight != nil && h.currentFight.active() {
 				lead := msg.Date().Sub(h.currentFight.Start.Timestamp.Date())
-				// Delayed markers adopt the opening activity, and different boss
-				// markers can join ongoing combat. A repeated encounter ID starts
-				// a new attempt: its previous END may be missing, leaving activity
-				// alive indefinitely because explicit encounters suppress timeouts.
-				msg.PreserveActivity = !repeatedEncounter && ((lead >= 0 && lead <= 5*time.Second) || h.activeBossExcept(0))
+				// Delayed markers adopt opening activity. START also keeps existing
+				// boss combat alive, including duplicate and joining markers.
+				msg.PreserveActivity = (lead >= 0 && lead <= 5*time.Second) || h.activeBossExcept(0)
 			}
 			if !msg.PreserveActivity {
 				// Retire superseded markers so a late END cannot close the new fight.
@@ -885,6 +941,26 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		// An explicit end must re-evaluate fight state even if every hostile was
 		// already inactive before the boundary arrived.
 		actChange = true
+	}
+
+	if end := h.expiredBossEncounterEnd(); end != nil {
+		for id := range h.explicitEncounters {
+			if h.ignoredEncounterEnds == nil {
+				h.ignoredEncounterEnds = make(map[int32]struct{})
+			}
+			h.ignoredEncounterEnds[id] = struct{}{}
+		}
+		clear(h.explicitEncounters)
+		h.explicitEncounter = nil
+		h.deferredEncounterEnd = nil
+		// End surviving adds at the boss deadline, not the late trigger timestamp.
+		changed, err := h.Characters.Process(&messages.EncounterBoundary{
+			MessageBase: messages.Base(end.Date(), messages.WithSynthetic()),
+		})
+		if err != nil {
+			return fmt.Errorf("end characters on boss timeout: %w", err)
+		}
+		actChange = actChange || changed
 	}
 
 	if h.bossDeathEndsCurrentFight(m) {
