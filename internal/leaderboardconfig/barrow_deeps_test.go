@@ -16,7 +16,7 @@ import (
 )
 
 var barrowDeeps = map[string]struct {
-	final           string
+	evidenceBoss    string
 	bosses, members int
 	weight          float64
 }{
@@ -77,7 +77,7 @@ func TestBarrowDeepsConfiguration(t *testing.T) {
 				require.True(t, known[boss.EncounterName], boss.EncounterName)
 				require.True(t, boss.HasPoints)
 				points := 1.0
-				if boss.EncounterName == want.final {
+				if boss.EncounterName == "Well of Sorrow" || boss.EncounterName == "Del'lynar Songwood" || boss.EncounterName == "Sonya Darkhallow" {
 					points = 2
 				}
 				require.Equal(t, points, boss.Points, boss.EncounterName)
@@ -132,7 +132,7 @@ func TestBarrowDeepsCareerConfiguration(t *testing.T) {
 	for name, want := range barrowDeeps {
 		db.ReplaceLeaderboardPlayerRenownFact(ctx, []database.ReplaceLeaderboardPlayerRenownFactParams{{
 			TenantID: tenant, RealmID: uuid.New(), InstanceName: name,
-			EncounterName: want.final, RunID: uuid.New(), SourceInstanceID: uuid.New(),
+			EncounterName: want.evidenceBoss, RunID: uuid.New(), SourceInstanceID: uuid.New(),
 			SourceEncounterID: uuid.New(), PlayerGuid: "barrow-player",
 		}}).Exec(func(_ int, err error) { require.NoError(t, err) })
 	}

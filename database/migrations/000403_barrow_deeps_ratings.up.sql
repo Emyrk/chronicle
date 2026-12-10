@@ -65,8 +65,8 @@ INSERT INTO leaderboard_boss_renown (layer_key, instance_name, encounter_name, p
     ('wow-forever', 'The Barrow Deeps', 'Amethrax', 1),
     ('wow-forever', 'The Barrow Deeps', 'Ravus and Darlissa', 1),
     ('wow-forever', 'The Barrow Deeps', 'Elder Tangleclaw', 1),
-    ('wow-forever', 'The Barrow Deeps', 'Well of Sorrow', 1),
-    ('wow-forever', 'The Barrow Deeps', 'Del''lynar Songwood', 1),
+    ('wow-forever', 'The Barrow Deeps', 'Well of Sorrow', 2),
+    ('wow-forever', 'The Barrow Deeps', 'Del''lynar Songwood', 2),
     ('wow-forever', 'The Barrow Deeps', 'Sonya Darkhallow', 2);
 
 INSERT INTO leaderboard_career_variants (instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight) VALUES

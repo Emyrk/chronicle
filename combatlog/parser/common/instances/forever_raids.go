@@ -1,6 +1,7 @@
 package instances
 
 import (
+	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/database"
@@ -19,6 +20,14 @@ var (
 		InstanceTypes: []string{"raid", "243"},
 		MapIDs:        []uint32{3052},
 		Hostiles:      FromMapFunc(BarrowDeepsHostiles),
+		FlavoredRankings: func(flavor database.WoWFlavor) *rankings.Rankings {
+			if !flavor.Has(database.FlavorWoWForever) {
+				return nil
+			}
+			return &rankings.Rankings{
+				Speedrun: &rankings.SpeedrunRules{Requirements: BarrowDeepsSpeedrunRequirements()},
+			}
+		},
 		BossCount: func(database.WoWFlavor) *int {
 			count := 8
 			return &count

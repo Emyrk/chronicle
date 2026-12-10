@@ -1,13 +1,18 @@
 package instances
 
 import (
+	"github.com/google/uuid"
+	"log/slog"
 	"testing"
+	"time"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/unitinfo"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/stretchr/testify/require"
 )
@@ -57,7 +62,9 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 		}},
 	} {
 		require.Nil(t, raid.factory.ProgressionBosses)
-		require.Nil(t, raid.factory.FlavoredRankings)
+		if raid.factory == HyjalSummitFactory {
+			require.Nil(t, raid.factory.FlavoredRankings)
+		}
 		for _, flavor := range []database.WoWFlavor{{database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}, {database.FlavorVanilla}, {database.FlavorTurtle}, {database.FlavorWrath}} {
 			idf := raid.factory.Hostiles(flavor)
 			units := unitdb.New(flavor)
@@ -118,5 +125,74 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestBarrowDeepsRankings(t *testing.T) {
+	t.Parallel()
+	for _, flavor := range []database.WoWFlavor{{database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}, {database.FlavorVanilla}, {database.FlavorTurtle}, {database.FlavorWrath}} {
+		instance := BarrowDeepsFactory.NewHookable(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{}, flavor)
+		if flavor.Has(database.FlavorWoWForever) {
+			require.NotNil(t, instance.rankingRules)
+			require.NotNil(t, instance.dpsTracker)
+			require.NotNil(t, instance.rankingRules.Speedrun)
+			require.NotNil(t, instance.speedrunTracker)
+		} else {
+			require.Nil(t, instance.rankingRules)
+			require.Nil(t, instance.dpsTracker)
+			require.Nil(t, instance.speedrunTracker)
+		}
+	}
+}
+
+func TestBarrowDeepsSpeedrunRequirements(t *testing.T) {
+	t.Parallel()
+	rules := BarrowDeepsFactory.FlavoredRankings(database.WoWFlavor{database.FlavorWoWForever})
+	require.NotNil(t, rules.Speedrun)
+	// Separate requirements ensure two Ravus kills cannot substitute for Darlissa.
+	want := map[uint32]string{259867: "Chillhowl", 259902: "Khalith the Dreadspinner", 259907: "Amethrax", 259905: "Ravus", 259906: "Darlissa", 259904: "Elder Tangleclaw", 259866: "Well of Sorrow", 259911: "Del'lynar Songwood", 259912: "Sonya Darkhallow"}
+	require.Len(t, rules.Speedrun.Requirements, len(want))
+	for _, requirement := range rules.Speedrun.Requirements {
+		require.Len(t, requirement.EntryIDs, 1)
+		entry := requirement.EntryIDs[0]
+		require.Equal(t, want[entry], requirement.Name)
+		require.Equal(t, 1, requirement.Count)
+		require.Equal(t, rankings.SpeedrunCategoryBosses, requirement.Category)
+		delete(want, entry)
+	}
+	require.Empty(t, want)
+}
+
+func TestBarrowDeepsSpeedrunRequiresEveryBoss(t *testing.T) {
+	t.Parallel()
+	rules := BarrowDeepsFactory.FlavoredRankings(database.WoWFlavor{database.FlavorWoWForever})
+	require.NotNil(t, rules.Speedrun)
+	for _, missing := range rules.Speedrun.Requirements {
+		t.Run(missing.Name, func(t *testing.T) {
+			t.Parallel()
+			tracker := rankings.NewSpeedrunTracker(*rules.Speedrun, nil, nil)
+			start := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+			fight := uuid.New()
+			tracker.FightStarted(fight, messages.TimedOut(start))
+			kill := func(entry uint32, spawn uint32, at time.Time) {
+				tracker.ActivityChange(messages.TimedOut(at), &slainReentryCharacter{
+					id: guid.GUID(0xF130000000000000 | uint64(entry)<<24 | uint64(spawn)),
+				})
+			}
+			for _, requirement := range rules.Speedrun.Requirements {
+				if requirement.Name != missing.Name {
+					kill(requirement.EntryIDs[0], 1, start.Add(time.Minute))
+					// Repeated kills of other bosses cannot satisfy the missing actor.
+					kill(requirement.EntryIDs[0], 2, start.Add(time.Minute))
+				}
+			}
+			tracker.FightEnded(fight, messages.TimedOut(start.Add(time.Minute)))
+			require.False(t, tracker.Result().Qualified)
+			tracker.FightStarted(fight, messages.TimedOut(start.Add(2*time.Minute)))
+			kill(missing.EntryIDs[0], 1, start.Add(3*time.Minute))
+			tracker.FightEnded(fight, messages.TimedOut(start.Add(3*time.Minute)))
+			require.True(t, tracker.Result().Qualified)
+			require.Equal(t, 3*time.Minute, tracker.Result().Duration)
+		})
 	}
 }

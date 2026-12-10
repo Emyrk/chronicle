@@ -30,7 +30,10 @@ The parser registers the two new zones only for the Forever flavor, including
 `Barrow Deeps` as a name alias for the client's `The Barrow Deeps`. Most boss
 identities remain **provisional database/criteria matches**. Well of Sorrow and
 Chillhowl are now log-confirmed in The Barrow Deeps, with failed attempts only.
-There are **no progression or speedrun rules**. The supported-instance comments expose the incomplete actor
+The Barrow Deeps enables boss performance rankings and a boss-only full-clear
+speedrun: kill every boss, including both Ravus and Darlissa, with no trash quota
+or required kill order. Its lockout resets once per week (user-confirmed).
+Progression order remains unverified, and Hyjal has no speedrun rules. The supported-instance comments expose the incomplete actor
 coverage and unverified kill/wipe detection. Creature and vehicle templates are
 scoped to the relevant raid and Forever flavor, never pets or gameobjects.
 
@@ -39,6 +42,22 @@ Warder 12129 and Whelp 11262. The map and DungeonEncounter row (1084, Onyxia)
 are present in this Forever build. Creature entries remain the Classic baseline,
 not confirmed from a Forever raid log. Three phases are one encounter, not three
 bosses.
+
+## Barrow Deeps rankings rollout
+
+The approved calibration uses career weight 1, matching Turtle's Lower Tower of
+Karazhan. Well of Sorrow, Del'lynar Songwood, and Sonya Darkhallow each award two
+Renown; the other five encounters award one each, totaling eleven per full clear.
+Ravus and Darlissa award once as a shared encounter. These awards do not imply a
+verified progression order.
+
+Migration `000403` adds configuration only, scoped to `vanilla` plus
+`wow-forever`. The current modern parser preserves difficulty 243 as instance
+type, without a difficulty name or player count, so the career cohort is `''/0`,
+not an invented `Normal/10`. It does not backfill historical results. After
+deployment, reparse existing reports and let the ratings pipeline process the
+new evidence. No production reparse or ratings rebuild has been performed as
+part of this change.
 
 ## Published encounter rosters
 

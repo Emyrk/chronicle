@@ -35,10 +35,15 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 			require.NotEmpty(t, entry.Comment)
 			require.NotNil(t, entry.BossCount)
 			require.Equal(t, tc.bosses, *entry.BossCount)
-			// Provisional identities do not establish progression or speedrun rules.
+			// Provisional identities do not establish progression order.
 			require.Len(t, entry.HostileEntries, tc.entries)
 			require.Empty(t, entry.ProgressionBosses)
-			require.Nil(t, entry.SpeedrunRules)
+			if tc.name == "The Barrow Deeps" {
+				require.NotNil(t, entry.SpeedrunRules)
+				require.Len(t, entry.SpeedrunRules.Requirements, 9)
+			} else {
+				require.Nil(t, entry.SpeedrunRules)
+			}
 			require.Nil(t, vanilla.EntryByName(tc.name))
 
 			for _, z := range []zone.Zone{

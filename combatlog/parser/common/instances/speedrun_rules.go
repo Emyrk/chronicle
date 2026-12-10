@@ -477,3 +477,20 @@ func UpperTowerOfKarazhanSpeedrunRequirements() []rankings.SpeedrunRequirement {
 		{Name: "Kruul", EntryIDs: []uint32{59991}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
 	}
 }
+
+// BarrowDeepsSpeedrunRequirements requires all bosses, with no trash quota.
+// Keep Ravus and Darlissa separate so each actor must die, not just any two
+// spawns from their shared encounter. This list does not impose a kill order.
+func BarrowDeepsSpeedrunRequirements() []rankings.SpeedrunRequirement {
+	return []rankings.SpeedrunRequirement{
+		{Name: "Chillhowl", EntryIDs: []uint32{259867}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Khalith the Dreadspinner", EntryIDs: []uint32{259902}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Amethrax", EntryIDs: []uint32{259907}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Ravus", EntryIDs: []uint32{259905}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Darlissa", EntryIDs: []uint32{259906}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Elder Tangleclaw", EntryIDs: []uint32{259904}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Well of Sorrow", EntryIDs: []uint32{259866}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Del'lynar Songwood", EntryIDs: []uint32{259911}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Sonya Darkhallow", EntryIDs: []uint32{259912}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+	}
+}

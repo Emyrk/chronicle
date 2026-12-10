@@ -12,8 +12,8 @@ DELETE FROM leaderboard_boss_renown WHERE (layer_key, instance_name, encounter_n
     ('wow-forever', 'The Barrow Deeps', 'Amethrax', 1),
     ('wow-forever', 'The Barrow Deeps', 'Ravus and Darlissa', 1),
     ('wow-forever', 'The Barrow Deeps', 'Elder Tangleclaw', 1),
-    ('wow-forever', 'The Barrow Deeps', 'Well of Sorrow', 1),
-    ('wow-forever', 'The Barrow Deeps', 'Del''lynar Songwood', 1),
+    ('wow-forever', 'The Barrow Deeps', 'Well of Sorrow', 2),
+    ('wow-forever', 'The Barrow Deeps', 'Del''lynar Songwood', 2),
     ('wow-forever', 'The Barrow Deeps', 'Sonya Darkhallow', 2));
 
 DELETE FROM leaderboard_member_overrides WHERE (layer_key, instance_name, set_key, encounter_name, enabled, position) IN (VALUES
