@@ -23,7 +23,11 @@ describe("clampBreakoutPosition", () => {
   it("keeps the drag header on screen", () => {
     expect(clampBreakoutPosition({ x: 100, y: -300 }, 1000, 1400, 800)).toEqual({ x: 100, y: 0 });
     expect(clampBreakoutPosition({ x: 100, y: 900 }, 1000, 1400, 800)).toEqual({ x: 100, y: 764 });
-    expect(clampBreakoutPosition({ x: -2000, y: 50 }, 1000, 1400, 800)).toEqual({ x: -880, y: 50 });
-    expect(clampBreakoutPosition({ x: 2000, y: 50 }, 1000, 1400, 800)).toEqual({ x: 1280, y: 50 });
+    expect(clampBreakoutPosition({ x: -2000, y: 50 }, 1000, 1400, 800)).toEqual({ x: 0, y: 50 });
+    expect(clampBreakoutPosition({ x: 2000, y: 50 }, 1000, 1400, 800)).toEqual({ x: 400, y: 50 });
+  });
+
+  it("pins a window wider than the viewport to the left edge", () => {
+    expect(clampBreakoutPosition({ x: 300, y: 50 }, 1600, 1400, 800)).toEqual({ x: 0, y: 50 });
   });
 });
