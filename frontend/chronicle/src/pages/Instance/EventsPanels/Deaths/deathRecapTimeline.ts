@@ -133,3 +133,29 @@ export function getSchoolColor(school: number): string {
   };
   return colors[school] || "text-muted-foreground";
 }
+
+/**
+ * Window totals per event kind: damage taken, effective healing, energize and
+ * absorbs. Absorbs count each absorbed hit once, whether it was logged on the
+ * damage event or as its own absorb event.
+ */
+export function recapTotals(rows: RecapRow[]): Partial<Record<RecapEventKind, number>> {
+  const totals: Partial<Record<RecapEventKind, number>> = {};
+  const add = (kind: RecapEventKind, amount: number) => { totals[kind] = (totals[kind] ?? 0) + amount; };
+  const attachedAbsorbs = new Set(
+    rows.filter((row) => row.type === "damage" && row.absorbed).map((row) => `${row.eventIndex}:${row.offsetMilli}`),
+  );
+  for (const row of rows) {
+    if (row.type === "damage") {
+      add("damage", row.amount);
+      if (row.absorbed) add("absorbed", row.absorbed);
+    } else if (row.type === "heal") {
+      add("heal", Math.max(0, row.amount - (row.overheal ?? 0)));
+    } else if (row.type === "resource_change") {
+      add("resource_change", Math.max(0, row.amount));
+    } else if (row.type === "absorbed" && !attachedAbsorbs.has(`${row.eventIndex}:${row.offsetMilli}`)) {
+      add("absorbed", row.amount);
+    }
+  }
+  return totals;
+}

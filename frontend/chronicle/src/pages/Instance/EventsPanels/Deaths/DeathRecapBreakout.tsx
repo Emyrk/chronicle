@@ -37,12 +37,13 @@ import {
   lastRowAtOrBefore,
   layoutTimelineIcons,
   recapRows,
+  recapTotals,
   type RecapEventKind,
   type RecapRow,
 } from "./deathRecapTimeline";
 import { orderRecapRows, useRecapSortOrder } from "./recapSortOrder";
 
-const WINDOWS: IncomingEventsWindow[] = [10, 20, 30, 60, "all"];
+const WINDOWS = [10, 20, 30, 60];
 const SPEEDS = [0.5, 1, 2, 4];
 const ICON_PX = 26;
 const ICON_LANES = 3;
@@ -116,6 +117,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
     for (const row of allRows) counts.set(row.type, (counts.get(row.type) ?? 0) + 1);
     return counts;
   }, [allRows]);
+  const totals = useMemo(() => recapTotals(allRows), [allRows]);
   const spells = useMemo(() => {
     const names = new Map<string, SpellOption>();
     for (const row of rows) {
@@ -220,7 +222,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
                 : "border-border text-muted-foreground hover:text-foreground",
             )}
           >
-            {value === "all" ? "All" : `${value}s`}
+            {value}s
           </button>
         ))}
         <div className="flex-1" />
@@ -291,6 +293,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
           activeKey={activeIndex >= 0 ? rows[activeIndex].key : null}
           cursor={cursor}
           kindCounts={kindCounts}
+          totals={totals}
           hiddenKinds={hiddenKinds}
           onHiddenKindsChange={setHiddenKinds}
           onSeek={replaying ? undefined : seek}
@@ -507,12 +510,14 @@ function SpellFilter({ spells, hidden, onChange }: {
   );
 }
 
-function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds, onHiddenKindsChange, onSeek }: {
+function EventTable({ rows, instance, activeKey, cursor, kindCounts, totals, hiddenKinds, onHiddenKindsChange, onSeek }: {
   rows: RecapRow[];
   instance: Pick<Instance, "players" | "realm">;
   activeKey: string | null;
   cursor: number | null;
   kindCounts: Map<RecapEventKind, number>;
+  /** Window totals; shown even when a kind is filtered out of the table. */
+  totals: Partial<Record<RecapEventKind, number>>;
   hiddenKinds: Set<RecapEventKind>;
   onHiddenKindsChange: (hidden: Set<RecapEventKind>) => void;
   /** Omitted while the replay owns the playhead. */
@@ -533,7 +538,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds
     <div className="flex min-h-0 flex-col rounded border border-border">
       <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-2 py-1.5 text-xs">
         <span className="mr-1 text-muted-foreground">Event log</span>
-        {RECAP_EVENT_KINDS.filter(({ kind }) => kindCounts.has(kind)).map(({ kind, label }) => {
+        {RECAP_EVENT_KINDS.filter(({ kind }) => kindCounts.has(kind) || totals[kind]).map(({ kind, label }) => {
           const hidden = hiddenKinds.has(kind);
           return (
             <button
@@ -553,7 +558,10 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds
                   : cn("border-current/30", KIND_STYLES[kind].text),
               )}
             >
-              {label} {kindCounts.get(kind)}
+              {label} {kindCounts.get(kind) ?? 0}
+              {totals[kind] !== undefined && (
+                <span className="ml-1 font-mono font-semibold">{totals[kind].toLocaleString()}</span>
+              )}
             </button>
           );
         })}

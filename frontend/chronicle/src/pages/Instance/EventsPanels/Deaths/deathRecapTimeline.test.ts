@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeathRecapEntry } from "./deaths.processor";
-import { healthSeries, lastRowAtOrBefore, layoutTimelineIcons, recapRows } from "./deathRecapTimeline";
+import { healthSeries, lastRowAtOrBefore, layoutTimelineIcons, recapRows, recapTotals } from "./deathRecapTimeline";
 
 function entry(offsetMilli: number, type: DeathRecapEntry["type"], amount: number, extra: Partial<DeathRecapEntry> = {}): DeathRecapEntry {
   return {
@@ -67,6 +67,21 @@ describe("healthSeries", () => {
     expect(series.actual).toBe(true);
     expect(series.minimum).toBe(0);
     expect(series.points.at(-1)?.health).toBe(0);
+  });
+});
+
+describe("recapTotals", () => {
+  it("sums damage, effective healing and each absorb once", () => {
+    const totals = recapTotals(recapRows([
+      entry(21_000, "damage", 500, { absorbed: 200 }),
+      // The same absorb logged as its own event is not counted twice.
+      { ...entry(21_000, "absorbed", 200), eventIndex: 21_000 },
+      entry(22_000, "absorbed", 300),
+      entry(23_000, "heal", 400, { overheal: 150 }),
+      entry(24_000, "damage", 100),
+    ], DEATH, 10_000));
+
+    expect(totals).toEqual({ damage: 600, absorbed: 500, heal: 250 });
   });
 });
 
