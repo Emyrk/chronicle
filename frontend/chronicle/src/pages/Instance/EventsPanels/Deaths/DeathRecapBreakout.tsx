@@ -473,7 +473,7 @@ function SpellFilter({ spells, hidden, onChange }: {
           <Filter className="h-3 w-3" /> Spells ({shown}/{spells.length})
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="max-h-80 overflow-y-auto styled-scrollbar">
+      <DropdownMenuContent align="start" className="z-[300] max-h-80 overflow-y-auto styled-scrollbar">
         <DropdownMenuItem onSelect={(event) => { event.preventDefault(); onChange(new Set()); }}>Show all</DropdownMenuItem>
         <DropdownMenuItem onSelect={(event) => { event.preventDefault(); onChange(new Set(spells.map(([name]) => name))); }}>Hide all</DropdownMenuItem>
         <DropdownMenuSeparator />
