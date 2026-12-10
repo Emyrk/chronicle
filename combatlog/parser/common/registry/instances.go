@@ -31,7 +31,7 @@ func RegisterVanillaPlus(r *Registry) {
 }
 
 func RegisterWoWForever(r *Registry) {
-	r.RegisterEntry(FromCommonFactory(instances.BarrowDeepsFactory).WithComment("Provisional boss identities; incomplete actor coverage and unverified kill/wipe detection pending release logs"))
+	r.RegisterEntry(FromCommonFactory(instances.BarrowDeepsFactory).WithComment("Well of Sorrow and Chillhowl log-confirmed with wipes only; remaining bosses provisional and completion unverified"))
 	r.RegisterEntry(FromCommonFactory(instances.HyjalSummitFactory).WithComment("Provisional boss identities; incomplete actor coverage and unverified kill/wipe detection pending release logs"))
 	r.RegisterEntry(FromCommonFactory(instances.DalaranFactory))
 	r.RegisterEntry(FromCommonFactory(instances.RuinsOfLordaeronFactory))

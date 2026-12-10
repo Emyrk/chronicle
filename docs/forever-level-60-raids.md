@@ -27,9 +27,10 @@ wowdata db2 search Map --field MapName_lang --query Barrow \
 ```
 
 The parser registers the two new zones only for the Forever flavor, including
-`Barrow Deeps` as a name alias for the client's `The Barrow Deeps`. Boss identities are **provisional database/criteria matches**, accepted for early
-recognition, not verified against live combat logs. There are **no progression or
-speedrun rules**. The supported-instance comments expose the incomplete actor
+`Barrow Deeps` as a name alias for the client's `The Barrow Deeps`. Most boss
+identities remain **provisional database/criteria matches**. Well of Sorrow and
+Chillhowl are now log-confirmed in The Barrow Deeps, with failed attempts only.
+There are **no progression or speedrun rules**. The supported-instance comments expose the incomplete actor
 coverage and unverified kill/wipe detection. Creature and vehicle templates are
 scoped to the relevant raid and Forever flavor, never pets or gameobjects.
 
@@ -89,20 +90,21 @@ Exact NPC names and creature IDs were checked against Wowhead's Forever tooltip
 endpoint. Encounter associations use the KFC Forever encyclopedia's boss criteria
 for build **1.60.1.70205**, except Darlissa, found through Wowhead search and tooltip.
 Each row links its tooltip and, where available, criteria page. Tooltip map lists
-were empty, so they do not independently establish raid membership. No live raid
-logs were available. These are provisional associations, not confirmed mechanics.
+were empty, so they do not independently establish raid membership. These were
+provisional associations without live raid logs. The Barrow evidence below now
+confirms two identities, but does not establish successful completion mechanics.
 
 ### The Barrow Deeps identities
 
 | Creature ID / tooltip | Exact NPC name | Encounter | Association source |
 | --- | --- | --- | --- |
-| [259867](https://nether.wowhead.com/forever/tooltip/npc/259867) | Chillhowl | Chillhowl | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259867) |
+| [259867](https://nether.wowhead.com/forever/tooltip/npc/259867) | Chillhowl | Chillhowl | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259867); log-confirmed below |
 | [259902](https://nether.wowhead.com/forever/tooltip/npc/259902) | Khalith the Dreadspinner | Khalith the Dreadspinner | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259902) |
 | [259907](https://nether.wowhead.com/forever/tooltip/npc/259907) | Amethrax | Amethrax | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259907) |
 | [259905](https://nether.wowhead.com/forever/tooltip/npc/259905) | Ravus | Ravus and Darlissa | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259905) |
 | [259906](https://nether.wowhead.com/forever/tooltip/npc/259906) | Darlissa | Ravus and Darlissa | Wowhead search + tooltip; provisional pair |
 | [259904](https://nether.wowhead.com/forever/tooltip/npc/259904) | Elder Tangleclaw | Elder Tangleclaw | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259904) |
-| [259866](https://nether.wowhead.com/forever/tooltip/npc/259866) | Well of Sorrow | Well of Sorrow | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259866) |
+| [259866](https://nether.wowhead.com/forever/tooltip/npc/259866) | Well of Sorrow | Well of Sorrow | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259866); log-confirmed below |
 | [259911](https://nether.wowhead.com/forever/tooltip/npc/259911) | Del'lynar Songwood | Del'lynar Songwood | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259911) |
 | [259912](https://nether.wowhead.com/forever/tooltip/npc/259912) | Sonya Darkhallow | Sonya Darkhallow | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259912) |
 
@@ -129,8 +131,68 @@ Ravus and Darlissa retain distinct NPC names but share one encounter name.
 Immediate boss-death termination is disabled for both paired actors and Elder
 Sendariel using the existing opt-out. This is not a completion algorithm and does
 not validate generic kill/wipe results. Counts remain 8 and 13 encounters, not
-counts of registered creature entries. No trash identities or custom mechanics
-are inferred.
+counts of registered creature entries. No custom mechanics are inferred.
+
+## Barrow Deeps log evidence
+
+Source: `combatlog-0a695ba8-2775-404c-a00d-c7396fc7bfd2.txt`, recorded
+December 9, 2026, build 1.60.1, project 18, CLEU version 22 with advanced logging.
+The full player log is not checked in. `ZONE_CHANGE` reports map **3052**, name
+**The Barrow Deeps**, and numeric difficulty **243**. The Barrow factory accepts
+this observed numeric value as well as `raid`; no Hyjal difficulty is inferred.
+
+| Creature entry | Encounter ID | Name | Attempts | Group size | Outcomes |
+| --- | --- | --- | ---: | ---: | --- |
+| 259866 | 3483 | Well of Sorrow | 4 | 10 | All `ENCOUNTER_END` success 0 |
+| 259867 | 3491 | Chillhowl | 5 | 10 | All `ENCOUNTER_END` success 0 |
+
+These two NPC names, entries, and raid membership are log-confirmed. **There are
+no boss kills in this evidence.** All other boss identities remain provisional.
+Small anonymized excerpts in `combatlog/parser/blizzard/modern/testdata/forever_barrow_*_wipes.log`
+retain every failed encounter boundary and sampled boss damage, including the
+raw numeric difficulty and trailing END duration. They test all nine wipes
+through raw parsing, GUID normalization, reordering, and instance finalization.
+They omit player deaths, so a failed boundary must yield a wipe independently
+of inferred player deaths. They are not full combat replay fixtures.
+
+### Log-backed creature identities
+
+All of these entries are scoped to Forever's Barrow Deeps, including vehicles
+in the creature-template namespace. They do not classify pets or gameobjects
+with colliding entry bits. No new global category rules are added.
+
+| Entry | Exact NPC name | Classification | Observed evidence |
+| --- | --- | --- | --- |
+| 260151 | Hoarfrost Revenant | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 260152 | Frost Elemental | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 260154 | Frost Giant | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 260433 | Fungal Abomination | Ordinary, hostile, not a boss | Hostile flags; self aura/cast only, no damage observed |
+| 260451 | Forlorn Sentinel | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 260452 | Phantom Druid | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 260455 | Doomed Naturalist | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 260456 | Spectral Wildkin | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 264891 | Corrupted Tear | Ordinary, hostile, not a boss | Hostile flags and damage; summoned by Well of Sorrow via 1293401 |
+| 265648 | Blistering Carbuncle | Ordinary, hostile, not a boss | Hostile flags; self aura/cast only, no damage observed |
+| 265713 | Fungal Brute | Ordinary, hostile, not a boss | Hostile flags; self aura/cast only, no damage observed |
+| 266590 | Deepscar Yeti | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 266592 | Deepscar Wendigo | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 266595 | Deepscar Seer | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 266598 | Deepscar Brute | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 266749 | Ice Elemental | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 271356 | Stone Giant | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 271381 | Rime Elemental | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 271408 | Fel Pollutant | Ordinary, hostile, not a boss | Hostile flags and damage |
+| 271410 | Cosmetic Pure Tear | Scripted object, unknown affiliation, not battle-capable | Only summoned by Fel Pollutant via 1308413, `(DNT) Summon Cosmetic Tear` |
+| 271414 | Cosmetic Tear | Scripted object, unknown affiliation, not battle-capable | Only summoned by Fel Pollutant via 1308426, `(DNT) Summon Cosmetic Tear` |
+| 266345 | Spider | Critter, unknown affiliation, not battle-capable | Level 1, max health 8 in `SWING_DAMAGE_LANDED`; player overkill and `UNIT_DIED` |
+
+The three fungal entries have hostile flags (`0xa48`) but were not observed
+fighting. Blistering Carbuncle only has Curative Spores aura observations;
+Fungal Brute has Curative Spores aura/cast events; Fungal Abomination has Curative
+Spores casts and Putrescent Aura. Registration records their known identity and
+hostile affiliation, without assigning boss roles, completion rules, or custom
+activity behavior. Summon ownership is preserved, not used to turn cosmetic
+tears into guardians or combatants.
 
 ## Still needed from release logs
 
@@ -141,11 +203,11 @@ supersede the earlier search gap, but do not replace log evidence.
 
 1. Collect raw `ZONE_INFO`/`ZONE_CHANGE`, encounter boundary, and boss combat lines,
    plus the instance's **Copy unknowns** export with sample GUIDs.
-2. Validate these provisional entries against Forever GUIDs and raid membership.
+2. Validate the remaining provisional entries against Forever GUIDs and raid membership.
    Do not substitute encounter IDs, item IDs, display IDs, or map IDs.
 3. Identify Time-Lost Battalion and every Council actor, and establish paired,
    council, phase, kill, wipe, and completion behavior from logs.
-4. Add parser fixtures for kills and wipes before claiming validated detection.
+4. Collect kills and add full combat fixtures before claiming validated completion.
    Establish progression order and ranking/speedrun rules separately with evidence.
 
 Do not infer trash or boss IDs by proximity to another creature's numeric entry.

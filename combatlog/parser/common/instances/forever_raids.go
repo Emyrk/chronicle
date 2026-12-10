@@ -1,19 +1,22 @@
 package instances
 
 import (
+	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/database"
 )
 
 // Map IDs and names come from wowf 1.60.1.71346 Map.db2. Boss identities
-// are provisional Forever database/criteria matches, not release-log validation.
+// are provisional Forever database/criteria matches except the log-confirmed
+// Well of Sorrow and Chillhowl identities. Their observed attempts were all wipes.
 // See docs/forever-level-60-raids.md for sources and unresolved completion rules.
 var (
 	BarrowDeepsFactory = &CommonFactory{
-		Name:          "The Barrow Deeps",
-		Category:      InstanceCategoryRaid,
-		ZoneNames:     []string{"the barrow deeps", "barrow deeps"},
-		InstanceTypes: []string{"raid"},
+		Name:      "The Barrow Deeps",
+		Category:  InstanceCategoryRaid,
+		ZoneNames: []string{"the barrow deeps", "barrow deeps"},
+		// Forever's raw ZONE_CHANGE uses difficulty 243 for this raid.
+		InstanceTypes: []string{"raid", "243"},
 		MapIDs:        []uint32{3052},
 		Hostiles:      FromMapFunc(BarrowDeepsHostiles),
 		BossCount: func(database.WoWFlavor) *int {
@@ -40,7 +43,7 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	if !flavor.Has(database.FlavorWoWForever) {
 		return map[uint32]Identity{}
 	}
-	return map[uint32]Identity{
+	hostile := map[uint32]Identity{
 		259867: {Name: "Chillhowl", EncounterName: "Chillhowl", Affiliation: types.AffiliationHostile, Boss: true},
 		259902: {Name: "Khalith the Dreadspinner", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true},
 		259907: {Name: "Amethrax", EncounterName: "Amethrax", Affiliation: types.AffiliationHostile, Boss: true},
@@ -52,6 +55,37 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		259911: {Name: "Del'lynar Songwood", EncounterName: "Del'lynar Songwood", Affiliation: types.AffiliationHostile, Boss: true},
 		259912: {Name: "Sonya Darkhallow", EncounterName: "Sonya Darkhallow", Affiliation: types.AffiliationHostile, Boss: true},
 	}
+	// Recorded hostile NPCs in combatlog-0a695ba8-2775-404c-a00d-c7396fc7bfd2.txt.
+	// The fungal three have hostile flags and self-aura/cast evidence only;
+	// this assigns affiliation, not special activity or encounter behavior.
+	LoadAdds(hostile, map[uint32]string{
+		260151: "Hoarfrost Revenant",
+		260152: "Frost Elemental",
+		260154: "Frost Giant",
+		260433: "Fungal Abomination",
+		260451: "Forlorn Sentinel",
+		260452: "Phantom Druid",
+		260455: "Doomed Naturalist",
+		260456: "Spectral Wildkin",
+		264891: "Corrupted Tear",
+		265648: "Blistering Carbuncle",
+		265713: "Fungal Brute",
+		266590: "Deepscar Yeti",
+		266592: "Deepscar Wendigo",
+		266595: "Deepscar Seer",
+		266598: "Deepscar Brute",
+		266749: "Ice Elemental",
+		271356: "Stone Giant",
+		271381: "Rime Elemental",
+		271408: "Fel Pollutant",
+	})
+	// Only cosmetic SPELL_SUMMON events were observed for these two creatures.
+	// Do not turn them into combatants or infer guardian behavior from ownership.
+	hostile[271410] = Identity{Name: "Cosmetic Pure Tear", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
+	hostile[271414] = Identity{Name: "Cosmetic Tear", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
+	// Level 1, max health 8, killed by a player; keep this critter scoped to this raid.
+	hostile[266345] = Identity{Name: "Spider", Category: unitdb.CategoryCritter, Affiliation: types.AffiliationUnknown}
+	return hostile
 }
 
 func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
