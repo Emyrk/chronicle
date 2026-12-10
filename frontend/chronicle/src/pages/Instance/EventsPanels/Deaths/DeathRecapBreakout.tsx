@@ -250,7 +250,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
       </div>
 
       <div
-        className="grid min-h-0 grid-cols-1 gap-3 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
+        className="grid min-h-0 grid-cols-1 gap-3 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
         style={{ height: "var(--incoming-events-body-height, 30rem)" }}
       >
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto styled-scrollbar">
@@ -571,7 +571,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds
               <th className="px-2 py-1 text-left font-medium">Ability</th>
               <th className="px-2 py-1 text-left font-medium">Source</th>
               <th className="px-2 py-1 text-right font-medium">Amount</th>
-              <th className="px-2 py-1 text-right font-medium">Overkill / OH</th>
+              <th className="whitespace-nowrap px-2 py-1 text-right font-medium" title="Overkill for damage, overheal for heals">OK / OH</th>
             </tr>
           </thead>
           <tbody ref={bodyRef}>
@@ -598,7 +598,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds
                     {formatSeconds(row.relativeMilli)}
                   </td>
                   <td className={cn("whitespace-nowrap px-2 py-1 text-2xs", style.text)}>{style.label}</td>
-                  <td className="max-w-[200px] truncate px-2 py-1">
+                  <td className="max-w-[180px] truncate px-2 py-1">
                     <SpellIdTooltip
                       spellId={ability.spellId}
                       name={ability.name}
@@ -606,7 +606,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds
                       className={row.type === "damage" ? getSchoolColor(row.school) : style.text}
                     />
                   </td>
-                  <td className="max-w-[140px] truncate px-2 py-1">
+                  <td className="max-w-[120px] truncate px-2 py-1">
                     <CasterName entry={row} instance={instance} />
                   </td>
                   <td className="whitespace-nowrap px-2 py-1 text-right font-mono">

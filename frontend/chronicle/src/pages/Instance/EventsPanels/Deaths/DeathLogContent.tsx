@@ -89,7 +89,7 @@ function getSchoolColor(school: number): string {
 type DeathLogContentProps = PanelRenderProps<DeathsResult>;
 
 /** Recap window size; the floating wrapper keeps it inside the viewport on mobile. */
-const RECAP_WIDTH = 1080;
+const RECAP_WIDTH = 1240;
 const RECAP_BODY_HEIGHT = 460;
 const RECAP_HEIGHT = RECAP_BODY_HEIGHT + 90;
 
@@ -479,7 +479,7 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
         key={key}
         initialPosition={position}
         onClose={() => closeRecap(key)}
-        className="w-[min(1080px,96vw)]"
+        className="w-[min(1240px,96vw)]"
         defaultBodyHeight={RECAP_BODY_HEIGHT}
       >
         <DeathRecapBreakout
