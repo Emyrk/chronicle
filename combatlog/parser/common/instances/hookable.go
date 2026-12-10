@@ -820,11 +820,14 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 	switch msg := m.(type) {
 	case *messages.EncounterBoundary:
 		if msg.Active {
+			_, repeatedEncounter := h.explicitEncounters[msg.EncounterID]
 			if h.currentFight != nil && h.currentFight.active() {
 				lead := msg.Date().Sub(h.currentFight.Start.Timestamp.Date())
-				// Delayed markers adopt the opening activity. A boss joining an
-				// ongoing boss fight never resets the bosses already being fought.
-				msg.PreserveActivity = (lead >= 0 && lead <= 5*time.Second) || h.activeBossExcept(0)
+				// Delayed markers adopt the opening activity, and different boss
+				// markers can join ongoing combat. A repeated encounter ID starts
+				// a new attempt: its previous END may be missing, leaving activity
+				// alive indefinitely because explicit encounters suppress timeouts.
+				msg.PreserveActivity = !repeatedEncounter && ((lead >= 0 && lead <= 5*time.Second) || h.activeBossExcept(0))
 			}
 			if !msg.PreserveActivity {
 				// Retire superseded markers so a late END cannot close the new fight.
