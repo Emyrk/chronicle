@@ -189,6 +189,37 @@ describe("encounter-only mesh registration", () => {
     expect(projected!.topPercent).toBeCloseTo(expected!.topPercent);
   });
 
+  it("selects only the approved Yogg arena only for its exact scope", () => {
+    const input: EncounterMeshContext = {
+      ...context(), datasetId: "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b", floor: 4,
+      nativeBounds: { minX: -315.75, maxX: 594.75, minY: 1612, maxY: 2219 },
+      sourceMesh: { ...calibration.mesh, path: "3d/603-floor-4-c919d984f89cc257-mesh.glb" },
+      activeEncounter: { id: "encounter-uuid", name: "Yogg-Saron", mapId: 603, enemyEntries: [33288] },
+    };
+    const selected = encounterMeshCalibration(input);
+    expect(selected?.id).toBe("chromie-ulduar-yogg-v1");
+    expect(selected?.mesh.path).toBe("3d/603-e6a60c6b139ee12f-yogg-noq.glb");
+    expect(selected?.meshSHA256).toBe("e6a60c6b139ee12f04a5675a5c836f0e0ae3fe90f6e09171408b827813dfd623");
+    expect(selected?.mesh.zMax).toBe(359.99707590148665);
+    expect(selected?.axes).toEqual({ x: 1, y: 1 });
+    expect(input.sourceMesh?.path).toBe("3d/603-floor-4-c919d984f89cc257-mesh.glb");
+    for (const invalid of [
+      { wholeRun: true }, { floor: 3 }, { datasetId: "other" }, { mapId: 530 }, { positionMapId: 603 },
+      { selectedEncounterIds: ["encounter-uuid", "other"] },
+      { nativeBounds: { ...input.nativeBounds!, maxX: 595 } },
+      { sourceMesh: { ...input.sourceMesh!, path: "3d/replaced-floor.glb" } },
+      { activeEncounter: { ...input.activeEncounter!, enemyEntries: [33271] } },
+      { activeEncounter: { ...input.activeEncounter!, name: "Other boss" } },
+    ]) expect(encounterMeshCalibration({ ...input, ...invalid })).toBeUndefined();
+    const bounds = input.nativeBounds!;
+    const world = { timestampMs: 0, mapId: 530, floor: 4, x: 1980.28, y: -25.5868 };
+    const sample = { ...world, x: (bounds.maxX - world.y) / (bounds.maxX - bounds.minX), y: (bounds.maxY - world.x) / (bounds.maxY - bounds.minY) };
+    const projected = uiMapDungeonMeshPoint(sample, bounds, selected!.mesh.bounds, selected!.axes);
+    const expected = renderedDungeonMapPoint(world, selected!.mesh.bounds);
+    expect(projected!.leftPercent).toBeCloseTo(expected!.leftPercent);
+    expect(projected!.topPercent).toBeCloseTo(expected!.topPercent);
+  });
+
   it.each([
     { datasetId: undefined }, { datasetId: "other" }, { mapId: 530 }, { positionMapId: 603 },
     { floor: 2 }, { coordinateSpace: "world" }, { frame: "other" }, { wholeRun: true },

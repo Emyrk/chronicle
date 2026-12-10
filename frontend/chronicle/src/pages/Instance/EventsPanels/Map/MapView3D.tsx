@@ -1,3 +1,4 @@
+import { positionSegmentAt } from "./yoggPositionExclusions";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MAJOR_COOLDOWN_MIN_MS, useCooldownSpells } from "@/api/cooldownSpells";
 import { useSpell } from "@/api/queries";
@@ -356,6 +357,7 @@ export default function MapView3D({
     const scene = sceneRef.current;
     if (!container || !scene || frozen) return;
     const units = markers.flatMap((marker): MapScene3DUnit[] => {
+      if (smoothMs !== null && !positionSegmentAt(marker.positions, marker.positionExclusions ?? [], smoothMs)?.length) return [];
       const sample = smoothMs !== null && !marker.held
         ? replayPositionAt(marker.positions, smoothMs, marker.kind === "player") ?? marker.sample
         : marker.sample;

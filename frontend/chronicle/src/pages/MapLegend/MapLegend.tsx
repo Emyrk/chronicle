@@ -227,7 +227,7 @@ export function MapLegend() {
           Movement trails without recorded heights are also hidden in these calibrated views because their points lack replay timestamps.
           Switch to the native 2D map to see recorded relative positions. Other encounters, manual floor changes,
           whole-run views, and multiple-encounter selections retain the shared map placement.
-        </p>
+         Yogg-Saron’s calibrated map shows only the upper arena: players are hidden across logged Illusion Room visits, between the last measured pre-entry and first measured post-exit positions. Movement and trails never bridge these missing-telemetry gaps.</p>
       </Section>
 
       <Section id="tokens" title="Unit tokens" note="Flat discs that lie on the ground, so the space above them stays free for one live value.">

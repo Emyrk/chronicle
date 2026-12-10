@@ -430,7 +430,8 @@ export interface MapSceneFollowSource {
 /** A unit's recorded samples (artwork points at replay times), in replay order. */
 export interface MapSceneUnitTrack {
   guid: string;
-  samples: readonly { ms: number; point: MapPoint }[];
+  samples: readonly { ms: number; point: MapPoint; breakBefore?: boolean }[];
+  exclusions?: readonly { start: number; end: number }[];
 }
 
 /** What the no-Z floor tracks were built for. */
@@ -2318,8 +2319,9 @@ export class MapScene3D {
       // Projected per unit as the build reaches it, not all up front.
       units: (source.unitTracks?.() ?? []).map((unit) => ({
         guid: unit.guid,
+        exclusions: unit.exclusions,
         get samples() {
-          return unit.samples.map(({ ms, point }) => ({ ms, ...mapPointToScene(point, aspect, GROUND_WIDTH) }));
+          return unit.samples.map(({ ms, point, breakBefore }) => ({ ms, breakBefore, ...mapPointToScene(point, aspect, GROUND_WIDTH) }));
         },
       })),
       scale: mesh.scale,

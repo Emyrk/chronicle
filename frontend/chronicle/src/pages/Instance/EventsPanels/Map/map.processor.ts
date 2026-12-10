@@ -29,6 +29,7 @@ import {
   type UnitResourcesProcessorEvent,
 } from "../processorTypes";
 import { recordBossMechanicAnimationAura } from "./bossMechanicAnimations";
+import type { YoggRealmTransition } from "./yoggPositionExclusions";
 import { latestPositionAt } from "./mapModel";
 import {
   addEffectEvent,
@@ -83,6 +84,8 @@ export interface MapEncounterPositions {
   debuffsByUnit: Map<string, MapDebuff[]>;
   /** Players who dealt damage or effective healing during this encounter. */
   activePlayerGuids: string[];
+  /** Raw Illusion Room transitions; only the pinned Yogg calibration consumes them. */
+  yoggRealmByUnit?: Map<string, YoggRealmTransition[]>;
 }
 
 export interface MapResult {
@@ -269,6 +272,12 @@ export const mapProcessor: PanelProcessor<MapResult, MapProcessorEvent> = {
       recordActivePlayer(encounter.activePlayerGuids, event, context);
     }
     if (event.type === "aura") {
+      if (event.spellId === 63988 && context.players[event.target]) {
+        const transitions = (encounter.yoggRealmByUnit ??= new Map());
+        const events = transitions.get(event.target) ?? [];
+        events.push({ ms: timestampMs, active: event.state !== AuraState.Removed });
+        transitions.set(event.target, events);
+      }
       if (event.spellId) {
         recordBossMechanicAnimationAura(
           encounter.effects.bossMechanicAnimationsByUnit,

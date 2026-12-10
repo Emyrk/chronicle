@@ -1,3 +1,4 @@
+import { positionSegmentAt, yoggPositionExclusions, YOGG_CALIBRATION_ID, type PositionExclusion } from "./yoggPositionExclusions";
 import { cachedEmptyWorld } from "./emptyWorld";
 import { encounterHeightReference } from "./encounterHeightCalibration";
 import { encounterMeshCalibration } from "./encounterMeshCalibration";
@@ -135,6 +136,7 @@ export interface MapSceneMarker {
   sample: MapPositionSample;
   /** Every sample for this unit in the encounter, for interpolation. */
   positions: MapPositionSample[];
+  positionExclusions?: readonly PositionExclusion[];
   /** Whole run: a player held at a stale sample between encounters; the view must not interpolate it toward the next one. */
   held?: boolean;
   point: MapPoint;
@@ -556,10 +558,27 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     ? `zone:${artwork.map.id}:${artwork.assignment.id}`
     : `instance:${artwork?.kind === "instance" ? artwork.instance.mapID : mapId}:${selectedFloorNumber}:${overlayAvailable}:${projectionKind}:${meshCanvas ? meshCalibration?.id ?? "shared" : "native"}`;
 
+  const realmExclusions = new Map<string, PositionExclusion[]>();
+  if (meshCalibration?.id === YOGG_CALIBRATION_ID) {
+    for (const [guid, positions] of encounter.positionsByUnit) {
+      realmExclusions.set(guid, yoggPositionExclusions(positions, encounter.yoggRealmByUnit?.get(guid) ?? []));
+    }
+  }
+  // Includes streamed aura changes even when the position stream has not advanced.
+  const realmKey = JSON.stringify([...realmExclusions]);
   const selectedPlayers = props.context.entitySelection.playerIds;
   const bossGuids = new Set((wholeRun ? props.context.instance.encounters : instanceEncounter ? [instanceEncounter] : [])
     .flatMap((candidate) => candidate.enemies?.filter((enemy) => enemy.boss).map((enemy) => enemy.id) ?? []));
   const markers = visibleUnits.flatMap(({ guid, sample, positions, held }): MapSceneMarker[] => {
+    const positionExclusions = realmExclusions.get(guid);
+    if (positionExclusions?.length) {
+      const segment = positionSegmentAt(positions, positionExclusions, cursorMs);
+      if (!segment?.length) return [];
+      positions = segment;
+      const measured = replayPositionAt(segment, cursorMs, Boolean(props.context.instance.players?.[guid]));
+      if (!measured) return [];
+      sample = measured;
+    }
     if (sample.mapId !== mapId) return [];
     if (sample.floor !== undefined && selectedFloorNumber !== null && sample.floor !== selectedFloorNumber) return [];
     const point = projectSample(sample);
@@ -573,6 +592,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
       guid,
       sample,
       positions,
+      positionExclusions,
       ...(held ? { held } : {}),
       point,
       color: player ? getClassColorVar(player.class) : kind === "pet" ? "#67e8f9" : "#fb7185",
@@ -665,7 +685,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     } : undefined,
   });
   const heightKey = `${props.context.instance.datasetId ?? "no-dataset"}|${heightReference?.id ?? "no-anchor"}`;
-  const followKey = `${heightKey}|${encounter.encounterId}|${encounter.startMs}|${mapId}|${selectedFloorNumber}|${projectionKey}|${wholeRun}|${[...bossGuids].join(",")}`;
+  const followKey = `${heightKey}|${realmKey}|${encounter.encounterId}|${encounter.startMs}|${mapId}|${selectedFloorNumber}|${projectionKey}|${wholeRun}|${[...bossGuids].join(",")}`;
   const followSource = cachedFollowSource(
     encounter,
     followKey,
@@ -682,7 +702,9 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
         unitsAt: (ms) => [...encounter.positionsByUnit.entries()].flatMap(([guid, positions]): MapSceneFollowUnit[] => {
           const player = Boolean(players[guid]);
           if (!player && !bossGuids.has(guid)) return [];
-          const sample = replayPositionAt(positions, ms, player, wholeRun ? RUN_UNIT_STALE_MS : undefined);
+          const segment = positionSegmentAt(positions, realmExclusions.get(guid) ?? [], ms);
+          if (!segment?.length) return [];
+          const sample = replayPositionAt(segment, ms, player, wholeRun ? RUN_UNIT_STALE_MS : undefined);
           if (!sample || (wholeRun && isStaleRunSample(sample, ms))) return [];
           if (sample.mapId !== mapId) return [];
           if (sample.floor !== undefined && selectedFloorNumber !== null && sample.floor !== selectedFloorNumber) return [];
@@ -696,13 +718,21 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
           if (positions.some((sample) => sample.z !== undefined)) return [];
           return [{
             guid,
+            exclusions: realmExclusions.get(guid),
             get samples() {
               const samples: MapSceneUnitTrack["samples"][number][] = [];
+              let previousMs: number | undefined;
+              const exclusions = realmExclusions.get(guid) ?? [];
               for (const sample of positions) {
+                if (exclusions.some(interval => sample.timestampMs > interval.start && sample.timestampMs < interval.end)) continue;
                 if (sample.mapId !== mapId) continue;
                 if (sample.floor !== undefined && selectedFloorNumber !== null && sample.floor !== selectedFloorNumber) continue;
                 const point = projectSample(sample);
-                if (point) samples.push({ ms: sample.timestampMs, point });
+                if (point) {
+                  const breakBefore = previousMs !== undefined && exclusions.some(interval => previousMs! <= interval.start && sample.timestampMs >= interval.end);
+                  samples.push({ ms: sample.timestampMs, point, breakBefore });
+                  previousMs = sample.timestampMs;
+                }
               }
               return samples;
             },

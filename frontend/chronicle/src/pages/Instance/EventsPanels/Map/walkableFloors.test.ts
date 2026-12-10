@@ -260,3 +260,12 @@ describe("floorTrackAt", () => {
     expect(floorTrackAt(track, 500, 0.5, 3, 0.1)).toBeNull();
   });
 });
+
+// Explicit absence is not a traversable path, even when endpoints share a floor.
+it("preserves measured endpoints without sampling or querying across an exclusion", () => {
+  const track = buildFloorTracks({ scale: 1, candidatesAt: () => [10], units: [{ guid: "p", exclusions: [{ start: 0, end: 1000 }], samples: [{ ms: 0, x: 0, z: 0 }, { ms: 1000, x: 2, z: 0, breakBefore: true }] }] }).units.get("p")!;
+  expect([...track.ms]).toEqual([0, 1000]);
+  expect(floorTrackAt(track, 0, 0, 0, 1, true)).toBe(10);
+  expect(floorTrackAt(track, 500, 1, 0, 1, true)).toBeNull();
+  expect(floorTrackAt(track, 1000, 2, 0, 1, true)).toBe(10);
+});

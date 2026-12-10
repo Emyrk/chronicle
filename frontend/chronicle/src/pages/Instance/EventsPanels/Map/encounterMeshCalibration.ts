@@ -26,6 +26,41 @@ export interface EncounterMeshContext extends EncounterHeightContext {
 
 // Reviewed encounter-specific previews and real raid tracks; preserve shared-floor placement.
 const calibrations: readonly EncounterMeshCalibration[] = [
+  {
+    // Source3 whole-triangle Z360 cutaway: arena upward vertices end at340.9214,
+    // overhead upward vertices begin at368.8107. Shared Vezax geometry is unchanged.
+    "id": "chromie-ulduar-yogg-v1",
+    "datasetId": "e6606f7b-7e9e-4bc2-970b-bde8cd500a6b",
+    "mapID": 603,
+    "positionMapID": 530,
+    "floor": 4,
+    "encounterName": "Yogg-Saron",
+    "enemyEntry": 33288,
+    "nativeBounds": {
+      "minX": -315.75,
+      "maxX": 594.75,
+      "minY": 1612,
+      "maxY": 2219
+    },
+    "sourceMeshPath": "3d/603-floor-4-c919d984f89cc257-mesh.glb",
+    "mesh": {
+      "path": "3d/603-e6a60c6b139ee12f-yogg-noq.glb",
+      "bounds": {
+        "minX": 1731.1053466796875,
+        "maxX": 2184.12158203125,
+        "minY": -130.78109741210938,
+        "maxY": 374.1086120605469
+      },
+      "zMin": 307.0513000488281,
+      "zMax": 359.99707590148665,
+      "frame": "wow-yup-mirrored-x"
+    },
+    "meshSHA256": "e6a60c6b139ee12f04a5675a5c836f0e0ae3fe90f6e09171408b827813dfd623",
+    "axes": {
+      "x": 1,
+      "y": 1
+    }
+  },
   // Registered source3 and raw axes; the shared native floor4 remains unchanged.
   {
     "id": "chromie-ulduar-vezax-v1",
