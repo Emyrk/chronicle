@@ -18,13 +18,14 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 	vanilla := RegistryForFlavor(slog.Default(), database.WoWFlavor{database.FlavorVanilla})
 
 	for _, tc := range []struct {
-		name   string
-		alias  string
-		mapID  uint32
-		bosses int
+		name    string
+		alias   string
+		mapID   uint32
+		bosses  int
+		entries int
 	}{
-		{"The Barrow Deeps", "Barrow Deeps", 3052, 8},
-		{"Hyjal Summit", "Hyjal Summit", 2981, 13},
+		{"The Barrow Deeps", "Barrow Deeps", 3052, 8, 9},
+		{"Hyjal Summit", "Hyjal Summit", 2981, 13, 12},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
@@ -34,8 +35,8 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 			require.NotEmpty(t, entry.Comment)
 			require.NotNil(t, entry.BossCount)
 			require.Equal(t, tc.bosses, *entry.BossCount)
-			// No speculative identities, progression order, or speedrun rules.
-			require.Empty(t, entry.HostileEntries)
+			// Provisional identities do not establish progression or speedrun rules.
+			require.Len(t, entry.HostileEntries, tc.entries)
 			require.Empty(t, entry.ProgressionBosses)
 			require.Nil(t, entry.SpeedrunRules)
 			require.Nil(t, vanilla.EntryByName(tc.name))

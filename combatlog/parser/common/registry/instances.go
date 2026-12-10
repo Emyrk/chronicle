@@ -31,8 +31,8 @@ func RegisterVanillaPlus(r *Registry) {
 }
 
 func RegisterWoWForever(r *Registry) {
-	r.RegisterEntry(FromCommonFactory(instances.BarrowDeepsFactory).WithComment("Zone registered; boss creature entries and encounter detection pending release logs"))
-	r.RegisterEntry(FromCommonFactory(instances.HyjalSummitFactory).WithComment("Zone registered; boss creature entries and encounter detection pending release logs"))
+	r.RegisterEntry(FromCommonFactory(instances.BarrowDeepsFactory).WithComment("Provisional boss identities; incomplete actor coverage and unverified kill/wipe detection pending release logs"))
+	r.RegisterEntry(FromCommonFactory(instances.HyjalSummitFactory).WithComment("Provisional boss identities; incomplete actor coverage and unverified kill/wipe detection pending release logs"))
 	r.RegisterEntry(FromCommonFactory(instances.DalaranFactory))
 	r.RegisterEntry(FromCommonFactory(instances.RuinsOfLordaeronFactory))
 	r.RegisterEntry(FromCommonFactory(instances.ExcavationSiteWetlandsFactory))
