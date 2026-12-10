@@ -1,11 +1,11 @@
 /**
- * DeathRecapDialog - the full death recap: a health line chart, a spell-icon
- * timeline and a filterable event table that share one playhead.
+ * DeathRecapBreakout - the full death recap in a floating, draggable window: a
+ * health line chart, a spell-icon timeline and a filterable event table that
+ * share one playhead. In replay (Sync) mode the replay head drives the playhead.
  */
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { Filter, HeartPulse, Pause, Play, RotateCcw, Shield, Swords } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Filter, GripHorizontal, HeartPulse, Pause, Play, RotateCcw, Shield, Swords, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -20,13 +20,16 @@ import { calculateRelativeHealth } from "@/components/ui/RelativeHealthBar/relat
 import { instanceEntityAttributes } from "@/components/ui/PlayerMetricChart/instanceEntity";
 import type { Instance } from "@/pages/Instance/InstancePage";
 import { cn } from "@/lib/utils";
+import { BreakoutIdentity } from "@/components/ui/BreakoutPanel/BreakoutIdentity";
+import { useSyncModeContextOptional } from "../../SyncModeContext";
 import {
   incomingEventsWindowMilli,
   relativeHealthMessagesAtCursor,
+  syncCursorForDeath,
   type IncomingEventsWindow,
 } from "../IncomingEvents/incomingEventsTimeline";
 import type { DeathEvent } from "./deaths.processor";
-import { CasterName, RecapAmount } from "./DeathRecap";
+import { CasterName, RecapAmount, RecapSortToggle } from "./DeathRecap";
 import {
   RECAP_EVENT_KINDS,
   getSchoolColor,
@@ -37,6 +40,7 @@ import {
   type RecapEventKind,
   type RecapRow,
 } from "./deathRecapTimeline";
+import { orderRecapRows, useRecapSortOrder } from "./recapSortOrder";
 
 const WINDOWS: IncomingEventsWindow[] = [10, 20, 30, 60, "all"];
 const SPEEDS = [0.5, 1, 2, 4];
@@ -75,7 +79,7 @@ function useElementWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-interface DeathRecapDialogProps {
+interface DeathRecapBreakoutProps {
   death: DeathEvent;
   instance: Pick<Instance, "players" | "realm">;
   window: IncomingEventsWindow;
@@ -83,7 +87,10 @@ interface DeathRecapDialogProps {
   onClose: () => void;
 }
 
-export function DeathRecapDialog({ death, instance, window, onWindowChange, onClose }: DeathRecapDialogProps) {
+/** Render inside FloatingIncomingEventsBreakout; its body height sizes the content. */
+export function DeathRecapBreakout({ death, instance, window, onWindowChange, onClose }: DeathRecapBreakoutProps) {
+  const sync = useSyncModeContextOptional();
+  const replaying = sync?.enabled === true;
   const windowMilli = useMemo(
     () => incomingEventsWindowMilli(window, death.recap, death.offsetMilli),
     [window, death.recap, death.offsetMilli],
@@ -99,7 +106,7 @@ export function DeathRecapDialog({ death, instance, window, onWindowChange, onCl
 
   const [hiddenKinds, setHiddenKinds] = useState<Set<RecapEventKind>>(() => new Set());
   const [hiddenSpells, setHiddenSpells] = useState<Set<string>>(() => new Set());
-  const [cursor, setCursor] = useState<number | null>(null);
+  const [localCursor, setLocalCursor] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
 
@@ -123,35 +130,41 @@ export function DeathRecapDialog({ death, instance, window, onWindowChange, onCl
   );
 
   // Playback advances the playhead in real time, scaled by speed.
-  const cursorRef = useRef(cursor);
-  useEffect(() => { cursorRef.current = cursor; }, [cursor]);
+  const cursorRef = useRef(localCursor);
+  useEffect(() => { cursorRef.current = localCursor; }, [localCursor]);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || replaying) return;
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
       const next = Math.min(0, (cursorRef.current ?? -windowMilli) + (now - last) * speed);
       last = now;
       cursorRef.current = next;
-      setCursor(next);
+      setLocalCursor(next);
       if (next >= 0) setPlaying(false);
       else frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, speed, windowMilli]);
+  }, [playing, replaying, speed, windowMilli]);
+
+  // While replaying, the replay head owns the playhead and the local controls are off.
+  const cursor = replaying
+    ? (sync?.currentTimestamp ? syncCursorForDeath(sync.currentTimestamp.getTime(), death.dateMilli, windowMilli) : null)
+    : localCursor;
 
   const togglePlay = () => {
-    if (!playing && (cursor === null || cursor >= 0)) setCursor(-windowMilli);
+    if (!playing && (localCursor === null || localCursor >= 0)) setLocalCursor(-windowMilli);
     setPlaying(!playing);
   };
   const reset = () => {
     setPlaying(false);
-    setCursor(null);
+    setLocalCursor(null);
   };
   const seek = (relativeMilli: number) => {
+    if (replaying) return;
     setPlaying(false);
-    setCursor(Math.max(-windowMilli, Math.min(0, relativeMilli)));
+    setLocalCursor(Math.max(-windowMilli, Math.min(0, relativeMilli)));
   };
 
   const activeIndex = cursor === null ? -1 : lastRowAtOrBefore(rows, cursor);
@@ -163,125 +176,124 @@ export function DeathRecapDialog({ death, instance, window, onWindowChange, onCl
 
   const classColor = `var(--color-class-${death.className.toLowerCase()})`;
   const killingBlow = death.attribution;
+  const controlClass = "flex items-center gap-1 rounded border border-border px-2 py-0.5 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
+  const replayTitle = replaying ? "The replay controls the playhead" : undefined;
 
   return (
-    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent
-        className="flex h-[90vh] max-w-[min(1500px,96vw)] flex-col gap-3 p-4 sm:max-w-[min(1500px,96vw)]"
-        data-death-recap-dialog
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="pr-8">
-          <DialogTitle className="text-base">
-            Death recap ·{" "}
-            <span style={{ color: classColor }} {...instanceEntityAttributes(instance, death.playerID)}>
-              {death.playerName}
-            </span>
-          </DialogTitle>
-          <DialogDescription className="text-xs">
-            {window === "all" ? "All retained history" : `${window}s before death`} through death.
-            {killingBlow && (
-              <> Killed by {death.killerName || "Unknown"}'s {killingBlow.sourceName} for{" "}
-                <span className={getSchoolColor(killingBlow.school)}>{killingBlow.amount.toLocaleString()}</span>.</>
-            )}
-            {" "}Click the chart, timeline or a row to move the playhead.
-          </DialogDescription>
+    <div
+      className="flex flex-col overflow-hidden rounded bg-popover text-foreground shadow-lg shadow-black/30"
+      style={{ border: `1px solid color-mix(in oklch, ${classColor} 60%, transparent)` }}
+      data-death-recap-breakout
+    >
+      <div className="flex cursor-grab items-center gap-2 border-b border-border px-2.5 py-1.5" data-drag-handle>
+        <GripHorizontal className="h-3 w-3 shrink-0 text-muted-foreground" />
+        <span className="shrink-0 text-xs text-muted-foreground">Death recap</span>
+        <div className="min-w-0 shrink-0" {...instanceEntityAttributes(instance, death.playerID)}>
+          <BreakoutIdentity color={classColor} name={death.playerName} className={death.className} />
         </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-muted-foreground">Window</span>
-          {WINDOWS.map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => { reset(); onWindowChange(value); }}
-              className={cn(
-                "rounded border px-2 py-0.5 font-mono",
-                window === value
-                  ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
-                  : "border-border text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {value === "all" ? "All" : `${value}s`}
-            </button>
-          ))}
-          <div className="flex-1" />
-          <span className="font-mono text-amber-200/80">
-            {cursor === null ? "no playhead" : `${formatSeconds(cursor)}`}
+        {killingBlow && (
+          <span className="min-w-0 truncate text-2xs text-muted-foreground">
+            killed by {death.killerName || "Unknown"}'s {killingBlow.sourceName} for{" "}
+            <span className={getSchoolColor(killingBlow.school)}>{killingBlow.amount.toLocaleString()}</span>
           </span>
-          <label className="flex items-center gap-1 text-muted-foreground">
-            Speed
-            <select
-              value={speed}
-              onChange={(event) => setSpeed(Number(event.target.value))}
-              className="rounded border border-border bg-background px-1 py-0.5 text-foreground"
-            >
-              {SPEEDS.map((value) => <option key={value} value={value}>{value}×</option>)}
-            </select>
-          </label>
+        )}
+        <div className="flex-1" />
+        <button type="button" className="rounded p-0.5 text-red-400 hover:bg-red-500/15" onClick={onClose} aria-label={`Close ${death.playerName} death recap`}>
+          <X className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 border-b border-white/5 px-3 py-1.5 text-xs">
+        <span className="text-muted-foreground">Window</span>
+        {WINDOWS.map((value) => (
           <button
+            key={value}
             type="button"
-            onClick={togglePlay}
-            className="flex items-center gap-1 rounded border border-border px-2 py-0.5 hover:bg-muted"
+            onClick={() => { reset(); onWindowChange(value); }}
+            className={cn(
+              "rounded border px-2 py-0.5 font-mono",
+              window === value
+                ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
+                : "border-border text-muted-foreground hover:text-foreground",
+            )}
           >
-            {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-            {playing ? "Pause" : "Play"}
+            {value === "all" ? "All" : `${value}s`}
           </button>
-          <button
-            type="button"
-            onClick={reset}
-            className="flex items-center gap-1 rounded border border-border px-2 py-0.5 hover:bg-muted"
+        ))}
+        <div className="flex-1" />
+        <span className="font-mono text-amber-200/80">
+          {cursor === null
+            ? (replaying ? "replay outside window" : "no playhead")
+            : `${formatSeconds(cursor)}${replaying ? " replay" : ""}`}
+        </span>
+        <label className={cn("flex items-center gap-1 text-muted-foreground", replaying && "opacity-40")} title={replayTitle}>
+          Speed
+          <select
+            value={speed}
+            disabled={replaying}
+            onChange={(event) => setSpeed(Number(event.target.value))}
+            className="rounded border border-border bg-background px-1 py-0.5 text-foreground"
           >
-            <RotateCcw className="h-3 w-3" /> Reset
-          </button>
-        </div>
+            {SPEEDS.map((value) => <option key={value} value={value}>{value}×</option>)}
+          </select>
+        </label>
+        <button type="button" onClick={togglePlay} disabled={replaying} title={replayTitle} className={controlClass}>
+          {playing && !replaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+          {playing && !replaying ? "Pause" : "Play"}
+        </button>
+        <button type="button" onClick={reset} disabled={replaying} title={replayTitle} className={controlClass}>
+          <RotateCcw className="h-3 w-3" /> Reset
+        </button>
+      </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto styled-scrollbar">
-            <HealthChart series={series} windowMilli={windowMilli} cursor={cursor} onSeek={seek} />
+      <div
+        className="grid min-h-0 grid-cols-1 gap-3 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
+        style={{ height: "var(--incoming-events-body-height, 30rem)" }}
+      >
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto styled-scrollbar">
+          <HealthChart series={series} windowMilli={windowMilli} cursor={cursor} onSeek={seek} />
 
-            <div className="rounded border border-border">
-              <div className="flex items-center gap-2 border-b border-border px-2 py-1.5 text-xs">
-                <span className="text-muted-foreground">Spell timeline</span>
-                <SpellFilter spells={spells} hidden={hiddenSpells} onChange={setHiddenSpells} />
-                <div className="flex-1" />
-                <span className="text-2xs text-muted-foreground">Hidden spells stay in the event log.</span>
-              </div>
-              <SpellTimeline rows={timelineRows} windowMilli={windowMilli} cursor={cursor} onSeek={seek} />
+          <div className="rounded border border-border">
+            <div className="flex items-center gap-2 border-b border-border px-2 py-1.5 text-xs">
+              <span className="text-muted-foreground">Spell timeline</span>
+              <SpellFilter spells={spells} hidden={hiddenSpells} onChange={setHiddenSpells} />
+              <div className="flex-1" />
+              <span className="text-2xs text-muted-foreground">Hidden spells stay in the event log.</span>
             </div>
-
-            <div className="rounded border border-border px-3 py-2">
-              <div className="mb-1.5 flex items-baseline gap-2">
-                <span className="text-2xs uppercase tracking-widest text-muted-foreground">
-                  {cursor === null ? "At death" : "At playhead"}
-                </span>
-                <span className="text-[9px] text-muted-foreground/60">
-                  {healthState.actualHealth ? "actual HP from unit resources" : "relative change · max HP unknown"}
-                </span>
-              </div>
-              <RelativeHealthBar messages={healthMessages} state={healthState} />
-              <div className="mt-1.5 flex flex-wrap gap-4 font-mono text-2xs">
-                <span className="text-red-300"><Swords className="mr-1 inline h-3 w-3" />{healthState.damage.toLocaleString()} taken</span>
-                <span className="text-green-300"><HeartPulse className="mr-1 inline h-3 w-3" />{healthState.effectiveHealing.toLocaleString()} healed</span>
-                <span className="text-blue-300"><Shield className="mr-1 inline h-3 w-3" />{healthState.prevented.toLocaleString()} prevented</span>
-                {healthState.overhealing > 0 && <span className="text-amber-300/70">+{healthState.overhealing.toLocaleString()} overheal</span>}
-              </div>
-            </div>
+            <SpellTimeline rows={timelineRows} windowMilli={windowMilli} cursor={cursor} onSeek={seek} />
           </div>
 
-          <EventTable
-            rows={rows}
-            instance={instance}
-            activeIndex={activeIndex}
-            cursor={cursor}
-            kindCounts={kindCounts}
-            hiddenKinds={hiddenKinds}
-            onHiddenKindsChange={setHiddenKinds}
-            onSeek={seek}
-          />
+          <div className="rounded border border-border px-3 py-2">
+            <div className="mb-1.5 flex items-baseline gap-2">
+              <span className="text-2xs uppercase tracking-widest text-muted-foreground">
+                {cursor === null ? "At death" : "At playhead"}
+              </span>
+              <span className="text-[9px] text-muted-foreground/60">
+                {healthState.actualHealth ? "actual HP from unit resources" : "relative change · max HP unknown"}
+              </span>
+            </div>
+            <RelativeHealthBar messages={healthMessages} state={healthState} />
+            <div className="mt-1.5 flex flex-wrap gap-4 font-mono text-2xs">
+              <span className="text-red-300"><Swords className="mr-1 inline h-3 w-3" />{healthState.damage.toLocaleString()} taken</span>
+              <span className="text-green-300"><HeartPulse className="mr-1 inline h-3 w-3" />{healthState.effectiveHealing.toLocaleString()} healed</span>
+              <span className="text-blue-300"><Shield className="mr-1 inline h-3 w-3" />{healthState.prevented.toLocaleString()} prevented</span>
+              {healthState.overhealing > 0 && <span className="text-amber-300/70">+{healthState.overhealing.toLocaleString()} overheal</span>}
+            </div>
+          </div>
         </div>
-      </DialogContent>
-    </Dialog>
+
+        <EventTable
+          rows={rows}
+          instance={instance}
+          activeKey={activeIndex >= 0 ? rows[activeIndex].key : null}
+          cursor={cursor}
+          kindCounts={kindCounts}
+          hiddenKinds={hiddenKinds}
+          onHiddenKindsChange={setHiddenKinds}
+          onSeek={replaying ? undefined : seek}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -486,24 +498,27 @@ function SpellFilter({ spells, hidden, onChange }: {
   );
 }
 
-function EventTable({ rows, instance, activeIndex, cursor, kindCounts, hiddenKinds, onHiddenKindsChange, onSeek }: {
+function EventTable({ rows, instance, activeKey, cursor, kindCounts, hiddenKinds, onHiddenKindsChange, onSeek }: {
   rows: RecapRow[];
   instance: Pick<Instance, "players" | "realm">;
-  activeIndex: number;
+  activeKey: string | null;
   cursor: number | null;
   kindCounts: Map<RecapEventKind, number>;
   hiddenKinds: Set<RecapEventKind>;
   onHiddenKindsChange: (hidden: Set<RecapEventKind>) => void;
-  onSeek: (relativeMilli: number) => void;
+  /** Omitted while the replay owns the playhead. */
+  onSeek?: (relativeMilli: number) => void;
 }) {
   const bodyRef = useRef<HTMLTableSectionElement>(null);
+  const [order, setOrder] = useRecapSortOrder();
+  const displayRows = useMemo(() => orderRecapRows(rows, order), [rows, order]);
 
   // Keep the playhead row in view during playback and scrubbing.
   useEffect(() => {
-    if (activeIndex < 0) return;
-    const row = bodyRef.current?.children[activeIndex] as HTMLElement | undefined;
+    if (activeKey === null) return;
+    const row = bodyRef.current?.querySelector(`[data-recap-key="${CSS.escape(activeKey)}"]`);
     row?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex]);
+  }, [activeKey, order]);
 
   return (
     <div className="flex min-h-0 flex-col rounded border border-border">
@@ -540,7 +555,9 @@ function EventTable({ rows, instance, activeIndex, cursor, kindCounts, hiddenKin
         <table className="w-full text-xs">
           <thead className="sticky top-0 z-10 bg-card text-2xs text-muted-foreground shadow-[0_1px_0_0] shadow-border">
             <tr>
-              <th className="px-2 py-1 text-right font-medium">Time</th>
+              <th className="px-2 py-1 text-right font-medium">
+                <RecapSortToggle order={order} onChange={setOrder} />
+              </th>
               <th className="px-2 py-1 text-left font-medium">Type</th>
               <th className="px-2 py-1 text-left font-medium">Ability</th>
               <th className="px-2 py-1 text-left font-medium">Source</th>
@@ -549,7 +566,7 @@ function EventTable({ rows, instance, activeIndex, cursor, kindCounts, hiddenKin
             </tr>
           </thead>
           <tbody ref={bodyRef}>
-            {rows.map((row, index) => {
+            {displayRows.map((row) => {
               const ability = rowAbility(row);
               const style = KIND_STYLES[row.type];
               const future = cursor !== null && row.relativeMilli > cursor;
@@ -557,14 +574,16 @@ function EventTable({ rows, instance, activeIndex, cursor, kindCounts, hiddenKin
               return (
                 <tr
                   key={row.key}
-                  onClick={() => onSeek(row.relativeMilli)}
+                  onClick={onSeek ? () => onSeek(row.relativeMilli) : undefined}
                   className={cn(
-                    "cursor-pointer border-b border-border/20 hover:bg-muted/50",
+                    "border-b border-border/20 hover:bg-muted/50",
+                    onSeek && "cursor-pointer",
                     style.row,
                     future && "opacity-40",
-                    index === activeIndex && "outline outline-1 -outline-offset-1 outline-amber-200/70 bg-amber-200/10",
+                    row.key === activeKey && "outline outline-1 -outline-offset-1 outline-amber-200/70 bg-amber-200/10",
                   )}
                   data-recap-row={row.type}
+                  data-recap-key={row.key}
                 >
                   <td className="whitespace-nowrap px-2 py-1 text-right font-mono text-muted-foreground">
                     {formatSeconds(row.relativeMilli)}

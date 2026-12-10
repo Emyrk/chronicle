@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { createPortal } from "react-dom";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { usePortalContainer } from "@/components/ui/PortalContainerContext";
+import { cn } from "@/lib/utils";
 import {
   clampBreakoutBodyHeight,
   DEFAULT_BREAKOUT_BODY_HEIGHT,
@@ -11,12 +12,18 @@ interface FloatingIncomingEventsBreakoutProps {
   initialPosition: { x: number; y: number };
   onClose: () => void;
   children: ReactNode;
+  /** Width classes for the desktop window. */
+  className?: string;
+  /** Starting body height in pixels; double-clicking the resize handle restores it. */
+  defaultBodyHeight?: number;
 }
 
 export function FloatingIncomingEventsBreakout({
   initialPosition,
   onClose,
   children,
+  className = "w-[min(620px,90vw)]",
+  defaultBodyHeight = DEFAULT_BREAKOUT_BODY_HEIGHT,
 }: FloatingIncomingEventsBreakoutProps) {
   const isMobile = useIsMobile();
   const portalContainer = usePortalContainer();
@@ -25,7 +32,7 @@ export function FloatingIncomingEventsBreakout({
   const [position, setPosition] = useState(initialPosition);
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
-  const [bodyHeight, setBodyHeight] = useState(DEFAULT_BREAKOUT_BODY_HEIGHT);
+  const [bodyHeight, setBodyHeight] = useState(defaultBodyHeight);
   const dragStartRef = useRef<{ x: number; y: number; posX: number; posY: number } | null>(null);
   const resizeStartRef = useRef<{ y: number; height: number } | null>(null);
 
@@ -127,7 +134,7 @@ export function FloatingIncomingEventsBreakout({
   return createPortal(
     <div
       data-breakout-panel
-      className="fixed z-[200] w-[min(620px,90vw)]"
+      className={cn("fixed z-[200]", className)}
       style={breakoutStyle}
       onMouseDown={handleMouseDown}
     >
@@ -135,7 +142,7 @@ export function FloatingIncomingEventsBreakout({
       <div
         className="group absolute -bottom-1 left-0 right-0 flex h-3 cursor-ns-resize items-center justify-center"
         onMouseDown={handleResizeMouseDown}
-        onDoubleClick={() => setBodyHeight(DEFAULT_BREAKOUT_BODY_HEIGHT)}
+        onDoubleClick={() => setBodyHeight(defaultBodyHeight)}
         title="Drag to resize; double-click to reset"
         aria-label="Resize event breakout height"
         data-breakout-resize-handle

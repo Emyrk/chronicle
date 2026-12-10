@@ -67,9 +67,9 @@ const floatingRecap: L = {
     "A full recap with a health chart, a spell timeline and a filterable event log.",
   deriveState: (caps) => (caps.hasRecaps ? "available" : "limited"),
   instruction:
-    "The Recap button opens the full recap. Click or drag the health chart or the spell timeline to move the playhead, or press Play to replay the death; the event log highlights the event at the playhead.",
+    "The Recap button opens a floating, draggable recap. Click or drag the health chart or the spell timeline to move the playhead, or press Play to replay the death; the event log highlights the event at the playhead.",
   bullets: [
-    "The Recap button on a death row opens the full recap",
+    "The Recap button opens a floating recap you can drag; open several to compare",
     "Health chart, spell timeline and event log share one playhead",
     "Play replays the death at 0.5\u00d7 to 4\u00d7 speed",
     "Filter the log by event type; hide spells from the timeline only",
