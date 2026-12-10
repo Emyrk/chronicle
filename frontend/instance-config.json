@@ -156,7 +156,7 @@
     "contentLevel": 70
   },
   "Hyjal Summit": {
-    "background": "/c/images/loadingscreens/LoadScreenHyjal.webp",
+    "background": "/c/images/loadingscreens/LoadScreenHyjalSummit.webp",
     "bossCount": 5,
     "abbrev": "Hyjal",
     "contentLevel": 70
@@ -218,6 +218,11 @@
   },
   "Ruins of Lordaeron": {
     "background": "/c/images/loadingscreens/LoadScreenRuinsOfLordaeron.webp",
+    "contentLevel": 60
+  },
+  "The Barrow Deeps": {
+    "background": "/c/images/loadingscreens/LoadScreenBarrowDeeps.webp",
+    "abbrev": "Barrow Deeps",
     "contentLevel": 60
   },
   "City of Dalaran": {
