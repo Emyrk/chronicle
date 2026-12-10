@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { Filter, GripHorizontal, HeartPulse, Pause, Play, RotateCcw, Shield, Swords, X } from "lucide-react";
+import { Filter, GripHorizontal, HeartPulse, PanelLeftClose, PanelLeftOpen, Pause, Play, RotateCcw, Shield, Swords, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -51,7 +51,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip
 import { useSpell } from "@/api/queries";
 import { getSpellIconUrl } from "@/api/wowdb";
 import { useDatasetId, useIconBaseUrl } from "@/hooks/useDatasetId";
-import { orderRecapRows, useRecapSortOrder } from "./recapSortOrder";
+import { orderRecapRows, useRecapCompact, useRecapSortOrder } from "./recapSortOrder";
 
 const WINDOWS = [10, 20, 30, 60];
 const SPEEDS = [0.5, 1, 2, 4];
@@ -125,6 +125,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [zoomSeconds, setZoomSeconds] = useState(5);
+  const [compact, setCompact] = useRecapCompact();
 
   const rows = useMemo(() => allRows.filter((row) => !hiddenKinds.has(row.type)), [allRows, hiddenKinds]);
   const kindCounts = useMemo(() => {
@@ -206,11 +207,48 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
   const controlClass = "flex items-center gap-1 rounded border border-border px-2 py-0.5 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
   const replayTitle = replaying ? "The replay controls the playhead" : undefined;
 
+  const healthBox = (
+    <div className="shrink-0 rounded border border-border px-3 py-2">
+      <div className="mb-1.5 flex items-baseline gap-2">
+        <span className="text-2xs uppercase tracking-widest text-muted-foreground">
+          {cursor === null ? "At death" : "At playhead"}
+        </span>
+        <span className="text-[9px] text-muted-foreground/60">
+          {healthState.actualHealth ? "actual HP from unit resources" : "relative change · max HP unknown"}
+        </span>
+      </div>
+      <RelativeHealthBar messages={healthMessages} state={healthState} />
+      <div className="mt-1.5 flex flex-wrap gap-4 font-mono text-2xs">
+        <span className="text-red-300"><Swords className="mr-1 inline h-3 w-3" />{healthState.damage.toLocaleString()} taken</span>
+        <span className="text-green-300"><HeartPulse className="mr-1 inline h-3 w-3" />{healthState.effectiveHealing.toLocaleString()} healed</span>
+        <span className="text-blue-300"><Shield className="mr-1 inline h-3 w-3" />{healthState.prevented.toLocaleString()} prevented</span>
+        {healthState.overhealing > 0 && <span className="text-amber-300/70">+{healthState.overhealing.toLocaleString()} overheal</span>}
+      </div>
+    </div>
+  );
+  const eventTable = (
+    <EventTable
+      rows={rows}
+      instance={instance}
+      activeKey={activeIndex >= 0 ? rows[activeIndex].key : null}
+      cursor={cursor}
+      kindCounts={kindCounts}
+      totals={totals}
+      hiddenKinds={hiddenKinds}
+      onHiddenKindsChange={setHiddenKinds}
+      onSeek={replaying ? undefined : seek}
+      onHover={hover}
+    />
+  );
+
   return (
     <div
-      className="flex flex-col overflow-hidden rounded bg-popover text-foreground shadow-lg shadow-black/30"
+      className={cn(
+        "flex flex-col overflow-hidden rounded bg-popover text-foreground shadow-lg shadow-black/30",
+        compact ? "w-[min(620px,90vw)]" : "w-[min(1240px,96vw)]",
+      )}
       style={{ border: `1px solid color-mix(in oklch, ${classColor} 60%, transparent)` }}
-      data-death-recap-breakout
+      data-death-recap-breakout={compact ? "compact" : "full"}
     >
       <div className="flex cursor-grab items-center gap-2 border-b border-border px-2.5 py-1.5" data-drag-handle>
         <GripHorizontal className="h-3 w-3 shrink-0 text-muted-foreground" />
@@ -225,6 +263,16 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
           </span>
         )}
         <div className="flex-1" />
+        <button
+          type="button"
+          className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+          onClick={() => setCompact(!compact)}
+          title={compact ? "Show the health chart and spell timeline" : "Collapse to the compact recap"}
+          aria-label={compact ? "Expand death recap" : "Collapse death recap"}
+          data-recap-compact-toggle
+        >
+          {compact ? <PanelLeftOpen className="h-3.5 w-3.5" /> : <PanelLeftClose className="h-3.5 w-3.5" />}
+        </button>
         <button type="button" className="rounded p-0.5 text-red-400 hover:bg-red-500/15" onClick={onClose} aria-label={`Close ${death.playerName} death recap`}>
           <X className="h-3.5 w-3.5" />
         </button>
@@ -250,7 +298,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
         <div className="flex-1" />
         <span className="font-mono text-amber-200/80">
           {cursor === null
-            ? (replaying ? "replay outside window" : "hover or click to set the playhead")
+            ? (replaying ? "replay outside window" : "hover to preview")
             : `${formatSeconds(cursor)}${cursorSource === "replay" ? " replay" : cursorSource === "hover" ? " hover" : ""}`}
         </span>
         <label className={cn("flex items-center gap-1 text-muted-foreground", replaying && "opacity-40")} title={replayTitle}>
@@ -273,70 +321,49 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
         </button>
       </div>
 
-      <div
-        className="grid min-h-0 grid-cols-1 gap-3 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
-        style={{ height: "var(--incoming-events-body-height, 30rem)" }}
-      >
-        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto styled-scrollbar">
-          <HealthChart series={series} windowMilli={windowMilli} cursor={cursor} onSeek={seek} onHover={hover} />
-
-          <div className="rounded border border-border">
-            <div className="flex items-center gap-2 border-b border-border px-2 py-1.5 text-xs">
-              <span className="text-muted-foreground">Spell timeline</span>
-              <SpellFilter spells={spells} hidden={hiddenSpells} onChange={setHiddenSpells} />
-              <div className="flex-1" />
-              <span className="text-2xs text-muted-foreground">Zoom</span>
-              {ZOOMS.map((seconds) => (
-                <button
-                  key={seconds}
-                  type="button"
-                  onClick={() => setZoomSeconds(seconds)}
-                  className={cn(
-                    "rounded border px-1.5 py-0.5 font-mono text-2xs",
-                    zoomSeconds === seconds
-                      ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
-                      : "border-border text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {seconds}s
-                </button>
-              ))}
-            </div>
-            <SpellTimeline rows={timelineRows} windowMilli={windowMilli} zoomMilli={zoomSeconds * 1000} cursor={cursor} onSeek={seek} onHover={hover} />
-          </div>
-
-          <div className="rounded border border-border px-3 py-2">
-            <div className="mb-1.5 flex items-baseline gap-2">
-              <span className="text-2xs uppercase tracking-widest text-muted-foreground">
-                {cursor === null ? "At death" : "At playhead"}
-              </span>
-              <span className="text-[9px] text-muted-foreground/60">
-                {healthState.actualHealth ? "actual HP from unit resources" : "relative change · max HP unknown"}
-              </span>
-            </div>
-            <RelativeHealthBar messages={healthMessages} state={healthState} />
-            <div className="mt-1.5 flex flex-wrap gap-4 font-mono text-2xs">
-              <span className="text-red-300"><Swords className="mr-1 inline h-3 w-3" />{healthState.damage.toLocaleString()} taken</span>
-              <span className="text-green-300"><HeartPulse className="mr-1 inline h-3 w-3" />{healthState.effectiveHealing.toLocaleString()} healed</span>
-              <span className="text-blue-300"><Shield className="mr-1 inline h-3 w-3" />{healthState.prevented.toLocaleString()} prevented</span>
-              {healthState.overhealing > 0 && <span className="text-amber-300/70">+{healthState.overhealing.toLocaleString()} overheal</span>}
-            </div>
-          </div>
+      {compact ? (
+        <div className="flex min-h-0 flex-col gap-3 p-3" style={{ height: "var(--incoming-events-body-height, 30rem)" }}>
+          {healthBox}
+          {eventTable}
         </div>
+      ) : (
+        <div
+          className="grid min-h-0 grid-cols-1 gap-3 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
+          style={{ height: "var(--incoming-events-body-height, 30rem)" }}
+        >
+          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto styled-scrollbar">
+            <HealthChart series={series} windowMilli={windowMilli} cursor={cursor} onSeek={seek} onHover={hover} />
 
-        <EventTable
-          rows={rows}
-          instance={instance}
-          activeKey={activeIndex >= 0 ? rows[activeIndex].key : null}
-          cursor={cursor}
-          kindCounts={kindCounts}
-          totals={totals}
-          hiddenKinds={hiddenKinds}
-          onHiddenKindsChange={setHiddenKinds}
-          onSeek={replaying ? undefined : seek}
-          onHover={hover}
-        />
-      </div>
+            <div className="rounded border border-border">
+              <div className="flex items-center gap-2 border-b border-border px-2 py-1.5 text-xs">
+                <span className="text-muted-foreground">Spell timeline</span>
+                <SpellFilter spells={spells} hidden={hiddenSpells} onChange={setHiddenSpells} />
+                <div className="flex-1" />
+                <span className="text-2xs text-muted-foreground">Zoom</span>
+                {ZOOMS.map((seconds) => (
+                  <button
+                    key={seconds}
+                    type="button"
+                    onClick={() => setZoomSeconds(seconds)}
+                    className={cn(
+                      "rounded border px-1.5 py-0.5 font-mono text-2xs",
+                      zoomSeconds === seconds
+                        ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
+                        : "border-border text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {seconds}s
+                  </button>
+                ))}
+              </div>
+              <SpellTimeline rows={timelineRows} windowMilli={windowMilli} zoomMilli={zoomSeconds * 1000} cursor={cursor} onSeek={seek} onHover={hover} />
+            </div>
+
+            {healthBox}
+          </div>
+          {eventTable}
+        </div>
+      )}
     </div>
   );
 }

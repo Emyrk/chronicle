@@ -479,7 +479,7 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
         key={key}
         initialPosition={position}
         onClose={() => closeRecap(key)}
-        className="w-[min(1240px,96vw)]"
+        className="w-auto"
         defaultBodyHeight={RECAP_BODY_HEIGHT}
       >
         <DeathRecapBreakout

@@ -41,7 +41,8 @@ export function FloatingIncomingEventsBreakout({
   const panelRef = useRef<HTMLDivElement>(null);
   const resizeStartRef = useRef<{ y: number; height: number } | null>(null);
 
-  // Pull the window back on screen when it opens and whenever the browser resizes.
+  // Pull the window back on screen when it opens, when the browser resizes, and
+  // when its content changes width (e.g. a recap expanding from compact).
   useEffect(() => {
     if (!portalWindow) return;
     const clampToViewport = () => setPosition((current) => {
@@ -55,7 +56,12 @@ export function FloatingIncomingEventsBreakout({
     });
     clampToViewport();
     portalWindow.addEventListener("resize", clampToViewport);
-    return () => portalWindow.removeEventListener("resize", clampToViewport);
+    const observer = new ResizeObserver(clampToViewport);
+    if (panelRef.current) observer.observe(panelRef.current);
+    return () => {
+      portalWindow.removeEventListener("resize", clampToViewport);
+      observer.disconnect();
+    };
   }, [portalWindow]);
 
   const handleMouseDown = useCallback((event: React.MouseEvent) => {

@@ -29,7 +29,7 @@ function Harness() {
       <FloatingIncomingEventsBreakout
         initialPosition={{ x: 24, y: 24 }}
         onClose={() => {}}
-        className="w-[min(1240px,96vw)]"
+        className="w-auto"
         defaultBodyHeight={460}
       >
         <DeathRecapBreakout
