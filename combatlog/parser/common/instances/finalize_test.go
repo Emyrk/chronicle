@@ -1125,6 +1125,68 @@ func TestFinalizeSkipsHostilesWithoutActivityInsideFightWindow(t *testing.T) {
 	require.Empty(t, h.completedFights[0].Hostiles)
 }
 
+// A missing ENCOUNTER_END in the Forever Onyxia log left the second attempt
+// open until the third attempt's kill, producing a 42-minute successful fight.
+func TestRepeatedEncounterStartSeparatesUnfinishedAttempt(t *testing.T) {
+	t.Parallel()
+
+	for _, delay := range []time.Duration{3 * time.Second, 32*time.Minute + 27*time.Second} {
+		t.Run(delay.String(), func(t *testing.T) {
+			t.Parallel()
+			base := time.Date(2026, time.December, 10, 1, 46, 58, 0, time.UTC)
+			h := newFinalizeTestHookable(t)
+			require.NoError(t, h.Process(&messages.EncounterBoundary{
+				MessageBase: messages.Base(base),
+				Active:      true,
+				EncounterID: 1084,
+				Name:        "Onyxia",
+			}))
+			player, oldBoss := startFinalizeTestFight(t, h, base.Add(time.Second))
+
+			start := base.Add(delay)
+			require.NoError(t, h.Process(&messages.EncounterBoundary{
+				MessageBase: messages.Base(start),
+				Active:      true,
+				EncounterID: 1084,
+				Name:        "Onyxia",
+			}))
+			require.Len(t, h.completedFights, 1, "a repeated encounter ID must retire the unfinished attempt")
+			require.Equal(t, base, h.completedFights[0].Start)
+			oldCharacter, ok := h.Characters.Get(oldBoss)
+			require.True(t, ok)
+			require.False(t, oldCharacter.IsActive())
+
+			newBoss := creatureGUID(finalizeTestBossEntry, 2)
+			require.NoError(t, h.Process(&messages.Damage{
+				MessageBase: messages.Base(start.Add(time.Second)),
+				Caster:      &player,
+				Target:      newBoss,
+				Amount:      1,
+			}))
+			end := start.Add(10*time.Minute + 10*time.Second)
+			success := true
+			require.NoError(t, h.Process(&messages.EncounterBoundary{
+				MessageBase: messages.Base(end),
+				Active:      false,
+				EncounterID: 1084,
+				Name:        "Onyxia",
+				Success:     &success,
+			}))
+			require.Len(t, h.completedFights, 2)
+			unfinished, err := h.fightEncounter(h.completedFights[0])
+			require.NoError(t, err)
+			require.Equal(t, encounter.KillTypeReset, unfinished.KillType)
+			kill, err := h.fightEncounter(h.completedFights[1])
+			require.NoError(t, err)
+			require.Equal(t, encounter.KillTypeClean, kill.KillType)
+			require.Equal(t, start, h.completedFights[1].Start)
+			require.Equal(t, end, h.completedFights[1].End)
+			require.NotContains(t, h.completedFights[1].Hostiles, oldBoss)
+			require.Contains(t, h.completedFights[1].Hostiles, newBoss)
+		})
+	}
+}
+
 func TestEncounterStartAdoptsPreBoundaryActivityWithinFiveSeconds(t *testing.T) {
 	t.Parallel()
 
