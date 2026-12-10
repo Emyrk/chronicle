@@ -47,7 +47,7 @@ import {
   type TimelineCluster,
 } from "./deathRecapTimeline";
 import { MAX_STACKED_ICONS } from "../RotationTimeline/railClusters";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
+import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
 import { useSpell } from "@/api/queries";
 import { getSpellIconUrl } from "@/api/wowdb";
 import { useDatasetId, useIconBaseUrl } from "@/hooks/useDatasetId";
@@ -534,7 +534,7 @@ function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek, onHover }
           const hidden = cluster.rows.length - stacked.length;
           const step = Math.round(ICON_MAX_PX * 0.5);
           return (
-            <Tooltip key={cluster.rows[0].key}>
+            <HintTooltip key={cluster.rows[0].key} delayDuration={80}>
               <TooltipTrigger asChild>
                 <div
                   className="absolute flex items-center"
@@ -566,10 +566,10 @@ function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek, onHover }
                   )}
                 </div>
               </TooltipTrigger>
-              <TooltipContent side="top" hideArrow className="z-[300] w-72 border border-border bg-popover p-2 text-popover-foreground">
+              <TooltipContent side="top" sideOffset={6} hideArrow className="z-[300] w-72 border border-border bg-popover p-2 text-popover-foreground">
                 <ClusterList cluster={cluster} />
               </TooltipContent>
-            </Tooltip>
+            </HintTooltip>
           );
         })}
         <Playhead cursor={cursor} startMilli={startMilli} spanMilli={spanMilli} />
