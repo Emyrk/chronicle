@@ -120,6 +120,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
   const [hiddenKinds, setHiddenKinds] = useState<Set<RecapEventKind>>(() => new Set());
   const [hiddenSpells, setHiddenSpells] = useState<Set<string>>(() => new Set());
   const [localCursor, setLocalCursor] = useState<number | null>(null);
+  const [hoverCursor, setHoverCursor] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [zoomSeconds, setZoomSeconds] = useState(5);
@@ -166,10 +167,17 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
     return () => cancelAnimationFrame(frame);
   }, [playing, replaying, speed, windowMilli]);
 
-  // While replaying, the replay head owns the playhead and the local controls are off.
+  // While replaying, the replay head owns the playhead and the local controls
+  // are off. Otherwise a pinned playhead (click, drag or Play) wins over hover.
+  const cursorSource: "replay" | "pinned" | "hover" | null = replaying
+    ? "replay"
+    : localCursor !== null ? "pinned" : hoverCursor !== null ? "hover" : null;
   const cursor = replaying
     ? (sync?.currentTimestamp ? syncCursorForDeath(sync.currentTimestamp.getTime(), death.dateMilli, windowMilli) : null)
-    : localCursor;
+    : localCursor ?? hoverCursor;
+  const hover = (relativeMilli: number | null) => {
+    setHoverCursor(relativeMilli === null ? null : Math.max(-windowMilli, Math.min(0, relativeMilli)));
+  };
 
   const togglePlay = () => {
     if (!playing && (localCursor === null || localCursor >= 0)) setLocalCursor(-windowMilli);
@@ -241,8 +249,8 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
         <div className="flex-1" />
         <span className="font-mono text-amber-200/80">
           {cursor === null
-            ? (replaying ? "replay outside window" : "no playhead")
-            : `${formatSeconds(cursor)}${replaying ? " replay" : ""}`}
+            ? (replaying ? "replay outside window" : "hover or click to set the playhead")
+            : `${formatSeconds(cursor)}${cursorSource === "replay" ? " replay" : cursorSource === "hover" ? " hover" : ""}`}
         </span>
         <label className={cn("flex items-center gap-1 text-muted-foreground", replaying && "opacity-40")} title={replayTitle}>
           Speed
@@ -269,7 +277,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
         style={{ height: "var(--incoming-events-body-height, 30rem)" }}
       >
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto styled-scrollbar">
-          <HealthChart series={series} windowMilli={windowMilli} cursor={cursor} onSeek={seek} />
+          <HealthChart series={series} windowMilli={windowMilli} cursor={cursor} onSeek={seek} onHover={hover} />
 
           <div className="rounded border border-border">
             <div className="flex items-center gap-2 border-b border-border px-2 py-1.5 text-xs">
@@ -293,7 +301,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
                 </button>
               ))}
             </div>
-            <SpellTimeline rows={timelineRows} windowMilli={windowMilli} zoomMilli={zoomSeconds * 1000} cursor={cursor} onSeek={seek} />
+            <SpellTimeline rows={timelineRows} windowMilli={windowMilli} zoomMilli={zoomSeconds * 1000} cursor={cursor} onSeek={seek} onHover={hover} />
           </div>
 
           <div className="rounded border border-border px-3 py-2">
@@ -325,6 +333,7 @@ export function DeathRecapBreakout({ death, instance, window, onWindowChange, on
           hiddenKinds={hiddenKinds}
           onHiddenKindsChange={setHiddenKinds}
           onSeek={replaying ? undefined : seek}
+          onHover={hover}
         />
       </div>
     </div>
@@ -362,11 +371,13 @@ function Playhead({ cursor, startMilli, spanMilli }: { cursor: number | null; st
   );
 }
 
-function HealthChart({ series, windowMilli, cursor, onSeek }: {
+function HealthChart({ series, windowMilli, cursor, onSeek, onHover }: {
   series: ReturnType<typeof healthSeries>;
   windowMilli: number;
   cursor: number | null;
   onSeek: (relativeMilli: number) => void;
+  /** Moves the cursor while nothing pins it. */
+  onHover: (relativeMilli: number | null) => void;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const scrub = useScrub(-windowMilli, windowMilli, onSeek);
@@ -403,9 +414,11 @@ function HealthChart({ series, windowMilli, cursor, onSeek }: {
         {...scrub}
         onMouseMove={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();
-          setHover(-windowMilli + ((event.clientX - rect.left) / Math.max(rect.width, 1)) * windowMilli);
+          const milli = -windowMilli + ((event.clientX - rect.left) / Math.max(rect.width, 1)) * windowMilli;
+          setHover(milli);
+          onHover(milli);
         }}
-        onMouseLeave={() => setHover(null)}
+        onMouseLeave={() => { setHover(null); onHover(null); }}
         data-recap-health-chart
       >
         <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
@@ -436,12 +449,14 @@ function HealthChart({ series, windowMilli, cursor, onSeek }: {
   );
 }
 
-function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek }: {
+function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek, onHover }: {
   rows: RecapRow[];
   windowMilli: number;
   zoomMilli: number;
   cursor: number | null;
   onSeek: (relativeMilli: number) => void;
+  /** Hovering the overview strip moves the cursor; the zoomed row does not, as it recentres on the cursor. */
+  onHover: (relativeMilli: number | null) => void;
 }) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const { startMilli, spanMilli } = zoomRange(cursor, zoomMilli, windowMilli);
@@ -527,6 +542,11 @@ function SpellTimeline({ rows, windowMilli, zoomMilli, cursor, onSeek }: {
       <div
         className="relative mx-[22px] mt-1 h-4 cursor-crosshair select-none rounded-sm bg-white/[0.03]"
         {...overviewScrub}
+        onPointerMove={(event) => {
+          overviewScrub.onPointerMove(event);
+          onHover(pointerMilli(event, -windowMilli, windowMilli));
+        }}
+        onPointerLeave={() => onHover(null)}
         data-recap-overview
       >
         <div
@@ -658,7 +678,7 @@ function SpellFilter({ spells, hidden, onChange }: {
   );
 }
 
-function EventTable({ rows, instance, activeKey, cursor, kindCounts, totals, hiddenKinds, onHiddenKindsChange, onSeek }: {
+function EventTable({ rows, instance, activeKey, cursor, kindCounts, totals, hiddenKinds, onHiddenKindsChange, onSeek, onHover }: {
   rows: RecapRow[];
   instance: Pick<Instance, "players" | "realm">;
   activeKey: string | null;
@@ -670,6 +690,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, totals, hid
   onHiddenKindsChange: (hidden: Set<RecapEventKind>) => void;
   /** Omitted while the replay owns the playhead. */
   onSeek?: (relativeMilli: number) => void;
+  onHover: (relativeMilli: number | null) => void;
 }) {
   const bodyRef = useRef<HTMLTableSectionElement>(null);
   const [order, setOrder] = useRecapSortOrder();
@@ -730,7 +751,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, totals, hid
               <th className="whitespace-nowrap px-2 py-1 text-right font-medium" title="Overkill for damage, overheal for heals">OK / OH</th>
             </tr>
           </thead>
-          <tbody ref={bodyRef}>
+          <tbody ref={bodyRef} onMouseLeave={() => onHover(null)}>
             {displayRows.map((row) => {
               const ability = rowAbility(row);
               const style = KIND_STYLES[row.type];
@@ -740,6 +761,7 @@ function EventTable({ rows, instance, activeKey, cursor, kindCounts, totals, hid
                 <tr
                   key={row.key}
                   onClick={onSeek ? () => onSeek(row.relativeMilli) : undefined}
+                  onMouseEnter={() => onHover(row.relativeMilli)}
                   className={cn(
                     "border-b border-border/20 hover:bg-muted/50",
                     onSeek && "cursor-pointer",
