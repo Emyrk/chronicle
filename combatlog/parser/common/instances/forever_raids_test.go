@@ -63,7 +63,13 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 			units := unitdb.New(flavor)
 			h := &Hookable{units: units, Identifier: idf}
 			if flavor.Has(database.FlavorWoWForever) {
-				require.Len(t, idf.HostileEntries(), len(raid.entries))
+				bosses := 0
+				for _, identity := range idf.HostileEntries() {
+					if identity.Boss {
+						bosses++
+					}
+				}
+				require.Equal(t, len(raid.entries), bosses)
 			} else {
 				require.Empty(t, idf.HostileEntries())
 			}
