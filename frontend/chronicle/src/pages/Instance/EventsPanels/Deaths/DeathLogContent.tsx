@@ -307,7 +307,7 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
                           >
                             {event.playerName}
                           </span>
-                          <span className="shrink-0 text-2xs font-medium text-emerald-400">
+                          <span className="mr-2 shrink-0 text-2xs font-medium text-emerald-400">
                             Resurrected
                           </span>
                         </div>
@@ -416,7 +416,7 @@ export const DeathLogContent = (props: DeathLogContentProps) => {
                               event.stopPropagation();
                               openRecap(rowKey);
                             }}
-                            className="shrink-0 rounded border border-border px-2 py-0.5 text-2xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                            className="mr-2 shrink-0 rounded border border-border px-2 py-0.5 text-2xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                             data-lesson-target="floating-recap"
                             title="Open the death recap: health chart, spell timeline and event log"
                             aria-label={`Open death recap for ${death.playerName}`}
