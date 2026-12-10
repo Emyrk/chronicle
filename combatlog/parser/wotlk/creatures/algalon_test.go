@@ -148,7 +148,7 @@ func TestAlgalonPositiveOverkillMarksDefeat(t *testing.T) {
 	require.Equal(t, at, boss.Periods()[0].End.Timestamp.Date())
 }
 
-func TestAlgalonEvadeMarksDefeat(t *testing.T) {
+func TestAlgalonEvadeWithoutHealthDoesNotMarkDefeat(t *testing.T) {
 	t.Parallel()
 
 	all := newAlgalonTestCharacters()
@@ -168,15 +168,15 @@ func TestAlgalonEvadeMarksDefeat(t *testing.T) {
 
 	boss, ok := all.Get(algalon)
 	require.True(t, ok)
-	require.False(t, boss.IsActive())
-	require.Equal(t, period.EndStateSlain, boss.LastEndState())
+	require.True(t, boss.IsActive())
+	require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
 }
 
 // Evades during combat must not split one attempt into multiple clean kills.
-func TestAlgalonEvadeRequiresSurrenderHealth(t *testing.T) {
+func TestAlgalonEvadeNeverMarksDefeat(t *testing.T) {
 	t.Parallel()
 
-	for _, damage := range []int32{1, 94, 95} {
+	for _, damage := range []int32{1, 94, 95, 100, 200} {
 		t.Run(fmt.Sprint(damage), func(t *testing.T) {
 			t.Parallel()
 			all := newAlgalonTestCharacters()
@@ -199,13 +199,8 @@ func TestAlgalonEvadeRequiresSurrenderHealth(t *testing.T) {
 
 			boss, ok := all.Get(algalon)
 			require.True(t, ok)
-			if damage < 95 {
-				require.True(t, boss.IsActive(), "evade before surrender health is not a kill")
-				require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
-			} else {
-				require.False(t, boss.IsActive())
-				require.Equal(t, period.EndStateSlain, boss.LastEndState())
-			}
+			require.True(t, boss.IsActive(), "evade is not kill evidence, regardless of damage dealt")
+			require.NotEqual(t, period.EndStateSlain, boss.LastEndState())
 		})
 	}
 }
