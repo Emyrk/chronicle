@@ -26,6 +26,7 @@ import {
   VehicleSupportPost,
   YoutubeSyncPost,
 } from "./posts/announcements";
+import { AutomaticStorageCleanupPost } from "./posts/automaticStorageCleanup";
 import { BeyondTheBestParsePost } from "./posts/beyondTheBestParse";
 import { InstanceSearchPost } from "./posts/instanceSearch";
 import { ModulesPost } from "./posts/modules";
@@ -70,6 +71,7 @@ export interface BlogPostDefinition extends BlogPostMetadata {
 }
 
 const BLOG_COMPONENTS = {
+  "automatic-storage-cleanup": AutomaticStorageCleanupPost,
   modules: ModulesPost,
   "beyond-the-best-parse": BeyondTheBestParsePost,
   ratings: RatingsPost,

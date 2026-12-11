@@ -30,6 +30,7 @@ var releaseIDs = []string{
 	"character-cosmetics",
 	"ranked-damage",
 	"modules",
+	"automatic-storage-cleanup",
 }
 
 func CurrentID() string {

@@ -23,6 +23,7 @@ func TestStatusUnreadComparison(t *testing.T) {
 		{name: "character cosmetics after layout editing", current: "character-cosmetics", seen: "layout-editing", unread: true},
 		{name: "ranked damage after character cosmetics", current: "ranked-damage", seen: "character-cosmetics", unread: true},
 		{name: "modules after ranked damage", current: "modules", seen: "ranked-damage", unread: true},
+		{name: "automatic storage cleanup after modules", current: "automatic-storage-cleanup", seen: "modules", unread: true},
 		{name: "no releases", current: "", seen: "", unread: false},
 	}
 
@@ -33,5 +34,5 @@ func TestStatusUnreadComparison(t *testing.T) {
 		})
 	}
 
-	require.Equal(t, "modules", CurrentID())
+	require.Equal(t, "automatic-storage-cleanup", CurrentID())
 }
