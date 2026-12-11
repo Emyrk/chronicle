@@ -115,7 +115,7 @@ func TestBrainWashTotemGlobalFactoryAndLifetime(t *testing.T) {
 	}
 }
 
-func TestHyjalTotemFlavorLifetime(t *testing.T) {
+func TestHyjalTotemSharedLifetime(t *testing.T) {
 	t.Parallel()
 	for _, flavor := range []database.WoWFlavor{{database.FlavorVanilla}, {database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}} {
 		all := characters.NewCharacters(unitdb.New(flavor), creatures.VanillaCharacterFactories(flavor), identifier.NewIdentifier(nil))
@@ -126,9 +126,6 @@ func TestHyjalTotemFlavorLifetime(t *testing.T) {
 			require.IsType(t, &creatures.Totem{}, character)
 			totem := character.(*creatures.Totem)
 			duration := baseline
-			if flavor.Has(database.FlavorWoWForever) && entry != 11100 {
-				duration = 5 * time.Minute
-			}
 			require.Equal(t, duration, totem.Self.MaxDuration())
 			totem.Start("summon", &messages.SpellGo{MessageBase: messages.Base(now), Caster: id})
 			current, ok := totem.Activity.Current()

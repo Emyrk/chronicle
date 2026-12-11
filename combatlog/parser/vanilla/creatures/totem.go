@@ -5,12 +5,12 @@ import (
 	"time"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
+
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters/period"
-	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
-	"github.com/Emyrk/chronicle/combatlog/parser/common/totems"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/unitinfo"
-	"github.com/Emyrk/chronicle/database"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/totems"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 )
 
 type TotemMeta struct {
@@ -68,11 +68,7 @@ type TotemCharacterData struct {
 }
 
 func NewTotemCharacter(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
-	flavor := totems.FlavorDefault
-	if all.DB().Flavor().Has(database.FlavorWoWForever) {
-		flavor = totems.FlavorForever
-	}
-	self, ok := totems.IsTotemForFlavor(id, flavor)
+	self, ok := totems.IsTotem(id)
 	if !ok {
 		return nil, false
 	}
