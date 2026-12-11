@@ -178,6 +178,7 @@ func TestForeverHyjalRollbackPreservesEdits(t *testing.T) {
 		{"weight", "UPDATE leaderboard_career_variants SET weight=9 WHERE instance_name='Hyjal Summit' AND required_flavors=ARRAY['vanilla','wow-forever']"},
 		{"flags", "UPDATE leaderboard_career_variants SET include_average=false WHERE instance_name='Hyjal Summit' AND required_flavors=ARRAY['vanilla','wow-forever']"},
 		{"flavors", "UPDATE leaderboard_career_variants SET required_flavors=ARRAY['wow-forever'] WHERE instance_name='Hyjal Summit' AND required_flavors=ARRAY['vanilla','wow-forever']"},
+		{"additional_policy", "INSERT INTO leaderboard_career_variants (instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight) VALUES ('Molten Core', '', 0, ARRAY['vanilla','wow-forever'], true, true, 2)"},
 		{"membership", "UPDATE leaderboard_member_overrides SET position=99 WHERE layer_key='wow-forever' AND instance_name='Hyjal Summit' AND encounter_name='Bandalar'"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
