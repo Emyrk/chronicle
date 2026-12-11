@@ -166,7 +166,7 @@ func TestForeverHyjalMigrationRoundTrip(t *testing.T) {
 
 func foreverHyjalMigration(t *testing.T, direction string) string {
 	t.Helper()
-	data, err := os.ReadFile("../../database/migrations/000404_forever_hyjal_ratings." + direction + ".sql")
+	data, err := os.ReadFile("../../database/migrations/000405_forever_hyjal_ratings." + direction + ".sql")
 	require.NoError(t, err)
 	return strings.ReplaceAll(strings.ReplaceAll(string(data), "BEGIN;", ""), "COMMIT;", "")
 }

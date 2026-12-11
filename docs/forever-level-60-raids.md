@@ -103,7 +103,7 @@ Upserts address that exact flavor policy. If multiple policies match one career
 tuple for the selected flavors, resolution fails closed instead of combining or
 silently choosing a policy. There is no implicit most-specific-policy override.
 
-Migration `000404` changes the career configuration key and seeds the Forever
+Migration `000405` changes the career configuration key and seeds the Forever
 roster, awards, and weight. It does not rewrite historical scores or scan raid
 history. Existing reports need reparsing after deployment to emit performance
 evidence, followed by normal ratings processing.
