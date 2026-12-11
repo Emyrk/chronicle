@@ -114,3 +114,31 @@ func TestBrainWashTotemGlobalFactoryAndLifetime(t *testing.T) {
 		require.False(t, totem.IsActive())
 	}
 }
+
+func TestHyjalTotemSharedLifetime(t *testing.T) {
+	t.Parallel()
+	for _, flavor := range []database.WoWFlavor{{database.FlavorVanilla}, {database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}} {
+		all := characters.NewCharacters(unitdb.New(flavor), creatures.VanillaCharacterFactories(flavor), identifier.NewIdentifier(nil))
+		for entry, baseline := range map[uint32]time.Duration{7413: 120 * time.Second, 7469: 120 * time.Second, 11100: 12 * time.Second} {
+			id := guid.GUID(0xF130000000000000 | uint64(entry)<<24 | 1)
+			now := time.Date(2026, 12, 10, 18, 0, 0, 0, time.UTC)
+			character, _ := all.Add(id, now)
+			require.IsType(t, &creatures.Totem{}, character)
+			totem := character.(*creatures.Totem)
+			duration := baseline
+			require.Equal(t, duration, totem.Self.MaxDuration())
+			totem.Start("summon", &messages.SpellGo{MessageBase: messages.Base(now), Caster: id})
+			current, ok := totem.Activity.Current()
+			require.True(t, ok)
+			require.Equal(t, now.Add(duration), current.Meta.MaxLifetime)
+			// Keep inactivity from ending the period before the hard lifetime.
+			for at := now.Add(5 * time.Second); at.Before(now.Add(duration)); at = at.Add(5 * time.Second) {
+				totem.Bump("pulse", &messages.SpellGo{MessageBase: messages.Base(at), Caster: id})
+				current.HandleTimeout(at)
+				require.True(t, totem.IsActive())
+			}
+			current.HandleTimeout(now.Add(duration + time.Nanosecond))
+			require.False(t, totem.IsActive())
+		}
+	}
+}

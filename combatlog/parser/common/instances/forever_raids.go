@@ -116,5 +116,27 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		249787: {Name: "Anara Chillwind", EncounterName: "Anara Chillwind", Affiliation: types.AffiliationHostile, Boss: true},
 		250074: {Name: "Tracker Stillwind", EncounterName: "Tracker Stillwind", Affiliation: types.AffiliationHostile, Boss: true},
 		250078: {Name: "Nythus the Dreambound", EncounterName: "Nythus the Dreambound", Affiliation: types.AffiliationHostile, Boss: true},
+		// Observed creature templates in combatlog-2a68f70d-db5a-4063-947d-04c2d31739d8 (1).txt.
+		// Hostile flags support affiliation, including self-aura-only Abominations.
+		// Keep these ordinary: council membership/completion and the relationship
+		// between Kathris 254472 and boss 250077 remain unresolved.
+		249823: {Name: "Treant", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Bandalar's Force of Nature (1250350)
+		250083: {Name: "Lady Starsong", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		250084: {Name: "Baelin Ashleaf", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		250085: {Name: "Mave Whisperwind", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		253745: {Name: "Steelbark Ancient", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		254472: {Name: "Kathris", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		256478: {Name: "Druid of the Claw", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		257495: {Name: "Mist-Forgotten Horror", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Old Gloomlurker's Beseech the Mists (1271853)
+		262443: {Name: "Underdusk Frenzy", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		262445: {Name: "Ancient Crocolisk", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		263338: {Name: "Rotting Keeper", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		263407: {Name: "Spectral Mauler", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		263450: {Name: "Mistborn Ravager", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		265016: {Name: "Seeping Wretch", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		265018: {Name: "Sunless Atrocity", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		265113: {Name: "Foglurker", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		274411: {Name: "Fungus", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Ancient of Decay's Putrefaction (1315449); Spore Explosion (1315458)
+		276781: {Name: "Abomination", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 	}
 }
