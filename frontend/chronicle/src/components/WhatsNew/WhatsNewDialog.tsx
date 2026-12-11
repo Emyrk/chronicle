@@ -32,21 +32,21 @@ export function WhatsNewDialog({ open, onOpenChange }: WhatsNewDialogProps) {
             alt=""
             width={56}
             height={56}
-            className="h-14 w-14 rounded border-2 border-quality-legendary bg-[#08101c]"
+            className="h-14 w-14 rounded border-2 border-quality-uncommon bg-[#08101c]"
           />
           <div className="flex flex-col gap-1">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-quality-legendary">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-quality-uncommon">
               Storage update
             </span>
-            <DialogTitle className="font-wow text-[28px] font-normal leading-tight text-quality-legendary">
+            <DialogTitle className="font-wow text-[28px] font-normal leading-tight text-quality-uncommon">
               Room for your next raid
             </DialogTitle>
           </div>
         </div>
 
         <div className="flex flex-col gap-1 px-6 pb-6 pt-4 text-sm leading-relaxed">
-          <div className="flex items-center gap-3 rounded border border-quality-legendary/30 bg-black/35 p-3 shadow-inner">
-            <ShieldCheck className="h-6 w-6 shrink-0 text-quality-legendary" aria-hidden />
+          <div className="flex items-center gap-3 rounded border border-quality-uncommon/30 bg-black/35 p-3 shadow-inner">
+            <ShieldCheck className="h-6 w-6 shrink-0 text-quality-uncommon" aria-hidden />
             <p className="text-sm font-semibold text-foreground">Automatically prevent storage from filling up</p>
           </div>
 
@@ -54,7 +54,7 @@ export function WhatsNewDialog({ open, onOpenChange }: WhatsNewDialogProps) {
             <ul>
               {HIGHLIGHTS.map((text) => (
                 <li key={text} className="grid grid-cols-[14px_minmax(0,1fr)] gap-2.5">
-                  <span aria-hidden className="text-[10px] leading-6 text-quality-legendary">◆</span>
+                  <span aria-hidden className="text-[10px] leading-6 text-quality-uncommon">◆</span>
                   <span>{text}</span>
                 </li>
               ))}
@@ -73,7 +73,7 @@ export function WhatsNewDialog({ open, onOpenChange }: WhatsNewDialogProps) {
             <Link
               to="/account/storage"
               onClick={close}
-              className="inline-flex items-center gap-2 rounded border border-quality-legendary/80 bg-[linear-gradient(180deg,#d9700a,#8f4300)] px-[18px] py-2.5 text-sm font-semibold text-white transition-[filter] hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded border border-quality-uncommon/80 bg-[linear-gradient(180deg,#247a19,#164510)] px-[18px] py-2.5 text-sm font-semibold text-white transition-[filter] hover:brightness-110"
             >
               Manage storage
               <ArrowRight className="h-4 w-4" />
