@@ -62,9 +62,6 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 		}},
 	} {
 		require.Nil(t, raid.factory.ProgressionBosses)
-		if raid.factory == HyjalSummitFactory {
-			require.Nil(t, raid.factory.FlavoredRankings)
-		}
 		for _, flavor := range []database.WoWFlavor{{database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}, {database.FlavorVanilla}, {database.FlavorTurtle}, {database.FlavorWrath}} {
 			idf := raid.factory.Hostiles(flavor)
 			units := unitdb.New(flavor)
@@ -137,6 +134,25 @@ func TestBarrowDeepsRankings(t *testing.T) {
 			require.NotNil(t, instance.dpsTracker)
 			require.NotNil(t, instance.rankingRules.Speedrun)
 			require.NotNil(t, instance.speedrunTracker)
+		} else {
+			require.Nil(t, instance.rankingRules)
+			require.Nil(t, instance.dpsTracker)
+			require.Nil(t, instance.speedrunTracker)
+		}
+	}
+}
+
+func TestHyjalSummitRankings(t *testing.T) {
+	t.Parallel()
+	for _, flavor := range []database.WoWFlavor{{database.FlavorWoWForever}, {database.FlavorVanilla, database.FlavorWoWForever}, {database.FlavorVanilla}, {database.FlavorTurtle}, {database.FlavorTBC}, {database.FlavorWrath}} {
+		instance := HyjalSummitFactory.NewHookable(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{}, flavor)
+		if flavor.Has(database.FlavorWoWForever) {
+			require.NotNil(t, instance.rankingRules)
+			require.NotNil(t, instance.dpsTracker)
+			// Ratings do not imply full-clear eligibility while Battalion and
+			// Council completion requirements remain unverified.
+			require.Nil(t, instance.rankingRules.Speedrun)
+			require.Nil(t, instance.speedrunTracker)
 		} else {
 			require.Nil(t, instance.rankingRules)
 			require.Nil(t, instance.dpsTracker)

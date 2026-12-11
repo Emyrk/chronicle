@@ -42,6 +42,13 @@ var (
 		InstanceTypes: []string{"raid", "242"},
 		MapIDs:        []uint32{2981},
 		Hostiles:      FromMapFunc(HyjalSummitHostiles),
+		FlavoredRankings: func(flavor database.WoWFlavor) *rankings.Rankings {
+			if !flavor.Has(database.FlavorWoWForever) {
+				return nil
+			}
+			// Enable performance tracking independently of full-clear speedruns.
+			return &rankings.Rankings{}
+		},
 		BossCount: func(database.WoWFlavor) *int {
 			count := 13
 			return &count

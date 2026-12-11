@@ -90,6 +90,10 @@ func checkForeverHyjalLog(t *testing.T, path string, want, wantBoundaries map[st
 		require.Equal(t, "Hyjal Summit", instance.Name())
 		result, err := instance.Finalize(ctx)
 		require.NoError(t, err)
+		require.NotNil(t, result.RankingRules)
+		require.NotNil(t, result.Rankings)
+		require.NotEmpty(t, result.Rankings.DPS, "Hyjal must emit performance evidence")
+		require.Nil(t, result.Rankings.Speedrun, "unverified full-clear requirements must not qualify")
 		for _, enc := range result.Encounters {
 			if !enc.Boss {
 				continue

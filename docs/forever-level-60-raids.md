@@ -59,6 +59,41 @@ deployment, reparse existing reports and let the ratings pipeline process the
 new evidence. No production reparse or ratings rebuild has been performed as
 part of this change.
 
+## Hyjal Summit ratings calibration
+
+The approved calibration is career weight **1.5** and **one Renown per encounter**
+across the thirteen-encounter roster below, totaling **13 Renown per full clear**.
+Council of Thorns and Time-Lost Battalion each award once as a shared encounter,
+not once per actor. This puts both the full-clear Renown total and career weight
+above The Barrow Deeps (11 Renown and weight 1).
+
+These settings are scoped to Forever. TBC's different Hyjal Summit boss roster,
+Renown awards, and career configuration must remain unchanged. Configuring the
+published roster does not establish missing creature identities or completion
+mechanics, and must not be used as evidence that a full-clear speedrun qualifies.
+
+### Flavor-specific career policies
+
+TBC and Forever both use the career tuple `Hyjal Summit / '' / 0`. The career
+configuration key therefore includes the sorted `required_flavors` set, allowing
+the two policies to coexist without changing the public career identity.
+Upserts address that exact flavor policy. If multiple policies match one career
+tuple for the selected flavors, resolution fails closed instead of combining or
+silently choosing a policy. There is no implicit most-specific-policy override.
+
+Migration `000404` changes the career configuration key and seeds the Forever
+roster, awards, and weight. It does not rewrite historical scores or scan raid
+history. Existing reports need reparsing after deployment to emit performance
+evidence, followed by normal ratings processing.
+
+**Deployment prerequisite:** run the count/size preview in the migration against
+production before deployment. Production cardinality and index size could not be
+verified during implementation. Replacing the primary key needs an exclusive
+lock and rebuilds its index; the five-second lock timeout bounds acquisition,
+not index-build time. Migration failure blocks service startup, so confirm the
+configuration table is small and free of long-running conflicting transactions.
+No production migration, reparse, or ratings rebuild was performed here.
+
 ## Published encounter rosters
 
 Sources:
@@ -102,6 +137,40 @@ and Sonya Darkhallow as behind the Brooch of the Wardens gate.
 
 The guide suspects The Wild King is the final encounter but does not confirm it.
 Council and battalion membership and completion conditions still need evidence.
+
+### Hyjal completion research, 2026-12-11
+
+The supplied `combatlog-2a68f70d-db5a-4063-947d-04c2d31739d8.txt` confirms
+Bandalar and Old Gloomlurker kills, and failed Ancient of Decay and Gharalis
+attempts. Its Hyjal zone markers use map 2981 and numeric difficulty 242; the
+parser retains that as instance type, not a named difficulty or player-count
+cohort. Gharalis uses Vehicle GUIDs. It contains no successful Battalion or
+Council encounter, so full-clear speedrun requirements remain unverified.
+
+The log observes four possible Council actors with hostile flags, aura events,
+and spell casts, but no damage or deaths:
+
+| Entry | Name | Forever tooltip title |
+| --- | --- | --- |
+| [250082](https://nether.wowhead.com/forever/tooltip/npc/250082) | Elder Sendariel | Druid of Thorns |
+| [250083](https://nether.wowhead.com/forever/tooltip/npc/250083) | Lady Starsong | Augur of Thorns |
+| [250084](https://nether.wowhead.com/forever/tooltip/npc/250084) | Baelin Ashleaf | Naturalist of Thorns |
+| [250085](https://nether.wowhead.com/forever/tooltip/npc/250085) | Mave Whisperwind | Priestess of Thorns |
+
+Their titles and clustered tooltip locations in zone 16597 support investigating
+Council membership, not assuming a complete four-death requirement. Only
+Sendariel has the existing criteria association with Council of Thorns.
+
+The Forever tooltip identifies [263564](https://nether.wowhead.com/forever/tooltip/npc/263564)
+as **Time-Lost Battalion Controller**, with no map data. This NPC is absent from
+the supplied log. A controller name is not proof of a killable boss or completion
+condition; do not use its death as a speedrun requirement without evidence.
+
+The log also contains [254472 Kathris](https://nether.wowhead.com/forever/tooltip/npc/254472)
+in combat during Gharalis attempts. This is distinct from provisional boss
+250077. Do not substitute it or require both without phase/encounter evidence.
+A successful Council and Battalion log, plus clarification of these Kathris
+entries, is needed before enabling a defensible full-clear speedrun.
 
 ## Provisional boss identity sources
 
