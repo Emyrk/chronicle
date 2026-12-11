@@ -6,6 +6,15 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 )
 
+// Flavor selects verified totem mechanics without coupling this low-level
+// registry to database (which depends on unit naming and therefore totems).
+type Flavor uint8
+
+const (
+	FlavorDefault Flavor = iota
+	FlavorForever
+)
+
 type Totem struct {
 	ID             uint32
 	Name           string
@@ -22,7 +31,13 @@ func (tot Totem) MaxDuration() time.Duration {
 	return time.Duration(modified) + tot.StaticBump
 }
 
+// IsTotem uses the shared baseline, suitable for name and identity lookups.
+// Duration-sensitive callers should use IsTotemForFlavor.
 func IsTotem(id guid.GUID) (Totem, bool) {
+	return IsTotemForFlavor(id, FlavorDefault)
+}
+
+func IsTotemForFlavor(id guid.GUID, flavor Flavor) (Totem, bool) {
 	if !id.IsCreature() {
 		return Totem{}, false
 	}
@@ -30,11 +45,22 @@ func IsTotem(id guid.GUID) (Totem, bool) {
 	if !ok {
 		return Totem{}, false
 	}
-	return EntryIsTotem(entry)
+	return EntryIsTotemForFlavor(entry, flavor)
 }
 
+// EntryIsTotem uses the shared baseline. Use EntryIsTotemForFlavor for durations.
 func EntryIsTotem(entry uint32) (Totem, bool) {
+	return EntryIsTotemForFlavor(entry, FlavorDefault)
+}
+
+func EntryIsTotemForFlavor(entry uint32, flavor Flavor) (Totem, bool) {
 	totem, exists := totems[entry]
+	// Wowhead's Forever spell tooltips for 10479 and 10601 specify five
+	// minutes, versus two minutes in Classic. Return a copy so one parser's
+	// flavor cannot mutate the shared baseline used by another parser.
+	if exists && flavor == FlavorForever && (entry == 7413 || entry == 7469) {
+		totem.NormalDuration = 5 * time.Minute
+	}
 	return totem, exists
 }
 
@@ -102,6 +128,20 @@ func init() {
 		variant{id: 3908, duration: 60 * time.Second},
 		variant{id: 3909, duration: 60 * time.Second},
 	)
+
+	// Hyjal report 3ik82vQvIpLyk_RL records summons 10479 -> 7413,
+	// 10601 -> 7469 and 17354 -> 11100. Classic spell tooltips specify two
+	// minutes for resistance totems and 12 seconds for Mana Tide. Forever's
+	// resistance duration is selected by EntryIsTotemForFlavor above.
+	// Sources: https://nether.wowhead.com/{classic,forever}/tooltip/spell/{10479,10601,17354}
+	// Totemic Mastery (16189) changes radius, not duration, in both datasets.
+	// Do not inherit the existing duration modifier from other totem families.
+	register("Frost Resistance Totem", 0,
+		variant{id: 7413, duration: 120 * time.Second})
+	register("Nature Resistance Totem", 0,
+		variant{id: 7469, duration: 120 * time.Second})
+	register("Mana Tide Totem", 0,
+		variant{id: 11100, duration: 12 * time.Second})
 
 	register("Fire Resistance Totem",
 		modifierTotemicMastery,
