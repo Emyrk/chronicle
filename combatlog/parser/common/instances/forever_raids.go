@@ -35,10 +35,11 @@ var (
 	}
 
 	HyjalSummitFactory = &CommonFactory{
-		Name:          "Hyjal Summit",
-		Category:      InstanceCategoryRaid,
-		ZoneNames:     []string{"hyjal summit"},
-		InstanceTypes: []string{"raid"},
+		Name:      "Hyjal Summit",
+		Category:  InstanceCategoryRaid,
+		ZoneNames: []string{"hyjal summit"},
+		// Forever's raw ZONE_CHANGE uses difficulty 242 for this raid.
+		InstanceTypes: []string{"raid", "242"},
 		MapIDs:        []uint32{2981},
 		Hostiles:      FromMapFunc(HyjalSummitHostiles),
 		BossCount: func(database.WoWFlavor) *int {

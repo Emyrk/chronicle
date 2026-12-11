@@ -63,6 +63,23 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 	}
 }
 
+// Zones observed in combatlog-2a68f70d-db5a-4063-947d-04c2d31739d8.txt.
+func TestForeverHyjalLogZones(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
+	reg := RegistryForFlavor(slog.Default(), flavor)
+	for _, name := range []string{"Hyjal Summit", "The Rootspire", "The Undergrove"} {
+		instance := reg.GetInstance(t.Context(), false,
+			zone.Zone{Name: name, MapID: 2981, IsInstance: true, InstanceType: "242"},
+			unitdb.New(flavor), flavor)
+		require.NotNil(t, instance, name)
+		require.Equal(t, "Hyjal Summit", instance.Name())
+	}
+	require.Nil(t, reg.GetInstance(t.Context(), false,
+		zone.Zone{Name: "Mount Hyjal", MapID: 2981, IsInstance: false, InstanceType: "0"},
+		unitdb.New(flavor), flavor))
+}
+
 func TestForeverReleaseOnyxiaBaseline(t *testing.T) {
 	t.Parallel()
 	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
