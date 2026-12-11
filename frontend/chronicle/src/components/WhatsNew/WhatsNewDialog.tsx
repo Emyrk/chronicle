@@ -78,7 +78,14 @@ export function WhatsNewDialog({ open, onOpenChange }: WhatsNewDialogProps) {
               Manage storage
               <ArrowRight className="h-4 w-4" />
             </Link>
-            {/* Blog routes mount a separate app entry, so this link must reload the document. */}
+            {/* Blog routes mount a separate app entry, so these links must reload the document. */}
+            <a
+              href={whatsNewLink("/blog/automatic-storage-cleanup", "whats_new_primary", "automatic_storage_cleanup")}
+              onClick={close}
+              className="text-sm text-quality-uncommon transition-colors hover:text-foreground"
+            >
+              Read about automatic cleanup
+            </a>
             <a
               href={whatsNewLink("/blog", "whats_new_archive", "automatic_storage_cleanup")}
               onClick={close}
