@@ -478,6 +478,33 @@ func UpperTowerOfKarazhanSpeedrunRequirements() []rankings.SpeedrunRequirement {
 	}
 }
 
+// HyjalSummitSpeedrunRequirements is a provisional boss-only full-clear policy,
+// with no required kill order or trash quota. The four suspected Council actors
+// are separate requirements so repeated kills of one cannot replace another.
+// The Battalion controller is an explicitly approved guess: it may never die,
+// leaving real clears incomplete until a full-clear log establishes the rule.
+// See docs/forever-level-60-raids.md for evidence and unresolved identities.
+func HyjalSummitSpeedrunRequirements() []rankings.SpeedrunRequirement {
+	return []rankings.SpeedrunRequirement{
+		{Name: "Bandalar", EntryIDs: []uint32{249790}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Time-Lost Battalion Controller (provisional)", EntryIDs: []uint32{263564}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Old Gloomlurker", EntryIDs: []uint32{250070}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Kathris the Haunted", EntryIDs: []uint32{250077}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Elder Minderel", EntryIDs: []uint32{253861}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Council of Thorns: Elder Sendariel (provisional)", EntryIDs: []uint32{250082}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Council of Thorns: Lady Starsong (provisional)", EntryIDs: []uint32{250083}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Council of Thorns: Baelin Ashleaf (provisional)", EntryIDs: []uint32{250084}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Council of Thorns: Mave Whisperwind (provisional)", EntryIDs: []uint32{250085}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "The Wild King", EntryIDs: []uint32{250079}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Ancient of Decay", EntryIDs: []uint32{250076}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Sylvestris Dusksong", EntryIDs: []uint32{257638}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Gharalis the Abyssal", EntryIDs: []uint32{250075}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Anara Chillwind", EntryIDs: []uint32{249787}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Tracker Stillwind", EntryIDs: []uint32{250074}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+		{Name: "Nythus the Dreambound", EntryIDs: []uint32{250078}, Count: 1, Category: rankings.SpeedrunCategoryBosses},
+	}
+}
+
 // BarrowDeepsSpeedrunRequirements requires all bosses, with no trash quota.
 // Keep Ravus and Darlissa separate so each actor must die, not just any two
 // spawns from their shared encounter. This list does not impose a kill order.

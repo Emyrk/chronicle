@@ -48,10 +48,14 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 			deferDeath      bool
 		}{
 			{249790, "Bandalar, Summit Guardian", "Bandalar", false},
+			{263564, "Time-Lost Battalion Controller", "Time-Lost Battalion", false},
 			{250070, "Old Gloomlurker", "Old Gloomlurker", false},
 			{250077, "Kathris", "Kathris the Haunted", false},
 			{253861, "Elder Minderel", "Elder Minderel", false},
 			{250082, "Elder Sendariel", "Council of Thorns", true},
+			{250083, "Lady Starsong", "Council of Thorns", true},
+			{250084, "Baelin Ashleaf", "Council of Thorns", true},
+			{250085, "Mave Whisperwind", "Council of Thorns", true},
 			{250079, "Valdrus Blackthorne", "The Wild King", false},
 			{250076, "Ancient of Decay", "Ancient of Decay", false},
 			{257638, "Sylvestris Dusksong", "Sylvestris Dusksong", false},
@@ -149,10 +153,8 @@ func TestHyjalSummitRankings(t *testing.T) {
 		if flavor.Has(database.FlavorWoWForever) {
 			require.NotNil(t, instance.rankingRules)
 			require.NotNil(t, instance.dpsTracker)
-			// Ratings do not imply full-clear eligibility while Battalion and
-			// Council completion requirements remain unverified.
-			require.Nil(t, instance.rankingRules.Speedrun)
-			require.Nil(t, instance.speedrunTracker)
+			require.NotNil(t, instance.rankingRules.Speedrun)
+			require.NotNil(t, instance.speedrunTracker)
 		} else {
 			require.Nil(t, instance.rankingRules)
 			require.Nil(t, instance.dpsTracker)
@@ -182,6 +184,68 @@ func TestBarrowDeepsSpeedrunRequirements(t *testing.T) {
 func TestBarrowDeepsSpeedrunRequiresEveryBoss(t *testing.T) {
 	t.Parallel()
 	rules := BarrowDeepsFactory.FlavoredRankings(database.WoWFlavor{database.FlavorWoWForever})
+	require.NotNil(t, rules.Speedrun)
+	for _, missing := range rules.Speedrun.Requirements {
+		t.Run(missing.Name, func(t *testing.T) {
+			t.Parallel()
+			tracker := rankings.NewSpeedrunTracker(*rules.Speedrun, nil, nil)
+			start := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+			fight := uuid.New()
+			tracker.FightStarted(fight, messages.TimedOut(start))
+			kill := func(entry uint32, spawn uint32, at time.Time) {
+				tracker.ActivityChange(messages.TimedOut(at), &slainReentryCharacter{
+					id: guid.GUID(0xF130000000000000 | uint64(entry)<<24 | uint64(spawn)),
+				})
+			}
+			for _, requirement := range rules.Speedrun.Requirements {
+				if requirement.Name != missing.Name {
+					kill(requirement.EntryIDs[0], 1, start.Add(time.Minute))
+					// Repeated kills of other bosses cannot satisfy the missing actor.
+					kill(requirement.EntryIDs[0], 2, start.Add(time.Minute))
+				}
+			}
+			tracker.FightEnded(fight, messages.TimedOut(start.Add(time.Minute)))
+			require.False(t, tracker.Result().Qualified)
+			tracker.FightStarted(fight, messages.TimedOut(start.Add(2*time.Minute)))
+			kill(missing.EntryIDs[0], 1, start.Add(3*time.Minute))
+			tracker.FightEnded(fight, messages.TimedOut(start.Add(3*time.Minute)))
+			require.True(t, tracker.Result().Qualified)
+			require.Equal(t, 3*time.Minute, tracker.Result().Duration)
+		})
+	}
+}
+
+func TestHyjalSummitSpeedrunRequirements(t *testing.T) {
+	t.Parallel()
+	rules := HyjalSummitFactory.FlavoredRankings(database.WoWFlavor{database.FlavorWoWForever})
+	require.NotNil(t, rules.Speedrun)
+	// Each suspected Council actor and the Battalion controller is required separately.
+	want := map[uint32]string{
+		249790: "Bandalar", 263564: "Time-Lost Battalion Controller (provisional)",
+		250070: "Old Gloomlurker", 250077: "Kathris the Haunted", 253861: "Elder Minderel",
+		250082: "Council of Thorns: Elder Sendariel (provisional)",
+		250083: "Council of Thorns: Lady Starsong (provisional)",
+		250084: "Council of Thorns: Baelin Ashleaf (provisional)",
+		250085: "Council of Thorns: Mave Whisperwind (provisional)",
+		250079: "The Wild King", 250076: "Ancient of Decay", 257638: "Sylvestris Dusksong",
+		250075: "Gharalis the Abyssal", 249787: "Anara Chillwind", 250074: "Tracker Stillwind", 250078: "Nythus the Dreambound",
+	}
+	require.Len(t, rules.Speedrun.Requirements, len(want))
+	for _, requirement := range rules.Speedrun.Requirements {
+		require.Len(t, requirement.EntryIDs, 1)
+		entry := requirement.EntryIDs[0]
+		require.Equal(t, want[entry], requirement.Name)
+		require.Equal(t, 1, requirement.Count)
+		require.True(t, HyjalSummitHostiles(database.WoWFlavor{database.FlavorWoWForever})[entry].Boss)
+		require.Equal(t, rankings.SpeedrunCategoryBosses, requirement.Category)
+		delete(want, entry)
+	}
+	require.Empty(t, want)
+}
+
+func TestHyjalSummitSpeedrunRequiresEveryBoss(t *testing.T) {
+	t.Parallel()
+	rules := HyjalSummitFactory.FlavoredRankings(database.WoWFlavor{database.FlavorWoWForever})
 	require.NotNil(t, rules.Speedrun)
 	for _, missing := range rules.Speedrun.Requirements {
 		t.Run(missing.Name, func(t *testing.T) {

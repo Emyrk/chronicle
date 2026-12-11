@@ -33,8 +33,9 @@ Chillhowl are now log-confirmed in The Barrow Deeps, with failed attempts only.
 The Barrow Deeps enables boss performance rankings and a boss-only full-clear
 speedrun: kill every boss, including both Ravus and Darlissa, with no trash quota
 or required kill order. Its lockout resets once per week (user-confirmed).
-Progression order remains unverified, and Hyjal has no speedrun rules. The supported-instance comments expose the incomplete actor
-coverage and unverified kill/wipe detection. Creature and vehicle templates are
+Progression order remains unverified. Hyjal now uses the explicitly approved
+provisional all-boss speedrun policy below. Supported-instance comments expose
+the guessed Council/Battalion requirements and unverified completion mechanics. Creature and vehicle templates are
 scoped to the relevant raid and Forever flavor, never pets or gameobjects.
 
 Onyxia retains the existing Classic definition: map 249, boss entry 10184,
@@ -71,6 +72,27 @@ These settings are scoped to Forever. TBC's different Hyjal Summit boss roster,
 Renown awards, and career configuration must remain unchanged. Configuring the
 published roster does not establish missing creature identities or completion
 mechanics, and must not be used as evidence that a full-clear speedrun qualifies.
+
+### Provisional Hyjal full-clear speedrun policy
+
+The user approved trying an all-boss policy until a good full-clear log is
+available. There is no trash quota or required kill order. The tracker requires
+**16 distinct actor requirements across 13 encounters**:
+
+- Every previously registered individual boss, retaining Kathris entry 250077.
+- Each suspected Council member separately: 250082, 250083, 250084, and 250085.
+- Time-Lost Battalion Controller 263564 as a provisional completion proxy.
+
+Each requirement needs one recorded kill. Repeated kills of one Council member
+cannot substitute for a different member, and a missing Battalion controller
+keeps the run incomplete. The Council and controller proof labels explicitly
+say **provisional**. The configured encounter count and Renown total remain 13.
+
+**Known risk:** the controller may never die, so legitimate clears may remain
+incomplete. Council membership and completion are also guesses. The current
+tracker accumulates kills across the run; these rules do not prove a successful
+single Council attempt. Do not present this policy as log-validated full-clear
+detection. Replace the guesses after reviewing a successful full-clear log.
 
 ### Flavor-specific career policies
 
@@ -164,13 +186,14 @@ Sendariel has the existing criteria association with Council of Thorns.
 The Forever tooltip identifies [263564](https://nether.wowhead.com/forever/tooltip/npc/263564)
 as **Time-Lost Battalion Controller**, with no map data. This NPC is absent from
 the supplied log. A controller name is not proof of a killable boss or completion
-condition; do not use its death as a speedrun requirement without evidence.
+condition. Its death is used only as an explicitly approved provisional proxy,
+not a verified completion signal.
 
 The log also contains [254472 Kathris](https://nether.wowhead.com/forever/tooltip/npc/254472)
 in combat during Gharalis attempts. This is distinct from provisional boss
 250077. Do not substitute it or require both without phase/encounter evidence.
 A successful Council and Battalion log, plus clarification of these Kathris
-entries, is needed before enabling a defensible full-clear speedrun.
+entries, is needed to replace the provisional speedrun guesses with verified rules.
 
 ## Provisional boss identity sources
 
@@ -213,11 +236,12 @@ confirms two identities, but does not establish successful completion mechanics.
 | [250074](https://nether.wowhead.com/forever/tooltip/npc/250074) | Tracker Stillwind | Tracker Stillwind | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/250074) |
 | [250078](https://nether.wowhead.com/forever/tooltip/npc/250078) | Nythus the Dreambound | Nythus the Dreambound | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/250078) |
 
-Time-Lost Battalion has no identified actors and is not registered. Elder Sendariel
-is the only identified Council of Thorns actor; remaining members are unknown.
+Time-Lost Battalion now provisionally uses controller 263564. Council of Thorns
+provisionally includes entries 250082, 250083, 250084, and 250085. These additions
+are trial rules, not newly verified encounter membership or completion evidence.
 Ravus and Darlissa retain distinct NPC names but share one encounter name.
-Immediate boss-death termination is disabled for both paired actors and Elder
-Sendariel using the existing opt-out. This is not a completion algorithm and does
+Immediate boss-death termination is disabled for both paired actors and all four
+suspected Council members using the existing opt-out. This is not a completion algorithm and does
 not validate generic kill/wipe results. Counts remain 8 and 13 encounters, not
 counts of registered creature entries. No custom mechanics are inferred.
 

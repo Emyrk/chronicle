@@ -8,8 +8,8 @@ import (
 )
 
 // Map IDs and names come from wowf 1.60.1.71346 Map.db2. Boss identities
-// are provisional Forever database/criteria matches except the log-confirmed
-// Well of Sorrow and Chillhowl identities. Their observed attempts were all wipes.
+// combine provisional Forever database/criteria matches and log observations.
+// Hyjal's Council membership and Battalion controller are approved trial guesses.
 // See docs/forever-level-60-raids.md for sources and unresolved completion rules.
 var (
 	BarrowDeepsFactory = &CommonFactory{
@@ -46,8 +46,9 @@ var (
 			if !flavor.Has(database.FlavorWoWForever) {
 				return nil
 			}
-			// Enable performance tracking independently of full-clear speedruns.
-			return &rankings.Rankings{}
+			return &rankings.Rankings{
+				Speedrun: &rankings.SpeedrunRules{Requirements: HyjalSummitSpeedrunRequirements()},
+			}
 		},
 		BossCount: func(database.WoWFlavor) *int {
 			count := 13
@@ -114,8 +115,15 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		250070: {Name: "Old Gloomlurker", EncounterName: "Old Gloomlurker", Affiliation: types.AffiliationHostile, Boss: true},
 		250077: {Name: "Kathris", EncounterName: "Kathris the Haunted", Affiliation: types.AffiliationHostile, Boss: true},
 		253861: {Name: "Elder Minderel", EncounterName: "Elder Minderel", Affiliation: types.AffiliationHostile, Boss: true},
-		// Membership/completion is unresolved; one actor dying must not end the encounter.
+		// Provisional Council membership approved for trial speedruns. One actor's
+		// death must not end the shared encounter; validate against a full-clear log.
 		250082: {Name: "Elder Sendariel", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		250083: {Name: "Lady Starsong", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		250084: {Name: "Baelin Ashleaf", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		250085: {Name: "Mave Whisperwind", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		// This controller is a provisional completion proxy, not a confirmed
+		// killable boss. If it never dies, speedruns intentionally stay incomplete.
+		263564: {Name: "Time-Lost Battalion Controller", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true},
 		250079: {Name: "Valdrus Blackthorne", EncounterName: "The Wild King", Affiliation: types.AffiliationHostile, Boss: true},
 		250076: {Name: "Ancient of Decay", EncounterName: "Ancient of Decay", Affiliation: types.AffiliationHostile, Boss: true},
 		257638: {Name: "Sylvestris Dusksong", EncounterName: "Sylvestris Dusksong", Affiliation: types.AffiliationHostile, Boss: true},
@@ -125,12 +133,9 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		250078: {Name: "Nythus the Dreambound", EncounterName: "Nythus the Dreambound", Affiliation: types.AffiliationHostile, Boss: true},
 		// Observed creature templates in combatlog-2a68f70d-db5a-4063-947d-04c2d31739d8 (1).txt.
 		// Hostile flags support affiliation, including self-aura-only Abominations.
-		// Keep these ordinary: council membership/completion and the relationship
-		// between Kathris 254472 and boss 250077 remain unresolved.
+		// Keep the remaining observed units ordinary. Council trial identities are
+		// above; the relationship between Kathris 254472 and boss 250077 is unresolved.
 		249823: {Name: "Treant", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Bandalar's Force of Nature (1250350)
-		250083: {Name: "Lady Starsong", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
-		250084: {Name: "Baelin Ashleaf", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
-		250085: {Name: "Mave Whisperwind", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		253745: {Name: "Steelbark Ancient", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		254472: {Name: "Kathris", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		256478: {Name: "Druid of the Claw", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},

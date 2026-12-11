@@ -93,7 +93,13 @@ func checkForeverHyjalLog(t *testing.T, path string, want, wantBoundaries map[st
 		require.NotNil(t, result.RankingRules)
 		require.NotNil(t, result.Rankings)
 		require.NotEmpty(t, result.Rankings.DPS, "Hyjal must emit performance evidence")
-		require.Nil(t, result.Rankings.Speedrun, "unverified full-clear requirements must not qualify")
+		require.NotNil(t, result.Rankings.Speedrun)
+		require.False(t, result.Rankings.Speedrun.Qualified, "partial log must not qualify as a full clear")
+		require.Len(t, result.Rankings.Speedrun.Proof, 16)
+		for _, proof := range result.Rankings.Speedrun.Proof {
+			expectedKill := proof.Requirement.Name == "Bandalar" || (proof.Requirement.Name == "Old Gloomlurker" && want["Old Gloomlurker"][1] > 0)
+			require.Equal(t, expectedKill, proof.Satisfied, proof.Requirement.Name)
+		}
 		for _, enc := range result.Encounters {
 			if !enc.Boss {
 				continue

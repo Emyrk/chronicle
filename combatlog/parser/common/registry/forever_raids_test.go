@@ -25,7 +25,7 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 		entries int
 	}{
 		{"The Barrow Deeps", "Barrow Deeps", 3052, 8, 31},
-		{"Hyjal Summit", "Hyjal Summit", 2981, 13, 30},
+		{"Hyjal Summit", "Hyjal Summit", 2981, 13, 31},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
@@ -42,7 +42,8 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 				require.NotNil(t, entry.SpeedrunRules)
 				require.Len(t, entry.SpeedrunRules.Requirements, 9)
 			} else {
-				require.Nil(t, entry.SpeedrunRules)
+				require.NotNil(t, entry.SpeedrunRules)
+				require.Len(t, entry.SpeedrunRules.Requirements, 16)
 			}
 			require.Nil(t, vanilla.EntryByName(tc.name))
 
