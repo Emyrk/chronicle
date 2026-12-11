@@ -63,6 +63,7 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 				require.False(t, id.IsPet())
 				entry, ok := id.GetEntry()
 				require.True(t, ok)
+				provisionalCouncil := entry == 250083 || entry == 250084 || entry == 250085
 				matched := flavor.Has(database.FlavorWoWForever) && (!sample.zoneOnly || factory == HyjalSummitFactory)
 				for _, high := range []uint64{0xF130000000000000, 0xF150000000000000, 0xF110000000000000, 0xF140000000000000} {
 					probe := guid.GUID(high | uint64(entry)<<24 | 1)
@@ -76,6 +77,13 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 						category = sample.category
 						if sample.zoneOnly {
 							identity = Identity{Name: sample.name, Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}
+							if provisionalCouncil {
+								// Preserve the observed ordinary category while applying the approved trial boss role.
+								identity.Category = ""
+								identity.EncounterName = "Council of Thorns"
+								identity.Boss = true
+								identity.BossDeathDoesNotEndEncounter = true
+							}
 						}
 					}
 					// Shared totem templates are recognized in every flavor, but only
@@ -92,7 +100,7 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 					require.Equal(t, category, units.Category(probe, idf), "%s %v %s", factory.Name, flavor, sample.name)
 					require.Equal(t, identity, idf.IdentifyUnit(probe))
 					require.Equal(t, matched && creature && sample.zoneOnly, identity.CanBattle())
-					require.False(t, identity.Boss)
+					require.Equal(t, matched && creature && provisionalCouncil, identity.Boss)
 					direct := unitdb.CategoryUnknown
 					if matched && creature && sample.zoneOnly {
 						direct = sample.category

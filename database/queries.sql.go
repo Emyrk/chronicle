@@ -15395,7 +15395,7 @@ func (q *sqlQuerier) LeaderboardCareerVariantActiveInRealm(ctx context.Context, 
 const listLeaderboardCareerVariants = `-- name: ListLeaderboardCareerVariants :many
 SELECT instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight FROM leaderboard_career_variants
 WHERE required_flavors <@ $1::text[]
-ORDER BY instance_name, difficulty_name, max_players
+ORDER BY instance_name, difficulty_name, max_players, required_flavors
 `
 
 func (q *sqlQuerier) ListLeaderboardCareerVariants(ctx context.Context, flavors []string) ([]LeaderboardCareerVariant, error) {
@@ -15430,8 +15430,8 @@ const upsertLeaderboardCareerVariant = `-- name: UpsertLeaderboardCareerVariant 
 INSERT INTO leaderboard_career_variants
 (instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
-ON CONFLICT (instance_name, difficulty_name, max_players) DO UPDATE SET
-required_flavors = EXCLUDED.required_flavors, include_average = EXCLUDED.include_average,
+ON CONFLICT (instance_name, difficulty_name, max_players, required_flavors) DO UPDATE SET
+include_average = EXCLUDED.include_average,
 include_renown = EXCLUDED.include_renown, weight = EXCLUDED.weight
 `
 

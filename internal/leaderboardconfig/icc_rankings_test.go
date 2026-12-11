@@ -132,6 +132,7 @@ func TestIcecrownCitadelRankingMigrationRoundTrip(t *testing.T) {
 
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
+	removeForeverHyjalSeeds(t, ctx, pool)
 	db := database.New(pool)
 	before, err := leaderboardconfig.Resolve(ctx, db, database.WoWFlavor{database.FlavorWrath}, nil)
 	require.NoError(t, err)

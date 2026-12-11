@@ -33,8 +33,9 @@ Chillhowl are now log-confirmed in The Barrow Deeps, with failed attempts only.
 The Barrow Deeps enables boss performance rankings and a boss-only full-clear
 speedrun: kill every boss, including both Ravus and Darlissa, with no trash quota
 or required kill order. Its lockout resets once per week (user-confirmed).
-Progression order remains unverified, and Hyjal has no speedrun rules. The supported-instance comments expose the incomplete actor
-coverage and unverified kill/wipe detection. Creature and vehicle templates are
+Progression order remains unverified. Hyjal now uses the explicitly approved
+provisional all-boss speedrun policy below. Supported-instance comments expose
+the guessed Council/Battalion requirements and unverified completion mechanics. Creature and vehicle templates are
 scoped to the relevant raid and Forever flavor, never pets or gameobjects.
 
 Onyxia retains the existing Classic definition: map 249, boss entry 10184,
@@ -58,6 +59,62 @@ not an invented `Normal/10`. It does not backfill historical results. After
 deployment, reparse existing reports and let the ratings pipeline process the
 new evidence. No production reparse or ratings rebuild has been performed as
 part of this change.
+
+## Hyjal Summit ratings calibration
+
+The approved calibration is career weight **1.5** and **one Renown per encounter**
+across the thirteen-encounter roster below, totaling **13 Renown per full clear**.
+Council of Thorns and Time-Lost Battalion each award once as a shared encounter,
+not once per actor. This puts both the full-clear Renown total and career weight
+above The Barrow Deeps (11 Renown and weight 1).
+
+These settings are scoped to Forever. TBC's different Hyjal Summit boss roster,
+Renown awards, and career configuration must remain unchanged. Configuring the
+published roster does not establish missing creature identities or completion
+mechanics, and must not be used as evidence that a full-clear speedrun qualifies.
+
+### Provisional Hyjal full-clear speedrun policy
+
+The user approved trying an all-boss policy until a good full-clear log is
+available. There is no trash quota or required kill order. The tracker requires
+**16 distinct actor requirements across 13 encounters**:
+
+- Every previously registered individual boss, retaining Kathris entry 250077.
+- Each suspected Council member separately: 250082, 250083, 250084, and 250085.
+- Time-Lost Battalion Controller 263564 as a provisional completion proxy.
+
+Each requirement needs one recorded kill. Repeated kills of one Council member
+cannot substitute for a different member, and a missing Battalion controller
+keeps the run incomplete. The Council and controller proof labels explicitly
+say **provisional**. The configured encounter count and Renown total remain 13.
+
+**Known risk:** the controller may never die, so legitimate clears may remain
+incomplete. Council membership and completion are also guesses. The current
+tracker accumulates kills across the run; these rules do not prove a successful
+single Council attempt. Do not present this policy as log-validated full-clear
+detection. Replace the guesses after reviewing a successful full-clear log.
+
+### Flavor-specific career policies
+
+TBC and Forever both use the career tuple `Hyjal Summit / '' / 0`. The career
+configuration key therefore includes the sorted `required_flavors` set, allowing
+the two policies to coexist without changing the public career identity.
+Upserts address that exact flavor policy. If multiple policies match one career
+tuple for the selected flavors, resolution fails closed instead of combining or
+silently choosing a policy. There is no implicit most-specific-policy override.
+
+Migration `000405` changes the career configuration key and seeds the Forever
+roster, awards, and weight. It does not rewrite historical scores or scan raid
+history. Existing reports need reparsing after deployment to emit performance
+evidence, followed by normal ratings processing.
+
+**Deployment prerequisite:** run the count/size preview in the migration against
+production before deployment. Production cardinality and index size could not be
+verified during implementation. Replacing the primary key needs an exclusive
+lock and rebuilds its index; the five-second lock timeout bounds acquisition,
+not index-build time. Migration failure blocks service startup, so confirm the
+configuration table is small and free of long-running conflicting transactions.
+No production migration, reparse, or ratings rebuild was performed here.
 
 ## Published encounter rosters
 
@@ -103,6 +160,41 @@ and Sonya Darkhallow as behind the Brooch of the Wardens gate.
 The guide suspects The Wild King is the final encounter but does not confirm it.
 Council and battalion membership and completion conditions still need evidence.
 
+### Hyjal completion research, 2026-12-11
+
+The supplied `combatlog-2a68f70d-db5a-4063-947d-04c2d31739d8.txt` confirms
+Bandalar and Old Gloomlurker kills, and failed Ancient of Decay and Gharalis
+attempts. Its Hyjal zone markers use map 2981 and numeric difficulty 242; the
+parser retains that as instance type, not a named difficulty or player-count
+cohort. Gharalis uses Vehicle GUIDs. It contains no successful Battalion or
+Council encounter, so full-clear speedrun requirements remain unverified.
+
+The log observes four possible Council actors with hostile flags, aura events,
+and spell casts, but no damage or deaths:
+
+| Entry | Name | Forever tooltip title |
+| --- | --- | --- |
+| [250082](https://nether.wowhead.com/forever/tooltip/npc/250082) | Elder Sendariel | Druid of Thorns |
+| [250083](https://nether.wowhead.com/forever/tooltip/npc/250083) | Lady Starsong | Augur of Thorns |
+| [250084](https://nether.wowhead.com/forever/tooltip/npc/250084) | Baelin Ashleaf | Naturalist of Thorns |
+| [250085](https://nether.wowhead.com/forever/tooltip/npc/250085) | Mave Whisperwind | Priestess of Thorns |
+
+Their titles and clustered tooltip locations in zone 16597 support investigating
+Council membership, not assuming a complete four-death requirement. Only
+Sendariel has the existing criteria association with Council of Thorns.
+
+The Forever tooltip identifies [263564](https://nether.wowhead.com/forever/tooltip/npc/263564)
+as **Time-Lost Battalion Controller**, with no map data. This NPC is absent from
+the supplied log. A controller name is not proof of a killable boss or completion
+condition. Its death is used only as an explicitly approved provisional proxy,
+not a verified completion signal.
+
+The log also contains [254472 Kathris](https://nether.wowhead.com/forever/tooltip/npc/254472)
+in combat during Gharalis attempts. This is distinct from provisional boss
+250077. Do not substitute it or require both without phase/encounter evidence.
+A successful Council and Battalion log, plus clarification of these Kathris
+entries, is needed to replace the provisional speedrun guesses with verified rules.
+
 ## Provisional boss identity sources
 
 Exact NPC names and creature IDs were checked against Wowhead's Forever tooltip
@@ -144,11 +236,12 @@ confirms two identities, but does not establish successful completion mechanics.
 | [250074](https://nether.wowhead.com/forever/tooltip/npc/250074) | Tracker Stillwind | Tracker Stillwind | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/250074) |
 | [250078](https://nether.wowhead.com/forever/tooltip/npc/250078) | Nythus the Dreambound | Nythus the Dreambound | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/250078) |
 
-Time-Lost Battalion has no identified actors and is not registered. Elder Sendariel
-is the only identified Council of Thorns actor; remaining members are unknown.
+Time-Lost Battalion now provisionally uses controller 263564. Council of Thorns
+provisionally includes entries 250082, 250083, 250084, and 250085. These additions
+are trial rules, not newly verified encounter membership or completion evidence.
 Ravus and Darlissa retain distinct NPC names but share one encounter name.
-Immediate boss-death termination is disabled for both paired actors and Elder
-Sendariel using the existing opt-out. This is not a completion algorithm and does
+Immediate boss-death termination is disabled for both paired actors and all four
+suspected Council members using the existing opt-out. This is not a completion algorithm and does
 not validate generic kill/wipe results. Counts remain 8 and 13 encounters, not
 counts of registered creature entries. No custom mechanics are inferred.
 

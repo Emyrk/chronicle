@@ -4479,7 +4479,7 @@ ALTER TABLE ONLY leaderboard_career_subjects
     ADD CONSTRAINT leaderboard_career_subjects_pkey PRIMARY KEY (tenant_id, subject_kind, realm_id, subject_id, player_class, player_spec, player_sub_spec);
 
 ALTER TABLE ONLY leaderboard_career_variants
-    ADD CONSTRAINT leaderboard_career_variants_pkey PRIMARY KEY (instance_name, difficulty_name, max_players);
+    ADD CONSTRAINT leaderboard_career_variants_pkey PRIMARY KEY (instance_name, difficulty_name, max_players, required_flavors);
 
 ALTER TABLE ONLY leaderboard_dirty_careers
     ADD CONSTRAINT leaderboard_dirty_careers_pkey PRIMARY KEY (tenant_id);
