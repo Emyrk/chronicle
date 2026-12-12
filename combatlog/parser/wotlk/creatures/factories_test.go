@@ -53,6 +53,29 @@ func TestWotLKEncounterFactoriesTreatIronConstructTimeoutAsDeath(t *testing.T) {
 	}
 }
 
+func TestWotLKEncounterFactoriesTreatSaroniteVaporsTimeoutAsDeath(t *testing.T) {
+	t.Parallel()
+
+	all := characters.NewCharacters(
+		unitdb.New(database.WoWFlavor{database.FlavorVanilla, database.FlavorWrath}),
+		NewCharacterFactories(database.WoWFlavor{database.FlavorVanilla, database.FlavorWrath}),
+		identifier.NewIdentifier(map[uint32]identifier.Identity{}),
+	)
+	player := guid.GUID(1)
+	vaporID := wotlkEntryGUID(0xF130000000000000, 33488)
+	start := time.Date(2026, time.December, 12, 2, 46, 0, 0, time.UTC)
+
+	_, err := all.Process(testDamage(start, vaporID, player))
+	require.NoError(t, err)
+	_, err = all.Process(messages.TimedOut(start.Add(61 * time.Second)))
+	require.NoError(t, err)
+
+	vapor, ok := all.Get(vaporID)
+	require.True(t, ok)
+	require.False(t, vapor.IsActive())
+	require.Equal(t, period.EndStateSlain, vapor.LastEndState())
+}
+
 func TestWotLKEncounterFactoriesKillTempestMinionsWithEmalon(t *testing.T) {
 	t.Parallel()
 
