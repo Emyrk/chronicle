@@ -874,12 +874,17 @@ func (a *API) AdminBulkReparseLogs(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	httpapi.Write(ctx, w, http.StatusOK, a.bulkReparseLogs(ctx, req.LogIDs))
+}
+
+// bulkReparseLogs preserves the admin bulk operation's storage and realm checks.
+func (a *API) bulkReparseLogs(ctx context.Context, logIDs []uuid.UUID) chroniclesdk.AdminBulkSelectedReparseResponse {
 	resp := chroniclesdk.AdminBulkSelectedReparseResponse{
-		Requested: len(req.LogIDs),
+		Requested: len(logIDs),
 		Failed:    make([]chroniclesdk.AdminBulkLogFailure, 0),
 	}
 
-	for _, logID := range req.LogIDs {
+	for _, logID := range logIDs {
 		files, err := a.Zed.GetWoWLogFilesByGroupID(ctx, logID)
 		if err != nil {
 			resp.Failed = append(resp.Failed, chroniclesdk.AdminBulkLogFailure{
@@ -919,7 +924,7 @@ func (a *API) AdminBulkReparseLogs(w http.ResponseWriter, r *http.Request) {
 		resp.Enqueued++
 	}
 
-	httpapi.Write(ctx, w, http.StatusOK, resp)
+	return resp
 }
 
 func (a *API) AdminBulkReparseOutdatedInstances(w http.ResponseWriter, r *http.Request) {

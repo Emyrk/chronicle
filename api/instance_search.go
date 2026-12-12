@@ -16,6 +16,7 @@ import (
 	"github.com/Emyrk/chronicle/api/chronauth"
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
 	"github.com/Emyrk/chronicle/api/httpapi"
+	"github.com/Emyrk/chronicle/api/httpmw"
 	"github.com/Emyrk/chronicle/database/authz"
 	"github.com/Emyrk/chronicle/database/authz/policy"
 	"github.com/Emyrk/chronicle/internal/instancesearch"
@@ -194,4 +195,65 @@ func instanceSearchClientIP(r *http.Request) string {
 		return r.RemoteAddr
 	}
 	return host
+}
+
+func (api *API) instanceSearchReparseRoute() http.Handler {
+	return api.Auth.Authenticated(false)(httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanAdmin_logs_User)(http.HandlerFunc(api.InstanceSearchReparse)))
+}
+
+// InstanceSearchReparse resolves the complete submitted search before mutating
+// any uploads. Enqueueing while paging could change the search's result set.
+func (api *API) InstanceSearchReparse(w http.ResponseWriter, r *http.Request) {
+	start := time.Now()
+	caller := instanceSearchCaller(r)
+	var q chroniclesdk.InstanceSearchQuery
+	if err := json.NewDecoder(io.LimitReader(r.Body, instanceSearchMaxBody)).Decode(&q); err != nil {
+		api.invalidSearchBody(w, r, caller, err, false, start)
+		return
+	}
+	ids, result := collectSearchLogIDs(r.Context(), q,
+		func(ctx context.Context, q chroniclesdk.InstanceSearchQuery) (chroniclesdk.InstanceSearchResponse, serviceinstancesearch.Result) {
+			return api.instanceSearch.Search(ctx, caller, q)
+		},
+		func(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+			instance, err := api.Zed.Instance(ctx, id)
+			return instance.LogGroupID, err
+		})
+	writeSearchResult(w, r, result, false)
+	if result.Err != nil {
+		return
+	}
+	httpapi.Write(r.Context(), w, http.StatusOK, api.bulkReparseLogs(r.Context(), ids))
+}
+
+func collectSearchLogIDs(ctx context.Context, q chroniclesdk.InstanceSearchQuery,
+	search func(context.Context, chroniclesdk.InstanceSearchQuery) (chroniclesdk.InstanceSearchResponse, serviceinstancesearch.Result),
+	logID func(context.Context, uuid.UUID) (uuid.UUID, error),
+) ([]uuid.UUID, serviceinstancesearch.Result) {
+	// Ignore a caller's display page: this operation always starts at the beginning.
+	q.Cursor = nil
+	q.Limit = 100
+	ids := make([]uuid.UUID, 0)
+	seen := make(map[uuid.UUID]bool)
+	for {
+		page, result := search(ctx, q)
+		if result.Err != nil {
+			return nil, result
+		}
+		for _, row := range page.Results {
+			id, err := logID(ctx, row.ID)
+			if err != nil {
+				result.Err = err
+				return nil, result
+			}
+			if !seen[id] {
+				seen[id] = true
+				ids = append(ids, id)
+			}
+		}
+		if page.Next == nil {
+			return ids, result
+		}
+		q.Cursor = page.Next
+	}
 }
