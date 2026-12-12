@@ -1222,6 +1222,8 @@ type sqlcQuerier interface {
 	PreviewEncounterDifficultyBackfillBatch(ctx context.Context, arg PreviewEncounterDifficultyBackfillBatchParams) (PreviewEncounterDifficultyBackfillBatchRow, error)
 	// One statement snapshot: no source, canonical, or dirty-row locks. Missing
 	// stages yield only available evidence. No normalized parse score is selected.
+	// Clean and partial encounters both confirm a boss kill. Use the existing ranked
+	// player metrics and boss duration, not the full encounter's trash activity.
 	ProjectLeaderboardRun(ctx context.Context, arg ProjectLeaderboardRunParams) ([]ProjectLeaderboardRunRow, error)
 	PruneLuaProjectArtifacts(ctx context.Context, id uuid.UUID) error
 	PruneParsedInstanceFromLogOutput(ctx context.Context, arg PruneParsedInstanceFromLogOutputParams) error
