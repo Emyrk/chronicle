@@ -28,6 +28,11 @@ import (
 
 func insertRankingRunSource(t *testing.T, pool *pgxpool.Pool, store database.Store, realmID, instanceID uuid.UUID, start time.Time, bosses ...string) {
 	t.Helper()
+	insertRankingRunSourceWithKillType(t, pool, store, realmID, instanceID, start, database.KillTypeClean, bosses...)
+}
+
+func insertRankingRunSourceWithKillType(t *testing.T, pool *pgxpool.Pool, store database.Store, realmID, instanceID uuid.UUID, start time.Time, killType database.KillType, bosses ...string) {
+	t.Helper()
 	ctx := testutil.Context(t, testutil.WaitShort)
 	userID := uuid.New()
 	_, err := store.InsertUser(ctx, database.InsertUserParams{ID: userID, Username: "u-" + userID.String()[:8]})
@@ -52,7 +57,7 @@ func insertRankingRunSource(t *testing.T, pool *pgxpool.Pool, store database.Sto
 		encounterID := uuid.New()
 		_, err = store.InsertEncounter(ctx, database.InsertEncounterParams{
 			ID: encounterID, InstanceID: instanceID, Name: boss, Boss: true,
-			KillType: database.KillTypeClean, Remaining: guid.GUIDs{},
+			KillType: killType, Remaining: guid.GUIDs{},
 			StartTime: database.Timestamptz(killedAt.Add(-10 * time.Second)),
 			EndTime:   database.Timestamptz(killedAt),
 		})
@@ -625,6 +630,53 @@ func TestRankingRunRepresentativePrefersBroaderDuplicate(t *testing.T) {
 	run, err := store.RankingRunByID(ctx, anchorID)
 	require.NoError(t, err)
 	assert.Equal(t, duplicateID, run.RepresentativeInstanceID)
+}
+
+func TestRankingRunRepresentativePrefersCleanKills(t *testing.T) {
+	t.Parallel()
+	for _, bosses := range [][]string{{"Lucifron"}, {"Lucifron", "Magmadar"}} {
+		t.Run(fmt.Sprintf("partial_coverage_%d", len(bosses)), func(t *testing.T) {
+			t.Parallel()
+			pool, store, realmID := setupParsesTest(t)
+			ctx := testutil.Context(t, testutil.WaitMedium)
+			anchorID, duplicateID := uuid.New(), uuid.New()
+			start := time.Date(2026, 9, 2, 20, 0, 0, 0, time.UTC)
+			insertRankingRunSourceWithKillType(t, pool, store, realmID, anchorID, start, database.KillTypePartial, bosses...)
+			require.NoError(t, store.SetDuplicateGroupIDs(ctx, database.SetDuplicateGroupIDsParams{
+				DuplicateGroupID: uuid.NullUUID{UUID: anchorID, Valid: true}, Ids: []uuid.UUID{anchorID},
+			}))
+			_, err := servicerankings.RefreshRankingRuns(ctx, store, []uuid.UUID{anchorID})
+			require.NoError(t, err)
+			run, err := store.RankingRunByID(ctx, anchorID)
+			require.NoError(t, err)
+			require.Equal(t, anchorID, run.RepresentativeInstanceID, "partial kills remain eligible as a fallback")
+
+			insertRankingRunSource(t, pool, store, realmID, duplicateID, start.Add(time.Second), "Lucifron")
+			require.NoError(t, store.SetDuplicateGroupIDs(ctx, database.SetDuplicateGroupIDsParams{
+				DuplicateGroupID: uuid.NullUUID{UUID: anchorID, Valid: true}, Ids: []uuid.UUID{duplicateID},
+			}))
+			sources, err := store.RankingRunSources(ctx, []uuid.UUID{anchorID})
+			require.NoError(t, err)
+			require.Len(t, sources, 1)
+			assert.Equal(t, duplicateID, sources[0].RepresentativeInstanceID, "clean kills outrank partial kills even with broader partial coverage")
+
+			repairs, err := store.RankingRunRepairVerification(ctx, 10)
+			require.NoError(t, err)
+			require.Len(t, repairs, 1)
+			assert.Equal(t, anchorID, repairs[0].RunID)
+			assert.True(t, repairs[0].InvalidRepresentative)
+
+			_, err = servicerankings.RefreshRankingRuns(ctx, store, []uuid.UUID{anchorID})
+			require.NoError(t, err)
+			run, err = store.RankingRunByID(ctx, anchorID)
+			require.NoError(t, err)
+			assert.Equal(t, duplicateID, run.RepresentativeInstanceID)
+			assert.Equal(t, int32(1), run.BossCoverage)
+			repairs, err = store.RankingRunRepairVerification(ctx, 10)
+			require.NoError(t, err)
+			assert.Empty(t, repairs)
+		})
+	}
 }
 
 func TestRankingRunPrefersFullyValidDuplicateAndKeepsPartialFallback(t *testing.T) {
