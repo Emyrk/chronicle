@@ -146,6 +146,7 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 			NewIncantagos,
 			NewManascaleSuppressor,
 			NewNightmareCrawler,
+			NewLingeringAstrologist,
 			NewGreenAffinity,
 			// Emerald Sanctum
 			NewSolnius,

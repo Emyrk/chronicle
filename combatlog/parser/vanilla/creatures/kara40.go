@@ -160,6 +160,14 @@ func NewDraeneiNetherWalker(id guid.GUID, all *characters.Characters) (character
 		WithTimeoutAsDeathIf(characters.IfEntryAlive(59981)), true
 }
 
+// Astral Insight can deal damage after the Astrologist is slain. It must not
+// start or extend the creature's activity, but remains in the damage stream.
+func NewLingeringAstrologist(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	return characters.NewIgnoreCast(61956,
+		58026, // Astral Insight
+	)(id, all)
+}
+
 func NewNightmareCrawler(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
 	return characters.NewIgnoreCast(93335,
 		51902, // Painful Insomnia
