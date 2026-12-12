@@ -799,6 +799,8 @@ func (api *API) Routes() chi.Router {
 					r.Get("/search/limit", api.InstanceSearchLimit)
 					r.Get("/search/fields", api.InstanceSearchFields)
 					r.Post("/search/explain", api.InstanceSearchExplain)
+					// Keep search tenant-scoped, outside the admin routes' RLS bypass.
+					r.Method(http.MethodPost, "/search/reparse", api.instanceSearchReparseRoute())
 					r.Route("/logs", func(r chi.Router) {
 						r.Get("/by-file-hash/{file-hash}", api.WoWLogGroupByFile)
 						r.Route("/{logID}", func(r chi.Router) {
