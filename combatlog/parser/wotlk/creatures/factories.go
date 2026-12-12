@@ -111,6 +111,7 @@ func NewCharacterFactories(flavor database.WoWFlavor) []characters.CharacterFact
 			NewGunshipBattleCharacter,
 			NewProfessorPutricide,
 			NewFlameLeviathan,
+			NewSaroniteVapors,
 			NewGeneralVezax,
 			NewMechanolift,
 			NewVortex,
