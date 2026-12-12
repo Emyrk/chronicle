@@ -68,7 +68,10 @@ members AS MATERIALIZED (
         ) AS partially_invalid,
         COUNT(DISTINCT coverage.encounter_name) FILTER (
             WHERE coverage.encounter_id IS NOT NULL
-        )::integer AS boss_coverage
+        )::integer AS boss_coverage,
+        COUNT(DISTINCT coverage.encounter_name) FILTER (
+            WHERE coverage_encounter.kill_type = 'clean'
+        )::integer AS clean_boss_coverage
     FROM affected_runs
     CROSS JOIN LATERAL (
         SELECT candidate.*
@@ -80,6 +83,7 @@ members AS MATERIALIZED (
         OFFSET 0
     ) li
     LEFT JOIN encounter_dps_rankings_resolved coverage ON coverage.instance_id = li.id
+    LEFT JOIN log_instance_encounters coverage_encounter ON coverage_encounter.id = coverage.encounter_id
     GROUP BY affected_runs.run_id,
         li.id,
         li.realm_id,
@@ -101,6 +105,8 @@ ranked AS (
             ORDER BY members.partially_invalid ASC,
                 -- When every eligible upload is partial, retain the current representative.
                 CASE WHEN members.partially_invalid THEN members.id = incumbent.representative_instance_id END DESC NULLS LAST,
+                -- Prefer complete boss kills over partial recordings, even with broader partial coverage.
+                members.clean_boss_coverage DESC,
                 members.boss_coverage DESC,
                 (members.id = members.duplicate_group_id) DESC NULLS LAST,
                 members.start_time ASC,
@@ -227,10 +233,14 @@ WITH members AS MATERIALIZED (
         ) AS partially_invalid,
         COUNT(DISTINCT coverage.encounter_name) FILTER (
             WHERE coverage.encounter_id IS NOT NULL
-        )::integer AS boss_coverage
+        )::integer AS boss_coverage,
+        COUNT(DISTINCT coverage.encounter_name) FILTER (
+            WHERE coverage_encounter.kill_type = 'clean'
+        )::integer AS clean_boss_coverage
     FROM log_instances_resolved li
     JOIN wow_log_groups log_group ON log_group.id = li.log_group_id AND NOT log_group.unlisted
     LEFT JOIN encounter_dps_rankings_resolved coverage ON coverage.instance_id = li.id
+    LEFT JOIN log_instance_encounters coverage_encounter ON coverage_encounter.id = coverage.encounter_id
     WHERE li.invalidated_at IS NULL
     GROUP BY li.id, li.duplicate_group_id, li.realm_id, li.name, li.difficulty_name, li.max_players, li.start_time, li.end_time, li.updated_at
 ),
@@ -244,6 +254,8 @@ ranked AS (
             ORDER BY members.partially_invalid ASC,
                 -- When every eligible upload is partial, retain the current representative.
                 CASE WHEN members.partially_invalid THEN members.id = incumbent.representative_instance_id END DESC NULLS LAST,
+                -- Prefer complete boss kills over partial recordings, even with broader partial coverage.
+                members.clean_boss_coverage DESC,
                 members.boss_coverage DESC,
                 (members.id = members.duplicate_group_id) DESC NULLS LAST,
                 members.start_time ASC,

@@ -28472,16 +28472,20 @@ WITH members AS MATERIALIZED (
         ) AS partially_invalid,
         COUNT(DISTINCT coverage.encounter_name) FILTER (
             WHERE coverage.encounter_id IS NOT NULL
-        )::integer AS boss_coverage
+        )::integer AS boss_coverage,
+        COUNT(DISTINCT coverage.encounter_name) FILTER (
+            WHERE coverage_encounter.kill_type = 'clean'
+        )::integer AS clean_boss_coverage
     FROM log_instances_resolved li
     JOIN wow_log_groups log_group ON log_group.id = li.log_group_id AND NOT log_group.unlisted
     LEFT JOIN encounter_dps_rankings_resolved coverage ON coverage.instance_id = li.id
+    LEFT JOIN log_instance_encounters coverage_encounter ON coverage_encounter.id = coverage.encounter_id
     WHERE li.invalidated_at IS NULL
     GROUP BY li.id, li.duplicate_group_id, li.realm_id, li.name, li.difficulty_name, li.max_players, li.start_time, li.end_time, li.updated_at
 ),
 ranked AS (
     SELECT
-        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage,
+        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage, members.clean_boss_coverage,
         COUNT(*) OVER (PARTITION BY members.run_id)::integer AS member_count,
         (MAX(instance_updated_at) OVER (PARTITION BY members.run_id))::timestamptz AS source_updated_at,
         ROW_NUMBER() OVER (
@@ -28489,6 +28493,8 @@ ranked AS (
             ORDER BY members.partially_invalid ASC,
                 -- When every eligible upload is partial, retain the current representative.
                 CASE WHEN members.partially_invalid THEN members.id = incumbent.representative_instance_id END DESC NULLS LAST,
+                -- Prefer complete boss kills over partial recordings, even with broader partial coverage.
+                members.clean_boss_coverage DESC,
                 members.boss_coverage DESC,
                 (members.id = members.duplicate_group_id) DESC NULLS LAST,
                 members.start_time ASC,
@@ -28498,7 +28504,7 @@ ranked AS (
     LEFT JOIN ranking_runs incumbent ON incumbent.run_id = members.run_id
 ),
 expected AS MATERIALIZED (
-    SELECT run_id, id, realm_id, instance_name, difficulty_name, max_players, start_time, end_time, duplicate_group_id, instance_updated_at, partially_invalid, boss_coverage, member_count, source_updated_at, representative_rank FROM ranked
+    SELECT run_id, id, realm_id, instance_name, difficulty_name, max_players, start_time, end_time, duplicate_group_id, instance_updated_at, partially_invalid, boss_coverage, clean_boss_coverage, member_count, source_updated_at, representative_rank FROM ranked
     WHERE representative_rank = 1
 ),
 discrepancies AS (
@@ -28634,7 +28640,10 @@ members AS MATERIALIZED (
         ) AS partially_invalid,
         COUNT(DISTINCT coverage.encounter_name) FILTER (
             WHERE coverage.encounter_id IS NOT NULL
-        )::integer AS boss_coverage
+        )::integer AS boss_coverage,
+        COUNT(DISTINCT coverage.encounter_name) FILTER (
+            WHERE coverage_encounter.kill_type = 'clean'
+        )::integer AS clean_boss_coverage
     FROM affected_runs
     CROSS JOIN LATERAL (
         SELECT candidate.id, candidate.realm_id, candidate.log_group_id, candidate.name, candidate.hashed_slug, candidate.guild_id, candidate.start_time, candidate.end_time, candidate.capabilities, candidate.versions, candidate.recorder_name, candidate.recorder_guid, candidate.parser_version, candidate.duplicate_group_id, candidate.difficulty_name, candidate.max_players, candidate.dynamic_difficulty, candidate.vehicle_control_intervals, candidate.category, candidate.updated_at, candidate.invalidated_at, candidate.invalid_reason, candidate.mixed_difficulty, candidate.difficulty_normalized
@@ -28646,6 +28655,7 @@ members AS MATERIALIZED (
         OFFSET 0
     ) li
     LEFT JOIN encounter_dps_rankings_resolved coverage ON coverage.instance_id = li.id
+    LEFT JOIN log_instance_encounters coverage_encounter ON coverage_encounter.id = coverage.encounter_id
     GROUP BY affected_runs.run_id,
         li.id,
         li.realm_id,
@@ -28659,7 +28669,7 @@ members AS MATERIALIZED (
 ),
 ranked AS (
     SELECT
-        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage,
+        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage, members.clean_boss_coverage,
         COUNT(*) OVER (PARTITION BY members.run_id)::integer AS member_count,
         (MAX(instance_updated_at) OVER (PARTITION BY members.run_id))::timestamptz AS source_updated_at,
         ROW_NUMBER() OVER (
@@ -28667,6 +28677,8 @@ ranked AS (
             ORDER BY members.partially_invalid ASC,
                 -- When every eligible upload is partial, retain the current representative.
                 CASE WHEN members.partially_invalid THEN members.id = incumbent.representative_instance_id END DESC NULLS LAST,
+                -- Prefer complete boss kills over partial recordings, even with broader partial coverage.
+                members.clean_boss_coverage DESC,
                 members.boss_coverage DESC,
                 (members.id = members.duplicate_group_id) DESC NULLS LAST,
                 members.start_time ASC,
