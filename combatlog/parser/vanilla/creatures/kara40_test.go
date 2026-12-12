@@ -10,6 +10,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/database"
+	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/stretchr/testify/require"
 )
 
@@ -49,4 +50,38 @@ func TestKingAllowsExtendedChessPieceActivityGap(t *testing.T) {
 		Victim:      guid.GUID(2),
 	}))
 	require.False(t, king.IsActive())
+}
+
+func TestLingeringAstrologistIgnoresAstralInsight(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorTurtle}
+	all := characters.NewCharacters(unitdb.New(flavor), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
+	id := guid.GUID(0xF13000F204276D2B)
+	player := guid.GUID(1)
+	var character characters.Character = characters.NewCommonCharacter(id, all)
+	for _, factory := range VanillaCharacterFactories(flavor) {
+		if matched, ok := factory(id, all); ok {
+			character = matched
+			break
+		}
+	}
+	base := time.Date(2026, time.December, 1, 0, 0, 0, 0, time.UTC)
+	damage := func(at time.Duration, spell *chrondbc.Spell) {
+		t.Helper()
+		require.NoError(t, character.Process(&messages.Damage{
+			MessageBase: messages.Base(base.Add(at)), Caster: &id, Target: player, Amount: 1, SpellData: spell,
+		}))
+	}
+	damage(0, nil)
+	require.True(t, character.IsActive(), "normal damage must start activity")
+	require.NoError(t, character.Process(&messages.Slain{
+		MessageBase: messages.Base(base.Add(time.Second)), Victim: id,
+	}))
+	require.False(t, character.IsActive())
+	// Well beyond the recently-slain grace window, lingering damage must not resurrect it.
+	damage(2*time.Minute, &chrondbc.Spell{ID: 58026})
+	require.False(t, character.IsActive(), "Astral Insight must not restart activity after death")
+	require.Len(t, character.Periods(), 1)
+	damage(3*time.Minute, nil)
+	require.True(t, character.IsActive(), "a genuine new fight must still start activity")
 }
