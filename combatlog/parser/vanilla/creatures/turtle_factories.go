@@ -48,6 +48,7 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 		// Blackwing Lair
 		NewBWLPassiveController,
 		NewBroodlordLashlayer,
+		NewFiremaw,
 		NewBroodlordWhelp,
 		NewRazorgore(flavor),
 		NewRazorAdCharacter(flavor),
