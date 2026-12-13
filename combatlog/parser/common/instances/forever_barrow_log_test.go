@@ -12,10 +12,22 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Names and roles are backed by combatlog-0a695ba8-2775-404c-a00d-c7396fc7bfd2.txt.
+// Names and roles are backed by combatlog-0a695ba8-2775-404c-a00d-c7396fc7bfd2.txt
+// and combatlog-8757fa8b-609e-415a-aaf5-0f6aa72546d4.txt.
 func TestBarrowDeepsLogIdentities(t *testing.T) {
 	t.Parallel()
 	entries := map[uint32]Identity{
+		14337:  {Name: "Field Repair Bot 74A", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown},
+		16068:  {Name: "Larva", Category: unitdb.CategoryCritter, Affiliation: types.AffiliationUnknown},
+		257480: {Name: "Traveler's Sign", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown},
+		260575: {Name: "Deathvenom Spider", Affiliation: types.AffiliationHostile},
+		264341: {Name: "Coiled Gallows", Affiliation: types.AffiliationHostile},
+		265694: {Name: "Deathvenom Crawler", Affiliation: types.AffiliationHostile},
+		266586: {Name: "Deepfrost Weaver", Affiliation: types.AffiliationHostile},
+		266605: {Name: "Deepfrost Matriarch", Affiliation: types.AffiliationHostile},
+		266607: {Name: "Deepfrost Spiderling", Affiliation: types.AffiliationHostile},
+		267834: {Name: "Crystal Revenant", Affiliation: types.AffiliationHostile},
+		273463: {Name: "Amethyst Wall", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown},
 		260151: {Name: "Hoarfrost Revenant", Affiliation: types.AffiliationHostile},
 		260152: {Name: "Frost Elemental", Affiliation: types.AffiliationHostile},
 		260154: {Name: "Frost Giant", Affiliation: types.AffiliationHostile},
@@ -45,7 +57,7 @@ func TestBarrowDeepsLogIdentities(t *testing.T) {
 			idf := factory.Hostiles(flavor)
 			h := &Hookable{units: units, Identifier: idf}
 			matched := flavor.Has(database.FlavorWoWForever) && factory == BarrowDeepsFactory
-			owners := map[uint32]guid.GUID{264891: creatureGUID(259866, 1), 271410: creatureGUID(271408, 1), 271414: creatureGUID(271408, 1)}
+			owners := map[uint32]guid.GUID{14337: creatureGUID(259867, 2), 257480: creatureGUID(259867, 2), 264341: creatureGUID(259867, 2), 264891: creatureGUID(259866, 1), 271410: creatureGUID(271408, 1), 271414: creatureGUID(271408, 1)}
 			for entry, registered := range entries {
 				for _, high := range []uint64{0xF130000000000000, 0xF150000000000000, 0xF110000000000000, 0xF140000000000000} {
 					id := guid.GUID(high | uint64(entry)<<24 | 1)
