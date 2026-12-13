@@ -245,6 +245,32 @@ suspected Council members using the existing opt-out. This is not a completion a
 not validate generic kill/wipe results. Counts remain 8 and 13 encounters, not
 counts of registered creature entries. No custom mechanics are inferred.
 
+## Khalith and Arrax completion evidence
+
+`combatlog-8757fa8b-609e-415a-aaf5-0f6aa72546d4.txt` contains five
+Khalith attempts, four wipes and one kill. On December 14 at 00:55:37,
+Khalith (259902) dies while Broodweaver Arrax (271308) survives. Arrax
+continues fighting, and `ENCOUNTER_END` reports failure at 00:55:48.
+On the final attempt, Arrax dies at 01:06:13, Khalith dies at 01:06:15,
+and the encounter reports success.
+
+Both actors belong to the existing **Khalith the Dreadspinner** encounter.
+Neither actor's death alone completes it. The explicit encounter result
+remains authoritative, matching the requirement that all bosses in the
+encounter must be defeated. This uses the existing paired-boss death opt-out,
+not a change to completion behavior for unrelated encounters.
+
+The same log supports scoped identities for Deathvenom Spider, Coiled Gallows,
+Deathvenom Crawler, Deepfrost Weaver, Deepfrost Matriarch, Deepfrost Spiderling,
+and Crystal Revenant as ordinary hostiles. Larva is a neutral level-1 critter
+with 8 max health. Field Repair Bot 74A and Traveler's Sign have summon-only
+utility evidence. Amethyst Wall has only self-casts/auras at 42 max health.
+Those three remain scripted objects, with recorded ownership preserved.
+
+Deepscar Brute 274258 is deliberately not registered here: its raw GUID
+belongs to outdoor map 1 despite stale Barrow zone metadata. It is distinct
+from the already registered Barrow Deeps entry 266598.
+
 ## Barrow Deeps log evidence
 
 Source: `combatlog-0a695ba8-2775-404c-a00d-c7396fc7bfd2.txt`, recorded

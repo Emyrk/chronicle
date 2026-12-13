@@ -33,7 +33,8 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 			deferDeath      bool
 		}{
 			{259867, "Chillhowl", "Chillhowl", false},
-			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", false},
+			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", true},
+			{271308, "Broodweaver Arrax", "Khalith the Dreadspinner", true},
 			{259907, "Amethrax", "Amethrax", false},
 			{259905, "Ravus", "Ravus and Darlissa", true},
 			{259906, "Darlissa", "Ravus and Darlissa", true},

@@ -63,7 +63,10 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	}
 	hostile := map[uint32]Identity{
 		259867: {Name: "Chillhowl", EncounterName: "Chillhowl", Affiliation: types.AffiliationHostile, Boss: true},
-		259902: {Name: "Khalith the Dreadspinner", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true},
+		// Khalith can die while Arrax survives and the group wipes. Neither death
+		// alone completes this encounter; preserve the explicit END outcome.
+		259902: {Name: "Khalith the Dreadspinner", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		271308: {Name: "Broodweaver Arrax", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
 		259907: {Name: "Amethrax", EncounterName: "Amethrax", Affiliation: types.AffiliationHostile, Boss: true},
 		// Paired completion is unresolved; neither actor's death alone should end the encounter.
 		259905: {Name: "Ravus", EncounterName: "Ravus and Darlissa", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
@@ -97,6 +100,25 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		271381: "Rime Elemental",
 		271408: "Fel Pollutant",
 	})
+	// Additional identities observed in combatlog-8757fa8b-609e-415a-aaf5-0f6aa72546d4.txt.
+	// Coiled Gallows has hostile flags and takes damage. Recorded player
+	// ownership does not make it a friendly guardian.
+	LoadAdds(hostile, map[uint32]string{
+		260575: "Deathvenom Spider",
+		264341: "Coiled Gallows",
+		265694: "Deathvenom Crawler",
+		266586: "Deepfrost Weaver",
+		266605: "Deepfrost Matriarch",
+		266607: "Deepfrost Spiderling",
+		267834: "Crystal Revenant",
+	})
+	// Summon-only utility objects, with no observed combat behavior.
+	hostile[14337] = Identity{Name: "Field Repair Bot 74A", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
+	hostile[257480] = Identity{Name: "Traveler's Sign", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
+	// Only self-casts/auras at 42 max health, no combat or deaths.
+	hostile[273463] = Identity{Name: "Amethyst Wall", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
+	// Neutral, level 1, max health 8; do not inherit Naxxramas's hostile Larva role.
+	hostile[16068] = Identity{Name: "Larva", Category: unitdb.CategoryCritter, Affiliation: types.AffiliationUnknown}
 	// Only cosmetic SPELL_SUMMON events were observed for these two creatures.
 	// Do not turn them into combatants or infer guardian behavior from ownership.
 	hostile[271410] = Identity{Name: "Cosmetic Pure Tear", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
