@@ -10,8 +10,9 @@ import { guildAttributes, rankingPlayerAttributes } from "@/components/EntityMen
 const MEDAL_ICONS: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" }
 
 function formatDuration(seconds: number): string {
-  const minutes = Math.floor(seconds / 60)
-  const secs = Math.round(seconds % 60)
+  const totalSeconds = Math.round(seconds)
+  const minutes = Math.floor(totalSeconds / 60)
+  const secs = totalSeconds % 60
   return `${minutes}:${String(secs).padStart(2, "0")}`
 }
 
