@@ -78,8 +78,11 @@ func NewWithOptions(ctx context.Context, logger *slog.Logger, wowDB gamedb.GameD
 		zoneDetector: zd,
 	}
 	format, _ := parsectx.Format(ctx)
+	flavor, _ := parsectx.Flavor(ctx)
 	if format == database.LogFormat335aCcAddon {
-		s.feignDeath = newFeignDeath(ctx, wowDB, unitInfo.classForPlayer)
+		s.feignDeath = newFeignDeath(ctx, wowDB, chromieFeignDeathSpellID, unitInfo.classForPlayer)
+	} else if format == database.LogFormatV22Cleu && flavor.Has(database.FlavorWoWForever) {
+		s.feignDeath = newFeignDeath(ctx, wowDB, foreverFeignDeathSpellID, unitInfo.classForPlayer)
 	}
 	if options.GenerateAbsorbs {
 		s.absorption = synthetic.NewAbsorption(logger)
