@@ -49,9 +49,9 @@ func TestFeignDeathReplacesHunterDeathsWithoutRealDeathSignals(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			spell := &chrondbc.Spell{ID: feignDeathSpellID}
+			spell := &chrondbc.Spell{ID: chromieFeignDeathSpellID}
 			fetcher := &feignDeathSpellFetcher{spell: spell}
-			detector := newFeignDeath(context.Background(), fetcher, func(g guid.GUID) types.HeroClasses {
+			detector := newFeignDeath(context.Background(), fetcher, chromieFeignDeathSpellID, func(g guid.GUID) types.HeroClasses {
 				if g == hunter {
 					return types.HeroClassesHUNTER
 				}
@@ -84,7 +84,7 @@ func TestFeignDeathReplacesHunterDeathsWithoutRealDeathSignals(t *testing.T) {
 			require.Equal(t, hunter, *cast.Target)
 			require.Same(t, spell, cast.SpellData)
 			require.Equal(t, 1, fetcher.calls)
-			require.Equal(t, feignDeathSpellID, fetcher.lastID)
+			require.Equal(t, chromieFeignDeathSpellID, fetcher.lastID)
 		})
 	}
 }
@@ -120,7 +120,7 @@ func TestFeignDeathLeavesRealDeaths(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			detector := newFeignDeath(context.Background(), nil, func(g guid.GUID) types.HeroClasses {
+			detector := newFeignDeath(context.Background(), nil, chromieFeignDeathSpellID, func(g guid.GUID) types.HeroClasses {
 				if g == hunter {
 					return types.HeroClassesHUNTER
 				}

@@ -9,6 +9,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
+	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/stretchr/testify/require"
@@ -81,4 +82,25 @@ func TestEarthShieldCreditsOriginalCaster(t *testing.T) {
 	attribution.ProcessMessages([]messages.Message{heal})
 
 	require.Equal(t, shaman, heal.Caster)
+}
+
+func TestForeverFeignDeath(t *testing.T) {
+	t.Parallel()
+	ctx := parsectx.With(t.Context(), parsectx.Context{Format: database.LogFormatV22Cleu, Flavor: database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}})
+	s := NewWithOptions(ctx, slog.Default(), nil, nil, nil, Options{})
+	require.NotNil(t, s.feignDeath)
+	fetcher := &feignDeathSpellFetcher{spell: &chrondbc.Spell{ID: 5384}}
+	s.feignDeath.spells = fetcher
+	hunter := guid.GUID(1)
+	at := time.Unix(100, 0)
+	player := &messages.Combatant{MessageBase: messages.Base(at)}
+	player.Guid = hunter
+	player.HeroClass = types.HeroClassesHUNTER
+	_, err := s.ProcessMessages([]messages.Message{player})
+	require.NoError(t, err)
+	out, err := s.ProcessMessages([]messages.Message{&messages.Slain{MessageBase: messages.Base(at.Add(time.Second)), Victim: hunter}})
+	require.NoError(t, err)
+	require.Len(t, out, 1)
+	require.IsType(t, &messages.SpellGo{}, out[0])
+	require.Equal(t, chrondbc.SpellID(5384), fetcher.lastID)
 }
