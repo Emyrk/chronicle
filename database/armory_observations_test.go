@@ -1,6 +1,7 @@
 package database_test
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"testing"
@@ -190,4 +191,37 @@ func TestScoutedPlayersThousandBatch(t *testing.T) {
 		}
 		require.Equal(t, guildID, row.GuildID.UUID)
 	}
+}
+
+func TestGetGamePlayerByGUIDWithUnnamedPlayer(t *testing.T) {
+	t.Parallel()
+	ctx := testutil.Context(t, testutil.WaitLong)
+	db, _ := dbtestutil.NewDB(t)
+	server, err := db.InsertWoWServer(ctx, database.InsertWoWServerParams{ID: uuid.New(), Name: "armory"})
+	require.NoError(t, err)
+	realm, err := db.InsertWoWServerRealm(ctx, database.InsertWoWServerRealmParams{ID: uuid.New(), ServerID: server.ID, Name: "realm"})
+	require.NoError(t, err)
+
+	payload, err := json.Marshal([]map[string]any{
+		{"id": guid.GUID(1).String(), "realm_id": realm.ID, "name": "", "observed_at": time.Unix(100, 0)},
+		{"id": guid.GUID(2).String(), "realm_id": realm.ID, "name": "Scout", "observed_at": time.Unix(100, 0)},
+	})
+	require.NoError(t, err)
+	_, err = db.UpsertScoutedPlayers(ctx, payload)
+	require.NoError(t, err)
+
+	unnamed, err := db.GetGamePlayerByGUID(ctx, database.GetGamePlayerByGUIDParams{RealmID: realm.ID, Identifier: 1})
+	require.NoError(t, err)
+	require.Empty(t, unnamed.Name)
+
+	// A missing GUID exposes an accidental name match regardless of row order.
+	_, err = db.GetGamePlayerByGUID(ctx, database.GetGamePlayerByGUIDParams{RealmID: realm.ID, Identifier: 3})
+	require.ErrorIs(t, err, sql.ErrNoRows)
+
+	player, err := db.GetGamePlayerByGUID(ctx, database.GetGamePlayerByGUIDParams{RealmID: realm.ID, Identifier: 2})
+	require.NoError(t, err)
+	require.Equal(t, "Scout", player.Name)
+	byName, err := db.GetGamePlayerByGUID(ctx, database.GetGamePlayerByGUIDParams{RealmID: realm.ID, Name: "sCoUt"})
+	require.NoError(t, err)
+	require.Equal(t, player.ID, byName.ID)
 }
