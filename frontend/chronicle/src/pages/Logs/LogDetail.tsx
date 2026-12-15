@@ -2,6 +2,8 @@ import { CopyUnknownsButton } from "./CopyUnknownsButton";
 import { IdentitySection } from "./IdentitySection";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
+import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
+import { TIER_COLOR } from "@/pages/Settings/billingPricing";
 import { toast } from "sonner";
 import { 
   FileText, 
@@ -24,6 +26,8 @@ import {
   Shield,
   Youtube,
   Download,
+  LockKeyhole,
+  BadgeCheck,
   Timer,
   ChevronRight,
   AlertTriangle,
@@ -91,6 +95,54 @@ interface UploadedArtifactRowProps {
   canDownloadFiles: boolean;
 }
 
+function RawDownloadAction({ canDownload, href, title }: { canDownload: boolean; href: string; title: string }) {
+  if (canDownload) {
+    return (
+      <Button asChild variant="outline" size="sm">
+        <a href={href} download title={title} aria-label={title}>
+          <Download className="h-4 w-4" />
+        </a>
+      </Button>
+    );
+  }
+  const revered = TIER_COLOR.revered;
+  return (
+    <HintTooltip delayDuration={150}>
+      <TooltipTrigger asChild>
+        <Button asChild variant="outline" size="sm">
+          <Link to="/supporter#downloads" aria-label="Get Revered to unlock raw log downloads">
+            <span className="relative">
+              <Download className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <LockKeyhole
+                className="absolute -right-2 -bottom-1.5 !size-3 rounded-sm bg-background"
+                style={{ color: revered }}
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6} className="w-80 max-w-[calc(100vw-2rem)] p-4 text-left text-sm text-pretty">
+        <p className="flex items-center gap-2 font-semibold" style={{ color: revered }}>
+          <LockKeyhole className="h-4 w-4" /> Raw log downloads are a Revered perk
+        </p>
+        <ul className="mt-3 space-y-2.5">
+          <li className="flex gap-2">
+            <Download className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+            <span><span className="font-medium text-white">The original files.</span> Download the combat log and addon files exactly as they were uploaded.</span>
+          </li>
+          <li className="flex gap-2">
+            <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: revered }} />
+            <span><span className="font-medium text-white">Revered or above.</span>{" "}
+              <Link to="/supporter#downloads" className="underline underline-offset-2 hover:brightness-125" style={{ color: revered }}>Become a Revered supporter</Link> to unlock downloads.
+            </span>
+          </li>
+        </ul>
+      </TooltipContent>
+    </HintTooltip>
+  );
+}
+
 export function UploadedArtifactRow({ logId, artifact, canDownloadFiles }: UploadedArtifactRowProps) {
   return (
     <div
@@ -117,15 +169,12 @@ export function UploadedArtifactRow({ logId, artifact, canDownloadFiles }: Uploa
             </p>
           )}
         </div>
-        {canDownloadFiles && !artifact.storage_deleted_at && (
-          <a
+        {!artifact.storage_deleted_at && (
+          <RawDownloadAction
+            canDownload={canDownloadFiles}
             href={`/api/v1/raidlogs/logs/${logId}/artifacts/${artifact.id}/download`}
-            download
-          >
-            <Button variant="outline" size="sm" title="Download artifact">
-              <Download className="h-4 w-4" />
-            </Button>
-          </a>
+            title="Download artifact"
+          />
         )}
       </div>
     </div>
@@ -189,12 +238,12 @@ export function UploadedLogFileRows({ logId, file, baseArtifact, canDownloadFile
         </div>
         <div className="ml-auto flex items-center gap-3">
           {sizeDetails(base.originalBytes, base.storedBytes, file.created_at)}
-          {canDownloadFiles && !deleted && (
-            <a href={`/api/v1/raidlogs/logs/${logId}/files/${file.id}/download`} download>
-              <Button variant="outline" size="sm" title="Download combined combat log">
-                <Download className="h-4 w-4" />
-              </Button>
-            </a>
+          {!deleted && (
+            <RawDownloadAction
+              canDownload={canDownloadFiles}
+              href={`/api/v1/raidlogs/logs/${logId}/files/${file.id}/download`}
+              title="Download combined combat log"
+            />
           )}
         </div>
       </div>

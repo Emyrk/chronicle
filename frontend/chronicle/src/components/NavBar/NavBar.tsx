@@ -70,7 +70,8 @@ function useNavBarState(searchEnabled: boolean) {
   }, [hasUnreadWhatsNew, markWhatsNewRead, markingWhatsNewRead, whatsNewOpen])
 
   const accountItems: AccountItem[] = [
-    ...(uploadsEnabled ? [{ title: "My Logs", href: "/logs", icon: FileText }, { title: "Upload", href: "/upload", icon: Upload }] : []),
+    { title: "My Logs", href: "/logs", icon: FileText },
+    ...(uploadsEnabled ? [{ title: "Upload", href: "/upload", icon: Upload }] : []),
     { title: "Settings", href: "/account/settings", icon: Settings },
     { title: "What's New", onClick: () => setWhatsNewOpen(true), icon: Sparkles, indicator: hasUnreadWhatsNew },
     // Only invite accounts without a supporter tier.
