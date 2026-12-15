@@ -122,7 +122,7 @@ export function PhotoProofCard({ callout }: { callout?: string }) {
       if (response.status === 429) {
         const body = await response.json().catch(() => null) as ProofCooldownResponse | null;
         if (body?.next_submission_at) queryClient.setQueryData<ProofCooldownResponse>(["proof-cooldown"], body);
-        throw new Error(body?.message ?? "Only one photo proof request is allowed every 24 hours");
+        throw new Error(body?.message ?? "You can submit up to 10 photo proof requests in any 24-hour period.");
       }
       return proofResponse(response);
     },
@@ -135,9 +135,6 @@ export function PhotoProofCard({ callout }: { callout?: string }) {
       setSelected([]);
       setMessage("");
       setOpen(false);
-      queryClient.setQueryData<ProofCooldownResponse>(["proof-cooldown"], {
-        next_submission_at: new Date(Date.parse(request.created_at) + 24 * 60 * 60_000).toISOString(),
-      });
       queryClient.invalidateQueries({ queryKey: ["proof-cooldown"] });
       queryClient.invalidateQueries({ queryKey: ["my-proofs"] });
     },
@@ -216,7 +213,7 @@ export function PhotoProofCard({ callout }: { callout?: string }) {
           <div className="space-y-3 text-sm">
             <p className="flex gap-2 rounded-md border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 text-yellow-500">
               <Clock className="mt-0.5 size-4 shrink-0" />
-              You can only submit one photo proof request every 24 hours.
+              You can submit up to 10 photo proof requests in any 24-hour period.
             </p>
             <p className="flex gap-2 text-muted-foreground">
               <Users className="mt-0.5 size-4 shrink-0" />

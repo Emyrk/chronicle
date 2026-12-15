@@ -82,7 +82,7 @@ func proofError(w http.ResponseWriter, r *http.Request, status int, message stri
 func writeProofCooldown(w http.ResponseWriter, r *http.Request, next time.Time) {
 	w.Header().Set("Retry-After", strconv.Itoa(max(1, int(time.Until(next).Seconds())+1)))
 	httpapi.Write(r.Context(), w, http.StatusTooManyRequests, chroniclesdk.ProofCooldownResponse{
-		Message:          "Only one photo proof request is allowed every 24 hours",
+		Message:          "You can submit up to 10 photo proof requests in any 24-hour period.",
 		NextSubmissionAt: &next,
 	})
 }

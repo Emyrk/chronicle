@@ -27567,7 +27567,7 @@ SELECT (created_at + interval '24 hours')::timestamptz AS next_submission_at
 FROM proof_requests
 WHERE applicant_id = $1 AND purpose = $2 AND created_at > now() - interval '24 hours'
 ORDER BY created_at DESC
-LIMIT 1
+LIMIT 1 OFFSET CASE WHEN $2 = 'character-link' THEN 9 ELSE 0 END
 `
 
 type GetProofCooldownParams struct {
@@ -27576,7 +27576,7 @@ type GetProofCooldownParams struct {
 }
 
 // Do not tenant-filter: switching sites must not bypass the account limit.
-// Limit per workflow so future guild proofs have an independent cooldown.
+// The tenth most recent character proof (first for other purposes) sets the cooldown.
 // The existing proof_requests_applicant_created index supports this lookup.
 func (q *sqlQuerier) GetProofCooldown(ctx context.Context, arg GetProofCooldownParams) (pgtype.Timestamptz, error) {
 	row := q.db.QueryRow(ctx, getProofCooldown, arg.ApplicantID, arg.Purpose)
