@@ -12,6 +12,7 @@ The data is pseudonymous, not anonymous: matching public combat logs may identif
 | checkpoints | One boss kill in speedrun order, including elapsed time from the prior kill or start. |
 | encounters | One pull, including trash and wipes. Damage and healing cover ranked kills only. |
 | roster | One character per BWL report. |
+| player_classes | One row per character across all raids. Join `player_class` to other tables by `alias`. |
 | roster_overlap | One report pair, with shared roster count and smaller roster size. |
 | player_kills | One character's ranking record per scored kill. Healing rate includes absorbs. |
 | life_events | One death or revive transition, with time from the encounter start. |
