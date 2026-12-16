@@ -63,6 +63,28 @@ func TestFreeStorageForUploadDeletesOldestUnpinnedParsedRawLog(t *testing.T) {
 		return groupID, fileID
 	}
 
+	// Admin pins exempt the group even when the owner has not pinned it.
+	adminID, _ := insertRawLog(time.Now().Add(-3*time.Hour), 123, false)
+	_, err = store.SetAdminLogPin(ctx, database.SetAdminLogPinParams{ID: adminID, AdminPinned: true})
+	require.NoError(t, err)
+	user, err = store.GetUserByID(ctx, ownerID)
+	require.NoError(t, err)
+	require.Zero(t, user.ConsumedStorageBytes)
+	require.ErrorContains(t, chron.DeleteWoWLogGroupFiles(ctx, adminID), "admin-pinned")
+	require.ErrorContains(t, chron.DeleteWoWLogGroup(ctx, adminID), "admin-pinned")
+	require.ErrorContains(t, chron.DeleteWoWLogInstance(ctx, adminID, uuid.New()), "admin-pinned")
+	candidates, err := store.ListRawLogGroupsForQuotaCleanup(ctx, database.ListRawLogGroupsForQuotaCleanupParams{Owner: ownerID})
+	require.NoError(t, err)
+	require.NotContains(t, candidates, adminID)
+	_, err = store.SetAdminLogPin(ctx, database.SetAdminLogPinParams{ID: adminID, AdminPinned: false})
+	require.NoError(t, err)
+	user, err = store.GetUserByID(ctx, ownerID)
+	require.NoError(t, err)
+	require.EqualValues(t, 123, user.ConsumedStorageBytes)
+	require.NoError(t, chron.DeleteWoWLogGroupFiles(ctx, adminID))
+	_, err = store.SetAdminLogPin(ctx, database.SetAdminLogPinParams{ID: adminID, AdminPinned: true})
+	require.Error(t, err)
+
 	unpinnedGroupID, unpinnedFileID := insertRawLog(time.Now().Add(-2*time.Hour), user.MaxStorageBytes, false)
 	pinnedGroupID, pinnedFileID := insertRawLog(time.Now().Add(-time.Hour), 10, true)
 	user, err = store.GetUserByID(ctx, ownerID)

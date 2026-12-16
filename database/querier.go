@@ -60,6 +60,9 @@ type sqlcQuerier interface {
 	BaselineSharedArmoryCounts(ctx context.Context) (BaselineSharedArmoryCountsRow, error)
 	BaselineSpeedruns(ctx context.Context, logGroupID uuid.UUID) ([]InstanceSpeedrun, error)
 	BaselineTalentBuilds(ctx context.Context, logGroupID uuid.UUID) ([]TalentBuild, error)
+	// Commit with the parse fence before object storage I/O. Deletion can be retried,
+	// but a pin cannot race in after irreversible removal has started.
+	BeginRawLogDeletion(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	BulkUpsertGuildPagePanels(ctx context.Context, dollar_1 []byte) error
 	BumpLeaderboardHighlightGeneration(ctx context.Context, tenantID uuid.UUID) error
 	CancelEventRepairOperation(ctx context.Context, arg CancelEventRepairOperationParams) (EventRepairOperation, error)
@@ -1178,6 +1181,7 @@ type sqlcQuerier interface {
 	ListWoWServers(ctx context.Context) ([]WowServer, error)
 	ListWoWServersByTenantID(ctx context.Context, tenantID uuid.NullUUID) ([]WowServer, error)
 	ListWorlds(ctx context.Context) ([]World, error)
+	LockAdminLogPin(ctx context.Context, id uuid.UUID) (bool, error)
 	LockDatasetSpellRankSnapshot(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockEventRepairItem(ctx context.Context, arg LockEventRepairItemParams) (EventRepairItem, error)
 	LockEventRepairOperation(ctx context.Context, arg LockEventRepairOperationParams) (EventRepairOperation, error)
@@ -1455,6 +1459,7 @@ type sqlcQuerier interface {
 	// multiple ranks/IDs, so the ID is part of the result identity.
 	SearchSpellItemEnchantments(ctx context.Context, arg SearchSpellItemEnchantmentsParams) ([]SearchSpellItemEnchantmentsRow, error)
 	SelectEventRepairInstances(ctx context.Context, arg SelectEventRepairInstancesParams) ([]LogInstance, error)
+	SetAdminLogPin(ctx context.Context, arg SetAdminLogPinParams) (uuid.UUID, error)
 	SetDiscordAnnouncementDeliveryError(ctx context.Context, arg SetDiscordAnnouncementDeliveryErrorParams) error
 	SetDiscordAnnouncementMessage(ctx context.Context, arg SetDiscordAnnouncementMessageParams) (GuildDiscordLogAnnouncement, error)
 	SetDuplicateGroupIDs(ctx context.Context, arg SetDuplicateGroupIDsParams) error

@@ -1,6 +1,7 @@
 package api
 
 import (
+	"errors"
 	"fmt"
 	"mime"
 	"net/http"
@@ -142,6 +143,10 @@ func (api *API) WoWLogDeleteGroup(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err = api.Chronicle.DeleteWoWLogGroup(ctx, logID)
+	if errors.Is(err, chronicle.ErrAdminPinned) {
+		httpapi.Write(ctx, w, http.StatusConflict, chroniclesdk.Response{Message: chronicle.ErrAdminPinned.Error()})
+		return
+	}
 	if err != nil {
 		httpapi.HandleResponseError(ctx, w, err, httpapi.APIError{
 			Response: chroniclesdk.Response{
@@ -150,6 +155,7 @@ func (api *API) WoWLogDeleteGroup(w http.ResponseWriter, r *http.Request) {
 			},
 			Status: http.StatusInternalServerError,
 		})
+		return
 	}
 	httpapi.Write(ctx, w, http.StatusNoContent, nil)
 }
@@ -174,6 +180,10 @@ func (api *API) WoWLogDeleteInstance(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err = api.Chronicle.DeleteWoWLogInstance(ctx, logID, instanceID)
+	if errors.Is(err, chronicle.ErrAdminPinned) {
+		httpapi.Write(ctx, w, http.StatusConflict, chroniclesdk.Response{Message: chronicle.ErrAdminPinned.Error()})
+		return
+	}
 	if err != nil {
 		httpapi.HandleResponseError(ctx, w, err, httpapi.APIError{
 			Response: chroniclesdk.Response{

@@ -10,6 +10,7 @@ import (
 	"github.com/Emyrk/chronicle/chronicle/riverqueue/riverconst"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/database/storage"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"
@@ -78,7 +79,7 @@ func (w *RawLogWorker) Work(ctx context.Context, _ *river.Job[ArgsRawLogRetentio
 		// Fence active parsers in a short database transaction before touching
 		// external object storage.
 		err := w.Store.InTx(ctx, func(tx database.Store) error {
-			if _, err := tx.LockWoWLogGroupParseGeneration(ctx, groupID); err != nil {
+			if _, err := tx.BeginRawLogDeletion(ctx, groupID); err != nil {
 				return err
 			}
 			generation, err := tx.AdvanceWoWLogGroupParseGeneration(ctx, groupID)
@@ -89,6 +90,9 @@ func (w *RawLogWorker) Work(ctx context.Context, _ *river.Job[ArgsRawLogRetentio
 				ID: groupID, ParseGeneration: generation,
 			})
 		}, nil)
+		if errors.Is(err, pgx.ErrNoRows) {
+			continue
+		} // Pinned since candidate selection.
 		if err != nil {
 			logger.ErrorContext(ctx, "failed to fence raw log deletion",
 				slog.String("log_group_id", groupID.String()), slog.String("error", err.Error()))

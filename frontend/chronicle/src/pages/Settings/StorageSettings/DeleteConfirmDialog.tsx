@@ -51,7 +51,7 @@ function buildCopy(action: ActivePendingAction): CopyResult {
       action.excludedCount > 0
         ? `${action.excludedCount} selected log${action.excludedCount === 1 ? "" : "s"} ${
             action.excludedCount === 1 ? "was" : "were"
-          } skipped because its raw files are already deleted or still processing.`
+          } skipped. Admin-pinned uploads, processing logs and logs without raw files cannot be deleted here.`
         : undefined;
     const affectedItems = action.groups.map((g) => ({
       label: instanceLabel(g),

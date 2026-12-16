@@ -1934,6 +1934,32 @@ export function useAdminClearEncounterInvalidation() {
   });
 }
 
+export function useAdminSetLogPinned() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ logId, pinned }: { logId: string; pinned: boolean }) => {
+      const response = await fetch("/api/v1/admin/logs/pin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ log_id: logId, pinned }),
+      });
+      if (!response.ok) {
+        const error = await response.json().catch(() => null);
+        throw new Error(error?.message || "Failed to update upload pin");
+      }
+    },
+    onSuccess: async (_, { logId }) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["admin", "logs"] }),
+        queryClient.invalidateQueries({ queryKey: ["logGroups"] }),
+        queryClient.invalidateQueries({ queryKey: ["logGroup", logId] }),
+        queryClient.invalidateQueries({ queryKey: ["logGroupByFile"] }),
+      ]);
+    },
+  });
+}
+
 export function useAdminBulkDeleteLogs() {
   const queryClient = useQueryClient();
 
