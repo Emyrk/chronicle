@@ -164,8 +164,8 @@ export function WelfPage() {
           <a href={armory} className={link}>
             Welf
           </a>{" "}
-          is an Orc Fury Warrior in Cleave, and already a strong one when this starts. On September 20 the median parse across Molten Core’s twelve bosses was {BASELINE.median}. The top was{" "}
-          {BASELINE.top}: #{BASELINE.rank} of {whole(BASELINE.pool)} Fury Warrior kills on {BASELINE.best}. Over the next four weeks, six epics arrived.
+          is an Orc Fury Warrior in Cleave, and he does not need a new sword to be dangerous. When this story starts he is already better than almost every warrior who walks into Molten Core, and he
+          does it on boss after boss, not once in a while. Then the upgrades start to arrive.
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {upgrades.map(([name, image, date]) => (
