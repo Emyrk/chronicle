@@ -8,8 +8,8 @@ export const caseStudies = [
     logo: "/case-studies/welf.svg",
     name: "Welf", alt: "",
     eyebrow: "Welf · Fury Warrior · N’Zoth",
-    title: "Welf and the old sword",
-    summary: "Six weeks before Welf picked up Bonereaver’s Edge, the Fury Warrior took first place on Golemagg. What changed when the new sword finally dropped?",
+    title: "Welf and the new sword",
+    summary: "Twelve weeks of Molten Core with one sword: where Welf’s damage started, two rank 1s along the way, and the Sunday Bonereaver’s Edge finally dropped.",
   },
   {
     href: "/case-studies/cleave-blackwing-lair/",

@@ -1,21 +1,22 @@
 import { useEffect, useState } from "react";
 
-// Weeks from the first gear snapshot on September 20. Both October kills share one chapter.
+// Weeks from the first Molten Core night, September 20. Each milestone links to its part of the page.
 const milestones = [
-  { id: "overview", week: 0, date: "Sep 20", title: "Old sword" },
-  { id: "golemagg", week: 4, date: "Oct 18 + 25", title: "Two Sundays" },
-  { id: "first-place", week: 6, date: "Nov 1", title: "Rank 1" },
-  { id: "sunday", week: 12, date: "Dec 13", title: "New sword" },
+  { id: "baseline", week: 0, date: "Sep 20", title: "Baseline" },
+  { id: "first-rank", week: 3, date: "Oct 11", title: "Rank 1" },
+  { id: "peak", week: 6, date: "Nov 1", title: "Rank 1 again" },
+  { id: "sword", week: 12, date: "Dec 13", title: "New sword" },
 ];
+const WEEKS = 12;
 
 export function WelfJourney() {
-  const [current, setCurrent] = useState("overview");
+  const [current, setCurrent] = useState(milestones[0].id);
 
   useEffect(() => {
     const targets = milestones.map(({ id }) => document.getElementById(id));
     function followStory() {
       const line = Math.max(128, window.innerHeight * 0.32);
-      let active = "overview";
+      let active = milestones[0].id;
       for (const target of targets) {
         if (target && target.getBoundingClientRect().top <= line) active = target.id;
       }
@@ -30,6 +31,8 @@ export function WelfJourney() {
     };
   }, []);
 
+  const reached = milestones.find((milestone) => milestone.id === current)?.week ?? 0;
+
   return (
     <nav aria-label="Welf’s journey" className="sticky top-0 z-10 border-b border-border bg-background px-1 py-3 shadow-lg sm:px-6 [&~section]:scroll-mt-28">
       <div className="mb-1 flex justify-between text-xs">
@@ -38,26 +41,33 @@ export function WelfJourney() {
       </div>
       <div className="relative mx-2 h-16">
         <div aria-hidden="true" className="absolute inset-x-0 top-3 h-px bg-stone-500">
-          {Array.from({ length: 13 }, (_, week) => (
-            <span key={week} className="absolute -top-1 h-2 w-px bg-stone-500" style={{ left: `${week / 12 * 100}%` }} />
+          {Array.from({ length: WEEKS + 1 }, (_, week) => (
+            <span key={week} className="absolute -top-1 h-2 w-px bg-stone-500" style={{ left: `${(week / WEEKS) * 100}%` }} />
           ))}
-          <span className={`absolute -top-0.5 h-1 ${current === "golemagg" ? "bg-[#ffc46b]" : "bg-[#99b7c4]"}`} style={{ left: "33.333%", width: "8.333%" }} />
+          {/* The part of the story already read. */}
+          <span className="absolute -top-px left-0 h-0.5 bg-[#ffc46b] transition-[width] duration-300" style={{ width: `${(reached / WEEKS) * 100}%` }} />
         </div>
         {milestones.map(({ id, week, date, title }) => {
           const active = current === id;
-          const align = week === 0 ? "text-left" : week === 12 ? "-translate-x-full text-right" : id === "golemagg" ? "-translate-x-1/2 text-center" : "translate-x-3 text-left sm:translate-x-0";
+          const align = week === 0 ? "text-left" : week === WEEKS ? "-translate-x-full text-right" : "-translate-x-1/2 text-center";
           return (
-            <a key={id} href={`#${id}`} aria-current={active ? "step" : undefined}
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active ? "step" : undefined}
               className={`absolute top-0 whitespace-nowrap pt-6 text-[11px] leading-4 hover:underline sm:text-sm ${align} ${active ? "font-bold text-[#ffc46b]" : "text-stone-300"}`}
-              style={{ left: `${(id === "golemagg" ? 4.5 : week) / 12 * 100}%` }}>
+              style={{ left: `${(week / WEEKS) * 100}%` }}
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute top-3 size-2.5 -translate-y-1/2 rotate-45 ${week === 0 ? "left-0 -translate-x-1/2" : week === WEEKS ? "right-0 translate-x-1/2" : "left-1/2 -translate-x-1/2"} ${
+                  week <= reached ? "bg-[#ffc46b]" : "bg-[#99b7c4]"
+                } ${active ? "ring-2 ring-[#ffc46b]/30" : ""}`}
+              />
               <span className="block">{date}</span>
               {title}
             </a>
           );
-        })}
-        {[0, 4, 5, 6, 12].map((week) => {
-          const milestone = milestones.find(m => m.week === (week === 5 ? 4 : week));
-          return <span key={week} aria-hidden="true" className={`pointer-events-none absolute top-3 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 ${current === milestone?.id ? "bg-[#ffc46b] ring-2 ring-[#ffc46b]/30" : "bg-[#99b7c4]"}`} style={{ left: `${week / 12 * 100}%` }} />;
         })}
       </div>
     </nav>
