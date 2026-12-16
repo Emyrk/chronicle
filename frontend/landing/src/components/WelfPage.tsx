@@ -232,19 +232,23 @@ export function WelfPage() {
       <StudySection id="conclusion" title="The story has just begun">
         <p className="leading-7">Three days in, the new sword has one Molten Core boss, a fourth place on Onyxia and a night in Zul’Gurub. No rank 1 yet.</p>
         <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4">
-          {[
-            ["Obsidian Edged Blade", "INV_Sword_28", `Best night: median ${PEAK.median}`, "2 rank 1s"],
-            ["Bonereaver’s Edge", "INV_Sword_12", "No full night yet", "0 rank 1s"],
-          ].map(([name, image, night, ranks]) => (
-            <div key={name} className="rounded-lg border border-border bg-black/20 p-4">
-              <dt className="flex items-center gap-2.5 text-sm font-semibold text-[#c77dff]">
-                <img src={icon(image)} alt="" width={32} height={32} loading="lazy" className="size-8 rounded border border-[#a335ee]" />
-                {name}
-              </dt>
-              <dd className="mt-3 font-wow text-xl">{ranks}</dd>
-              <dd className="text-sm text-muted-foreground">{night}</dd>
-            </div>
-          ))}
+          <div className="rounded-lg border border-border bg-black/20 p-4">
+            <dt className="flex items-center gap-2.5 text-sm font-semibold text-[#c77dff]">
+              <img src={icon("INV_Sword_28")} alt="" width={32} height={32} loading="lazy" className="size-8 rounded border border-[#a335ee]" />
+              Obsidian Edged Blade
+            </dt>
+            <dd className="mt-3 font-wow text-xl">2 rank 1s</dd>
+            <dd className="text-sm text-muted-foreground">Best night: median {PEAK.median}</dd>
+          </div>
+          {/* The new sword's card is left open: its numbers have not been written yet. */}
+          <div className="rounded-lg border border-dashed border-[#ffc46b]/70 bg-gradient-to-br from-[#ffc46b]/15 to-[#a335ee]/15 p-4 shadow-[0_0_24px_-6px_#ffc46b88]">
+            <dt className="flex items-center gap-2.5 text-sm font-semibold text-[#c77dff]">
+              <img src={icon("INV_Sword_12")} alt="" width={32} height={32} loading="lazy" className="size-8 rounded border border-[#a335ee]" />
+              Bonereaver’s Edge
+            </dt>
+            <dd className="mt-3 font-wow text-xl text-[#ffc46b]">? rank 1s</dd>
+            <dd className="text-sm italic text-foreground">Fear the damage to come.</dd>
+          </div>
         </dl>
         <p className="mt-6 leading-7">
           The old sword set the bar: a median of {PEAK.median} on its best night and two rank 1s. The first full Molten Core with Bonereaver’s Edge hasn’t happened yet.
