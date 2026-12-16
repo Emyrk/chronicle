@@ -1,3 +1,4 @@
+import { Dices } from "lucide-react";
 import { WelfJourney } from "./WelfJourney";
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
@@ -16,54 +17,63 @@ const contents = [
   ["conclusion", "What's next"],
 ];
 const label = "mb-4 text-sm font-semibold tracking-wide text-[#eed2a7]";
-const GOLD = "#ffc46b";
-const BLUE = "#99b7c4";
 
 /**
  * Every Molten Core night from September 20, captured December 16, 2026 (data/molten_core_nights.csv).
- * dps is Welf's damage on the twelve bosses over the time those fights lasted. best is the night's
- * best-ranked boss kill, among the Fury Warrior kills of that boss in Chronicle's window at the time.
+ * A parse scores one boss kill from 0 to 100 against the Fury Warrior kills of that boss. median and
+ * top are over the night's twelve bosses, high is how many of them scored 95 or more, and best is
+ * the night's best-ranked kill.
  */
 const nights = [
-  { date: "Sep 20", dps: 994, slug: "LxIaQ0uURqovWVtH", best: "Baron Geddon", rank: 2, pool: 1035 },
-  { date: "Sep 26", dps: 764, slug: "ABFZfzqfahJmFzdQ", best: "Incindis", rank: 22, pool: 1504 },
-  { date: "Oct 4", dps: 908, slug: "aXpcjlSVS7znn52Q", best: "Sulfuron Harbinger", rank: 4, pool: 1197 },
-  { date: "Oct 11", dps: 1190, slug: "pV6W_OvOAzEzUhd6", best: "Sulfuron Harbinger", rank: 1, pool: 1223 },
-  { date: "Oct 18", dps: 987, slug: "G3jzLomYx0P108V1", best: "Sulfuron Harbinger", rank: 6, pool: 1278 },
-  { date: "Oct 25", dps: 932, slug: "WXYrsx3zq0rkiKmp", best: "Baron Geddon", rank: 7, pool: 1371 },
-  { date: "Nov 1", dps: 1109, slug: "dJgzm08Pvp-A1a0O", best: "Golemagg", rank: 1, pool: 1439 },
-  { date: "Nov 10", dps: 713, slug: "hqyLhavZbWyll_1i", best: "Magmadar", rank: 99, pool: 1553 },
-  { date: "Nov 12", dps: 731, slug: "lyKD_9h0oKG24boK", best: "Golemagg", rank: 28, pool: 1527 },
-  { date: "Dec 6", dps: 833, slug: "Phm9fCPdMoYO8-J4", best: "Magmadar", rank: 48, pool: 1727 },
-  { date: "Dec 13", dps: 982, slug: "FI3utp7SxqlT1OGE", best: "Garr", rank: 3, pool: 1777 },
+  { date: "Sep 20", median: 94.5, top: 100, high: 6, slug: "LxIaQ0uURqovWVtH", best: "Baron Geddon", rank: 2, pool: 1035 },
+  { date: "Sep 26", median: 88, top: 99, high: 3, slug: "ABFZfzqfahJmFzdQ", best: "Incindis", rank: 22, pool: 1504 },
+  { date: "Oct 4", median: 94, top: 100, high: 5, slug: "aXpcjlSVS7znn52Q", best: "Sulfuron Harbinger", rank: 4, pool: 1197 },
+  { date: "Oct 11", median: 99, top: 100, high: 10, slug: "pV6W_OvOAzEzUhd6", best: "Sulfuron Harbinger", rank: 1, pool: 1223 },
+  { date: "Oct 18", median: 93.5, top: 100, high: 5, slug: "G3jzLomYx0P108V1", best: "Sulfuron Harbinger", rank: 6, pool: 1278 },
+  { date: "Oct 25", median: 93, top: 100, high: 5, slug: "WXYrsx3zq0rkiKmp", best: "Baron Geddon", rank: 7, pool: 1371 },
+  { date: "Nov 1", median: 97, top: 100, high: 9, slug: "dJgzm08Pvp-A1a0O", best: "Golemagg", rank: 1, pool: 1439 },
+  { date: "Nov 10", median: 80.5, top: 94, high: 0, slug: "hqyLhavZbWyll_1i", best: "Magmadar", rank: 99, pool: 1553 },
+  { date: "Nov 12", median: 83.5, top: 98, high: 3, slug: "lyKD_9h0oKG24boK", best: "Golemagg", rank: 28, pool: 1527 },
+  { date: "Dec 6", median: 87.5, top: 97, high: 3, slug: "Phm9fCPdMoYO8-J4", best: "Magmadar", rank: 48, pool: 1727 },
+  { date: "Dec 13", median: 95.5, top: 100, high: 7, slug: "FI3utp7SxqlT1OGE", best: "Garr", rank: 3, pool: 1777 },
 ];
-const BASELINE = nights[0].dps;
-const PEAK = Math.max(...nights.map((night) => night.dps));
+const BASELINE = nights[0];
+const PEAK = nights.reduce((a, b) => (b.median > a.median ? b : a));
 const whole = (value: number) => value.toLocaleString("en-US");
+// Chronicle's parse colours.
+const parseColor = (score: number) => (score >= 100 ? "#e5cc80" : score >= 99 ? "#e268a8" : score >= 95 ? "#ff8000" : score >= 75 ? "#a335ee" : score >= 50 ? "#0070ff" : "#1eff00");
+// The chart starts here, so the differences between strong nights are visible.
+const FLOOR = 60;
+const along = (parse: number) => `${(100 * (parse - FLOOR)) / (100 - FLOOR)}%`;
 
-/** Boss DPS for a run of Molten Core nights, against the September 20 baseline. */
+/** Median and top parse for a run of Molten Core nights, against the September 20 baseline. */
 function Nights({ from, to, caption }: { from: number; to: number; caption: string }) {
   return (
     <figure className="my-7 border-y border-[#745137] py-5 text-sm tabular-nums">
       <figcaption className={label}>{caption}</figcaption>
       <div className="relative">
-        {nights.slice(from, to).map(({ date, dps, slug, best, rank, pool }) => (
-          <a key={date} href={report(slug)} className="grid min-h-10 grid-cols-[3.5rem_1fr_3rem] items-center gap-x-3 hover:bg-white/5 sm:grid-cols-[3.5rem_1fr_3rem_13rem]">
+        {nights.slice(from, to).map(({ date, median, top, slug, best, rank, pool }) => (
+          <a key={date} href={report(slug)} className="grid min-h-10 grid-cols-[3.5rem_1fr_2.5rem] items-center gap-x-3 hover:bg-white/5 sm:grid-cols-[3.5rem_1fr_2.5rem_14rem]">
             <span className={link}>{date}</span>
             <span aria-hidden="true" className="relative bg-black/25">
-              <span className="block h-4" style={{ width: `${(100 * dps) / PEAK}%`, background: rank === 1 ? GOLD : BLUE }} />
+              <span className="block h-4" style={{ width: along(median), background: parseColor(median) }} />
+              {/* The night's top parse, as a diamond past the end of the bar. */}
+              <span className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 ring-2 ring-[#2b2b2b]" style={{ left: along(top), background: parseColor(top) }} />
               {/* The baseline, as a line every bar is read against. */}
-              <span className="absolute -inset-y-1 w-px sm:-inset-y-3 border-l border-dashed border-white/60" style={{ left: `${(100 * BASELINE) / PEAK}%` }} />
+              <span className="absolute -inset-y-1 w-px border-l border-dashed border-white/60 sm:-inset-y-3" style={{ left: along(BASELINE.median) }} />
             </span>
-            <strong className="text-right">{whole(dps)}</strong>
-            <span className={`col-span-3 -mt-1 pb-1.5 pl-[4.25rem] text-xs sm:col-span-1 sm:m-0 sm:p-0 ${rank === 1 ? "font-semibold text-[#ffc46b]" : "text-muted-foreground"}`}>
-              {rank === 1 ? "★ " : ""}#{rank} of {whole(pool)} on {best}
+            <strong className="text-right" style={{ color: parseColor(median) }}>
+              {median}
+            </strong>
+            <span className={`col-span-3 pb-2 pl-[4.25rem] text-xs sm:col-span-1 sm:m-0 sm:p-0 ${rank === 1 ? "font-semibold text-[#ffc46b]" : "text-muted-foreground"}`}>
+              Top {top}: {rank === 1 ? "★ " : ""}#{rank} of {whole(pool)} on {best}
             </span>
           </a>
         ))}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        Damage per second on the twelve bosses. The dashed line is September 20: {whole(BASELINE)}. Ranks are among Fury Warrior kills of that boss. Each bar opens that night’s report.
+        Bar: median parse over the night’s twelve bosses, from {FLOOR} to 100. Diamond: the top parse. The dashed line is September 20: {BASELINE.median}. Ranks are among Fury Warrior kills of that
+        boss. Each bar opens that night’s report.
       </p>
     </figure>
   );
@@ -106,13 +116,16 @@ export function WelfPage() {
       <StudySection
         id="overview"
         kind="info"
-        insight="The one number"
-        takeaway="Welf’s damage on Molten Core’s twelve bosses, divided by how long those fights lasted. One number per raid night."
+        insight="Parses"
+        takeaway="A parse scores one boss kill from 0 to 100 against other Fury Warrior kills of that boss. A Molten Core night has twelve. We show the median and the top."
       >
-        <p role="note" className="mb-6 rounded-lg border border-[#e2b25a]/40 bg-[#e2b25a]/10 px-4 py-3 text-sm leading-6">
-          <strong className="text-[#e2b25a]">Just for fun.</strong> We turned a few things we noticed in Welf’s raid logs into a story. It’s not a formal case study.
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">
+          <span className="inline-flex -rotate-2 items-center gap-1.5 rounded-full border border-dashed border-[#e2b25a]/70 px-2.5 py-1 normal-case tracking-normal" title="A story from Welf’s raid logs, not a formal case study.">
+            <Dices aria-hidden="true" className="size-3.5" />
+            Just for fun
+          </span>
+          Character story · OctoWoW / N'Zoth · Autumn 2026
         </p>
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">Character story · OctoWoW / N'Zoth · Autumn 2026</p>
         <div className="mt-4 flex items-center gap-4 sm:gap-6">
           <img src="/case-studies/welf.svg" alt="" width={96} height={96} className="size-16 shrink-0 rounded-lg object-cover sm:size-24" />
           <h1 id="overview-title" className="font-wow text-3xl font-bold sm:text-5xl">
@@ -133,7 +146,7 @@ export function WelfPage() {
           ))}
         </dl>
         <p className="mt-6 max-w-3xl leading-7 text-foreground">
-          Welf carried the same sword into Molten Core for sixteen weeks. This follows twelve of them: where the damage started, how far it climbed, and the Sunday Bonereaver’s Edge finally dropped.
+          Welf carried the same sword into Molten Core for sixteen weeks. This follows twelve of them: how strong Welf already was, how high it went, and the Sunday Bonereaver’s Edge finally dropped.
         </p>
         <a href={armory} className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-[#e2b25a]/70 bg-[#e2b25a]/10 py-2 pl-2.5 pr-4 text-sm font-semibold hover:bg-[#e2b25a]/20">
           <img src="/chronicle-logo.png" alt="" width={28} height={28} className="size-7 object-contain" />
@@ -141,12 +154,18 @@ export function WelfPage() {
         </a>
       </StudySection>
 
-      <StudySection id="baseline" title="The baseline" insight={`${whole(BASELINE)} DPS`} takeaway="September 20 in Molten Core, with the Obsidian Edged Blade. Everything after is measured against it.">
+      <StudySection
+        id="baseline"
+        title="The baseline"
+        insight={`Median ${BASELINE.median}, top ${BASELINE.top}`}
+        takeaway="Welf’s parses on September 20 in Molten Core, with the Obsidian Edged Blade. Everything after is measured against that night."
+      >
         <p className="leading-7">
           <a href={armory} className={link}>
             Welf
           </a>{" "}
-          is an Orc Fury Warrior in Cleave. On September 20 the damage on Molten Core’s bosses came to {whole(BASELINE)} a second. Over the next four weeks, six epics arrived.
+          is an Orc Fury Warrior in Cleave, and already a strong one when this starts. On September 20 the median parse across Molten Core’s twelve bosses was {BASELINE.median}. The top was{" "}
+          {BASELINE.top}: #{BASELINE.rank} of {whole(BASELINE.pool)} Fury Warrior kills on {BASELINE.best}. Over the next four weeks, six epics arrived.
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {upgrades.map(([name, image, date]) => (
@@ -158,20 +177,20 @@ export function WelfPage() {
         </ul>
         <Nights from={0} to={5} caption="Molten Core · Sep 20 to Oct 18" />
         <p id="first-rank" className="scroll-mt-28 leading-7">
-          October 11 is the best night in the whole story: {whole(PEAK)} DPS, {Math.round((100 * (PEAK - BASELINE)) / BASELINE)}% over the baseline. It also brought the first rank 1. On Sulfuron Harbinger, Welf did 1,964 DPS,
-          first of 1,223 Fury Warrior kills.
+          October 11 is the best night in the whole story: a median of {PEAK.median}, with {PEAK.high} of the twelve bosses at 95 or higher. It also brought the first rank 1. On Sulfuron Harbinger, Welf did 1,964
+          DPS, first of 1,223 Fury Warrior kills.
         </p>
-        <p className="mt-4 leading-7">A week later the number was {whole(nights[4].dps)}, back on the line.</p>
+        <p className="mt-4 leading-7">A week later the median was {nights[4].median}, back on the line.</p>
       </StudySection>
 
       <StudySection id="peak" title="What the old sword could do" insight="Rank 1, twice" takeaway="Sulfuron Harbinger on October 11 and Golemagg on November 1. Both with the Obsidian Edged Blade.">
         <p className="leading-7">On November 1 it happened again. Golemagg, 2,102 DPS, first of 1,439 Fury Warrior kills.</p>
         <Nights from={5} to={10} caption="Molten Core · Oct 25 to Dec 6" />
         <p className="leading-7">
-          Then November went the other way. {whole(nights[7].dps)} and {whole(nights[8].dps)}, the two lowest nights here, nine and eleven days after a rank 1. Same sword in the gear log every time.
+          Then November went the other way. Medians of {nights[7].median} and {nights[8].median}, the two lowest nights here, nine and eleven days after a rank 1. Same sword in the gear log every time.
         </p>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
-          The number moves with the raid, too. On October 11 the twelve bosses took seven and a half minutes of fighting. On November 10 they took eighteen.
+          A parse moves with the raid, too. On October 11 the twelve bosses took seven and a half minutes of fighting. On November 10 they took eighteen.
         </p>
       </StudySection>
 
@@ -184,7 +203,7 @@ export function WelfPage() {
           <Item name="Bonereaver’s Edge" image="INV_Sword_12" note="From Dec 13" />
         </div>
         <p className="mt-5 leading-7">
-          Eleven of that night’s twelve bosses were already dead. The night still came to {whole(nights[10].dps)} DPS, {BASELINE - nights[10].dps} under the baseline, almost all of it the old sword’s work.
+          Eleven of that night’s twelve bosses were already dead. The night’s median was {nights[10].median}, one point over the baseline, almost all of it the old sword’s work.
         </p>
         <figure className="mt-7">
           <figcaption className={label}>Where Welf has taken it · UTC</figcaption>
@@ -214,7 +233,7 @@ export function WelfPage() {
         <p className="leading-7">Three days in, the new sword has one Molten Core boss, a fourth place on Onyxia and a night in Zul’Gurub. No rank 1 yet.</p>
         <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4">
           {[
-            ["Obsidian Edged Blade", "INV_Sword_28", `${whole(PEAK)} DPS best night`, "2 rank 1s"],
+            ["Obsidian Edged Blade", "INV_Sword_28", `Best night: median ${PEAK.median}`, "2 rank 1s"],
             ["Bonereaver’s Edge", "INV_Sword_12", "No full night yet", "0 rank 1s"],
           ].map(([name, image, night, ranks]) => (
             <div key={name} className="rounded-lg border border-border bg-black/20 p-4">
@@ -228,7 +247,7 @@ export function WelfPage() {
           ))}
         </dl>
         <p className="mt-6 leading-7">
-          The old sword set the bar: {whole(PEAK)} DPS on its best night and two rank 1s. The first full Molten Core with Bonereaver’s Edge hasn’t happened yet.
+          The old sword set the bar: a median of {PEAK.median} on its best night and two rank 1s. The first full Molten Core with Bonereaver’s Edge hasn’t happened yet.
         </p>
       </StudySection>
     </StudyShell>
