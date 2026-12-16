@@ -90,7 +90,7 @@ plus absorbs by summed ranking duration, not wall time. Periods are clears 1-6, 
 `public/data/zug-zug-*.csv` contains aggregate totals. `src/data/zug-zug-survival.csv`
 records live ranked participants at each whole percentage of scored time. Apply `slain`
 and `ressurection` transitions from pull through each checkpoint. Blank counts indicate
-unverified timing (Nov 26 Firemaw). See [research CSVs](case-studies/zug-zug-blackwing-lair/data) for pseudonymous source rows.
+unverified timing (Nov 26 Firemaw). See [research CSVs](case-studies/zug-zug-blackwing-lair/data) for source rows linked to character names.
 
 The introductory roster snapshots list only public character display names, never GUIDs or
 individual metrics. The November 9 breakdown uses the September 25 18:00 UTC group and

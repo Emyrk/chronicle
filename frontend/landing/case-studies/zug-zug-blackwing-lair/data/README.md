@@ -3,8 +3,8 @@
 These research tables are separate from the landing page bundle. See the
 [landing README](../../../README.md#guild-case-studies) for sources and calculations.
 Times are UTC. Blanks mean unavailable, not zero. `alias` is a consistent random
-character key across this snapshot. Names and character GUIDs are redacted.
-The data is pseudonymous, not anonymous: matching public combat logs may identify characters.
+character key across this snapshot. Character GUIDs are omitted.
+`player_classes.csv` links aliases to public character names, including for performance and loot records.
 
 | CSV | Unit |
 | --- | --- |
@@ -12,7 +12,8 @@ The data is pseudonymous, not anonymous: matching public combat logs may identif
 | checkpoints | One boss kill in speedrun order, including elapsed time from the prior kill or start. |
 | encounters | One pull, including trash and wipes. Damage and healing cover ranked kills only. |
 | roster | One character per BWL report. |
-| player_classes | One row per character across all raids. Join `player_class` to other tables by `alias`. |
+| player_classes | One row per character across all raids. Join `name` and `player_class` to other tables by `alias`. |
+| guild_history | Consecutive raid observations with the same guild tag per character. |
 | roster_overlap | One report pair, with shared roster count and smaller roster size. |
 | player_kills | One character's ranking record per scored kill. Healing rate includes absorbs. |
 | life_events | One death or revive transition, with time from the encounter start. |
@@ -89,3 +90,16 @@ and counts recorded appearances, including incomplete runs.
 This measures first appearance in available Zug Zug rosters since July 27,
 not first-ever experience. Earlier raids, missing rosters and runs with other
 guilds are not covered.
+
+## Guild history
+
+`guild_name` in `roster` and `attendance_roles` comes from the character's
+`combatant_info` events for that report, not the current Armory or raid host.
+All 1,357 BWL appearances have a single recorded guild. Across other raids,
+six appearances have no tag (blank, not proof of being guildless) and two
+show conflicting tags (both listed with ` | ` between them).
+
+`guild_history` groups consecutive observations across all six raids by alias.
+`first_raid_utc` and `last_raid_utc` are the first and last raid starts with
+that tag in the sequence, not exact join or leave dates. A different, blank
+or conflicting tag breaks the sequence. Gaps between raids are unobserved.
