@@ -8,7 +8,7 @@ import { heroWindow, type HeroReplay } from "@/pages/Landing/heroReplay";
 import { HeroScrubber } from "@/pages/Landing/LandingHero";
 
 /**
- * /embed/replay?instance=<id>[&encounter=<id>]: the Forever hero's live 3D
+ * /embed/replay?instance=<id>[&encounter=<id>][&autoplay=1]: the Forever hero's live 3D
  * replay without its headline or call to action, for chronicleclassic.com to
  * frame behind its own hero text. It plays each boss kill of the run in turn,
  * starting from `encounter` when given; the boss rail jumps to a pull. Only Chronicle's landing site may frame /embed/ pages, and they never
@@ -19,7 +19,12 @@ export function EmbedReplayPage() {
   const { data: run } = useLandingRun(params.get("instance"));
   const [replay, setReplay] = useState<HeroReplay | null>(null);
   const [index, setIndex] = useState(0);
-  const [requested, setRequested] = useState(false);
+  // ?autoplay=1: the framing page wants the 3D playing on phones too. Reduced motion and data
+  // saver still wait for a tap.
+  const [requested, setRequested] = useState(() =>
+    params.get("autoplay") === "1"
+    && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
   const [meterSlot, setMeterSlot] = useState<HTMLDivElement | null>(null);
 
   // The site reserves a page scrollbar (and its gutter) on <html>; a framed replay never scrolls.
