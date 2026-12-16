@@ -22,7 +22,7 @@ const BLUE = "#99b7c4";
 /**
  * Every Molten Core night from September 20, captured December 16, 2026 (data/molten_core_nights.csv).
  * dps is Welf's damage on the twelve bosses over the time those fights lasted. best is the night's
- * best-ranked boss kill, in Chronicle's comparison group for that kill.
+ * best-ranked boss kill, among the Fury Warrior kills of that boss in Chronicle's window at the time.
  */
 const nights = [
   { date: "Sep 20", dps: 994, slug: "LxIaQ0uURqovWVtH", best: "Baron Geddon", rank: 2, pool: 1035 },
@@ -63,7 +63,7 @@ function Nights({ from, to, caption }: { from: number; to: number; caption: stri
         ))}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        Damage per second on the twelve bosses. The dashed line is September 20: {whole(BASELINE)}. Each bar opens that night’s report.
+        Damage per second on the twelve bosses. The dashed line is September 20: {whole(BASELINE)}. Ranks are among Fury Warrior kills of that boss. Each bar opens that night’s report.
       </p>
     </figure>
   );
@@ -83,7 +83,7 @@ const upgrades = [
 const taken = [
   { when: "Dec 13 · 16:02", where: "Molten Core", note: "Bonereaver’s Edge goes to Welf.", slug: "u52sHd3n4pUDcJdB", sword: true },
   { when: "Dec 13 · 16:20", where: "Sorcerer-Thane Thaurissan", note: "The first boss with the new sword, 18 minutes later. 1,105 DPS, #130 of 1,799.", slug: "FI3utp7SxqlT1OGE" },
-  { when: "Dec 13 · 16:37", where: "Onyxia", note: "#4 of 1,585.", slug: "dmx3c7XaGhX8vj15" },
+  { when: "Dec 13 · 16:37", where: "Onyxia", note: "#4 of 1,585 Fury Warrior kills.", slug: "dmx3c7XaGhX8vj15" },
   { when: "Dec 15", where: "Zul’Gurub", note: "Eight bosses. #37 of 1,066 on Mandokir, #41 of 1,040 on Jin’do, #45 of 1,073 on Thekal.", slug: "aYE_5c0jmV-of0nJ" },
 ];
 
@@ -159,13 +159,13 @@ export function WelfPage() {
         <Nights from={0} to={5} caption="Molten Core · Sep 20 to Oct 18" />
         <p id="first-rank" className="scroll-mt-28 leading-7">
           October 11 is the best night in the whole story: {whole(PEAK)} DPS, {Math.round((100 * (PEAK - BASELINE)) / BASELINE)}% over the baseline. It also brought the first rank 1. On Sulfuron Harbinger, Welf did 1,964 DPS,
-          first of 1,223.
+          first of 1,223 Fury Warrior kills.
         </p>
         <p className="mt-4 leading-7">A week later the number was {whole(nights[4].dps)}, back on the line.</p>
       </StudySection>
 
       <StudySection id="peak" title="What the old sword could do" insight="Rank 1, twice" takeaway="Sulfuron Harbinger on October 11 and Golemagg on November 1. Both with the Obsidian Edged Blade.">
-        <p className="leading-7">On November 1 it happened again. Golemagg, 2,102 DPS, first of 1,439.</p>
+        <p className="leading-7">On November 1 it happened again. Golemagg, 2,102 DPS, first of 1,439 Fury Warrior kills.</p>
         <Nights from={5} to={10} caption="Molten Core · Oct 25 to Dec 6" />
         <p className="leading-7">
           Then November went the other way. {whole(nights[7].dps)} and {whole(nights[8].dps)}, the two lowest nights here, nine and eleven days after a rank 1. Same sword in the gear log every time.
@@ -209,7 +209,7 @@ export function WelfPage() {
         title="The story has just begun"
         kind="info"
         insight="About the ranks"
-        takeaway="A rank places one boss kill in Chronicle’s comparison group for that kill, as of December 16, 2026. Clocks differ between uploads, so the sword’s time is the loot event’s."
+        takeaway="A rank places one boss kill among the Fury Warrior kills of that boss Chronicle compared it with, as of December 16, 2026. Clocks differ between uploads, so the sword’s time is the loot event’s."
       >
         <p className="leading-7">Three days in, the new sword has one Molten Core boss, a fourth place on Onyxia and a night in Zul’Gurub. No rank 1 yet.</p>
         <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4">
