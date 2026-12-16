@@ -41,6 +41,7 @@ export default defineConfig({
         support: "support/index.html",
         ads: "ads/index.html",
         privacy: "privacy/index.html",
+        caseStudies: "case-studies/index.html",
         zugZug: "case-studies/zug-zug-blackwing-lair/index.html",
         about: "about/index.html",
         contact: "contact/index.html",
