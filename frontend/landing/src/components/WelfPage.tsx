@@ -229,13 +229,7 @@ export function WelfPage() {
         </figure>
       </StudySection>
 
-      <StudySection
-        id="conclusion"
-        title="The story has just begun"
-        kind="info"
-        insight="About the ranks"
-        takeaway="A rank places one boss kill among the Fury Warrior kills of that boss Chronicle compared it with, as of December 16, 2026. Clocks differ between uploads, so the sword’s time is the loot event’s."
-      >
+      <StudySection id="conclusion" title="The story has just begun">
         <p className="leading-7">Three days in, the new sword has one Molten Core boss, a fourth place on Onyxia and a night in Zul’Gurub. No rank 1 yet.</p>
         <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4">
           {[
