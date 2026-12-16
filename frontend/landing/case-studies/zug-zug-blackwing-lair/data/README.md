@@ -75,3 +75,16 @@ excluded. Use the three fight counts to identify role switches even without a ti
 assignments. It excludes trash and wipes. Five rows marked `in_roster=False`
 are not counted in attendance. Join on `report_slug` and `alias`, adding
 `encounter_id` for fight-level joins with `player_kills`.
+
+## First observed attendance
+
+Filter `roster.csv` on `is_first_observed=True` for each character's first
+recorded BWL. In `attendance_roles.csv`, the same flag resets for each raid
+name, not for team or role changes. Group by `report_slug` and `primary_role`
+to count newcomers by role. `first_started_utc` and `first_report_slug`
+identify that first report on every row. `appearance_number` starts at 1
+and counts recorded appearances, including incomplete runs.
+
+This measures first appearance in available Zug Zug rosters since July 27,
+not first-ever experience. Earlier raids, missing rosters and runs with other
+guilds are not covered.
