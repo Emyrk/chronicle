@@ -54,7 +54,7 @@ export function ZugZugPage() {
               Browse the CSVs on GitHub
             </a>
           </p>
-          <a className="mt-4 inline-block underline underline-offset-4" href="/#supported-servers">
+          <a className="mt-4 inline-block underline underline-offset-4" href="/servers/">
             Find your server and review your own raids
           </a>
         </div>
