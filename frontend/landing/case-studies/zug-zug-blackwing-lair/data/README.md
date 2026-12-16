@@ -16,6 +16,8 @@ The data is pseudonymous, not anonymous: matching public combat logs may identif
 | player_kills | One character's ranking record per scored kill. Healing rate includes absorbs. |
 | life_events | One death or revive transition, with time from the encounter start. |
 | attendance | One cross-raid report, with space-separated character aliases. Excludes Onyxia. |
+| attendance_roles | One rostered character per accessible report, with primary role and fight counts. |
+| fight_roles | One character per ranked boss kill across all six raids, with class, spec and role. |
 | loot | One recorded item stack per loot entry, including trades. Excludes Onyxia. |
 
 Join on `report_slug`, then `encounter_id` and `alias` where available. The October 14
@@ -56,3 +58,20 @@ the underlying score. `*_rank` is position in the comparison sample of
 report. The display value is rounded and rank and sample size are unknown.
 Other statuses explain blank scores, including missing snapshots (`not_computed`),
 small samples, missing metrics and unknown specs. Blanks are not zero parses.
+
+## Attendance by role
+
+Count `attendance_roles` rows by `report_slug` and `primary_role` for raid
+headcounts. Count distinct aliases for weekly reach. A character can play
+more than one role in a week. `team` is populated only for BWL.
+
+`primary_role` is the most frequent role (`tank`, `heal`, `dps`) on ranked
+boss kills in that report. Ties are `mixed` (52 appearances). Eight attendees
+without ranked kills are `unknown`. The three reports without rosters are
+excluded. Use the three fight counts to identify role switches even without a tie.
+
+`fight_roles` preserves Chronicle's per-fight classifications from
+`/api/v1/raidlogs/instances/{report_slug}/ranking-records`, not declared guild
+assignments. It excludes trash and wipes. Five rows marked `in_roster=False`
+are not counted in attendance. Join on `report_slug` and `alias`, adding
+`encounter_id` for fight-level joins with `player_kills`.
