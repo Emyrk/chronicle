@@ -1,6 +1,6 @@
 # Chronicle Landing Page
 
-Static server directory at `chronicleclassic.com`. Lists all WoW private servers using Chronicle with links, attributes, and live stats.
+A combat log explainer and a searchable `/servers/` directory at `chronicleclassic.com`. Lists all WoW private servers using Chronicle with links, attributes, and live stats.
 
 ## Development
 
@@ -22,7 +22,7 @@ make landing
 
 ## Search rendering
 
-The production build fetches every configured `/api/v1/discovery` source, renders the complete server directory into `dist/index.html`, and hydrates that markup in the browser. Crawlers therefore receive server names, descriptions, and links without needing to execute JavaScript. If discovery is temporarily unavailable during a build, the static `SERVERS` registry remains the fallback.
+The production build fetches every configured `/api/v1/discovery` source, renders the complete server directory into `dist/servers/index.html`, and hydrates that markup in the browser. Crawlers therefore receive server names, descriptions, and links without needing to execute JavaScript. If discovery is temporarily unavailable during a build, the static `SERVERS` registry remains the fallback.
 
 The build also writes `dist/sitemap.xml`; `public/robots.txt` advertises it to crawlers.
 

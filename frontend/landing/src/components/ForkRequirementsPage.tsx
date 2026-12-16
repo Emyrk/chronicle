@@ -1,3 +1,4 @@
+import { GitHubIcon } from "./BrandIcons";
 import {
   ArrowLeft,
   ExternalLink,
@@ -50,6 +51,15 @@ export function SelfHostedRequirementsPage() {
             </a>
             .
           </p>
+          <a
+            href="https://github.com/Emyrk/chronicle"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40"
+          >
+            <GitHubIcon className="h-5 w-5" />
+            View the source on GitHub
+          </a>
         </header>
 
         <section className="mt-10 overflow-hidden rounded-xl border border-amber-400/30 bg-amber-400/8 shadow-2xl shadow-black/20">
