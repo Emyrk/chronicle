@@ -7,7 +7,7 @@ provides these `Map` rows:
 
 | Instance | Map ID | InstanceType | Players / encounters |
 | --- | ---: | ---: | --- |
-| The Barrow Deeps | 3052 | 2 (raid) | 10 / 8 |
+| The Barrow Deeps | 3052 | 2 (raid) | 10 / 8 required + 1 optional |
 | Hyjal Summit | 2981 | 2 (raid) | 20 / 13 |
 | Onyxia's Lair | 249 | 2 (raid) | 40 / 1 |
 
@@ -31,7 +31,7 @@ The parser registers the two new zones only for the Forever flavor, including
 identities remain **provisional database/criteria matches**. Well of Sorrow and
 Chillhowl are now log-confirmed in The Barrow Deeps, with failed attempts only.
 The Barrow Deeps enables boss performance rankings and a boss-only full-clear
-speedrun: kill every boss, including both Ravus and Darlissa, with no trash quota
+speedrun: kill all bosses except optional Umbrinoth, including both Ravus and Darlissa, with no trash quota
 or required kill order. Its lockout resets once per week (user-confirmed).
 Progression order remains unverified. Hyjal now uses the explicitly approved
 provisional all-boss speedrun policy below. Supported-instance comments expose
@@ -136,6 +136,7 @@ rosters, **not progression order**.
 - Well of Sorrow
 - Del'lynar Songwood
 - Sonya Darkhallow
+- Umbrinoth (optional)
 
 Ravus and Darlissa share one encounter. The number of creature entries need not
 match the encounter count. The guide describes Well of Sorrow, Del'lynar Songwood,
@@ -210,6 +211,7 @@ confirms two identities, but does not establish successful completion mechanics.
 | Creature ID / tooltip | Exact NPC name | Encounter | Association source |
 | --- | --- | --- | --- |
 | [259867](https://nether.wowhead.com/forever/tooltip/npc/259867) | Chillhowl | Chillhowl | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259867); log-confirmed below |
+| [259913](https://www.wowhead.com/forever/npc=259913/umbrinoth) | Umbrinoth | Umbrinoth | User-reported optional boss, not required for speedruns |
 | [259902](https://nether.wowhead.com/forever/tooltip/npc/259902) | Khalith the Dreadspinner | Khalith the Dreadspinner | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259902) |
 | [259907](https://nether.wowhead.com/forever/tooltip/npc/259907) | Amethrax | Amethrax | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259907) |
 | [259905](https://nether.wowhead.com/forever/tooltip/npc/259905) | Ravus | Ravus and Darlissa | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/259905) |
