@@ -72,7 +72,7 @@ function Nights({ from, to, caption }: { from: number; to: number; caption: stri
         ))}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        Bar: median parse over the night’s twelve bosses, from {FLOOR} to 100. Diamond: the top parse. The dashed line is September 20: {BASELINE.median}. Ranks are among Fury Warrior kills of that
+        Bar: median parse over the night’s twelve bosses. Diamond: the top parse. The dashed line is September 20: {BASELINE.median}. Ranks are among Fury Warrior kills of that
         boss. Each bar opens that night’s report.
       </p>
     </figure>
