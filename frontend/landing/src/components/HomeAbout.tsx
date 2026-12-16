@@ -1,6 +1,7 @@
 import { Blocks, Box, Check, ChevronRight, Clock, Filter, FlaskConical, Link, Lock, Skull, TriangleAlert, Trophy } from "lucide-react";
 import { useState } from "react";
 import { GitHubIcon } from "./BrandIcons";
+import { HomeCaseStudies } from "./HomeCaseStudies";
 import { SHOT_SIZES } from "../data/guideShots";
 
 const points = [
@@ -300,6 +301,7 @@ export function HomeAbout() {
           ))}
         </ul>
       </section>
+      <HomeCaseStudies />
       <section className="mt-12 border-t border-border pt-12">
         <h2 className="font-wow text-2xl font-bold sm:text-3xl">What makes Chronicle different</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">

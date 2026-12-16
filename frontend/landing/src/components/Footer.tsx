@@ -23,7 +23,7 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
   return (
     <footer className="border-t border-border bg-muted/30">
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           {/* Project */}
           <div>
             <h4 className="font-semibold mb-3">Chronicle</h4>
@@ -33,17 +33,10 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
                 <a href="/about/" className="hover:text-foreground transition-colors">About Chronicle</a>
               </li>
               <li>
-                <a href="/contact/" className="hover:text-foreground transition-colors">Contact and help</a>
+                <a href="/case-studies/" className="hover:text-foreground transition-colors">Case Studies</a>
               </li>
               <li>
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
-                >
-                  GitHub
-                </a>
+                <a href="/contact/" className="hover:text-foreground transition-colors">Contact and help</a>
               </li>
               <li>
                 <a
@@ -51,22 +44,6 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
                   className="hover:text-foreground transition-colors"
                 >
                   Chronicle vs Warcraft Logs
-                </a>
-              </li>
-              <li>
-                <a
-                  href={ADS_URL}
-                  className="hover:text-foreground transition-colors"
-                >
-                  Why Chronicle Runs Ads
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SELF_HOSTING_URL}
-                  className="hover:text-foreground transition-colors"
-                >
-                  Self Hosted Requirements
                 </a>
               </li>
             </ul>
@@ -87,16 +64,33 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
                   Discord
                 </a>
               </li>
-              <li className="pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground/80">
+              <li>
                 <a
-                  href={SUPPORT_URL}
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-foreground transition-colors"
                 >
-                  Contribute Support
+                  GitHub
                 </a>
               </li>
+              <li>
+                <a
+                  href={SELF_HOSTING_URL}
+                  className="hover:text-foreground transition-colors"
+                >
+                  Self Hosted Requirements
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h4 className="font-semibold mb-3">
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="hover:underline">Support Chronicle</a>
+            </h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a
                   href={GITHUB_SPONSORS_URL}
@@ -140,23 +134,25 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
                   Tip with Crypto
                 </button>
               </li>
+              <li>
+                <a
+                  href={ADS_URL}
+                  className="hover:text-foreground transition-colors"
+                >
+                  Why Chronicle Runs Ads
+                </a>
+              </li>
             </ul>
           </div>
-
-          {/* Legal */}
-          <div className="text-sm text-muted-foreground">
-            <p>© {year} Chronicle</p>
-            <a
-              href={PRIVACY_URL}
-              className="mt-2 inline-block text-xs hover:text-foreground transition-colors"
-            >
-              Privacy Policy
-            </a>
-            <p className="text-xs mt-2">
-              Source-available raid log analysis for Classic World of Warcraft.
-              Per-server terms are on each server's Chronicle.
-            </p>
-          </div>
+        </div>
+        {/* Legal */}
+        <div className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-border pt-6 text-xs text-muted-foreground">
+          <p>© {year} Chronicle</p>
+          <p>
+            Source-available raid log analysis for Classic World of Warcraft.
+            Per-server terms are on each server's Chronicle.
+          </p>
+          <a href={PRIVACY_URL} className="hover:text-foreground transition-colors sm:ml-auto">Privacy Policy</a>
         </div>
       </div>
       {cryptoModalOpen && (
