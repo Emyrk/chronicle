@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Box, Castle, Loader2, Search, Medal, Users, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -13,6 +13,7 @@ import { isHeroic } from "@/lib/wowUtils";
 import { getClassColorVar } from "@/pages/ArmoryPage/types";
 import { parseColor } from "@/pages/Instance/parseColors";
 import { serializers, useUrlState } from "@/hooks/useUrlState";
+import { getInstanceBackground } from "@/pages/Logs/utils/instanceImages";
 import { getInstanceCategory } from "@/pages/Logs/utils/instanceCategory";
 import { InstanceCombobox } from "./RecentRaids";
 import { advancedSearchHref } from "./advancedSearchHref";
@@ -47,7 +48,7 @@ function formatWhen(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 }
 
-/** One bar split by class, each segment as wide as that class's share of the raid. */
+/** One bar split by class: each segment is as wide as the class's share and carries its head count. */
 function ClassBar({ counts }: { counts: Record<string, number> | undefined }) {
   const classes = Object.entries(counts ?? {})
     .filter(([, players]) => players > 0)
@@ -57,83 +58,106 @@ function ClassBar({ counts }: { counts: Record<string, number> | undefined }) {
       return (ai < 0 ? CLASS_ORDER.length : ai) - (bi < 0 ? CLASS_ORDER.length : bi) || a.localeCompare(b);
     });
   if (classes.length === 0) return <span className="text-muted-foreground">—</span>;
+  const total = classes.reduce((sum, [, players]) => sum + players, 0);
   const summary = classes.map(([cls, players]) => `${players} ${className(cls)}`).join(", ");
   return (
-    <div role="img" aria-label={summary} className="flex h-3 w-full min-w-32 gap-px overflow-hidden rounded-sm">
+    <div role="img" aria-label={summary} className="flex h-5 w-full min-w-48 gap-0.5">
       {classes.map(([cls, players]) => (
         <span
           key={cls}
           title={`${className(cls)}: ${players}`}
           style={{ flexGrow: players, backgroundColor: getClassColorVar(cls) }}
-          className="basis-0"
-        />
+          className="flex basis-0 items-center justify-center overflow-hidden rounded-[3px] text-[10px] leading-none font-bold text-black/75 tabular-nums"
+        >
+          {/* A count only where the segment is wide enough to hold it. */}
+          {players / total >= 0.08 ? players : null}
+        </span>
       ))}
     </div>
   );
 }
 
+const CELL = "border-y border-white/10 bg-card py-0 group-hover:border-white/25 transition-colors";
+
+/** A run as one strip: the parse as a coloured plate, then the raid's artwork fading into the row. */
 function TopRaidRow({ raid }: { raid: RecentInstance }) {
+  const [imageError, setImageError] = useState(false);
   const href = `/instances/${raid.slug || raid.id}`;
   const parse = raid.kill_time_parse;
+  const tone = parse === undefined ? "text-zinc-500" : parseColor(parse);
   return (
-    <tr className="border-b border-white/5 last:border-b-0 hover:bg-white/[.03]">
-      <td
-        className={`w-14 px-4 py-2 text-right font-mono font-bold tabular-nums ${parse === undefined ? "" : parseColor(parse)}`}
-        title="Average boss kill-time parse"
-      >
-        {parse ?? "—"}
+    <tr className="group">
+      <td className={`${CELL} relative w-20 rounded-l-lg border-l text-center ${tone}`} title="Average boss kill-time parse">
+        {/* The parse colour as the strip's spine and a faint wash behind the number. */}
+        <span className="absolute inset-y-0 left-0 w-1 rounded-l-lg bg-current" aria-hidden />
+        <span className="absolute inset-0 bg-current opacity-[0.07]" aria-hidden />
+        <span className="relative text-2xl font-black tabular-nums">{parse ?? "—"}</span>
       </td>
-      <td className="px-2 py-2 font-medium">
-        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          <Link
-            to={href}
-            className="truncate hover:underline"
-            {...entityAttributes({
-              kind: "raid",
-              id: raid.id,
-              name: raid.name,
-              difficultyName: raid.difficulty_name,
-              maxPlayers: raid.max_players || undefined,
-              logId: raid.id,
-              startTime: raid.first_encounter_time,
-              guildName: raid.guild_name,
-            })}
-          >
-            {raid.name}
-          </Link>
-          {(isHeroic(raid) || raid.mixed_difficulty) && <HeroicBadge size="sm" mixed={raid.mixed_difficulty} />}
-          {raid.has_positions && (
-            <span title="Has 3D positions">
-              <Box className="size-3.5 text-sky-400" aria-label="Has 3D positions" />
-            </span>
-          )}
-          {raid.has_youtube_video && (
-            <span title="Has YouTube video">
-              <Youtube className="size-3.5 text-red-400" aria-label="Has YouTube video" />
-            </span>
-          )}
-        </span>
-      </td>
-      <td className="px-2 py-2">
-        {raid.guild_name ? (
-          <span className="text-amber-300/90" {...guildAttributes(raid.guild_id, raid.guild_name)}>
-            {raid.guild_name}
-          </span>
-        ) : (
-          <span className="text-muted-foreground">No guild</span>
+      <td className={`${CELL} relative h-16 overflow-hidden`}>
+        {!imageError && (
+          <img
+            src={getInstanceBackground(raid.name)}
+            alt=""
+            loading="lazy"
+            onError={() => setImageError(true)}
+            className="absolute inset-y-0 left-0 h-full w-full max-w-md object-cover opacity-60 transition-opacity group-hover:opacity-90 [mask-image:linear-gradient(to_right,black_10%,transparent)]"
+            style={{ objectPosition: "center 35%" }}
+          />
         )}
+        <div className="relative flex min-w-0 flex-col justify-center px-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+          <span className="flex min-w-0 items-center gap-2">
+            <Link
+              to={href}
+              className="truncate text-base font-bold text-white after:absolute after:inset-0 group-hover:text-amber-300"
+              {...entityAttributes({
+                kind: "raid",
+                id: raid.id,
+                name: raid.name,
+                difficultyName: raid.difficulty_name,
+                maxPlayers: raid.max_players || undefined,
+                logId: raid.id,
+                startTime: raid.first_encounter_time,
+                guildName: raid.guild_name,
+              })}
+            >
+              {raid.name}
+            </Link>
+            {(isHeroic(raid) || raid.mixed_difficulty) && <HeroicBadge size="sm" mixed={raid.mixed_difficulty} />}
+            {raid.has_positions && (
+              <span title="Has 3D positions">
+                <Box className="size-3.5 text-sky-400" aria-label="Has 3D positions" />
+              </span>
+            )}
+            {raid.has_youtube_video && (
+              <span title="Has YouTube video">
+                <Youtube className="size-3.5 text-red-400" aria-label="Has YouTube video" />
+              </span>
+            )}
+          </span>
+          <span className="truncate text-xs">
+            {raid.guild_name ? (
+              <span className="relative text-amber-300/90" {...guildAttributes(raid.guild_id, raid.guild_name)}>
+                &lt;{raid.guild_name}&gt;
+              </span>
+            ) : (
+              <span className="text-white/50">No guild</span>
+            )}
+          </span>
+        </div>
       </td>
-      <td className="px-2 py-2 text-right font-mono tabular-nums">{formatDuration(raid.duration_ms)}</td>
-      <td className="hidden px-2 py-2 text-right text-muted-foreground sm:table-cell">
-        <span className="inline-flex items-center gap-1 tabular-nums">
-          <Users className="size-3" />
-          {raid.player_count}
-        </span>
+      <td className={`${CELL} px-3 text-right font-mono text-base tabular-nums max-sm:rounded-r-lg max-sm:border-r`}>
+        {formatDuration(raid.duration_ms)}
       </td>
-      <td className="hidden w-56 px-2 py-2 md:table-cell">
-        <ClassBar counts={raid.class_counts} />
+      <td className={`${CELL} hidden w-80 px-3 md:table-cell`}>
+        <div className="flex items-center gap-3">
+          <ClassBar counts={raid.class_counts} />
+          <span className="inline-flex w-10 shrink-0 items-center gap-1 text-xs text-muted-foreground tabular-nums" title="Players">
+            <Users className="size-3" />
+            {raid.player_count}
+          </span>
+        </div>
       </td>
-      <td className="hidden px-4 py-2 text-right whitespace-nowrap text-muted-foreground sm:table-cell">
+      <td className={`${CELL} hidden rounded-r-lg border-r px-4 text-right text-xs whitespace-nowrap text-muted-foreground sm:table-cell`}>
         {formatWhen(raid.first_encounter_time)}
       </td>
     </tr>
@@ -260,26 +284,22 @@ export function TopRaids() {
         )}
 
         {raids.length > 0 && (
-          <section aria-label="Top raids" className="overflow-x-auto rounded-xl border bg-card styled-scrollbar">
-            <table className="w-full text-sm">
-              <thead className="border-b text-[11px] tracking-wider text-muted-foreground uppercase">
-                <tr>
-                  <th className="px-4 py-2 text-right font-medium">Parse</th>
-                  <th className="px-2 py-2 text-left font-medium">Raid</th>
-                  <th className="px-2 py-2 text-left font-medium">Guild</th>
-                  <th className="px-2 py-2 text-right font-medium">Duration</th>
-                  <th className="hidden px-2 py-2 text-right font-medium sm:table-cell">Players</th>
-                  <th className="hidden px-2 py-2 text-left font-medium md:table-cell">Classes</th>
-                  <th className="hidden px-4 py-2 text-right font-medium sm:table-cell">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {raids.map((raid) => (
-                  <TopRaidRow key={raid.id} raid={raid} />
-                ))}
-              </tbody>
-            </table>
-          </section>
+          <table aria-label="Top raids" className="w-full border-separate border-spacing-x-0 border-spacing-y-1.5 text-sm">
+            <thead className="text-[11px] tracking-wider text-muted-foreground uppercase">
+              <tr>
+                <th className="px-2 pb-1 text-center font-medium">Parse</th>
+                <th className="px-4 pb-1 text-left font-medium">Raid</th>
+                <th className="px-3 pb-1 text-right font-medium">Duration</th>
+                <th className="hidden px-3 pb-1 text-left font-medium md:table-cell">Raid composition</th>
+                <th className="hidden px-4 pb-1 text-right font-medium sm:table-cell">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {raids.map((raid) => (
+                <TopRaidRow key={raid.id} raid={raid} />
+              ))}
+            </tbody>
+          </table>
         )}
       </div>
     </main>

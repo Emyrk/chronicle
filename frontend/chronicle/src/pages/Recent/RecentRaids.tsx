@@ -1,5 +1,5 @@
 import { Fragment, useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Loader2, Castle, Search, Check, ChevronsUpDown, ArrowRight, Medal } from "lucide-react";
+import { Loader2, Castle, Search, Check, ChevronsUpDown, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { AdRailStack } from "@/components/Ads/AdRailStack";
@@ -421,15 +421,6 @@ export function RecentRaids() {
                 Browse community dungeon & raid uploads from the last {RECENT_WINDOW_DAYS} days. Older uploads are not shown here.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/top"
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-              title="Recent full raid clears, best kill-time parse first"
-            >
-              <Medal className="h-4 w-4" />
-              Top raids
-            </Link>
             <Link
               to={advancedSearchHref(selectedInstancesValid, realms?.find((r) => r.id === realmID)?.name)}
               className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
@@ -439,7 +430,6 @@ export function RecentRaids() {
               Advanced search
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
