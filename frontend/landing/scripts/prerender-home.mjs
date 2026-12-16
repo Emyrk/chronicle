@@ -11,6 +11,8 @@ const sitemapPaths = [
   "/privacy/",
   "/case-studies/",
   "/case-studies/zug-zug-blackwing-lair/",
+  "/case-studies/skull-emoji-molten-core/",
+  "/case-studies/cleave-blackwing-lair/",
   "/about/",
   "/contact/",
   "/warcraft-logs/",

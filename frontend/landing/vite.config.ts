@@ -43,6 +43,8 @@ export default defineConfig({
         privacy: "privacy/index.html",
         caseStudies: "case-studies/index.html",
         zugZug: "case-studies/zug-zug-blackwing-lair/index.html",
+        skullEmoji: "case-studies/skull-emoji-molten-core/index.html",
+        cleave: "case-studies/cleave-blackwing-lair/index.html",
         about: "about/index.html",
         contact: "contact/index.html",
         warcraftLogs: "warcraft-logs/index.html",

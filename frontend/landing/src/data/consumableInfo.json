@@ -1,0 +1,322 @@
+{
+ "Food": {
+  "icon": "inv_misc_food_28",
+  "text": "Restores 3% of your health and mana per second for 25 sec. Must remain seated while eating."
+ },
+ "Spirit of Zanza": {
+  "icon": "inv_potion_30",
+  "text": "Increases the player's Spirit by 50 and Stamina by 50 for 2 hr."
+ },
+ "Dreamshard Elixir": {
+  "icon": "inv_potion_113",
+  "text": "Grants 2% spell critical and 15 spell power for 1 hr."
+ },
+ "Elixir of the Mongoose": {
+  "icon": "inv_potion_32",
+  "text": "Increases Agility by 25 and chance to get a critical hit by 2% for 1 hr."
+ },
+ "Elixir of Fortitude": {
+  "icon": "inv_potion_43",
+  "text": "Increases the player's maximum health by 120 for 1 hr."
+ },
+ "Flask of Supreme Power": {
+  "icon": "inv_potion_41",
+  "text": "Increases damage done by magical spells and effects by up to 150 for 2 hr. This effect persists through death."
+ },
+ "Greater Arcane Elixir": {
+  "icon": "inv_potion_25",
+  "text": "Increases spell damage by up to 35 for 1 hr."
+ },
+ "Dreamtonic": {
+  "icon": "inv_potion_114",
+  "text": "Increases spell damage by up to 35 for 20 min."
+ },
+ "Brilliant Wizard Oil": {
+  "icon": "inv_potion_105",
+  "text": "While applied to target weapon it increases spell damage by up to 36 and increases Spell Critical chance by 1%. Lasts for 30 minutes."
+ },
+ "Mageblood Potion": {
+  "icon": "inv_potion_45",
+  "text": "Regenerate 12 mana per 5 sec for 1 hr."
+ },
+ "Mana potion": {
+  "icon": "inv_potion_76",
+  "text": "Restores 1350 mana."
+ },
+ "Juju Power": {
+  "icon": "inv_misc_monsterscales_11",
+  "text": "Increases the target's Strength by 30 for 30 min."
+ },
+ "Swiftness of Zanza": {
+  "icon": "inv_potion_31",
+  "text": "Increases the player's run speed by 20% for 2 hr."
+ },
+ "Cerebral Cortex Compound": {
+  "icon": "inv_potion_119",
+  "text": "Increases Intellect by 25 when consumed. Effect lasts for 60 minutes."
+ },
+ "Goblin Sapper Charge": {
+  "icon": "spell_fire_selfdestruct",
+  "text": "Explodes when triggered dealing 450 Fire damage to all enemies nearby and 375 damage to you."
+ },
+ "Juju Flurry": {
+  "icon": "inv_misc_monsterscales_17",
+  "text": "Increases the target's attack and casting speed by 3% for 20 sec."
+ },
+ "Elixir of Shadow Power": {
+  "icon": "inv_potion_46",
+  "text": "Increases spell shadow damage by up to 40 for 1 hr."
+ },
+ "Greater Fire Protection Potion": {
+  "icon": "inv_potion_117",
+  "text": "Absorbs 1950 fire damage. Lasts 1 hr."
+ },
+ "Ground Scorpok Assay": {
+  "icon": "inv_misc_dust_07",
+  "text": "Increases Agility by 25 when consumed. Effect lasts for 60 minutes."
+ },
+ "Winterfall Firewater": {
+  "icon": "inv_potion_92",
+  "text": "Increases your melee attack power by 35 and size for 20 min."
+ },
+ "Flask of Distilled Wisdom": {
+  "icon": "inv_potion_120",
+  "text": "Increases the player's maximum mana by 2000 for 2 hr. This effect persists through death."
+ },
+ "Potion of Quickness": {
+  "icon": "inv_potion_08",
+  "text": "Increases haste by 5% for 30 sec."
+ },
+ "R.O.I.D.S.": {
+  "icon": "inv_stone_15",
+  "text": "Increases Strength by 25 when consumed. Effect lasts for 60 minutes."
+ },
+ "Strong Alcohol": {
+  "icon": "inv_drink_09",
+  "text": "A strong alcoholic beverage."
+ },
+ "Flask of the Titans": {
+  "icon": "inv_potion_62",
+  "text": "Increases the player's maximum health by 1200 for 2 hr. This effect persists through death."
+ },
+ "Free Action Potion": {
+  "icon": "inv_potion_04",
+  "text": "Makes you immune to Stun and Movement Impairing effects for the next 30 sec. Does not remove effects already on the imbiber."
+ },
+ "Juju Ember": {
+  "icon": "inv_misc_monsterscales_15",
+  "text": "Increases Fire resistance by 15 for 10 min."
+ },
+ "Danonzo's Tel'Abim Medley": {
+  "icon": "inv_misc_food_73",
+  "text": ""
+ },
+ "Greater Arcane Protection Potion": {
+  "icon": "inv_potion_83",
+  "text": "Absorbs 1950 arcane damage. Lasts 1 hr."
+ },
+ "Major Healthstone": {
+  "icon": "inv_stone_04",
+  "text": "Instantly restores 1200 life."
+ },
+ "Stratholme Holy Water": {
+  "icon": "inv_potion_75",
+  "text": ""
+ },
+ "Blackroot Brew": {
+  "icon": "inv_drink_33",
+  "text": "Increases your melee attack power by 35 and size for 20 min."
+ },
+ "Blessed Wizard Oil": {
+  "icon": "inv_potion_138",
+  "text": "While applied to target weapon it increases spell damage against undead by up to 60. Lasts for 1 hour."
+ },
+ "Crunchy Sandwept Carrots": {
+  "icon": "sandswept_carrots_2",
+  "text": ""
+ },
+ "Danonzo's Tel'Abim Delight": {
+  "icon": "inv_drink_21",
+  "text": ""
+ },
+ "Dissolvent Poison II": {
+  "icon": "spell_nature_slowpoison",
+  "text": ""
+ },
+ "Felstone": {
+  "icon": "inv_misc_gem_felstone",
+  "text": "4% of the damage dealt is returned as healing for 30 min. Health restored this way will also heal your active demon."
+ },
+ "Healing Potion": {
+  "icon": "inv_potion_54",
+  "text": "Restores 1050 health."
+ },
+ "Instant Poison VI": {
+  "icon": "ability_poisons",
+  "text": ""
+ },
+ "Juju Might": {
+  "icon": "inv_misc_monsterscales_07",
+  "text": "Increases attack power by 40 for 10 min."
+ },
+ "Squid Eel Skewer": {
+  "icon": "inv_misc_food_68",
+  "text": "Increases Agility by 20 for 15 min."
+ },
+ "Brilliant Mana Oil": {
+  "icon": "inv_potion_100",
+  "text": "While applied to target weapon it restores 12 mana to the caster every 5 seconds and increases the effect of healing spells by up to 25. Lasts for 30 minutes."
+ },
+ "Demonic Rune": {
+  "icon": "inv_misc_rune_04",
+  "text": "Restores 900 mana at the cost of 600 life."
+ },
+ "Increased Stamina": {
+  "icon": "inv_boots_plate_03",
+  "text": "Increases Stamina by 25 for 15 min."
+ },
+ "Lesser Mana Oil": {
+  "icon": "inv_potion_99",
+  "text": "While applied to target weapon it restores 8 mana to the caster every 5 seconds. Lasts for 30 minutes."
+ },
+ "Replenish Mana": {
+  "icon": "inv_mana_ruby_01",
+  "text": "Restores 1000 mana."
+ },
+ "Rumsey Rum Black Label": {
+  "icon": "inv_drink_04",
+  "text": "Increases Stamina by 15 for 15 min and gets you drunk to boot!"
+ },
+ "Swiftness Potion": {
+  "icon": "inv_potion_95",
+  "text": "Increases run speed by 50% for 15 sec."
+ },
+ "Voidstone": {
+  "icon": "inv_enchant_voidsphere",
+  "text": "Reduces threat generated by 10% for 30 min."
+ },
+ "Concoction of the Emerald Mongoose": {
+  "icon": "inv_blue_gold_elixir_2",
+  "text": "Increases spell damage and healing power by up to 15, Agility by 25, and physical and spell critical strike chance by 2% for 1 hr."
+ },
+ "Crystal Charge": {
+  "icon": "inv_misc_gem_opal_01",
+  "text": "Inflicts 383 fire damage to targets in a 3 yard radius."
+ },
+ "Dense Dynamite": {
+  "icon": "inv_misc_bomb_06",
+  "text": "Inflicts 340 Fire damage in a 5 yard radius."
+ },
+ "Flask of Chromatic Resistance": {
+  "icon": "inv_potion_128",
+  "text": "Increases your resistance to all schools of magic by 50 for 2 hr. This effect persists through death and stacks with all other resistance spells and items."
+ },
+ "Greater Stoneshield Potion": {
+  "icon": "inv_potion_69",
+  "text": "Increases armor by 2000 for 2 min."
+ },
+ "Kreeg's Stout Beatdown": {
+  "icon": "inv_drink_05",
+  "text": "Increases Spirit by 25, but decreases Intelligence by 5 for 15 min. Smoooooth."
+ },
+ "Nordanaar Herbal Tea": {
+  "icon": "inv_drink_waterskin_03",
+  "text": "Restores 525 health and 810 mana."
+ },
+ "Elemental Sharpening Stone": {
+  "icon": "inv_stone_02",
+  "text": "Increase critical chance on a melee weapon by 2% for 30 minutes."
+ },
+ "Thistle Tea": {
+  "icon": "inv_drink_milk_05",
+  "text": "Instantly restores 100 energy."
+ },
+ "Dense Sharpening Stone": {
+  "icon": "inv_stone_sharpeningstone_05",
+  "text": "Increase sharp weapon damage by 8 for 30 minutes."
+ },
+ "Limited Invulnerability Potion": {
+  "icon": "inv_potion_121",
+  "text": "Imbiber is immune to physical attacks for the next 6 sec."
+ },
+ "Invisibility Potion": {
+  "icon": "inv_potion_112",
+  "text": "Gives the imbiber invisibility for 18 sec."
+ },
+ "Lesser Invisibility Potion": {
+  "icon": "inv_potion_18",
+  "text": "Gives the imbiber lesser invisibility for 15 sec."
+ },
+ "Graccu's Mince Meat Fruitcake": {
+  "icon": "inv_food_christmasfruitcake_01",
+  "text": "Restores 5% of your health and mana per second for 20 sec. Must remain seated while eating. You should also probably like the taste of fruitcake."
+ },
+ "Mighty Rage Potion": {
+  "icon": "inv_potion_125",
+  "text": ""
+ },
+ "Elixir of Giants": {
+  "icon": "inv_potion_61",
+  "text": "Increases your Strength by 25 for 1 hr."
+ },
+ "Elixir of Superior Defense": {
+  "icon": "inv_potion_66",
+  "text": "Increases armor by 450 for 1 hr."
+ },
+ "Medivh's Merlot": {
+  "icon": "inv_drink_waterskin_05",
+  "text": "Increases Stamina by 25 for 15 min and gets you drunk to boot!"
+ },
+ "Nature Protection ": {
+  "icon": "spell_nature_spiritarmor",
+  "text": "Absorbs 1950 nature damage. Lasts 1 hr."
+ },
+ "Shadow Protection ": {
+  "icon": "spell_shadow_ragingscream",
+  "text": "Absorbs 1950 shadow damage. Lasts 1 hr."
+ },
+ "Greater Nature Protection Potion": {
+  "icon": "inv_potion_22",
+  "text": "Absorbs 1950 nature damage. Lasts 1 hr."
+ },
+ "Sour Northwind Grapes": {
+  "icon": "inv_misc_food_57",
+  "text": ""
+ },
+ "Concoction of the Dreamwater": {
+  "icon": "inv_green_pink_elixir_1",
+  "text": "Increases spell damage by up to 35 and melee attack power by 35 for 20 min."
+ },
+ "Elixir of Greater Arcane Power": {
+  "icon": "inv_potion_81",
+  "text": "Increases arcane spell damage by up to 40 for 1 hr."
+ },
+ "Fire Shield": {
+  "icon": "spell_fire_immolation",
+  "text": ""
+ },
+ "Gift of Arthas": {
+  "icon": "inv_potion_28",
+  "text": "Increases physical damage taken by 8 for 3 min"
+ },
+ "Greater Shadow Protection Potion": {
+  "icon": "inv_potion_23",
+  "text": "Absorbs 1950 shadow damage. Lasts 1 hr."
+ },
+ "Iron Grenade": {
+  "icon": "inv_misc_bomb_08",
+  "text": "Inflicts 132 Fire damage and stuns targets for 3 sec in a 3 yard radius. Any damage will break the effect."
+ },
+ "Powerful Smelling Salts": {
+  "icon": "inv_misc_ammo_gunpowder_02",
+  "text": "Brings a dead player back to life with 15% of their health and mana. Cannot be used when in combat."
+ },
+ "Elixir of Greater Firepower": {
+  "icon": "inv_potion_60",
+  "text": "Increases spell fire damage by up to 40 for 1 hr."
+ },
+ "Great Rage Potion": {
+  "icon": "inv_potion_21",
+  "text": "Increases Rage by 30 to 60."
+ }
+}

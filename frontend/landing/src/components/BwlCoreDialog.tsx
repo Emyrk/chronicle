@@ -7,7 +7,7 @@ import names from "../data/zugZugBwlNames.json";
 // The class and name behind each dataset alias, from player_classes.csv.
 const classOf: Record<string, string | undefined> = classes;
 const nameOf: Record<string, string | undefined> = names;
-const classColor: Record<string, string> = {
+export const classColor: Record<string, string> = {
   DRUID: "#ff7d0a",
   HUNTER: "#abd473",
   MAGE: "#69ccf0",

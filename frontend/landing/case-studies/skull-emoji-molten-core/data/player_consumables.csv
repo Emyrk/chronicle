@@ -1,0 +1,34 @@
+player,class,flask,distinct_consumables
+P01,PALADIN,Flask of Supreme Power,23
+P02,WARLOCK,Flask of Supreme Power,22
+P03,HUNTER,Flask of the Titans,21
+P04,ROGUE,Flask of Chromatic Resistance,21
+P05,WARLOCK,Flask of Supreme Power,20
+P06,PRIEST,Flask of Supreme Power,17
+P07,MAGE,Flask of Supreme Power,16
+P08,ROGUE,Flask of the Titans,16
+P09,SHAMAN,Flask of Supreme Power,16
+P10,MAGE,Flask of Supreme Power,15
+P11,PALADIN,Flask of Distilled Wisdom,15
+P12,PALADIN,Flask of Supreme Power,14
+P13,SHAMAN,,14
+P14,PRIEST,Flask of Supreme Power,13
+P15,ROGUE,,12
+P16,SHAMAN,Flask of Distilled Wisdom,12
+P17,WARLOCK,Flask of Supreme Power,12
+P18,WARRIOR,,12
+P19,PALADIN,Flask of Supreme Power,11
+P20,WARLOCK,Flask of Supreme Power,11
+P21,PALADIN,,10
+P22,WARRIOR,Flask of the Titans,10
+P23,WARRIOR,Flask of the Titans,10
+P24,WARRIOR,Flask of the Titans,10
+P25,DRUID,Flask of Supreme Power,9
+P26,DRUID,Flask of Distilled Wisdom,9
+P27,PALADIN,Flask of Distilled Wisdom,9
+P28,WARLOCK,Flask of Supreme Power,9
+P29,DRUID,Flask of Distilled Wisdom,8
+P30,HUNTER,,7
+P31,HUNTER,,6
+P32,PALADIN,,6
+P33,PRIEST,Flask of Distilled Wisdom,6

@@ -1,0 +1,44 @@
+encounter,kind,kill_type,start_seconds,end_seconds
+Molten Giant,trash,clean,0.0,14.9
+Firelord,trash,clean,23.9,47.2
+Ancient Core Hound,trash,clean,49.9,58.1
+Lava Surger,trash,clean,68.1,75.7
+Molten Destroyer,trash,clean,82.2,99.0
+Firelord,trash,clean,101.3,109.2
+Firelord,trash,clean,111.6,118.5
+Incindis,boss,clean,119.5,170.4
+Lava Surger,trash,clean,176.9,200.3
+Lava Annihilator,trash,clean,203.1,215.9
+Ancient Core Hound,trash,clean,220.9,268.9
+Garr,boss,clean,289.2,330.1
+Ancient Core Hound,trash,clean,352.3,373.7
+Lava Elemental,trash,clean,384.9,405.7
+Firewalker,trash,clean,407.6,428.1
+Baron Geddon,boss,clean,428.3,463.7
+Ancient Core Hound,trash,clean,471.0,489.7
+Shazzrah,boss,clean,498.2,520.1
+Flameguard,trash,clean,527.3,544.9
+Firelord,trash,clean,556.3,564.6
+Ancient Core Hound,trash,clean,572.1,581.4
+Flameguard,trash,clean,591.6,618.0
+Firelord,trash,clean,622.2,630.5
+Lava Spawn,trash,clean,631.0,632.6
+Ancient Core Hound,trash,clean,637.8,652.2
+Firelord,trash,clean,658.7,673.5
+Sulfuron Harbinger,boss,clean,679.8,714.3
+Ancient Core Hound,trash,clean,747.1,767.0
+Firelord,trash,clean,775.5,805.3
+Golemagg the Incinerator,boss,clean,827.1,862.4
+Core Hound,trash,clean,899.2,921.3
+Lucifron,boss,clean,927.0,992.5
+Core Hound,trash,clean,1001.8,1024.5
+Magmadar,boss,clean,1032.3,1071.1
+Basalthar & Smoldaris,boss,clean,1128.7,1170.5
+Shadowforge Guardian,trash,clean,1181.4,1270.0
+Shadowforge Guardian,trash,clean,1275.0,1305.5
+Sorcerer-Thane Thaurissan,boss,clean,1334.4,1379.0
+Majordomo Executus,boss,clean,1558.7,1601.3
+Lava Surger,trash,clean,1647.6,1660.9
+Lava Surger,trash,clean,1693.3,1705.6
+Lava Surger,trash,clean,1714.9,1726.6
+Ragnaros,boss,clean,1745.6,1841.9
