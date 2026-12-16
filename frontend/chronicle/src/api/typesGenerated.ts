@@ -5906,6 +5906,11 @@ export interface RecentInstance {
      * (0-100). Set by /raidlogs/top only.
      */
     readonly kill_time_parse?: number;
+    /**
+     * ClassCounts is the number of players per class (WARRIOR, DEATH_KNIGHT, ...).
+     * Set by /raidlogs/top only.
+     */
+    readonly class_counts?: Record<string, number>;
 }
 
 // From chroniclesdk/log.go
@@ -6670,11 +6675,6 @@ export interface SpeedrunBoardRecord {
      * HasPositions is true when the record run's log recorded unit positions (a replay).
      */
     readonly has_positions?: boolean;
-    /**
-     * KillTimeParse is the run's average server-wide boss kill-time parse
-     * (0-100). Set by /raidlogs/top only.
-     */
-    readonly kill_time_parse?: number;
 }
 
 // From chroniclesdk/log.go

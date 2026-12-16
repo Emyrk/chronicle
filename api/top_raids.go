@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"math"
 	"net/http"
 	"strconv"
@@ -97,6 +98,8 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 			HasPositions:       row.HasPositions,
 			KillTimeParse:      &parse,
 		}
+		// Best effort: a row without a composition still lists.
+		_ = json.Unmarshal(row.ClassCounts, &inst.ClassCounts)
 		if row.DuplicateGroupID.Valid {
 			inst.DuplicateGroupID = &row.DuplicateGroupID.UUID
 		}

@@ -312,6 +312,11 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 			Category:     pgtype.Text{String: r.category, Valid: true},
 		})
 		require.NoError(t, err)
+		store.InsertInstancePlayers(ctx, []database.InsertInstancePlayersParams{
+			{InstanceID: instanceID, UnitGuid: guid.GUID(1), Name: "Tanky", Level: 60, Class: database.WowPlayableClassWARRIOR, Race: database.WowPlayableRaceOrc},
+			{InstanceID: instanceID, UnitGuid: guid.GUID(2), Name: "Stabby", Level: 60, Class: database.WowPlayableClassWARRIOR, Race: database.WowPlayableRaceOrc},
+			{InstanceID: instanceID, UnitGuid: guid.GUID(3), Name: "Healy", Level: 60, Class: database.WowPlayableClassPRIEST, Race: database.WowPlayableRaceTroll},
+		}).Exec(func(_ int, err error) { require.NoError(t, err) })
 
 		runID := instanceID
 		if r.duplicateOf != uuid.Nil {
@@ -407,6 +412,8 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 	require.Equal(t, bestID, rows[0].ID)
 	require.InDelta(t, 97, rows[0].KillTimeParse, 0.001)
 	require.EqualValues(t, 2, rows[0].BossKills)
+	require.EqualValues(t, 3, rows[0].PlayerCount)
+	require.JSONEq(t, `{"WARRIOR": 2, "PRIEST": 1}`, string(rows[0].ClassCounts))
 	require.Equal(t, goodID, rows[1].ID)
 	require.InDelta(t, 85, rows[1].KillTimeParse, 0.001)
 

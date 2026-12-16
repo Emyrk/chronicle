@@ -40,13 +40,11 @@ interface RaidCardProps {
   bossCount?: number;
   /** Average guild parse for this raid; shown as a badge in the top-right corner. */
   parseScore?: number;
-  /** Hover text for the parse badge; defaults to the guild-parse wording. */
-  parseScoreTitle?: string;
   /** Shows an "Explore in 3D" action on runs with unit positions; the card still links to the run. */
   onExplore?: (instance: RecentInstance) => void;
 }
 
-export function RaidCard({ instance, instances, bossCount, parseScore, parseScoreTitle, onExplore }: RaidCardProps) {
+export function RaidCard({ instance, instances, bossCount, parseScore, onExplore }: RaidCardProps) {
   const uploads = instances && instances.length > 0 ? instances : [instance];
   const [activeUploadIndex, setActiveUploadIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
@@ -161,7 +159,7 @@ export function RaidCard({ instance, instances, bossCount, parseScore, parseScor
             {parseScore !== undefined && (
               <div
                 className={`bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded shadow-lg text-sm font-bold tabular-nums ${parseColor(Math.round(parseScore))}`}
-                title={parseScoreTitle ?? "Average guild parse for this raid"}
+                title="Average guild parse for this raid"
               >
                 {Math.round(parseScore)}
               </div>

@@ -659,9 +659,6 @@ type SpeedrunBoardRecord struct {
 	InstanceID uuid.UUID `json:"instance_id"`
 	// HasPositions is true when the record run's log recorded unit positions (a replay).
 	HasPositions bool `json:"has_positions,omitempty"`
-	// KillTimeParse is the run's average server-wide boss kill-time parse
-	// (0-100). Set by /raidlogs/top only.
-	KillTimeParse *int `json:"kill_time_parse,omitempty"`
 }
 
 // SpeedrunLeaderboardEntry is one row in the leaderboard.
@@ -740,6 +737,9 @@ type RecentInstance struct {
 	// KillTimeParse is the run's average server-wide boss kill-time parse
 	// (0-100). Set by /raidlogs/top only.
 	KillTimeParse *int `json:"kill_time_parse,omitempty"`
+	// ClassCounts is the number of players per class (WARRIOR, DEATH_KNIGHT, ...).
+	// Set by /raidlogs/top only.
+	ClassCounts map[string]int `json:"class_counts,omitempty"`
 }
 
 // RecentEncounter is a simplified encounter summary for the recent raids list.

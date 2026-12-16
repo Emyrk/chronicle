@@ -31,7 +31,7 @@ export function navGroups(datasetFlavor: readonly string[] = []): NavGroup[] {
       tagline: "Raids, players and guilds",
       links: [
         { id: "recent", title: "Recent raids", href: "/recent", icon: Castle, description: "The latest uploaded logs", keywords: ["logs", "latest", "uploads"] },
-        { id: "best", title: "Best of the week", href: "/best", icon: Medal, description: "The week's top raid clears", keywords: ["top", "best", "fastest", "raids", "parse", "weekly"] },
+        { id: "top", title: "Top raids", href: "/top", icon: Medal, description: "Recent raid clears, best performance first", keywords: ["top", "best", "fastest", "raids", "parse", "weekly"] },
         ...(serverCapabilities.armory
           ? [{ id: "armory", title: "Armory & Guilds", href: "/armory", icon: Swords, featured: true, description: "Look up characters and guilds", keywords: ["player", "character", "gear", "profile", "guild", "roster"] }]
           : [{ id: "guilds", title: "Guilds", href: "/guilds", icon: UsersRound, description: "Rosters and raid nights", keywords: ["guild", "roster"] }]),

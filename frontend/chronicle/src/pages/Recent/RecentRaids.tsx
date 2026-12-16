@@ -423,12 +423,12 @@ export function RecentRaids() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
             <Link
-              to="/best"
+              to="/top"
               className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-              title="The week's full raid clears, ranked by kill-time parse"
+              title="Recent full raid clears, best kill-time parse first"
             >
               <Medal className="h-4 w-4" />
-              Best of the week
+              Top raids
             </Link>
             <Link
               to={advancedSearchHref(selectedInstancesValid, realms?.find((r) => r.id === realmID)?.name)}

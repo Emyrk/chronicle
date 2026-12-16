@@ -936,7 +936,16 @@ SELECT
     li.dynamic_difficulty,
     li.mixed_difficulty,
     ('unit-position' = ANY(li.capabilities))::boolean AS has_positions,
-    best.kill_time_parse
+    best.kill_time_parse,
+    COALESCE((
+        SELECT jsonb_object_agg(classes.class, classes.players)
+        FROM (
+            SELECT lip.class::text AS class, COUNT(*) AS players
+            FROM log_instance_players lip
+            WHERE lip.instance_id = li.id
+            GROUP BY lip.class
+        ) classes
+    ), '{}'::jsonb)::jsonb AS class_counts
 FROM best
 JOIN log_instances_resolved li ON li.id = best.instance_id
 JOIN parsed_log_group plg ON plg.id = li.log_group_id

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { http, HttpResponse } from "msw";
 import { MemoryRouter } from "react-router-dom";
-import { BestRaids } from "./BestRaids";
+import { TopRaids } from "./TopRaids";
 import type { RecentInstance } from "@/api/typesGenerated";
 
 const RAIDS = [
@@ -15,7 +15,19 @@ const RAIDS = [
 const GUILDS = ["Level One Lunatics", "Salty Dogs", "Dreamstate", "Petri Dish", "Onslaught", undefined];
 const STORY_NOW = Date.parse("2026-12-16T20:00:00Z");
 
-function bestRaids(count: number, names: string[]): RecentInstance[] {
+const CLASSES = ["WARRIOR", "ROGUE", "MAGE", "WARLOCK", "HUNTER", "SHAMAN", "PRIEST", "DRUID"];
+
+/** A plausible roster of `players`, varied per run so the bars differ. */
+function classCounts(players: number, seed: number): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (let p = 0; p < players; p++) {
+    const cls = CLASSES[(p * (seed + 3) + ((p * p) % 5)) % CLASSES.length];
+    counts[cls] = (counts[cls] ?? 0) + 1;
+  }
+  return counts;
+}
+
+function topRaids(count: number, names: string[]): RecentInstance[] {
   const pool = names.length > 0 ? RAIDS.filter((raid) => names.includes(raid.name)) : RAIDS;
   if (pool.length === 0) return [];
   return Array.from({ length: count }, (_, i) => {
@@ -23,7 +35,7 @@ function bestRaids(count: number, names: string[]): RecentInstance[] {
     const start = new Date(STORY_NOW - (6 + i * 11) * 3_600_000).toISOString();
     return {
       id: `00000000-0000-4000-8000-${String(i).padStart(12, "0")}`,
-      slug: `best-${i}`,
+      slug: `top-${i}`,
       name: raid.name,
       realm_id: "851d2fd3-f9c5-4623-b714-924b59d916aa",
       realm_name: "Nordanaar",
@@ -43,6 +55,7 @@ function bestRaids(count: number, names: string[]): RecentInstance[] {
       max_players: raid.players,
       dynamic_difficulty: 0,
       kill_time_parse: Math.max(100 - Math.round(i * 4.3), 1),
+      class_counts: classCounts(raid.players - (i % 3), i),
     };
   });
 }
@@ -54,12 +67,12 @@ const supported = http.get("/api/v1/raidlogs/supported", () =>
   ]),
 );
 
-const meta: Meta<typeof BestRaids> = {
-  title: "pages/BestRaids",
-  component: BestRaids,
+const meta: Meta<typeof TopRaids> = {
+  title: "pages/TopRaids",
+  component: TopRaids,
   decorators: [
     (Story, context) => (
-      <MemoryRouter initialEntries={context.parameters.initialEntries ?? ["/best"]}>
+      <MemoryRouter initialEntries={context.parameters.initialEntries ?? ["/top"]}>
         <div className="min-h-screen bg-background">
           <Story />
         </div>
@@ -74,7 +87,7 @@ const meta: Meta<typeof BestRaids> = {
         http.get("/api/v1/raidlogs/top", ({ request }) => {
           const url = new URL(request.url);
           const count = url.searchParams.get("days") === "30" ? 24 : 14;
-          return HttpResponse.json({ instances: bestRaids(count, url.searchParams.getAll("instance_name")), has_more: false });
+          return HttpResponse.json({ instances: topRaids(count, url.searchParams.getAll("instance_name")), has_more: false });
         }),
       ],
     },
@@ -89,7 +102,7 @@ export const Default: Story = {};
 
 /** Narrowed to one raid through the URL. */
 export const OneRaid: Story = {
-  parameters: { initialEntries: ["/best?inst=Molten%20Core"] },
+  parameters: { initialEntries: ["/top?inst=Molten%20Core"] },
 };
 
 /** A quiet week: nothing has a kill-time parse yet. */
