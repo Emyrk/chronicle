@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
-	"github.com/Emyrk/chronicle/api/httpapi"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/internal/services/servicerankings"
 	"github.com/Emyrk/chronicle/internal/services/servicetenant"
@@ -25,7 +24,9 @@ const (
 )
 
 // TopRaids returns the best full raid clears of a recent window, ranked by
-// their average server-wide boss kill-time parse.
+// their average server-wide boss kill-time parse. Successful responses carry
+// the leaderboard cache headers: a minute in browsers, and at the CDN until
+// the next half hour. The response holds nothing per-user.
 // @Summary List the best-performing raid clears of a recent window
 // @Tags raidlogs
 // @Produce json
@@ -48,13 +49,12 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 	}
 
 	resp := chroniclesdk.RecentInstancesResponse{Instances: []chroniclesdk.RecentInstance{}}
-	w.Header().Set("Cache-Control", recentInstancesCacheControl)
 
 	tenantID := servicetenant.TenantIDFromContext(ctx)
 	if tenantID != uuid.Nil {
 		tenant, err := api.Opts.Zed.GetTenantByID(ctx, tenantID)
 		if err == nil && servicerankings.IsParseDisabled(tenant.ParseConfig) {
-			httpapi.Write(ctx, w, http.StatusOK, resp)
+			writeCacheableLeaderboardResponse(ctx, w, http.StatusOK, resp)
 			return
 		}
 	}
@@ -69,7 +69,6 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 		LimitCount:    int32(limit),
 	})
 	if err != nil {
-		w.Header().Del("Cache-Control")
 		writeRecentInstancesError(ctx, w, err)
 		return
 	}
@@ -119,5 +118,5 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 		}
 		resp.Instances = append(resp.Instances, inst)
 	}
-	httpapi.Write(ctx, w, http.StatusOK, resp)
+	writeCacheableLeaderboardResponse(ctx, w, http.StatusOK, resp)
 }
