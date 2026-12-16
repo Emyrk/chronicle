@@ -9,6 +9,8 @@ const sitemapPaths = [
   "/self-hosting/",
   "/ads/",
   "/privacy/",
+  "/case-studies/",
+  "/case-studies/zug-zug-blackwing-lair/",
   "/about/",
   "/contact/",
   "/warcraft-logs/",
