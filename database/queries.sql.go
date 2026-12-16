@@ -24955,6 +24955,205 @@ func (q *sqlQuerier) ListRecentInstancesByPlayer(ctx context.Context, arg ListRe
 	return items, nil
 }
 
+const listTopRaidRuns = `-- name: ListTopRaidRuns :many
+WITH scored AS (
+    SELECT
+        score.run_id,
+        score.instance_id,
+        AVG(boss.server_precise_score)::float8 AS kill_time_parse
+    FROM log_instances_resolved li
+    JOIN time_parse_scores score ON score.instance_id = li.id
+      AND score.tenant_id = $2
+      AND score.lookback_days = $3
+      AND score.policy_version = $4
+      AND score.query_version = $5
+    JOIN time_parse_boss_scores boss ON boss.time_parse_score_id = score.id
+      AND boss.server_status IN ('ok', 'low_confidence')
+    LEFT JOIN server_upload_meta sm ON sm.log_group_id = li.log_group_id
+    WHERE li.start_time >= $6::timestamptz
+      AND li.category = 'raid'
+      AND li.invalidated_at IS NULL
+      AND EXISTS (
+          SELECT 1
+          FROM instance_speedruns speedrun
+          WHERE speedrun.instance_id = li.id
+            AND speedrun.ranked_duration_ms > 0
+      )
+      AND (
+          COALESCE(cardinality($7::text[]), 0) = 0
+          OR COALESCE(NULLIF(btrim(li.name), ''), NULLIF(btrim(sm.instance_name), ''), li.name) = ANY($7::text[])
+      )
+    GROUP BY score.run_id, score.instance_id
+),
+best AS (
+    SELECT DISTINCT ON (run_id) run_id, instance_id, kill_time_parse
+    FROM scored
+    ORDER BY run_id, kill_time_parse DESC, instance_id
+)
+SELECT
+    li.id,
+    li.hashed_slug AS slug,
+    COALESCE(NULLIF(btrim(li.name), ''), NULLIF(btrim(sm.instance_name), ''), li.name) AS name,
+    li.realm_id,
+    wsr.name AS realm_name,
+    wlg.owner AS uploader_id,
+    u.username AS uploader_name,
+    wlg.created_at AS uploaded_at,
+    li.start_time::timestamptz AS first_encounter_time,
+    (SELECT COUNT(*) FROM log_instance_players lip WHERE lip.instance_id = li.id)::bigint AS player_count,
+    COALESCE(encounters.boss_count, 0)::bigint AS boss_count,
+    COALESCE(encounters.boss_kills, 0)::bigint AS boss_kills,
+    COALESCE(encounters.duration_ms, 0)::float8 AS duration_ms,
+    iom.total_combat_duration_ms AS combat_duration_ms,
+    g.id AS guild_id,
+    g.name AS guild_name,
+    EXISTS (
+        SELECT 1
+        FROM log_instance_youtube_timestamped yt
+        WHERE yt.log_instance_id = li.id OR yt.instance_slug = li.hashed_slug
+    ) AS has_youtube_video,
+    li.duplicate_group_id,
+    li.recorder_name,
+    li.difficulty_name,
+    li.max_players,
+    li.dynamic_difficulty,
+    li.mixed_difficulty,
+    ('unit-position' = ANY(li.capabilities))::boolean AS has_positions,
+    best.kill_time_parse,
+    COALESCE((
+        SELECT jsonb_object_agg(classes.class, classes.players)
+        FROM (
+            SELECT lip.class::text AS class, COUNT(*) AS players
+            FROM log_instance_players lip
+            WHERE lip.instance_id = li.id
+            GROUP BY lip.class
+        ) classes
+    ), '{}'::jsonb)::jsonb AS class_counts
+FROM best
+JOIN log_instances_resolved li ON li.id = best.instance_id
+JOIN parsed_log_group plg ON plg.id = li.log_group_id
+JOIN wow_log_groups wlg ON wlg.id = plg.id
+  AND plg.parse_generation = wlg.parse_generation
+  AND plg.finalized_at IS NOT NULL
+  AND NOT wlg.unlisted
+LEFT JOIN instance_overview_metrics iom ON iom.instance_id = li.id
+LEFT JOIN server_upload_meta sm ON sm.log_group_id = li.log_group_id
+JOIN users u ON u.id = wlg.owner
+JOIN wow_server_realms wsr ON wsr.id = li.realm_id
+LEFT JOIN guilds g ON g.id = li.guild_id
+LEFT JOIN LATERAL (
+    SELECT
+        COUNT(*) FILTER (WHERE lie.boss = true)::bigint AS boss_count,
+        COUNT(*) FILTER (
+            WHERE lie.boss = true
+              AND lie.kill_type IN ('clean', 'partial')
+        )::bigint AS boss_kills,
+        EXTRACT(EPOCH FROM (MAX(lie.end_time) - MIN(lie.start_time))) * 1000 AS duration_ms
+    FROM log_instance_encounters lie
+    WHERE lie.instance_id = li.id
+) encounters ON true
+ORDER BY best.kill_time_parse DESC, li.id
+LIMIT $1
+`
+
+type ListTopRaidRunsParams struct {
+	LimitCount    int32              `db:"limit_count" json:"limit_count"`
+	TenantID      uuid.UUID          `db:"tenant_id" json:"tenant_id"`
+	LookbackDays  int16              `db:"lookback_days" json:"lookback_days"`
+	PolicyVersion int16              `db:"policy_version" json:"policy_version"`
+	QueryVersion  int16              `db:"query_version" json:"query_version"`
+	StartTime     pgtype.Timestamptz `db:"start_time" json:"start_time"`
+	InstanceNames []string           `db:"instance_names" json:"instance_names"`
+}
+
+type ListTopRaidRunsRow struct {
+	ID                 uuid.UUID          `db:"id" json:"id"`
+	Slug               pgtype.Text        `db:"slug" json:"slug"`
+	Name               string             `db:"name" json:"name"`
+	RealmID            uuid.UUID          `db:"realm_id" json:"realm_id"`
+	RealmName          string             `db:"realm_name" json:"realm_name"`
+	UploaderID         uuid.UUID          `db:"uploader_id" json:"uploader_id"`
+	UploaderName       string             `db:"uploader_name" json:"uploader_name"`
+	UploadedAt         pgtype.Timestamptz `db:"uploaded_at" json:"uploaded_at"`
+	FirstEncounterTime pgtype.Timestamptz `db:"first_encounter_time" json:"first_encounter_time"`
+	PlayerCount        int64              `db:"player_count" json:"player_count"`
+	BossCount          int64              `db:"boss_count" json:"boss_count"`
+	BossKills          int64              `db:"boss_kills" json:"boss_kills"`
+	DurationMs         float64            `db:"duration_ms" json:"duration_ms"`
+	CombatDurationMs   pgtype.Int8        `db:"combat_duration_ms" json:"combat_duration_ms"`
+	GuildID            uuid.NullUUID      `db:"guild_id" json:"guild_id"`
+	GuildName          pgtype.Text        `db:"guild_name" json:"guild_name"`
+	HasYoutubeVideo    bool               `db:"has_youtube_video" json:"has_youtube_video"`
+	DuplicateGroupID   uuid.NullUUID      `db:"duplicate_group_id" json:"duplicate_group_id"`
+	RecorderName       string             `db:"recorder_name" json:"recorder_name"`
+	DifficultyName     string             `db:"difficulty_name" json:"difficulty_name"`
+	MaxPlayers         int32              `db:"max_players" json:"max_players"`
+	DynamicDifficulty  int32              `db:"dynamic_difficulty" json:"dynamic_difficulty"`
+	MixedDifficulty    bool               `db:"mixed_difficulty" json:"mixed_difficulty"`
+	HasPositions       bool               `db:"has_positions" json:"has_positions"`
+	KillTimeParse      float64            `db:"kill_time_parse" json:"kill_time_parse"`
+	ClassCounts        []byte             `db:"class_counts" json:"class_counts"`
+}
+
+// Ranks full raid clears that started in the window by their average
+// server-wide boss kill-time parse, the same score the instance page shows.
+// One row per logical run: its best-scoring upload. Starts from
+// idx_log_instances_start_time, then reads the stored time-parse rows.
+func (q *sqlQuerier) ListTopRaidRuns(ctx context.Context, arg ListTopRaidRunsParams) ([]ListTopRaidRunsRow, error) {
+	rows, err := q.db.Query(ctx, listTopRaidRuns,
+		arg.LimitCount,
+		arg.TenantID,
+		arg.LookbackDays,
+		arg.PolicyVersion,
+		arg.QueryVersion,
+		arg.StartTime,
+		arg.InstanceNames,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListTopRaidRunsRow
+	for rows.Next() {
+		var i ListTopRaidRunsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Slug,
+			&i.Name,
+			&i.RealmID,
+			&i.RealmName,
+			&i.UploaderID,
+			&i.UploaderName,
+			&i.UploadedAt,
+			&i.FirstEncounterTime,
+			&i.PlayerCount,
+			&i.BossCount,
+			&i.BossKills,
+			&i.DurationMs,
+			&i.CombatDurationMs,
+			&i.GuildID,
+			&i.GuildName,
+			&i.HasYoutubeVideo,
+			&i.DuplicateGroupID,
+			&i.RecorderName,
+			&i.DifficultyName,
+			&i.MaxPlayers,
+			&i.DynamicDifficulty,
+			&i.MixedDifficulty,
+			&i.HasPositions,
+			&i.KillTimeParse,
+			&i.ClassCounts,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockWoWLogGroupParseGeneration = `-- name: LockWoWLogGroupParseGeneration :one
 SELECT parse_generation
 FROM wow_log_groups

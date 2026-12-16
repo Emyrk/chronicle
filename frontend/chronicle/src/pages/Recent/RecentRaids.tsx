@@ -65,7 +65,7 @@ function renderItems(names: string[], selected: string[], onToggle: (name: strin
   });
 }
 
-function InstanceCombobox({
+export function InstanceCombobox({
   options,
   selected,
   onToggle,

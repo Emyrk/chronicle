@@ -734,6 +734,12 @@ type RecentInstance struct {
 	// HasPositions is true when the log recorded unit positions, so the run
 	// has a replay. Set by /raidlogs/recent only.
 	HasPositions bool `json:"has_positions,omitempty"`
+	// KillTimeParse is the run's average server-wide boss kill-time parse
+	// (0-100). Set by /raidlogs/top only.
+	KillTimeParse *int `json:"kill_time_parse,omitempty"`
+	// ClassCounts is the number of players per class (WARRIOR, DEATH_KNIGHT, ...).
+	// Set by /raidlogs/top only.
+	ClassCounts map[string]int `json:"class_counts,omitempty"`
 }
 
 // RecentEncounter is a simplified encounter summary for the recent raids list.
