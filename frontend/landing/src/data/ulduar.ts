@@ -45,19 +45,19 @@ export const WIPE = "#e07a5f";
 export const GOLD = "#ffd100";
 
 /**
- * The guild's four weekly raids. Two rosters share almost no characters: one raids midweek and one on Sundays.
- * Each runs a 25-player raid and its own 10-player groups.
+ * The guild's four weekly raids. Its two raid teams share almost no characters: Tuggin n Zuggin (NA) and
+ * zEUg zEUg (EU). Each runs a 25-player raid and its own 10-player groups. `short` is for tight chart labels.
  */
 export const groups = [
-  { key: "midweek25", team: "midweek", size: "25", name: "Midweek 25", color: "#94c9e3" },
-  { key: "midweek10", team: "midweek", size: "10", name: "Midweek 10", color: "#4a86c5" },
-  { key: "sunday25", team: "sunday", size: "25", name: "Sunday 25", color: "#e2b25a" },
-  { key: "sunday10", team: "sunday", size: "10", name: "Sunday 10", color: "#c7893a" },
+  { key: "tuggin25", team: "tuggin", size: "25", name: "Tuggin n Zuggin 25", short: "NA 25", color: "#94c9e3" },
+  { key: "tuggin10", team: "tuggin", size: "10", name: "Tuggin n Zuggin 10", short: "NA 10", color: "#4a86c5" },
+  { key: "zeug25", team: "zeug", size: "25", name: "zEUg zEUg 25", short: "EU 25", color: "#e2b25a" },
+  { key: "zeug10", team: "zeug", size: "10", name: "zEUg zEUg 10", short: "EU 10", color: "#c7893a" },
 ] as const;
 export type Group = (typeof groups)[number];
 export const groupOf = (run: Run) => groups.find((g) => g.team === run.team && g.size === run.size)!;
 export const runsOf = (group: Group) => runs.filter((run) => groupOf(run) === group);
-export const [midweek25, midweek10, sunday25, sunday10] = groups.map(runsOf);
+export const [tuggin25, tuggin10, zeug25, zeug10] = groups.map(runsOf);
 
 const bySlug = new Map(runs.map((run) => [run.slug, run]));
 export const runOf = (pull: Pull) => bySlug.get(pull.slug)!;

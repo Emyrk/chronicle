@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ALGALON, HARD, algalon, algalonKill, characters, clock, day, groups, hardKills, mean, midweek10, midweek25, namesOf, pulls, pullsOf, runs, sunday10, sunday25, weeks, type Run } from "../data/ulduar";
+import { ALGALON, HARD, algalon, algalonKill, characters, clock, day, groups, hardKills, mean, tuggin10, tuggin25, namesOf, pulls, pullsOf, runs, zeug10, zeug25, weeks, type Run } from "../data/ulduar";
 import { Tally } from "./BwlTally";
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
@@ -24,8 +24,8 @@ const on = (items: Run[], date: string) => items.find((run) => run.start.startsW
 const algalonPulls = (run: Run) => pullsOf(run).filter((p) => p.boss === ALGALON);
 const most = (items: Run[], until: string) => Math.max(...items.filter((run) => run.start < until).map(hardKills));
 const hardTotal = pulls.filter((p) => p.win && p.mode === "hard").length;
-const killPull = midweek10.flatMap(algalonPulls).filter((p) => p.start <= algalonKill.start).length;
-const bigNights = midweek25.map(algalonPulls).filter((rows) => rows.length > 0);
+const killPull = tuggin10.flatMap(algalonPulls).filter((p) => p.start <= algalonKill.start).length;
+const bigNights = tuggin25.map(algalonPulls).filter((rows) => rows.length > 0);
 const average = (rows: { ms: number }[]) => mean(rows.map((p) => p.ms));
 const longest = (rows: { ms: number }[]) => Math.max(...rows.map((p) => p.ms));
 
@@ -38,49 +38,49 @@ const tick = (label: string, from: number, to: number, better: "lower" | "higher
   good: better === "lower" ? to < from : to > from,
 });
 
-// Each step shades its stretch of the chart, and the four stretches cover every raid once.
+// Each step shades its weeks of the chart, and the four stretches cover every week once.
 const story = [
   {
-    when: "September 10 to October 8",
+    when: "September 10 to October 17",
     from: "2026-09-07",
-    to: "2026-10-15",
+    to: "2026-10-21",
     title: "Two teams learn the raid",
     text: "Both 25-player raids start on normal and add bosses each week. The 10-player groups try hard modes from the first night.",
     ticks: [
-      tick("Midweek 25 bosses", midweek25[0].kills, on(midweek25, "2026-10-08").kills, "higher"),
-      tick("Sunday 25 bosses", sunday25[0].kills, on(sunday25, "2026-10-04").kills, "higher"),
-      tick("Midweek 10 hard kills", hardKills(midweek10[0]), most(midweek10, "2026-10-15"), "higher"),
+      tick("Tuggin n Zuggin 25 bosses", tuggin25[0].kills, on(tuggin25, "2026-10-08").kills, "higher"),
+      tick("zEUg zEUg 25 bosses", zeug25[0].kills, on(zeug25, "2026-10-04").kills, "higher"),
+      tick("Tuggin n Zuggin 10 hard kills", hardKills(tuggin10[0]), most(tuggin10, "2026-10-15"), "higher"),
     ],
   },
   {
     when: "October 22 and 29",
-    from: "2026-10-15",
-    to: "2026-11-02",
-    title: "The midweek team switches to hard modes",
-    text: `Seven hard-mode kills in 25-player on October 22 and all nine a week later, with ${on(midweek25, "2026-10-29").wipes} wipes each night. Its 10-player group gets eight.`,
+    from: "2026-10-21",
+    to: "2026-11-04",
+    title: "Tuggin n Zuggin switches to hard modes",
+    text: `Seven hard-mode kills in 25-player on October 22 and all nine a week later, with ${on(tuggin25, "2026-10-29").wipes} wipes each night. Its 10-player group gets eight.`,
     ticks: [
-      tick("Midweek 25 hard kills", hardKills(on(midweek25, "2026-10-01")), hardKills(on(midweek25, "2026-10-29")), "higher"),
-      tick("Midweek 25 wipes", on(midweek25, "2026-10-01").wipes, on(midweek25, "2026-10-29").wipes, "lower"),
-      tick("Midweek 10 hard kills", most(midweek10, "2026-10-15"), hardKills(on(midweek10, "2026-10-26")), "higher"),
+      tick("Tuggin n Zuggin 25 hard kills", hardKills(on(tuggin25, "2026-10-01")), hardKills(on(tuggin25, "2026-10-29")), "higher"),
+      tick("Tuggin n Zuggin 25 wipes", on(tuggin25, "2026-10-01").wipes, on(tuggin25, "2026-10-29").wipes, "lower"),
+      tick("Tuggin n Zuggin 10 hard kills", most(tuggin10, "2026-10-15"), hardKills(on(tuggin10, "2026-10-26")), "higher"),
     ],
   },
   {
     when: "November",
-    from: "2026-11-02",
-    to: "2026-11-30T12:00Z",
-    title: "The Sunday team follows, and Algalon falls",
-    text: `The Sunday 10 gets all nine hard modes on November 12 and pulls Algalon the same night. The midweek 10 kills him on November 23, on pull ${killPull}. Six days later the Sunday 25 has seven hard kills.`,
+    from: "2026-11-04",
+    to: "2026-12-02",
+    title: "zEUg zEUg follows, and Algalon falls",
+    text: `The zEUg zEUg 10 gets all nine hard modes on November 12 and pulls Algalon the same night. A Tuggin n Zuggin 10 kills him on November 23, on pull ${killPull}. Six days later the zEUg zEUg 25 has seven hard kills.`,
     ticks: [
-      tick("Sunday 10 hard kills", hardKills(on(sunday10, "2026-10-29")), hardKills(on(sunday10, "2026-11-12")), "higher"),
-      tick("Sunday 25 hard kills", hardKills(on(sunday25, "2026-11-08")), hardKills(on(sunday25, "2026-11-29")), "higher"),
-      tick("Midweek 10 hard kills", hardKills(on(midweek10, "2026-10-26")), hardKills(on(midweek10, "2026-11-23")), "higher"),
+      tick("zEUg zEUg 10 hard kills", hardKills(on(zeug10, "2026-10-29")), hardKills(on(zeug10, "2026-11-12")), "higher"),
+      tick("zEUg zEUg 25 hard kills", hardKills(on(zeug25, "2026-11-08")), hardKills(on(zeug25, "2026-11-29")), "higher"),
+      tick("Tuggin n Zuggin 10 hard kills", hardKills(on(tuggin10, "2026-10-26")), hardKills(on(tuggin10, "2026-11-23")), "higher"),
     ],
   },
   {
     when: "December",
-    from: "2026-11-30T12:00Z",
-    to: "2026-12-13",
-    title: "The 25 goes after Algalon",
+    from: "2026-12-02",
+    to: "2026-12-31",
+    title: "The Tuggin n Zuggin 25 goes after Algalon",
     text: `${bigNights.flat().length} wipes over three nights and no kill yet. The pulls last about a minute longer than on the first night.`,
     ticks: [
       tick("Average pull", average(bigNights[0]), average(bigNights[2]), "higher", clock),
@@ -90,14 +90,14 @@ const story = [
 ];
 
 const teams = [
-  { name: "Midweek team", when: "Thursdays, about 01:00 UTC", big: midweek25, small: midweek10 },
-  { name: "Sunday team", when: "Sundays, about 17:30 UTC", big: sunday25, small: sunday10 },
+  { name: "Tuggin n Zuggin", when: "NA raid team · 25-player on Thursdays, about 01:00 UTC", big: tuggin25, small: tuggin10 },
+  { name: "zEUg zEUg", when: "EU raid team · 25-player on Sundays, about 17:30 UTC", big: zeug25, small: zeug10 },
 ].map((team) => {
   const bigNames = namesOf(team.big);
   const smallNames = namesOf(team.small);
   return { ...team, bigNames, smallNames, shared: [...smallNames].filter((name) => bigNames.has(name)).length };
 });
-const crossers = [...namesOf([...midweek25, ...midweek10])].filter((name) => namesOf([...sunday25, ...sunday10]).has(name)).length;
+const crossers = [...namesOf([...tuggin25, ...tuggin10])].filter((name) => namesOf([...zeug25, ...zeug10]).has(name)).length;
 const players = (items: Run[]) => Math.round(mean(items.map((run) => run.roster.length)));
 
 function Teams() {
@@ -106,7 +106,7 @@ function Teams() {
       id="teams"
       title="Two teams, four raids a week"
       insight="The 10-player raids are the same people"
-      takeaway={`${teams[0].shared} of the ${teams[0].smallNames.size} characters in the midweek 10s also raid its 25. Each team gets extra pulls on the same bosses every week. Only ${crossers} characters raided with both teams.`}
+      takeaway={`${teams[0].shared} of the ${teams[0].smallNames.size} characters in Tuggin n Zuggin’s 10s also raid its 25. Each team gets extra pulls on the same bosses every week. Only ${crossers} characters raided with both teams.`}
     >
       <ul className="divide-y divide-border border-y border-border sm:grid sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         {teams.map(({ name, when, big, small, bigNames, smallNames }, i) => (
@@ -133,7 +133,7 @@ function Teams() {
         ))}
       </ul>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">
-        A 10-player raid belongs to the team most of its characters raid 25-player with. Team names describe schedules in public reports. They are not official guild designations.
+        A 10-player raid belongs to the team most of its characters raid 25-player with.
       </p>
     </StudySection>
   );
@@ -144,7 +144,7 @@ const findings = [
   { href: "#teams", title: "Two teams, one plan", text: `Two rosters with ${crossers} characters in common ran the same raid on different nights, each with a 25 and its own 10-player groups.` },
   { href: "#modes", title: "Small raids first", text: "Both teams had their hard modes in 10-player weeks before they took them into 25-player." },
   { href: "#wipes", title: "Mimiron was the wall", text: "More time went into failed Mimiron pulls than into Algalon." },
-  { href: "#algalon", title: `Algalon took ${killPull} pulls`, text: `The midweek 10 killed him on its third night. The 25 is ${bigNights.flat().length} pulls in, and they run about a minute longer than at the start.` },
+  { href: "#algalon", title: `Algalon took ${killPull} pulls`, text: `A Tuggin n Zuggin 10 killed him on the team’s third night of pulls. Its 25 is ${bigNights.flat().length} pulls in, and they run about a minute longer than at the start.` },
 ];
 
 function Conclusion() {
@@ -186,8 +186,8 @@ export function UlduarPage() {
       <StudySection
         id="overview"
         kind="info"
-        insight="Two teams, named by raid night"
-        takeaway="One roster raids 25-player on Thursdays around 01:00 UTC, the other on Sundays around 17:30 UTC. Each also runs 10-player groups. All dates are UTC."
+        insight="Two raid teams"
+        takeaway="Tuggin n Zuggin is the guild’s NA team and zEUg zEUg its EU team. Each runs a 25-player raid and its own 10-player groups. All dates are UTC."
       >
         <p className="text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">Guild case study · ChromieCraft · 2026</p>
         <div className="mt-4 flex items-center gap-4 sm:gap-6">
@@ -222,7 +222,7 @@ export function UlduarPage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">{item.when}</p>
               <p className="font-wow text-xl">{item.title}</p>
               <p className="mt-1 text-sm leading-6 text-stone-300">{item.text}</p>
-              <dl className="mt-2 grid grid-cols-2 gap-2 tabular-nums sm:grid-cols-4">
+              <dl className="mt-2 grid grid-cols-1 gap-2 tabular-nums sm:grid-cols-3">
                 {item.ticks.map(({ label, from, to, up, good }) => (
                   <div key={label} className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
                     <dt className="truncate text-xs text-muted-foreground">{label}</dt>

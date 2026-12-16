@@ -1,10 +1,11 @@
 # Zug Zug on ChromieCraft: the road to Algalon
 
-Two rosters raid under the Zug Zug tag and share ten characters. One raids
-25-player midweek, the other on Sundays, and each runs its own 10-player groups.
-The midweek 10-player groups killed Algalon on their 20th pull, the eighth of
+Zug Zug has two raid teams that share ten characters: Tuggin n Zuggin (NA,
+25-player on Thursdays UTC) and zEUg zEUg (EU, 25-player on Sundays). Each runs
+its own 10-player groups. Tuggin n Zuggin's 10-player groups killed Algalon on
+their 20th pull, the eighth of
 [November 23](https://chromie.chronicleclassic.com/instances/TLO38I0jtWffgxLC),
-after 19 wipes. The Sunday 10 has five Algalon wipes. The midweek 25 has 29 and
+after 19 wipes. The zEUg zEUg 10 has five Algalon wipes. The Tuggin n Zuggin 25 has 29 and
 no recorded kill.
 
 ## Snapshot
@@ -74,8 +75,8 @@ and character name (`name` or `player_name`) as appropriate.
 
 - `weekly`: report counts by size, distinct characters and cross-size overlap.
 - `calendar`: one row per report with lockout start, team and kills on the ten-boss map.
-  `team` is `sunday` for a 25-player report that starts on a Sunday (UTC), otherwise
-  `midweek`. A 10-player report takes the team whose 25-player roster shares more of
+  `team` is `zeug` (zEUg zEUg) for a 25-player report that starts on a Sunday (UTC),
+  otherwise `tuggin` (Tuggin n Zuggin). A 10-player report takes the team whose 25-player roster shares more of
   its characters.
 - `attendance`: one character per report with their most frequent ranked role.
 - `experience`: prior ranked hard kills across sizes per attendee and optional boss.

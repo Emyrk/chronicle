@@ -11,7 +11,7 @@ const findings = [
   "One or two hard kills a night through September. Seven on October 22, all nine on October 29.",
   "Hard modes from the first night: five by September 28, eight on October 26, all nine on November 23.",
   "Normal clears with XT-002 on hard, then seven hard kills in one night on November 29.",
-  "Eight hard kills on November 5 and all nine on November 12, 17 days before the Sunday 25 followed.",
+  "Eight hard kills on November 5 and all nine on November 12, 17 days before the zEUg zEUg 25 followed.",
 ];
 
 interface Cell {
@@ -121,7 +121,7 @@ export function UlduarModes() {
       id="modes"
       title="From normal to hard"
       insight="Each team learned hard modes in 10-player first"
-      takeaway="The midweek 10-player groups had five hard kills by September 28. The 25 switched on October 22. The Sunday team did the same in November: its 10 on the 5th, its 25 on the 29th."
+      takeaway="Tuggin n Zuggin’s 10-player groups had five hard kills by September 28. Its 25 switched on October 22. zEUg zEUg did the same in November: its 10 on the 5th, its 25 on the 29th."
     >
       <TeamTabs tabs={groups}>{(i) => <Grid group={groups[i]} />}</TeamTabs>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">

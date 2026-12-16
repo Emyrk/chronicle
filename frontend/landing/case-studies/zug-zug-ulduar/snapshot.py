@@ -61,21 +61,21 @@ for p in pulls.values():
     if p['people']:
         assert sorted(t for x in p['people'] for t in x['deaths']) == p['deaths']
 
-# Two rosters share the guild tag and almost no characters. A 25-player raid belongs to the Sunday team when it
-# starts on a Sunday (UTC), otherwise to the midweek team. A 10-player raid belongs to whichever of those two
+# The guild has two raid teams that share almost no characters: Tuggin n Zuggin (NA) and zEUg zEUg (EU). A
+# 25-player raid is zEUg zEUg's when it starts on a Sunday (UTC), otherwise Tuggin n Zuggin's. A 10-player raid belongs to whichever of those two
 # rosters more of its characters raid with.
 def names(r):
     return {x['name'] for x in r['roster']}
 
 
-big = {'midweek': set(), 'sunday': set()}
+big = {'tuggin': set(), 'zeug': set()}
 for r in runs.values():
     if r['size'] == '25':
-        r['team'] = 'sunday' if datetime.fromisoformat(r['start']).weekday() == 6 else 'midweek'
+        r['team'] = 'zeug' if datetime.fromisoformat(r['start']).weekday() == 6 else 'tuggin'
         big[r['team']] |= names(r)
 for r in runs.values():
     if r['size'] == '10':
-        r['team'] = 'midweek' if len(names(r) & big['midweek']) >= len(names(r) & big['sunday']) else 'sunday'
+        r['team'] = 'tuggin' if len(names(r) & big['tuggin']) >= len(names(r) & big['zeug']) else 'zeug'
 
 # Kills and wipes count every boss in the raid, not only the ten with a hard mode. The three elders are part of
 # the Freya fight's setup, so they are left out.

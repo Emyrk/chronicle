@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, groupOf, groups, hours, mean, midweek10, midweek25, pulls, pullsOf, report, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, groupOf, groups, hours, mean, tuggin10, tuggin25, pulls, pullsOf, report, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
 import { StudySection } from "./StudySection";
 
 // Every Algalon night in order, each with the team that pulled. Two groups of one team on the same night share a night.
@@ -16,10 +16,10 @@ const number = (pull: Pull) => algalon.indexOf(pull) + 1;
 const TOP = 6 * 60000;
 const GRID = [2, 4, 6];
 
-const before = (items: typeof midweek10) => items.flatMap(pullsOf).filter((p) => p.boss === ALGALON && p.start < algalonKill.start);
-const killPull = before(midweek10).length + 1;
-const bigNights = nights.filter((night) => night.group.key === "midweek25");
-const bigWipes = midweek25.flatMap(pullsOf).filter((p) => p.boss === ALGALON);
+const before = (items: typeof tuggin10) => items.flatMap(pullsOf).filter((p) => p.boss === ALGALON && p.start < algalonKill.start);
+const killPull = before(tuggin10).length + 1;
+const bigNights = nights.filter((night) => night.group.key === "tuggin25");
+const bigWipes = tuggin25.flatMap(pullsOf).filter((p) => p.boss === ALGALON);
 const average = (rows: Pull[]) => clock(mean(rows.map((p) => p.ms)));
 const lastWipe = algalon[algalon.indexOf(algalonKill) - 1];
 
@@ -50,10 +50,10 @@ export function UlduarAlgalon() {
       id="algalon"
       title={`${algalon.length} pulls on Algalon`}
       insight={`The kill came on pull ${killPull}`}
-      takeaway={`The midweek 10-player groups needed three nights. The kill took ${clock(algalonKill.ms)}. The 25-player raid has ${bigWipes.length} wipes and no kill yet. Its pulls now last about a minute longer than on its first night.`}
+      takeaway={`Tuggin n Zuggin’s 10-player groups needed three nights. The kill took ${clock(algalonKill.ms)}. Its 25-player raid has ${bigWipes.length} wipes and no kill yet. Its pulls now last about a minute longer than on its first night.`}
     >
       <p className="leading-7 text-foreground">
-        Each bar is one pull and its height is how long the raid lasted. The midweek 25 averaged {average(bigNights[0].rows)} on its first night, {average(bigNights[1].rows)} on
+        Each bar is one pull and its height is how long the raid lasted. The Tuggin n Zuggin 25 averaged {average(bigNights[0].rows)} on its first night, {average(bigNights[1].rows)} on
         its second and {average(bigNights[2].rows)} on its third.
       </p>
       <p aria-live="polite" className="mt-3 min-h-10 text-sm text-stone-300 sm:min-h-5">
@@ -90,7 +90,7 @@ export function UlduarAlgalon() {
               </div>
               <a href={report(run.slug)} className="mt-1.5 block whitespace-nowrap text-[11px] leading-4 hover:underline">
                 <span className="block font-semibold" style={{ color: group.color }}>{day(run.start)}</span>
-                <span className="block text-muted-foreground">{group.name}</span>
+                <span className="block text-muted-foreground">{group.short}</span>
               </a>
             </div>
           ))}

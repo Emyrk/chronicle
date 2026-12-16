@@ -30,9 +30,10 @@ for (const run of runs)
     entry.roles.add(member.role);
     info.set(member.name, entry);
   }
-const teamNames = { midweek: namesOf(runs.filter((r) => r.team === "midweek")), sunday: namesOf(runs.filter((r) => r.team === "sunday")) };
-const other = (team: Group["team"]) => (team === "midweek" ? "sunday" : "midweek");
-const teamColor = { midweek: "#94c9e3", sunday: "#e2b25a" };
+const teamNames = { tuggin: namesOf(runs.filter((r) => r.team === "tuggin")), zeug: namesOf(runs.filter((r) => r.team === "zeug")) };
+const other = (team: Group["team"]) => (team === "tuggin" ? "zeug" : "tuggin");
+const teamColor = { tuggin: "#94c9e3", zeug: "#e2b25a" };
+const teamName = { tuggin: "Tuggin n Zuggin", zeug: "zEUg zEUg" };
 const collapsed = 25;
 
 function buildView(group: Group) {
@@ -81,7 +82,7 @@ function Grid({ group }: { group: Group }) {
         ))}
         <span className="flex items-center gap-1.5">
           <span className="size-1.5 rounded-full" style={{ background: teamColor[other(group.team)] }} />
-          Also raided with the {other(group.team)} team
+          Also raided with {teamName[other(group.team)]}
         </span>
       </div>
       <p aria-live="polite" className="mt-3 min-h-5 text-sm text-stone-300">
@@ -105,7 +106,7 @@ function Grid({ group }: { group: Group }) {
             >
               <span className="truncate">{name}</span>
               {roleIcons.map(({ role, label, color, Icon }) => info.get(name)!.roles.has(role) && <Icon key={role} aria-label={label} className="size-3 shrink-0" style={{ color }} />)}
-              {teamNames[other(group.team)].has(name) && <span title={`Also raided with the ${other(group.team)} team`} className="size-1.5 shrink-0 rounded-full" style={{ background: teamColor[other(group.team)] }} />}
+              {teamNames[other(group.team)].has(name) && <span title={`Also raided with ${teamName[other(group.team)]}`} className="size-1.5 shrink-0 rounded-full" style={{ background: teamColor[other(group.team)] }} />}
             </div>,
             ...view.columns.map(({ run, names }, i) => (
               <div key={`${name}-${run.slug}`} onMouseEnter={() => setHover({ row: name, col: i })} className={`py-px ${hover?.row === name || hover?.col === i ? "bg-white/10" : ""}`}>
@@ -127,18 +128,18 @@ function Grid({ group }: { group: Group }) {
   );
 }
 
-const both = [...teamNames.midweek].filter((name) => teamNames.sunday.has(name)).length;
+const both = [...teamNames.tuggin].filter((name) => teamNames.zeug.has(name)).length;
 
 /** Who raided, night by night, for each team. */
 export function UlduarRoster() {
-  const midweek = views[0];
-  const everyNight = midweek.rows.filter((name) => midweek.counts.get(name) === midweek.columns.length).length;
+  const tuggin = views[0];
+  const everyNight = tuggin.rows.filter((name) => tuggin.counts.get(name) === tuggin.columns.length).length;
   return (
     <StudySection
       id="roster"
       title="Roster"
       insight="The 25s are steady, the 10s rotate"
-      takeaway={`${everyNight} characters made all ${midweek.columns.length} midweek 25-player raids. No character made every 10-player raid on either team. Only ${both} characters raided with both teams.`}
+      takeaway={`${everyNight} characters made all ${tuggin.columns.length} Tuggin n Zuggin 25-player raids. No character made every 10-player raid on either team. Only ${both} characters raided with both teams.`}
     >
       <TeamTabs tabs={groups}>{(i) => <Grid group={groups[i]} />}</TeamTabs>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">Each row is a character and each column is one raid. One player can have several characters, and each counts separately.</p>
