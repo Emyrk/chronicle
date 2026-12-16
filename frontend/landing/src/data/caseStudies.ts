@@ -1,9 +1,13 @@
-/** Every published case study, newest first. The index page and the home page teaser both read this list. */
+/**
+ * Every published case study, newest first. The index page and the home page section both read this list.
+ * The home page shows the ones marked `featured`, in this order.
+ */
 export const caseStudies = [
   {
     href: "/case-studies/cleave-blackwing-lair/",
     logo: "/case-studies/cleave-logo.webp",
     guild: "Cleave",
+    featured: true,
     eyebrow: "OctoWoW · Blackwing Lair · 35 minutes",
     title: "How Cleave clears Blackwing Lair in 35 minutes",
     summary:
@@ -13,6 +17,7 @@ export const caseStudies = [
     href: "/case-studies/skull-emoji-molten-core/",
     logo: "/case-studies/skull-emoji-logo.webp",
     guild: "Skull Emoji",
+    featured: true,
     eyebrow: "OctoWoW · Molten Core · 31 minutes",
     title: "How Skull Emoji clears Molten Core in 31 minutes",
     summary:
@@ -22,6 +27,7 @@ export const caseStudies = [
     href: "/case-studies/zug-zug-blackwing-lair/",
     logo: "/case-studies/zug-zug-logo.webp",
     guild: "Zug Zug",
+    featured: true,
     eyebrow: "Capy · Blackwing Lair · 20 weeks",
     title: "How Zug Zug managed a fluctuating Blackwing Lair roster over 20 weeks",
     summary:
