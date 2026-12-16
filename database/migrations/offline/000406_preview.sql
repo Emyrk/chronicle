@@ -1,5 +1,5 @@
--- Read-only preflight for migrations 401/402. No raw log files are needed.
--- psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -v realm_id=<uuid> -f 000401_preview.sql
+-- Read-only preflight for migrations 406/407. No raw log files are needed.
+-- psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -v realm_id=<uuid> -f 000406_preview.sql
 -- A privileged connection may bypass RLS. Keep the explicit realm predicate.
 \if :{?realm_id}
 \else

@@ -54,7 +54,7 @@ func TestInitialSeeds(t *testing.T) {
 		effective[layer.Key] = rows
 	}
 	for _, set := range expected.Sets {
-		// Migration 401 retires the old name-split boards. They remain in the
+		// Migration 406 retires the old name-split boards. They remain in the
 		// historical seed fixture, but no longer resolve as active members.
 		if set.Instance == "Obsidian Sanctum" && set.Key != "default" {
 			continue

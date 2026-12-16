@@ -99,10 +99,10 @@ func (w *WorkerRepairSartharionHistory) Step(ctx context.Context) (bool, error) 
 				return err
 			}
 			for _, tenant := range tenants {
-				if err := insert(parseargs.ArgsComputeParseScores{InstanceID: instance.InstanceID, TenantID: tenant, RetryReason: "sartharion-history-402"}); err != nil {
+				if err := insert(parseargs.ArgsComputeParseScores{InstanceID: instance.InstanceID, TenantID: tenant, RetryReason: "sartharion-history"}); err != nil {
 					return err
 				}
-				if err := insert(parseargs.ArgsComputeTimeParseScores{InstanceID: instance.InstanceID, TenantID: tenant, Force: true, RepairKey: "sartharion-history-402"}); err != nil {
+				if err := insert(parseargs.ArgsComputeTimeParseScores{InstanceID: instance.InstanceID, TenantID: tenant, Force: true, RepairKey: "sartharion-history"}); err != nil {
 					return err
 				}
 			}

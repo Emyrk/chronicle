@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -88,8 +89,17 @@ func TestSartharionHistoryMigrationAndRepair(t *testing.T) {
 	var observations int
 	require.NoError(t, pool.QueryRow(ctx, `SELECT count(*) FROM leaderboard_player_observations WHERE tenant_id=$1 AND encounter_name='Sartharion (1 Drake)'`, tenant).Scan(&observations))
 	require.Positive(t, observations)
+	// Multiple uploads from different log groups can share one tenant and logical run.
+	runID := uuid.New()
+	for _, duplicate := range fixtures[7:] {
+		exec(`UPDATE wow_servers s SET tenant_id=$2 FROM wow_server_realms r WHERE r.server_id=s.id AND r.id=$1`, duplicate.realmID, tenant)
+		exec(`UPDATE log_instances SET duplicate_group_id=$2 WHERE id=$1`, duplicate.instanceID, runID)
+	}
 	// Recreate the one-time migration against retained evidence, not raw logs.
-	migration, err := os.ReadFile("../../../database/migrations/000402_sartharion_history.up.sql")
+	paths, err := filepath.Glob("../../../database/migrations/*_sartharion_history.up.sql")
+	require.NoError(t, err)
+	require.Len(t, paths, 1)
+	migration, err := os.ReadFile(paths[0])
 	require.NoError(t, err)
 	conn, err := pool.Acquire(ctx)
 	require.NoError(t, err)
@@ -101,6 +111,9 @@ func TestSartharionHistoryMigrationAndRepair(t *testing.T) {
 	conn.Release()
 	require.NoError(t, err)
 	require.NoError(t, resetErr)
+	var dirtyRuns int
+	require.NoError(t, pool.QueryRow(ctx, `SELECT count(*) FROM leaderboard_dirty_runs WHERE tenant_id=$1 AND run_id=$2`, tenant, runID).Scan(&dirtyRuns))
+	require.Equal(t, 1, dirtyRuns)
 	var queued int
 	require.NoError(t, pool.QueryRow(ctx, `SELECT count(*) FROM river_job WHERE kind='repair-sartharion-history' AND state='available'`).Scan(&queued))
 	require.Equal(t, 1, queued, "migration automatically schedules registered repair kind")

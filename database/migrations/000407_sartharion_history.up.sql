@@ -70,8 +70,9 @@ END $$;
 -- Preserve old logical-run repair obligations; fenced projection captures old
 -- evidence scopes before replacement, so derived rows must not be renamed here.
 INSERT INTO leaderboard_dirty_runs(tenant_id,run_id,process_after)
-SELECT DISTINCT tenant_id,run_id,clock_timestamp() FROM sartharion_history_instances
+SELECT tenant_id,run_id,clock_timestamp() FROM sartharion_history_instances
 WHERE tenant_id <> '00000000-0000-0000-0000-000000000000'::uuid
+GROUP BY tenant_id,run_id
 ON CONFLICT(tenant_id,run_id) DO UPDATE SET revision=leaderboard_dirty_runs.revision+1,dirtied_at=clock_timestamp(),process_after=LEAST(leaderboard_dirty_runs.process_after,EXCLUDED.process_after);
 UPDATE log_instance_encounters e SET name='Sartharion',encounter_variant=CASE WHEN e.kill_type IN ('clean','partial') THEN h.variant ELSE NULL END
 FROM sartharion_history_encounters h WHERE e.id=h.encounter_id;

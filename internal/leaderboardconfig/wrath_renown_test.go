@@ -160,7 +160,7 @@ func TestWrathMigrationRoundTrip(t *testing.T) {
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
 	db := database.New(pool)
-	// Exercise immutable seed 344 at its original calibration; migration 401
+	// Exercise immutable seed 344 at its original calibration; migration 406
 	// deliberately changes these awards and is not a rollback of seed 344.
 	_, err := pool.Exec(ctx, `UPDATE leaderboard_variant_renown SET points = CASE max_players WHEN 10 THEN 1 ELSE 2 END WHERE layer_key = 'wrath' AND instance_name = 'Obsidian Sanctum' AND encounter_name = 'Sartharion'`)
 	require.NoError(t, err)

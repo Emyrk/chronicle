@@ -34,11 +34,11 @@ are not reconstructed or altered.
 
 ## Deployment and repair
 
-Migration 401 widens variant constraints without historical validation scans and
+Migration 406 widens variant constraints without historical validation scans and
 updates the small leaderboard configuration tables. Constraint replacement still
 takes locks with a five-second lock timeout.
 
-Migration 402 (`000402_sartharion_history`) captures the old mapping and converts
+Migration 407 (`000407_sartharion_history`) captures the old mapping and converts
 stored source encounters and ranking rows. It records durable repair work in the
 same transaction. The `repair-sartharion-history` worker on the rankings queue
 uses existing membership, canonical-run publication, parse-score and summary
@@ -64,7 +64,7 @@ drain old mutation-capable replicas before the cutover so they cannot write
 legacy names or bypass the new scoring barrier after the migration snapshot.
 Apply the migrations, start the new version, and allow its repair and downstream
 publication jobs to drain. Do not roll the new version alongside old workers.
-No admin reparse requests are needed. During repair, boards and report parses can
+No manual SQL, preview script, or admin reparse requests are required. During repair, boards and report parses can
 be incomplete or temporarily stale; deployment alone is not proof that publication
 has finished.
 
@@ -96,7 +96,7 @@ Recheck the read-only preview before deployment if the population has grown.
 
 ## Monitoring
 
-After migration 402, inspect the durable checkpoints:
+After migration 407, inspect the durable checkpoints:
 
 ```sql
 SELECT count(*) AS encounters_captured FROM sartharion_history_encounters;
@@ -135,7 +135,7 @@ exact-variant speedrun boards or Obsidian Sanctum full-clear speedrun rules.
 
 ## Rollback
 
-A code rollback alone cannot recreate old published cohorts. Migration 401's down
+A code rollback alone cannot recreate old published cohorts. Migration 406's down
 migration deliberately retains the widened domain and canonical configuration;
 re-enabling legacy names while new canonical evidence exists could double-count
 Renown. Retain the migration's captured mapping and repair state for investigation.

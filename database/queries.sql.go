@@ -32495,7 +32495,7 @@ func (q *sqlQuerier) CompleteSartharionHistorySummaries(ctx context.Context) err
 }
 
 const lockSartharionHistoryRepair = `-- name: LockSartharionHistoryRepair :exec
-SELECT pg_advisory_xact_lock(hashtextextended('sartharion-history-402',0))
+SELECT pg_advisory_xact_lock(hashtextextended('sartharion-history',0))
 `
 
 func (q *sqlQuerier) LockSartharionHistoryRepair(ctx context.Context) error {

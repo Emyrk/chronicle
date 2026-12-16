@@ -38,9 +38,9 @@ shared-property overrides strict supersets rather than incomparable singleton
 assignments. Server identity tags never select these layers.
 
 The default Obsidian Sanctum All set selects canonical `Sartharion`, pooling all
-four drake variants. Migration 401 disables the legacy `1d`, `2d`, and `3d` sets;
+four drake variants. Migration 406 disables the legacy `1d`, `2d`, and `3d` sets;
 exact drake tiers now use encounter-variant selection. Sartharion awards 7/11
-Renown regardless of tier. Migration 402 converts historical stored evidence
+Renown regardless of tier. Migration 407 converts historical stored evidence
 without raw logs. The default Ulduar set excludes Flame
 Leviathan; the boss itself remains enabled. Emerald Sanctum's `hard` set selects
 `Solnius (Hard Mode)` without alternative-selection semantics.

@@ -55,9 +55,9 @@ four drake-count variants. Existing Naxxramas and Onyxia identities are reused.
 | **Vault default total / all bosses total** | **0 / 4** | **0 / 8** |
 
 Migration 344 originally seeded 78 explicit instance-variant awards under the
-existing `wrath` layer. Migration 401 disables the three legacy suffixed
+existing `wrath` layer. Migration 406 disables the three legacy suffixed
 Sartharion identities and gives canonical Sartharion the full former total of
-7/11 points. Migration 402 rebuilds historical evidence without raw logs.
+7/11 points. Migration 407 rebuilds historical evidence without raw logs.
 No multiplier is applied, particularly to Sartharion. No generic boss Renown
 defaults are inserted or rewritten. Existing Vanilla Naxxramas/Onyxia
 boss defaults therefore cannot conflict with these variant properties, and

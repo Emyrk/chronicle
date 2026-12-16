@@ -1,5 +1,5 @@
 -- name: LockSartharionHistoryRepair :exec
-SELECT pg_advisory_xact_lock(hashtextextended('sartharion-history-402',0));
+SELECT pg_advisory_xact_lock(hashtextextended('sartharion-history',0));
 
 -- name: NextSartharionHistoryGroup :one
 SELECT log_group_id FROM sartharion_history_groups WHERE NOT memberships_done ORDER BY log_group_id LIMIT 1 FOR UPDATE;
