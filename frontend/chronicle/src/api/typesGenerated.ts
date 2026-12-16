@@ -5901,6 +5901,11 @@ export interface RecentInstance {
      * has a replay. Set by /raidlogs/recent only.
      */
     readonly has_positions?: boolean;
+    /**
+     * KillTimeParse is the run's average server-wide boss kill-time parse
+     * (0-100). Set by /raidlogs/top only.
+     */
+    readonly kill_time_parse?: number;
 }
 
 // From chroniclesdk/log.go
@@ -6665,6 +6670,11 @@ export interface SpeedrunBoardRecord {
      * HasPositions is true when the record run's log recorded unit positions (a replay).
      */
     readonly has_positions?: boolean;
+    /**
+     * KillTimeParse is the run's average server-wide boss kill-time parse
+     * (0-100). Set by /raidlogs/top only.
+     */
+    readonly kill_time_parse?: number;
 }
 
 // From chroniclesdk/log.go

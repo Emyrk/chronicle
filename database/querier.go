@@ -1152,6 +1152,11 @@ type sqlcQuerier interface {
 	ListTimeParseReplacementLogGroups(ctx context.Context, arg ListTimeParseReplacementLogGroupsParams) ([]uuid.UUID, error)
 	// Locate surviving uploads for logical runs whose source log group is deleted.
 	ListTimeParseReplacementLogGroupsForDeletedLogGroup(ctx context.Context, arg ListTimeParseReplacementLogGroupsForDeletedLogGroupParams) ([]uuid.UUID, error)
+	// Ranks full raid clears that started in the window by their average
+	// server-wide boss kill-time parse, the same score the instance page shows.
+	// One row per logical run: its best-scoring upload. Starts from
+	// idx_log_instances_start_time, then reads the stored time-parse rows.
+	ListTopRaidRuns(ctx context.Context, arg ListTopRaidRunsParams) ([]ListTopRaidRunsRow, error)
 	ListUnmaterializedLeaderboardPlayerCareers(ctx context.Context, arg ListUnmaterializedLeaderboardPlayerCareersParams) ([]ListUnmaterializedLeaderboardPlayerCareersRow, error)
 	ListUploadKeysByRealm(ctx context.Context, realmID uuid.UUID) ([]ListUploadKeysByRealmRow, error)
 	ListUserCustomPanelInstallations(ctx context.Context, userID uuid.UUID) ([]ListUserCustomPanelInstallationsRow, error)

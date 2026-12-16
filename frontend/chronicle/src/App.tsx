@@ -33,6 +33,7 @@ const LeeroyPage = lazy(() => import("./pages/Instance/Leeroy/LeeroyPage").then(
 const PopulationComparisonPage = lazy(() => import("./pages/Instance/Overview/PopulationComparisonPage").then(({ PopulationComparisonPage }) => ({ default: PopulationComparisonPage })))
 const SharedViewRedirect = lazy(() => import("./pages/SharedViewRedirect").then(({ SharedViewRedirect }) => ({ default: SharedViewRedirect })))
 const RecentRaids = lazy(() => import("./pages/Recent/RecentRaids").then(({ RecentRaids }) => ({ default: RecentRaids })))
+const BestRaids = lazy(() => import("./pages/Recent/BestRaids").then(({ BestRaids }) => ({ default: BestRaids })))
 const ProtoDecode = lazy(() => import("./pages/Debug/ProtoDecode").then(({ ProtoDecode }) => ({ default: ProtoDecode })))
 const YouTubeSyncV3Page = lazy(() => import("./pages/YouTubeSyncV3/YouTubeSyncV3Page").then(({ YouTubeSyncV3Page }) => ({ default: YouTubeSyncV3Page })))
 const AdminEventRepairs = lazy(() => import("./pages/Admin/AdminEventRepairs").then(({ AdminEventRepairs }) => ({ default: AdminEventRepairs })))
@@ -219,6 +220,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
         <Route path="/community-workshop" element={<CommunityWorkshopRoute fallback={<CatchAllRoute />} />} />
         <Route path="/start2" element={<Start2Route />} />
         <Route path="/recent" element={<RecentRaids />} />
+        <Route path="/best" element={<BestRaids />} />
         <Route path="/search" element={<InstanceSearchPage />} />
         <Route path="/search/guide" element={<SearchGuidePage />} />
         <Route path="/empty" element={<Empty />} />

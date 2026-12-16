@@ -794,6 +794,7 @@ func (api *API) Routes() chi.Router {
 				r.Route("/raidlogs", func(r chi.Router) {
 					r.Get("/supported", api.SupportedInstances)
 					r.Get("/recent", api.RecentInstances)
+					r.Get("/top", api.TopRaids)
 					r.Get("/range", api.InstancesByTimeRange)
 					r.Post("/search", api.InstanceSearch)
 					r.Get("/search/limit", api.InstanceSearchLimit)

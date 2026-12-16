@@ -1,4 +1,4 @@
-import { Castle, ChartSpline, Hammer, Puzzle, Search, Shirt, Sparkles, Swords, Trophy, Users, UsersRound, type LucideIcon } from "lucide-react"
+import { Castle, ChartSpline, Hammer, Medal, Puzzle, Search, Shirt, Sparkles, Swords, Trophy, Users, UsersRound, type LucideIcon } from "lucide-react"
 import { serverCapabilities } from "@/config/serverCapabilities"
 
 /** One site destination. The desktop menus, the mobile menu, and search all read this list. */
@@ -31,6 +31,7 @@ export function navGroups(datasetFlavor: readonly string[] = []): NavGroup[] {
       tagline: "Raids, players and guilds",
       links: [
         { id: "recent", title: "Recent raids", href: "/recent", icon: Castle, description: "The latest uploaded logs", keywords: ["logs", "latest", "uploads"] },
+        { id: "best", title: "Best of the week", href: "/best", icon: Medal, description: "The week's top raid clears", keywords: ["top", "best", "fastest", "raids", "parse", "weekly"] },
         ...(serverCapabilities.armory
           ? [{ id: "armory", title: "Armory & Guilds", href: "/armory", icon: Swords, featured: true, description: "Look up characters and guilds", keywords: ["player", "character", "gear", "profile", "guild", "roster"] }]
           : [{ id: "guilds", title: "Guilds", href: "/guilds", icon: UsersRound, description: "Rosters and raid nights", keywords: ["guild", "roster"] }]),
