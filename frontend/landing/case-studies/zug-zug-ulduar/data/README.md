@@ -1,0 +1,83 @@
+# Zug Zug on ChromieCraft: the road to Algalon
+
+After 24 recorded 10-player Algalon wipes (70 minutes, 28 seconds of combat),
+Zug Zug won on its eighth pull of [November 23](https://chromie.chronicleclassic.com/instances/TLO38I0jtWffgxLC).
+The [December 8 report](https://chromie.chronicleclassic.com/instances/fmWMZhIXut6LiE_4)
+contains ten more wipes. Nine of eleven listed characters appeared in both
+reports. Report attendance does not establish who played each pull.
+The 25-player reports contain 29 Algalon wipes and no recorded kill.
+
+## Snapshot
+
+41 listed Ulduar reports, September 10 through December 10, 2026 UTC. Source:
+[ChromieCraft guild history](https://chromie.chronicleclassic.com/api/v1/guilds/01311f37-91fd-4c16-837d-696c5fdf56ce/speedruns/history?instance_name=Ulduar&since_days=730),
+retrieved December 16. These are observed reports, not necessarily every attempt
+or a single team. Separate by raid_size (instance capacity, not headcount).
+Join by report_slug, then encounter_id where present. Names are public in-game
+character names, not account identifiers. Blank fields mean unavailable.
+
+- runs: history duration and completion, instance roster size, server clear parse and boss counts.
+- encounters: every boss-flagged encounter, including elders, resets and partials. Kill and clear parses are historical server display scores, including low confidence.
+- progression: per boss and size. First target timestamp is pull start, not death time.
+- roster: instance players with combatant_info guild tags, not current guilds.
+- deaths: player slain events on boss pulls, including wipes. A player may die repeatedly.
+- player_kills: ranking-records with a boss encounter ID. No individual wipe performance inferred.
+- loot: report loot records, not verified boss drops. Source and recipient names require roster matches.
+
+## Reading the evidence
+
+`variant` preserves Chronicle's encounter label. `evidence=variant` means
+hard, towers_4, trees_3, lights_1 or lights_0. Only clean kills with these
+labels count in runs.hard_kills. `other_variant` includes intermediate and
+normal settings. `standalone` identifies Algalon separately. `animus` marks
+Vezax pulls with hostile Saronite Animus (entry 33524) and no target label.
+These five wipes have direct activation evidence. `unknown` never means normal.
+
+Progression targets include variant, standalone and animus. No wipe had an
+explicit variant. Only Algalon and Vezax have classified wipes in this pass.
+Zero target wipes does not imply a first-pull kill. All wipes include bosses
+without optional modes. Exclude resets and partials from wipe and clean totals.
+
+## Mode transitions (second pass)
+
+`modes.csv` adds activation evidence to the pull history for ten bosses.
+Use `mode` for the case study. The earlier `progression` and `runs` counts
+above deliberately exclude the added aura evidence. For each size and boss,
+`previous_clean_mode` preserves the last clean kill, including unknowns.
+First observed changes are not proof of intent or a stable team.
+
+We matched applied aura events during each encounter: Emergency Mode on
+Mimiron units 33432, 33651 or 33670 and Heartbreak on XT-002 (33293).
+These signals agree with all 33 explicitly hard kills for those two bosses
+and add 15 otherwise unlabeled kills and 49 wipes. Absence proves nothing.
+
+## Algalon and display tables
+
+`algalon.csv` lists characters directly observed in damage, healing, slain or
+resurrection events within each Algalon encounter. Deaths and revivals are
+space-separated millisecond offsets from the pull start. Blank event lists
+mean no such events recorded. Counts do not assume a full raid. Observed
+activity is not proof of an assignment or of participation for the entire pull.
+
+Run `python3 case-studies/zug-zug-ulduar/snapshot.py` from frontend/landing
+(Python 3.11+) after changing CSVs. This rebuilds the page snapshot. It excludes
+resets, partial results and deaths outside pull boundaries. Earlier kill credit
+requires a character ranking on a hard kill ending before the selected report
+started. Characters are matched by name on this realm, not across accounts.
+
+## Chart exports
+
+`snapshot.py` also generates the following tables. Lockouts start Wednesday
+at 08:00 UTC. Assign reports by start time, not the date of each individual
+kill. The last lockout is incomplete. Join using `report_slug`, `encounter_id`
+and character name (`name` or `player_name`) as appropriate.
+
+- `weekly`: report counts by size, distinct characters and cross-size overlap.
+- `calendar`: one row per report with lockout start and kills on the ten-boss map.
+- `attendance`: one character per report with their most frequent ranked role.
+- `experience`: prior ranked hard kills across sizes per attendee and optional boss.
+- `attempts`: map pulls numbered by size and boss. Gaps are measured from the
+  previous pull end for that boss within the same report, including intervening activity.
+- `milestones`: UTC pull starts and classified kill counts after the first hard kill.
+- `survival`: Algalon alive counts at start, each life event and end. Read in
+  file order for simultaneous events. Offsets are milliseconds from pull start.

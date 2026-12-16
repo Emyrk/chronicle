@@ -37,7 +37,7 @@ export function StudyShell({ contents, dataHref, children }: { contents: string[
               <li key={id}>
                 <a href={`#${id}`} className="flex gap-2 border-l border-border px-2 py-2 hover:border-[#e2b25a] hover:text-[#e2b25a] lg:py-3">
                   <span aria-hidden="true" className="text-muted-foreground">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   {title}
                 </a>

@@ -1,3 +1,4 @@
+import { UlduarPage } from "./components/UlduarPage";
 import { CaseStudiesPage } from "./components/CaseStudiesPage";
 import { CleaveBwlPage } from "./components/CleaveBwlPage";
 import { SkullEmojiPage } from "./components/SkullEmojiPage";
@@ -46,15 +47,18 @@ export function App({ pathname, initialServers, copyrightYear }: AppProps) {
   const isAdsPage = pathname.endsWith("/ads");
   const isWarcraftLogsPage = pathname.endsWith("/warcraft-logs");
   const isDirectory = pathname.endsWith("/servers");
+  const isUlduar = pathname === "/case-studies/zug-zug-ulduar";
   const isZugZugPage = pathname === "/case-studies/zug-zug-blackwing-lair";
   const isSkullEmojiPage = pathname === "/case-studies/skull-emoji-molten-core";
   const isCleavePage = pathname === "/case-studies/cleave-blackwing-lair";
   const isCaseStudiesPage = pathname === "/case-studies";
-  const isStandalonePage = isZugZugPage || isSkullEmojiPage || isCleavePage || isCaseStudiesPage || isDirectory || isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
+  const isStandalonePage = isUlduar || isZugZugPage || isSkullEmojiPage || isCleavePage || isCaseStudiesPage || isDirectory || isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
 
   let page = <><Hero /><HomeAbout /></>;
   if (isDirectory) {
     page = <ServerDirectory initialServers={initialServers} />;
+  } else if (isUlduar) {
+    page = <UlduarPage />;
   } else if (isZugZugPage) {
     page = <ZugZugPage />;
   } else if (isSkullEmojiPage) {

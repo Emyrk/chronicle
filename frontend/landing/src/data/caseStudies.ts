@@ -1,6 +1,14 @@
 /** Every published case study, newest first. The index page and the home page teaser both read this list. */
 export const caseStudies = [
   {
+    href: "/case-studies/zug-zug-ulduar/",
+    logo: "/case-studies/zug-zug-logo.webp",
+    guild: "Zug Zug",
+    eyebrow: "ChromieCraft · Ulduar · 41 reports",
+    title: "Zug Zug’s road to Algalon",
+    summary: "Follow the switches between normal and hard modes and compare the 24 wipes before the first recorded 10-player Algalon kill.",
+  },
+  {
     href: "/case-studies/cleave-blackwing-lair/",
     logo: "/case-studies/cleave-logo.webp",
     guild: "Cleave",
