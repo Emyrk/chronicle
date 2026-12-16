@@ -1,0 +1,23 @@
+# Zug Zug data, 14 December 2026
+
+These research tables are separate from the landing page bundle. See the
+[landing README](../../../README.md#guild-case-studies) for sources and calculations.
+Times are UTC. Blanks mean unavailable, not zero. `alias` is a consistent random
+character key across this snapshot. Names and character GUIDs are redacted.
+The data is pseudonymous, not anonymous: matching public combat logs may identify characters.
+
+| CSV | Unit |
+| --- | --- |
+| runs | One BWL report. Filter on qualified and complete before comparing clear times. |
+| checkpoints | One boss kill in speedrun order, including elapsed time from the prior kill or start. |
+| encounters | One pull, including trash and wipes. Damage and healing cover ranked kills only. |
+| roster | One character per BWL report. |
+| roster_overlap | One report pair, with shared roster count and smaller roster size. |
+| player_kills | One character's ranking record per scored kill. Healing rate includes absorbs. |
+| life_events | One death or revive transition, with time from the encounter start. |
+| attendance | One cross-raid report, with space-separated character aliases. Excludes Onyxia. |
+
+Join on `report_slug`, then `encounter_id` and `alias` where available. The October 14
+BWL run lacks a roster and has only summary and checkpoint data. The November 6
+run is incomplete. Scored windows can differ from elapsed encounter times.
+Team labels A to D are inferred schedules, not official guild assignments.

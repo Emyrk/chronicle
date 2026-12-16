@@ -1,3 +1,4 @@
+import { ZugZugPage } from "./components/ZugZugPage";
 import { ServerGrid } from "./components/ServerGrid";
 import { Hero } from "./components/Hero";
 import { HomeAbout } from "./components/HomeAbout";
@@ -42,11 +43,14 @@ export function App({ pathname, initialServers, copyrightYear }: AppProps) {
   const isAdsPage = pathname.endsWith("/ads");
   const isWarcraftLogsPage = pathname.endsWith("/warcraft-logs");
   const isDirectory = pathname.endsWith("/servers");
-  const isStandalonePage = isDirectory || isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
+  const isZugZugPage = pathname === "/case-studies/zug-zug-blackwing-lair";
+  const isStandalonePage = isZugZugPage || isDirectory || isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
 
   let page = <><Hero /><HomeAbout /></>;
   if (isDirectory) {
     page = <ServerDirectory initialServers={initialServers} />;
+  } else if (isZugZugPage) {
+    page = <ZugZugPage />;
   } else if (isAboutPage) {
     page = <AboutPage />;
   } else if (isContactPage) {
