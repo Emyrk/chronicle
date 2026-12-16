@@ -62,6 +62,7 @@ type gatewaySession interface {
 
 // Bot represents a Discord bot instance.
 type Bot struct {
+	dmReplyCooldowns    sync.Map // DM channel IDs with an in-flight or recent reply.
 	unknownUnitDebounce unknownUnitDebounce
 
 	session         *discordgo.Session
@@ -184,6 +185,7 @@ func (b *Bot) installHandlers() {
 	}
 	b.handlers = append(b.handlers,
 		b.session.AddHandler(b.onReady),
+		b.session.AddHandler(b.onMessageCreate),
 		b.session.AddHandler(b.onGuildMemberAdd),
 		b.session.AddHandler(b.onGuildMemberUpdate),
 		b.session.AddHandler(b.onGuildMemberRemove),
@@ -516,4 +518,24 @@ func (b *Bot) Roles() []*discordgo.Role {
 	b.mu.RLock()
 	defer b.mu.RUnlock()
 	return b.roles
+}
+
+func (b *Bot) onMessageCreate(s *discordgo.Session, m *discordgo.MessageCreate) {
+	if m.Message == nil || m.GuildID != "" || m.Author == nil || m.Author.Bot || m.WebhookID != "" {
+		return
+	}
+	if m.Type != discordgo.MessageTypeDefault && m.Type != discordgo.MessageTypeReply {
+		return
+	}
+	channelID := m.ChannelID
+	if _, loaded := b.dmReplyCooldowns.LoadOrStore(channelID, struct{}{}); loaded {
+		return
+	}
+	const reply = "These DMs are not read. If you have questions, please ask in the Chronicle Discord: https://discord.gg/gz97ABFVAj"
+	if _, err := s.ChannelMessageSend(m.ChannelID, reply); err != nil {
+		b.logger.Warn("failed to send DM auto-reply", slog.Any("error", err))
+		b.dmReplyCooldowns.Delete(channelID)
+		return
+	}
+	time.AfterFunc(30*time.Minute, func() { b.dmReplyCooldowns.Delete(channelID) })
 }

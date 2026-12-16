@@ -2,11 +2,15 @@ package chroniclebot
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"log/slog"
+	"net/http"
+	"strings"
 	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/bwmarrin/discordgo"
@@ -155,4 +159,51 @@ func TestDisabledBotGatewayLifecycleIsNoop(t *testing.T) {
 	require.NoError(t, bot.StopGateway())
 	require.NoError(t, bot.Close())
 	require.False(t, bot.GatewayRunning())
+}
+
+func TestDirectMessageAutoReply(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		var channel string
+		bot, _ := testBot(t)
+		var replies []string
+		bot.session.Client.Transport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
+			defer func() { require.NoError(t, r.Body.Close()) }()
+			require.Equal(t, http.MethodPost, r.Method)
+			require.True(t, strings.HasSuffix(r.URL.Path, "/channels/"+channel+"/messages"))
+			var msg discordgo.Message
+			require.NoError(t, json.NewDecoder(r.Body).Decode(&msg))
+			replies = append(replies, msg.Content)
+			return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(`{}`))}, nil
+		})
+		user := &discordgo.User{ID: "42"}
+		for _, msg := range []*discordgo.Message{
+			{GuildID: "456", Author: user},
+			{Author: &discordgo.User{Bot: true}},
+			{Author: user, Type: discordgo.MessageTypeChannelPinnedMessage},
+		} {
+			msg.ChannelID = "123"
+			bot.onMessageCreate(bot.session, &discordgo.MessageCreate{Message: msg})
+		}
+		require.Empty(t, replies)
+		send := func(id string, kind discordgo.MessageType) {
+			channel = id
+			bot.onMessageCreate(bot.session, &discordgo.MessageCreate{Message: &discordgo.Message{ChannelID: id, Author: user, Type: kind}})
+		}
+		send("123", discordgo.MessageTypeDefault)
+		require.Len(t, replies, 1)
+		time.Sleep(29 * time.Minute)
+		send("123", discordgo.MessageTypeReply)
+		require.Len(t, replies, 1)
+		send("789", discordgo.MessageTypeDefault)
+		require.Len(t, replies, 2)
+		time.Sleep(time.Minute)
+		synctest.Wait()
+		send("123", discordgo.MessageTypeReply)
+		require.Len(t, replies, 3)
+		for _, reply := range replies {
+			require.Contains(t, reply, "DMs are not read")
+			require.Contains(t, reply, "https://discord.gg/gz97ABFVAj")
+		}
+	})
 }
