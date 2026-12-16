@@ -14,7 +14,7 @@ export interface PrerenderResult {
   structuredData: Record<string, unknown>;
 }
 
-export async function prerenderHome(): Promise<PrerenderResult> {
+export async function prerenderDirectory(): Promise<PrerenderResult> {
   const initialServers = await discoverServers(SERVERS, DISCOVERY_URLS);
   const copyrightYear = new Date().getUTCFullYear();
   const listed = listedServers(initialServers);
@@ -22,7 +22,7 @@ export async function prerenderHome(): Promise<PrerenderResult> {
   return {
     html: renderToString(
       <App
-        pathname="/"
+        pathname="/servers/"
         initialServers={initialServers}
         copyrightYear={copyrightYear}
       />,
@@ -32,11 +32,11 @@ export async function prerenderHome(): Promise<PrerenderResult> {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebSite",
-          name: "Chronicle",
-          url: "https://chronicleclassic.com/",
+          "@type": "CollectionPage",
+          name: "Classic WoW server directory",
+          url: "https://chronicleclassic.com/servers/",
           description:
-            "Find Chronicle combat logs for supported Classic WoW private servers. Upload raids and analyze damage, healing, deaths, rankings, and performance.",
+            "Search Chronicle servers by name, expansion or feature to find your community’s combat logs, uploads and rankings.",
         },
         {
           "@type": "ItemList",

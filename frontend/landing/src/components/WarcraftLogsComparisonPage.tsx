@@ -119,7 +119,7 @@ export function WarcraftLogsComparisonPage() {
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <a
-              href="../#supported-servers"
+              href="/servers/"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/15 transition hover:-translate-y-0.5 hover:bg-primary/90"
             >
               Find your Chronicle server
@@ -294,7 +294,7 @@ export function WarcraftLogsComparisonPage() {
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a
-                  href="../#supported-servers"
+                  href="/servers/"
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
                 >
                   Browse supported servers

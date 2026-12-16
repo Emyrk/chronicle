@@ -89,7 +89,7 @@ export function ServerCard({ server }: { server: ServerEntry }) {
         {/* Header: logo + name */}
         <div className="flex items-center gap-3">
           <img
-            src={server.logo}
+            src={server.logo || "/chronicle-logo.png"}
             alt={`${server.name} logo`}
             className="h-10 w-10 shrink-0 rounded-md object-contain"
             onError={(e) => {

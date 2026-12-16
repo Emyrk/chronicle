@@ -1,9 +1,10 @@
 import { readFile, rm, writeFile } from "node:fs/promises";
-import { prerenderHome, prerenderPage } from "../.prerender/prerender.js";
+import { prerenderDirectory, prerenderPage } from "../.prerender/prerender.js";
 
 const canonicalBase = "https://chronicleclassic.com";
 const sitemapPaths = [
   "/",
+  "/servers/",
   "/support/",
   "/self-hosting/",
   "/ads/",
@@ -20,13 +21,13 @@ function safeJSON(value) {
     .replaceAll("&", "\\u0026");
 }
 
-const result = await prerenderHome();
-const indexPath = new URL("../dist/index.html", import.meta.url);
+const result = await prerenderDirectory();
+const indexPath = new URL("../dist/servers/index.html", import.meta.url);
 let html = await readFile(indexPath, "utf8");
 
 const rootMarker = '<div id="root"></div>';
 if (!html.includes(rootMarker)) {
-  throw new Error("Unable to find the landing root marker in dist/index.html");
+  throw new Error("Unable to find the landing root marker in dist/servers/index.html");
 }
 
 html = html.replace(
@@ -39,7 +40,7 @@ html = html.replace(
 );
 await writeFile(indexPath, html);
 
-for (const pathname of sitemapPaths.filter((path) => path !== "/")) {
+for (const pathname of sitemapPaths.filter((path) => path !== "/servers/")) {
   const pagePath = new URL(`../dist${pathname}index.html`, import.meta.url);
   const template = await readFile(pagePath, "utf8");
   if (!template.includes(rootMarker)) {

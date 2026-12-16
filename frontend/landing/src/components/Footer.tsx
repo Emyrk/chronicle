@@ -28,6 +28,7 @@ export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
           <div>
             <h4 className="font-semibold mb-3">Chronicle</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/servers/" className="hover:text-foreground">Server directory</a></li>
               <li>
                 <a href="/about/" className="hover:text-foreground transition-colors">About Chronicle</a>
               </li>
