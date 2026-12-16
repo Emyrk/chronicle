@@ -39,3 +39,20 @@ identical attendance group and used consistently across reports.
 
 These are report-level records, not verified boss drops. Some timestamps precede
 raid start, and 15 entries involve characters outside that report's roster.
+
+## Historical parses
+
+`runs` and `attendance` include the server clear-time parse and the average
+of available boss kill-time parses, not player scores. `checkpoints` includes
+server kill-time parses. The two public clear and boss downloads include the
+same fields for the featured team. `player_kills` adds DPS and HPS parses by
+specialization. These use Chronicle's historical 60-day comparisons from
+`/api/v1/rankings/instances/{id}/time-parses` and `/parses?metric=dps|hps`.
+
+`*_parse` is the displayed score (0 to 100, higher is better), `*_parse_precise`
+the underlying score. `*_rank` is position in the comparison sample of
+`*_sample_size`. Keep `low_confidence` separate from `ok` when comparing runs.
+`history_only` means guild history supplied a precise score without a linked
+report. The display value is rounded and rank and sample size are unknown.
+Other statuses explain blank scores, including missing snapshots (`not_computed`),
+small samples, missing metrics and unknown specs. Blanks are not zero parses.
