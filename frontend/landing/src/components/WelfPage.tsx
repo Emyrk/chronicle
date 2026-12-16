@@ -52,6 +52,11 @@ function Nights({ from, to, caption }: { from: number; to: number; caption: stri
     <figure className="my-7 border-y border-[#745137] py-5 text-sm tabular-nums">
       <figcaption className={label}>{caption}</figcaption>
       <div className="relative">
+        <div aria-hidden="true" className="grid grid-cols-[3.5rem_1fr_2.5rem] gap-x-3 pb-1 text-xs text-muted-foreground sm:grid-cols-[3.5rem_1fr_2.5rem_14rem]">
+          <span>Night</span>
+          <span className="col-span-2 text-right">Median parse</span>
+          <span className="hidden sm:block">Top parse</span>
+        </div>
         {nights.slice(from, to).map(({ date, median, top, slug, best, rank, pool }) => (
           <a key={date} href={report(slug)} className="grid min-h-10 grid-cols-[3.5rem_1fr_2.5rem] items-center gap-x-3 hover:bg-white/5 sm:grid-cols-[3.5rem_1fr_2.5rem_14rem]">
             <span className={link}>{date}</span>
@@ -66,7 +71,8 @@ function Nights({ from, to, caption }: { from: number; to: number; caption: stri
               {median}
             </strong>
             <span className={`col-span-3 pb-2 pl-[4.25rem] text-xs sm:col-span-1 sm:m-0 sm:p-0 ${rank === 1 ? "font-semibold text-[#ffc46b]" : "text-muted-foreground"}`}>
-              Top {top}: {rank === 1 ? "★ " : ""}#{rank} of {whole(pool)} on {best}
+              <span className="sm:hidden">Top parse </span>
+              {top}: {rank === 1 ? "★ " : ""}#{rank} of {whole(pool)} on {best}
             </span>
           </a>
         ))}
@@ -175,7 +181,7 @@ export function WelfPage() {
             </li>
           ))}
         </ul>
-        <Nights from={0} to={5} caption="Molten Core · Sep 20 to Oct 18" />
+        <Nights from={0} to={5} caption="Molten Core parses · Sep 20 to Oct 18" />
         <p id="first-rank" className="scroll-mt-28 leading-7">
           October 11 is the best night in the whole story: a median of {PEAK.median}, with {PEAK.high} of the twelve bosses at 95 or higher. It also brought the first rank 1. On Sulfuron Harbinger, Welf did 1,964
           DPS, first of 1,223 Fury Warrior kills.
@@ -185,7 +191,7 @@ export function WelfPage() {
 
       <StudySection id="peak" title="What the old sword could do" insight="Rank 1, twice" takeaway="Sulfuron Harbinger on October 11 and Golemagg on November 1. Both with the Obsidian Edged Blade.">
         <p className="leading-7">On November 1 it happened again. Golemagg, 2,102 DPS, first of 1,439 Fury Warrior kills.</p>
-        <Nights from={5} to={10} caption="Molten Core · Oct 25 to Dec 6" />
+        <Nights from={5} to={10} caption="Molten Core parses · Oct 25 to Dec 6" />
         <p className="leading-7">
           Then November went the other way. Medians of {nights[7].median} and {nights[8].median}, the two lowest nights here, nine and eleven days after a rank 1. Same sword in the gear log every time.
         </p>
