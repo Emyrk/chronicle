@@ -8,8 +8,8 @@ export const caseStudies = [
     logo: "/case-studies/zug-zug-logo.webp",
     guild: "Zug Zug",
     eyebrow: "ChromieCraft · Ulduar · 14 weeks",
-    title: "How Zug Zug took two Ulduar teams from normal mode to Algalon",
-    summary: "Two rosters, four raids a week. See each team learn its hard modes in 10-player first, and all 64 pulls on Algalon.",
+    title: "How Zug Zug’s two raid teams worked through Ulduar’s hard modes",
+    summary: "Two raid teams, four raids a week. Follow each team’s hard-mode progress, learned in 10-player first, and all 64 pulls on Algalon.",
   },
   {
     href: "/case-studies/cleave-blackwing-lair/",

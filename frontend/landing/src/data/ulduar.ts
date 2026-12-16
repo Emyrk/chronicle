@@ -93,3 +93,14 @@ export function hours(ms: number) {
 const dayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 export const day = (iso: string) => dayFormat.format(Date.parse(iso));
 export const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
+
+/** The nine fights with a hard mode: every boss on the list but Algalon. */
+export const hardBosses = bosses.slice(0, 9);
+/** A raid's first hard-mode kill of each boss, in the order they came. */
+export const firstHard = (group: Group) => {
+  const first = new Map<string, Pull>();
+  for (const pull of runsOf(group).flatMap(pullsOf).sort((a, b) => a.start.localeCompare(b.start)))
+    if (pull.win && pull.mode === "hard" && !first.has(pull.boss)) first.set(pull.boss, pull);
+  return first;
+};
+export const firsts = groups.map(firstHard);

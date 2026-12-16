@@ -6,10 +6,7 @@ import { lockoutWeeks } from "../data/ulduarWeeks";
 // One column per weekly lockout, one row per raid. A week's raids sit side by side in its cell, so two raids in
 // one week never overlap.
 const weeks = lockoutWeeks(runs);
-const teams = [
-  { name: "Tuggin n Zuggin", region: "NA", rows: groups.slice(0, 2) },
-  { name: "zEUg zEUg", region: "EU", rows: groups.slice(2) },
-];
+const teams = [{ rows: groups.slice(0, 2) }, { rows: groups.slice(2) }];
 // A report with no modes in it: the kills are real, their difficulty is unknown.
 const unmarked = (run: Run) => unknownKills(run) >= 5;
 const pulledAlgalon = (run: Run) => pullsOf(run).some((p) => p.boss === ALGALON);
@@ -36,8 +33,8 @@ function Dot({ run, active }: { run: Run; active: boolean }) {
   );
 }
 
-/** Every Ulduar raid by week and team: how many of the nine hard modes each one killed. */
-export function UlduarTimeline({ highlight }: { highlight?: { from: string; to: string } | null }) {
+/** One team's raids by week: how many of the nine hard modes each one killed. */
+export function UlduarTimeline({ team: index, highlight }: { team: number; highlight?: { from: string; to: string } | null }) {
   const [active, setActive] = useState<{ run: Run; group: Group; week: number } | null>(null);
   const lit = (start: string) => highlight && start >= highlight.from && start < highlight.to;
   return (
@@ -50,11 +47,7 @@ export function UlduarTimeline({ highlight }: { highlight?: { from: string; to: 
               {day(start)}
             </div>
           ))}
-          {teams.map((team, t) => [
-            <div key={team.name} className={`col-span-full flex items-baseline gap-2 border-b border-white/15 pb-1 ${t ? "mt-3" : ""}`}>
-              <span className="font-wow text-lg" style={{ color: team.rows[0].color }}>{team.name}</span>
-              <span className="text-xs text-muted-foreground">{team.region} raid team</span>
-            </div>,
+          {[teams[index]].map((team) => [
             ...team.rows.map((group) => [
               <div key={group.key} className="flex items-center text-sm text-stone-300">
                 {group.size}-player
@@ -77,7 +70,7 @@ export function UlduarTimeline({ highlight }: { highlight?: { from: string; to: 
                       </button>
                     ))}
                   {active && active.group === group && active.week === week && (
-                    <div className={`absolute ${t ? "bottom-full" : "top-full"} z-20 w-64 overflow-hidden rounded-lg border bg-[#141312] text-left text-sm shadow-2xl shadow-black/80 ring-1 ring-black/60 ${week > weeks.length / 2 ? "right-0" : "left-0"}`} style={{ borderColor: group.color }}>
+                    <div className={`absolute top-full z-20 w-64 overflow-hidden rounded-lg border bg-[#141312] text-left text-sm shadow-2xl shadow-black/80 ring-1 ring-black/60 ${week > weeks.length / 2 ? "right-0" : "left-0"}`} style={{ borderColor: group.color }}>
                       <p className="flex justify-between gap-3 px-3 py-1 text-[#141312]" style={{ background: group.color }}>
                         <span className="font-semibold">{localDay.format(Date.parse(active.run.start))}</span>
                         <span>{localTime.format(Date.parse(active.run.start))}</span>
