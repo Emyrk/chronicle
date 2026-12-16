@@ -1,0 +1,108 @@
+item_id,item_name,quality,icon,quantity,instance_id,instance_name,instance_slug,received_at
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,3edcc20d-738a-4478-8676-d02824a776d8,Zul'Gurub,aYE_5c0jmV-of0nJ,2026-12-15T18:48:36.729Z
+19709,Yellow Hakkari Bijou,3,INV_Bijou_Yellow,1,3edcc20d-738a-4478-8676-d02824a776d8,Zul'Gurub,aYE_5c0jmV-of0nJ,2026-12-15T18:36:25.543Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,3edcc20d-738a-4478-8676-d02824a776d8,Zul'Gurub,aYE_5c0jmV-of0nJ,2026-12-15T18:21:17.071Z
+19709,Yellow Hakkari Bijou,3,INV_Bijou_Yellow,1,3edcc20d-738a-4478-8676-d02824a776d8,Zul'Gurub,aYE_5c0jmV-of0nJ,2026-12-15T18:14:47.746Z
+17076,Bonereaver's Edge,4,INV_Sword_12,1,f055e459-041a-4133-97a8-a6b6d812a088,Molten Core,u52sHd3n4pUDcJdB,2026-12-13T16:02:54.729Z
+19373,Black Brood Pauldrons,4,INV_Shoulder_14,1,769adb5b-2bf3-4b43-b150-55189550b8af,Blackwing Lair,3dre48mDskv0krZN,2026-12-13T14:18:33.291Z
+19853,Gurubashi Dwarf Destroyer,4,INV_Weapon_Rifle_10,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T09:04:20.74Z
+19900,Zulian Stone Axe,3,INV_Axe_34,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T08:53:57.522Z
+19711,Green Hakkari Bijou,3,INV_Bijou_Green,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T08:48:53.188Z
+19709,Yellow Hakkari Bijou,3,INV_Bijou_Yellow,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T08:43:50.73Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T08:28:10.87Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T08:26:52.402Z
+83005,Hexxer's Ward,4,Inv_Helm_Mask_ZulGurub_D_01,1,18d1f7fb-9cc6-4867-8226-292e0d3f85d0,Zul'Gurub,Cp7fu3iupzrmb6KV,2026-12-13T08:25:54.103Z
+33074,Taut Dragonhide Boots,4,INV_Boots_Chain_09,1,7f78e840-f6ea-4529-8202-581e279a3189,Blackwing Lair,PhWtS3tPc4OUUaba,2026-12-06T14:26:06.926Z
+19709,Yellow Hakkari Bijou,3,INV_Bijou_Yellow,1,e66d7001-5322-4d97-ba07-02644b907bdf,Zul'Gurub,mbVP_PpKrTysSe_1,2026-12-04T23:39:36.27Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,e66d7001-5322-4d97-ba07-02644b907bdf,Zul'Gurub,mbVP_PpKrTysSe_1,2026-12-04T23:29:50.922Z
+19002,Head of Nefarian (Horde),4,INV_Misc_Head_Dragon_Black,1,c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,Blackwing Lair,MX0-rbpMhyqnPTIw,2026-11-12T20:11:01.795Z
+16867,Legplates of Might,4,Inv_pants_plate_17,1,dc0ea594-7160-4c03-9c77-74bfbc8dc422,Molten Core,hqyLhavZbWyll_1i,2026-11-10T19:52:02.649Z
+12935,Warmaster Legguards,3,INV_Pants_04,1,0501cc0d-6d44-4df5-bf58-64819981e4e2,Upper Blackrock Spire,Sx_mISjEuX2ELVku,2026-11-01T16:43:42.643Z
+18600,Tome of Arcane Brilliance,3,INV_Misc_Book_07,1,0501cc0d-6d44-4df5-bf58-64819981e4e2,Upper Blackrock Spire,Sx_mISjEuX2ELVku,2026-11-01T16:33:38.755Z
+22890,Tome of Frost Ward V,3,INV_Misc_Book_07,1,8ca80809-3c6a-4550-bf7b-dc35ed933e66,Lower Tower of Karazhan,KXwy93ncP2u9EtxT,2026-10-23T21:14:41.721Z
+19719,Primal Hakkari Girdle,4,INV_Belt_12,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:53:03.147Z
+19900,Zulian Stone Axe,3,INV_Axe_34,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:48:40.34Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:47:14.568Z
+19866,Warblade of the Hakkari,4,INV_Sword_55,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:40:59.743Z
+22715,Gloves of the Tormented,3,INV_Gauntlets_10,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:28:53.245Z
+19711,Green Hakkari Bijou,3,INV_Bijou_Green,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:28:03.868Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:18:13.978Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,38f15f23-ba9d-4681-b015-181b19260b1f,Zul'Gurub,327ceSdS3OI58otO,2026-10-15T15:16:49.703Z
+22722,Seal of the Gurubashi Berserker,4,INV_Jewelry_Ring_20,1,c766b4fc-f67c-4732-bf9d-0654ce498618,Zul'Gurub,-_L9AWoZtZOrruom,2026-10-14T18:34:18.788Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,9d877a6f-5815-491d-acef-dbcb39fe5533,Zul'Gurub,OJbOLvyr1pXA3AX9,2026-10-14T18:23:16.163Z
+16963,Helm of Wrath,4,INV_Helmet_71,1,085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,Onyxia's Lair,-RR9ZakGT30k7w7K,2026-10-11T14:30:37.884Z
+16963,Helm of Wrath,4,INV_Helmet_71,1,c4dee134-76b7-45d2-bf6a-29101547854b,Onyxia's Lair,Mas4gE0euEtNW2bM,2026-10-09T17:27:21.693Z
+19711,Green Hakkari Bijou,3,INV_Bijou_Green,1,3e625457-2d31-4f06-a038-d8766cfd4223,Zul'Gurub,YpJw_cexQLnIQTt5,2026-10-07T15:54:01.09Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,3e625457-2d31-4f06-a038-d8766cfd4223,Zul'Gurub,YpJw_cexQLnIQTt5,2026-10-07T15:37:38.366Z
+19945,Foror's Eyepatch,4,INV_Helmet_46,1,3e625457-2d31-4f06-a038-d8766cfd4223,Zul'Gurub,YpJw_cexQLnIQTt5,2026-10-07T15:18:11.722Z
+61263,Tooth of the Packlord,3,INV_Misc_MonsterFang_01,1,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Lower Tower of Karazhan,,2026-10-07T14:13:29.903Z
+92002,Tome of Portals: Theramore,3,INV_Misc_Book_07,1,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Lower Tower of Karazhan,,2026-10-07T14:07:33.301Z
+18600,Tome of Arcane Brilliance,3,INV_Misc_Book_07,1,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Lower Tower of Karazhan,,2026-10-07T14:05:49.095Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,Zul'Gurub,UlmbXP2ILCZaQLJL,2026-10-05T15:07:33.084Z
+19919,Bloodstained Greaves,3,INV_Boots_Chain_04,1,4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,Zul'Gurub,UlmbXP2ILCZaQLJL,2026-10-05T15:01:37.336Z
+22715,Gloves of the Tormented,3,INV_Gauntlets_10,1,4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,Zul'Gurub,UlmbXP2ILCZaQLJL,2026-10-05T14:41:41.455Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,030a313b-24bc-4de3-bacd-40c6950ea9c9,Zul'Gurub,D4Z2d5Iad7-FyQhn,2026-10-02T21:16:54.817Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,030a313b-24bc-4de3-bacd-40c6950ea9c9,Zul'Gurub,D4Z2d5Iad7-FyQhn,2026-10-02T21:07:23.355Z
+19709,Yellow Hakkari Bijou,3,INV_Bijou_Yellow,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:37:05.251Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:36:36.329Z
+19711,Green Hakkari Bijou,3,INV_Bijou_Green,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:34:33.75Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:33:57.396Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:27:10.135Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:26:30.93Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:26:30.45Z
+13000,Staff of Hale Magefire,3,INV_Staff_23,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:21:10.718Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:16:20.491Z
+19710,Orange Hakkari Bijou,3,INV_Bijou_Orange,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T15:13:52.001Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:33:50.717Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:32:26.775Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:31:40.816Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:31:40.458Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:29:08.004Z
+19711,Green Hakkari Bijou,3,INV_Bijou_Green,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:28:11.489Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:23:09.267Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:20:18.935Z
+19714,Silver Hakkari Bijou,3,INV_Bijou_Silver,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:17:48.366Z
+19715,Gold Hakkari Bijou,3,INV_Bijou_Gold,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:16:53.921Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:16:14.74Z
+19714,Silver Hakkari Bijou,3,INV_Bijou_Silver,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:07:34.021Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T14:00:41.426Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:59:53.321Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:41:37.44Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:41:28.417Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:40:44.208Z
+19712,Purple Hakkari Bijou,3,INV_Bijou_Purple,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:40:35.178Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:40:34.535Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:39:41.267Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:38:57.834Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:38:04.574Z
+19714,Silver Hakkari Bijou,3,INV_Bijou_Silver,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:32:49.299Z
+19714,Silver Hakkari Bijou,3,INV_Bijou_Silver,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:31:56.029Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:30:47.54Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:29:54.285Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:27:21.286Z
+19708,Blue Hakkari Bijou,3,INV_Bijou_Blue,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:26:28.006Z
+19710,Orange Hakkari Bijou,3,INV_Bijou_Orange,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:26:18.044Z
+19710,Orange Hakkari Bijou,3,INV_Bijou_Orange,1,c55d80ac-a942-49cc-a0b7-2b835d4787bc,Zul'Gurub,eK40dQSPENKxz1Gt,2026-10-02T13:25:24.775Z
+19710,Orange Hakkari Bijou,3,INV_Bijou_Orange,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T13:05:16.183Z
+19713,Bronze Hakkari Bijou,3,INV_Bijou_Bronze,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T12:59:59.554Z
+19707,Red Hakkari Bijou,3,INV_Bijou_Red,1,382d2fba-494b-4f0b-a753-b0aba2dab36f,Zul'Gurub,hhZqo_IaBFmLD1qL,2026-10-02T12:59:59.554Z
+16963,Helm of Wrath,4,INV_Helmet_71,1,594bef09-8e61-4c04-80a3-1d5b79218e13,Onyxia's Lair,sGWrxTF5Iz1MWZAL,2026-09-20T14:20:47.139Z
+58215,Ash-Forged Greaves,4,INV_Boots_Chain_01,1,0ea3d607-c1de-499b-b1e2-d374b3971774,Molten Core,LxIaQ0uURqovWVtH,2026-09-20T13:58:01.281Z
+18422,Head of Onyxia (Horde),4,INV_Misc_Head_Dragon_01,1,6d0cd1ca-021c-41db-bf52-503ab3cccfd3,Onyxia's Lair,0vocb3oXT8GSm1SS,2026-09-06T14:21:45.094Z
+55552,Guide: Aspect of the Wolf VII,3,INV_Misc_Book_02,1,a46664c4-5247-4348-8385-be2eb2ada6f6,Lower Tower of Karazhan,LblIGSz9LrkQJdae,2026-09-01T15:20:18.679Z
+16863,Gauntlets of Might,4,INV_Gauntlets_10,1,048f8628-1872-4509-8609-bdc48c579357,Molten Core,,2026-08-30T13:30:39.359Z
+16868,Pauldrons of Might,4,INV_Shoulder_15,1,c391b0d3-faca-433f-a99d-be16cd5d4206,Molten Core,,2026-08-30T13:23:48.242Z
+18290,Schematic: Biznicks 247x128 Accurascope,3,INV_Scroll_05,1,c391b0d3-faca-433f-a99d-be16cd5d4206,Molten Core,,2026-08-30T13:08:41.893Z
+18822,Obsidian Edged Blade,4,INV_Sword_28,1,2b003177-956c-4484-8fe9-7ce3cebe9cb8,Molten Core,tizYYjJFDb35CpJP,2026-08-23T13:32:33.218Z
+55552,Guide: Aspect of the Wolf VII,3,INV_Misc_Book_02,1,d4865d2b-4999-49cf-8e31-ce020c80a10a,Lower Tower of Karazhan,KeQ0GbmrZOqzouTW,2026-08-21T14:34:26.182Z
+61454,Rod of Resuscitation,4,INV_Staff_Draenei_A_01,1,f4be8a60-97e1-46a5-a21e-56b43276808a,Lower Tower of Karazhan,cpz9CBFvkMWlAoWR,2026-08-17T18:58:37.241Z
+61291,Darkflame Helm,4,INV_Helmet_10,1,f4be8a60-97e1-46a5-a21e-56b43276808a,Lower Tower of Karazhan,cpz9CBFvkMWlAoWR,2026-08-17T18:48:07.688Z
+58275,Handbook of Noxious Assault IV,3,INV_Misc_Book_10,1,f4be8a60-97e1-46a5-a21e-56b43276808a,Lower Tower of Karazhan,cpz9CBFvkMWlAoWR,2026-08-17T18:42:36.735Z
+18821,Quick Strike Ring,4,INV_Jewelry_Ring_07,1,ac256f52-3317-46cd-b488-5f8c130989b5,Molten Core,00BxGUDW8ZqPKXdk,2026-08-16T13:57:48.931Z
+58211,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,1,5cfc2268-1d95-4755-9d3a-3405c62be922,Molten Core,nIpTc-WW9pitBOE7,2026-08-16T13:40:59.899Z
+19137,Onslaught Girdle,4,INV_Belt_29,1,dba78287-294c-48e0-9b9c-cbc50ce1cd52,Molten Core,OjnVO2pdnF-VUAm7,2026-08-02T15:23:09.649Z
+16861,Bracers of Might,4,INV_Bracer_19,1,20dfbeec-bc7c-4b9c-81ff-997538477809,Molten Core,wuc6RTR_s5eYPXR0,2026-08-02T15:00:10.093Z
+19143,Flameguard Gauntlets,4,INV_Gauntlets_26,1,dba78287-294c-48e0-9b9c-cbc50ce1cd52,Molten Core,OjnVO2pdnF-VUAm7,2026-08-02T14:58:10.956Z
+17072,Blastershot Launcher,4,INV_Weapon_Rifle_09,1,dba78287-294c-48e0-9b9c-cbc50ce1cd52,Molten Core,OjnVO2pdnF-VUAm7,2026-08-02T14:41:23.301Z
+58212,Treads of Scalding Rage,4,inv_boots_cloth_09,1,e4badc5f-d8b0-4a95-8e3f-915cc6a86922,Molten Core,AsFkBMwpUcigep6F,2026-07-26T12:58:23.946Z
+16861,Bracers of Might,4,INV_Bracer_19,1,e4badc5f-d8b0-4a95-8e3f-915cc6a86922,Molten Core,AsFkBMwpUcigep6F,2026-07-26T12:22:01.599Z

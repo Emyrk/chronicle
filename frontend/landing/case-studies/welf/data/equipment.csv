@@ -1,0 +1,1901 @@
+instance_id,slot,item_id,enchant_id,item_name,item_quality,item_icon,transmog_id,item_level
+3edcc20d-738a-4478-8676-d02824a776d8,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,19945,66
+3edcc20d-738a-4478-8676-d02824a776d8,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+3edcc20d-738a-4478-8676-d02824a776d8,2,19373,3017,Black Brood Pauldrons,4,INV_Shoulder_14,,76
+3edcc20d-738a-4478-8676-d02824a776d8,3,0,,,,,,
+3edcc20d-738a-4478-8676-d02824a776d8,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+3edcc20d-738a-4478-8676-d02824a776d8,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+3edcc20d-738a-4478-8676-d02824a776d8,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,14554,76
+3edcc20d-738a-4478-8676-d02824a776d8,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+3edcc20d-738a-4478-8676-d02824a776d8,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,50481,66
+3edcc20d-738a-4478-8676-d02824a776d8,9,19143,927,Flameguard Gauntlets,4,INV_Gauntlets_26,10121,69
+3edcc20d-738a-4478-8676-d02824a776d8,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+3edcc20d-738a-4478-8676-d02824a776d8,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+3edcc20d-738a-4478-8676-d02824a776d8,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+3edcc20d-738a-4478-8676-d02824a776d8,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+3edcc20d-738a-4478-8676-d02824a776d8,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+3edcc20d-738a-4478-8676-d02824a776d8,15,17076,1900,Bonereaver's Edge,4,INV_Sword_12,19900,77
+3edcc20d-738a-4478-8676-d02824a776d8,16,0,,,,,,
+3edcc20d-738a-4478-8676-d02824a776d8,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+3edcc20d-738a-4478-8676-d02824a776d8,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+1e045429-a3e5-49e3-ba07-a326646e3df8,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+1e045429-a3e5-49e3-ba07-a326646e3df8,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+1e045429-a3e5-49e3-ba07-a326646e3df8,2,19373,,Black Brood Pauldrons,4,INV_Shoulder_14,,76
+1e045429-a3e5-49e3-ba07-a326646e3df8,3,0,,,,,,
+1e045429-a3e5-49e3-ba07-a326646e3df8,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+1e045429-a3e5-49e3-ba07-a326646e3df8,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+1e045429-a3e5-49e3-ba07-a326646e3df8,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+1e045429-a3e5-49e3-ba07-a326646e3df8,7,47247,,Boots of Might,4,INV_MigBoots_V2,,66
+1e045429-a3e5-49e3-ba07-a326646e3df8,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+1e045429-a3e5-49e3-ba07-a326646e3df8,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+1e045429-a3e5-49e3-ba07-a326646e3df8,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+1e045429-a3e5-49e3-ba07-a326646e3df8,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+1e045429-a3e5-49e3-ba07-a326646e3df8,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+1e045429-a3e5-49e3-ba07-a326646e3df8,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+1e045429-a3e5-49e3-ba07-a326646e3df8,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+1e045429-a3e5-49e3-ba07-a326646e3df8,15,17076,1900,Bonereaver's Edge,4,INV_Sword_12,19354,77
+1e045429-a3e5-49e3-ba07-a326646e3df8,16,0,,,,,,
+1e045429-a3e5-49e3-ba07-a326646e3df8,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+1e045429-a3e5-49e3-ba07-a326646e3df8,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c8e95670-e128-484c-acce-fbe1a5c8c951,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c8e95670-e128-484c-acce-fbe1a5c8c951,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+c8e95670-e128-484c-acce-fbe1a5c8c951,2,19373,,Black Brood Pauldrons,4,INV_Shoulder_14,,76
+c8e95670-e128-484c-acce-fbe1a5c8c951,3,0,,,,,,
+c8e95670-e128-484c-acce-fbe1a5c8c951,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c8e95670-e128-484c-acce-fbe1a5c8c951,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c8e95670-e128-484c-acce-fbe1a5c8c951,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+c8e95670-e128-484c-acce-fbe1a5c8c951,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c8e95670-e128-484c-acce-fbe1a5c8c951,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c8e95670-e128-484c-acce-fbe1a5c8c951,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c8e95670-e128-484c-acce-fbe1a5c8c951,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c8e95670-e128-484c-acce-fbe1a5c8c951,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+c8e95670-e128-484c-acce-fbe1a5c8c951,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c8e95670-e128-484c-acce-fbe1a5c8c951,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c8e95670-e128-484c-acce-fbe1a5c8c951,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c8e95670-e128-484c-acce-fbe1a5c8c951,15,17076,,Bonereaver's Edge,4,INV_Sword_12,19354,77
+c8e95670-e128-484c-acce-fbe1a5c8c951,16,0,,,,,,
+c8e95670-e128-484c-acce-fbe1a5c8c951,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c8e95670-e128-484c-acce-fbe1a5c8c951,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+f055e459-041a-4133-97a8-a6b6d812a088,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+f055e459-041a-4133-97a8-a6b6d812a088,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+f055e459-041a-4133-97a8-a6b6d812a088,2,19373,,Black Brood Pauldrons,4,INV_Shoulder_14,,76
+f055e459-041a-4133-97a8-a6b6d812a088,3,0,,,,,,
+f055e459-041a-4133-97a8-a6b6d812a088,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+f055e459-041a-4133-97a8-a6b6d812a088,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+f055e459-041a-4133-97a8-a6b6d812a088,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+f055e459-041a-4133-97a8-a6b6d812a088,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+f055e459-041a-4133-97a8-a6b6d812a088,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+f055e459-041a-4133-97a8-a6b6d812a088,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+f055e459-041a-4133-97a8-a6b6d812a088,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+f055e459-041a-4133-97a8-a6b6d812a088,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+f055e459-041a-4133-97a8-a6b6d812a088,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+f055e459-041a-4133-97a8-a6b6d812a088,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+f055e459-041a-4133-97a8-a6b6d812a088,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+f055e459-041a-4133-97a8-a6b6d812a088,15,17076,,Bonereaver's Edge,4,INV_Sword_12,19354,77
+f055e459-041a-4133-97a8-a6b6d812a088,16,0,,,,,,
+f055e459-041a-4133-97a8-a6b6d812a088,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+f055e459-041a-4133-97a8-a6b6d812a088,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,3,0,,,,,,
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,16,0,,,,,,
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+74ac8df8-f98b-4d7d-a10d-a5674dfd505a,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+a04e86c9-9a29-472c-8afd-0cfbb349871e,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+a04e86c9-9a29-472c-8afd-0cfbb349871e,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+a04e86c9-9a29-472c-8afd-0cfbb349871e,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+a04e86c9-9a29-472c-8afd-0cfbb349871e,3,0,,,,,,
+a04e86c9-9a29-472c-8afd-0cfbb349871e,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+a04e86c9-9a29-472c-8afd-0cfbb349871e,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+a04e86c9-9a29-472c-8afd-0cfbb349871e,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+a04e86c9-9a29-472c-8afd-0cfbb349871e,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+a04e86c9-9a29-472c-8afd-0cfbb349871e,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+a04e86c9-9a29-472c-8afd-0cfbb349871e,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+a04e86c9-9a29-472c-8afd-0cfbb349871e,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+a04e86c9-9a29-472c-8afd-0cfbb349871e,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+a04e86c9-9a29-472c-8afd-0cfbb349871e,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+a04e86c9-9a29-472c-8afd-0cfbb349871e,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+a04e86c9-9a29-472c-8afd-0cfbb349871e,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+a04e86c9-9a29-472c-8afd-0cfbb349871e,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+a04e86c9-9a29-472c-8afd-0cfbb349871e,16,0,,,,,,
+a04e86c9-9a29-472c-8afd-0cfbb349871e,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+a04e86c9-9a29-472c-8afd-0cfbb349871e,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+769adb5b-2bf3-4b43-b150-55189550b8af,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+769adb5b-2bf3-4b43-b150-55189550b8af,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+769adb5b-2bf3-4b43-b150-55189550b8af,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+769adb5b-2bf3-4b43-b150-55189550b8af,3,0,,,,,,
+769adb5b-2bf3-4b43-b150-55189550b8af,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+769adb5b-2bf3-4b43-b150-55189550b8af,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+769adb5b-2bf3-4b43-b150-55189550b8af,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+769adb5b-2bf3-4b43-b150-55189550b8af,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+769adb5b-2bf3-4b43-b150-55189550b8af,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+769adb5b-2bf3-4b43-b150-55189550b8af,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+769adb5b-2bf3-4b43-b150-55189550b8af,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+769adb5b-2bf3-4b43-b150-55189550b8af,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+769adb5b-2bf3-4b43-b150-55189550b8af,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+769adb5b-2bf3-4b43-b150-55189550b8af,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+769adb5b-2bf3-4b43-b150-55189550b8af,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+769adb5b-2bf3-4b43-b150-55189550b8af,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+769adb5b-2bf3-4b43-b150-55189550b8af,16,0,,,,,,
+769adb5b-2bf3-4b43-b150-55189550b8af,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+769adb5b-2bf3-4b43-b150-55189550b8af,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,3,0,,,,,,
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,13,20130,,Diamond Flask,3,INV_Drink_01,,52
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,16,0,,,,,,
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+18d1f7fb-9cc6-4867-8226-292e0d3f85d0,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+5342535f-5df5-4db3-b9c9-337a70dffd98,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+5342535f-5df5-4db3-b9c9-337a70dffd98,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+5342535f-5df5-4db3-b9c9-337a70dffd98,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+5342535f-5df5-4db3-b9c9-337a70dffd98,3,0,,,,,,
+5342535f-5df5-4db3-b9c9-337a70dffd98,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+5342535f-5df5-4db3-b9c9-337a70dffd98,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+5342535f-5df5-4db3-b9c9-337a70dffd98,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+5342535f-5df5-4db3-b9c9-337a70dffd98,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+5342535f-5df5-4db3-b9c9-337a70dffd98,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+5342535f-5df5-4db3-b9c9-337a70dffd98,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+5342535f-5df5-4db3-b9c9-337a70dffd98,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+5342535f-5df5-4db3-b9c9-337a70dffd98,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+5342535f-5df5-4db3-b9c9-337a70dffd98,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+5342535f-5df5-4db3-b9c9-337a70dffd98,13,13209,,Seal of the Dawn,3,INV_Misc_ArmorKit_18,,61
+5342535f-5df5-4db3-b9c9-337a70dffd98,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+5342535f-5df5-4db3-b9c9-337a70dffd98,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+5342535f-5df5-4db3-b9c9-337a70dffd98,16,0,,,,,,
+5342535f-5df5-4db3-b9c9-337a70dffd98,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+5342535f-5df5-4db3-b9c9-337a70dffd98,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+69017e5f-9cab-4301-a6c8-29ded4b4c344,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+69017e5f-9cab-4301-a6c8-29ded4b4c344,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+69017e5f-9cab-4301-a6c8-29ded4b4c344,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+69017e5f-9cab-4301-a6c8-29ded4b4c344,3,0,,,,,,
+69017e5f-9cab-4301-a6c8-29ded4b4c344,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+69017e5f-9cab-4301-a6c8-29ded4b4c344,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+69017e5f-9cab-4301-a6c8-29ded4b4c344,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+69017e5f-9cab-4301-a6c8-29ded4b4c344,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+69017e5f-9cab-4301-a6c8-29ded4b4c344,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+69017e5f-9cab-4301-a6c8-29ded4b4c344,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+69017e5f-9cab-4301-a6c8-29ded4b4c344,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+69017e5f-9cab-4301-a6c8-29ded4b4c344,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+69017e5f-9cab-4301-a6c8-29ded4b4c344,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+69017e5f-9cab-4301-a6c8-29ded4b4c344,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+69017e5f-9cab-4301-a6c8-29ded4b4c344,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+69017e5f-9cab-4301-a6c8-29ded4b4c344,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+69017e5f-9cab-4301-a6c8-29ded4b4c344,16,0,,,,,,
+69017e5f-9cab-4301-a6c8-29ded4b4c344,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+69017e5f-9cab-4301-a6c8-29ded4b4c344,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+7f78e840-f6ea-4529-8202-581e279a3189,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+7f78e840-f6ea-4529-8202-581e279a3189,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+7f78e840-f6ea-4529-8202-581e279a3189,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+7f78e840-f6ea-4529-8202-581e279a3189,3,0,,,,,,
+7f78e840-f6ea-4529-8202-581e279a3189,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+7f78e840-f6ea-4529-8202-581e279a3189,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+7f78e840-f6ea-4529-8202-581e279a3189,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+7f78e840-f6ea-4529-8202-581e279a3189,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+7f78e840-f6ea-4529-8202-581e279a3189,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+7f78e840-f6ea-4529-8202-581e279a3189,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+7f78e840-f6ea-4529-8202-581e279a3189,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+7f78e840-f6ea-4529-8202-581e279a3189,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+7f78e840-f6ea-4529-8202-581e279a3189,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+7f78e840-f6ea-4529-8202-581e279a3189,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+7f78e840-f6ea-4529-8202-581e279a3189,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+7f78e840-f6ea-4529-8202-581e279a3189,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+7f78e840-f6ea-4529-8202-581e279a3189,16,0,,,,,,
+7f78e840-f6ea-4529-8202-581e279a3189,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+7f78e840-f6ea-4529-8202-581e279a3189,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+d326d0e3-b070-4859-80d5-23c012ab06f9,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+d326d0e3-b070-4859-80d5-23c012ab06f9,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+d326d0e3-b070-4859-80d5-23c012ab06f9,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+d326d0e3-b070-4859-80d5-23c012ab06f9,3,0,,,,,,
+d326d0e3-b070-4859-80d5-23c012ab06f9,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+d326d0e3-b070-4859-80d5-23c012ab06f9,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+d326d0e3-b070-4859-80d5-23c012ab06f9,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+d326d0e3-b070-4859-80d5-23c012ab06f9,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+d326d0e3-b070-4859-80d5-23c012ab06f9,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+d326d0e3-b070-4859-80d5-23c012ab06f9,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+d326d0e3-b070-4859-80d5-23c012ab06f9,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+d326d0e3-b070-4859-80d5-23c012ab06f9,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+d326d0e3-b070-4859-80d5-23c012ab06f9,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+d326d0e3-b070-4859-80d5-23c012ab06f9,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+d326d0e3-b070-4859-80d5-23c012ab06f9,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+d326d0e3-b070-4859-80d5-23c012ab06f9,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+d326d0e3-b070-4859-80d5-23c012ab06f9,16,0,,,,,,
+d326d0e3-b070-4859-80d5-23c012ab06f9,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+d326d0e3-b070-4859-80d5-23c012ab06f9,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,3,0,,,,,,
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,16,0,,,,,,
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+8ae9ced4-38dc-4bbf-bed9-7fe69c887a60,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+1e43c140-3b7e-446c-93c6-5085a0442af7,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+1e43c140-3b7e-446c-93c6-5085a0442af7,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+1e43c140-3b7e-446c-93c6-5085a0442af7,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+1e43c140-3b7e-446c-93c6-5085a0442af7,3,0,,,,,,
+1e43c140-3b7e-446c-93c6-5085a0442af7,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+1e43c140-3b7e-446c-93c6-5085a0442af7,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+1e43c140-3b7e-446c-93c6-5085a0442af7,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+1e43c140-3b7e-446c-93c6-5085a0442af7,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+1e43c140-3b7e-446c-93c6-5085a0442af7,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+1e43c140-3b7e-446c-93c6-5085a0442af7,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+1e43c140-3b7e-446c-93c6-5085a0442af7,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+1e43c140-3b7e-446c-93c6-5085a0442af7,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+1e43c140-3b7e-446c-93c6-5085a0442af7,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+1e43c140-3b7e-446c-93c6-5085a0442af7,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+1e43c140-3b7e-446c-93c6-5085a0442af7,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+1e43c140-3b7e-446c-93c6-5085a0442af7,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+1e43c140-3b7e-446c-93c6-5085a0442af7,16,0,,,,,,
+1e43c140-3b7e-446c-93c6-5085a0442af7,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+1e43c140-3b7e-446c-93c6-5085a0442af7,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+db839f67-7a4c-4740-a3c6-2b92b8837340,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+db839f67-7a4c-4740-a3c6-2b92b8837340,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+db839f67-7a4c-4740-a3c6-2b92b8837340,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+db839f67-7a4c-4740-a3c6-2b92b8837340,3,0,,,,,,
+db839f67-7a4c-4740-a3c6-2b92b8837340,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+db839f67-7a4c-4740-a3c6-2b92b8837340,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+db839f67-7a4c-4740-a3c6-2b92b8837340,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+db839f67-7a4c-4740-a3c6-2b92b8837340,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+db839f67-7a4c-4740-a3c6-2b92b8837340,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+db839f67-7a4c-4740-a3c6-2b92b8837340,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+db839f67-7a4c-4740-a3c6-2b92b8837340,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+db839f67-7a4c-4740-a3c6-2b92b8837340,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+db839f67-7a4c-4740-a3c6-2b92b8837340,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+db839f67-7a4c-4740-a3c6-2b92b8837340,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+db839f67-7a4c-4740-a3c6-2b92b8837340,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+db839f67-7a4c-4740-a3c6-2b92b8837340,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+db839f67-7a4c-4740-a3c6-2b92b8837340,16,0,,,,,,
+db839f67-7a4c-4740-a3c6-2b92b8837340,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+db839f67-7a4c-4740-a3c6-2b92b8837340,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+e66d7001-5322-4d97-ba07-02644b907bdf,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+e66d7001-5322-4d97-ba07-02644b907bdf,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+e66d7001-5322-4d97-ba07-02644b907bdf,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+e66d7001-5322-4d97-ba07-02644b907bdf,3,0,,,,,,
+e66d7001-5322-4d97-ba07-02644b907bdf,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+e66d7001-5322-4d97-ba07-02644b907bdf,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+e66d7001-5322-4d97-ba07-02644b907bdf,6,47254,1508,Leggings of Wrath,4,INV_WraLegs_V2,,76
+e66d7001-5322-4d97-ba07-02644b907bdf,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+e66d7001-5322-4d97-ba07-02644b907bdf,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+e66d7001-5322-4d97-ba07-02644b907bdf,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+e66d7001-5322-4d97-ba07-02644b907bdf,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+e66d7001-5322-4d97-ba07-02644b907bdf,11,19384,108,Master Dragonslayer's Ring,4,INV_Jewelry_Ring_41,,83
+e66d7001-5322-4d97-ba07-02644b907bdf,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+e66d7001-5322-4d97-ba07-02644b907bdf,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+e66d7001-5322-4d97-ba07-02644b907bdf,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+e66d7001-5322-4d97-ba07-02644b907bdf,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+e66d7001-5322-4d97-ba07-02644b907bdf,16,0,,,,,,
+e66d7001-5322-4d97-ba07-02644b907bdf,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+e66d7001-5322-4d97-ba07-02644b907bdf,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+e1d3272e-7302-497c-863c-7b1d3a612ca9,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+e1d3272e-7302-497c-863c-7b1d3a612ca9,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+e1d3272e-7302-497c-863c-7b1d3a612ca9,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+e1d3272e-7302-497c-863c-7b1d3a612ca9,3,0,,,,,,
+e1d3272e-7302-497c-863c-7b1d3a612ca9,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+e1d3272e-7302-497c-863c-7b1d3a612ca9,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+e1d3272e-7302-497c-863c-7b1d3a612ca9,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+e1d3272e-7302-497c-863c-7b1d3a612ca9,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+e1d3272e-7302-497c-863c-7b1d3a612ca9,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+e1d3272e-7302-497c-863c-7b1d3a612ca9,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+e1d3272e-7302-497c-863c-7b1d3a612ca9,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+e1d3272e-7302-497c-863c-7b1d3a612ca9,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+e1d3272e-7302-497c-863c-7b1d3a612ca9,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+e1d3272e-7302-497c-863c-7b1d3a612ca9,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+e1d3272e-7302-497c-863c-7b1d3a612ca9,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+e1d3272e-7302-497c-863c-7b1d3a612ca9,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+e1d3272e-7302-497c-863c-7b1d3a612ca9,16,0,,,,,,
+e1d3272e-7302-497c-863c-7b1d3a612ca9,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+e1d3272e-7302-497c-863c-7b1d3a612ca9,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+cb01eb3a-3444-4d58-9395-d864539e2b33,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+cb01eb3a-3444-4d58-9395-d864539e2b33,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+cb01eb3a-3444-4d58-9395-d864539e2b33,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+cb01eb3a-3444-4d58-9395-d864539e2b33,3,0,,,,,,
+cb01eb3a-3444-4d58-9395-d864539e2b33,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+cb01eb3a-3444-4d58-9395-d864539e2b33,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+cb01eb3a-3444-4d58-9395-d864539e2b33,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+cb01eb3a-3444-4d58-9395-d864539e2b33,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+cb01eb3a-3444-4d58-9395-d864539e2b33,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+cb01eb3a-3444-4d58-9395-d864539e2b33,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+cb01eb3a-3444-4d58-9395-d864539e2b33,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+cb01eb3a-3444-4d58-9395-d864539e2b33,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+cb01eb3a-3444-4d58-9395-d864539e2b33,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+cb01eb3a-3444-4d58-9395-d864539e2b33,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+cb01eb3a-3444-4d58-9395-d864539e2b33,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+cb01eb3a-3444-4d58-9395-d864539e2b33,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+cb01eb3a-3444-4d58-9395-d864539e2b33,16,0,,,,,,
+cb01eb3a-3444-4d58-9395-d864539e2b33,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+cb01eb3a-3444-4d58-9395-d864539e2b33,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+eab43d93-cb12-4771-8f99-bf45071afe6c,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+eab43d93-cb12-4771-8f99-bf45071afe6c,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+eab43d93-cb12-4771-8f99-bf45071afe6c,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+eab43d93-cb12-4771-8f99-bf45071afe6c,3,0,,,,,,
+eab43d93-cb12-4771-8f99-bf45071afe6c,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+eab43d93-cb12-4771-8f99-bf45071afe6c,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+eab43d93-cb12-4771-8f99-bf45071afe6c,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+eab43d93-cb12-4771-8f99-bf45071afe6c,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+eab43d93-cb12-4771-8f99-bf45071afe6c,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+eab43d93-cb12-4771-8f99-bf45071afe6c,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+eab43d93-cb12-4771-8f99-bf45071afe6c,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+eab43d93-cb12-4771-8f99-bf45071afe6c,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+eab43d93-cb12-4771-8f99-bf45071afe6c,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+eab43d93-cb12-4771-8f99-bf45071afe6c,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+eab43d93-cb12-4771-8f99-bf45071afe6c,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+eab43d93-cb12-4771-8f99-bf45071afe6c,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+eab43d93-cb12-4771-8f99-bf45071afe6c,16,0,,,,,,
+eab43d93-cb12-4771-8f99-bf45071afe6c,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+eab43d93-cb12-4771-8f99-bf45071afe6c,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,3,0,,,,,,
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,16,0,,,,,,
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+fd3c208b-4220-482c-9476-2ffc1ab27a9b,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,3,0,,,,,,
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,16,0,,,,,,
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c3ae08e2-b42d-4450-a8a7-bb4aea29a36b,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+253a6003-5cc2-40e4-b399-b3c6095a85a9,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+253a6003-5cc2-40e4-b399-b3c6095a85a9,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+253a6003-5cc2-40e4-b399-b3c6095a85a9,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+253a6003-5cc2-40e4-b399-b3c6095a85a9,3,0,,,,,,
+253a6003-5cc2-40e4-b399-b3c6095a85a9,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+253a6003-5cc2-40e4-b399-b3c6095a85a9,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+253a6003-5cc2-40e4-b399-b3c6095a85a9,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+253a6003-5cc2-40e4-b399-b3c6095a85a9,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+253a6003-5cc2-40e4-b399-b3c6095a85a9,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+253a6003-5cc2-40e4-b399-b3c6095a85a9,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+253a6003-5cc2-40e4-b399-b3c6095a85a9,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+253a6003-5cc2-40e4-b399-b3c6095a85a9,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+253a6003-5cc2-40e4-b399-b3c6095a85a9,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+253a6003-5cc2-40e4-b399-b3c6095a85a9,13,20130,,Diamond Flask,3,INV_Drink_01,,52
+253a6003-5cc2-40e4-b399-b3c6095a85a9,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+253a6003-5cc2-40e4-b399-b3c6095a85a9,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+253a6003-5cc2-40e4-b399-b3c6095a85a9,16,0,,,,,,
+253a6003-5cc2-40e4-b399-b3c6095a85a9,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+253a6003-5cc2-40e4-b399-b3c6095a85a9,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,3,0,,,,,,
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,13,20130,,Diamond Flask,3,INV_Drink_01,,52
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,16,0,,,,,,
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+dc0ea594-7160-4c03-9c77-74bfbc8dc422,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+66a96468-0d49-4d80-b635-d012787d5b37,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+66a96468-0d49-4d80-b635-d012787d5b37,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+66a96468-0d49-4d80-b635-d012787d5b37,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+66a96468-0d49-4d80-b635-d012787d5b37,3,0,,,,,,
+66a96468-0d49-4d80-b635-d012787d5b37,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+66a96468-0d49-4d80-b635-d012787d5b37,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+66a96468-0d49-4d80-b635-d012787d5b37,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+66a96468-0d49-4d80-b635-d012787d5b37,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+66a96468-0d49-4d80-b635-d012787d5b37,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+66a96468-0d49-4d80-b635-d012787d5b37,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+66a96468-0d49-4d80-b635-d012787d5b37,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+66a96468-0d49-4d80-b635-d012787d5b37,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+66a96468-0d49-4d80-b635-d012787d5b37,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+66a96468-0d49-4d80-b635-d012787d5b37,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+66a96468-0d49-4d80-b635-d012787d5b37,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+66a96468-0d49-4d80-b635-d012787d5b37,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+66a96468-0d49-4d80-b635-d012787d5b37,16,0,,,,,,
+66a96468-0d49-4d80-b635-d012787d5b37,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+66a96468-0d49-4d80-b635-d012787d5b37,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+e5a58dca-7b84-4bd9-b87a-722344524dc7,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+e5a58dca-7b84-4bd9-b87a-722344524dc7,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+e5a58dca-7b84-4bd9-b87a-722344524dc7,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+e5a58dca-7b84-4bd9-b87a-722344524dc7,3,0,,,,,,
+e5a58dca-7b84-4bd9-b87a-722344524dc7,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+e5a58dca-7b84-4bd9-b87a-722344524dc7,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+e5a58dca-7b84-4bd9-b87a-722344524dc7,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+e5a58dca-7b84-4bd9-b87a-722344524dc7,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+e5a58dca-7b84-4bd9-b87a-722344524dc7,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+e5a58dca-7b84-4bd9-b87a-722344524dc7,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+e5a58dca-7b84-4bd9-b87a-722344524dc7,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+e5a58dca-7b84-4bd9-b87a-722344524dc7,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+e5a58dca-7b84-4bd9-b87a-722344524dc7,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+e5a58dca-7b84-4bd9-b87a-722344524dc7,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+e5a58dca-7b84-4bd9-b87a-722344524dc7,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+e5a58dca-7b84-4bd9-b87a-722344524dc7,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+e5a58dca-7b84-4bd9-b87a-722344524dc7,16,0,,,,,,
+e5a58dca-7b84-4bd9-b87a-722344524dc7,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+e5a58dca-7b84-4bd9-b87a-722344524dc7,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,3,0,,,,,,
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,16,0,,,,,,
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+f1e35e2e-b32f-4d2e-a633-f6f176d29526,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+63f5f739-4262-4021-b216-009a1ec455cd,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+63f5f739-4262-4021-b216-009a1ec455cd,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+63f5f739-4262-4021-b216-009a1ec455cd,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+63f5f739-4262-4021-b216-009a1ec455cd,3,0,,,,,,
+63f5f739-4262-4021-b216-009a1ec455cd,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+63f5f739-4262-4021-b216-009a1ec455cd,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+63f5f739-4262-4021-b216-009a1ec455cd,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+63f5f739-4262-4021-b216-009a1ec455cd,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+63f5f739-4262-4021-b216-009a1ec455cd,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+63f5f739-4262-4021-b216-009a1ec455cd,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+63f5f739-4262-4021-b216-009a1ec455cd,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+63f5f739-4262-4021-b216-009a1ec455cd,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+63f5f739-4262-4021-b216-009a1ec455cd,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+63f5f739-4262-4021-b216-009a1ec455cd,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+63f5f739-4262-4021-b216-009a1ec455cd,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+63f5f739-4262-4021-b216-009a1ec455cd,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+63f5f739-4262-4021-b216-009a1ec455cd,16,0,,,,,,
+63f5f739-4262-4021-b216-009a1ec455cd,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+63f5f739-4262-4021-b216-009a1ec455cd,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+d4f05aec-040c-4d11-bc58-99275a577eeb,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+d4f05aec-040c-4d11-bc58-99275a577eeb,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+d4f05aec-040c-4d11-bc58-99275a577eeb,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+d4f05aec-040c-4d11-bc58-99275a577eeb,3,0,,,,,,
+d4f05aec-040c-4d11-bc58-99275a577eeb,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+d4f05aec-040c-4d11-bc58-99275a577eeb,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+d4f05aec-040c-4d11-bc58-99275a577eeb,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+d4f05aec-040c-4d11-bc58-99275a577eeb,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+d4f05aec-040c-4d11-bc58-99275a577eeb,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+d4f05aec-040c-4d11-bc58-99275a577eeb,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+d4f05aec-040c-4d11-bc58-99275a577eeb,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+d4f05aec-040c-4d11-bc58-99275a577eeb,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+d4f05aec-040c-4d11-bc58-99275a577eeb,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+d4f05aec-040c-4d11-bc58-99275a577eeb,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+d4f05aec-040c-4d11-bc58-99275a577eeb,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+d4f05aec-040c-4d11-bc58-99275a577eeb,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+d4f05aec-040c-4d11-bc58-99275a577eeb,16,0,,,,,,
+d4f05aec-040c-4d11-bc58-99275a577eeb,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+d4f05aec-040c-4d11-bc58-99275a577eeb,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,3,0,,,,,,
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,16,0,,,,,,
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+82b09ab0-a60f-4e54-8fb1-5f8dd80c66e9,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,3,0,,,,,,
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,16,0,,,,,,
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+6cf63877-e0ba-4795-9a6d-a8ee64a15561,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+0501cc0d-6d44-4df5-bf58-64819981e4e2,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+0501cc0d-6d44-4df5-bf58-64819981e4e2,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+0501cc0d-6d44-4df5-bf58-64819981e4e2,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+0501cc0d-6d44-4df5-bf58-64819981e4e2,3,0,,,,,,
+0501cc0d-6d44-4df5-bf58-64819981e4e2,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+0501cc0d-6d44-4df5-bf58-64819981e4e2,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+0501cc0d-6d44-4df5-bf58-64819981e4e2,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+0501cc0d-6d44-4df5-bf58-64819981e4e2,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+0501cc0d-6d44-4df5-bf58-64819981e4e2,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+0501cc0d-6d44-4df5-bf58-64819981e4e2,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+0501cc0d-6d44-4df5-bf58-64819981e4e2,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+0501cc0d-6d44-4df5-bf58-64819981e4e2,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+0501cc0d-6d44-4df5-bf58-64819981e4e2,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+0501cc0d-6d44-4df5-bf58-64819981e4e2,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+0501cc0d-6d44-4df5-bf58-64819981e4e2,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+0501cc0d-6d44-4df5-bf58-64819981e4e2,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+0501cc0d-6d44-4df5-bf58-64819981e4e2,16,0,,,,,,
+0501cc0d-6d44-4df5-bf58-64819981e4e2,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+0501cc0d-6d44-4df5-bf58-64819981e4e2,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+91835274-c2e3-4d90-995a-97daf52d184e,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+91835274-c2e3-4d90-995a-97daf52d184e,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+91835274-c2e3-4d90-995a-97daf52d184e,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+91835274-c2e3-4d90-995a-97daf52d184e,3,0,,,,,,
+91835274-c2e3-4d90-995a-97daf52d184e,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+91835274-c2e3-4d90-995a-97daf52d184e,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+91835274-c2e3-4d90-995a-97daf52d184e,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+91835274-c2e3-4d90-995a-97daf52d184e,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+91835274-c2e3-4d90-995a-97daf52d184e,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+91835274-c2e3-4d90-995a-97daf52d184e,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+91835274-c2e3-4d90-995a-97daf52d184e,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+91835274-c2e3-4d90-995a-97daf52d184e,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+91835274-c2e3-4d90-995a-97daf52d184e,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+91835274-c2e3-4d90-995a-97daf52d184e,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+91835274-c2e3-4d90-995a-97daf52d184e,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+91835274-c2e3-4d90-995a-97daf52d184e,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+91835274-c2e3-4d90-995a-97daf52d184e,16,0,,,,,,
+91835274-c2e3-4d90-995a-97daf52d184e,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+91835274-c2e3-4d90-995a-97daf52d184e,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+5b6fb84a-0664-44d6-a685-123e3edf4298,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+5b6fb84a-0664-44d6-a685-123e3edf4298,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+5b6fb84a-0664-44d6-a685-123e3edf4298,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+5b6fb84a-0664-44d6-a685-123e3edf4298,3,0,,,,,,
+5b6fb84a-0664-44d6-a685-123e3edf4298,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+5b6fb84a-0664-44d6-a685-123e3edf4298,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+5b6fb84a-0664-44d6-a685-123e3edf4298,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+5b6fb84a-0664-44d6-a685-123e3edf4298,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+5b6fb84a-0664-44d6-a685-123e3edf4298,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+5b6fb84a-0664-44d6-a685-123e3edf4298,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+5b6fb84a-0664-44d6-a685-123e3edf4298,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+5b6fb84a-0664-44d6-a685-123e3edf4298,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+5b6fb84a-0664-44d6-a685-123e3edf4298,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+5b6fb84a-0664-44d6-a685-123e3edf4298,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+5b6fb84a-0664-44d6-a685-123e3edf4298,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+5b6fb84a-0664-44d6-a685-123e3edf4298,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+5b6fb84a-0664-44d6-a685-123e3edf4298,16,0,,,,,,
+5b6fb84a-0664-44d6-a685-123e3edf4298,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+5b6fb84a-0664-44d6-a685-123e3edf4298,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,3,0,,,,,,
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,16,0,,,,,,
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+b36af2b9-ac19-4f9f-b828-c9c38bbc78a4,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,3,0,,,,,,
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,16,0,,,,,,
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+a3bfd97a-75bc-44ff-aa15-33b184b29c28,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+69a25664-47fc-4dcf-bb31-387a0f08adf4,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+69a25664-47fc-4dcf-bb31-387a0f08adf4,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+69a25664-47fc-4dcf-bb31-387a0f08adf4,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+69a25664-47fc-4dcf-bb31-387a0f08adf4,3,0,,,,,,
+69a25664-47fc-4dcf-bb31-387a0f08adf4,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+69a25664-47fc-4dcf-bb31-387a0f08adf4,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+69a25664-47fc-4dcf-bb31-387a0f08adf4,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+69a25664-47fc-4dcf-bb31-387a0f08adf4,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+69a25664-47fc-4dcf-bb31-387a0f08adf4,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+69a25664-47fc-4dcf-bb31-387a0f08adf4,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+69a25664-47fc-4dcf-bb31-387a0f08adf4,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+69a25664-47fc-4dcf-bb31-387a0f08adf4,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+69a25664-47fc-4dcf-bb31-387a0f08adf4,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+69a25664-47fc-4dcf-bb31-387a0f08adf4,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+69a25664-47fc-4dcf-bb31-387a0f08adf4,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+69a25664-47fc-4dcf-bb31-387a0f08adf4,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+69a25664-47fc-4dcf-bb31-387a0f08adf4,16,0,,,,,,
+69a25664-47fc-4dcf-bb31-387a0f08adf4,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+69a25664-47fc-4dcf-bb31-387a0f08adf4,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,3,0,,,,,,
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,16,0,,,,,,
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+ce4cbd64-e93f-4bba-ade8-78edcee0fff1,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+94608d0e-61c1-4ac8-bba9-b438986567a6,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+94608d0e-61c1-4ac8-bba9-b438986567a6,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+94608d0e-61c1-4ac8-bba9-b438986567a6,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+94608d0e-61c1-4ac8-bba9-b438986567a6,3,0,,,,,,
+94608d0e-61c1-4ac8-bba9-b438986567a6,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+94608d0e-61c1-4ac8-bba9-b438986567a6,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+94608d0e-61c1-4ac8-bba9-b438986567a6,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+94608d0e-61c1-4ac8-bba9-b438986567a6,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+94608d0e-61c1-4ac8-bba9-b438986567a6,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+94608d0e-61c1-4ac8-bba9-b438986567a6,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+94608d0e-61c1-4ac8-bba9-b438986567a6,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+94608d0e-61c1-4ac8-bba9-b438986567a6,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+94608d0e-61c1-4ac8-bba9-b438986567a6,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+94608d0e-61c1-4ac8-bba9-b438986567a6,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+94608d0e-61c1-4ac8-bba9-b438986567a6,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+94608d0e-61c1-4ac8-bba9-b438986567a6,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+94608d0e-61c1-4ac8-bba9-b438986567a6,16,0,,,,,,
+94608d0e-61c1-4ac8-bba9-b438986567a6,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+94608d0e-61c1-4ac8-bba9-b438986567a6,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+423158e4-e3a7-4ba5-8296-0a128a078a7d,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+423158e4-e3a7-4ba5-8296-0a128a078a7d,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+423158e4-e3a7-4ba5-8296-0a128a078a7d,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+423158e4-e3a7-4ba5-8296-0a128a078a7d,3,0,,,,,,
+423158e4-e3a7-4ba5-8296-0a128a078a7d,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+423158e4-e3a7-4ba5-8296-0a128a078a7d,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+423158e4-e3a7-4ba5-8296-0a128a078a7d,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+423158e4-e3a7-4ba5-8296-0a128a078a7d,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+423158e4-e3a7-4ba5-8296-0a128a078a7d,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+423158e4-e3a7-4ba5-8296-0a128a078a7d,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+423158e4-e3a7-4ba5-8296-0a128a078a7d,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+423158e4-e3a7-4ba5-8296-0a128a078a7d,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+423158e4-e3a7-4ba5-8296-0a128a078a7d,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+423158e4-e3a7-4ba5-8296-0a128a078a7d,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+423158e4-e3a7-4ba5-8296-0a128a078a7d,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+423158e4-e3a7-4ba5-8296-0a128a078a7d,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+423158e4-e3a7-4ba5-8296-0a128a078a7d,16,0,,,,,,
+423158e4-e3a7-4ba5-8296-0a128a078a7d,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+423158e4-e3a7-4ba5-8296-0a128a078a7d,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,3,0,,,,,,
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,16,0,,,,,,
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+63faf5d9-b5c3-458c-bdea-8a26af676c4d,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+e8802807-89e3-42e8-8122-5dc920d20e43,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+e8802807-89e3-42e8-8122-5dc920d20e43,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+e8802807-89e3-42e8-8122-5dc920d20e43,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+e8802807-89e3-42e8-8122-5dc920d20e43,3,0,,,,,,
+e8802807-89e3-42e8-8122-5dc920d20e43,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+e8802807-89e3-42e8-8122-5dc920d20e43,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+e8802807-89e3-42e8-8122-5dc920d20e43,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+e8802807-89e3-42e8-8122-5dc920d20e43,7,133936,1887,,,,,
+e8802807-89e3-42e8-8122-5dc920d20e43,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+e8802807-89e3-42e8-8122-5dc920d20e43,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+e8802807-89e3-42e8-8122-5dc920d20e43,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+e8802807-89e3-42e8-8122-5dc920d20e43,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+e8802807-89e3-42e8-8122-5dc920d20e43,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+e8802807-89e3-42e8-8122-5dc920d20e43,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+e8802807-89e3-42e8-8122-5dc920d20e43,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+e8802807-89e3-42e8-8122-5dc920d20e43,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+e8802807-89e3-42e8-8122-5dc920d20e43,16,0,,,,,,
+e8802807-89e3-42e8-8122-5dc920d20e43,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+e8802807-89e3-42e8-8122-5dc920d20e43,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,3,0,,,,,,
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,16,0,,,,,,
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+8d18d7f3-6323-4e56-98b6-34c1ac17fa94,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+e4e4e183-34fa-47b9-95e2-83aec54ee087,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+e4e4e183-34fa-47b9-95e2-83aec54ee087,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+e4e4e183-34fa-47b9-95e2-83aec54ee087,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+e4e4e183-34fa-47b9-95e2-83aec54ee087,3,0,,,,,,
+e4e4e183-34fa-47b9-95e2-83aec54ee087,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+e4e4e183-34fa-47b9-95e2-83aec54ee087,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+e4e4e183-34fa-47b9-95e2-83aec54ee087,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+e4e4e183-34fa-47b9-95e2-83aec54ee087,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+e4e4e183-34fa-47b9-95e2-83aec54ee087,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+e4e4e183-34fa-47b9-95e2-83aec54ee087,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+e4e4e183-34fa-47b9-95e2-83aec54ee087,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+e4e4e183-34fa-47b9-95e2-83aec54ee087,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+e4e4e183-34fa-47b9-95e2-83aec54ee087,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+e4e4e183-34fa-47b9-95e2-83aec54ee087,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+e4e4e183-34fa-47b9-95e2-83aec54ee087,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+e4e4e183-34fa-47b9-95e2-83aec54ee087,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+e4e4e183-34fa-47b9-95e2-83aec54ee087,16,0,,,,,,
+e4e4e183-34fa-47b9-95e2-83aec54ee087,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+e4e4e183-34fa-47b9-95e2-83aec54ee087,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,3,0,,,,,,
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,16,0,,,,,,
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+7bfce33d-bd3b-4559-8642-ea5f6dc2c000,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,3,0,,,,,,
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,16,0,,,,,,
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+7ce4bd8f-997d-469e-83ef-217e8eb97ae3,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+3548db8b-f25a-450f-86d1-6701e6bab5d6,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+3548db8b-f25a-450f-86d1-6701e6bab5d6,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+3548db8b-f25a-450f-86d1-6701e6bab5d6,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+3548db8b-f25a-450f-86d1-6701e6bab5d6,3,0,,,,,,
+3548db8b-f25a-450f-86d1-6701e6bab5d6,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+3548db8b-f25a-450f-86d1-6701e6bab5d6,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+3548db8b-f25a-450f-86d1-6701e6bab5d6,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+3548db8b-f25a-450f-86d1-6701e6bab5d6,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+3548db8b-f25a-450f-86d1-6701e6bab5d6,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+3548db8b-f25a-450f-86d1-6701e6bab5d6,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+3548db8b-f25a-450f-86d1-6701e6bab5d6,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+3548db8b-f25a-450f-86d1-6701e6bab5d6,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+3548db8b-f25a-450f-86d1-6701e6bab5d6,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+3548db8b-f25a-450f-86d1-6701e6bab5d6,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+3548db8b-f25a-450f-86d1-6701e6bab5d6,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+3548db8b-f25a-450f-86d1-6701e6bab5d6,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+3548db8b-f25a-450f-86d1-6701e6bab5d6,16,0,,,,,,
+3548db8b-f25a-450f-86d1-6701e6bab5d6,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+3548db8b-f25a-450f-86d1-6701e6bab5d6,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+981e8d91-34e8-4d3b-963c-72c106d4cad7,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+981e8d91-34e8-4d3b-963c-72c106d4cad7,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+981e8d91-34e8-4d3b-963c-72c106d4cad7,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+981e8d91-34e8-4d3b-963c-72c106d4cad7,3,0,,,,,,
+981e8d91-34e8-4d3b-963c-72c106d4cad7,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+981e8d91-34e8-4d3b-963c-72c106d4cad7,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+981e8d91-34e8-4d3b-963c-72c106d4cad7,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+981e8d91-34e8-4d3b-963c-72c106d4cad7,7,133936,1887,,,,,
+981e8d91-34e8-4d3b-963c-72c106d4cad7,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+981e8d91-34e8-4d3b-963c-72c106d4cad7,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+981e8d91-34e8-4d3b-963c-72c106d4cad7,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+981e8d91-34e8-4d3b-963c-72c106d4cad7,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+981e8d91-34e8-4d3b-963c-72c106d4cad7,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+981e8d91-34e8-4d3b-963c-72c106d4cad7,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+981e8d91-34e8-4d3b-963c-72c106d4cad7,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+981e8d91-34e8-4d3b-963c-72c106d4cad7,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+981e8d91-34e8-4d3b-963c-72c106d4cad7,16,0,,,,,,
+981e8d91-34e8-4d3b-963c-72c106d4cad7,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+981e8d91-34e8-4d3b-963c-72c106d4cad7,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+957d51f8-57a6-4511-97f5-1740c0524fa5,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+957d51f8-57a6-4511-97f5-1740c0524fa5,1,15411,92,Mark of Fordring,3,INV_Jewelry_Talisman_07,,63
+957d51f8-57a6-4511-97f5-1740c0524fa5,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+957d51f8-57a6-4511-97f5-1740c0524fa5,3,0,,,,,,
+957d51f8-57a6-4511-97f5-1740c0524fa5,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+957d51f8-57a6-4511-97f5-1740c0524fa5,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+957d51f8-57a6-4511-97f5-1740c0524fa5,6,47254,1843,Leggings of Wrath,4,INV_WraLegs_V2,,76
+957d51f8-57a6-4511-97f5-1740c0524fa5,7,133936,1887,,,,,
+957d51f8-57a6-4511-97f5-1740c0524fa5,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+957d51f8-57a6-4511-97f5-1740c0524fa5,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+957d51f8-57a6-4511-97f5-1740c0524fa5,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+957d51f8-57a6-4511-97f5-1740c0524fa5,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+957d51f8-57a6-4511-97f5-1740c0524fa5,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+957d51f8-57a6-4511-97f5-1740c0524fa5,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+957d51f8-57a6-4511-97f5-1740c0524fa5,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+957d51f8-57a6-4511-97f5-1740c0524fa5,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+957d51f8-57a6-4511-97f5-1740c0524fa5,16,0,,,,,,
+957d51f8-57a6-4511-97f5-1740c0524fa5,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+957d51f8-57a6-4511-97f5-1740c0524fa5,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,0,133914,1508,Darkflame Helm,4,INV_Crown_02,,66
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,3,0,,,,,,
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,16,0,,,,,,
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+42fae74c-96c0-4428-ab3c-2f3a5c2ef3b4,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+803e1169-ace6-4c02-9770-675bf50aba7c,0,133914,1508,Darkflame Helm,4,INV_Crown_02,,66
+803e1169-ace6-4c02-9770-675bf50aba7c,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+803e1169-ace6-4c02-9770-675bf50aba7c,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+803e1169-ace6-4c02-9770-675bf50aba7c,3,0,,,,,,
+803e1169-ace6-4c02-9770-675bf50aba7c,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+803e1169-ace6-4c02-9770-675bf50aba7c,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+803e1169-ace6-4c02-9770-675bf50aba7c,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+803e1169-ace6-4c02-9770-675bf50aba7c,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+803e1169-ace6-4c02-9770-675bf50aba7c,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+803e1169-ace6-4c02-9770-675bf50aba7c,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+803e1169-ace6-4c02-9770-675bf50aba7c,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+803e1169-ace6-4c02-9770-675bf50aba7c,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+803e1169-ace6-4c02-9770-675bf50aba7c,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+803e1169-ace6-4c02-9770-675bf50aba7c,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+803e1169-ace6-4c02-9770-675bf50aba7c,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+803e1169-ace6-4c02-9770-675bf50aba7c,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+803e1169-ace6-4c02-9770-675bf50aba7c,16,0,,,,,,
+803e1169-ace6-4c02-9770-675bf50aba7c,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+803e1169-ace6-4c02-9770-675bf50aba7c,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,3,0,,,,,,
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,16,0,,,,,,
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+23d03841-c5d4-45cb-a214-5ddba3e5b9b1,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+d0342744-fe24-466a-bf23-d86ee15d7f23,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+d0342744-fe24-466a-bf23-d86ee15d7f23,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+d0342744-fe24-466a-bf23-d86ee15d7f23,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+d0342744-fe24-466a-bf23-d86ee15d7f23,3,0,,,,,,
+d0342744-fe24-466a-bf23-d86ee15d7f23,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+d0342744-fe24-466a-bf23-d86ee15d7f23,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+d0342744-fe24-466a-bf23-d86ee15d7f23,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+d0342744-fe24-466a-bf23-d86ee15d7f23,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+d0342744-fe24-466a-bf23-d86ee15d7f23,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+d0342744-fe24-466a-bf23-d86ee15d7f23,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+d0342744-fe24-466a-bf23-d86ee15d7f23,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+d0342744-fe24-466a-bf23-d86ee15d7f23,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+d0342744-fe24-466a-bf23-d86ee15d7f23,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+d0342744-fe24-466a-bf23-d86ee15d7f23,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+d0342744-fe24-466a-bf23-d86ee15d7f23,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+d0342744-fe24-466a-bf23-d86ee15d7f23,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+d0342744-fe24-466a-bf23-d86ee15d7f23,16,0,,,,,,
+d0342744-fe24-466a-bf23-d86ee15d7f23,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+d0342744-fe24-466a-bf23-d86ee15d7f23,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,3,0,,,,,,
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,16,0,,,,,,
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+f7fdc17b-e777-4c41-a622-ddd12dd7878f,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+1742cbd8-265b-4432-96d6-c6212bd294fc,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+1742cbd8-265b-4432-96d6-c6212bd294fc,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+1742cbd8-265b-4432-96d6-c6212bd294fc,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+1742cbd8-265b-4432-96d6-c6212bd294fc,3,0,,,,,,
+1742cbd8-265b-4432-96d6-c6212bd294fc,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+1742cbd8-265b-4432-96d6-c6212bd294fc,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+1742cbd8-265b-4432-96d6-c6212bd294fc,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+1742cbd8-265b-4432-96d6-c6212bd294fc,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+1742cbd8-265b-4432-96d6-c6212bd294fc,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+1742cbd8-265b-4432-96d6-c6212bd294fc,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+1742cbd8-265b-4432-96d6-c6212bd294fc,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+1742cbd8-265b-4432-96d6-c6212bd294fc,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+1742cbd8-265b-4432-96d6-c6212bd294fc,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+1742cbd8-265b-4432-96d6-c6212bd294fc,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+1742cbd8-265b-4432-96d6-c6212bd294fc,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+1742cbd8-265b-4432-96d6-c6212bd294fc,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+1742cbd8-265b-4432-96d6-c6212bd294fc,16,0,,,,,,
+1742cbd8-265b-4432-96d6-c6212bd294fc,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+1742cbd8-265b-4432-96d6-c6212bd294fc,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+4f60c795-8df9-4661-907f-97aded245b92,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+4f60c795-8df9-4661-907f-97aded245b92,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+4f60c795-8df9-4661-907f-97aded245b92,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+4f60c795-8df9-4661-907f-97aded245b92,3,0,,,,,,
+4f60c795-8df9-4661-907f-97aded245b92,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+4f60c795-8df9-4661-907f-97aded245b92,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+4f60c795-8df9-4661-907f-97aded245b92,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+4f60c795-8df9-4661-907f-97aded245b92,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+4f60c795-8df9-4661-907f-97aded245b92,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+4f60c795-8df9-4661-907f-97aded245b92,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+4f60c795-8df9-4661-907f-97aded245b92,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+4f60c795-8df9-4661-907f-97aded245b92,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+4f60c795-8df9-4661-907f-97aded245b92,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+4f60c795-8df9-4661-907f-97aded245b92,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+4f60c795-8df9-4661-907f-97aded245b92,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+4f60c795-8df9-4661-907f-97aded245b92,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+4f60c795-8df9-4661-907f-97aded245b92,16,0,,,,,,
+4f60c795-8df9-4661-907f-97aded245b92,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+4f60c795-8df9-4661-907f-97aded245b92,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c895d924-51fd-4fc2-88cf-a7a2fc026562,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c895d924-51fd-4fc2-88cf-a7a2fc026562,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c895d924-51fd-4fc2-88cf-a7a2fc026562,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c895d924-51fd-4fc2-88cf-a7a2fc026562,3,0,,,,,,
+c895d924-51fd-4fc2-88cf-a7a2fc026562,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c895d924-51fd-4fc2-88cf-a7a2fc026562,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c895d924-51fd-4fc2-88cf-a7a2fc026562,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+c895d924-51fd-4fc2-88cf-a7a2fc026562,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c895d924-51fd-4fc2-88cf-a7a2fc026562,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c895d924-51fd-4fc2-88cf-a7a2fc026562,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c895d924-51fd-4fc2-88cf-a7a2fc026562,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c895d924-51fd-4fc2-88cf-a7a2fc026562,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c895d924-51fd-4fc2-88cf-a7a2fc026562,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c895d924-51fd-4fc2-88cf-a7a2fc026562,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c895d924-51fd-4fc2-88cf-a7a2fc026562,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c895d924-51fd-4fc2-88cf-a7a2fc026562,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c895d924-51fd-4fc2-88cf-a7a2fc026562,16,0,,,,,,
+c895d924-51fd-4fc2-88cf-a7a2fc026562,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+c895d924-51fd-4fc2-88cf-a7a2fc026562,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,3,0,,,,,,
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,6,14554,,Cloudkeeper Legplates,4,INV_Pants_04,,62
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,12,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,16,0,,,,,,
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,17,61011,,Flintlocke's Hand Cannon,4,INV_Weapon_Rifle_09,,65
+8ca80809-3c6a-4550-bf7b-dc35ed933e66,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+196b0942-73a6-479c-afda-869c87e71894,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+196b0942-73a6-479c-afda-869c87e71894,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+196b0942-73a6-479c-afda-869c87e71894,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+196b0942-73a6-479c-afda-869c87e71894,3,0,,,,,,
+196b0942-73a6-479c-afda-869c87e71894,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+196b0942-73a6-479c-afda-869c87e71894,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+196b0942-73a6-479c-afda-869c87e71894,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+196b0942-73a6-479c-afda-869c87e71894,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+196b0942-73a6-479c-afda-869c87e71894,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+196b0942-73a6-479c-afda-869c87e71894,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+196b0942-73a6-479c-afda-869c87e71894,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+196b0942-73a6-479c-afda-869c87e71894,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+196b0942-73a6-479c-afda-869c87e71894,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+196b0942-73a6-479c-afda-869c87e71894,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+196b0942-73a6-479c-afda-869c87e71894,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+196b0942-73a6-479c-afda-869c87e71894,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+196b0942-73a6-479c-afda-869c87e71894,16,0,,,,,,
+196b0942-73a6-479c-afda-869c87e71894,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+196b0942-73a6-479c-afda-869c87e71894,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+a5eb2e00-6e12-4e87-9088-0007b6af8630,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+a5eb2e00-6e12-4e87-9088-0007b6af8630,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+a5eb2e00-6e12-4e87-9088-0007b6af8630,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+a5eb2e00-6e12-4e87-9088-0007b6af8630,3,0,,,,,,
+a5eb2e00-6e12-4e87-9088-0007b6af8630,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+a5eb2e00-6e12-4e87-9088-0007b6af8630,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+a5eb2e00-6e12-4e87-9088-0007b6af8630,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+a5eb2e00-6e12-4e87-9088-0007b6af8630,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+a5eb2e00-6e12-4e87-9088-0007b6af8630,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+a5eb2e00-6e12-4e87-9088-0007b6af8630,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+a5eb2e00-6e12-4e87-9088-0007b6af8630,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+a5eb2e00-6e12-4e87-9088-0007b6af8630,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+a5eb2e00-6e12-4e87-9088-0007b6af8630,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+a5eb2e00-6e12-4e87-9088-0007b6af8630,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+a5eb2e00-6e12-4e87-9088-0007b6af8630,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+a5eb2e00-6e12-4e87-9088-0007b6af8630,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+a5eb2e00-6e12-4e87-9088-0007b6af8630,16,0,,,,,,
+a5eb2e00-6e12-4e87-9088-0007b6af8630,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+a5eb2e00-6e12-4e87-9088-0007b6af8630,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+5893a811-7497-42a7-ac1b-0254a359aca7,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+5893a811-7497-42a7-ac1b-0254a359aca7,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+5893a811-7497-42a7-ac1b-0254a359aca7,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+5893a811-7497-42a7-ac1b-0254a359aca7,3,0,,,,,,
+5893a811-7497-42a7-ac1b-0254a359aca7,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+5893a811-7497-42a7-ac1b-0254a359aca7,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+5893a811-7497-42a7-ac1b-0254a359aca7,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+5893a811-7497-42a7-ac1b-0254a359aca7,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+5893a811-7497-42a7-ac1b-0254a359aca7,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+5893a811-7497-42a7-ac1b-0254a359aca7,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+5893a811-7497-42a7-ac1b-0254a359aca7,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+5893a811-7497-42a7-ac1b-0254a359aca7,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+5893a811-7497-42a7-ac1b-0254a359aca7,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+5893a811-7497-42a7-ac1b-0254a359aca7,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+5893a811-7497-42a7-ac1b-0254a359aca7,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+5893a811-7497-42a7-ac1b-0254a359aca7,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+5893a811-7497-42a7-ac1b-0254a359aca7,16,0,,,,,,
+5893a811-7497-42a7-ac1b-0254a359aca7,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+5893a811-7497-42a7-ac1b-0254a359aca7,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+38f15f23-ba9d-4681-b015-181b19260b1f,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+38f15f23-ba9d-4681-b015-181b19260b1f,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+38f15f23-ba9d-4681-b015-181b19260b1f,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+38f15f23-ba9d-4681-b015-181b19260b1f,3,0,,,,,,
+38f15f23-ba9d-4681-b015-181b19260b1f,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+38f15f23-ba9d-4681-b015-181b19260b1f,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+38f15f23-ba9d-4681-b015-181b19260b1f,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+38f15f23-ba9d-4681-b015-181b19260b1f,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+38f15f23-ba9d-4681-b015-181b19260b1f,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+38f15f23-ba9d-4681-b015-181b19260b1f,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+38f15f23-ba9d-4681-b015-181b19260b1f,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+38f15f23-ba9d-4681-b015-181b19260b1f,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+38f15f23-ba9d-4681-b015-181b19260b1f,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+38f15f23-ba9d-4681-b015-181b19260b1f,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+38f15f23-ba9d-4681-b015-181b19260b1f,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+38f15f23-ba9d-4681-b015-181b19260b1f,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+38f15f23-ba9d-4681-b015-181b19260b1f,16,0,,,,,,
+38f15f23-ba9d-4681-b015-181b19260b1f,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+38f15f23-ba9d-4681-b015-181b19260b1f,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c766b4fc-f67c-4732-bf9d-0654ce498618,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c766b4fc-f67c-4732-bf9d-0654ce498618,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c766b4fc-f67c-4732-bf9d-0654ce498618,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c766b4fc-f67c-4732-bf9d-0654ce498618,3,0,,,,,,
+c766b4fc-f67c-4732-bf9d-0654ce498618,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c766b4fc-f67c-4732-bf9d-0654ce498618,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c766b4fc-f67c-4732-bf9d-0654ce498618,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+c766b4fc-f67c-4732-bf9d-0654ce498618,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c766b4fc-f67c-4732-bf9d-0654ce498618,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c766b4fc-f67c-4732-bf9d-0654ce498618,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c766b4fc-f67c-4732-bf9d-0654ce498618,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c766b4fc-f67c-4732-bf9d-0654ce498618,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c766b4fc-f67c-4732-bf9d-0654ce498618,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c766b4fc-f67c-4732-bf9d-0654ce498618,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c766b4fc-f67c-4732-bf9d-0654ce498618,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c766b4fc-f67c-4732-bf9d-0654ce498618,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c766b4fc-f67c-4732-bf9d-0654ce498618,16,0,,,,,,
+c766b4fc-f67c-4732-bf9d-0654ce498618,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c766b4fc-f67c-4732-bf9d-0654ce498618,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+9d877a6f-5815-491d-acef-dbcb39fe5533,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+9d877a6f-5815-491d-acef-dbcb39fe5533,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+9d877a6f-5815-491d-acef-dbcb39fe5533,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+9d877a6f-5815-491d-acef-dbcb39fe5533,3,0,,,,,,
+9d877a6f-5815-491d-acef-dbcb39fe5533,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+9d877a6f-5815-491d-acef-dbcb39fe5533,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+9d877a6f-5815-491d-acef-dbcb39fe5533,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+9d877a6f-5815-491d-acef-dbcb39fe5533,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+9d877a6f-5815-491d-acef-dbcb39fe5533,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+9d877a6f-5815-491d-acef-dbcb39fe5533,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+9d877a6f-5815-491d-acef-dbcb39fe5533,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+9d877a6f-5815-491d-acef-dbcb39fe5533,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+9d877a6f-5815-491d-acef-dbcb39fe5533,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+9d877a6f-5815-491d-acef-dbcb39fe5533,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+9d877a6f-5815-491d-acef-dbcb39fe5533,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+9d877a6f-5815-491d-acef-dbcb39fe5533,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+9d877a6f-5815-491d-acef-dbcb39fe5533,16,0,,,,,,
+9d877a6f-5815-491d-acef-dbcb39fe5533,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+9d877a6f-5815-491d-acef-dbcb39fe5533,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c717d097-6b08-405e-98f6-d6b3bf043a62,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c717d097-6b08-405e-98f6-d6b3bf043a62,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,3,0,,,,,,
+c717d097-6b08-405e-98f6-d6b3bf043a62,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c717d097-6b08-405e-98f6-d6b3bf043a62,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c717d097-6b08-405e-98f6-d6b3bf043a62,6,33353,1843,Trousers of the Unruly Youth,2,INV_Pants_12,,58
+c717d097-6b08-405e-98f6-d6b3bf043a62,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c717d097-6b08-405e-98f6-d6b3bf043a62,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c717d097-6b08-405e-98f6-d6b3bf043a62,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c717d097-6b08-405e-98f6-d6b3bf043a62,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,14,61249,849,Pelt of the Great Howler,4,INV_Misc_Pelt_Bear_Ruin_03,,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,15,55504,1900,Anchor of the Wavecutter,4,INV_Generic_Anchor,,66
+c717d097-6b08-405e-98f6-d6b3bf043a62,16,0,,,,,,
+c717d097-6b08-405e-98f6-d6b3bf043a62,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c717d097-6b08-405e-98f6-d6b3bf043a62,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+f5a50ea9-0ea1-4364-898d-6e300582f74a,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+f5a50ea9-0ea1-4364-898d-6e300582f74a,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,3,0,,,,,,
+f5a50ea9-0ea1-4364-898d-6e300582f74a,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+f5a50ea9-0ea1-4364-898d-6e300582f74a,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+f5a50ea9-0ea1-4364-898d-6e300582f74a,6,33353,1843,Trousers of the Unruly Youth,2,INV_Pants_12,,58
+f5a50ea9-0ea1-4364-898d-6e300582f74a,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,61036,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+f5a50ea9-0ea1-4364-898d-6e300582f74a,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+f5a50ea9-0ea1-4364-898d-6e300582f74a,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+f5a50ea9-0ea1-4364-898d-6e300582f74a,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,14,61249,849,Pelt of the Great Howler,4,INV_Misc_Pelt_Bear_Ruin_03,,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,15,55504,1900,Anchor of the Wavecutter,4,INV_Generic_Anchor,,66
+f5a50ea9-0ea1-4364-898d-6e300582f74a,16,0,,,,,,
+f5a50ea9-0ea1-4364-898d-6e300582f74a,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+f5a50ea9-0ea1-4364-898d-6e300582f74a,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,3,0,,,,,,
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,16,0,,,,,,
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+ecef5d31-1a0d-4d29-aa57-2ce11b75a722,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+0ca4ac92-dbc4-43a0-bace-b24748234d43,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+0ca4ac92-dbc4-43a0-bace-b24748234d43,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+0ca4ac92-dbc4-43a0-bace-b24748234d43,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+0ca4ac92-dbc4-43a0-bace-b24748234d43,3,0,,,,,,
+0ca4ac92-dbc4-43a0-bace-b24748234d43,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+0ca4ac92-dbc4-43a0-bace-b24748234d43,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+0ca4ac92-dbc4-43a0-bace-b24748234d43,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+0ca4ac92-dbc4-43a0-bace-b24748234d43,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+0ca4ac92-dbc4-43a0-bace-b24748234d43,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+0ca4ac92-dbc4-43a0-bace-b24748234d43,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+0ca4ac92-dbc4-43a0-bace-b24748234d43,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+0ca4ac92-dbc4-43a0-bace-b24748234d43,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+0ca4ac92-dbc4-43a0-bace-b24748234d43,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+0ca4ac92-dbc4-43a0-bace-b24748234d43,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+0ca4ac92-dbc4-43a0-bace-b24748234d43,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+0ca4ac92-dbc4-43a0-bace-b24748234d43,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+0ca4ac92-dbc4-43a0-bace-b24748234d43,16,0,,,,,,
+0ca4ac92-dbc4-43a0-bace-b24748234d43,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+0ca4ac92-dbc4-43a0-bace-b24748234d43,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,3,0,,,,,,
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,6,33684,1843,Combatant's Plate Legguards,3,INV_Pants_06,17711,71
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,16,0,,,,,,
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c97f23f1-9e5e-4a2e-a8de-96d90e0705e5,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,3,0,,,,,,
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,16,0,,,,,,
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+085fcaa5-a556-4e9c-ad58-f3ea9c678ab1,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+d6081084-5284-4fe4-a872-ce15d6875b25,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+d6081084-5284-4fe4-a872-ce15d6875b25,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+d6081084-5284-4fe4-a872-ce15d6875b25,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+d6081084-5284-4fe4-a872-ce15d6875b25,3,0,,,,,,
+d6081084-5284-4fe4-a872-ce15d6875b25,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+d6081084-5284-4fe4-a872-ce15d6875b25,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+d6081084-5284-4fe4-a872-ce15d6875b25,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+d6081084-5284-4fe4-a872-ce15d6875b25,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+d6081084-5284-4fe4-a872-ce15d6875b25,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+d6081084-5284-4fe4-a872-ce15d6875b25,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+d6081084-5284-4fe4-a872-ce15d6875b25,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+d6081084-5284-4fe4-a872-ce15d6875b25,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+d6081084-5284-4fe4-a872-ce15d6875b25,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+d6081084-5284-4fe4-a872-ce15d6875b25,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+d6081084-5284-4fe4-a872-ce15d6875b25,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+d6081084-5284-4fe4-a872-ce15d6875b25,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+d6081084-5284-4fe4-a872-ce15d6875b25,16,0,,,,,,
+d6081084-5284-4fe4-a872-ce15d6875b25,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+d6081084-5284-4fe4-a872-ce15d6875b25,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+5e089c77-8e05-410d-94ac-8238a04653d3,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+5e089c77-8e05-410d-94ac-8238a04653d3,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+5e089c77-8e05-410d-94ac-8238a04653d3,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+5e089c77-8e05-410d-94ac-8238a04653d3,3,0,,,,,,
+5e089c77-8e05-410d-94ac-8238a04653d3,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+5e089c77-8e05-410d-94ac-8238a04653d3,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+5e089c77-8e05-410d-94ac-8238a04653d3,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+5e089c77-8e05-410d-94ac-8238a04653d3,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+5e089c77-8e05-410d-94ac-8238a04653d3,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+5e089c77-8e05-410d-94ac-8238a04653d3,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+5e089c77-8e05-410d-94ac-8238a04653d3,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+5e089c77-8e05-410d-94ac-8238a04653d3,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+5e089c77-8e05-410d-94ac-8238a04653d3,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+5e089c77-8e05-410d-94ac-8238a04653d3,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+5e089c77-8e05-410d-94ac-8238a04653d3,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+5e089c77-8e05-410d-94ac-8238a04653d3,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+5e089c77-8e05-410d-94ac-8238a04653d3,16,0,,,,,,
+5e089c77-8e05-410d-94ac-8238a04653d3,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+5e089c77-8e05-410d-94ac-8238a04653d3,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,3,0,,,,,,
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,16,0,,,,,,
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+4efb8ca1-bc04-48ec-a477-b1270d23bba5,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+73dee199-02d1-4f82-b30b-3591772b9d59,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+73dee199-02d1-4f82-b30b-3591772b9d59,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+73dee199-02d1-4f82-b30b-3591772b9d59,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+73dee199-02d1-4f82-b30b-3591772b9d59,3,0,,,,,,
+73dee199-02d1-4f82-b30b-3591772b9d59,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+73dee199-02d1-4f82-b30b-3591772b9d59,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+73dee199-02d1-4f82-b30b-3591772b9d59,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+73dee199-02d1-4f82-b30b-3591772b9d59,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+73dee199-02d1-4f82-b30b-3591772b9d59,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+73dee199-02d1-4f82-b30b-3591772b9d59,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+73dee199-02d1-4f82-b30b-3591772b9d59,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+73dee199-02d1-4f82-b30b-3591772b9d59,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+73dee199-02d1-4f82-b30b-3591772b9d59,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+73dee199-02d1-4f82-b30b-3591772b9d59,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+73dee199-02d1-4f82-b30b-3591772b9d59,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+73dee199-02d1-4f82-b30b-3591772b9d59,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+73dee199-02d1-4f82-b30b-3591772b9d59,16,0,,,,,,
+73dee199-02d1-4f82-b30b-3591772b9d59,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+73dee199-02d1-4f82-b30b-3591772b9d59,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,0,101003,1508,Darkflame Helm,4,inv_jewelry_talisman_03,,66
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,3,0,,,,,,
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,4,124371,928,,,,,
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,6,124373,1843,,,,,
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,16,0,,,,,,
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+fd2c373a-e44f-40c1-ac53-e5c9a9cbe63e,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,3,0,,,,,,
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,16,0,,,,,,
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+1f39c1a4-9ec0-4e8a-ae30-9acf12b77301,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,3,0,,,,,,
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,16,0,,,,,,
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+25d095e6-c8f5-46f6-87ee-fb25cc503f00,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+003076e7-218a-46e3-a46e-a427b56f376b,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+003076e7-218a-46e3-a46e-a427b56f376b,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+003076e7-218a-46e3-a46e-a427b56f376b,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+003076e7-218a-46e3-a46e-a427b56f376b,3,0,,,,,,
+003076e7-218a-46e3-a46e-a427b56f376b,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+003076e7-218a-46e3-a46e-a427b56f376b,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+003076e7-218a-46e3-a46e-a427b56f376b,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+003076e7-218a-46e3-a46e-a427b56f376b,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+003076e7-218a-46e3-a46e-a427b56f376b,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+003076e7-218a-46e3-a46e-a427b56f376b,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+003076e7-218a-46e3-a46e-a427b56f376b,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+003076e7-218a-46e3-a46e-a427b56f376b,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+003076e7-218a-46e3-a46e-a427b56f376b,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+003076e7-218a-46e3-a46e-a427b56f376b,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+003076e7-218a-46e3-a46e-a427b56f376b,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+003076e7-218a-46e3-a46e-a427b56f376b,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+003076e7-218a-46e3-a46e-a427b56f376b,16,0,,,,,,
+003076e7-218a-46e3-a46e-a427b56f376b,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+003076e7-218a-46e3-a46e-a427b56f376b,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+cebaca2a-48de-4d4e-8218-68d9dadd730a,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+cebaca2a-48de-4d4e-8218-68d9dadd730a,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+cebaca2a-48de-4d4e-8218-68d9dadd730a,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+cebaca2a-48de-4d4e-8218-68d9dadd730a,3,0,,,,,,
+cebaca2a-48de-4d4e-8218-68d9dadd730a,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+cebaca2a-48de-4d4e-8218-68d9dadd730a,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+cebaca2a-48de-4d4e-8218-68d9dadd730a,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+cebaca2a-48de-4d4e-8218-68d9dadd730a,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+cebaca2a-48de-4d4e-8218-68d9dadd730a,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+cebaca2a-48de-4d4e-8218-68d9dadd730a,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+cebaca2a-48de-4d4e-8218-68d9dadd730a,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+cebaca2a-48de-4d4e-8218-68d9dadd730a,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+cebaca2a-48de-4d4e-8218-68d9dadd730a,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+cebaca2a-48de-4d4e-8218-68d9dadd730a,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+cebaca2a-48de-4d4e-8218-68d9dadd730a,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+cebaca2a-48de-4d4e-8218-68d9dadd730a,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+cebaca2a-48de-4d4e-8218-68d9dadd730a,16,0,,,,,,
+cebaca2a-48de-4d4e-8218-68d9dadd730a,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+cebaca2a-48de-4d4e-8218-68d9dadd730a,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+e50dec7b-1112-42a7-9410-8785c5afc81f,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+e50dec7b-1112-42a7-9410-8785c5afc81f,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+e50dec7b-1112-42a7-9410-8785c5afc81f,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+e50dec7b-1112-42a7-9410-8785c5afc81f,3,0,,,,,,
+e50dec7b-1112-42a7-9410-8785c5afc81f,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+e50dec7b-1112-42a7-9410-8785c5afc81f,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+e50dec7b-1112-42a7-9410-8785c5afc81f,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+e50dec7b-1112-42a7-9410-8785c5afc81f,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+e50dec7b-1112-42a7-9410-8785c5afc81f,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+e50dec7b-1112-42a7-9410-8785c5afc81f,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+e50dec7b-1112-42a7-9410-8785c5afc81f,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+e50dec7b-1112-42a7-9410-8785c5afc81f,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+e50dec7b-1112-42a7-9410-8785c5afc81f,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+e50dec7b-1112-42a7-9410-8785c5afc81f,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+e50dec7b-1112-42a7-9410-8785c5afc81f,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+e50dec7b-1112-42a7-9410-8785c5afc81f,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+e50dec7b-1112-42a7-9410-8785c5afc81f,16,0,,,,,,
+e50dec7b-1112-42a7-9410-8785c5afc81f,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+e50dec7b-1112-42a7-9410-8785c5afc81f,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+88c2421a-8f56-4f25-9818-7d31dbbead30,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+88c2421a-8f56-4f25-9818-7d31dbbead30,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+88c2421a-8f56-4f25-9818-7d31dbbead30,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+88c2421a-8f56-4f25-9818-7d31dbbead30,3,0,,,,,,
+88c2421a-8f56-4f25-9818-7d31dbbead30,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+88c2421a-8f56-4f25-9818-7d31dbbead30,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+88c2421a-8f56-4f25-9818-7d31dbbead30,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+88c2421a-8f56-4f25-9818-7d31dbbead30,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+88c2421a-8f56-4f25-9818-7d31dbbead30,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+88c2421a-8f56-4f25-9818-7d31dbbead30,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+88c2421a-8f56-4f25-9818-7d31dbbead30,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+88c2421a-8f56-4f25-9818-7d31dbbead30,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+88c2421a-8f56-4f25-9818-7d31dbbead30,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+88c2421a-8f56-4f25-9818-7d31dbbead30,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+88c2421a-8f56-4f25-9818-7d31dbbead30,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+88c2421a-8f56-4f25-9818-7d31dbbead30,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+88c2421a-8f56-4f25-9818-7d31dbbead30,16,0,,,,,,
+88c2421a-8f56-4f25-9818-7d31dbbead30,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+88c2421a-8f56-4f25-9818-7d31dbbead30,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c4dee134-76b7-45d2-bf6a-29101547854b,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+c4dee134-76b7-45d2-bf6a-29101547854b,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c4dee134-76b7-45d2-bf6a-29101547854b,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c4dee134-76b7-45d2-bf6a-29101547854b,3,0,,,,,,
+c4dee134-76b7-45d2-bf6a-29101547854b,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+c4dee134-76b7-45d2-bf6a-29101547854b,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+c4dee134-76b7-45d2-bf6a-29101547854b,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+c4dee134-76b7-45d2-bf6a-29101547854b,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+c4dee134-76b7-45d2-bf6a-29101547854b,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c4dee134-76b7-45d2-bf6a-29101547854b,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c4dee134-76b7-45d2-bf6a-29101547854b,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c4dee134-76b7-45d2-bf6a-29101547854b,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c4dee134-76b7-45d2-bf6a-29101547854b,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c4dee134-76b7-45d2-bf6a-29101547854b,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c4dee134-76b7-45d2-bf6a-29101547854b,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c4dee134-76b7-45d2-bf6a-29101547854b,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c4dee134-76b7-45d2-bf6a-29101547854b,16,0,,,,,,
+c4dee134-76b7-45d2-bf6a-29101547854b,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c4dee134-76b7-45d2-bf6a-29101547854b,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+3e625457-2d31-4f06-a038-d8766cfd4223,0,19945,,Foror's Eyepatch,4,INV_Helmet_46,,65
+3e625457-2d31-4f06-a038-d8766cfd4223,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+3e625457-2d31-4f06-a038-d8766cfd4223,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+3e625457-2d31-4f06-a038-d8766cfd4223,3,0,,,,,,
+3e625457-2d31-4f06-a038-d8766cfd4223,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+3e625457-2d31-4f06-a038-d8766cfd4223,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+3e625457-2d31-4f06-a038-d8766cfd4223,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+3e625457-2d31-4f06-a038-d8766cfd4223,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+3e625457-2d31-4f06-a038-d8766cfd4223,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+3e625457-2d31-4f06-a038-d8766cfd4223,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+3e625457-2d31-4f06-a038-d8766cfd4223,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+3e625457-2d31-4f06-a038-d8766cfd4223,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+3e625457-2d31-4f06-a038-d8766cfd4223,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+3e625457-2d31-4f06-a038-d8766cfd4223,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+3e625457-2d31-4f06-a038-d8766cfd4223,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+3e625457-2d31-4f06-a038-d8766cfd4223,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+3e625457-2d31-4f06-a038-d8766cfd4223,16,0,,,,,,
+3e625457-2d31-4f06-a038-d8766cfd4223,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+3e625457-2d31-4f06-a038-d8766cfd4223,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+61aae215-8515-4ac5-9824-4c5fc70858ec,0,19945,,Foror's Eyepatch,4,INV_Helmet_46,,65
+61aae215-8515-4ac5-9824-4c5fc70858ec,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+61aae215-8515-4ac5-9824-4c5fc70858ec,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+61aae215-8515-4ac5-9824-4c5fc70858ec,3,0,,,,,,
+61aae215-8515-4ac5-9824-4c5fc70858ec,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+61aae215-8515-4ac5-9824-4c5fc70858ec,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+61aae215-8515-4ac5-9824-4c5fc70858ec,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+61aae215-8515-4ac5-9824-4c5fc70858ec,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+61aae215-8515-4ac5-9824-4c5fc70858ec,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+61aae215-8515-4ac5-9824-4c5fc70858ec,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+61aae215-8515-4ac5-9824-4c5fc70858ec,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+61aae215-8515-4ac5-9824-4c5fc70858ec,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+61aae215-8515-4ac5-9824-4c5fc70858ec,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+61aae215-8515-4ac5-9824-4c5fc70858ec,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+61aae215-8515-4ac5-9824-4c5fc70858ec,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+61aae215-8515-4ac5-9824-4c5fc70858ec,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+61aae215-8515-4ac5-9824-4c5fc70858ec,16,0,,,,,,
+61aae215-8515-4ac5-9824-4c5fc70858ec,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+61aae215-8515-4ac5-9824-4c5fc70858ec,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+17ce9412-cd18-49f7-9010-8c820a76e6c3,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+17ce9412-cd18-49f7-9010-8c820a76e6c3,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+17ce9412-cd18-49f7-9010-8c820a76e6c3,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+17ce9412-cd18-49f7-9010-8c820a76e6c3,3,0,,,,,,
+17ce9412-cd18-49f7-9010-8c820a76e6c3,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+17ce9412-cd18-49f7-9010-8c820a76e6c3,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+17ce9412-cd18-49f7-9010-8c820a76e6c3,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+17ce9412-cd18-49f7-9010-8c820a76e6c3,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+17ce9412-cd18-49f7-9010-8c820a76e6c3,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+17ce9412-cd18-49f7-9010-8c820a76e6c3,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+17ce9412-cd18-49f7-9010-8c820a76e6c3,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+17ce9412-cd18-49f7-9010-8c820a76e6c3,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+17ce9412-cd18-49f7-9010-8c820a76e6c3,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+17ce9412-cd18-49f7-9010-8c820a76e6c3,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+17ce9412-cd18-49f7-9010-8c820a76e6c3,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+17ce9412-cd18-49f7-9010-8c820a76e6c3,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+17ce9412-cd18-49f7-9010-8c820a76e6c3,16,0,,,,,,
+17ce9412-cd18-49f7-9010-8c820a76e6c3,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+17ce9412-cd18-49f7-9010-8c820a76e6c3,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+2979c105-6e5b-4e46-984c-483cc825ec0a,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+2979c105-6e5b-4e46-984c-483cc825ec0a,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+2979c105-6e5b-4e46-984c-483cc825ec0a,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+2979c105-6e5b-4e46-984c-483cc825ec0a,3,0,,,,,,
+2979c105-6e5b-4e46-984c-483cc825ec0a,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+2979c105-6e5b-4e46-984c-483cc825ec0a,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+2979c105-6e5b-4e46-984c-483cc825ec0a,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+2979c105-6e5b-4e46-984c-483cc825ec0a,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+2979c105-6e5b-4e46-984c-483cc825ec0a,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+2979c105-6e5b-4e46-984c-483cc825ec0a,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+2979c105-6e5b-4e46-984c-483cc825ec0a,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+2979c105-6e5b-4e46-984c-483cc825ec0a,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+2979c105-6e5b-4e46-984c-483cc825ec0a,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+2979c105-6e5b-4e46-984c-483cc825ec0a,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+2979c105-6e5b-4e46-984c-483cc825ec0a,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+2979c105-6e5b-4e46-984c-483cc825ec0a,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+2979c105-6e5b-4e46-984c-483cc825ec0a,16,0,,,,,,
+2979c105-6e5b-4e46-984c-483cc825ec0a,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+2979c105-6e5b-4e46-984c-483cc825ec0a,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,3,0,,,,,,
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,16,0,,,,,,
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+1ec2901d-8614-49a6-ba6c-8121bfabf3d7,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+422eb860-8415-46fd-a3a5-62a90932fcee,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+422eb860-8415-46fd-a3a5-62a90932fcee,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+422eb860-8415-46fd-a3a5-62a90932fcee,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+422eb860-8415-46fd-a3a5-62a90932fcee,3,0,,,,,,
+422eb860-8415-46fd-a3a5-62a90932fcee,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+422eb860-8415-46fd-a3a5-62a90932fcee,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+422eb860-8415-46fd-a3a5-62a90932fcee,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+422eb860-8415-46fd-a3a5-62a90932fcee,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+422eb860-8415-46fd-a3a5-62a90932fcee,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+422eb860-8415-46fd-a3a5-62a90932fcee,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+422eb860-8415-46fd-a3a5-62a90932fcee,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+422eb860-8415-46fd-a3a5-62a90932fcee,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+422eb860-8415-46fd-a3a5-62a90932fcee,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+422eb860-8415-46fd-a3a5-62a90932fcee,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+422eb860-8415-46fd-a3a5-62a90932fcee,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+422eb860-8415-46fd-a3a5-62a90932fcee,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+422eb860-8415-46fd-a3a5-62a90932fcee,16,0,,,,,,
+422eb860-8415-46fd-a3a5-62a90932fcee,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+422eb860-8415-46fd-a3a5-62a90932fcee,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+51063c4a-8931-47b5-8d6b-655d576cedb1,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+51063c4a-8931-47b5-8d6b-655d576cedb1,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+51063c4a-8931-47b5-8d6b-655d576cedb1,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+51063c4a-8931-47b5-8d6b-655d576cedb1,3,0,,,,,,
+51063c4a-8931-47b5-8d6b-655d576cedb1,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+51063c4a-8931-47b5-8d6b-655d576cedb1,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+51063c4a-8931-47b5-8d6b-655d576cedb1,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+51063c4a-8931-47b5-8d6b-655d576cedb1,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+51063c4a-8931-47b5-8d6b-655d576cedb1,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+51063c4a-8931-47b5-8d6b-655d576cedb1,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+51063c4a-8931-47b5-8d6b-655d576cedb1,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+51063c4a-8931-47b5-8d6b-655d576cedb1,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+51063c4a-8931-47b5-8d6b-655d576cedb1,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+51063c4a-8931-47b5-8d6b-655d576cedb1,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+51063c4a-8931-47b5-8d6b-655d576cedb1,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+51063c4a-8931-47b5-8d6b-655d576cedb1,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+51063c4a-8931-47b5-8d6b-655d576cedb1,16,0,,,,,,
+51063c4a-8931-47b5-8d6b-655d576cedb1,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+51063c4a-8931-47b5-8d6b-655d576cedb1,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,3,0,,,,,,
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,16,0,,,,,,
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+4ab1c6fc-4ce7-49fb-9fce-2001f0d991ea,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c09d29e8-3739-423a-8d56-ed279cf4bf14,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c09d29e8-3739-423a-8d56-ed279cf4bf14,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c09d29e8-3739-423a-8d56-ed279cf4bf14,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c09d29e8-3739-423a-8d56-ed279cf4bf14,3,0,,,,,,
+c09d29e8-3739-423a-8d56-ed279cf4bf14,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c09d29e8-3739-423a-8d56-ed279cf4bf14,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c09d29e8-3739-423a-8d56-ed279cf4bf14,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+c09d29e8-3739-423a-8d56-ed279cf4bf14,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c09d29e8-3739-423a-8d56-ed279cf4bf14,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c09d29e8-3739-423a-8d56-ed279cf4bf14,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c09d29e8-3739-423a-8d56-ed279cf4bf14,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c09d29e8-3739-423a-8d56-ed279cf4bf14,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c09d29e8-3739-423a-8d56-ed279cf4bf14,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c09d29e8-3739-423a-8d56-ed279cf4bf14,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+c09d29e8-3739-423a-8d56-ed279cf4bf14,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c09d29e8-3739-423a-8d56-ed279cf4bf14,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c09d29e8-3739-423a-8d56-ed279cf4bf14,16,0,,,,,,
+c09d29e8-3739-423a-8d56-ed279cf4bf14,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c09d29e8-3739-423a-8d56-ed279cf4bf14,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,3,0,,,,,,
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,16,0,,,,,,
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+a96c576d-37b2-40e2-8a69-cfb0167d0f14,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,3,0,,,,,,
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,16,0,,,,,,
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+3bf86dd7-5562-46b2-b01b-8b3ffbba9b1e,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,3,0,,,,,,
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,16,0,,,,,,
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+707397ce-6aaf-4d7f-ba5b-dc63cadf90b1,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+030a313b-24bc-4de3-bacd-40c6950ea9c9,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+030a313b-24bc-4de3-bacd-40c6950ea9c9,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+030a313b-24bc-4de3-bacd-40c6950ea9c9,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+030a313b-24bc-4de3-bacd-40c6950ea9c9,3,0,,,,,,
+030a313b-24bc-4de3-bacd-40c6950ea9c9,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+030a313b-24bc-4de3-bacd-40c6950ea9c9,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+030a313b-24bc-4de3-bacd-40c6950ea9c9,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+030a313b-24bc-4de3-bacd-40c6950ea9c9,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+030a313b-24bc-4de3-bacd-40c6950ea9c9,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+030a313b-24bc-4de3-bacd-40c6950ea9c9,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+030a313b-24bc-4de3-bacd-40c6950ea9c9,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+030a313b-24bc-4de3-bacd-40c6950ea9c9,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+030a313b-24bc-4de3-bacd-40c6950ea9c9,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+030a313b-24bc-4de3-bacd-40c6950ea9c9,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+030a313b-24bc-4de3-bacd-40c6950ea9c9,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+030a313b-24bc-4de3-bacd-40c6950ea9c9,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+030a313b-24bc-4de3-bacd-40c6950ea9c9,16,0,,,,,,
+030a313b-24bc-4de3-bacd-40c6950ea9c9,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+030a313b-24bc-4de3-bacd-40c6950ea9c9,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,3,0,,,,,,
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,13,11815,,Hand of Justice,3,INV_Jewelry_Talisman_01,,58
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,16,0,,,,,,
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+c55d80ac-a942-49cc-a0b7-2b835d4787bc,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+382d2fba-494b-4f0b-a753-b0aba2dab36f,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+382d2fba-494b-4f0b-a753-b0aba2dab36f,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+382d2fba-494b-4f0b-a753-b0aba2dab36f,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+382d2fba-494b-4f0b-a753-b0aba2dab36f,3,0,,,,,,
+382d2fba-494b-4f0b-a753-b0aba2dab36f,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+382d2fba-494b-4f0b-a753-b0aba2dab36f,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+382d2fba-494b-4f0b-a753-b0aba2dab36f,6,33408,1843,Combatant's Plate Legguards,3,INV_Pants_06,,71
+382d2fba-494b-4f0b-a753-b0aba2dab36f,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,,66
+382d2fba-494b-4f0b-a753-b0aba2dab36f,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+382d2fba-494b-4f0b-a753-b0aba2dab36f,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+382d2fba-494b-4f0b-a753-b0aba2dab36f,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+382d2fba-494b-4f0b-a753-b0aba2dab36f,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+382d2fba-494b-4f0b-a753-b0aba2dab36f,12,17774,,Mark of the Chosen,2,INV_Jewelry_Talisman_08,,48
+382d2fba-494b-4f0b-a753-b0aba2dab36f,13,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+382d2fba-494b-4f0b-a753-b0aba2dab36f,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+382d2fba-494b-4f0b-a753-b0aba2dab36f,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+382d2fba-494b-4f0b-a753-b0aba2dab36f,16,0,,,,,,
+382d2fba-494b-4f0b-a753-b0aba2dab36f,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+382d2fba-494b-4f0b-a753-b0aba2dab36f,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+85ddc4d2-daef-40d6-8298-e36760c15fcd,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+85ddc4d2-daef-40d6-8298-e36760c15fcd,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+85ddc4d2-daef-40d6-8298-e36760c15fcd,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+85ddc4d2-daef-40d6-8298-e36760c15fcd,3,0,,,,,,
+85ddc4d2-daef-40d6-8298-e36760c15fcd,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+85ddc4d2-daef-40d6-8298-e36760c15fcd,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+85ddc4d2-daef-40d6-8298-e36760c15fcd,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+85ddc4d2-daef-40d6-8298-e36760c15fcd,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+85ddc4d2-daef-40d6-8298-e36760c15fcd,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+85ddc4d2-daef-40d6-8298-e36760c15fcd,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+85ddc4d2-daef-40d6-8298-e36760c15fcd,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+85ddc4d2-daef-40d6-8298-e36760c15fcd,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+85ddc4d2-daef-40d6-8298-e36760c15fcd,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+85ddc4d2-daef-40d6-8298-e36760c15fcd,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+85ddc4d2-daef-40d6-8298-e36760c15fcd,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+85ddc4d2-daef-40d6-8298-e36760c15fcd,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+85ddc4d2-daef-40d6-8298-e36760c15fcd,16,0,,,,,,
+85ddc4d2-daef-40d6-8298-e36760c15fcd,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+85ddc4d2-daef-40d6-8298-e36760c15fcd,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,3,0,,,,,,
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,16,0,,,,,,
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+7555c50b-0c5a-46d7-b9a5-f621ad38faa4,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,10503,66
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,1,18404,92,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,3,0,,,,,,
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,3053,57
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,5,19137,92,Onslaught Girdle,4,INV_Belt_29,80463,78
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,6,33684,1843,Placeholder 1.18.1 Item,,,17711,0
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,7,58215,1887,Ash-Forged Greaves,4,INV_Boots_Chain_01,61036,66
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,8,47243,1887,Bindings of Might,4,INV_MigWrist_V2,,66
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,13,58211,,Molten Emberstone,4,INV_Misc_Gem_Ruby_01,,66
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,16,0,,,,,,
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+f47766e3-b47b-4dfd-bfbc-fc3c222670f9,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,0,61291,1508,Darkflame Helm,4,INV_Helmet_10,,66
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,1,18404,,Onyxia Tooth Pendant,4,INV_Jewelry_Necklace_09,,74
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,2,47241,3017,Spaulders of Might,4,INV_MigShoulders_V2,,66
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,3,0,,,,,,
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,4,11726,928,Savage Gladiator Chain,4,INV_Chest_Chain_15,,57
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,5,19137,92,Onslaught Girdle,4,INV_Belt_29,,78
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,6,33684,1843,Placeholder 1.18.1 Item,,,,0
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,7,58212,1887,Treads of Scalding Rage,4,inv_boots_cloth_09,,66
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,8,12936,927,Battleborn Armbraces,3,INV_Bracer_17,,63
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,9,47244,1887,Gloves of Might,4,INV_MigHands_V2,,66
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,10,18821,108,Quick Strike Ring,4,INV_Jewelry_Ring_07,,67
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,11,13098,108,Painweaver Band,3,INV_Jewelry_Ring_18,,63
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,12,13965,,Blackhand's Breadth,3,INV_Misc_ArmorKit_09,,63
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,13,13209,,Seal of the Dawn,3,INV_Misc_ArmorKit_18,,61
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,14,61010,849,Wing of the Time-Lord,4,INV_Misc_Cape_14,,65
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,15,18822,1900,Obsidian Edged Blade,4,INV_Sword_28,,68
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,16,0,,,,,,
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,17,17072,,Blastershot Launcher,4,INV_Weapon_Rifle_09,,70
+f2fe1d39-50b7-4e00-9171-7399ead8ca8e,18,5976,,Guild Tabard,1,INV_Shirt_GuildTabard_01,,1
