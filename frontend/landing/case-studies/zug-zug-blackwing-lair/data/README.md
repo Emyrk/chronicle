@@ -16,8 +16,26 @@ The data is pseudonymous, not anonymous: matching public combat logs may identif
 | player_kills | One character's ranking record per scored kill. Healing rate includes absorbs. |
 | life_events | One death or revive transition, with time from the encounter start. |
 | attendance | One cross-raid report, with space-separated character aliases. Excludes Onyxia. |
+| loot | One recorded item stack per loot entry, including trades. Excludes Onyxia. |
 
 Join on `report_slug`, then `encounter_id` and `alias` where available. The October 14
 BWL run lacks a roster and has only summary and checkpoint data. The November 6
 run is incomplete. Scored windows can differ from elapsed encounter times.
 Team labels A to D are inferred schedules, not official guild assignments.
+
+## Loot
+
+`loot.csv` contains all 19,711 entries returned by Chronicle's
+`/api/v1/raidlogs/instances/{report_slug}/loot` for the 203 attendance reports
+with a slug. The three reports without slugs have unknown loot, not zero loot.
+Join to `attendance.csv` by `report_slug`. Sum `quantity` for item counts.
+`quality` uses 2 (uncommon), 3 (rare), 4 (epic) and 5 (legendary).
+
+`source_alias` is the original looter and `recipient_alias` the recorded recipient.
+Different aliases indicate a trade, not a second drop. Both use the snapshot's
+character keys. For characters indistinguishable by attendance alone and absent
+from the BWL roster table, matching aliases were assigned randomly within each
+identical attendance group and used consistently across reports.
+
+These are report-level records, not verified boss drops. Some timestamps precede
+raid start, and 15 entries involve characters outside that report's roster.
