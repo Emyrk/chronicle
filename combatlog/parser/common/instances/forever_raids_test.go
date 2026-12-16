@@ -33,6 +33,7 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 			deferDeath      bool
 		}{
 			{259867, "Chillhowl", "Chillhowl", false},
+			{259913, "Umbrinoth", "Umbrinoth", false},
 			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", true},
 			{271308, "Broodweaver Arrax", "Khalith the Dreadspinner", true},
 			{259907, "Amethrax", "Amethrax", false},
@@ -182,7 +183,7 @@ func TestBarrowDeepsSpeedrunRequirements(t *testing.T) {
 	require.Empty(t, want)
 }
 
-func TestBarrowDeepsSpeedrunRequiresEveryBoss(t *testing.T) {
+func TestBarrowDeepsSpeedrunRequiresEveryMandatoryActor(t *testing.T) {
 	t.Parallel()
 	rules := BarrowDeepsFactory.FlavoredRankings(database.WoWFlavor{database.FlavorWoWForever})
 	require.NotNil(t, rules.Speedrun)

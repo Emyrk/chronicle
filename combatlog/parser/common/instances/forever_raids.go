@@ -63,6 +63,7 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	}
 	hostile := map[uint32]Identity{
 		259867: {Name: "Chillhowl", EncounterName: "Chillhowl", Affiliation: types.AffiliationHostile, Boss: true},
+		259913: {Name: "Umbrinoth", EncounterName: "Umbrinoth", Affiliation: types.AffiliationHostile, Boss: true},
 		// Khalith can die while Arrax survives and the group wipes. Neither death
 		// alone completes this encounter; preserve the explicit END outcome.
 		259902: {Name: "Khalith the Dreadspinner", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},

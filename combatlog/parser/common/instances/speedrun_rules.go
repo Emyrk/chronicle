@@ -505,7 +505,7 @@ func HyjalSummitSpeedrunRequirements() []rankings.SpeedrunRequirement {
 	}
 }
 
-// BarrowDeepsSpeedrunRequirements requires all bosses, with no trash quota.
+// BarrowDeepsSpeedrunRequirements excludes optional Umbrinoth and has no trash quota.
 // Keep Ravus and Darlissa separate so each actor must die, not just any two
 // spawns from their shared encounter. This list does not impose a kill order.
 func BarrowDeepsSpeedrunRequirements() []rankings.SpeedrunRequirement {
