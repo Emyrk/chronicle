@@ -38,7 +38,7 @@ export function StudyBreadcrumb({ href }: { href?: string }) {
             <span aria-current="page" className="inline-flex min-w-0 items-center gap-2 px-1.5 py-1 font-semibold text-foreground">
               <img src={study.logo} alt="" width={20} height={20} className="size-5 shrink-0 rounded object-cover" />
               <span className="truncate">
-                {study.guild}
+                {study.name}
                 {raid && <span className="font-normal text-muted-foreground"> · {raid}</span>}
               </span>
             </span>
