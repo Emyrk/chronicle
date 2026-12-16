@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { useCareerLeaderboard } from "@/api/career"
 import type { CareerLeaderboardEntry, CareerLeaderboardResponse } from "@/api/typesGenerated"
-import { useRankingsKillTimeLeaderboard, useRankingsLeaderboard, useRankingsKillTimesByBoss } from "@/api/rankingsQueries"
+import { useRankingsKillTimeLeaderboard, useRankingsLeaderboard, useRankingsKillTimesByBoss, useRankingsStats, useRankingsKillTimes, useRankingsClearTimes, useRankingsSuccessRates } from "@/api/rankingsQueries"
 import { useHubSummary, type HubSummary } from "./Hub/hubSummaryAdapter"
 import { useSiteConfig, useSupportedInstances } from "@/api/queries"
 import { useLeaderboardConfiguration } from "@/api/leaderboardConfiguration"
@@ -58,12 +58,12 @@ vi.mock("./Hub/hubSummaryAdapter", () => ({ useHubSummary: vi.fn() }))
 vi.mock("@tanstack/react-query", () => ({ keepPreviousData: undefined, useQuery: vi.fn(() => ({ data: [], isPending: false, isError: false })) }))
 vi.mock("@/api/rankingsQueries", () => ({
   useRankingsLeaderboard: vi.fn(() => ({ data: { entries: [] }, isPending: false, isError: false })),
-  useRankingsStats: () => ({ data: [], isPending: false, isError: false }),
-  useRankingsClearTimes: () => ({ data: [], isPending: false, isError: false }),
-  useRankingsKillTimes: () => ({ data: [], isPending: false, isError: false }),
+  useRankingsStats: vi.fn(() => ({ data: [], isPending: false, isError: false })),
+  useRankingsClearTimes: vi.fn(() => ({ data: [], isPending: false, isError: false })),
+  useRankingsKillTimes: vi.fn(() => ({ data: [], isPending: false, isError: false })),
   useRankingsKillTimeLeaderboard: vi.fn(() => ({ data: { entries: [], total_count: 0 }, isPending: false, isError: false })),
   useRankingsKillTimesByBoss: vi.fn(() => ({ data: { entries: [], total_count: 0 }, isPending: false, isError: false })),
-  useRankingsSuccessRates: () => ({ data: [], isPending: false, isError: false }),
+  useRankingsSuccessRates: vi.fn(() => ({ data: [], isPending: false, isError: false })),
   useParseScoreSpreads: () => ({ data: { available: false, spreads: [] }, isPending: false, isError: false }),
   useTimeParseSpreads: () => ({ data: { spreads: [] }, isPending: false, isError: false }),
 }))
@@ -355,29 +355,32 @@ describe("live Storybook Hub", () => {
     expect(html).toMatch(/aria-pressed="false"[^>]*title="Solnius \(Hard Mode\)\. Click to select, Ctrl\+Click to toggle"/)
   })
 
-  it("uses Sartharion 0D as the Obsidian Sanctum clear preset while listing drake variants", () => {
-    setSummary({
-      ...summary,
+  it.each(["performances", "statistics", "ratings", "overview", "speedruns"])("uses one Sartharion identity and preserves exact-tier boundaries on %s", tab => {
+    setSummary({ ...summary,
       instances: [{ ...summary.instances[0], instance_name: "Obsidian Sanctum", difficulty_name: "10 Player", max_players: 10 }],
-      encounters: [
-        { encounter_name: "Sartharion", total_kills: 12, top_dps: 1450 },
-        { encounter_name: "Sartharion (1 Drake)", total_kills: 10, top_dps: 1500 },
-        { encounter_name: "Sartharion (2 Drakes)", total_kills: 8, top_dps: 1550 },
-        { encounter_name: "Sartharion (3 Drakes)", total_kills: 5, top_dps: 1600 },
-      ],
-      progression_bosses: ["Sartharion", "Sartharion (1 Drake)", "Sartharion (2 Drakes)", "Sartharion (3 Drakes)"],
-      ranking_encounter_sets: [
-        { id: "", label: "0D", encounters: ["Sartharion"] },
-        { id: "1d", label: "1D", encounters: ["Sartharion (1 Drake)"] },
-        { id: "2d", label: "2D", encounters: ["Sartharion (2 Drakes)"] },
-        { id: "3d", label: "3D", encounters: ["Sartharion (3 Drakes)"] },
-      ],
+      encounters: [{ encounter_name: "Sartharion", total_kills: 35, top_dps: 1600 }],
+      progression_bosses: ["Sartharion"],
+      ranking_encounter_sets: [{ id: "", label: "Default", encounters: ["Sartharion"] }],
       selected_cohort: { difficulty_name: "10 Player", max_players: 10 },
-    })
-    const html = hub("/leaderboards/Obsidian-Sanctum/ratings?difficulty=10+Player&size=10")
-    expect(html).toContain("1 of 1 selected")
-    expect(html).toMatch(/aria-pressed="false"[^>]*title="Sartharion \(3 Drakes\)\. Click to select, Ctrl\+Click to toggle"/)
-  })
+    });
+    const variants = { Sartharion: "drakes_2" };
+    const path = tab === "overview" ? "" : `/${tab}`;
+    const html = hub(`/leaderboards/Obsidian-Sanctum${path}?difficulty=10+Player&size=10&rating=peak&encounter_variants=${encodeURIComponent(JSON.stringify(variants))}`);
+    expect(html).toContain('aria-label="Sartharion variants"');
+    expect(html).toContain('aria-label="Sartharion Combined"');
+    expect(html).toContain('aria-label="Sartharion 3 Drakes"');
+    expect(html).not.toContain("Sartharion (3 Drakes)");
+    const enabled = ["performances", "statistics", "ratings"].includes(tab);
+    expect(vi.mocked(useRankingsLeaderboard).mock.calls.at(-1)?.[0].encounter_variants).toEqual(enabled ? variants : undefined);
+    expect(vi.mocked(useRankingsStats).mock.calls.at(-1)?.[0].encounter_variants).toEqual(enabled ? variants : undefined);
+    expect(vi.mocked(useRankingsKillTimes).mock.calls.at(-1)?.[3]?.encounter_variants).toEqual(enabled ? variants : undefined);
+    if (!enabled) expect(html).toContain('disabled="" title="This view uses Combined.');
+    if (tab === "statistics") {
+      expect(vi.mocked(useRankingsClearTimes).mock.calls.at(-1)?.[2]).toBe(false);
+      expect(vi.mocked(useRankingsSuccessRates).mock.calls.at(-1)?.[3]).toBe(false);
+      expect(html).toContain("Full-clear time statistics are unavailable with encounter variants");
+    }
+  });
 
   it("hides the cohort selector for one raid cohort and uses it even with a stale URL choice", () => {
     const html = hub("/leaderboards/Molten-Core?difficulty=Old&size=25")

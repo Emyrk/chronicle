@@ -35,6 +35,9 @@ type ArgsComputeTimeParseScores struct {
 	InstanceID uuid.UUID `json:"instance_id"`
 	TenantID   uuid.UUID `json:"tenant_id"`
 	Force      bool      `json:"force,omitempty"`
+	// RepairKey distinguishes an explicit historical repair from a finishing
+	// pre-repair job whose advisory lock was released before River finalized it.
+	RepairKey string `json:"repair_key,omitempty"`
 }
 
 func (ArgsComputeTimeParseScores) Kind() string { return KindComputeTimeParseScores }

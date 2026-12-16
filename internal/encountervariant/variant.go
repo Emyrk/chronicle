@@ -4,7 +4,7 @@ package encountervariant
 
 func Valid(key string) bool {
 	switch key {
-	case "trees_0", "trees_1", "trees_2", "trees_3", "towers_0", "towers_1", "towers_2", "towers_3", "towers_4", "normal", "medium", "hard", "lights_0", "lights_1", "lights_2", "lights_3", "lights_4":
+	case "drakes_0", "drakes_1", "drakes_2", "drakes_3", "trees_0", "trees_1", "trees_2", "trees_3", "towers_0", "towers_1", "towers_2", "towers_3", "towers_4", "normal", "medium", "hard", "lights_0", "lights_1", "lights_2", "lights_3", "lights_4":
 		return true
 	default:
 		return false
@@ -12,6 +12,9 @@ func Valid(key string) bool {
 }
 
 func Supported(instance, boss, key string) bool {
+	if instance == "Obsidian Sanctum" && boss == "Sartharion" {
+		return key == "drakes_0" || key == "drakes_1" || key == "drakes_2" || key == "drakes_3"
+	}
 	if instance != "Ulduar" || !Valid(key) {
 		return false
 	}

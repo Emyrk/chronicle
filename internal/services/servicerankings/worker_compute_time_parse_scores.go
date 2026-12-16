@@ -47,6 +47,14 @@ func (w *WorkerComputeTimeParseScores) Work(ctx context.Context, job *river.Job[
 		if err := tx.AcquireTimeParseScoreLock(ctx, args.InstanceID.String()); err != nil {
 			return fmt.Errorf("acquire time parse score lock: %w", err)
 		}
+		blocked, err := tx.SartharionHistoryScoringBlocked(ctx, args.InstanceID)
+		if err != nil {
+			return err
+		}
+		if blocked {
+			return river.JobSnooze(time.Second)
+		}
+
 		if !args.Force {
 			_, err := tx.GetTimeParseScoreForContract(ctx, database.GetTimeParseScoreForContractParams{
 				TenantID: args.TenantID, InstanceID: args.InstanceID, LookbackDays: TimeParseScoreLookbackDays,

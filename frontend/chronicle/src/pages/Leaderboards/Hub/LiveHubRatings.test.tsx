@@ -130,3 +130,18 @@ describe("encounter variant views", () => {
   expect(html).not.toContain('disabled=""')
  })
 })
+
+
+it.each(["player", "guild"] as const)("routes Sartharion variants through the production %s ratings view", subject => {
+  for (const view of ["overview", "peak", "mastery", "renown"] as const) {
+    states.params.length = 0;
+    states.enabled.length = 0;
+    const html = renderToStaticMarkup(<LiveHubRatings {...props} instanceName="Obsidian Sanctum" bosses={["Sartharion"]} selected={["Sartharion"]} subject={subject} view={view} encounterVariants={{ Sartharion: "drakes_3" }} />);
+    expect(states.params.length).toBeGreaterThan(0);
+    for (const params of states.params) {
+      expect(params.get("boss")).toBe("Sartharion");
+      expect(params.get("encounter_variants")).toBe(view === "overview" ? null : '{"Sartharion":"drakes_3"}');
+    }
+    if (view === "renown") expect(html).toContain("Renown uses base boss scores");
+  }
+});

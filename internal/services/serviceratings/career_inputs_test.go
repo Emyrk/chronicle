@@ -55,6 +55,29 @@ func TestCareerReduction(t *testing.T) {
 	require.Equal(t, "configuration_pending", ReduceCareer(pool, inputs, "dps").PerformanceStatus)
 }
 
+// Old materialized subjects may survive until the bounded source repair. Their
+// retired names must not contribute alongside the new canonical boss.
+func TestSartharionCareerIgnoresLegacyIdentities(t *testing.T) {
+	t.Parallel()
+	for _, size := range []int16{10, 25} {
+		key := leaderboardconfig.CareerKey{Instance: "Obsidian Sanctum", MaxPlayers: size}
+		points := 7.0
+		if size == 25 {
+			points = 11
+		}
+		pool := leaderboardconfig.CareerPool{Variants: []leaderboardconfig.CareerVariant{{CareerKey: key, Active: true, IncludeRenown: true, RenownBosses: []leaderboardconfig.CareerBoss{{Name: "Sartharion", Points: points, HasPoints: true}}}}}
+		inputs := CareerInputs{Kills: []CareerBossKills{
+			{CareerKey: key, Boss: "Sartharion", Count: 2},
+			{CareerKey: key, Boss: "Sartharion (1 Drake)", Count: 5},
+			{CareerKey: key, Boss: "Sartharion (2 Drakes)", Count: 5},
+			{CareerKey: key, Boss: "Sartharion (3 Drakes)", Count: 5},
+		}}
+		got := ReduceCareer(pool, inputs, "dps")
+		require.Equal(t, 2*points, got.Renown)
+		require.EqualValues(t, 2, got.Contributions[0].EligibleRenownKills)
+	}
+}
+
 func TestCareerUnavailableAndGuild(t *testing.T) {
 	t.Parallel()
 	require.Equal(t, "no_active_raids", ReduceCareer(leaderboardconfig.CareerPool{}, CareerInputs{}, "").PerformanceStatus)

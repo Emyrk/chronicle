@@ -70,6 +70,14 @@ func (w *WorkerComputeParseScores) Work(ctx context.Context, job *river.Job[pars
 			return fmt.Errorf("acquire parse score lock: %w", err)
 		}
 
+		blocked, err := tx.SartharionHistoryScoringBlocked(ctx, instanceID)
+		if err != nil {
+			return err
+		}
+		if blocked {
+			return river.JobSnooze(time.Second)
+		}
+
 		// Any successful receipt, including a legacy snapshot-backed receipt, is
 		// authoritative. The membership cutover must not rewrite persisted history.
 		if _, err := tx.GetAnyParseScoreReceiptForTenantInstance(ctx, database.GetAnyParseScoreReceiptForTenantInstanceParams{

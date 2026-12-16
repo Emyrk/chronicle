@@ -61,7 +61,7 @@ func TestCareerPool(t *testing.T) {
 	require.False(t, os.IncludeAverage)
 	require.True(t, os.IncludeRenown)
 	require.Empty(t, os.AverageBosses)
-	require.Len(t, os.RenownBosses, 4)
+	require.Equal(t, []leaderboardconfig.CareerBoss{{Name: "Sartharion", Points: 7, HasPoints: true}}, os.RenownBosses)
 	ulduar := careerVariant(t, pool, "Ulduar", "", 10)
 	require.NotContains(t, ulduar.AverageBosses, "Flame Leviathan")
 	require.Contains(t, ulduar.RenownBosses, leaderboardconfig.CareerBoss{Name: "Flame Leviathan", Points: 2, HasPoints: true})
@@ -102,12 +102,18 @@ func TestCareerPool(t *testing.T) {
 	require.False(t, careerVariant(t, resolve(), "Ulduar", "", 10).Active)
 	insert(fact)
 	require.True(t, careerVariant(t, resolve(), "Ulduar", "", 10).Active)
+	// Retired identities cannot activate the canonical career or double-count
+	// alongside it while historical source repair is pending.
+	legacyRun := uuid.New()
+	db.ReplaceLeaderboardGuildRenownFact(ctx, []database.ReplaceLeaderboardGuildRenownFactParams{{TenantID: tenant, InstanceName: "Obsidian Sanctum", DifficultyName: "", MaxPlayers: 25, EncounterName: "Sartharion (3 Drakes)", RunID: legacyRun, SourceInstanceID: uuid.New(), RealmID: uuid.New(), GuildID: uuid.New(), SourceEncounterID: uuid.New()}}).Exec(func(_ int, err error) { require.NoError(t, err) })
+	require.False(t, careerVariant(t, resolve(), "Obsidian Sanctum", "", 25).Active)
 	// A guild-only kill also activates a scope, independent of player subjects.
 	guildRun := uuid.New()
-	db.ReplaceLeaderboardGuildRenownFact(ctx, []database.ReplaceLeaderboardGuildRenownFactParams{{TenantID: tenant, InstanceName: "Obsidian Sanctum", DifficultyName: "", MaxPlayers: 25, EncounterName: "Sartharion (3 Drakes)", RunID: guildRun, SourceInstanceID: uuid.New(), RealmID: uuid.New(), GuildID: uuid.New(), SourceEncounterID: uuid.New()}}).Exec(func(_ int, err error) { require.NoError(t, err) })
+	db.ReplaceLeaderboardGuildRenownFact(ctx, []database.ReplaceLeaderboardGuildRenownFactParams{{TenantID: tenant, InstanceName: "Obsidian Sanctum", DifficultyName: "", MaxPlayers: 25, EncounterName: "Sartharion", RunID: guildRun, SourceInstanceID: uuid.New(), RealmID: uuid.New(), GuildID: uuid.New(), SourceEncounterID: uuid.New()}}).Exec(func(_ int, err error) { require.NoError(t, err) })
 	pool = resolve()
 	require.True(t, careerVariant(t, pool, "Obsidian Sanctum", "", 25).Active)
 	require.True(t, pool.AveragesReady()) // no OS weight needed; Renown still included
+	require.Equal(t, []leaderboardconfig.CareerBoss{{Name: "Sartharion", Points: 11, HasPoints: true}}, careerVariant(t, pool, "Obsidian Sanctum", "", 25).RenownBosses)
 	require.NoError(t, db.DeleteLeaderboardRunEvidence(ctx, database.DeleteLeaderboardRunEvidenceParams{TenantID: tenant, RunID: guildRun}))
 	require.False(t, careerVariant(t, resolve(), "Obsidian Sanctum", "", 25).Active)
 	// Approved Vault policy is Renown-only, so an active empty default does not block.

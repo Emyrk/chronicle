@@ -355,3 +355,16 @@ describe("combinedRaw", () => {
     expect(combinedRaw([])).toBeUndefined();
   });
 });
+
+
+it.each(["peak", "mastery", "renown"] as const)("preserves Sartharion's four exact cohorts for %s", metric => {
+  for (const variant of ["drakes_0", "drakes_1", "drakes_2", "drakes_3"] as const) {
+    const selected: V2RatingContext = { ...context, instance: "Obsidian Sanctum", selected: ["Sartharion"], difficulty: "10 Player", size: 10, encounterVariants: { Sartharion: variant } };
+    const params = v2RatingParams(selected, {}, metric);
+    expect(params.get("encounter_variants")).toBe(JSON.stringify({ Sartharion: variant }));
+    expect(params.get("difficulty")).toBe("10 Player");
+    expect(params.get("max_players")).toBe("10");
+    expect(params.has("encounter_variant")).toBe(false);
+    expect(v2RatingParams({ ...selected, encounterVariants: {} }, {}, metric).has("encounter_variants")).toBe(false);
+  }
+});

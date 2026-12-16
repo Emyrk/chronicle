@@ -1,18 +1,18 @@
 /** Encounter variants are independent of raid difficulty and size. Only proven classifications belong here. */
-export type EncounterVariant = "trees_0" | "trees_1" | "trees_2" | "trees_3" | "towers_0" | "towers_1" | "towers_2" | "towers_3" | "towers_4" | "normal" | "medium" | "hard" | "lights_0" | "lights_1" | "lights_2" | "lights_3" | "lights_4";
+export type EncounterVariant = "drakes_0" | "drakes_1" | "drakes_2" | "drakes_3" | "trees_0" | "trees_1" | "trees_2" | "trees_3" | "towers_0" | "towers_1" | "towers_2" | "towers_3" | "towers_4" | "normal" | "medium" | "hard" | "lights_0" | "lights_1" | "lights_2" | "lights_3" | "lights_4";
 export type EncounterVariants = Record<string, EncounterVariant>;
 
 export function supportsEncounterVariant(instance: string, boss: string): boolean {
-  return instance === "Ulduar" && (boss === "Freya" || boss === "Mimiron" || boss === "Flame Leviathan" || boss === "Assembly of Iron" || boss === "Hodir" || boss === "XT-002 Deconstructor" || boss === "General Vezax" || boss === "Thorim" || boss === "Yogg-Saron");
+  return (instance === "Obsidian Sanctum" && boss === "Sartharion") || instance === "Ulduar" && (boss === "Freya" || boss === "Mimiron" || boss === "Flame Leviathan" || boss === "Assembly of Iron" || boss === "Hodir" || boss === "XT-002 Deconstructor" || boss === "General Vezax" || boss === "Thorim" || boss === "Yogg-Saron");
 }
 
 export function encounterVariantLabel(variant: EncounterVariant): string {
-  return variant.startsWith("trees_") ? `${variant.slice(-1)} Tree` : variant.startsWith("towers_") ? `${variant.slice(-1)} Tower` : variant.startsWith("lights_") ? `${variant.slice(-1)} Light` : variant === "normal" ? "Normal" : variant === "medium" ? "Medium mode" : "Hard mode";
+  return variant.startsWith("drakes_") ? `${variant.slice(-1)} ${variant === "drakes_1" ? "Drake" : "Drakes"}` : variant.startsWith("trees_") ? `${variant.slice(-1)} Tree` : variant.startsWith("towers_") ? `${variant.slice(-1)} Tower` : variant.startsWith("lights_") ? `${variant.slice(-1)} Light` : variant === "normal" ? "Normal" : variant === "medium" ? "Medium mode" : "Hard mode";
 }
 
 /** Highest tier currently backed by classification and published ratings. */
 export function highestEncounterVariant(instance: string, boss: string): EncounterVariant | undefined {
-  return supportsEncounterVariant(instance, boss) ? boss === "Freya" ? "trees_3" : boss === "Flame Leviathan" ? "towers_4" : boss === "Yogg-Saron" ? "lights_0" : "hard" : undefined;
+  return supportsEncounterVariant(instance, boss) ? boss === "Sartharion" ? "drakes_3" : boss === "Freya" ? "trees_3" : boss === "Flame Leviathan" ? "towers_4" : boss === "Yogg-Saron" ? "lights_0" : "hard" : undefined;
 }
 
 /** Preserve other per-boss choices and never change the encounter selection. */
@@ -37,6 +37,7 @@ export function encounterVariantsEnabled(tab: string, ratingView: string): boole
 }
 
 export function encounterVariantOptions(boss: string): readonly EncounterVariant[] {
+  if (boss === "Sartharion") return ["drakes_0", "drakes_1", "drakes_2", "drakes_3"];
   if (boss === "Freya") return ["trees_0", "trees_1", "trees_2", "trees_3"];
   if (boss === "Flame Leviathan") return ["towers_0", "towers_1", "towers_2", "towers_3", "towers_4"];
   // Assembly of Iron tiers follow the last surviving member: Stormcaller Brundir (normal), Runemaster Molgeim (medium), Steelbreaker (hard).
@@ -45,9 +46,9 @@ export function encounterVariantOptions(boss: string): readonly EncounterVariant
 }
 
 export function isEncounterVariant(value?: string): value is EncounterVariant {
-  return value !== undefined && ["trees_0", "trees_1", "trees_2", "trees_3", "towers_0", "towers_1", "towers_2", "towers_3", "towers_4", "normal", "medium", "hard", "lights_0", "lights_1", "lights_2", "lights_3", "lights_4"].includes(value);
+  return value !== undefined && ["drakes_0", "drakes_1", "drakes_2", "drakes_3", "trees_0", "trees_1", "trees_2", "trees_3", "towers_0", "towers_1", "towers_2", "towers_3", "towers_4", "normal", "medium", "hard", "lights_0", "lights_1", "lights_2", "lights_3", "lights_4"].includes(value);
 }
 
 export function isHardEncounterVariant(variant: EncounterVariant): boolean {
-  return variant === "trees_3" || variant === "towers_4" || variant === "hard" || variant === "lights_0" || variant === "lights_1";
+  return variant === "drakes_3" || variant === "trees_3" || variant === "towers_4" || variant === "hard" || variant === "lights_0" || variant === "lights_1";
 }
