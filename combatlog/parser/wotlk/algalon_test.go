@@ -29,13 +29,15 @@ import (
 	"github.com/Gophercraft/core/format/dbc"
 )
 
-// These excerpts are the endings of the two false Algalon kills in
-// ZUS76IC-diG0cM8s. Ascend starts before lingering DoTs and mass debuff cleanup.
+// These excerpts cover false Algalon kills in ZUS76IC-diG0cM8s and
+// EybpISL85eXIm4tX. The latter evades before Ascend, without health metadata;
+// the others cast Ascend before lingering DoTs and mass debuff cleanup.
 func TestAlgalonAscendWipeLog(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct{ file, boss string }{
 		{"wipe-2234.log", "0xF13000806700107E"},
 		{"wipe-2247.log", "0xF130008067001147"},
+		{"wipe-2243-evade.log", "0xF130008067001B59"},
 	} {
 		t.Run(tc.file, func(t *testing.T) {
 			t.Parallel()

@@ -26,12 +26,17 @@ type GUIDMapping struct {
 }
 
 // guidNormalizer converts Blizzard's modern string GUIDs into Chronicle's
-// legacy 64-bit GUID representation. Player GUIDs are lossless. World-object
+// legacy 64-bit GUID representation. Player GUIDs retain the server component
+// unless realm stripping is enabled for legacy-client compatibility. World-object
 // GUIDs preserve the entity type and template entry, with a per-log unique
 // 24-bit identity initially derived from the complete modern GUID.
 type guidNormalizer struct {
-	rawToValue map[string]uint64
-	valueToRaw map[uint64]string
+	// Strip the modern player realm component when the server uses the same
+	// character IDs across native legacy and proxy clients. Realm identity is
+	// stored separately by Chronicle.
+	stripPlayerRealm bool
+	rawToValue       map[string]uint64
+	valueToRaw       map[uint64]string
 }
 
 func newGUIDNormalizer() *guidNormalizer {
@@ -67,6 +72,13 @@ func (n *guidNormalizer) normalize(raw string) (string, error) {
 		return "0x0000000000000000", nil
 	}
 	if strings.HasPrefix(raw, "0x") {
+		if n.stripPlayerRealm {
+			id, err := guid.FromString(raw)
+			if err != nil {
+				return "", err
+			}
+			return guid.StripProxyPlayerRealm(id).String(), nil
+		}
 		return raw, nil
 	}
 
@@ -90,6 +102,9 @@ func (n *guidNormalizer) normalize(raw string) (string, error) {
 			return "", fmt.Errorf("parse player id in %q: %w", raw, err)
 		}
 		value = server<<32 | id
+		if n.stripPlayerRealm {
+			value = id
+		}
 		if existing, occupied := n.valueToRaw[value]; occupied && existing != raw {
 			return "", fmt.Errorf("blizzard GUID %q conflicts with %q", raw, existing)
 		}

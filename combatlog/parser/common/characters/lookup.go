@@ -70,7 +70,8 @@ type Characters struct {
 	stagedTransitions []phases.Transition
 
 	// explicitEncounter is set while a combat-log supplied encounter window is
-	// active. Character inactivity timeouts are suppressed until its END record.
+	// active. Non-boss inactivity timeouts are suppressed until its END record;
+	// bosses retain their existing inactivity deadlines.
 	explicitEncounter bool
 }
 
@@ -254,7 +255,7 @@ func (c *Characters) Process(m messages.Message) (bool, error) {
 
 	boundary, isBoundary := m.(*messages.EncounterBoundary)
 	if isBoundary {
-		c.explicitEncounter = boundary.Active
+		c.explicitEncounter = boundary.Active || boundary.PreserveActivity
 	}
 
 	forAllErr := c.All.ForEachAwake(m.Date(), func(char Character) error {

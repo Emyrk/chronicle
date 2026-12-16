@@ -5,30 +5,16 @@
 
 import { useState, useMemo } from "react";
 import type { DeathRecapEntry } from "./deaths.processor";
-import { Shield, Swords, Heart, ShieldBan, Ban } from "lucide-react";
+import { Shield, Swords, Heart, ShieldBan, Ban, ArrowDown, ArrowUp } from "lucide-react";
 import { SpellIdTooltip } from "@/components/ui/SpellIdTooltip/SpellIdTooltip";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/Tooltip/tooltip";
 import { cn } from "@/lib/utils";
+import { getSchoolColor } from "./deathRecapTimeline";
+import { orderRecapRows, useRecapSortOrder, type RecapSortOrder } from "./recapSortOrder";
 import { instanceEntityAttributes } from "@/components/ui/PlayerMetricChart/instanceEntity";
 import type { Instance } from "@/pages/Instance/InstancePage";
 
 type EntityInstance = Pick<Instance, "players" | "realm">;
-
-/**
- * Get school color for styling
- */
-function getSchoolColor(school: number): string {
-  const colors: Record<number, string> = {
-    2: "text-amber-200",      // Physical
-    3: "text-yellow-300",     // Holy
-    4: "text-orange-500",     // Fire
-    5: "text-green-400",      // Nature
-    6: "text-cyan-400",       // Frost
-    7: "text-purple-400",     // Shadow
-    8: "text-blue-400",       // Arcane
-  };
-  return colors[school] || "text-muted-foreground";
-}
 
 function formatRecapTime(entryOffsetMilli: number, deathOffsetMilli: number): string {
   const diff = (entryOffsetMilli - deathOffsetMilli) / 1000;
@@ -36,7 +22,7 @@ function formatRecapTime(entryOffsetMilli: number, deathOffsetMilli: number): st
 }
 
 /** Caster name styled by class (player) or red (hostile) */
-function CasterName({ entry, instance }: { entry: DeathRecapEntry; instance?: EntityInstance }) {
+export function CasterName({ entry, instance }: { entry: DeathRecapEntry; instance?: EntityInstance }) {
   if (entry.casterClass) {
     return (
       <span
@@ -78,6 +64,26 @@ function TargetName({ entry, instance }: { entry: DeathRecapEntry; instance?: En
 }
 
 type RecapTab = "incoming" | "outgoing" | "both";
+
+/** Time column header that flips recap row order; the choice is saved in this browser. */
+export function RecapSortToggle({ order, onChange }: {
+  order: RecapSortOrder;
+  onChange: (order: RecapSortOrder) => void;
+}) {
+  const Icon = order === "newest" ? ArrowUp : ArrowDown;
+  return (
+    <button
+      type="button"
+      onClick={(event) => { event.stopPropagation(); onChange(order === "newest" ? "oldest" : "newest"); }}
+      className="inline-flex items-center gap-0.5 hover:text-foreground"
+      title={order === "newest" ? "Newest first. Click for oldest first." : "Oldest first. Click for newest first."}
+      data-recap-sort={order}
+    >
+      Time
+      <Icon className="h-3 w-3" />
+    </button>
+  );
+}
 
 interface DeathRecapProps {
   recap: DeathRecapEntry[];
@@ -133,6 +139,7 @@ function mergeRecaps(a: DeathRecapEntry[], b: DeathRecapEntry[]): DeathRecapEntr
 
 export const DeathRecap = ({ recap, outgoingRecap, deathOffsetMilli, instance }: DeathRecapProps) => {
   const [tab, setTab] = useState<RecapTab>("incoming");
+  const [order, setOrder] = useRecapSortOrder();
 
   const merged = useMemo(() => mergeRecaps(recap, outgoingRecap), [recap, outgoingRecap]);
 
@@ -152,8 +159,7 @@ export const DeathRecap = ({ recap, outgoingRecap, deathOffsetMilli, instance }:
 
   const { totalDamage, totalHealing, totalAbsorbed } = computeSummary(activeEntries);
 
-  // Show most recent first (closest to death at top)
-  const reversed = [...activeEntries].reverse();
+  const reversed = orderRecapRows(activeEntries, order);
 
   return (
     <div className="bg-muted/30 border border-border/50 rounded mx-2 mb-1">
@@ -216,7 +222,9 @@ export const DeathRecap = ({ recap, outgoingRecap, deathOffsetMilli, instance }:
           <table className="w-full text-2xs">
             <thead className="sticky top-0 z-10 bg-card shadow-[0_1px_0_0] shadow-border/30">
               <tr className="text-muted-foreground/60">
-                <th className="py-0.5 px-2 w-14 text-right font-normal">Time</th>
+                <th className="py-0.5 px-2 w-14 text-right font-normal">
+                  <RecapSortToggle order={order} onChange={setOrder} />
+                </th>
                 <th className="py-0.5 px-2 text-left font-normal">Source</th>
                 {showTarget && (
                   <>
@@ -290,7 +298,7 @@ export const DeathRecap = ({ recap, outgoingRecap, deathOffsetMilli, instance }:
 };
 
 /** Renders the amount cell with mitigation icons for damage, effective+overheal for heals */
-function RecapAmount({ entry }: { entry: DeathRecapEntry }) {
+export function RecapAmount({ entry }: { entry: DeathRecapEntry }) {
   if (entry.type === "aura_cast") {
     return <span className="text-yellow-400 italic">Cast</span>;
   }

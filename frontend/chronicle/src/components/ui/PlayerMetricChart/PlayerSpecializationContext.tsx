@@ -5,6 +5,7 @@ import { useInstanceEventsContext } from "@/hooks/instanceEvents";
 import { useTalentTrees } from "@/components/ui/TalentTreeViewer/useTalentTrees";
 import {
   resolvePlayerSpecialization,
+  playerTalentSnapshot,
   type PlayerSpecialization,
   type PlayerTalentSnapshot,
 } from "./playerSpecialization";
@@ -46,12 +47,8 @@ export function PlayerSpecializationProvider({
           if (selectedEncounters.has(cursor.currentHeader.encounterID)) {
             while (cursor.hasMoreInEncounter) {
               const event = cursor.next();
-              if (!event?.talents) continue;
-              nextSnapshots.set(event.guid, {
-                heroClass: event.heroClass,
-                summary: [...event.talents.summary],
-                trees: [...event.talents.trees],
-              });
+              if (!event) continue;
+              nextSnapshots.set(event.guid, playerTalentSnapshot(event));
             }
           }
           cursor.nextEncounter();
@@ -71,10 +68,9 @@ export function PlayerSpecializationProvider({
 
   const specializations = useMemo(() => {
     const resolved = new Map<string, PlayerSpecializationDisplay>();
-    if (!talentTrees) return resolved;
 
     for (const [playerID, snapshot] of snapshots) {
-      const specialization = resolvePlayerSpecialization(snapshot, talentTrees.classes, flavor);
+      const specialization = resolvePlayerSpecialization(snapshot, talentTrees?.classes ?? {}, flavor);
       if (!specialization) continue;
       resolved.set(playerID, specialization);
     }

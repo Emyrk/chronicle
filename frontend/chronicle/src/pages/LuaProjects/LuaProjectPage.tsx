@@ -192,7 +192,7 @@ function ModulePage({ projectId }: { projectId?: string }) {
           <div className="flex flex-wrap items-center gap-2">
             <ModuleStar key={project.id} project={project} canUse={can.use} />
             <Link className="inline-flex h-9 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-accent" to="/modules/api" title="Module API reference and FAQ"><BookOpen className="size-4" /> Docs</Link>
-            {project.kind === "panel" && can.edit && <Link className="inline-flex h-9 items-center gap-2 rounded-md bg-primary-darker px-4 text-sm font-medium text-primary-foreground hover:bg-primary-darker/90" to={workshop}><Code2 className="size-4" /><span><span className="hidden sm:inline">Open in </span>Workshop</span></Link>}
+            {(project.kind === "panel" || project.kind === "report") && can.edit && <Link className="inline-flex h-9 items-center gap-2 rounded-md bg-primary-darker px-4 text-sm font-medium text-primary-foreground hover:bg-primary-darker/90" to={workshop}><Code2 className="size-4" /><span><span className="hidden sm:inline">Open in </span>Workshop</span></Link>}
             {can.edit && <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button type="button" aria-label="More actions" className="inline-flex size-9 items-center justify-center rounded-md border border-border hover:bg-accent"><MoreHorizontal className="size-4" /></button>
@@ -219,7 +219,7 @@ function ModulePage({ projectId }: { projectId?: string }) {
           showReleases ? <ReleasesTable project={project} latest={latest} viewing={null} canRelease={can.release} busy={busy}
             onView={next => show({ ref: next })} onDelete={removeRelease} onClose={() => show({})} /> :
           !ref || !sha ? <div className={`${card} text-sm text-muted-foreground`}>{can.edit
-            ? <>No files yet. {project.kind === "panel" ? "Open the Module Workshop and save to main, or upload" : "Upload"} a tar archive from Releases.</>
+            ? <>No files yet. {(project.kind === "panel" || project.kind === "report") ? "Open the Module Workshop and save to main, or upload" : "Upload"} a tar archive from Releases.</>
             : "This module has no source files yet."}</div> : <>
             <section aria-label="Files" className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm">
               <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/30 px-4 py-2">
@@ -245,7 +245,7 @@ function ModulePage({ projectId }: { projectId?: string }) {
                   <button type="button" className="ml-auto cursor-pointer text-xs font-normal text-muted-foreground hover:text-foreground" onClick={() => show({ file: null })}>Show README</button>}
               </div>
               {selected ? <FileViewer file={selected} images={images} />
-                : <p className="p-6 text-sm text-muted-foreground">This build has no README.md. {project.kind === "panel" && can.edit && <>Add one from the README.md tab in the <Link className="text-primary underline underline-offset-2" to={workshop}>Module Workshop</Link>.</>}</p>}
+                : <p className="p-6 text-sm text-muted-foreground">This build has no README.md. {(project.kind === "panel" || project.kind === "report") && can.edit && <>Add one from the README.md tab in the <Link className="text-primary underline underline-offset-2" to={workshop}>Module Workshop</Link>.</>}</p>}
             </section>}
           </>}
         </div>
@@ -266,7 +266,7 @@ function ModulePage({ projectId }: { projectId?: string }) {
               <div><dt className="text-muted-foreground">Address</dt><dd className="mt-1 font-mono">/{project.slug} · revision {project.revision}</dd></div>
             </dl>}
             {/* Cost stays with the people building the module; visitors never see it. */}
-            {can.edit && project.kind === "panel" && <ModuleAiUsage projectId={project.id} />}
+            {can.edit && (project.kind === "panel" || project.kind === "report") && <ModuleAiUsage projectId={project.id} />}
             <p className="border-t border-border pt-3 text-xs text-muted-foreground">Created {formatDate(project.created_at)} · <Link className="text-primary underline-offset-2 hover:underline" to="/modules/api">API reference</Link></p>
           </section>
           <ModuleReleases project={project} latest={latest} viewing={sha && !tab ? ref : null} canTag={canTag} canRelease={can.release} busy={busy}

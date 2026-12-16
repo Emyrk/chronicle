@@ -541,6 +541,12 @@ func OnyxiaHostiles(fl database.WoWFlavor) *identifier.Identifier {
 		10184: "Onyxia",
 	})
 
+	if fl.Has(database.FlavorWoWForever) {
+		LoadAdds(hostile, map[uint32]string{
+			267197: "Onyxian Lair Guard",
+		})
+	}
+
 	if fl.Has(database.FlavorNightmareOfUrsol) {
 		LoadBosses(hostile, map[uint32]string{
 			49018: "Broodcommander Axelus",
@@ -1044,6 +1050,10 @@ func BlackrockDepthsHostiles() map[uint32]Identity {
 		8915:  "Twilight's Hammer Ambassador",
 		8920:  "Weapon Technician",
 		8922:  "Bloodhound Mastiff",
+		8925:  "Dredge Worm",
+		8927:  "Dark Screecher",
+		8932:  "Borer Beetle",
+		8933:  "Cave Creeper",
 		8982:  "Ironhand Guardian",
 		9020:  "Commander Gor'shak",
 		9021:  "Kharan Mighthammer",
@@ -1084,6 +1094,10 @@ func BlackrockDepthsHostiles() map[uint32]Identity {
 		9019: "Emperor Dagran Thaurissan",
 		9024: "Pyromancer Loregrain",
 		9025: "Lord Roccor",
+		9028: "Grizzle",
+		9029: "Eviscerator",
+		9030: "Ok'thor the Breaker",
+		9031: "Anub'shiah",
 		9033: "General Angerforge",
 		9035: "Anger'rel",
 		9037: "Gloom'rel",
@@ -1181,12 +1195,10 @@ func RuinsOfAhnQirajHostiles() map[uint32]Identity {
 		15391: "Captain Qeez",
 		15386: "Major Yeggeth",
 		15514: "Buru Egg",
-		15473: "Kaldorei Elite",
 		15388: "Major Pakkon",
 		15521: "Hive'Zara Hatchling",
 		15555: "Hive'Zara Larva",
 		15546: "Hive'Zara Swarmer",
-		15471: "Lieutenant General Andorov",
 		15392: "Captain Tuubid",
 		15385: "Colonel Zerran",
 		15335: "Flesh Hunter",
@@ -1208,6 +1220,10 @@ func RuinsOfAhnQirajHostiles() map[uint32]Identity {
 		15340: "Moam",
 		15369: "Ayamiss the Hunter",
 	})
+
+	// Rajaxx's allies must not participate in hostile fight tracking.
+	hostile[15471] = Identity{Name: "Lieutenant General Andorov", Affiliation: types.AffiliationFriendly}
+	hostile[15473] = Identity{Name: "Kaldorei Elite", Affiliation: types.AffiliationFriendly}
 	return hostile
 }
 
@@ -1268,8 +1284,6 @@ func ScholomanceHostiles() map[uint32]Identity {
 		11439: "Illusion of Jandice Barov",
 	})
 	LoadBosses(hostile, map[uint32]string{
-		10432: "Vectus",
-		10433: "Marduk Blackpool",
 		10506: "Kirtonos the Herald",
 		11622: "Rattlegore",
 		10508: "Ras Frostwhisper",
@@ -1284,6 +1298,26 @@ func ScholomanceHostiles() map[uint32]Identity {
 		// Paladin mount boss
 		14516: "Death Knight Darkreaver",
 	})
+	vectusAndMarduk := func(f encounter.Fight) *identifier.EncounterFuncResult {
+		hasVectus := false
+		hasMarduk := false
+		for _, host := range f.Hostiles {
+			entry, _ := host.ID.GetEntry()
+			if entry == 10432 {
+				hasVectus = true
+			}
+			if entry == 10433 {
+				hasMarduk = true
+			}
+		}
+		if hasVectus && hasMarduk {
+			return &identifier.EncounterFuncResult{EncounterName: "Vectus & Marduk Blackpool"}
+		}
+		return nil
+	}
+	hostile[10432] = Identity{Affiliation: types.AffiliationHostile, Name: "Vectus", Boss: true, EncounterNameFn: vectusAndMarduk}
+	hostile[10433] = Identity{Affiliation: types.AffiliationHostile, Name: "Marduk Blackpool", Boss: true, EncounterNameFn: vectusAndMarduk}
+
 	// Students are neutral before the Dawn's Gambit event changes their faction.
 	hostile[10475] = Identity{Name: "Scholomance Student", Affiliation: types.AffiliationNeutral}
 	return hostile

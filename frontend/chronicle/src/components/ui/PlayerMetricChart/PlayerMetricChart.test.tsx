@@ -116,3 +116,8 @@ describe("PlayerMetricRow", () => {
     expect(markup).not.toContain(">1,000.0</span>");
   });
 });
+
+it("discloses inferred specialization on the row icon", () => {
+  const markup = renderRow(false, { ...player, specialization: "Fire", inferredSpecialization: true });
+  expect(markup).toContain("FIRE Mage (inferred; talent data missing)");
+});

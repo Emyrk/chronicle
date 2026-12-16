@@ -88,16 +88,19 @@ type Hookable struct {
 	derivedRankingRules     map[string]*rankings.Rankings
 
 	// Live tracking data
-	variantAuraSpells          map[int32]struct{}
-	variantBossAuraSpells      map[uint32][]int32
-	variantAuraEvidence        map[uuid.UUID][]variantAuraObservation
-	Auras                      *auras.Tracking
-	Characters                 *characters.Characters
-	currentFight               *ongoingFight
-	events                     *encounterevents.Events
-	lastActivity               time.Time
-	completedFights            []encounter.Fight
-	explicitEncounter          *messages.EncounterBoundary
+	variantAuraSpells     map[int32]struct{}
+	variantBossAuraSpells map[uint32][]int32
+	variantAuraEvidence   map[uuid.UUID][]variantAuraObservation
+	Auras                 *auras.Tracking
+	Characters            *characters.Characters
+	currentFight          *ongoingFight
+	events                *encounterevents.Events
+	lastActivity          time.Time
+	completedFights       []encounter.Fight
+	explicitEncounter     *messages.EncounterBoundary
+	// Concurrent boss markers belong to the same fight, but each end only
+	// retires its own marker. Keep the first marker as the routing anchor.
+	explicitEncounters         map[int32]*messages.EncounterBoundary
 	deferredEncounterEnd       *messages.EncounterBoundary
 	flushingDeferredEnd        bool
 	ignoredEncounterBoundaries map[int32]struct{}
@@ -169,6 +172,8 @@ func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db
 func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z zone.Zone, ip InstanceParams) *Hookable {
 	p := participants.New()
 	g := armory.New(db)
+	_, talentData := parsectx.DatasetTalents(ctx)
+	g.SetTalentData(talentData)
 
 	combatantStrategy := EmitAllActive
 
@@ -251,8 +256,9 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 		hooks = append(hooks, unitTelemetryEmitter)
 	}
 	switch format {
-	case database.LogFormat112aCcAddon, database.LogFormat112aSuperwowAddon, database.LogFormat243CcAddon:
-		// 1.12 and 2.4.3 do not record overheals in the logs, so this hook
+	case database.LogFormat112aCcAddon, database.LogFormat112aSuperwowAddon, database.LogFormat243CcAddon, database.LogFormatCrusader253Cc:
+		// 1.12 and 2.4.3 omit overheals; Crusader 2.5.3 reports unreliable
+		// values that the parser discards. For these formats, this hook
 		// derives msg.Overheal from tracked health deficits. It MUST run before any
 		// hook that reads Overheal (e.g. the DPS tracker's effective-healing
 		// accumulation): hooks execute in slice order, and mutating hooks
@@ -458,6 +464,9 @@ func (h *Hookable) HasExplicitEncounter(encounterID int32) bool {
 	if h.explicitEncounter != nil && h.explicitEncounter.EncounterID == encounterID {
 		return true
 	}
+	if _, active := h.explicitEncounters[encounterID]; active {
+		return true
+	}
 	_, ignored := h.ignoredEncounterEnds[encounterID]
 	return ignored
 }
@@ -611,6 +620,133 @@ func (h *Hookable) FightActive() bool {
 	return h.currentFight != nil && h.currentFight.active()
 }
 
+// activeBossExcept checks live activity, not just the fight's historical roster.
+func (h *Hookable) activeBossExcept(except guid.GUID) bool {
+	if h.currentFight == nil || !h.currentFight.active() {
+		return false
+	}
+	for id := range h.currentFight.ActiveHostiles {
+		if id == except || !h.IdentifyUnit(id).Boss {
+			continue
+		}
+		if char, ok := h.Characters.Get(id); ok && char.IsActive() {
+			return true
+		}
+	}
+	return false
+}
+
+// retireExplicitEncounter leaves other bosses' markers active. Selection is
+// deterministic even when several overlapping markers remain.
+func (h *Hookable) retireExplicitEncounter(id int32) {
+	delete(h.explicitEncounters, id)
+	if h.explicitEncounter == nil || h.explicitEncounter.EncounterID != id {
+		return
+	}
+	h.explicitEncounter = nil
+	for _, boundary := range h.explicitEncounters {
+		if h.explicitEncounter == nil || boundary.Date().Before(h.explicitEncounter.Date()) ||
+			(boundary.Date().Equal(h.explicitEncounter.Date()) && boundary.EncounterID < h.explicitEncounter.EncounterID) {
+			h.explicitEncounter = boundary
+		}
+	}
+}
+
+// A joining boss's START can precede its first damage event. Do not discard
+// that marker merely because all bosses observed so far have died.
+func (h *Hookable) hasPendingBossMarker() bool {
+	observed := make(map[uint32]bool)
+	for id := range h.currentFight.ActiveHostiles {
+		if entry, ok := id.GetEntry(); ok && h.IdentifyUnit(id).Boss {
+			observed[entry] = false
+		}
+	}
+	unknownMarkers := 0
+	for _, boundary := range h.explicitEncounters {
+		known, participated := false, false
+		for entry, identity := range h.HostileEntries() {
+			if !identity.Boss || (identity.Name != boundary.Name && identity.EncounterName != boundary.Name) {
+				continue
+			}
+			known = true
+			if _, ok := observed[entry]; ok {
+				observed[entry] = true
+				participated = true
+			}
+		}
+		if known && !participated {
+			return true
+		}
+		if !known {
+			unknownMarkers++
+		}
+	}
+	// Localized/unknown marker names cannot be mapped to canonical entries.
+	// Conservatively require an otherwise unclaimed observed boss per marker,
+	// rather than discard a joining marker before its first combat event.
+	for _, claimed := range observed {
+		if !claimed {
+			unknownMarkers--
+		}
+	}
+	return unknownMarkers > 0
+}
+
+// bossTimeoutDue reads existing boss period deadlines, not a separate encounter
+// timer. Only expired activity needs a preflight pass before the incoming event.
+func (h *Hookable) bossTimeoutDue(now time.Time) bool {
+	if h.explicitEncounter == nil || h.currentFight == nil || !h.currentFight.active() {
+		return false
+	}
+	for id := range h.currentFight.ActiveHostiles {
+		if !h.IdentifyUnit(id).Boss {
+			continue
+		}
+		if char, ok := h.Characters.Get(id); ok {
+			if char.ActivityTimeoutDue(now) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// expiredBossEncounterEnd reuses character-specific deadlines. A living boss or
+// an unobserved joining boss still owns the explicit window. Timeout-as-death
+// and reset-grace outcomes retain their existing character semantics.
+func (h *Hookable) expiredBossEncounterEnd() messages.Message {
+	if h.explicitEncounter == nil || h.currentFight == nil || !h.currentFight.active() {
+		return nil
+	}
+	var end messages.Message
+	for id := range h.currentFight.ActiveHostiles {
+		if !h.IdentifyUnit(id).Boss {
+			continue
+		}
+		char, ok := h.Characters.Get(id)
+		if !ok {
+			continue
+		}
+		if char.IsActive() {
+			return nil
+		}
+		p, ok := char.CurrentPeriod()
+		if !ok || p.End == nil {
+			continue
+		}
+		_, candidateTimeout := p.End.Timestamp.(*messages.Timeout)
+		_, selectedTimeout := end.(*messages.Timeout)
+		if end == nil || p.End.Timestamp.Date().After(end.Date()) ||
+			(p.End.Timestamp.Date().Equal(end.Date()) && selectedTimeout && !candidateTimeout) {
+			end = p.End.Timestamp
+		}
+	}
+	if _, timedOut := end.(*messages.Timeout); !timedOut || h.hasPendingBossMarker() {
+		return nil
+	}
+	return end
+}
+
 func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 	slain, ok := m.(*messages.Slain)
 	if !ok || !h.bossDeathEndsExplicitFight || h.currentFight == nil || !h.currentFight.active() || h.explicitEncounter == nil {
@@ -620,14 +756,14 @@ func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 		return false
 	}
 	identity := h.IdentifyUnit(slain.Victim)
-	return identity.Boss && !identity.BossDeathDoesNotEndEncounter
+	return identity.Boss && !identity.BossDeathDoesNotEndEncounter && !h.activeBossExcept(slain.Victim) && !h.hasPendingBossMarker()
 }
 
 // WoW Forever can emit a successful ENCOUNTER_END a few milliseconds before
 // the killing damage and UNIT_DIED records. Briefly hold that boundary so the
 // boss death remains part of the encounter instead of starting a duplicate.
 func (h *Hookable) shouldDeferEncounterEnd(boundary *messages.EncounterBoundary) bool {
-	if h.flushingDeferredEnd || boundary.Active || boundary.Success == nil || !*boundary.Success || !h.bossDeathEndsExplicitFight ||
+	if h.flushingDeferredEnd || boundary.Active || len(h.explicitEncounters) > 1 || boundary.Success == nil || !*boundary.Success || !h.bossDeathEndsExplicitFight ||
 		h.currentFight == nil || !h.currentFight.active() || h.explicitEncounter == nil ||
 		h.explicitEncounter.EncounterID != boundary.EncounterID {
 		return false
@@ -652,9 +788,12 @@ func (h *Hookable) flushDeferredEncounterEndBefore(m messages.Message) error {
 		return nil
 	}
 
-	_, nextIsBoundary := m.(*messages.EncounterBoundary)
+	nextBoundary, nextIsBoundary := m.(*messages.EncounterBoundary)
 	delay := m.Date().Sub(boundary.Date())
-	if !nextIsBoundary && delay >= 0 && delay <= bossDeathEncounterEndGrace {
+	// A joining START inside the death-reordering grace must be adopted before
+	// the deferred END can reset the original boss's still-live activity.
+	joiningBoss := nextIsBoundary && nextBoundary.Active && h.activeBossExcept(0)
+	if (!nextIsBoundary || joiningBoss) && delay >= 0 && delay <= bossDeathEncounterEndGrace {
 		return nil
 	}
 
@@ -692,6 +831,13 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 	if boundary, ok := m.(*messages.EncounterBoundary); ok {
 		if _, ignored := h.ignoredEncounterBoundaries[boundary.EncounterID]; ignored {
 			return nil
+		}
+	}
+	// Resolve existing character deadlines before a START can bump activity or
+	// an END can claim an already expired fight. This uses no separate timer.
+	if _, tick := m.(*messages.Timeout); !tick && h.bossTimeoutDue(m.Date()) {
+		if err := h.process(messages.TimedOut(m.Date())); err != nil {
+			return err
 		}
 	}
 	if err := h.flushDeferredEncounterEndBefore(m); err != nil {
@@ -738,24 +884,43 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		if msg.Active {
 			if h.currentFight != nil && h.currentFight.active() {
 				lead := msg.Date().Sub(h.currentFight.Start.Timestamp.Date())
-				if lead >= 0 && lead <= time.Second {
-					msg.PreserveActivity = true
+				// Delayed markers adopt opening activity. START also keeps existing
+				// boss combat alive, including duplicate and joining markers.
+				msg.PreserveActivity = (lead >= 0 && lead <= 5*time.Second) || h.activeBossExcept(0)
+			}
+			if !msg.PreserveActivity {
+				// Retire superseded markers so a late END cannot close the new fight.
+				for id := range h.explicitEncounters {
+					if id == msg.EncounterID {
+						continue // A reused ID belongs to the new attempt's END.
+					}
+					if h.ignoredEncounterEnds == nil {
+						h.ignoredEncounterEnds = make(map[int32]struct{})
+					}
+					h.ignoredEncounterEnds[id] = struct{}{}
 				}
+				clear(h.explicitEncounters)
+				h.explicitEncounter = nil
 			}
 			boundary := *msg
-			h.explicitEncounter = &boundary
-			if h.currentFight != nil && (!h.currentFight.active() || msg.PreserveActivity) {
-				h.currentFight.AuthoritativeStart = h.explicitEncounter
-				h.currentFight.AuthoritativeName = h.explicitEncounter.Name
-				if msg.PreserveActivity {
-					h.currentFight.Start = &period.Moment{Timestamp: msg, Reason: "encounter start"}
+			if h.explicitEncounters == nil {
+				h.explicitEncounters = make(map[int32]*messages.EncounterBoundary)
+			}
+			h.explicitEncounters[msg.EncounterID] = &boundary
+			if h.explicitEncounter == nil {
+				h.explicitEncounter = &boundary
+				if h.currentFight != nil && (!h.currentFight.active() || msg.PreserveActivity) {
+					h.currentFight.AuthoritativeStart = h.explicitEncounter
+					h.currentFight.AuthoritativeName = h.explicitEncounter.Name
+					// Keep the observed start: the marker may arrive seconds late.
 				}
 			}
 		} else {
-			if h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
+			h.retireExplicitEncounter(msg.EncounterID)
+			msg.PreserveActivity = h.explicitEncounter != nil
+			if !msg.PreserveActivity && h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
 				h.currentFight.AuthoritativeSuccess = msg.Success
 			}
-			h.explicitEncounter = nil
 		}
 	case *messages.Versions:
 		h.SetVersions(msg.Versions, msg.Player)
@@ -781,35 +946,41 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		actChange = true
 	}
 
-	if h.bossDeathEndsCurrentFight(m) {
-		encounterID := int32(0)
-		if h.explicitEncounter != nil {
-			encounterID = h.explicitEncounter.EncounterID
-			endAlreadyObserved := h.deferredEncounterEnd != nil && h.deferredEncounterEnd.EncounterID == encounterID
-			if endAlreadyObserved {
-				h.deferredEncounterEnd = nil
-			} else {
-				if h.ignoredEncounterEnds == nil {
-					h.ignoredEncounterEnds = make(map[int32]struct{})
-				}
-				h.ignoredEncounterEnds[encounterID] = struct{}{}
-			}
-			success := true
-			h.currentFight.AuthoritativeSuccess = &success
-			h.explicitEncounter = nil
+	// Only activity transitions (or explicit ENDs) can finish an encounter.
+	// Reuse the same marker retirement and add cleanup for death and expiry.
+	var bossEnd messages.Message
+	if actChange {
+		bossEnd = h.expiredBossEncounterEnd()
+	}
+	bossDeath := bossEnd == nil && h.bossDeathEndsCurrentFight(m)
+	if bossDeath {
+		bossEnd = m
+		success := true
+		h.currentFight.AuthoritativeSuccess = &success
+	}
+	if bossEnd != nil {
+		encounterID := h.explicitEncounter.EncounterID
+		if h.ignoredEncounterEnds == nil {
+			h.ignoredEncounterEnds = make(map[int32]struct{})
 		}
-
-		// End any surviving adds at the boss death timestamp. The boss itself was
-		// already ended as slain by the original message.
-		endedActivity, endErr := h.Characters.Process(&messages.EncounterBoundary{
-			MessageBase: messages.Base(m.Date(), messages.WithSynthetic()),
-			Active:      false,
+		for id := range h.explicitEncounters {
+			// On death, a deferred successful END will still be consumed normally.
+			if !bossDeath || h.deferredEncounterEnd == nil || h.deferredEncounterEnd.EncounterID != id {
+				h.ignoredEncounterEnds[id] = struct{}{}
+			}
+		}
+		clear(h.explicitEncounters)
+		h.explicitEncounter = nil
+		h.deferredEncounterEnd = nil
+		// A timeout uses its recorded deadline, not the late event that noticed it.
+		changed, err := h.Characters.Process(&messages.EncounterBoundary{
+			MessageBase: messages.Base(bossEnd.Date(), messages.WithSynthetic()),
 			EncounterID: encounterID,
 		})
-		if endErr != nil {
-			return fmt.Errorf("end characters on boss death: %w", endErr)
+		if err != nil {
+			return fmt.Errorf("end characters on boss completion: %w", err)
 		}
-		actChange = actChange || endedActivity
+		actChange = actChange || changed
 	}
 
 	h.lastProcessedAt = m.Date()
@@ -848,6 +1019,17 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 		})
 	}
 
+	// Armory can reject cached COMBATANT_INFO talents. Serialize resolved state
+	// without mutating source messages, which another instance may also consume.
+	if raw, ok := m.(*messages.Combatant); ok {
+		if live, exists := h.units.GetPlayer(raw.Guid); exists {
+			resolved := *raw
+			resolved.Talents = live.Talents
+			resolved.InferredSpecialization = live.InferredSpecialization
+			resolved.TalentEpoch = live.TalentEpoch
+			m = &resolved
+		}
+	}
 	err = timings.Do1(h.timings, timingsProcessOngoingFightProcess, func() error {
 		return h.currentFight.Process(m)
 	})

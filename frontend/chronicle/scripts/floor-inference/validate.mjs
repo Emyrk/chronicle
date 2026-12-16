@@ -6,6 +6,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { MeshBVH } from 'three-mesh-bvh';
 import { estimateEncounterFloor } from '../../src/pages/Instance/EventsPanels/Map/encounterFloor.ts';
 import { indexFloorSupport } from '../../src/pages/Instance/EventsPanels/Map/floorSupport.ts';
@@ -32,23 +33,33 @@ for (const floor of map.floors) {
   if (!expected || expected.path !== floor.mesh.path || expected.sha256 !== sha(bytes)) throw new Error('Geometry revision mismatch; recalibrate explicitly');
   const jsonLength = bytes.readUInt32LE(12);
   const gltf = JSON.parse(bytes.subarray(20, 20 + jsonLength).toString());
-  if (gltf.extensionsRequired?.some(x => x !== 'EXT_texture_webp')) throw new Error('Unsupported required GLB extension');
+  if (gltf.extensionsRequired?.some(x => !['EXT_texture_webp', 'EXT_meshopt_compression', 'KHR_mesh_quantization'].includes(x))) throw new Error('Unsupported required GLB extension');
   const binOffset = 20 + jsonLength;
   const bin = bytes.subarray(binOffset + 8, binOffset + 8 + bytes.readUInt32LE(binOffset));
   // Parse geometry without fetching textures or requiring a browser Image API.
   delete gltf.images; delete gltf.textures; delete gltf.materials;
-  delete gltf.extensionsRequired; delete gltf.extensionsUsed;
   for (const mesh of gltf.meshes) for (const primitive of mesh.primitives) delete primitive.material;
   gltf.buffers = [{ byteLength: bin.length, uri: `data:application/octet-stream;base64,${bin.toString('base64')}` }];
   globalThis.ProgressEvent ??= class ProgressEvent {};
-  const parsed = await new GLTFLoader().parseAsync(JSON.stringify(gltf), '');
+  const parsed = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(JSON.stringify(gltf), '');
   // Same centering removal as MapScene3D.parsedDungeonMesh.
   for (const node of parsed.scene.children) node.position.set(0, 0, 0);
   parsed.scene.updateMatrixWorld(true);
   const geometries = [];
   parsed.scene.traverse(node => {
     if (!node.isMesh) return;
-    const geometry = node.geometry.clone().applyMatrix4(node.matrixWorld);
+    const geometry = node.geometry.clone();
+    const position = geometry.getAttribute('position');
+    // Normalized quantized POSITION cannot hold baked world coordinates.
+    const floats = new Float32Array(position.count * 3);
+    for (let i = 0; i < position.count; i++) {
+      floats[i * 3] = position.getX(i);
+      floats[i * 3 + 1] = position.getY(i);
+      floats[i * 3 + 2] = position.getZ(i);
+    }
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(floats, 3));
+    geometry.boundingBox = null; geometry.boundingSphere = null;
+    geometry.applyMatrix4(node.matrixWorld);
     geometries.push({ geometry, bvh: new MeshBVH(geometry) });
   });
   support.push({ floor: floor.floor, path: floor.mesh.path, sha256: sha(bytes), geometries });

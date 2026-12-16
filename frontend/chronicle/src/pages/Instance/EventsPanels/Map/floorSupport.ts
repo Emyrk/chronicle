@@ -43,7 +43,10 @@ export function usableFloorSupport(
 }
 
 function decode(text: string, float: boolean): number[] {
-  if (typeof text !== "string" || text.length > MAX_BYTES * 4 / 3 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(text)) throw new Error("Invalid support buffer");
+  // A repeated four-character regex group exhausts the engine's stack on large
+  // outdoor meshes. Validate the alphabet and padding without a repeated group.
+  if (typeof text !== "string" || text.length > MAX_BYTES * 4 / 3 || text.length % 4 !== 0
+    || !/^[A-Za-z0-9+/]*={0,2}$/.test(text)) throw new Error("Invalid support buffer");
   const bytes = Uint8Array.from(atob(text), char => char.charCodeAt(0));
   if (bytes.length % 12) throw new Error("Invalid support triples");
   const view = new DataView(bytes.buffer);

@@ -2,11 +2,13 @@
  * EventsPanel - Container component for event aggregation panels
  */
 
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import ReactDOM from "react-dom";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
-import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2 } from "lucide-react";
+import { HelpCircle, Construction, Filter, EllipsisVertical, Copy, ClipboardPaste, ExternalLink, Undo2, TrendingUp, X } from "lucide-react";
+import { EntityActionScope, type EntityActionProvider } from "@/components/EntityMenu/EntityMenu";
+import { LineChartLinkContext, buildRowSeries, rowSeriesId, unitWithPets } from "./lineChartLink";
 import { toast } from "sonner";
 import {
   DropdownMenu,
@@ -44,6 +46,9 @@ import { isLuaPanelRef, type LuaPanelRef } from "./LuaPanel/luaPanelRegistry";
 // Import panel definitions
 import { createDamageDonePanel } from "./DamageDone/DamageDone";
 import { assemblyDamageDoneProcessor } from "./DamageDone/assemblyDamageDone.processor";
+import { eventLogProcessor } from "./EventLog/eventLog.processor";
+import type { TimelineSeriesConfig } from "./Timeline/timelineTypes";
+
 import { createVulnerabilityEffectPanel } from "./VulnerabilityEffect/VulnerabilityEffect";
 import { createDamageTakenPanel } from "./DamageTaken/DamageTaken";
 import { createHealingDonePanel } from "./HealingDone/HealingDone";
@@ -87,6 +92,7 @@ import { createMapPanel } from "./Map/Map";
 import { createFriendlyClassBuffsPanel } from "./FriendlyClassBuffs/FriendlyClassBuffs";
 import { createRaidFramesPanel } from "./RaidFrames/RaidFrames";
 import { createActivityLogPanel } from "./ActivityLog/ActivityLog";
+import { createEventLogPanel } from "./EventLog/EventLog";
 
 import { createDispelsDonePanel, createDispelsReceivedPanel } from "./Dispel/Dispel";
 import { createInterruptsPanel } from "./Interrupt/Interrupt";
@@ -98,6 +104,11 @@ import { createGuildsPanel } from "./Guilds/Guilds";
 import { createCompanionStatsPanel } from "./CompanionStats/CompanionStats";
 import { createPlayerTimelinePanel } from "./PlayerTimeline/PlayerTimeline";
 import { createPullsAndCleanupPanel } from "./PullsAndCleanup/PullsAndCleanup";
+import { describeEntityFilterSides, resolveEntityScope, selectionBadge } from "./entityScope";
+import { EntityScopeDetails } from "./EntityScopeDetails";
+import { EntityScopeContext } from "./entityScopeContext";
+
+const EMPTY_LINES: readonly TimelineSeriesConfig[] = [];
 // TODO: Avoidance panel requires spell school data which isn't available yet
 // import { createAvoidancePanel } from "./Avoidance/Avoidance";
 
@@ -152,6 +163,7 @@ const BUILTIN_PANELS = {
   mini_map: createMapPanel({ mini: true }),
   raid_frames: createRaidFramesPanel(),
   activity_log: createActivityLogPanel(),
+  event_log: createEventLogPanel(),
   status: createStatusPanel(),
   healer_casts: createHealerCastsPanel(),
   spell_count: createSpellCountPanel(),
@@ -877,17 +889,25 @@ function BuiltinEventsPanel({
   // Only show explainer button on desktop, if hints are enabled, and if panel has an explainer
   const showExplainerButton = showHints && !isMobile && hasExplainer(panelType) && onExplainerClick;
 
+  const lineChartLink = useContext(LineChartLinkContext);
+  // The Event Log lists the events behind the layout's visible line chart lines.
+  const eventLogLines = useMemo(
+    () => (panel.id === eventLogProcessor.id ? lineChartLink?.visibleLines ?? EMPTY_LINES : null),
+    [panel.id, lineChartLink],
+  );
+  const eventLogLinesKey = eventLogLines ? JSON.stringify(eventLogLines.map(({ id, stream, filters }) => [id, stream, filters])) : "";
   const aggregationPanelContext = useMemo(() => {
+    if (eventLogLines) return { ...(panelContext ?? {}), lineSeries: eventLogLines };
     if (panel.id !== assemblyDamageDoneProcessor.id) return panelContext;
     return {
       ...(panelContext ?? {}),
       assemblyEncounterIds,
       assemblyStaticMode: !isSyncActive,
     };
-  }, [assemblyEncounterIds, isSyncActive, panel.id, panelContext]);
+  }, [assemblyEncounterIds, isSyncActive, panel.id, panelContext, eventLogLines]);
   const aggregationPanelContextKey = panel.id === assemblyDamageDoneProcessor.id
     ? `${panelContextVersion}:${isSyncActive ? "replay" : "static"}`
-    : panelContextVersion;
+    : eventLogLines ? `${panelContextVersion}:${eventLogLinesKey}` : panelContextVersion;
 
   // Only run aggregation if panel doesn't manage its own
   const {
@@ -912,6 +932,37 @@ function BuiltinEventsPanel({
   // For self-managed panels, we can't track timing this way (they manage their own)
   const isDone = panel.selfManagesAggregation || processingTimeMs !== null;
   usePanelTiming(`panel-${panelIndex}`, isDone);
+
+  const appliedFilters = useMemo(() => [...fixedFilters, ...userFilters], [fixedFilters, userFilters]);
+  const entityScope = useMemo(() => resolveEntityScope(context), [context]);
+  const panelSelectionBadge = selectionBadge(appliedFilters, entityScope);
+
+  // Alt+click a row → add that unit as a line on the layout's line chart.
+  const lineChartRow = panel.lineChartRow;
+  const units = context.instance.units;
+  const lineChartActions = useMemo<EntityActionProvider | null>(() => {
+    if (!lineChartLink || !lineChartRow) return null;
+    return (entity) => {
+      if (entity.kind !== "character") return [];
+      const id = rowSeriesId(panelType, entity.guid);
+      const onChart = lineChartLink.seriesIds.has(id);
+      return [{
+        id: "line-chart",
+        label: onChart ? "Remove from line chart" : "Add to line chart",
+        icon: onChart ? X : TrendingUp,
+        tone: onChart ? "danger" as const : undefined,
+        onSelect: () => lineChartLink.toggle(buildRowSeries({
+          id,
+          name: `${entity.name} ${panel.label}`,
+          spec: lineChartRow,
+          panelFilters: appliedFilters,
+          guids: unitWithPets(entity.guid, units),
+          className: entity.className,
+          usedColors: lineChartLink.usedColors,
+        })),
+      }];
+    };
+  }, [lineChartLink, lineChartRow, units, panelType, panel.label, appliedFilters]);
 
   const effectiveDurationMs = useMemo(() => {
     const filteredDurationMs = getTimeRangeDurationMs(
@@ -1018,22 +1069,38 @@ function BuiltinEventsPanel({
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                {!panel.disableCardFlip && <HintTooltip>
+                {!panel.disableCardFlip && <HintTooltip delayDuration={panelSelectionBadge ? 120 : undefined}>
                   <TooltipTrigger asChild>
                     <span
-                      className={hasCustomFilters ? "text-emerald-500 cursor-pointer" : "text-muted-foreground cursor-pointer"}
+                      className={cn(
+                        "relative cursor-pointer",
+                        hasCustomFilters ? "text-emerald-500" : panelSelectionBadge ? "text-sky-400" : "text-muted-foreground",
+                      )}
                       onClick={(e) => {
                         setFilterContextMenu({ x: e.clientX, y: e.clientY });
                       }}
                       data-lesson-target="filters"
+                      data-selection-scope={panelSelectionBadge ?? undefined}
                     >
                       <Filter className="h-3.5 w-3.5" />
+                      {hasCustomFilters && panelSelectionBadge && (
+                        <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-sky-400 ring-1 ring-card" />
+                      )}
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent side="top" hideArrow className="p-3 bg-card text-card-foreground border border-border">
+                  <TooltipContent side="top" hideArrow className="max-w-80 p-3 bg-card text-card-foreground border border-border">
+                    {panelSelectionBadge && (
+                      <EntityScopeDetails
+                        label={`${customTitle || panel.label} · ${panelSelectionBadge}`}
+                        sides={describeEntityFilterSides(appliedFilters, entityScope)}
+                        follows
+                      />
+                    )}
                     {hasCustomFilters ? (
-                      <FilterSummaryCard filters={customFilters ?? []} />
-                    ) : (
+                      <div className={panelSelectionBadge ? "mt-2 border-t border-border pt-2" : undefined}>
+                        <FilterSummaryCard filters={customFilters ?? []} />
+                      </div>
+                    ) : !panelSelectionBadge && (
                       <span className="text-xs text-muted-foreground">No custom filters</span>
                     )}
                   </TooltipContent>
@@ -1098,7 +1165,7 @@ function BuiltinEventsPanel({
             </div>}
 
             <div className={cn(panel.heightMode !== "content" && "flex-1 min-h-0")}>
-              {panel.render({
+              {wrapLineChartActions(lineChartActions, panel.render({
                 result,
                 totalEvents,
                 processingTimeMs,
@@ -1120,7 +1187,7 @@ function BuiltinEventsPanel({
                 hasCustomFilters,
                 flipCard,
                 headerSlot,
-              })}
+              }))}
             </div>
           </>
         )}
@@ -1169,6 +1236,7 @@ function BuiltinEventsPanel({
 
   return (
     <PortalContainerProvider container={panelPortalContainer}>
+      <EntityScopeContext.Provider value={entityScope}>
       <BreakoutHoverProvider>
         {panelPopup ? (
         <>
@@ -1199,6 +1267,7 @@ function BuiltinEventsPanel({
         </>
         ) : renderedPanel}
       </BreakoutHoverProvider>
+      </EntityScopeContext.Provider>
     </PortalContainerProvider>
   );
 }
@@ -1218,4 +1287,8 @@ export function EventsPanel(props: EventsPanelProps) {
     );
   }
   return <BuiltinEventsPanel {...props} />;
+}
+
+function wrapLineChartActions(actions: EntityActionProvider | null, content: React.ReactNode): React.ReactNode {
+  return actions ? <EntityActionScope actions={actions}>{content}</EntityActionScope> : content;
 }

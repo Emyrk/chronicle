@@ -58,6 +58,7 @@ export function createHealingDonePanel(
     supportsPerSecond: true,
     supportsFiltering: true,
     fixedFilters,
+    lineChartRow: { side: "source", stream: "effective_heal" },
     defaultFilters,
     groupingOptions: [
       { value: "merged", label: "By Unit (Merged)" },

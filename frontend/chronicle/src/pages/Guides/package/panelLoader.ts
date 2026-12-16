@@ -51,6 +51,14 @@ function rasterAsset(path: string, bytes: Uint8Array): boolean {
 }
 
 export async function loadPanelPackage(bytes: Uint8Array): Promise<PanelPackage> {
+  return loadLuaPackage(bytes, "panel")
+}
+
+export async function loadReportPackage(bytes: Uint8Array): Promise<PanelPackage> {
+  return loadLuaPackage(bytes, "report")
+}
+
+async function loadLuaPackage(bytes: Uint8Array, kind: "panel" | "report"): Promise<PanelPackage> {
   const archive = bytes.slice()
   const index = inspectArchive(archive)
   const expanded = await new Promise<Unzipped>((resolve, reject) => unzip(archive, (error, result) => error ? reject(error) : resolve(result)))
@@ -60,8 +68,12 @@ export async function loadPanelPackage(bytes: Uint8Array): Promise<PanelPackage>
   const manifest: unknown = JSON.parse(decoder.decode(manifestBytes))
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) throw new Error("invalid project.json")
   const data = manifest as Record<string, unknown>
-  if (data.manifest_version !== 1 || data.kind !== "panel" || typeof data.name !== "string" || !data.name.trim() ||
+  if (data.manifest_version !== 1 || data.kind !== kind || typeof data.name !== "string" || !data.name.trim() ||
       typeof data.entrypoint !== "string") throw new Error("invalid panel manifest")
+  if (kind === "report" && (data.entrypoint !== "main.lua" || data.replay !== undefined || data.replay_debounce_ms !== undefined ||
+    (data.filter_mode !== undefined && data.filter_mode !== "none"))) {
+    throw new Error("report modules require main.lua and do not support replay or active panel filters")
+  }
   const entrypoint = normalizePackagePath(data.entrypoint)
   if (!entrypoint.endsWith(".lua") || isReservedLuaPath(entrypoint.toLowerCase())) throw new Error("invalid panel entrypoint")
   const capabilities = names(data.capabilities, "capabilities")

@@ -30,6 +30,18 @@ The client path is the directory containing `.build.info` and `Data/`, not the `
 
 By default, extraction discovers exactly one `<client>/*/Cache/ADB/<locale>/DBCache.bin`. Use `--dbcache PATH` to select one explicitly. Extraction fails if no unambiguous cache exists, if its V9 header build differs from `--build`, or if its records have an empty or mixed numeric region. Use `--no-hotfix` only for an intentional base-data snapshot; the manifest then records `hotfix.applied=false` rather than implying that a cache was applied.
 
+When extracting with `--client`, omitting `--build` or passing `--build latest`
+resolves the latest build for the selected source, product, region, and locale.
+The importer pins that exact version for extraction and conversion. The Forever
+upload targets use `latest`, so they do not need manual build-number updates.
+An explicit `--build VERSION` still pins a historical build; `--snapshot` without
+`--build` continues to accept the snapshot's manifest version.
+
+For remote imports, keep the installed client and its local `DBCache.bin` current.
+If Blizzard's latest base build differs from the cache header, the import still
+fails safely. Update and launch the client to refresh its hotfix cache, then retry.
+The importer does not silently discard hotfixes or mix builds.
+
 ### Use Blizzard's remote base data with the local hotfix cache
 
 If the installed CASC indexes resolve a required table to an unreadable local
@@ -41,8 +53,8 @@ base build from Blizzard, then still discovers and applies the client's local
 go run ./scripts/dbcdata import-wowdata \
   --client "/path/to/World of Warcraft" \
   --source remote \
-  --product wow_classic_beta \
-  --build 1.60.1.70205 \
+  --product wowf \
+  --build latest \
   --dry-run
 ```
 

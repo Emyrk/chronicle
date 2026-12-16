@@ -31,6 +31,7 @@ type Character interface {
 	Periods() []period.Period
 	RecentlySlain(m messages.Message) bool
 	IsActive() bool
+	ActivityTimeoutDue(time.Time) bool
 	LastEndState() period.EndState
 	CurrentPeriod() (period.Period, bool)
 	SetPeriodHook(hook period.Hook)
@@ -102,6 +103,19 @@ func (c *Base[_]) CurrentPeriod() (period.Period, bool) {
 
 func (c *Base[M]) CurrentPeriodIsPeriod() (period.IsPeriod, bool) {
 	return c.Activity.Current()
+}
+
+// ActivityTimeoutDue inspects the existing period deadline without consuming it.
+// It is part of Character so interface-embedding wrappers preserve the check.
+func (c *Base[M]) ActivityTimeoutDue(now time.Time) bool {
+	cur, ok := c.Activity.Current()
+	if !ok {
+		return false
+	}
+	if checker, ok := any(cur).(interface{ TimeoutDue(time.Time) bool }); ok {
+		return checker.TimeoutDue(now)
+	}
+	return false
 }
 
 func (c *Base[_]) IsActive() bool {

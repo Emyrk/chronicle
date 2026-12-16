@@ -25,6 +25,8 @@ export interface EntityRaidContext {
 export interface EntityMenuContextValue {
   register: (id: string, provider: EntityActionProvider) => () => void;
   setRaid: (raid: EntityRaidContext | null) => void;
+  /** Open the entity menu for the entity around `target` (e.g. a row's menu button), as Alt+click does. */
+  openMenu: (target: Element, x: number, y: number) => void;
 }
 
 export const EntityMenuContext = createContext<EntityMenuContextValue | null>(null);

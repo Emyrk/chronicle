@@ -460,7 +460,7 @@ LEFT JOIN guilds g ON g.id = gp.guild_id
 JOIN wow_server_realms ON gp.realm_id = wow_server_realms.id
 WHERE
   gp.realm_id = $1
-  AND (gp.id = $2::wow_guid OR lower(gp.name) = lower($3))
+  AND (gp.id = $2::wow_guid OR lower(gp.name) = lower(NULLIF($3::text, '')))
 `
 
 type GetGamePlayerByGUIDParams struct {
@@ -15395,7 +15395,7 @@ func (q *sqlQuerier) LeaderboardCareerVariantActiveInRealm(ctx context.Context, 
 const listLeaderboardCareerVariants = `-- name: ListLeaderboardCareerVariants :many
 SELECT instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight FROM leaderboard_career_variants
 WHERE required_flavors <@ $1::text[]
-ORDER BY instance_name, difficulty_name, max_players
+ORDER BY instance_name, difficulty_name, max_players, required_flavors
 `
 
 func (q *sqlQuerier) ListLeaderboardCareerVariants(ctx context.Context, flavors []string) ([]LeaderboardCareerVariant, error) {
@@ -15430,8 +15430,8 @@ const upsertLeaderboardCareerVariant = `-- name: UpsertLeaderboardCareerVariant 
 INSERT INTO leaderboard_career_variants
 (instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
-ON CONFLICT (instance_name, difficulty_name, max_players) DO UPDATE SET
-required_flavors = EXCLUDED.required_flavors, include_average = EXCLUDED.include_average,
+ON CONFLICT (instance_name, difficulty_name, max_players, required_flavors) DO UPDATE SET
+include_average = EXCLUDED.include_average,
 include_renown = EXCLUDED.include_renown, weight = EXCLUDED.weight
 `
 
@@ -19132,7 +19132,7 @@ WITH source AS MATERIALIZED (
  FROM source s JOIN encounter_dps_rankings_resolved d ON d.instance_id=s.source_instance_id
   AND d.realm_id=s.realm_id AND d.instance_name=s.instance_name
  JOIN log_instance_encounters e ON e.id=d.encounter_id AND e.instance_id=s.source_instance_id
-  AND e.name=d.encounter_name AND e.boss AND e.kill_type='clean'
+  AND e.name=d.encounter_name AND e.boss AND e.kill_type IN ('clean', 'partial')
   AND d.difficulty_name=COALESCE(e.difficulty, s.difficulty_name)
   AND d.max_players=s.max_players
  WHERE btrim(d.player_guid)<>'' AND btrim(d.player_class)<>''
@@ -19171,7 +19171,7 @@ WITH source AS MATERIALIZED (
         s.max_players::smallint AS encounter_max_players
  FROM guild_times s JOIN time_parse_boss_scores b ON b.time_parse_score_id=s.time_score_id
  JOIN log_instance_encounters e ON e.id=b.encounter_id AND e.instance_id=s.source_instance_id
-  AND e.name=b.encounter_name AND e.boss AND e.kill_type='clean'
+  AND e.name=b.encounter_name AND e.boss AND e.kill_type IN ('clean', 'partial')
  WHERE b.duration_ms>0
 ), projected AS (
 (SELECT DISTINCT ON (s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.player_guid,s.player_class,s.player_spec,s.player_sub_spec,s.metric) 1::integer AS kind, s.tenant_id AS tenant_id, s.run_id AS run_id, s.source_instance_id AS source_instance_id, s.realm_id AS realm_id, s.instance_name AS instance_name, s.encounter_difficulty_name AS difficulty_name, s.encounter_max_players AS max_players, s.encounter_name AS encounter_name, ''::text AS encounter_variant, s.player_guid AS player_guid, s.player_class AS player_class, s.player_spec AS player_spec, s.player_sub_spec AS player_sub_spec, s.metric AS metric, s.metric_value AS metric_value, '00000000-0000-0000-0000-000000000000'::uuid AS guild_id, s.encounter_id AS source_encounter_id, s.ranking_id AS source_ranking_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_time_parse_score_id, 0::bigint AS duration_ms
@@ -19195,7 +19195,7 @@ UNION ALL
  ORDER BY s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.player_guid,s.player_class,s.player_spec,s.player_sub_spec,s.encounter_id)
 UNION ALL
 (SELECT DISTINCT ON (COALESCE(e.difficulty,s.difficulty_name),s.max_players,e.name) 5::integer AS kind, s.tenant_id AS tenant_id, s.run_id AS run_id, s.source_instance_id AS source_instance_id, s.realm_id AS realm_id, s.instance_name AS instance_name, COALESCE(e.difficulty, s.difficulty_name) AS difficulty_name, s.max_players::smallint AS max_players, e.name AS encounter_name, ''::text AS encounter_variant, ''::text AS player_guid, ''::text AS player_class, ''::text AS player_spec, ''::text AS player_sub_spec, ''::text AS metric, 0::double precision AS metric_value, s.guild_id AS guild_id, e.id AS source_encounter_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_ranking_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_time_parse_score_id, 0::bigint AS duration_ms
- FROM guild_source s JOIN log_instance_encounters e ON e.instance_id=s.source_instance_id AND e.boss AND e.kill_type='clean'
+ FROM guild_source s JOIN log_instance_encounters e ON e.instance_id=s.source_instance_id AND e.boss AND e.kill_type IN ('clean', 'partial')
  ORDER BY COALESCE(e.difficulty,s.difficulty_name),s.max_players,e.name,e.id)
 
 UNION ALL
@@ -19240,6 +19240,8 @@ type ProjectLeaderboardRunRow struct {
 
 // One statement snapshot: no source, canonical, or dirty-row locks. Missing
 // stages yield only available evidence. No normalized parse score is selected.
+// Clean and partial encounters both confirm a boss kill. Use the existing ranked
+// player metrics and boss duration, not the full encounter's trash activity.
 func (q *sqlQuerier) ProjectLeaderboardRun(ctx context.Context, arg ProjectLeaderboardRunParams) ([]ProjectLeaderboardRunRow, error) {
 	rows, err := q.db.Query(ctx, projectLeaderboardRun, arg.TenantID, arg.RunID)
 	if err != nil {
@@ -20914,6 +20916,98 @@ func (q *sqlQuerier) ReserveLogFilePart(ctx context.Context, arg ReserveLogFileP
 	return i, err
 }
 
+const getCharacterLootHistory = `-- name: GetCharacterLootHistory :many
+WITH ranked AS (
+  SELECT
+    il.instance_id, il.received_ts, il.item_id, il.item_name, il.loot_suffix, il.quantity,
+    li.name AS instance_name,
+    li.hashed_slug AS instance_slug,
+    COALESCE(li.duplicate_group_id, il.instance_id) AS run_key,
+    ROW_NUMBER() OVER (
+      PARTITION BY il.instance_id, il.item_id
+      ORDER BY il.received_ts, il.source_ts, il.loot_suffix, il.quantity
+    ) AS drop_idx
+  FROM instance_loot il
+  JOIN log_instances li ON li.id = il.instance_id
+  JOIN wow_log_groups log_group ON log_group.id = li.log_group_id AND NOT log_group.unlisted
+  WHERE il.realm_id = $2
+    AND il.received_guid = $3
+),
+deduped AS (
+  SELECT DISTINCT ON (run_key, item_id, drop_idx)
+    instance_id, received_ts, item_id, item_name, loot_suffix, quantity,
+    instance_name, instance_slug
+  FROM ranked
+  ORDER BY run_key, item_id, drop_idx, received_ts, instance_id
+),
+items AS (
+  SELECT DISTINCT ON (item_id)
+    instance_id, received_ts, item_id, item_name, instance_name, instance_slug,
+    (SUM(quantity) OVER (PARTITION BY item_id))::INT AS quantity
+  FROM deduped
+  ORDER BY item_id, received_ts, instance_id
+)
+SELECT
+  d.instance_id, d.received_ts, d.item_id, d.item_name, d.instance_name, d.instance_slug, d.quantity,
+  COALESCE(wit.quality, 0)::INT as quality,
+  COALESCE(NULLIF(wit.icon, ''), NULLIF(wdi.icon, ''), dbi.inventory_icon ->> 0, '')::TEXT as icon
+FROM items d
+  LEFT JOIN world_item_template wit ON wit.dataset_id = $1 AND wit.entry = d.item_id
+  LEFT JOIN world_display_info wdi ON wdi.dataset_id = $1 AND wdi.id = wit.display_id
+  LEFT JOIN dbc_item_display_info dbi ON dbi.dataset_id = $1 AND dbi.id = wit.display_id
+ORDER BY d.received_ts DESC, d.item_id
+`
+
+type GetCharacterLootHistoryParams struct {
+	DatasetID    uuid.UUID `db:"dataset_id" json:"dataset_id"`
+	RealmID      uuid.UUID `db:"realm_id" json:"realm_id"`
+	ReceivedGuid int64     `db:"received_guid" json:"received_guid"`
+}
+
+type GetCharacterLootHistoryRow struct {
+	InstanceID   uuid.UUID          `db:"instance_id" json:"instance_id"`
+	ReceivedTs   pgtype.Timestamptz `db:"received_ts" json:"received_ts"`
+	ItemID       int32              `db:"item_id" json:"item_id"`
+	ItemName     string             `db:"item_name" json:"item_name"`
+	InstanceName string             `db:"instance_name" json:"instance_name"`
+	InstanceSlug pgtype.Text        `db:"instance_slug" json:"instance_slug"`
+	Quantity     int32              `db:"quantity" json:"quantity"`
+	Quality      int32              `db:"quality" json:"quality"`
+	Icon         string             `db:"icon" json:"icon"`
+}
+
+// Lifetime public loot, grouped by item after the same run/nth-drop deduplication
+// as recent loot. Keep the earliest acquisition and its instance together.
+func (q *sqlQuerier) GetCharacterLootHistory(ctx context.Context, arg GetCharacterLootHistoryParams) ([]GetCharacterLootHistoryRow, error) {
+	rows, err := q.db.Query(ctx, getCharacterLootHistory, arg.DatasetID, arg.RealmID, arg.ReceivedGuid)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetCharacterLootHistoryRow
+	for rows.Next() {
+		var i GetCharacterLootHistoryRow
+		if err := rows.Scan(
+			&i.InstanceID,
+			&i.ReceivedTs,
+			&i.ItemID,
+			&i.ItemName,
+			&i.InstanceName,
+			&i.InstanceSlug,
+			&i.Quantity,
+			&i.Quality,
+			&i.Icon,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getCharacterLoot = `-- name: GetCharacterLoot :many
 WITH ranked AS (
   SELECT
@@ -21221,7 +21315,7 @@ func (q *sqlQuerier) CreateLuaProject(ctx context.Context, arg CreateLuaProjectP
 const createLuaProjectRelease = `-- name: CreateLuaProjectRelease :one
 WITH project AS (
   UPDATE lua_projects SET revision = revision + 1, updated_at = now()
-  WHERE id = $3 AND kind = 'panel' AND revision = $4 AND draft_hash IS NOT NULL
+  WHERE id = $3 AND kind IN ('panel', 'report') AND revision = $4 AND draft_hash IS NOT NULL
   RETURNING id, draft_hash, draft_icon
 )
 INSERT INTO lua_project_releases (project_id, tag, hash, icon, published_by)
@@ -24861,6 +24955,205 @@ func (q *sqlQuerier) ListRecentInstancesByPlayer(ctx context.Context, arg ListRe
 	return items, nil
 }
 
+const listTopRaidRuns = `-- name: ListTopRaidRuns :many
+WITH scored AS (
+    SELECT
+        score.run_id,
+        score.instance_id,
+        AVG(boss.server_precise_score)::float8 AS kill_time_parse
+    FROM log_instances_resolved li
+    JOIN time_parse_scores score ON score.instance_id = li.id
+      AND score.tenant_id = $2
+      AND score.lookback_days = $3
+      AND score.policy_version = $4
+      AND score.query_version = $5
+    JOIN time_parse_boss_scores boss ON boss.time_parse_score_id = score.id
+      AND boss.server_status IN ('ok', 'low_confidence')
+    LEFT JOIN server_upload_meta sm ON sm.log_group_id = li.log_group_id
+    WHERE li.start_time >= $6::timestamptz
+      AND li.category = 'raid'
+      AND li.invalidated_at IS NULL
+      AND EXISTS (
+          SELECT 1
+          FROM instance_speedruns speedrun
+          WHERE speedrun.instance_id = li.id
+            AND speedrun.ranked_duration_ms > 0
+      )
+      AND (
+          COALESCE(cardinality($7::text[]), 0) = 0
+          OR COALESCE(NULLIF(btrim(li.name), ''), NULLIF(btrim(sm.instance_name), ''), li.name) = ANY($7::text[])
+      )
+    GROUP BY score.run_id, score.instance_id
+),
+best AS (
+    SELECT DISTINCT ON (run_id) run_id, instance_id, kill_time_parse
+    FROM scored
+    ORDER BY run_id, kill_time_parse DESC, instance_id
+)
+SELECT
+    li.id,
+    li.hashed_slug AS slug,
+    COALESCE(NULLIF(btrim(li.name), ''), NULLIF(btrim(sm.instance_name), ''), li.name) AS name,
+    li.realm_id,
+    wsr.name AS realm_name,
+    wlg.owner AS uploader_id,
+    u.username AS uploader_name,
+    wlg.created_at AS uploaded_at,
+    li.start_time::timestamptz AS first_encounter_time,
+    (SELECT COUNT(*) FROM log_instance_players lip WHERE lip.instance_id = li.id)::bigint AS player_count,
+    COALESCE(encounters.boss_count, 0)::bigint AS boss_count,
+    COALESCE(encounters.boss_kills, 0)::bigint AS boss_kills,
+    COALESCE(encounters.duration_ms, 0)::float8 AS duration_ms,
+    iom.total_combat_duration_ms AS combat_duration_ms,
+    g.id AS guild_id,
+    g.name AS guild_name,
+    EXISTS (
+        SELECT 1
+        FROM log_instance_youtube_timestamped yt
+        WHERE yt.log_instance_id = li.id OR yt.instance_slug = li.hashed_slug
+    ) AS has_youtube_video,
+    li.duplicate_group_id,
+    li.recorder_name,
+    li.difficulty_name,
+    li.max_players,
+    li.dynamic_difficulty,
+    li.mixed_difficulty,
+    ('unit-position' = ANY(li.capabilities))::boolean AS has_positions,
+    best.kill_time_parse,
+    COALESCE((
+        SELECT jsonb_object_agg(classes.class, classes.players)
+        FROM (
+            SELECT lip.class::text AS class, COUNT(*) AS players
+            FROM log_instance_players lip
+            WHERE lip.instance_id = li.id
+            GROUP BY lip.class
+        ) classes
+    ), '{}'::jsonb)::jsonb AS class_counts
+FROM best
+JOIN log_instances_resolved li ON li.id = best.instance_id
+JOIN parsed_log_group plg ON plg.id = li.log_group_id
+JOIN wow_log_groups wlg ON wlg.id = plg.id
+  AND plg.parse_generation = wlg.parse_generation
+  AND plg.finalized_at IS NOT NULL
+  AND NOT wlg.unlisted
+LEFT JOIN instance_overview_metrics iom ON iom.instance_id = li.id
+LEFT JOIN server_upload_meta sm ON sm.log_group_id = li.log_group_id
+JOIN users u ON u.id = wlg.owner
+JOIN wow_server_realms wsr ON wsr.id = li.realm_id
+LEFT JOIN guilds g ON g.id = li.guild_id
+LEFT JOIN LATERAL (
+    SELECT
+        COUNT(*) FILTER (WHERE lie.boss = true)::bigint AS boss_count,
+        COUNT(*) FILTER (
+            WHERE lie.boss = true
+              AND lie.kill_type IN ('clean', 'partial')
+        )::bigint AS boss_kills,
+        EXTRACT(EPOCH FROM (MAX(lie.end_time) - MIN(lie.start_time))) * 1000 AS duration_ms
+    FROM log_instance_encounters lie
+    WHERE lie.instance_id = li.id
+) encounters ON true
+ORDER BY best.kill_time_parse DESC, li.id
+LIMIT $1
+`
+
+type ListTopRaidRunsParams struct {
+	LimitCount    int32              `db:"limit_count" json:"limit_count"`
+	TenantID      uuid.UUID          `db:"tenant_id" json:"tenant_id"`
+	LookbackDays  int16              `db:"lookback_days" json:"lookback_days"`
+	PolicyVersion int16              `db:"policy_version" json:"policy_version"`
+	QueryVersion  int16              `db:"query_version" json:"query_version"`
+	StartTime     pgtype.Timestamptz `db:"start_time" json:"start_time"`
+	InstanceNames []string           `db:"instance_names" json:"instance_names"`
+}
+
+type ListTopRaidRunsRow struct {
+	ID                 uuid.UUID          `db:"id" json:"id"`
+	Slug               pgtype.Text        `db:"slug" json:"slug"`
+	Name               string             `db:"name" json:"name"`
+	RealmID            uuid.UUID          `db:"realm_id" json:"realm_id"`
+	RealmName          string             `db:"realm_name" json:"realm_name"`
+	UploaderID         uuid.UUID          `db:"uploader_id" json:"uploader_id"`
+	UploaderName       string             `db:"uploader_name" json:"uploader_name"`
+	UploadedAt         pgtype.Timestamptz `db:"uploaded_at" json:"uploaded_at"`
+	FirstEncounterTime pgtype.Timestamptz `db:"first_encounter_time" json:"first_encounter_time"`
+	PlayerCount        int64              `db:"player_count" json:"player_count"`
+	BossCount          int64              `db:"boss_count" json:"boss_count"`
+	BossKills          int64              `db:"boss_kills" json:"boss_kills"`
+	DurationMs         float64            `db:"duration_ms" json:"duration_ms"`
+	CombatDurationMs   pgtype.Int8        `db:"combat_duration_ms" json:"combat_duration_ms"`
+	GuildID            uuid.NullUUID      `db:"guild_id" json:"guild_id"`
+	GuildName          pgtype.Text        `db:"guild_name" json:"guild_name"`
+	HasYoutubeVideo    bool               `db:"has_youtube_video" json:"has_youtube_video"`
+	DuplicateGroupID   uuid.NullUUID      `db:"duplicate_group_id" json:"duplicate_group_id"`
+	RecorderName       string             `db:"recorder_name" json:"recorder_name"`
+	DifficultyName     string             `db:"difficulty_name" json:"difficulty_name"`
+	MaxPlayers         int32              `db:"max_players" json:"max_players"`
+	DynamicDifficulty  int32              `db:"dynamic_difficulty" json:"dynamic_difficulty"`
+	MixedDifficulty    bool               `db:"mixed_difficulty" json:"mixed_difficulty"`
+	HasPositions       bool               `db:"has_positions" json:"has_positions"`
+	KillTimeParse      float64            `db:"kill_time_parse" json:"kill_time_parse"`
+	ClassCounts        []byte             `db:"class_counts" json:"class_counts"`
+}
+
+// Ranks full raid clears that started in the window by their average
+// server-wide boss kill-time parse, the same score the instance page shows.
+// One row per logical run: its best-scoring upload. Starts from
+// idx_log_instances_start_time, then reads the stored time-parse rows.
+func (q *sqlQuerier) ListTopRaidRuns(ctx context.Context, arg ListTopRaidRunsParams) ([]ListTopRaidRunsRow, error) {
+	rows, err := q.db.Query(ctx, listTopRaidRuns,
+		arg.LimitCount,
+		arg.TenantID,
+		arg.LookbackDays,
+		arg.PolicyVersion,
+		arg.QueryVersion,
+		arg.StartTime,
+		arg.InstanceNames,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListTopRaidRunsRow
+	for rows.Next() {
+		var i ListTopRaidRunsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Slug,
+			&i.Name,
+			&i.RealmID,
+			&i.RealmName,
+			&i.UploaderID,
+			&i.UploaderName,
+			&i.UploadedAt,
+			&i.FirstEncounterTime,
+			&i.PlayerCount,
+			&i.BossCount,
+			&i.BossKills,
+			&i.DurationMs,
+			&i.CombatDurationMs,
+			&i.GuildID,
+			&i.GuildName,
+			&i.HasYoutubeVideo,
+			&i.DuplicateGroupID,
+			&i.RecorderName,
+			&i.DifficultyName,
+			&i.MaxPlayers,
+			&i.DynamicDifficulty,
+			&i.MixedDifficulty,
+			&i.HasPositions,
+			&i.KillTimeParse,
+			&i.ClassCounts,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockWoWLogGroupParseGeneration = `-- name: LockWoWLogGroupParseGeneration :one
 SELECT parse_generation
 FROM wow_log_groups
@@ -27473,7 +27766,7 @@ SELECT (created_at + interval '24 hours')::timestamptz AS next_submission_at
 FROM proof_requests
 WHERE applicant_id = $1 AND purpose = $2 AND created_at > now() - interval '24 hours'
 ORDER BY created_at DESC
-LIMIT 1
+LIMIT 1 OFFSET CASE WHEN $2 = 'character-link' THEN 9 ELSE 0 END
 `
 
 type GetProofCooldownParams struct {
@@ -27482,7 +27775,7 @@ type GetProofCooldownParams struct {
 }
 
 // Do not tenant-filter: switching sites must not bypass the account limit.
-// Limit per workflow so future guild proofs have an independent cooldown.
+// The tenth most recent character proof (first for other purposes) sets the cooldown.
 // The existing proof_requests_applicant_created index supports this lookup.
 func (q *sqlQuerier) GetProofCooldown(ctx context.Context, arg GetProofCooldownParams) (pgtype.Timestamptz, error) {
 	row := q.db.QueryRow(ctx, getProofCooldown, arg.ApplicantID, arg.Purpose)
@@ -28380,16 +28673,20 @@ WITH members AS MATERIALIZED (
         ) AS partially_invalid,
         COUNT(DISTINCT coverage.encounter_name) FILTER (
             WHERE coverage.encounter_id IS NOT NULL
-        )::integer AS boss_coverage
+        )::integer AS boss_coverage,
+        COUNT(DISTINCT coverage.encounter_name) FILTER (
+            WHERE coverage_encounter.kill_type = 'clean'
+        )::integer AS clean_boss_coverage
     FROM log_instances_resolved li
     JOIN wow_log_groups log_group ON log_group.id = li.log_group_id AND NOT log_group.unlisted
     LEFT JOIN encounter_dps_rankings_resolved coverage ON coverage.instance_id = li.id
+    LEFT JOIN log_instance_encounters coverage_encounter ON coverage_encounter.id = coverage.encounter_id
     WHERE li.invalidated_at IS NULL
     GROUP BY li.id, li.duplicate_group_id, li.realm_id, li.name, li.difficulty_name, li.max_players, li.start_time, li.end_time, li.updated_at
 ),
 ranked AS (
     SELECT
-        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage,
+        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage, members.clean_boss_coverage,
         COUNT(*) OVER (PARTITION BY members.run_id)::integer AS member_count,
         (MAX(instance_updated_at) OVER (PARTITION BY members.run_id))::timestamptz AS source_updated_at,
         ROW_NUMBER() OVER (
@@ -28397,6 +28694,8 @@ ranked AS (
             ORDER BY members.partially_invalid ASC,
                 -- When every eligible upload is partial, retain the current representative.
                 CASE WHEN members.partially_invalid THEN members.id = incumbent.representative_instance_id END DESC NULLS LAST,
+                -- Prefer complete boss kills over partial recordings, even with broader partial coverage.
+                members.clean_boss_coverage DESC,
                 members.boss_coverage DESC,
                 (members.id = members.duplicate_group_id) DESC NULLS LAST,
                 members.start_time ASC,
@@ -28406,7 +28705,7 @@ ranked AS (
     LEFT JOIN ranking_runs incumbent ON incumbent.run_id = members.run_id
 ),
 expected AS MATERIALIZED (
-    SELECT run_id, id, realm_id, instance_name, difficulty_name, max_players, start_time, end_time, duplicate_group_id, instance_updated_at, partially_invalid, boss_coverage, member_count, source_updated_at, representative_rank FROM ranked
+    SELECT run_id, id, realm_id, instance_name, difficulty_name, max_players, start_time, end_time, duplicate_group_id, instance_updated_at, partially_invalid, boss_coverage, clean_boss_coverage, member_count, source_updated_at, representative_rank FROM ranked
     WHERE representative_rank = 1
 ),
 discrepancies AS (
@@ -28542,7 +28841,10 @@ members AS MATERIALIZED (
         ) AS partially_invalid,
         COUNT(DISTINCT coverage.encounter_name) FILTER (
             WHERE coverage.encounter_id IS NOT NULL
-        )::integer AS boss_coverage
+        )::integer AS boss_coverage,
+        COUNT(DISTINCT coverage.encounter_name) FILTER (
+            WHERE coverage_encounter.kill_type = 'clean'
+        )::integer AS clean_boss_coverage
     FROM affected_runs
     CROSS JOIN LATERAL (
         SELECT candidate.id, candidate.realm_id, candidate.log_group_id, candidate.name, candidate.hashed_slug, candidate.guild_id, candidate.start_time, candidate.end_time, candidate.capabilities, candidate.versions, candidate.recorder_name, candidate.recorder_guid, candidate.parser_version, candidate.duplicate_group_id, candidate.difficulty_name, candidate.max_players, candidate.dynamic_difficulty, candidate.vehicle_control_intervals, candidate.category, candidate.updated_at, candidate.invalidated_at, candidate.invalid_reason, candidate.mixed_difficulty, candidate.difficulty_normalized
@@ -28554,6 +28856,7 @@ members AS MATERIALIZED (
         OFFSET 0
     ) li
     LEFT JOIN encounter_dps_rankings_resolved coverage ON coverage.instance_id = li.id
+    LEFT JOIN log_instance_encounters coverage_encounter ON coverage_encounter.id = coverage.encounter_id
     GROUP BY affected_runs.run_id,
         li.id,
         li.realm_id,
@@ -28567,7 +28870,7 @@ members AS MATERIALIZED (
 ),
 ranked AS (
     SELECT
-        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage,
+        members.run_id, members.id, members.realm_id, members.instance_name, members.difficulty_name, members.max_players, members.start_time, members.end_time, members.duplicate_group_id, members.instance_updated_at, members.partially_invalid, members.boss_coverage, members.clean_boss_coverage,
         COUNT(*) OVER (PARTITION BY members.run_id)::integer AS member_count,
         (MAX(instance_updated_at) OVER (PARTITION BY members.run_id))::timestamptz AS source_updated_at,
         ROW_NUMBER() OVER (
@@ -28575,6 +28878,8 @@ ranked AS (
             ORDER BY members.partially_invalid ASC,
                 -- When every eligible upload is partial, retain the current representative.
                 CASE WHEN members.partially_invalid THEN members.id = incumbent.representative_instance_id END DESC NULLS LAST,
+                -- Prefer complete boss kills over partial recordings, even with broader partial coverage.
+                members.clean_boss_coverage DESC,
                 members.boss_coverage DESC,
                 (members.id = members.duplicate_group_id) DESC NULLS LAST,
                 members.start_time ASC,
@@ -35856,6 +36161,81 @@ func (q *sqlQuerier) ListSpellRangesByDataset(ctx context.Context, datasetID uui
 		return nil, err
 	}
 	return items, nil
+}
+
+const deleteDatasetSpellRankChains = `-- name: DeleteDatasetSpellRankChains :exec
+DELETE FROM world_spell_chain WHERE dataset_id = $1
+`
+
+func (q *sqlQuerier) DeleteDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteDatasetSpellRankChains, datasetID)
+	return err
+}
+
+const getDatasetSpellRankChains = `-- name: GetDatasetSpellRankChains :many
+SELECT spell_id, prev_spell, first_spell, rank, req_spell, dataset_id FROM world_spell_chain WHERE dataset_id = $1 ORDER BY first_spell, rank, spell_id
+`
+
+func (q *sqlQuerier) GetDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) ([]WorldSpellChain, error) {
+	rows, err := q.db.Query(ctx, getDatasetSpellRankChains, datasetID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []WorldSpellChain
+	for rows.Next() {
+		var i WorldSpellChain
+		if err := rows.Scan(
+			&i.SpellID,
+			&i.PrevSpell,
+			&i.FirstSpell,
+			&i.Rank,
+			&i.ReqSpell,
+			&i.DatasetID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const insertDatasetSpellRankChain = `-- name: InsertDatasetSpellRankChain :exec
+INSERT INTO world_spell_chain (dataset_id, spell_id, prev_spell, first_spell, rank)
+VALUES ($1, $2, $3, $4, $5)
+`
+
+type InsertDatasetSpellRankChainParams struct {
+	DatasetID  uuid.UUID `db:"dataset_id" json:"dataset_id"`
+	SpellID    int32     `db:"spell_id" json:"spell_id"`
+	PrevSpell  int32     `db:"prev_spell" json:"prev_spell"`
+	FirstSpell int32     `db:"first_spell" json:"first_spell"`
+	Rank       int32     `db:"rank" json:"rank"`
+}
+
+func (q *sqlQuerier) InsertDatasetSpellRankChain(ctx context.Context, arg InsertDatasetSpellRankChainParams) error {
+	_, err := q.db.Exec(ctx, insertDatasetSpellRankChain,
+		arg.DatasetID,
+		arg.SpellID,
+		arg.PrevSpell,
+		arg.FirstSpell,
+		arg.Rank,
+	)
+	return err
+}
+
+const lockDatasetSpellRankSnapshot = `-- name: LockDatasetSpellRankSnapshot :one
+SELECT id FROM datasets WHERE id = $1 FOR UPDATE
+`
+
+func (q *sqlQuerier) LockDatasetSpellRankSnapshot(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lockDatasetSpellRankSnapshot, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
 }
 
 const deleteAllTelemetryNotices = `-- name: DeleteAllTelemetryNotices :exec

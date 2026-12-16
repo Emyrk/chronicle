@@ -656,6 +656,7 @@ const PANEL_CODES: Record<PanelType, string> = {
   mini_map: 'mmap',
   raid_frames: 'rf',
   activity_log: 'acl',
+  event_log: 'evl',
   status: 'st',
   healer_casts: 'hc',
   spell_count: 'sc',

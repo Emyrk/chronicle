@@ -1,4 +1,7 @@
+import { positionSegmentAt, yoggPositionExclusions, YOGG_CALIBRATION_ID, type PositionExclusion } from "./yoggPositionExclusions";
+import { cachedEmptyWorld } from "./emptyWorld";
 import { encounterHeightReference } from "./encounterHeightCalibration";
+import { encounterMeshCalibration } from "./encounterMeshCalibration";
 import { firstFloorEncounter } from "./encounterFloor";
 import { useEncounterFloor } from "./useEncounterFloor";
 import { useMemo } from "react";
@@ -133,6 +136,7 @@ export interface MapSceneMarker {
   sample: MapPositionSample;
   /** Every sample for this unit in the encounter, for interpolation. */
   positions: MapPositionSample[];
+  positionExclusions?: readonly PositionExclusion[];
   /** Whole run: a player held at a stale sample between encounters; the view must not interpolate it toward the next one. */
   held?: boolean;
   point: MapPoint;
@@ -160,6 +164,8 @@ export interface MapSceneMarker {
 
 export interface MapSceneGround {
   iconBaseUrl: string;
+  /** Flat position-only replay, with no terrain or recorded height. */
+  positionOnly?: boolean;
   canvas: WowMapLayer | WowMapInstanceFloor | WowMapRenderedInstance;
   overlays?: WowMapOverlay[];
 }
@@ -285,6 +291,8 @@ export type MapScene =
     fitByDefault: boolean;
     /** The instance's real dungeon mesh from the manifest (`instances[].mesh`), when the scene can place it. */
     mesh: WowMapMeshInstance | null;
+    /** Encounter-only asset integrity and conservative support policy. */
+    meshCalibration?: { id: string; sha256: string };
     /** The instance has no map artwork, only `mesh`: the ground is always the mesh's extent and there is no 2D map. */
     meshOnly: boolean;
     /** The run's first sample and last event, in whole-run mode. */
@@ -412,7 +420,8 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     wholeRun,
   ]);
   const mapId = dominantMapId(visibleUnits.map((unit) => unit.sample));
-  const representativeSample = visibleUnits.find((unit) => unit.sample.mapId === mapId)?.sample;
+  const representativeSample = visibleUnits.find((unit) => unit.sample.mapId === mapId
+    && Number.isFinite(unit.sample.x) && Number.isFinite(unit.sample.y))?.sample;
   // A run has no single instance encounter: the first with a map stands in for artwork lookup.
   const instanceEncounter = firstFloorEncounter(props.context.instance.encounters, props.context.selectedEncounterIds);
   const encounterMapId = instanceEncounter?.mapId ?? 0;
@@ -436,7 +445,6 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
   if (floorSelection.pending) return {
     status: "message", title: "Choosing encounter floor", detail: "Loading geometry support. You can choose a floor manually while it loads.", ...floorControls,
   };
-  if (!iconBaseUrl) return { status: "message", title: "Map artwork unavailable", detail: "This instance's dataset has no icon base URL." };
   if (manifestQuery.isLoading || props.loading) {
     // The selected encounter's map is known before its telemetry is processed:
     // name its mesh so the (large) download can start now.
@@ -445,30 +453,48 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     const meshHint = hintArtwork?.kind === "instance" ? placeableDungeonMesh(hintArtwork.instance.mesh) : null;
     return { status: "message", title: "Loading map", detail: "Fetching artwork and position telemetry…", meshHint };
   }
-  if (manifestQuery.error) return { status: "message", title: "Map artwork unavailable", detail: manifestQuery.error.message };
   if (!encounter || visibleUnits.length === 0 || mapId === null || cursorMs === null) {
     return { status: "message", title: "No position telemetry", detail: "This encounter does not contain unit-position data.", ...floorControls };
   }
-  if (!artwork) return { status: "message", title: `Map ${artworkMapId} is unavailable`, detail: "The active dataset does not publish artwork for this world map." };
 
-  const zoneSelection = artwork.kind === "zone"
+  const zoneSelection = artwork?.kind === "zone"
     ? artwork.map.art?.flatMap((art) => art.layers.map((layer) => ({ art, layer })))
       .find(({ layer }) => layer.width > 0 && layer.height > 0 && layer.tiles.length > 0)
     : undefined;
-  const selectedFloorNumber = artwork.kind === "instance" ? floorSelection.selectedFloorNumber : null;
-  const selectedFloor = artwork.kind === "instance"
+  let selectedFloorNumber = artwork?.kind === "instance" ? floorSelection.selectedFloorNumber : null;
+  const selectedFloor = artwork?.kind === "instance"
     ? artwork.instance.floors.find((floor) => floor.floor === selectedFloorNumber) ?? artwork.instance.floors[0]
     : undefined;
   // The active floor owns its mesh and render when published; legacy
   // instance-level assets remain the fallback.
-  const candidateMesh = artwork.kind === "instance"
+  const candidateMesh = artwork?.kind === "instance"
     ? replayDungeonMesh(artwork.instance, selectedFloor)
     : null;
+  const activeEncounter = props.context.instance.encounters.find((candidate) => candidate.id === encounter.encounterId);
+  const meshCalibration = encounterMeshCalibration({
+    datasetId: props.context.instance.datasetId,
+    mapId: artwork?.kind === "instance" ? artwork.instance.mapID : undefined,
+    positionMapId: mapId,
+    floor: selectedFloorNumber,
+    nativeBounds: selectedFloor?.bounds,
+    sourceMesh: candidateMesh,
+    coordinateSpace: props.context.instance.positionCoordinateSpace,
+    frame: candidateMesh?.frame,
+    wholeRun,
+    selectedEncounterIds: props.context.selectedEncounterIds,
+    activeEncounter: activeEncounter ? {
+      id: activeEncounter.id, name: activeEncounter.name, mapId: activeEncounter.mapId,
+      enemyEntries: (activeEncounter.enemies ?? []).flatMap((enemy) => {
+        const entry = props.context.instance.units?.[enemy.id]?.entry;
+        return entry === undefined ? [] : [entry];
+      }),
+    } : undefined,
+  });
   // Normalized telemetry refers to the native DungeonMap frame, not a mesh's
   // cropped extent. Do not offer a misleading 3D placement until the manifest
   // supplies the floor bounds needed to register those two coordinate frames.
-  const mesh = normalizedUIMap && !selectedFloor?.bounds ? null : candidateMesh;
-  const availableFlatCanvas = artwork.kind === "instance"
+  const mesh = normalizedUIMap && !selectedFloor?.bounds ? null : meshCalibration?.mesh ?? candidateMesh;
+  const availableFlatCanvas = artwork?.kind === "instance"
     ? replayDungeonCanvasForCoordinates(
       artwork.instance,
       selectedFloor,
@@ -477,32 +503,32 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
       options.mapSource,
     )
     : null;
-  const mapSources = artwork.kind === "instance" && !normalizedUIMap
+  const mapSources = artwork?.kind === "instance" && !normalizedUIMap
     ? replayDungeonSources(artwork.instance, selectedFloor)
     : [];
   // A mesh-only floor has no native or calibrated 2D canvas to fall back on,
   // so its mesh is the canvas from the start, not only once asked.
-  const meshOnly = artwork.kind === "instance" && mesh !== null && availableFlatCanvas === null;
+  const meshOnly = artwork?.kind === "instance" && mesh !== null && availableFlatCanvas === null;
   const rawProjection = (Boolean(options.rawDungeonProjection) || meshOnly) && mesh !== null;
   const meshCanvas = rawProjection && mesh ? dungeonMeshCanvas(mesh) : null;
   const flatCanvas = !meshCanvas ? availableFlatCanvas : null;
   const renderCanvas = flatCanvas?.rendered ? flatCanvas.canvas : null;
-  const canvas = artwork.kind === "zone" ? zoneSelection?.layer : meshCanvas ?? flatCanvas?.canvas;
+  let canvas = artwork?.kind === "zone" ? zoneSelection?.layer : meshCanvas ?? flatCanvas?.canvas;
+  const fallback = (!canvas || (!normalizedUIMap && artwork?.kind === "instance" && !mesh && !flatCanvas?.canvas.bounds)) && representativeSample
+    ? cachedEmptyWorld(encounter.positionsByUnit, representativeSample, normalizedUIMap)
+    : null;
+  const positionOnly = fallback !== null;
+  if (fallback) {
+    canvas = fallback.canvas;
+    selectedFloorNumber = fallback.floor;
+  }
   if (!canvas) return {
-    status: "message",
-    title: "Map artwork unavailable",
-    detail: "No renderable map layer was published for this floor. Choose another floor to try its artwork.",
-    ...(artwork.kind === "instance" ? {
-      floors: artwork.instance.floors.map((floor) => floor.floor),
-      selectedFloorNumber,
-      setFloorNumber,
-      manualFloorNumber,
-      floorUncertain,
-    } : {}),
+    status: "message", title: "No position telemetry",
+    detail: "This encounter does not contain usable unit-position data.", ...floorControls,
   };
 
-  const dungeonBounds = artwork.kind === "instance" ? meshCanvas?.bounds ?? flatCanvas?.canvas.bounds ?? null : null;
-  const dungeonCalibration = artwork.kind === "instance" && encounter && !rawProjection && !renderCanvas
+  const dungeonBounds = artwork?.kind === "instance" ? meshCanvas?.bounds ?? flatCanvas?.canvas.bounds ?? null : null;
+  const dungeonCalibration = artwork?.kind === "instance" && encounter && !rawProjection && !renderCanvas
     ? resolveDungeonMapCalibration(
       artwork.instance.mapID,
       encounter,
@@ -510,12 +536,12 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     )
     : null;
   const overlayAvailable = normalizedUIMap || (Boolean(dungeonBounds)
-    && (artwork.kind !== "instance" || artwork.instance.mapID !== 43 || rawProjection || renderCanvas !== null || dungeonCalibration !== null));
-  const projectSample = (sample: MapPositionSample): MapPoint | null => normalizedUIMap
+    && (artwork?.kind !== "instance" || artwork.instance.mapID !== 43 || rawProjection || renderCanvas !== null || dungeonCalibration !== null));
+  const projectSample = (sample: MapPositionSample): MapPoint | null => fallback ? fallback.project(sample) : normalizedUIMap
     ? meshCanvas && mesh && selectedFloor?.bounds
-      ? uiMapDungeonMeshPoint(sample, selectedFloor.bounds, mesh.bounds)
+      ? uiMapDungeonMeshPoint(sample, selectedFloor.bounds, mesh.bounds, meshCalibration?.axes)
       : uiMapPoint(sample)
-    : artwork.kind === "zone"
+    : artwork?.kind === "zone"
       ? zoneMapPoint(sample, artwork.assignment)
       : dungeonBounds && overlayAvailable
         ? meshCanvas || renderCanvas
@@ -528,14 +554,31 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
   const projectionKind = normalizedUIMap
     ? meshCanvas && selectedFloor?.bounds ? "ui-map-mesh" : "ui-map"
     : meshCanvas ? "mesh" : renderCanvas ? "render" : "calibrated";
-  const projectionKey = artwork.kind === "zone"
+  const projectionKey = fallback ? `empty:${mapId}:${selectedFloorNumber}:${fallback.key}` : artwork?.kind === "zone"
     ? `zone:${artwork.map.id}:${artwork.assignment.id}`
-    : `instance:${artwork.instance.mapID}:${selectedFloorNumber}:${overlayAvailable}:${projectionKind}`;
+    : `instance:${artwork?.kind === "instance" ? artwork.instance.mapID : mapId}:${selectedFloorNumber}:${overlayAvailable}:${projectionKind}:${meshCanvas ? meshCalibration?.id ?? "shared" : "native"}`;
 
+  const realmExclusions = new Map<string, PositionExclusion[]>();
+  if (meshCalibration?.id === YOGG_CALIBRATION_ID) {
+    for (const [guid, positions] of encounter.positionsByUnit) {
+      realmExclusions.set(guid, yoggPositionExclusions(positions, encounter.yoggRealmByUnit?.get(guid) ?? []));
+    }
+  }
+  // Includes streamed aura changes even when the position stream has not advanced.
+  const realmKey = JSON.stringify([...realmExclusions]);
   const selectedPlayers = props.context.entitySelection.playerIds;
   const bossGuids = new Set((wholeRun ? props.context.instance.encounters : instanceEncounter ? [instanceEncounter] : [])
     .flatMap((candidate) => candidate.enemies?.filter((enemy) => enemy.boss).map((enemy) => enemy.id) ?? []));
   const markers = visibleUnits.flatMap(({ guid, sample, positions, held }): MapSceneMarker[] => {
+    const positionExclusions = realmExclusions.get(guid);
+    if (positionExclusions?.length) {
+      const segment = positionSegmentAt(positions, positionExclusions, cursorMs);
+      if (!segment?.length) return [];
+      positions = segment;
+      const measured = replayPositionAt(segment, cursorMs, Boolean(props.context.instance.players?.[guid]));
+      if (!measured) return [];
+      sample = measured;
+    }
     if (sample.mapId !== mapId) return [];
     if (sample.floor !== undefined && selectedFloorNumber !== null && sample.floor !== selectedFloorNumber) return [];
     const point = projectSample(sample);
@@ -549,6 +592,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
       guid,
       sample,
       positions,
+      positionExclusions,
       ...(held ? { held } : {}),
       point,
       color: player ? getClassColorVar(player.class) : kind === "pet" ? "#67e8f9" : "#fb7185",
@@ -623,8 +667,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
   const tankGuids = cachedTankGuids(encounter.effects, props.context.instance.players ?? {});
   // The same units the markers show (players and bosses on this map and
   // floor), at any replay time, for the Director to look ahead in.
-  const activeEncounter = props.context.instance.encounters.find((candidate) => candidate.id === encounter.encounterId);
-  const heightReference = encounterHeightReference({
+  const heightReference = positionOnly ? undefined : encounterHeightReference({
     datasetId: props.context.instance.datasetId,
     mapId,
     coordinateSpace: props.context.instance.positionCoordinateSpace,
@@ -642,7 +685,7 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     } : undefined,
   });
   const heightKey = `${props.context.instance.datasetId ?? "no-dataset"}|${heightReference?.id ?? "no-anchor"}`;
-  const followKey = `${heightKey}|${encounter.encounterId}|${encounter.startMs}|${mapId}|${selectedFloorNumber}|${projectionKey}|${wholeRun}|${[...bossGuids].join(",")}`;
+  const followKey = `${heightKey}|${realmKey}|${encounter.encounterId}|${encounter.startMs}|${mapId}|${selectedFloorNumber}|${projectionKey}|${wholeRun}|${[...bossGuids].join(",")}`;
   const followSource = cachedFollowSource(
     encounter,
     followKey,
@@ -659,13 +702,15 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
         unitsAt: (ms) => [...encounter.positionsByUnit.entries()].flatMap(([guid, positions]): MapSceneFollowUnit[] => {
           const player = Boolean(players[guid]);
           if (!player && !bossGuids.has(guid)) return [];
-          const sample = replayPositionAt(positions, ms, player, wholeRun ? RUN_UNIT_STALE_MS : undefined);
+          const segment = positionSegmentAt(positions, realmExclusions.get(guid) ?? [], ms);
+          if (!segment?.length) return [];
+          const sample = replayPositionAt(segment, ms, player, wholeRun ? RUN_UNIT_STALE_MS : undefined);
           if (!sample || (wholeRun && isStaleRunSample(sample, ms))) return [];
           if (sample.mapId !== mapId) return [];
           if (sample.floor !== undefined && selectedFloorNumber !== null && sample.floor !== selectedFloorNumber) return [];
           const point = projectSample(sample);
           if (!point) return [];
-          return [{ guid, point, z: sample.z, player, boss: bossGuids.has(guid), dead: isDeadAt(encounter.effects, guid, ms) }];
+          return [{ guid, point, z: positionOnly ? undefined : sample.z, player, boss: bossGuids.has(guid), dead: isDeadAt(encounter.effects, guid, ms) }];
         }),
         // Every unit the log gives no height, for the scene's walkable floors
         // (chronicle-1597); each unit's samples are projected when read.
@@ -673,13 +718,21 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
           if (positions.some((sample) => sample.z !== undefined)) return [];
           return [{
             guid,
+            exclusions: realmExclusions.get(guid),
             get samples() {
               const samples: MapSceneUnitTrack["samples"][number][] = [];
+              let previousMs: number | undefined;
+              const exclusions = realmExclusions.get(guid) ?? [];
               for (const sample of positions) {
+                if (exclusions.some(interval => sample.timestampMs > interval.start && sample.timestampMs < interval.end)) continue;
                 if (sample.mapId !== mapId) continue;
                 if (sample.floor !== undefined && selectedFloorNumber !== null && sample.floor !== selectedFloorNumber) continue;
                 const point = projectSample(sample);
-                if (point) samples.push({ ms: sample.timestampMs, point });
+                if (point) {
+                  const breakBefore = previousMs !== undefined && exclusions.some(interval => previousMs! <= interval.start && sample.timestampMs >= interval.end);
+                  samples.push({ ms: sample.timestampMs, point, breakBefore });
+                  previousMs = sample.timestampMs;
+                }
               }
               return samples;
             },
@@ -693,13 +746,13 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     status: "ready",
     wholeRun,
     encounterId: encounter.encounterId,
-    mapName: artwork.kind === "zone" ? artwork.map.name : artwork.instance.name,
-    displayedMapId: artwork.kind === "instance" ? artwork.instance.mapID : mapId,
-    floors: artwork.kind === "instance" ? artwork.instance.floors.map((floor) => floor.floor) : [],
+    mapName: positionOnly ? "Empty world" : artwork?.kind === "zone" ? artwork.map.name : artwork?.instance.name ?? "Map",
+    displayedMapId: !positionOnly && artwork?.kind === "instance" ? artwork.instance.mapID : mapId,
+    floors: artwork?.kind === "instance" ? artwork.instance.floors.map((floor) => floor.floor) : [],
     selectedFloorNumber,
     setFloorNumber,
     manualFloorNumber,
-    floorUncertain,    overlayAvailable: artwork.kind !== "instance" || overlayAvailable,
+    floorUncertain,    overlayAvailable: positionOnly || artwork?.kind !== "instance" || overlayAvailable,
     syncEnabled: Boolean(sync?.enabled),
     playing: preview ? preview.playing : Boolean(sync?.enabled && sync.isPlaying),
     playbackSpeed: preview ? previewSpeed(encounter.endMs - encounter.startMs, preview.maxSpeed) : sync?.playbackSpeed ?? 1,
@@ -707,28 +760,30 @@ export function useMapScene(props: PanelRenderProps<MapResult>, options: MapScen
     encounterStartMs: encounter.startMs,
     encounterEndMs: encounter.endMs,
     ground: {
-      iconBaseUrl,
+      iconBaseUrl: iconBaseUrl ?? "",
+      positionOnly,
       canvas,
-      overlays: artwork.kind === "zone" ? zoneSelection?.art.overlays : undefined,
+      overlays: artwork?.kind === "zone" ? zoneSelection?.art.overlays : undefined,
     },
-    mapSources,
-    mapSource: availableFlatCanvas?.source ?? null,
-    alignmentGround: artwork.kind === "instance" && availableFlatCanvas
-      ? { iconBaseUrl, canvas: availableFlatCanvas.canvas }
+    mapSources: positionOnly ? [] : mapSources,
+    mapSource: positionOnly ? null : availableFlatCanvas?.source ?? null,
+    alignmentGround: !positionOnly && artwork?.kind === "instance" && availableFlatCanvas
+      ? { iconBaseUrl: iconBaseUrl ?? "", canvas: availableFlatCanvas.canvas }
       : null,
     activePlayerGuids: encounter.activePlayerGuids,
     markers,
     debuffSpellIds: encounterDebuffSpellIds(encounter.debuffsByUnit),
-    worldMapId: artworkMapId ?? mapId,
+    worldMapId: positionOnly ? mapId : artworkMapId ?? mapId,
     projectSample,
     focusBounds: focus?.bounds ?? null,
-    autoFit: wholeRun ? followViewport : focus?.autoFit ?? null,
+    autoFit: positionOnly ? { centerX: 0.5, centerY: 0.5, zoom: 1 } : wholeRun ? followViewport : focus?.autoFit ?? null,
     focusCentre: wholeRun ? followCentre : focus?.centre ?? null,
     mesh,
+    meshCalibration: meshCalibration ? { id: meshCalibration.id, sha256: meshCalibration.meshSHA256 } : undefined,
     meshOnly,
-    fitByDefault: wholeRun
+    fitByDefault: positionOnly || (wholeRun
       ? followViewport !== null
-      : props.context.selectedEncounterIds.length === 1 && Boolean(instanceEncounter?.boss),
+      : props.context.selectedEncounterIds.length === 1 && Boolean(instanceEncounter?.boss)),
     runStartMs: wholeRun ? encounter.startMs : null,
     runEndMs: wholeRun ? encounter.endMs : null,
     effects: encounter.effects,

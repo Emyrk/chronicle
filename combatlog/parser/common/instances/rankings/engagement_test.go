@@ -548,3 +548,24 @@ func TestEngagementTrackerIgnoresCritterInteractions(t *testing.T) {
 	tracker.markEngaged(player)
 	require.NotContains(t, tracker.engaged, rat, "engaged owners must not engage critters")
 }
+
+func TestEngagementTrackerTotemNamespace(t *testing.T) {
+	t.Parallel()
+	tracker := NewEngagementTracker(newTestUnits())
+	tracker.FightStarted(uuid.New(), msg(t0))
+	for _, entry := range []uint32{7413, 7469, 11100} {
+		for _, tc := range []struct {
+			high uint64
+			want UnitCategory
+		}{
+			{0xF130000000000000, CategoryTotem},
+			{0xF140000000000000, CategoryPet},
+			{0xF150000000000000, CategoryCreature},
+			{0xF110000000000000, CategoryObject},
+		} {
+			id := guid.GUID(tc.high | uint64(entry)<<24 | 1)
+			tracker.classify(id)
+			require.Equal(t, tc.want, tracker.categories[id], "GUID %s", id)
+		}
+	}
+}

@@ -100,6 +100,71 @@ describe("guide Lua runtime", () => {
     runtime.stop()
   })
 
+  it("reports startup instruction usage and shares it with required modules", () => {
+    const runtime = createGuideRuntime({
+      entrypoint: "main.lua", panelStreams: [], capabilities: [],
+      limits: { startupInstructions: 10_000, callbackInstructions: 4_000, instructionHookCount: 50 },
+      sources: {
+        "main.lua": `
+          local used, limit = Chronicle.GetInstructionUsage()
+          assert(used >= 0 and used < 50 and limit == 10000)
+          local n = 0
+          for i = 1, 100 do n = n + i end
+          local before = Chronicle.GetInstructionUsage()
+          assert(before > used and before % 50 == 0)
+          local nested = require("usage")
+          assert(nested >= before)
+          local after, afterLimit = Chronicle.GetInstructionUsage()
+          assert(after >= nested and afterLimit == limit)
+        `,
+        "usage.lua": `
+          local used, limit = Chronicle.GetInstructionUsage()
+          assert(used > 0 and limit == 10000)
+          return used
+        `,
+      },
+    })
+    try { runtime.start() } finally { runtime.stop() }
+  })
+
+  it("lets callbacks return gracefully near their budget and resets usage for the next call", () => {
+    const runtime = createGuideRuntime({
+      entrypoint: "main.lua", panelStreams: [],
+      limits: { callbackInstructions: 4_000 },
+      sources: { "main.lua": `
+        local button = CreateFrame("Button", "work")
+        button:SetScript("OnClick", function()
+          local used, limit = Chronicle.GetInstructionUsage()
+          assert(used < 100 and limit == 4000)
+          for i = 1, 10000 do
+            used = Chronicle.GetInstructionUsage()
+            if used >= limit - 1000 then
+              button:SetText("Stopped early")
+              return
+            end
+          end
+          error("expected an early return")
+        end)
+      ` },
+    })
+    try {
+      runtime.start()
+      for (let i = 0; i < 2; i++) {
+        runtime.event({ id: "work", event: "click" })
+        expect(runtime.flush()).toContainEqual({ op: "set", id: "work", props: { text: "Stopped early" } })
+      }
+    } finally { runtime.stop() }
+  })
+
+  it("does not let instruction usage queries reset or bypass the hard budget", () => {
+    const runtime = createGuideRuntime({
+      entrypoint: "main.lua", panelStreams: [], capabilities: [],
+      limits: { startupInstructions: 2_000 },
+      sources: { "main.lua": `while true do Chronicle.GetInstructionUsage() end` },
+    })
+    try { expect(() => runtime.start()).toThrow(/instruction budget exceeded/) } finally { runtime.stop() }
+  })
+
   it("emits protocol-valid map creators, aliases, camera, and destroy operations", () => {
     const { runtime, operations } = run(`
       local unit = Map:CreateUnitMarker("boss")

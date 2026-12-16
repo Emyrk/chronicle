@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/Emyrk/chronicle/internal/ptr"
 )
@@ -35,6 +35,52 @@ func testNames() *mockNameResolver {
 			testPet2GUID:    "KUCING",
 			testPet3GUID:    "Flaaroon", // same name as testPetGUID for weak-inference tests
 		},
+	}
+}
+
+func TestPetOwnership_ShadowfiendManaLeech(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name   string
+		spell  *chrondbc.Spell
+		caster *guid.GUID
+		target guid.GUID
+		owned  bool
+	}{
+		{name: "mana leech", spell: &chrondbc.Spell{ID: 34650}, caster: ptr.Ref(testPetGUID), target: testPlayerGUID, owned: true},
+		{name: "unrelated energize", spell: &chrondbc.Spell{ID: 34919}, caster: ptr.Ref(testPetGUID), target: testPlayerGUID},
+		{name: "missing spell", caster: ptr.Ref(testPetGUID), target: testPlayerGUID},
+		{name: "missing caster", spell: &chrondbc.Spell{ID: 34650}, target: testPlayerGUID},
+		{name: "reversed units", spell: &chrondbc.Spell{ID: 34650}, caster: ptr.Ref(testPlayerGUID), target: testPetGUID},
+		{name: "non-player recipient", spell: &chrondbc.Spell{ID: 34650}, caster: ptr.Ref(testPetGUID), target: testPet2GUID},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			po := newPetOwnership(slog.Default(), testNames())
+			msgs := []messages.Message{&messages.ResourceChange{
+				MessageBase: messages.Base(testTS),
+				Caster:      tt.caster,
+				Target:      tt.target,
+				SpellData:   tt.spell,
+			}}
+			result := po.ProcessMessages(msgs)
+			if !tt.owned {
+				require.Len(t, result, 1)
+				return
+			}
+			require.Len(t, result, 3)
+			owner, ok := result[1].(*messages.NewOwner)
+			require.True(t, ok)
+			assert.Equal(t, testPetGUID, owner.Target)
+			assert.Equal(t, testPlayerGUID, owner.NewOwner)
+			assert.True(t, owner.IsSynthetic())
+			classification, ok := result[2].(*messages.UnitClassificationEvent)
+			require.True(t, ok)
+			require.NotNil(t, classification.Owner)
+			assert.Equal(t, testPlayerGUID, *classification.Owner)
+			assert.Len(t, po.ProcessMessages(msgs), 1, "repeated Mana Leech must not duplicate ownership")
+		})
 	}
 }
 
@@ -268,6 +314,7 @@ func TestPetOwnership_SyntheticFlag(t *testing.T) {
 	uce := result[2].(*messages.UnitClassificationEvent)
 	assert.True(t, uce.Synthetic, "UnitClassificationEvent should be marked as synthetic")
 }
+
 // --- Weak inference tests ---
 
 func TestPetOwnership_WeakInference(t *testing.T) {
@@ -452,6 +499,7 @@ func TestPetOwnership_NoDamageInferenceWithoutKnown(t *testing.T) {
 	})
 	require.Len(t, batch, 1, "no inference when no known owners exist for name+entry")
 }
+
 // --- Message-type bitmask tests ---
 
 func TestPetOwnership_AuraSoulLink(t *testing.T) {
@@ -515,5 +563,3 @@ func TestPetOwnership_WrongMessageType(t *testing.T) {
 	result := po.ProcessMessages(msgs)
 	require.Len(t, result, 1, "heal-only spell in Aura message should not trigger ownership")
 }
-
-

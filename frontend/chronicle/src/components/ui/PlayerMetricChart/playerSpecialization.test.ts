@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ClassTalentData, TalentEntry, TalentTabData } from "@/components/ui/TalentTreeViewer/talentLogic";
 import {
   dominantTalentTreeIndex,
+  playerTalentSnapshot,
   resolvePlayerSpecialization,
 } from "./playerSpecialization";
 
@@ -121,4 +122,46 @@ describe("resolvePlayerSpecialization", () => {
       {},
     )).toBeNull();
   });
+});
+
+describe("inferred specialization", () => {
+  it("resolves canonical spec without talent assets or fabricated subspec", () => {
+    const snapshot = playerTalentSnapshot({ heroClass: "Paladin", talents: null,
+      inferredSpecialization: { spec: "Retribution", spellId: 35395 } });
+    expect(resolvePlayerSpecialization(snapshot, {})).toEqual({
+      name: "Retribution", iconUrl: "/c/icons/spec_paladin_retribution.png", inferred: true,
+    });
+  });
+
+  it("replaces stale talents with inference and clears inference on repair", () => {
+    const snapshots = new Map();
+    snapshots.set("player", playerTalentSnapshot({ heroClass: "Warrior",
+      talents: { summary: [0, 31, 0], trees: ["", "1", ""] }, inferredSpecialization: null }));
+    expect(resolvePlayerSpecialization(snapshots.get("player"), { "1": warrior })?.name).toBe("Fury");
+    snapshots.set("player", playerTalentSnapshot({ heroClass: "Warrior", talents: null,
+      inferredSpecialization: { spec: "Arms", spellId: 12294 } }));
+    expect(resolvePlayerSpecialization(snapshots.get("player"), {})?.name).toBe("Arms");
+    snapshots.set("player", playerTalentSnapshot({ heroClass: "Warrior", talents: null, inferredSpecialization: null }));
+    expect(resolvePlayerSpecialization(snapshots.get("player"), { "1": warrior })).toBeNull();
+  });
+
+  it("prefers real talents over inference", () => {
+    const snapshot = playerTalentSnapshot({ heroClass: "Warrior",
+      talents: { summary: [0, 31, 0], trees: ["", "1", ""] },
+      inferredSpecialization: { spec: "Arms", spellId: 12294 } });
+    const resolved = resolvePlayerSpecialization(snapshot, { "1": warrior });
+    expect(resolved?.name).toBe("Fury");
+    expect(resolved?.inferred).toBeUndefined();
+  });
+});
+
+it("clears stale Retribution on a nil-talent correction", () => {
+  const classes = { "2": { id: 2, name: "Paladin", tabs: [
+    tab("Holy", "", 0), tab("Protection", "", 1), tab("Retribution", "", 2),
+  ] } };
+  let snapshot = playerTalentSnapshot({ heroClass: "Paladin",
+    talents: { summary: [0, 0, 31], trees: ["", "", "1"] }, inferredSpecialization: null });
+  expect(resolvePlayerSpecialization(snapshot, classes)?.name).toBe("Retribution");
+  snapshot = playerTalentSnapshot({ heroClass: "Paladin", talents: null, inferredSpecialization: null });
+  expect(resolvePlayerSpecialization(snapshot, classes)).toBeNull();
 });

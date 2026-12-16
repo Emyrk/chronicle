@@ -532,3 +532,25 @@ func writeMapLayerTest(t *testing.T, file string, layer wowMapLayer) {
 	require.NoError(t, err)
 	require.NoError(t, os.WriteFile(file, data, 0o644))
 }
+
+func TestApplyWowMapGeneratedFloor(t *testing.T) {
+	t.Parallel()
+	native := wowMapInstanceFloor{Floor: 1, Width: 100, Tiles: []wowMapTile{{Path: "original/1.webp"}}}
+	instance := wowMapInstance{MapID: 43, Floors: []wowMapInstanceFloor{native}}
+	generated := &wowMapGeneratedFloor{Name: "Basement", Bounds: wowMapFloorBounds{MinX: -10, MaxX: 20, MinY: 30, MaxY: 40}}
+	render := &wowMapManualRender{Path: "renders/basement.png", Width: 100, Height: 100, Bounds: &generated.Bounds}
+	entry := wowMapLayerInstance{MapID: 43, Floors: []wowMapLayerFloor{{Floor: 2, Generated: generated, Renders: render}}}
+	require.NoError(t, applyWowMapLayerEntry("renders", entry, &instance))
+	require.Equal(t, native, instance.Floors[0])
+	require.Equal(t, generated, instance.Floors[1].Generated)
+	require.Empty(t, instance.Floors[1].Tiles)
+	require.Zero(t, instance.Floors[1].Width)
+	mesh := &wowMapMeshInstance{Path: "3d/basement.glb", Bounds: generated.Bounds, ZMin: -5, ZMax: 5, Frame: wowMapMeshFrame}
+	require.NoError(t, applyWowMapLayerEntry("meshes", wowMapLayerInstance{MapID: 43, Floors: []wowMapLayerFloor{{Floor: 2, Mesh: mesh}}}, &instance))
+	require.Equal(t, mesh, instance.Floors[1].Mesh)
+	entry.Floors[0].Floor = 1
+	require.ErrorContains(t, applyWowMapLayerEntry("renders", entry, &instance), "invalid generated floor")
+	entry.Floors[0].Floor = 3
+	entry.Floors[0].Generated = nil
+	require.ErrorContains(t, applyWowMapLayerEntry("renders", entry, &instance), "unknown renders")
+}

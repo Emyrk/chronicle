@@ -1,3 +1,4 @@
+import { positionSegmentAt } from "./yoggPositionExclusions";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MAJOR_COOLDOWN_MIN_MS, useCooldownSpells } from "@/api/cooldownSpells";
 import { useSpell } from "@/api/queries";
@@ -356,11 +357,12 @@ export default function MapView3D({
     const scene = sceneRef.current;
     if (!container || !scene || frozen) return;
     const units = markers.flatMap((marker): MapScene3DUnit[] => {
+      if (smoothMs !== null && !positionSegmentAt(marker.positions, marker.positionExclusions ?? [], smoothMs)?.length) return [];
       const sample = smoothMs !== null && !marker.held
         ? replayPositionAt(marker.positions, smoothMs, marker.kind === "player") ?? marker.sample
         : marker.sample;
       const point = sample === marker.sample ? marker.point : projectSample(sample) ?? marker.point;
-      const model = replayModel(marker.entry, unitModelUrls, effectSettings.gameModelsOnly);
+      const model = replayModel(marker.entry, unitModelUrls);
       let previousSample: MapPositionSample | undefined;
       for (let index = marker.positions.length - 1; index >= 0; index--) {
         if (marker.positions[index].timestampMs < sample.timestampMs) {
@@ -391,7 +393,7 @@ export default function MapView3D({
         flapWings: shouldFlapWings(marker.entry, model?.kind),
         mapScale: model?.mapScale ?? 1,
         worldHeight: model?.worldHeight,
-        z: sample.z,
+        z: ground.positionOnly ? undefined : sample.z,
         atMs: sample.timestampMs,
         icon: specializations.get(marker.guid)?.iconUrl ?? marker.icon,
         boss: bossGuids?.has(marker.guid) ?? false,
@@ -403,7 +405,7 @@ export default function MapView3D({
       }];
     });
     scene.setUnits(units);
-  }, [bossGuids, dispelOf, effectSettings.gameModelsOnly, effectSettings.trailSeconds, frozen, markers, projectSample, showBars, smoothMs, specializations, unitCallouts, unitModelUrls, worldCoordinates]);
+  }, [bossGuids, dispelOf, effectSettings.trailSeconds, frozen, ground.positionOnly, markers, projectSample, showBars, smoothMs, specializations, unitCallouts, unitModelUrls, worldCoordinates]);
 
   useEffect(() => {
     sceneRef.current?.setUnitRoles(unitRoles ?? NO_ROLES);

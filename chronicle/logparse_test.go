@@ -39,6 +39,7 @@ func TestInitialLogCapabilities(t *testing.T) {
 		[]string{"overheal", "absorb"},
 		initialLogCapabilities(database.LogFormatV9Cleu),
 	)
+	require.Equal(t, []string{"overheal", "absorb"}, initialLogCapabilities(database.LogFormatCrusader253Cc))
 }
 
 func TestObservedUnitTelemetryCapabilities(t *testing.T) {
@@ -238,6 +239,7 @@ func TestExtractTalentInfoRejectsIncompleteSnapshot(t *testing.T) {
 	spec, subSpec, _, _ := extractTalentInfoFromSnapshot(
 		"WARRIOR",
 		&combatant.Talents{Summary: [3]uint8{5, 0, 0}},
+		nil,
 		"",
 		&level,
 		database.WoWFlavor{database.FlavorVanilla},
@@ -295,7 +297,7 @@ func TestExtractTalentInfoUsesObservedFeralForm(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			_, subSpec, _, _ := extractTalentInfoFromSnapshot("DRUID", tt.talents, tt.observedForm, nil, tt.flavor, treeData)
+			_, subSpec, _, _ := extractTalentInfoFromSnapshot("DRUID", tt.talents, nil, tt.observedForm, nil, tt.flavor, treeData)
 			require.Equal(t, tt.want, subSpec)
 		})
 	}
@@ -442,6 +444,20 @@ func TestResolveLogFlavor(t *testing.T) {
 			if changed != tt.changed {
 				t.Fatalf("resolveLogFlavor() changed = %v, want %v", changed, tt.changed)
 			}
+		})
+	}
+}
+
+func TestExtractTalentInfoInferredSnapshot(t *testing.T) {
+	t.Parallel()
+	for _, inferredSpec := range []string{"Feral", "Unknown"} {
+		t.Run(inferredSpec, func(t *testing.T) {
+			t.Parallel()
+			spec, subSpec, layout, summary := extractTalentInfoFromSnapshot("DRUID", &combatant.Talents{Summary: [3]uint8{0, 41, 10}}, &combatant.InferredSpecialization{Spec: inferredSpec, SpellID: 16979}, "Bear", nil, database.WoWFlavor{database.FlavorNightmareOfUrsol}, nil)
+			require.Equal(t, inferredSpec, spec)
+			require.Empty(t, subSpec)
+			require.Empty(t, layout)
+			require.Nil(t, summary)
 		})
 	}
 }

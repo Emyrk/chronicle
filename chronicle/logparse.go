@@ -364,6 +364,8 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 				msg += "; the ChronicleCompanionTBC addon is required for 2.4.3 client-side logs (https://github.com/Emyrk/ChronicleCompanionTBC)"
 			case database.LogFormat335aCcAddon:
 				msg += "; the ChronicleCompanionWoTLK addon is required for 3.3.5a client-side logs (https://github.com/Emyrk/ChronicleCompanionWoTLK)"
+			case database.LogFormatCrusader253Cc:
+				msg += "; upload processing needs a realm header from a compatible ChronicleCompanion addon; native Crusader 2.5.3 logs do not identify the realm"
 			case database.LogFormatHermesproxy1142Cc:
 				msg += "; the ChronicleCompanionJimsProxy addon is required for HermesProxy 1.14.2 logs (https://github.com/Smopraq/ChronicleCompanionJimsProxy)"
 			}
@@ -547,6 +549,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 		}
 
 		instReport.EncounterCount = len(finalized.Encounters)
+		instReport.TalentCoverage = buildTalentCoverage(finalized)
 		if len(finalized.UnknownUnits) > 0 {
 			instReport.UnknownUnits = make(map[uint32]chroniclesdk.UnknownUnit, len(finalized.UnknownUnits))
 			for entryID, u := range finalized.UnknownUnits {
@@ -775,9 +778,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 			for _, id := range finalized.PersistedUnits {
 				builder.seen(id)
 			}
-			for id := range finalized.Guilds.Participant {
-				builder.participate(id)
-			}
+			builder.participateFinalized(finalized)
 
 			// Store the encounters into the database
 			sdkEncounters := make([]chroniclesdk.WoWEncounter, 0, len(finalized.Encounters))
@@ -1269,7 +1270,7 @@ func newInstanceBuilder(db *unitdb.Units, instanceID uuid.UUID) *logParseInstanc
 
 		units: make([]database.InsertInstanceUnitsParams, 0),
 		// players can include extra players seen but not active.
-		// participants are those who did damage or healing in the zone.
+		// participants did damage or healing, or controlled a vehicle in the zone.
 		players:      make([]database.InsertInstancePlayersParams, 0),
 		participants: make([]database.InsertInstancePlayersParams, 0),
 	}
@@ -1293,6 +1294,20 @@ func (w *logParseInstanceBuilder) insert(ctx context.Context, tx database.Store)
 		return fmt.Errorf("insert instance players: %w", err)
 	}
 	return nil
+}
+
+func (w *logParseInstanceBuilder) participateFinalized(finalized *instances.FinalizedInstance) {
+	for id := range finalized.Guilds.Participant {
+		w.participate(id)
+	}
+	// Vehicle-only players need a roster entry even without direct damage or
+	// healing. Finalized intervals are already scoped to this instance. Reuse
+	// known Combatants through participate, without changing ranking attribution.
+	for _, interval := range finalized.VehicleMetadata.Intervals {
+		if interval.ControllerGUID != 0 && interval.ControllerGUID.IsPlayer() {
+			w.participate(interval.ControllerGUID)
+		}
+	}
 }
 
 func (w *logParseInstanceBuilder) participate(ids ...guid.GUID) {
@@ -1668,7 +1683,9 @@ func insertDPSRankings(
 					playerLevel = *player.Level
 				}
 			}
-			if stats.Talents != nil && class != "" {
+			if stats.InferredSpecialization != nil {
+				spec = stats.InferredSpecialization.Spec
+			} else if stats.Talents != nil && class != "" {
 				spec = wowspec.InferSpecAtLevel(class, stats.Talents.Summary, playerLevel)
 			}
 			playerMetrics[unitGUID] = wowspec.PlayerMetrics{
@@ -1694,7 +1711,7 @@ func insertDPSRankings(
 			// Use the per-encounter talent snapshot from the DPS tracker,
 			// not the armory tracker's final state, so mid-raid respecs
 			// and respec invalidation are correctly captured.
-			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.ObservedForm, player.Level, flavor, talentTreeData)
+			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.InferredSpecialization, stats.ObservedForm, player.Level, flavor, talentTreeData)
 
 			var talentBuildID uuid.NullUUID
 			if talentLayout != "" {
@@ -1862,7 +1879,7 @@ func insertTrashRankings(
 			}
 			player := finalized.Guilds.Players[unitGUID]
 			className := string(db2sdk.HeroClassToDB(player.HeroClass))
-			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.ObservedForm, player.Level, flavor, talentTreeData)
+			spec, subSpec, talentLayout, talentSummary := extractTalentInfoFromSnapshot(className, stats.Talents, stats.InferredSpecialization, stats.ObservedForm, player.Level, flavor, talentTreeData)
 
 			key := trashPlayerKey{GUID: unitGUID, Spec: spec, SubSpec: subSpec}
 			a, ok := accum[key]
@@ -1997,7 +2014,10 @@ func insertTrashRankings(
 
 // extractTalentInfoFromSnapshot returns the inferred spec, sub-spec, talent layout,
 // and talent summary from a per-encounter talent snapshot.
-func extractTalentInfoFromSnapshot(className string, playerTalents *combatant.Talents, observedForm string, playerLevel *int32, flavor database.WoWFlavor, treeData *talents.TalentTreeData) (spec string, subSpec string, layout string, summary []int16) {
+func extractTalentInfoFromSnapshot(className string, playerTalents *combatant.Talents, inferred *combatant.InferredSpecialization, observedForm string, playerLevel *int32, flavor database.WoWFlavor, treeData *talents.TalentTreeData) (spec string, subSpec string, layout string, summary []int16) {
+	if inferred != nil {
+		return inferred.Spec, "", "", nil
+	}
 	if playerTalents == nil {
 		return "Unknown", "", "", nil
 	}

@@ -203,7 +203,8 @@ export function MapLegend() {
           When several encounters are selected, the earliest chronological encounter anchors the entire view.
           Whole-run views use that same anchor until the selection changes.
           When separate dungeon wings share one map, such as Scarlet Monastery, the instance name selects the matching wing.
-          Otherwise, recorded floor telemetry, geometry and player positions can help estimate the floor, but overlapping levels may remain ambiguous.
+          Otherwise, recorded floor telemetry takes priority over geometry estimates, including for legacy floor-relative map coordinates.
+          Without recorded floors, world-coordinate player positions can help estimate the floor, but overlapping levels may remain ambiguous.
         </p>
         <p className="text-sm text-muted-foreground">
           If the map says &quot;Floor uncertain · choose a floor&quot;, use the floating floor picker at the bottom-left of the map, beside the camera controls, to choose the artwork that fits.
@@ -213,10 +214,20 @@ export function MapLegend() {
         </p>
         <p className="text-sm text-muted-foreground">
           In 3D, reviewed encounter references can seed inferred height for a single selected encounter.
-          They never replace logged Z, and movement still follows walkable geometry, including drops.
+          They never replace logged Z, and movement still follows walkable geometry, including elevated terrain and drops.
+          Decorative ceilings marked as non-walkable remain visible and block the camera, but cannot support player tokens or walk mode.
           Whole-run and multiple-encounter views do not use these references. Missing references or a changed
           mesh revision fall back to ordinary height inference.
         </p>
+        <p className="text-sm text-muted-foreground">
+          Some single-encounter 3D views use reviewed mesh and coordinate calibration rather than changing the shared dungeon floor.
+          These views require the exact reviewed mesh bytes. Without validated ground support,
+          unmeasured units are temporarily hidden instead of being placed on a roof, another floor, or a guessed height.
+          Mimiron’s calibrated map shows the elevator in a fixed Opened pose as a static approximation; elevator phase changes are not replayed.
+          Movement trails without recorded heights are also hidden in these calibrated views because their points lack replay timestamps.
+          Switch to the native 2D map to see recorded relative positions. Other encounters, manual floor changes,
+          whole-run views, and multiple-encounter selections retain the shared map placement.
+         Yogg-Saron’s calibrated map shows only the upper arena: players are hidden across logged Illusion Room visits, between the last measured pre-entry and first measured post-exit positions. Movement and trails never bridge these missing-telemetry gaps.</p>
       </Section>
 
       <Section id="tokens" title="Unit tokens" note="Flat discs that lie on the ground, so the space above them stays free for one live value.">
@@ -279,7 +290,7 @@ export function MapLegend() {
       <Section id="bosses" title="Bosses" note="A sigil, not a disc: bigger than a player, enemy red, its tick ring turning slowly. The three diamonds and the notch turn with its facing.">
         <Grid min={200}>
           <Card title="With a model" demo={<Ground height={170}><At x={50} y={70}><BossToken seconds={seconds} facing={200} /></At></Ground>}>
-            The boss&apos;s model stands on the sigil. Original game models animate from the replay: walking or running, attacking, casting, reacting to hits and dying. Configured boss mechanics use their matching clip for the full logged aura lifetime—for example, Herod loops Whirlwind until its buff ends. Extra clips load only when needed, fall back to the idle pose when absent, and follow pause or scrubbing exactly.
+            The boss&apos;s model stands on the sigil, grounded using its standing pose and sized to its published client-derived world height when available. Original game models with animation packs animate from the replay: walking or running, attacking, casting, reacting to hits and dying. Older originals without a pack keep their standing pose, including the Flamewakers&apos; trailing tails, rather than their unposed skeleton. Configured boss mechanics use their matching clip for the full logged aura lifetime—for example, Herod loops Whirlwind until its buff ends, and Onyxia loops her flight animation while her phase-two Hover aura is active. Extra clips load only when needed, fall back to the idle pose when absent, and follow pause or scrubbing exactly.
           </Card>
           <Card title="No model" demo={<Ground height={170}><At x={50} y={75}><BossToken seconds={seconds} facing={200} model={false} /></At></Ground>}>
             A red crystal stands on the sigil, turning slowly, so the boss still reads as a figure.

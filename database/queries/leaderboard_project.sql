@@ -1,5 +1,7 @@
 -- One statement snapshot: no source, canonical, or dirty-row locks. Missing
 -- stages yield only available evidence. No normalized parse score is selected.
+-- Clean and partial encounters both confirm a boss kill. Use the existing ranked
+-- player metrics and boss duration, not the full encounter's trash activity.
 -- name: ProjectLeaderboardRun :many
 WITH source AS MATERIALIZED (
  SELECT rr.run_id, li.id AS source_instance_id, li.realm_id, li.guild_id,
@@ -35,7 +37,7 @@ WITH source AS MATERIALIZED (
  FROM source s JOIN encounter_dps_rankings_resolved d ON d.instance_id=s.source_instance_id
   AND d.realm_id=s.realm_id AND d.instance_name=s.instance_name
  JOIN log_instance_encounters e ON e.id=d.encounter_id AND e.instance_id=s.source_instance_id
-  AND e.name=d.encounter_name AND e.boss AND e.kill_type='clean'
+  AND e.name=d.encounter_name AND e.boss AND e.kill_type IN ('clean', 'partial')
   AND d.difficulty_name=COALESCE(e.difficulty, s.difficulty_name)
   AND d.max_players=s.max_players
  WHERE btrim(d.player_guid)<>'' AND btrim(d.player_class)<>''
@@ -74,7 +76,7 @@ WITH source AS MATERIALIZED (
         s.max_players::smallint AS encounter_max_players
  FROM guild_times s JOIN time_parse_boss_scores b ON b.time_parse_score_id=s.time_score_id
  JOIN log_instance_encounters e ON e.id=b.encounter_id AND e.instance_id=s.source_instance_id
-  AND e.name=b.encounter_name AND e.boss AND e.kill_type='clean'
+  AND e.name=b.encounter_name AND e.boss AND e.kill_type IN ('clean', 'partial')
  WHERE b.duration_ms>0
 ), projected AS (
 (SELECT DISTINCT ON (s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.player_guid,s.player_class,s.player_spec,s.player_sub_spec,s.metric) 1::integer AS kind, s.tenant_id AS tenant_id, s.run_id AS run_id, s.source_instance_id AS source_instance_id, s.realm_id AS realm_id, s.instance_name AS instance_name, s.encounter_difficulty_name AS difficulty_name, s.encounter_max_players AS max_players, s.encounter_name AS encounter_name, ''::text AS encounter_variant, s.player_guid AS player_guid, s.player_class AS player_class, s.player_spec AS player_spec, s.player_sub_spec AS player_sub_spec, s.metric AS metric, s.metric_value AS metric_value, '00000000-0000-0000-0000-000000000000'::uuid AS guild_id, s.encounter_id AS source_encounter_id, s.ranking_id AS source_ranking_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_time_parse_score_id, 0::bigint AS duration_ms
@@ -98,7 +100,7 @@ UNION ALL
  ORDER BY s.encounter_difficulty_name,s.encounter_max_players,s.encounter_name,s.player_guid,s.player_class,s.player_spec,s.player_sub_spec,s.encounter_id)
 UNION ALL
 (SELECT DISTINCT ON (COALESCE(e.difficulty,s.difficulty_name),s.max_players,e.name) 5::integer AS kind, s.tenant_id AS tenant_id, s.run_id AS run_id, s.source_instance_id AS source_instance_id, s.realm_id AS realm_id, s.instance_name AS instance_name, COALESCE(e.difficulty, s.difficulty_name) AS difficulty_name, s.max_players::smallint AS max_players, e.name AS encounter_name, ''::text AS encounter_variant, ''::text AS player_guid, ''::text AS player_class, ''::text AS player_spec, ''::text AS player_sub_spec, ''::text AS metric, 0::double precision AS metric_value, s.guild_id AS guild_id, e.id AS source_encounter_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_ranking_id, '00000000-0000-0000-0000-000000000000'::uuid AS source_time_parse_score_id, 0::bigint AS duration_ms
- FROM guild_source s JOIN log_instance_encounters e ON e.instance_id=s.source_instance_id AND e.boss AND e.kill_type='clean'
+ FROM guild_source s JOIN log_instance_encounters e ON e.instance_id=s.source_instance_id AND e.boss AND e.kill_type IN ('clean', 'partial')
  ORDER BY COALESCE(e.difficulty,s.difficulty_name),s.max_players,e.name,e.id)
 
 UNION ALL

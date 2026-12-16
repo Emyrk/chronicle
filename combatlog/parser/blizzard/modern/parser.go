@@ -113,14 +113,56 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 // event payloads use Blizzard's v9 layout, while timestamps use the legacy
 // month/day layout and ChronicleCompanion data is relayed through cast failures.
 func NewHermesProxy(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
+	return newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg, false)
+}
+
+// NewCrusader253 creates a parser for Crusader Storm's 2.5.3 client. Like
+// HermesProxy, it writes yearless timestamps and a 16-field advanced block,
+// even with ADVANCED_LOG_ENABLED=0. Companion payloads are optional and use the
+// same SPELL_CAST_FAILED framing as the 3.3.5a addon.
+func NewCrusader253(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
+	p, err := newLegacyV9Parser(ctx, logger, r, wowDB, gear, reg, true)
+	if err != nil {
+		return nil, err
+	}
+	// No input is consumed until Advance. Configure the shared normalizer before
+	// it sees either combat events or embedded Companion player/pet-owner GUIDs.
+	p.stripPlayerRealm()
+	// Crusader reports Earth Shield and Lifebloom blooms as recipient heals.
+	// Native damage supplies absorbed totals but no shield-caster attribution;
+	// infer ownership from active shields, preserving the synthetic marker.
+	// Native ZONE_CHANGE records make synthetic zone detection unnecessary.
+	p.inner.ConfigureSynthetics(ctx, reg, wotlksynthetic.Options{
+		CreditEarthShield: true,
+		CreditLifebloom:   true,
+		GenerateAbsorbs:   true,
+		DetectZone:        false,
+	})
+	return p, nil
+}
+
+func newLegacyV9Parser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry, ignoreOverhealing bool) (*Parser, error) {
 	transformer := newHermesProxyTransformReader(r)
+	transformer.ignoreOverhealing = ignoreOverhealing
 	p, err := newParser(ctx, logger, transformer, wowDB, gear, reg)
 	if err != nil {
 		return nil, err
 	}
 	p.guids = transformer.guids
 	p.version = 9
+	// Both servers accept legacy clients whose character IDs omit the modern
+	// realm component. Configure before events or Companion state are consumed.
+	if p.flavor.Has(database.FlavorKronos) || p.flavor.Has(database.FlavorCrusaderStorm) {
+		p.stripPlayerRealm()
+	}
 	return p, nil
+}
+
+// stripPlayerRealm keeps combat events and embedded Companion identities aligned.
+// Only call before Advance, while neither parser has accumulated identity state.
+func (p *Parser) stripPlayerRealm() {
+	p.guids.stripPlayerRealm = true
+	p.inner.SetGUIDNormalizer(guid.StripProxyPlayerRealm)
 }
 
 func newParser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {

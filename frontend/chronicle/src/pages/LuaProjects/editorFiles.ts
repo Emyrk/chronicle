@@ -38,6 +38,7 @@ export async function readLuaDraftZip(bytes: Uint8Array, project: Pick<LuaProjec
 
 /** A new module's starting point: a hello-world panel that runs as is, with pointers to the next step. */
 export function initialEditorFiles(project: Pick<LuaProject, "kind" | "name" | "slug">): EditorFiles {
+  if (project.kind === "report") return initialReportFiles(project)
   return {
     manifest: JSON.stringify({ manifest_version: 1, kind: project.kind, name: project.name, slug: project.slug,
       entrypoint: "main.lua", capabilities: ["ui"], streams: [], filter_mode: "none", assets: [] }, null, 2) + "\n",
@@ -83,7 +84,7 @@ function assertStringList(value: unknown, allowed: readonly string[], label: str
 
 /** Mirrors the upload contract for the deliberately limited two-file editor. */
 export function validateEditorFiles(project: Pick<LuaProject, "kind" | "name" | "slug">, files: EditorFiles): void {
-  if (project.kind !== "panel") throw new Error("The browser editor currently supports panel projects only.")
+  if (project.kind !== "panel" && project.kind !== "report") throw new Error("The browser editor supports panel and report projects only.")
   if (!files.lua || files.lua.includes("\0") || encoder.encode(files.lua).length > maxLuaBytes) {
     throw new Error("main.lua must be nonempty, NUL-free, and at most 64 KiB.")
   }
@@ -98,6 +99,10 @@ export function validateEditorFiles(project: Pick<LuaProject, "kind" | "name" | 
     manifest.kind !== project.kind || manifest.name !== project.name || manifest.slug !== project.slug ||
     manifest.entrypoint !== "main.lua") {
     throw new Error("project.json must match this project's kind, name and slug, use manifest_version 1 and main.lua, with no unknown fields.")
+  }
+  if (project.kind === "report" && (manifest.replay !== undefined || manifest.replay_debounce_ms !== undefined ||
+    (manifest.filter_mode !== undefined && manifest.filter_mode !== "none"))) {
+    throw new Error("Report modules do not support replay or active panel filters.")
   }
   if (manifest.icon !== undefined && (typeof manifest.icon !== "string" || !MODULE_ICON_NAMES.includes(manifest.icon))) {
     throw new Error(`Unknown icon in project.json. Use a name from the icon list in the Module API reference, such as "swords" or "heart-pulse".`)
@@ -177,4 +182,59 @@ export function buildEditorTar(project: Pick<LuaProject, "kind" | "name" | "slug
   let offset = 0
   for (const part of entries) { result.set(part, offset); offset += part.length }
   return new File([result], "lua-draft.tar", { type: "application/x-tar" })
+}
+
+/** Report recipes use the same package files and manifest fields as panels. */
+function initialReportFiles(project: Pick<LuaProject, "kind" | "name" | "slug">): EditorFiles {
+  return {
+    manifest: JSON.stringify({ manifest_version: 1, kind: "report", name: project.name, slug: project.slug,
+      entrypoint: "main.lua", capabilities: ["ui", "input"], streams: ["damage"], stream_scope: "instance", filter_mode: "none", assets: [] }, null, 2) + "\n",
+    lua: `-- ${project.name}: accumulate each log independently, then reduce its payload.
+local damage = require("chronicle.v1.events.damage")
+damage.onEvent(function(event)
+  local state = Report.GetState()
+  state.damage = state.damage + event.amount
+end)
+
+Report:Register({
+  initShared = function(parameters) return {} end,
+  initInstance = function(source, shared) return { id = source.id, damage = 0 } end,
+  completeInstance = function(state, shared) return state end,
+  reduce = function(shared, payloads)
+    local result = { damage = 0, logs = #payloads, payloads = payloads }
+    for _, payload in ipairs(payloads) do result.damage = result.damage + payload.damage end
+    return result
+  end,
+  view = function(result)
+    local title = CreateFrame("FontString", "title", UIParent)
+    title:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 12, -12)
+    title:SetText("Total damage: " .. result.damage .. " across " .. result.logs .. " logs")
+    local detail = CreateFrame("FontString", "log-detail", UIParent)
+    detail:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 12, -44)
+    local selected = 1
+    local function showLog()
+      local log = result.payloads[selected]
+      detail:SetText(log and (log.id .. ": " .. log.damage) or "No logs")
+    end
+    local nextLog = CreateFrame("Button", "next-log", UIParent)
+    nextLog:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 12, -76)
+    nextLog:SetSize(140, 28)
+    nextLog:SetText("Next source log")
+    nextLog:SetScript("OnClick", function()
+      if #result.payloads > 0 then selected = selected % #result.payloads + 1 end
+      showLog()
+    end)
+    showLog()
+  end,
+})
+`,
+    readme: `# ${project.name}
+
+Select logs in the Workshop report preview, then Generate. Append more logs to extend the current generation.
+
+- \`project.json\` declares the streams this recipe reads.
+- \`main.lua\` initializes shared data, processes each log, reduces payloads, and draws the result.
+- \`README.md\` documents the recipe. Parameters are optional JSON supplied in the preview.
+`,
+  }
 }

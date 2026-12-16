@@ -20,7 +20,8 @@ import { fetchMapManifest } from "@/pages/Technical/mapManifest";
 import type { PanelRenderProps } from "../types";
 import { MapFloorPicker } from "./MapFloorPicker";
 import { isMeshOnlyInstance, placeableDungeonMesh } from "./dungeonMeshes";
-import type { MapEncounterPositions, MapPositionSample, MapResult } from "./map.processor";
+import type { MapEncounterTrack, MapPositionSample } from "./map.processor";
+import type { MapOverviewResult } from "./mapOverview.processor";
 import {
   clampFreeMapCamera,
   containScaleForCover,
@@ -279,7 +280,7 @@ function RouteLegend({ routes, onHoverEncounter, onFocusEncounter }: {
 }
 
 /** `mini`: just the routes on the map, without the toolbar, zoom hints, route list or caption. */
-export function MapOverview2D({ mini = false, ...props }: PanelRenderProps<MapResult> & { mini?: boolean }) {
+export function MapOverview2D({ mini = false, ...props }: PanelRenderProps<MapOverviewResult> & { mini?: boolean }) {
   const iconBaseUrl = props.context.instance.iconBaseUrl;
   const manifestQuery = useMapManifest(iconBaseUrl);
   const mapShellRef = useRef<HTMLDivElement>(null);
@@ -372,7 +373,7 @@ export function MapOverview2D({ mini = false, ...props }: PanelRenderProps<MapRe
       const positions = props.result.encounters.get(id);
       return encounter && positions ? { encounter, positions } : null;
     })
-    .filter((candidate): candidate is { encounter: Encounter; positions: MapEncounterPositions } => Boolean(candidate))
+    .filter((candidate): candidate is { encounter: Encounter; positions: MapEncounterTrack } => Boolean(candidate))
     .sort((left, right) => left.positions.startMs - right.positions.startMs), [
       props.context.instance.encounters,
       props.context.selectedEncounterIds,

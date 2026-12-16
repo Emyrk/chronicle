@@ -13,6 +13,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/parseerrors"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/registry"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/realmclock"
 	parservanilla "github.com/Emyrk/chronicle/combatlog/parser/vanilla"
 	"github.com/Emyrk/chronicle/combatlog/parser/wotlk/companion"
@@ -23,11 +24,12 @@ import (
 )
 
 type Parser struct {
-	logger  *slog.Logger
-	wowDB   gamedb.SpellFetcher
-	gameDB  gamedb.GameDB
-	scanner *bufio.Scanner
-	format  database.LogFormat
+	normalizeGUID func(guid.GUID) guid.GUID
+	logger        *slog.Logger
+	wowDB         gamedb.SpellFetcher
+	gameDB        gamedb.GameDB
+	scanner       *bufio.Scanner
+	format        database.LogFormat
 
 	lastDate                        time.Time
 	maxTimestampRegression          time.Duration
@@ -63,7 +65,17 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 // records. TBC and WotLK share the event-prefix and base-field layout, but
 // their damage and healing suffixes differ.
 func NewTBC(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
-	return newParser(ctx, logger, r, wowDB, gear, reg)
+	p, err := newParser(ctx, logger, r, wowDB, gear, reg)
+	if err != nil {
+		return nil, err
+	}
+	flavor, _ := parsectx.Flavor(ctx)
+	if flavor.Has(database.FlavorCrusaderStorm) {
+		// Converted Crusader logs use legacy CLEU but retain modern player IDs.
+		// Apply before name/ownership caches and synthetic attribution see the IDs.
+		p.SetGUIDNormalizer(guid.StripProxyPlayerRealm)
+	}
+	return p, nil
 }
 
 func newParser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.GameDB, gear gamedb.GearResolver, reg *registry.Registry) (*Parser, error) {
@@ -94,6 +106,15 @@ func newParser(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB game
 
 func (p *Parser) WithEventHook(event string, hook func(ts time.Time, m *Matched, raw string) ([]messages.Message, error)) {
 	p.eventHook[event] = hook
+}
+
+// SetGUIDNormalizer configures server-specific identity compatibility. Call before
+// Advance so event attribution and Companion state share canonical identities.
+func (p *Parser) SetGUIDNormalizer(normalize func(guid.GUID) guid.GUID) {
+	p.normalizeGUID = normalize
+	if p.companion != nil {
+		p.companion.SetGUIDNormalizer(normalize)
+	}
 }
 
 func (p *Parser) SetSynthetics(s interface {
@@ -231,6 +252,7 @@ func (p *Parser) advance(_ context.Context) (_ []messages.Message, final error) 
 	if err != nil {
 		return nil, err
 	}
+	m.normalizeGUID = p.normalizeGUID
 	defer func() {
 		if final == nil && m.Error() != nil {
 			final = m.Error()

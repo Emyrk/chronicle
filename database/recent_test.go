@@ -258,3 +258,168 @@ func TestListRecentInstanceGroupsPreferReplayOrdersReplaysThenVideos(t *testing.
 	}
 	require.Equal(t, want, paged, "paging walks the same preferred order without gaps or repeats")
 }
+
+func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
+	t.Parallel()
+
+	_, store, realmID := setupParsesTest(t)
+	ctx := testutil.Context(t, testutil.WaitMedium)
+
+	userID := uuid.New()
+	_, err := store.InsertUser(ctx, database.InsertUserParams{ID: userID, Username: "top-raids-user"})
+	require.NoError(t, err)
+
+	const (
+		lookbackDays  int16 = 60
+		policyVersion int16 = 1
+		queryVersion  int16 = 2
+	)
+	now := time.Now().UTC()
+
+	type run struct {
+		name        string
+		category    string
+		startTime   time.Time
+		fullClear   bool
+		bossParses  []float64
+		bossStatus  string
+		duplicateOf uuid.UUID
+	}
+	insertRun := func(r run) uuid.UUID {
+		t.Helper()
+
+		logGroupID := uuid.New()
+		_, err := store.InsertWoWLogGroup(ctx, database.InsertWoWLogGroupParams{
+			ID:        logGroupID,
+			Owner:     userID,
+			LogType:   database.LogTypeV1,
+			CreatedAt: database.Timestamptz(r.startTime),
+			UpdatedAt: database.Timestamptz(r.startTime),
+		})
+		require.NoError(t, err)
+		require.NoError(t, store.InsertParsedLogGroup(ctx, logGroupID))
+
+		instanceID := uuid.New()
+		_, err = store.InsertInstance(ctx, database.InsertInstanceParams{
+			ID:           instanceID,
+			RealmID:      realmID,
+			LogGroupID:   logGroupID,
+			Name:         r.name,
+			HashedSlug:   pgtype.Text{String: instanceID.String(), Valid: true},
+			Capabilities: []string{},
+			StartTime:    database.Timestamptz(r.startTime),
+			EndTime:      database.Timestamptz(r.startTime.Add(time.Hour)),
+			Category:     pgtype.Text{String: r.category, Valid: true},
+		})
+		require.NoError(t, err)
+		store.InsertInstancePlayers(ctx, []database.InsertInstancePlayersParams{
+			{InstanceID: instanceID, UnitGuid: guid.GUID(1), Name: "Tanky", Level: 60, Class: database.WowPlayableClassWARRIOR, Race: database.WowPlayableRaceOrc},
+			{InstanceID: instanceID, UnitGuid: guid.GUID(2), Name: "Stabby", Level: 60, Class: database.WowPlayableClassWARRIOR, Race: database.WowPlayableRaceOrc},
+			{InstanceID: instanceID, UnitGuid: guid.GUID(3), Name: "Healy", Level: 60, Class: database.WowPlayableClassPRIEST, Race: database.WowPlayableRaceTroll},
+		}).Exec(func(_ int, err error) { require.NoError(t, err) })
+
+		runID := instanceID
+		if r.duplicateOf != uuid.Nil {
+			runID = r.duplicateOf
+			require.NoError(t, store.SetDuplicateGroupIDs(ctx, database.SetDuplicateGroupIDsParams{
+				DuplicateGroupID: uuid.NullUUID{UUID: runID, Valid: true},
+				Ids:              []uuid.UUID{runID, instanceID},
+			}))
+		}
+
+		if r.fullClear {
+			end := r.startTime.Add(time.Hour)
+			require.NoError(t, store.InsertInstanceSpeedrun(ctx, database.InsertInstanceSpeedrunParams{
+				InstanceID:           instanceID,
+				InstanceName:         r.name,
+				RealmID:              realmID,
+				Qualified:            true,
+				StartTime:            database.Timestamptz(r.startTime),
+				CompletionTime:       database.Timestamptz(end),
+				DurationMs:           time.Hour.Milliseconds(),
+				RankedStartTime:      database.Timestamptz(r.startTime),
+				RankedCompletionTime: database.Timestamptz(end),
+				RankedDurationMs:     pgtype.Int8{Int64: time.Hour.Milliseconds(), Valid: true},
+				Proof:                []byte("{}"),
+			}))
+		}
+
+		score, err := store.InsertTimeParseScore(ctx, database.InsertTimeParseScoreParams{
+			InstanceID:    instanceID,
+			RunID:         runID,
+			LogGroupID:    uuid.NullUUID{UUID: logGroupID, Valid: true},
+			RealmID:       realmID,
+			Cutoff:        database.Timestamptz(r.startTime),
+			WindowStart:   database.Timestamptz(r.startTime.AddDate(0, 0, -int(lookbackDays))),
+			LookbackDays:  lookbackDays,
+			PolicyVersion: policyVersion,
+			QueryVersion:  queryVersion,
+		})
+		require.NoError(t, err)
+
+		status := r.bossStatus
+		if status == "" {
+			status = "ok"
+		}
+		for i, parse := range r.bossParses {
+			bossStart := r.startTime.Add(time.Duration(i) * 5 * time.Minute)
+			encounter, err := store.InsertEncounter(ctx, database.InsertEncounterParams{
+				ID:         uuid.New(),
+				InstanceID: instanceID,
+				Name:       "Boss",
+				KillType:   database.KillTypeClean,
+				Remaining:  guid.GUIDs{},
+				Boss:       true,
+				StartTime:  database.Timestamptz(bossStart),
+				EndTime:    database.Timestamptz(bossStart.Add(time.Minute)),
+			})
+			require.NoError(t, err)
+			require.NoError(t, store.InsertTimeParseBossScore(ctx, database.InsertTimeParseBossScoreParams{
+				TimeParseScoreID:   score.ID,
+				EncounterID:        encounter.ID,
+				EncounterName:      "Boss",
+				DurationMs:         time.Minute.Milliseconds(),
+				ServerPreciseScore: parse,
+				ServerDisplayScore: int16(parse),
+				ServerStatus:       status,
+				RealmStatus:        "ok",
+			}))
+		}
+		return instanceID
+	}
+
+	recent := now.Add(-24 * time.Hour)
+	goodID := insertRun(run{name: "Molten Core", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{80, 90}})
+	bestID := insertRun(run{name: "Blackwing Lair", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{99, 95}})
+	// A second upload of the best run scores lower; the run is listed once, by its best upload.
+	insertRun(run{name: "Blackwing Lair", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{60}, duplicateOf: bestID})
+	// None of these belong on the board.
+	insertRun(run{name: "Molten Core", category: "raid", startTime: recent, fullClear: false, bossParses: []float64{100}})
+	insertRun(run{name: "Stratholme", category: "dungeon", startTime: recent, fullClear: true, bossParses: []float64{100}})
+	insertRun(run{name: "Molten Core", category: "raid", startTime: now.AddDate(0, 0, -20), fullClear: true, bossParses: []float64{100}})
+	insertRun(run{name: "Molten Core", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{100}, bossStatus: "sample_too_small"})
+
+	params := database.ListTopRaidRunsParams{
+		LookbackDays:  lookbackDays,
+		PolicyVersion: policyVersion,
+		QueryVersion:  queryVersion,
+		StartTime:     database.Timestamptz(now.AddDate(0, 0, -7)),
+		LimitCount:    10,
+	}
+	rows, err := store.ListTopRaidRuns(ctx, params)
+	require.NoError(t, err)
+	require.Len(t, rows, 2)
+	require.Equal(t, bestID, rows[0].ID)
+	require.InDelta(t, 97, rows[0].KillTimeParse, 0.001)
+	require.EqualValues(t, 2, rows[0].BossKills)
+	require.EqualValues(t, 3, rows[0].PlayerCount)
+	require.JSONEq(t, `{"WARRIOR": 2, "PRIEST": 1}`, string(rows[0].ClassCounts))
+	require.Equal(t, goodID, rows[1].ID)
+	require.InDelta(t, 85, rows[1].KillTimeParse, 0.001)
+
+	params.InstanceNames = []string{"Molten Core"}
+	rows, err = store.ListTopRaidRuns(ctx, params)
+	require.NoError(t, err)
+	require.Len(t, rows, 1)
+	require.Equal(t, goodID, rows[0].ID)
+}

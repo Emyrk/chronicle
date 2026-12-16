@@ -152,7 +152,7 @@ describe("bossMinis", () => {
     expect(fetchMock).toHaveBeenCalledWith("https://icons.example/root/miniatures/manifest.json");
   });
 
-  it("prefers miniatures, falls back to game models, and supports game-model-only mode", () => {
+  it("uses game models exclusively and leaves miniature-only units on standard markers", () => {
     const published = {
       miniatures: new Map([
         [1, { url: "https://icons.example/miniature-one.glb", mapScale: 1.25 }],
@@ -164,11 +164,12 @@ describe("bossMinis", () => {
       ]),
     };
 
-    expect(replayModel(1, published, false)).toEqual({ url: "https://icons.example/miniature-one.glb", mapScale: 1.25, kind: "miniature" });
-    expect(replayModel(3, published, false)).toEqual({ url: "https://icons.example/game-three.glb", mapScale: 1.5, kind: "game" });
-    expect(replayModel(1, published, true)).toEqual({ url: "https://icons.example/game-one.glb", mapScale: 2, kind: "game" });
-    expect(replayModel(2, published, true)).toBeUndefined();
-    expect(replayModel(4, published, false)).toBeUndefined();
+    expect(replayModel(1, published)).toEqual({ url: "https://icons.example/game-one.glb", mapScale: 2, kind: "game" });
+    expect(replayModel(3, published)).toEqual({ url: "https://icons.example/game-three.glb", mapScale: 1.5, kind: "game" });
+    expect(replayModel(2, published)).toBeUndefined();
+    expect(replayModel(4, published)).toBeUndefined();
+    expect(replayModel(undefined, published)).toBeUndefined();
+    expect(replayModel(1, undefined)).toBeUndefined();
   });
 
   it("uses only models published by the manifest", () => {

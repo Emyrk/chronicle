@@ -10,8 +10,9 @@ import { guildAttributes, rankingPlayerAttributes } from "@/components/EntityMen
 const MEDAL_ICONS: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" }
 
 function formatDuration(seconds: number): string {
-  const minutes = Math.floor(seconds / 60)
-  const secs = Math.round(seconds % 60)
+  const totalSeconds = Math.round(seconds)
+  const minutes = Math.floor(totalSeconds / 60)
+  const secs = totalSeconds % 60
   return `${minutes}:${String(secs).padStart(2, "0")}`
 }
 
@@ -83,7 +84,7 @@ export function RankingsTable({ entries, loading = false, metric = "dps", mobile
                 />
                 <span className="min-w-0 flex-1 truncate font-semibold" {...rankingPlayerAttributes(entry)}>{entry.player_name}</span>
                 <span className="shrink-0 font-mono text-sm font-bold tabular-nums" title={metricTitle(entry, metric)}>
-                  {Math.round(metricValue(entry, metric)).toLocaleString()}
+                  {Math.round(metricValue(entry, metric)).toLocaleString()} {metric}
                 </span>
               </div>
               <div className="mt-1 flex min-w-0 items-center gap-2 text-xs">

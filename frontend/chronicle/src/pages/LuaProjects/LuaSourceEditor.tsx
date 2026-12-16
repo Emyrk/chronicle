@@ -213,14 +213,14 @@ export function LuaSourceEditor({ project, onUploaded, onWorkingCopy, proposedSo
   const message = error || validation
   return <section aria-label="Lua source editor" className="flex h-full min-h-0 flex-col bg-background">
     <div className="flex items-center gap-2 border-b border-border bg-card/60 pr-2">
-      {files && project.kind === "panel" && <div className="flex self-stretch" role="tablist" aria-label="Project files">
+      {files && (project.kind === "panel" || project.kind === "report") && <div className="flex self-stretch" role="tablist" aria-label="Project files">
         {(["lua", "manifest", "readme"] as const).map(tab => <button key={tab} id={`lua-editor-tab-${tab}`} type="button" role="tab" aria-selected={active === tab} aria-controls={`lua-editor-panel-${tab}`}
           className={`-mb-px border-b-2 border-r border-r-border px-4 py-2 font-mono text-xs ${focusRing} ${active === tab ? "border-b-primary bg-background text-foreground" : "border-b-transparent text-muted-foreground hover:text-foreground"}`}
           onClick={() => setActive(tab)}>{tabLabel[tab]}</button>)}
       </div>}
     </div>
     <div className="relative min-h-0 flex-1">
-      {loading ? <p role="status" className="p-4 text-sm text-muted-foreground">Loading source…</p> : files && project.kind === "panel" ? <>
+      {loading ? <p role="status" className="p-4 text-sm text-muted-foreground">Loading source…</p> : files && (project.kind === "panel" || project.kind === "report") ? <>
         <div id="lua-editor-panel-lua" role="tabpanel" aria-labelledby="lua-editor-tab-lua" hidden={active !== "lua"} className="h-full">
           <LuaCodeMirror key={identity} value={files.lua} onChange={lua => edit("lua", lua)} disabled={saving} />
         </div>
@@ -231,7 +231,7 @@ export function LuaSourceEditor({ project, onUploaded, onWorkingCopy, proposedSo
           <textarea aria-label="README.md" className="styled-scrollbar block h-full w-full resize-none bg-background p-4 font-mono text-[13px] leading-relaxed focus-visible:outline-none" value={files.readme} disabled={saving}
             placeholder="# My module&#10;&#10;Markdown shown on the module's page. Leave empty for no README." onChange={event => edit("readme", event.target.value)} />
         </div>
-      </> : !error && <p className="p-4 text-sm text-muted-foreground">This editor currently supports panel projects only.</p>}
+      </> : !error && <p className="p-4 text-sm text-muted-foreground">This editor currently supports panel and report projects only.</p>}
     </div>
     <div className="flex min-h-8 items-center gap-3 border-t border-border bg-card/60 px-3 py-1 text-xs">
       {message ? <p role="alert" className="text-destructive">{message}</p>

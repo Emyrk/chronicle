@@ -47,12 +47,14 @@ export const FLOOR_SLICE_MS = 6;
 
 /** A recorded position, in scene units, at replay time `ms`. */
 export interface FloorSample {
+  breakBefore?: boolean;
   ms: number;
   x: number;
   z: number;
 }
 
 export interface FloorTrackUnit {
+  exclusions?: readonly { start: number; end: number }[];
   guid: string;
   /** In replay order. */
   samples: readonly FloorSample[];
@@ -71,6 +73,7 @@ export interface FloorTrackOptions {
 
 /** One unit's chosen floor (`y`, scene units; NaN where there is none) at each step of its path. */
 export interface FloorTrack {
+  exclusions?: readonly { start: number; end: number }[];
   ms: Float64Array;
   x: Float64Array;
   z: Float64Array;
@@ -108,6 +111,7 @@ const EMPTY_PATH: UnitPath = { guid: "", ms: [], x: [], z: [], restart: [], samp
 
 /** Whether the unit can have walked from `a` to `b`, or the path restarts at `b`. */
 function restartsAt(a: FloorSample, b: FloorSample, scale: number): boolean {
+  if (b.breakBefore) return true;
   const yards = Math.hypot(b.x - a.x, b.z - a.z) / scale;
   const dt = b.ms - a.ms;
   if (dt > RESTART_GAP_MS && yards > RESTART_GAP_YARDS) return true;
@@ -308,6 +312,7 @@ export function startFloorTrackBuild(options: FloorTrackOptions, now: () => numb
         const path = paths[chosen]!;
         if (path.ms.length > 0) {
           tracks.set(path.guid, {
+            exclusions: units[chosen]?.exclusions,
             ms: Float64Array.from(path.ms),
             x: Float64Array.from(path.x),
             z: Float64Array.from(path.z),
@@ -344,7 +349,8 @@ export function buildFloorTracks(options: FloorTrackOptions): FloorTracks {
  * `tolerance` from the path it was built from (other data: the caller falls
  * back to probing).
  */
-export function floorTrackAt(track: FloorTrack, ms: number, x: number, z: number, tolerance: number): number | null {
+export function floorTrackAt(track: FloorTrack, ms: number, x: number, z: number, tolerance: number, strictSupport = false): number | null {
+  if (track.exclusions?.some(interval => ms > interval.start && ms < interval.end)) return null;
   const last = track.ms.length - 1;
   if (last < 0) return null;
   // The last step at or before `ms`.
@@ -367,10 +373,12 @@ export function floorTrackAt(track: FloorTrack, ms: number, x: number, z: number
     if (Math.hypot(px - x, pz - z) <= tolerance) {
       const a = floorOf(low);
       const b = floorOf(next);
-      if (a === null || b === null) return a ?? b;
+      if (strictSupport && t === 0) return a;
+      if (strictSupport && t === 1) return b;
+      if (a === null || b === null) return strictSupport ? null : a ?? b;
       return a + (b - a) * t;
     }
-    if (near(next)) return floorOf(next);
+    if (!strictSupport && near(next)) return floorOf(next);
   }
   // Samples logged at the same time: any of their steps.
   for (let i = low; i >= 0 && track.ms[i] === track.ms[low]; i--) if (near(i)) return floorOf(i);

@@ -120,6 +120,7 @@ func (s *Service) setupRoutes() {
 	s.router.Get("/consumables", s.handleGetConsumables)
 	s.router.Get("/consumable-disambiguations", s.handleGetConsumableDisambiguations)
 	s.router.Get("/talent-trees", s.handleGetTalentTrees)
+	s.router.Get("/spec-inference-triggers", specInferenceTriggersHandler(s.db.TalentTrees))
 }
 
 type SpellResponse struct {

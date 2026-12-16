@@ -38,6 +38,15 @@ describe("getInstanceBackground", () => {
     );
   });
 
+  it.each([
+    ["The Barrow Deeps", "LoadScreenBarrowDeeps"],
+    ["Hyjal Summit", "LoadScreenHyjalSummit"],
+  ])("returns the Forever loading screen for %s case-insensitively", (name, screen) => {
+    const background = `/c/images/loadingscreens/${screen}.webp`;
+    expect(getInstanceBackground(name)).toBe(background);
+    expect(getInstanceBackground(name.toLowerCase())).toBe(background);
+  });
+
   it("returns the City of Dalaran loading screen case-insensitively", () => {
     const background = "https://icons.chronicleclassic.com/forever/loadingscreens/2959-7e4b16c03c4a4ca4-city-of-dalaran.webp";
     expect(getInstanceBackground("City of Dalaran")).toBe(background);

@@ -7,7 +7,8 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { TrendingUp } from "lucide-react";
+import { ChevronDown, ChevronUp, TrendingUp } from "lucide-react";
+import { createPortal } from "react-dom";
 import { ResponsiveLine, type LineSeries, type LineCustomSvgLayerProps } from "@nivo/line";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -40,6 +41,17 @@ import { getTimelineHoverSnapshot, type TimelineHoverSnapshot } from "./timeline
 import { getSeriesConfigs, getTimelineSettings, hydrateFromPanelOption, serializeTimelineConfig } from "./timelineTypes";
 
 import { useTimeRangeContextOptional } from "../../TimeRangeContext";
+import { clipTimelinePoints, type TimelinePoint } from "./timelineZoom";
+import { TimelineOverview, type TimelineRange } from "./TimelineOverview";
+import { TimelineLegendMenu, type LegendPlayer } from "./TimelineLegendMenu";
+import { TimelineLineEditor, TimelineQuickAdd } from "./TimelineQuickAdd";
+import { copyLine, quickAddUnits } from "./timelineQuickAdd";
+import { toast } from "sonner";
+import { pinnedPlayer, retargetSeries, unitWithPets } from "../lineChartLink";
+import type { TimelineSeriesConfig } from "./timelineTypes";
+import { describeEntityFilterSides, followedSelections, resolveEntityScope, selectionBadge } from "../entityScope";
+import { EntityScopeDetails, SelectionBadge } from "../EntityScopeDetails";
+import { HintTooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip/tooltip";
 
 /**
  * Create the Timeline panel definition.
@@ -147,7 +159,7 @@ const TIMELINE_DURABILITY_PANEL: PanelDefinition<StatusResult, StatusProcessorEv
   render: () => null,
 };
 
-function TimelineContent({ result, durationMs, panelContext: pc, panelOption, setPanelContext, setPanelOption, context }: PanelRenderProps<TimelineResult>) {
+function TimelineContent({ result, durationMs, panelContext: pc, panelOption, setPanelContext, setPanelOption, context, headerSlot, flipCard }: PanelRenderProps<TimelineResult>) {
   const isMobile = useIsMobile();
   const CHART_MARGIN = isMobile ? CHART_MARGIN_MOBILE : CHART_MARGIN_DESKTOP;
 
@@ -192,6 +204,16 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     hydrated.current = true;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- intentionally runs once
 
+  // Re-read the series when the stored option changes from outside this panel
+  // (e.g. "Add to line chart" from a meter row's Alt+click menu).
+  useEffect(() => {
+    if (!setPanelContext) return;
+    const restored = hydrateFromPanelOption(panelOption);
+    if (!restored) return;
+    if (JSON.stringify(restored.timelineSeries) === JSON.stringify(pc?.timelineSeries)) return;
+    setPanelContext({ ...(pc ?? {}), ...restored });
+  }, [panelOption]); // eslint-disable-line react-hooks/exhaustive-deps -- only external option changes
+
   // Sync hiddenSeries when panelContext is hydrated externally (e.g. by parent hydrateContext
   // or preset switch). Track the serialised series config so we re-apply when it changes.
   const lastSyncedSeriesRef = useRef<string | null>(null);
@@ -203,12 +225,6 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     lastSyncedSeriesRef.current = key;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize externally hydrated panel config
     setHiddenSeries(new Set(settings.hiddenSeries ?? []));
-  }, [pc]);
-
-  // Current series IDs from config — used to filter stale results during reprocessing
-  const activeSeriesIds = useMemo(() => {
-    const configs = getSeriesConfigs(pc);
-    return new Set(configs.map((c) => c.id));
   }, [pc]);
 
   // Total duration in seconds — use encounter duration, not last-event time
@@ -265,14 +281,19 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
   // Convert processor result → nivo series, applying per-series aggregation.
   // Filters out stale series that no longer exist in config (e.g., after deletion).
+  // Name/color/aggregation come from the current config, so every configured
+  // line (even one with no matching events, e.g. a player who did no damage in
+  // this fight) gets a legend entry and a flat line instead of vanishing.
+  const seriesMeta = useMemo(
+    () => new Map(getSeriesConfigs(pc).map((cfg) => [cfg.id, { name: cfg.name, color: cfg.color, aggregation: cfg.aggregation }])),
+    [pc],
+  );
+
   const data = useMemo(() => {
     const series: ColoredSeries[] = [];
 
-    for (const [seriesId, rawBins] of result.series.entries()) {
-      if (!activeSeriesIds.has(seriesId)) continue;
-
-      const meta = result.seriesMeta.get(seriesId);
-      if (!meta) continue;
+    for (const [seriesId, meta] of seriesMeta.entries()) {
+      const rawBins = result.series.get(seriesId) ?? [];
 
       // Apply aggregation (runs on raw sums, instant — no reprocessing)
       const displayBins = applyAggregation(rawBins, result.binMs, meta.aggregation);
@@ -286,22 +307,124 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     }
 
     return series;
-  }, [result, totalBins, activeSeriesIds]);
+  }, [result, totalBins, seriesMeta]);
   // Build legend from all series (before filtering hidden ones)
+  const entityScope = useMemo(() => resolveEntityScope(context), [context]);
   const legendData = useMemo(() => {
-    return data.map((s) => ({
-      id: s.id,
-      label: result.seriesMeta.get(String(s.id))?.name ?? String(s.id),
-      color: s.color ?? "#888",
-      hidden: hiddenSeries.has(String(s.id)),
-    }));
-  }, [data, result.seriesMeta, hiddenSeries]);
+    const configs = new Map(getSeriesConfigs(pc).map((cfg) => [cfg.id, cfg]));
+    return data.map((s) => {
+      const label = seriesMeta.get(String(s.id))?.name ?? String(s.id);
+      const filters = configs.get(String(s.id))?.filters ?? [];
+      return {
+        id: s.id,
+        label,
+        color: s.color ?? "#888",
+        hidden: hiddenSeries.has(String(s.id)),
+        badge: selectionBadge(filters, entityScope),
+        sides: describeEntityFilterSides(filters, entityScope),
+        follows: followedSelections(filters).size > 0,
+        // The processor only creates a series once an event matches it.
+        empty: !result.series.has(String(s.id)),
+        pinnedGuid: (() => {
+          const cfg = configs.get(String(s.id));
+          return cfg ? pinnedPlayer(cfg, context.instance.players)?.guid : undefined;
+        })(),
+      };
+    });
+  }, [data, seriesMeta, hiddenSeries, pc, entityScope, context.instance.players, result.series]);
+
+  const legendPlayers = useMemo<LegendPlayer[]>(
+    () => Object.entries(context.instance.players ?? {})
+      .map(([guid, player]) => ({ guid, name: player.name, className: player.class }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    [context.instance.players],
+  );
+  const [legendMenuId, setLegendMenuId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [legendCollapsed, setLegendCollapsed] = useState(false);
+
+  // Persist a new series list (and hidden set) to panelContext + panelOption.
+  const saveSeries = useCallback((configs: TimelineSeriesConfig[], hidden: Set<string>) => {
+    const settings = getTimelineSettings(pc);
+    const newSettings = { ...settings, hiddenSeries: hidden.size > 0 ? [...hidden] : undefined };
+    setHiddenSeries(hidden);
+    setPanelContext?.({ ...(pc ?? {}), timelineSeries: configs, timelineSettings: newSettings });
+    if (setPanelOption) {
+      const tokens = (panelOption ?? "").split(",").filter((t) => t && !t.startsWith("tl:"));
+      tokens.push(`tl:${serializeTimelineConfig(configs, newSettings)}`);
+      setPanelOption(tokens.join(","));
+    }
+  }, [pc, panelOption, setPanelContext, setPanelOption]);
+
+  const removeSeries = useCallback((seriesId: string) => {
+    const configs = getSeriesConfigs(pc).filter((cfg) => cfg.id !== seriesId);
+    const hidden = new Set(hiddenSeries);
+    hidden.delete(seriesId);
+    saveSeries(configs, hidden);
+  }, [pc, hiddenSeries, saveSeries]);
+
+  const addSeries = useCallback((series: TimelineSeriesConfig) => {
+    saveSeries([...getSeriesConfigs(pc), series], hiddenSeries);
+  }, [pc, hiddenSeries, saveSeries]);
+
+  const lineUnits = useMemo(
+    () => quickAddUnits(context.instance.players, context.instance.units),
+    [context.instance.players, context.instance.units],
+  );
+
+  const saveEditedSeries = useCallback((edited: TimelineSeriesConfig) => {
+    saveSeries(getSeriesConfigs(pc).map((cfg) => (cfg.id === edited.id ? edited : cfg)), hiddenSeries);
+  }, [pc, hiddenSeries, saveSeries]);
+
+  const copySeries = useCallback((seriesId: string) => {
+    const target = getSeriesConfigs(pc).find((cfg) => cfg.id === seriesId);
+    if (!target) return;
+    copyLine(target);
+    toast.success(`Copied "${target.name}". Paste it from a line chart's + Add menu.`);
+  }, [pc]);
+
+  const changeSeriesPlayer = useCallback((seriesId: string, guid: string) => {
+    const configs = getSeriesConfigs(pc);
+    const target = configs.find((cfg) => cfg.id === seriesId);
+    const players = context.instance.players;
+    const pin = target ? pinnedPlayer(target, players) : null;
+    const player = players?.[guid];
+    if (!target || !pin || !player) return;
+    const next = retargetSeries(
+      target,
+      pin,
+      { guid, name: player.name, className: player.class, guids: unitWithPets(guid, context.instance.units) },
+      players?.[pin.guid]?.name,
+      configs.map((cfg) => cfg.color),
+    );
+    // Switching to a player already on the chart under the same id would duplicate it.
+    if (next.id !== seriesId && configs.some((cfg) => cfg.id === next.id)) return;
+    const hidden = new Set([...hiddenSeries].map((id) => (id === seriesId ? next.id : id)));
+    saveSeries(configs.map((cfg) => (cfg.id === seriesId ? next : cfg)), hidden);
+  }, [pc, hiddenSeries, saveSeries, context.instance.players, context.instance.units]);
 
   // Filter hidden series from chart data
   const visibleData = useMemo(() => {
     if (hiddenSeries.size === 0) return data;
     return data.filter((s) => !hiddenSeries.has(String(s.id)));
   }, [data, hiddenSeries]);
+
+  // Zoom to the selected time range: the x-axis spans only the selection and
+  // lines are clipped to it so the y-axis scales to the visible values.
+  const committedZoom = useMemo(() => {
+    if (!timeRange?.enabled || timeRange.startOffsetMs == null || timeRange.endOffsetMs == null) return null;
+    const lo = Math.max(0, Math.min(timeRange.startOffsetMs, timeRange.endOffsetMs) / 1000);
+    const hi = Math.min(totalSec, Math.max(timeRange.startOffsetMs, timeRange.endOffsetMs) / 1000);
+    return hi > lo ? { lo, hi } : null;
+  }, [timeRange, totalSec]);
+  // Live range while dragging the overview strip; committed on release.
+  const [previewZoom, setPreviewZoom] = useState<TimelineRange | null>(null);
+  const zoomRange = previewZoom ?? committedZoom;
+
+  const chartData = useMemo(() => {
+    if (!zoomRange) return visibleData;
+    return visibleData.map((s) => ({ ...s, data: clipTimelinePoints(s.data as TimelinePoint[], zoomRange.lo, zoomRange.hi) }));
+  }, [visibleData, zoomRange]);
 
   const toggleSeries = useCallback((seriesId: string) => {
     setHiddenSeries((prev) => {
@@ -372,7 +495,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         return;
       }
 
-      const snapshot = getTimelineHoverSnapshot(visibleData, scale.invert(plotX), result.binMs, result.seriesMeta);
+      const snapshot = getTimelineHoverSnapshot(visibleData, scale.invert(plotX), result.binMs, seriesMeta);
       if (!snapshot) {
         setTimelineHover(null);
         return;
@@ -397,7 +520,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           : { x, plotWidth, snapshot };
       });
     },
-    [CHART_MARGIN, drag?.active, clientXToSec, result.binMs, result.seriesMeta, visibleData],
+    [CHART_MARGIN, drag?.active, clientXToSec, result.binMs, seriesMeta, visibleData],
   );
 
   const handleMouseUp = useCallback(
@@ -438,6 +561,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
   const dragStartSec = drag?.startSec ?? 0;
   const dragCurrentSec = drag?.currentSec ?? 0;
   const dragActive = drag?.active ?? false;
+  const zoomed = zoomRange != null;
 
   const durabilityLayer = useCallback(
     ({ innerHeight, innerWidth, xScale }: LineCustomSvgLayerProps<ColoredSeries>) => {
@@ -447,8 +571,9 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       return (
         <g aria-label={`${durabilityUsesActual ? "Actual" : "Estimated"} raid durability background`}>
           {durabilityBars.map((bar, index) => {
-            const x1 = scale(bar.startSec);
-            const x2 = scale(bar.endSec);
+            const x1 = Math.max(0, scale(bar.startSec));
+            const x2 = Math.min(innerWidth, scale(bar.endSec));
+            if (x2 <= x1) return null;
             const height = Math.max(1, innerHeight * bar.percent / 100);
             return (
               <rect
@@ -482,15 +607,16 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
   );
 
   const phaseAnnotationLayer = useCallback(
-    ({ innerHeight, xScale }: LineCustomSvgLayerProps<ColoredSeries>) => {
+    ({ innerHeight, innerWidth, xScale }: LineCustomSvgLayerProps<ColoredSeries>) => {
       if (phaseAnnotations.length === 0) return null;
       const scale = xScale as unknown as D3ScaleLinear;
 
       return (
         <g aria-label="Timeline annotations">
           {phaseAnnotations.map((phase, index) => {
-            const startX = scale(phase.startSec);
-            const endX = scale(phase.endSec);
+            const startX = Math.max(0, scale(phase.startSec));
+            const endX = Math.min(innerWidth, scale(phase.endSec));
+            if (endX <= startX) return null;
             const width = Math.max(1, endX - startX);
             return (
               <g key={phase.id}>
@@ -542,6 +668,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
         <g aria-label="Player death annotations">
           {deathAnnotations.map((annotation) => {
             const x = scale(annotation.offsetSec);
+            if (x < 0 || x > innerWidth) return null;
             const label = formatTimelineDeathAnnotation(annotation);
             const hovered = hoveredDeathOffsetSec === annotation.offsetSec;
             const tooltipLines = annotation.deaths.map((death) => `${death.playerName} died`);
@@ -631,8 +758,8 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       const scale = xScale as unknown as D3ScaleLinear;
       const elements: React.ReactNode[] = [];
 
-      // Saved time-range highlight
-      if (trEnabled && trStart != null && trEnd != null) {
+      // Saved time-range highlight (the zoomed view already shows only the range)
+      if (trEnabled && trStart != null && trEnd != null && !zoomed) {
         const x1 = scale(trStart / 1000);
         const x2 = scale(trEnd / 1000);
         elements.push(
@@ -669,7 +796,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
       return elements.length > 0 ? <>{elements}</> : null;
     },
-    [trEnabled, trStart, trEnd, dragActive, dragStartSec, dragCurrentSec],
+    [trEnabled, trStart, trEnd, zoomed, dragActive, dragStartSec, dragCurrentSec],
   );
 
   if (isMobile && context.selectedEncounterIds.length > 1) {
@@ -680,7 +807,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     );
   }
 
-  if (visibleData.length === 0 && data.length === 0) {
+  if (result.series.size === 0) {
     const durabilityNeedsSingleEncounter = durabilitySelected && context.selectedEncounterIds.length > 1;
     return (
       <div className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center">
@@ -698,9 +825,143 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
     );
   }
 
+  // The legend floats in the title row's empty right side when the panel has one,
+  // hanging down over the chart, so it covers less of the plot.
+  const legendInHeader = Boolean(headerSlot) && !isMobile;
+  // Click a row to toggle the line; its ⋯ menu copies, retargets or removes it.
+  const legend = (
+      <div
+        className={cn("pointer-events-none absolute flex flex-col gap-0.5 select-none rounded-md border border-transparent bg-zinc-950/35 p-1 transition-colors duration-150 hover:border-white/5 hover:bg-zinc-950/80 hover:shadow-sm hover:backdrop-blur-sm", legendInHeader ? "right-0 -top-3.5 z-20" : "top-2 right-2")}
+        data-lesson-target="legend"
+        onMouseEnter={() => setTimelineHover(null)}
+        onMouseMove={(event) => event.stopPropagation()}
+      >
+        {legendCollapsed ? (
+          <button
+            type="button"
+            title="Show legend"
+            aria-label="Show legend"
+            className="pointer-events-auto flex cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100"
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); setLegendCollapsed(false); }}
+          >
+            <span className="mr-0.5">Legend</span>
+            {legendData.map((item) => (
+              <span
+                key={String(item.id)}
+                className="inline-block h-2 w-2 rounded-full"
+                style={{
+                  backgroundColor: item.hidden ? "transparent" : item.color,
+                  border: item.hidden ? `1.5px solid ${item.color}` : "none",
+                }}
+              />
+            ))}
+            <ChevronDown className="h-3 w-3" />
+          </button>
+        ) : (
+        <>
+        <div className="mb-0.5 flex items-center justify-between gap-3 border-b border-white/10 pb-0.5 pl-1">
+          <span className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Legend</span>
+          <div className="flex items-center gap-0.5">
+          <TimelineQuickAdd series={getSeriesConfigs(pc)} units={lineUnits} onAdd={addSeries} />
+          <button
+            type="button"
+            title="Minimize legend"
+            aria-label="Minimize legend"
+            className="pointer-events-auto flex cursor-pointer items-center gap-0.5 rounded px-1 text-[10px] text-zinc-400 hover:bg-zinc-700/60 hover:text-zinc-100"
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); setLegendCollapsed(true); }}
+          >
+            Hide
+            <ChevronUp className="h-3 w-3" />
+          </button>
+          </div>
+        </div>
+        {legendData.map((item) => {
+          const config = getSeriesConfigs(pc).find((cfg) => cfg.id === String(item.id));
+          const row = (
+          <div className="group flex items-center justify-end gap-0.5 [&>*]:pointer-events-auto">
+          <HintTooltip delayDuration={120}>
+          <TooltipTrigger asChild>
+          <button
+            type="button"
+            className="flex items-center gap-1.5 text-[11px] leading-4 px-1 py-px rounded hover:bg-zinc-800/60 transition-colors cursor-pointer"
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); toggleSeries(String(item.id)); }}
+            onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setLegendMenuId(String(item.id)); }}
+          >
+            <span
+              className="inline-block h-2 w-2 rounded-full shrink-0"
+              style={{
+                backgroundColor: item.hidden ? "transparent" : item.color,
+                border: item.hidden ? `1.5px solid ${item.color}` : "none",
+              }}
+            />
+            <span
+              className="truncate max-w-[140px]"
+              style={{
+                color: item.hidden ? "#71717a" : item.empty ? "#f87171" : "#d4d4d8",
+                textDecoration: item.hidden ? "line-through" : "none",
+              }}
+            >
+              {item.label}
+            </span>
+            {item.badge && !item.hidden && (
+              <SelectionBadge text={item.badge} />
+            )}
+          </button>
+          </TooltipTrigger>
+          <TooltipContent side="left" hideArrow className="max-w-72 px-2.5 py-2">
+            <EntityScopeDetails label={item.label} color={item.color} sides={item.sides} follows={item.follows} />
+            {item.empty && (
+              <div className="mt-1.5 border-t border-white/10 pt-1.5 text-[11px] text-red-400">
+                No data in the selected fights
+              </div>
+            )}
+          </TooltipContent>
+          </HintTooltip>
+          <TimelineLegendMenu
+            label={item.label}
+            hidden={item.hidden}
+            open={legendMenuId === String(item.id)}
+            onOpenChange={(open) => setLegendMenuId(open ? String(item.id) : null)}
+            onToggle={() => toggleSeries(String(item.id))}
+            onRemove={() => removeSeries(String(item.id))}
+            onCopy={() => copySeries(String(item.id))}
+            onEdit={() => setEditingId(String(item.id))}
+            canRemove={legendData.length > 1}
+            players={item.pinnedGuid ? legendPlayers : undefined}
+            currentPlayer={item.pinnedGuid}
+            onChangePlayer={(guid) => changeSeriesPlayer(String(item.id), guid)}
+          />
+          </div>
+          );
+          if (!config) return <div key={String(item.id)}>{row}</div>;
+          return (
+            <TimelineLineEditor
+              key={String(item.id)}
+              line={config}
+              others={getSeriesConfigs(pc).filter((cfg) => cfg.id !== config.id)}
+              units={lineUnits}
+              open={editingId === config.id}
+              onOpenChange={(open) => setEditingId(open ? config.id : null)}
+              onSave={saveEditedSeries}
+              onOpenSettings={flipCard}
+            >
+              {row}
+            </TimelineLineEditor>
+          );
+        })}
+        </>
+        )}
+      </div>
+  );
+
   return (
+    <div className="flex h-full w-full flex-col">
+    {legendInHeader && headerSlot && createPortal(<div className="relative w-0 self-start">{legend}</div>, headerSlot)}
     <div
-      className="relative w-full h-full"
+      className="relative min-h-0 w-full flex-1 select-none"
       style={{ cursor: "crosshair" }}
       data-lesson-target="time-range"
       ref={containerRef}
@@ -711,10 +972,13 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
       onDoubleClick={handleDoubleClick}
     >
       <ResponsiveLine
-        data={visibleData}
+        data={chartData}
+        // Path morphing between different point counts (zoom in/out) leaves
+        // stale, misplaced lines, so changes render immediately.
+        animate={false}
         colors={(d) => (d as ColoredSeries).color ?? "#888"}
         margin={CHART_MARGIN}
-        xScale={{ type: "linear", min: 0, max: totalSec }}
+        xScale={{ type: "linear", min: zoomRange?.lo ?? 0, max: zoomRange?.hi ?? totalSec, nice: false }}
         yScale={{ type: "linear", min: 0, stacked: false }}
         axisBottom={{
           tickSize: 5,
@@ -756,40 +1020,7 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
 
       <TimelineHoverOverlay hover={dragActive ? null : timelineHover} margin={CHART_MARGIN} />
 
-      {/* Clickable legend — click to toggle series visibility */}
-      <div
-        className="absolute top-2 right-2 flex flex-col gap-0.5 select-none"
-        data-lesson-target="legend"
-        onMouseEnter={() => setTimelineHover(null)}
-        onMouseMove={(event) => event.stopPropagation()}
-      >
-        {legendData.map((item) => (
-          <button
-            key={String(item.id)}
-            type="button"
-            className="flex items-center gap-1.5 text-[11px] leading-4 px-1 py-px rounded hover:bg-zinc-800/60 transition-colors cursor-pointer"
-            onMouseDown={(e) => e.stopPropagation()}
-            onClick={(e) => { e.stopPropagation(); toggleSeries(String(item.id)); }}
-          >
-            <span
-              className="inline-block h-2 w-2 rounded-full shrink-0"
-              style={{
-                backgroundColor: item.hidden ? "transparent" : item.color,
-                border: item.hidden ? `1.5px solid ${item.color}` : "none",
-              }}
-            />
-            <span
-              className="truncate max-w-[90px]"
-              style={{
-                color: item.hidden ? "#52525b" : "#a1a1aa",
-                textDecoration: item.hidden ? "line-through" : "none",
-              }}
-            >
-              {item.label}
-            </span>
-          </button>
-        ))}
-      </div>
+      {!legendInHeader && legend}
 
       {/* Hint when time range is active */}
       {trEnabled && (
@@ -801,6 +1032,18 @@ function TimelineContent({ result, durationMs, panelContext: pc, panelOption, se
           Reset Selection
         </button>
       )}
+    </div>
+    {committedZoom && timeRange && (
+      <TimelineOverview
+        series={visibleData}
+        totalSec={totalSec}
+        range={committedZoom}
+        onPreview={setPreviewZoom}
+        onCommit={(r) => timeRange.setRange(r.lo * 1000, r.hi * 1000)}
+        marginLeft={CHART_MARGIN.left}
+        marginRight={CHART_MARGIN.right}
+      />
+    )}
     </div>
   );
 }

@@ -21,7 +21,11 @@ import type { PanelDefinition, PanelRenderProps } from "../types";
 import { fetchUnitModelUrls } from "./bossMinis";
 import { dungeonMeshBytes, dungeonMeshLiquid, dungeonMeshUrl } from "./dungeonMeshes";
 import { mapProcessor, type MapProcessorEvent, type MapResult } from "./map.processor";
+import { mapOverviewProcessor, type MapOverviewResult } from "./mapOverview.processor";
+import { usePanelAggregation } from "../usePanelAggregation";
 import type { MapLivePresence } from "./MapView3D";
+import { YoggMapNotice } from "./YoggMapNotice";
+import { MimironStaticMapNotice } from "./MimironStaticMapNotice";
 import { MapFloorPicker } from "./MapFloorPicker";
 import { EncounterFloorProvider } from "./EncounterFloorProvider";
 import { MapOverview2D } from "./MapOverview2D";
@@ -74,6 +78,15 @@ const MapView3D = lazy(() => import("./MapView3D"));
 const VideoRenderDialog = lazy(() => import("./VideoRenderDialog"));
 
 const NO_PLAN_ITEMS: readonly PlanItem[] = [];
+/** The full replay processor, run by the 3D replay itself: the Map panel's own result is positions only. */
+const REPLAY_PANEL: PanelDefinition<MapResult, MapProcessorEvent> = {
+  ...mapProcessor,
+  label: "Map",
+  icon: null,
+  keybinds: [],
+  syncDataMode: "full",
+  render: () => null,
+};
 const RAID_FRAMES_PANEL = createRaidFramesPanel();
 const UNIT_AURAS_PANEL = createUnitAurasPanel();
 
@@ -196,7 +209,7 @@ export function isMiniMapOption(option: string | null | undefined): boolean {
  * `overlay`: drawn on the map's top-right corner, always there; it fades while
  * the card's title row (which has its own Expand) shows over it.
  */
-function ExpandMapButton({ context, overlay = false }: { context: PanelRenderProps<MapResult>["context"]; overlay?: boolean }) {
+function ExpandMapButton({ context, overlay = false }: { context: PanelRenderProps<MapOverviewResult>["context"]; overlay?: boolean }) {
   if (!context.onApplyPreset) return null;
   return (
     <button
@@ -549,7 +562,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
   // A mesh-only instance (no map artwork) has nothing but the mesh to show:
   // the switch is on and stays on.
   const meshOnly = ready?.meshOnly ?? false;
-  const meshWanted = show3D && (meshOn || meshOnly);
+  const meshWanted = show3D && !ready?.ground.positionOnly && (meshOn || meshOnly);
   const iconBaseUrl = props.context.instance.iconBaseUrl;
   // The manifest's mesh entry (one object per cached manifest, not rebuilt
   // per render) keys the request: a changed entry re-requests the mesh.
@@ -562,9 +575,15 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
   useEffect(() => {
     if (prefetchUrl) dungeonMeshBytes(prefetchUrl).catch(() => {});
   }, [prefetchUrl]);
+  const meshCalibration = ready?.meshCalibration;
+  const strictFloorSupport = meshCalibration !== undefined;
   const dungeonMesh = useMemo((): DungeonMeshRequest | null =>
-    meshWanted && mesh && meshUrl ? { url: meshUrl, bounds: mesh.bounds, liquid: dungeonMeshLiquid(mesh) } : null,
-  [mesh, meshUrl, meshWanted]);
+    meshWanted && mesh && meshUrl ? {
+      url: meshUrl, bounds: mesh.bounds, liquid: dungeonMeshLiquid(mesh),
+      expectedSHA256: meshCalibration?.sha256,
+      strictFloorSupport,
+    } : null,
+  [mesh, meshUrl, meshWanted, meshCalibration?.sha256, strictFloorSupport]);
   const focusCentre = ready?.focusCentre ?? null;
   const fitZoom = ready?.fitByDefault ? ready.autoFit?.zoom ?? null : null;
   const focus = useMemo((): MapSceneFocus | null =>
@@ -727,7 +746,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
     ? "Walk mode: waiting for the 3D map to load"
     : "Walk mode unavailable: this map has no world scale";
   // Planning only needs the rendered floor; it does not depend on yard calibration.
-  const canPlan = show3D && (!meshWanted || meshState === "ready");
+  const canPlan = show3D && (!ready.ground.positionOnly || worldCoordinates) && (!meshWanted || meshState === "ready");
   // A unit frame's Follow: the cinematic camera on that unit (resumed if the
   // user had pinned a framing); again, or taking the camera, stops it.
   const followUnit = (guid: string) => {
@@ -883,6 +902,12 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
       {!mobile && (props.headerSlot ? createPortal(headerControls, props.headerSlot) : <div className="flex justify-end px-1">{headerControls}</div>)}
       {/* The card has no padding (hoverHeader): the full map keeps a thin window frame a hair inside it, the mini map runs to the edges. */}
       <div className={cn("group/map relative min-h-0 flex-1 overflow-hidden bg-black/70", !mini && !mobile && !immersive && "rounded-sm border border-white/15")}>
+        {ready.ground.positionOnly && (
+          <div className="pointer-events-none absolute left-2 top-2 z-30 rounded bg-black/80 px-2 py-1 text-xs text-white/80">
+            Map unavailable · showing position-only replay
+            <span className="block text-white/60">Flat map{!worldCoordinates ? " · relative positions, yard scale unavailable" : ""}</span>
+          </div>
+        )}
         {mobile && !mobileWorldOpen ? (
           <>
             <div className="pointer-events-none absolute inset-0">{view2D}</div>
@@ -928,7 +953,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
               cutKey={cutKey}
               onUnitClick={setTarget}
               effectSettings={effectSettings}
-              topDownKey={topDownKey}
+              topDownKey={topDownKey + (ready.ground.positionOnly ? 1 : 0)}
               walking={walking}
               onWalkingChange={setWalking}
               mobileInput={mobileWorldOpen ? mobileInput : null}
@@ -1147,7 +1172,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
               }}
               disabled={!canPlan}
               aria-pressed={planOpen}
-              title={canPlan ? planOpen ? "Close planning" : "Plan: draw markers, arrows, ranges and player spots on the floor" : "Planning needs the 3D map (Map settings → World → 3D map)"}
+              title={canPlan ? planOpen ? "Close planning" : "Plan: draw markers, arrows, ranges and player spots on the floor" : ready.ground.positionOnly && !worldCoordinates ? "Planning unavailable: position-only replay has no yard scale" : "Planning needs the 3D map (Map settings → World → 3D map)"}
               aria-label="Plan"
               className={cn(
                 "absolute right-2 top-[4.5rem] z-40 grid h-7 w-7 place-items-center rounded-sm border border-black/80 shadow-[0_4px_16px_rgba(0,0,0,.5)] disabled:opacity-40",
@@ -1285,6 +1310,8 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
           {immersive && <FullscreenReplayBar />}
         </>)}
       </div>
+      <MimironStaticMapNotice active={onMesh && (!mobile || mobileWorldOpen)} calibrationId={meshCalibration?.id} />
+      <YoggMapNotice active={onMesh && (!mobile || mobileWorldOpen)} calibrationId={meshCalibration?.id} />
       {!mini && !mobile && jumps.length > 0 && ready.runStartMs !== null && (
         <div className="flex flex-col gap-1 px-3 py-2">
           <div className="relative h-1.5 rounded bg-white/10" aria-hidden>
@@ -1325,7 +1352,7 @@ function SingleEncounterReplayMap({ wholeRun = false, onExitWholeRun, mini = fal
   );
 }
 
-function MapTelemetryWarning({ props, children }: { props: PanelRenderProps<MapResult>; children: ReactNode }) {
+function MapTelemetryWarning({ props, children }: { props: PanelRenderProps<MapOverviewResult>; children: ReactNode }) {
   const [dismissedInstances, setDismissedInstances] = useLocalStorage<unknown>(MAP_TELEMETRY_WARNING_STORAGE_KEY, []);
   const instanceId = props.context.instance.id;
   const showWarning = props.variant !== "overlay"
@@ -1363,7 +1390,34 @@ function MapTelemetryWarning({ props, children }: { props: PanelRenderProps<MapR
   );
 }
 
-function MapContent({ forceMini = false, ...props }: PanelRenderProps<MapResult> & { forceMini?: boolean }) {
+type ReplayMapHostProps = PanelRenderProps<MapOverviewResult> & Omit<ReplayMapProps, keyof PanelRenderProps<MapResult>>;
+
+/** The 3D replay, with the full replay data it processes for itself. */
+function ReplayMap({ wholeRun, onExitWholeRun, mini, mobile, ...props }: ReplayMapHostProps) {
+  const replay = usePanelAggregation({
+    panel: REPLAY_PANEL,
+    context: props.context,
+    panelOption: props.panelOption ?? null,
+    panelContext: props.panelContext ?? null,
+  });
+  return (
+    <SingleEncounterReplayMap
+      {...props}
+      result={replay.result}
+      loading={replay.loading}
+      processing={replay.processing}
+      error={replay.error}
+      totalEvents={replay.totalEvents}
+      processingTimeMs={replay.processingTimeMs}
+      wholeRun={wholeRun}
+      onExitWholeRun={onExitWholeRun}
+      mini={mini}
+      mobile={mobile}
+    />
+  );
+}
+
+function MapContent({ forceMini = false, ...props }: PanelRenderProps<MapOverviewResult> & { forceMini?: boolean }) {
   const [wholeRun, setWholeRun] = useState(false);
   const isMobile = useIsMobile();
   // The Mini Map panel is always mini; a Map panel is mini with the (older) "mini" option.
@@ -1372,7 +1426,7 @@ function MapContent({ forceMini = false, ...props }: PanelRenderProps<MapResult>
   if (isMobile) {
     return (
       <MapTelemetryWarning props={props}>
-        <SingleEncounterReplayMap {...props} mobile wholeRun={selectedCount !== 1} />
+        <ReplayMap {...props} mobile wholeRun={selectedCount !== 1} />
       </MapTelemetryWarning>
     );
   }
@@ -1380,14 +1434,14 @@ function MapContent({ forceMini = false, ...props }: PanelRenderProps<MapResult>
   if (presentation === "replay-3d" && selectedCount !== 1) {
     return (
       <MapTelemetryWarning props={props}>
-        <SingleEncounterReplayMap {...props} mini={mini} wholeRun onExitWholeRun={() => setWholeRun(false)} />
+        <ReplayMap {...props} mini={mini} wholeRun onExitWholeRun={() => setWholeRun(false)} />
       </MapTelemetryWarning>
     );
   }
   if (presentation === "replay-3d") {
     return (
       <MapTelemetryWarning props={props}>
-        <SingleEncounterReplayMap {...props} mini={mini} />
+        <ReplayMap {...props} mini={mini} />
       </MapTelemetryWarning>
     );
   }
@@ -1448,9 +1502,10 @@ function MapMessage({ title, detail, children }: { title: string; detail: string
 }
 
 /** The Map panel; `mini` makes the Mini Map panel (just the replay, for small spots like the Summary). */
-export function createMapPanel({ mini = false }: { mini?: boolean } = {}): PanelDefinition<MapResult, MapProcessorEvent> {
+export function createMapPanel({ mini = false }: { mini?: boolean } = {}): PanelDefinition<MapOverviewResult> {
   return {
-    ...mapProcessor,
+    // Positions only: the 3D replay processes its own, much larger, data when it opens.
+    ...(mapOverviewProcessor as PanelDefinition<MapOverviewResult>),
     label: mini ? "Mini Map" : "Map",
     icon: <MapIcon className="h-4 w-4" />,
     keybinds: MAP_CONTROL_KEYBINDS,

@@ -154,6 +154,10 @@ test("Miniature Foundry edits tabletop and original game models", async () => {
   assert.match(page, /id="animation-timeline"/);
   assert.match(page, /mixer\.stopAllAction\(\)/);
   assert.match(page, /mixer\.clipAction\(activeClip\)/);
+  // Apply Stand and refresh cached skinned bounds before measuring size or grounding.
+  assert.match(page, /activeAction\.reset\(\)\.play\(\);mixer\.update\(0\);model\.updateMatrixWorld\(true\)/);
+  assert.match(page, /installClips\(gltf\.animations,'Stand'\);model\.traverse\(child=>\{if\(child\.isSkinnedMesh\)child\.computeBoundingBox\(\);\}\);const nativeBox=/);
+  assert.match(page, /modelRoot\.updateMatrixWorld\(true\);model\.traverse\(child=>\{if\(child\.isSkinnedMesh\)child\.computeBoundingBox\(\);\}\);\s*let box=/);
   assert.match(page, /mixer\?\.update\(delta\*playbackSpeed\)/);
   assert.match(page, /activeAction\.time=Math\.min/);
   assert.match(page, /item\.animation_path\?previewURL\(item\.animation_path\):null/);

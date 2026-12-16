@@ -48,6 +48,7 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 		// Blackwing Lair
 		NewBWLPassiveController,
 		NewBroodlordLashlayer,
+		NewFiremaw,
 		NewBroodlordWhelp,
 		NewRazorgore(flavor),
 		NewRazorAdCharacter(flavor),
@@ -111,6 +112,8 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 			// Zul'Gurub
 			NewPortalOfMadness,
 			// Timbermaw Hold
+			NewArchdruidKronn,
+			NewKronnSummon,
 			NewKarrsh,
 			NewChieftainPartath,
 			NewOrmanos,
@@ -144,6 +147,8 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 			NewIncantagos,
 			NewManascaleSuppressor,
 			NewNightmareCrawler,
+			NewLingeringAstrologist,
+			NewGreenAffinity,
 			// Emerald Sanctum
 			NewSolnius,
 		)...)

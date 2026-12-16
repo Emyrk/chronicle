@@ -31,8 +31,8 @@ export const SERVERS: ServerEntry[] = [
     tagline: "WotLK with PlayerBots",
     description:
       "Laid-back WotLK 3.3.5a community server built around AzerothCore and PlayerBots. Designed to support small-group progression with bot-assisted dungeon and raid play.",
-    logo: "servers/oldmanwarcraft/logo.png",
-    banner: "servers/oldmanwarcraft/banner.webp",
+    logo: "/chronicle-logo.png",
+    banner: "/servers/oldmanwarcraft/banner.webp",
     accentColor: "#d97706",
     expansion: "wotlk",
     client: "3.3.5a",

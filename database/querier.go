@@ -206,6 +206,7 @@ type sqlcQuerier interface {
 	DeleteDataGrant(ctx context.Context, arg DeleteDataGrantParams) error
 	DeleteDataset(ctx context.Context, id uuid.UUID) error
 	DeleteDatasetCacheGenerations(ctx context.Context, datasetID uuid.UUID) error
+	DeleteDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) error
 	DeleteDatasetTalentTrees(ctx context.Context, datasetID uuid.UUID) error
 	DeleteDiscordAnnouncement(ctx context.Context, id uuid.UUID) error
 	DeleteDiscordAnnouncementSource(ctx context.Context, arg DeleteDiscordAnnouncementSourceParams) error
@@ -399,6 +400,9 @@ type sqlcQuerier interface {
 	// rather than by timestamp. Two genuine drops of the same item in one
 	// night survive as drop 1 and drop 2.
 	GetCharacterLoot(ctx context.Context, arg GetCharacterLootParams) ([]GetCharacterLootRow, error)
+	// Lifetime public loot, grouped by item after the same run/nth-drop deduplication
+	// as recent loot. Keep the earliest acquisition and its instance together.
+	GetCharacterLootHistory(ctx context.Context, arg GetCharacterLootHistoryParams) ([]GetCharacterLootHistoryRow, error)
 	// Character history: ALL deduplicated parses over the lookback window.
 	// Returns every (run_id, encounter) parse — not just one best per encounter.
 	// Duplicate uploads of the same run collapse to one row per encounter even
@@ -427,6 +431,7 @@ type sqlcQuerier interface {
 	// Returns row counts for each per-dataset data table, plus whether talent
 	// trees have been imported. Used by the dataset management UI.
 	GetDatasetImportSummary(ctx context.Context, datasetID uuid.UUID) (GetDatasetImportSummaryRow, error)
+	GetDatasetSpellRankChains(ctx context.Context, datasetID uuid.UUID) ([]WorldSpellChain, error)
 	GetDatasetTalentTrees(ctx context.Context, datasetID uuid.UUID) ([]byte, error)
 	GetDeploymentInfo(ctx context.Context) (DeploymentInfo, error)
 	GetDiscordAnnouncement(ctx context.Context, id uuid.UUID) (GuildDiscordLogAnnouncement, error)
@@ -561,7 +566,7 @@ type sqlcQuerier interface {
 	GetPendingInferenceClientToolRequestByThreadForUpdate(ctx context.Context, arg GetPendingInferenceClientToolRequestByThreadForUpdateParams) (InferenceClientToolRequest, error)
 	GetPlayerGearHistory(ctx context.Context, arg GetPlayerGearHistoryParams) ([]GetPlayerGearHistoryRow, error)
 	// Do not tenant-filter: switching sites must not bypass the account limit.
-	// Limit per workflow so future guild proofs have an independent cooldown.
+	// The tenth most recent character proof (first for other purposes) sets the cooldown.
 	// The existing proof_requests_applicant_created index supports this lookup.
 	GetProofCooldown(ctx context.Context, arg GetProofCooldownParams) (pgtype.Timestamptz, error)
 	GetProofRequest(ctx context.Context, id uuid.UUID) (ProofRequest, error)
@@ -727,6 +732,7 @@ type sqlcQuerier interface {
 	InsertBlogFeedback(ctx context.Context, arg InsertBlogFeedbackParams) (BlogFeedback, error)
 	InsertCustomPanelRelease(ctx context.Context, arg InsertCustomPanelReleaseParams) (CustomPanelRelease, error)
 	InsertDataset(ctx context.Context, arg InsertDatasetParams) (Dataset, error)
+	InsertDatasetSpellRankChain(ctx context.Context, arg InsertDatasetSpellRankChainParams) error
 	InsertDerivedConsumableBuffs(ctx context.Context, datasetID uuid.UUID) (int64, error)
 	InsertDerivedConsumables(ctx context.Context, datasetID uuid.UUID) (int64, error)
 	InsertDiscordMembershipGrantCheck(ctx context.Context, arg InsertDiscordMembershipGrantCheckParams) (DiscordMembershipGrantCheck, error)
@@ -1151,6 +1157,11 @@ type sqlcQuerier interface {
 	ListTimeParseReplacementLogGroups(ctx context.Context, arg ListTimeParseReplacementLogGroupsParams) ([]uuid.UUID, error)
 	// Locate surviving uploads for logical runs whose source log group is deleted.
 	ListTimeParseReplacementLogGroupsForDeletedLogGroup(ctx context.Context, arg ListTimeParseReplacementLogGroupsForDeletedLogGroupParams) ([]uuid.UUID, error)
+	// Ranks full raid clears that started in the window by their average
+	// server-wide boss kill-time parse, the same score the instance page shows.
+	// One row per logical run: its best-scoring upload. Starts from
+	// idx_log_instances_start_time, then reads the stored time-parse rows.
+	ListTopRaidRuns(ctx context.Context, arg ListTopRaidRunsParams) ([]ListTopRaidRunsRow, error)
 	ListUnmaterializedLeaderboardPlayerCareers(ctx context.Context, arg ListUnmaterializedLeaderboardPlayerCareersParams) ([]ListUnmaterializedLeaderboardPlayerCareersRow, error)
 	ListUploadKeysByRealm(ctx context.Context, realmID uuid.UUID) ([]ListUploadKeysByRealmRow, error)
 	ListUserCustomPanelInstallations(ctx context.Context, userID uuid.UUID) ([]ListUserCustomPanelInstallationsRow, error)
@@ -1172,6 +1183,7 @@ type sqlcQuerier interface {
 	ListWoWServers(ctx context.Context) ([]WowServer, error)
 	ListWoWServersByTenantID(ctx context.Context, tenantID uuid.NullUUID) ([]WowServer, error)
 	ListWorlds(ctx context.Context) ([]World, error)
+	LockDatasetSpellRankSnapshot(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockEventRepairItem(ctx context.Context, arg LockEventRepairItemParams) (EventRepairItem, error)
 	LockEventRepairOperation(ctx context.Context, arg LockEventRepairOperationParams) (EventRepairOperation, error)
 	LockLeaderboardCareerPublication(ctx context.Context, arg LockLeaderboardCareerPublicationParams) (uuid.UUID, error)
@@ -1223,6 +1235,8 @@ type sqlcQuerier interface {
 	PreviewEncounterDifficultyBackfillBatch(ctx context.Context, arg PreviewEncounterDifficultyBackfillBatchParams) (PreviewEncounterDifficultyBackfillBatchRow, error)
 	// One statement snapshot: no source, canonical, or dirty-row locks. Missing
 	// stages yield only available evidence. No normalized parse score is selected.
+	// Clean and partial encounters both confirm a boss kill. Use the existing ranked
+	// player metrics and boss duration, not the full encounter's trash activity.
 	ProjectLeaderboardRun(ctx context.Context, arg ProjectLeaderboardRunParams) ([]ProjectLeaderboardRunRow, error)
 	PruneLuaProjectArtifacts(ctx context.Context, id uuid.UUID) error
 	PruneParsedInstanceFromLogOutput(ctx context.Context, arg PruneParsedInstanceFromLogOutputParams) error

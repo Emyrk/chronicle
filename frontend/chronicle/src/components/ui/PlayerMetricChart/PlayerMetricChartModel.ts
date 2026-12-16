@@ -20,6 +20,7 @@ export interface PlayerMetricChartData {
   playerName: string
   className: string
   specialization: string
+  inferredSpecialization?: boolean
   subSpec?: string
   specializationIconUrl?: string
   value: number

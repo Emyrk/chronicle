@@ -10,21 +10,27 @@ import { iconUrl } from "@/config/iconUrl";
 import { useIconBaseUrl } from "@/hooks/useDatasetId";
 import { getQualityBorderClass, getQualityTextClass } from "../types";
 
+import { Button } from "@/components/ui/button";
+
 const MAX_ITEMS = 8;
 
 interface LootCardProps {
   items?: readonly ArmoryLootItem[];
   isLoading: boolean;
+  historyHref?: string;
 }
 
 /** Most recent loot the character received. */
-export function LootCard({ items, isLoading }: LootCardProps) {
+export function LootCard({ items, isLoading, historyHref }: LootCardProps) {
   const loot = (items ?? []).slice(0, MAX_ITEMS);
 
   return (
     <Card className="h-full gap-0 py-4">
       <CardHeader className="pb-3">
-        <CardTitle>Loot received</CardTitle>
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle>Loot received</CardTitle>
+          {historyHref && <Button variant="outline" size="sm" asChild><Link to={historyHref}>View all loot</Link></Button>}
+        </div>
         <CardDescription>
           {loot.length > 0 ? "Most recent items" : "No loot recorded"}
         </CardDescription>

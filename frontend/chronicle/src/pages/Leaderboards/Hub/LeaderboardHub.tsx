@@ -320,7 +320,7 @@ export function LeaderboardHub({
     { label: set ? `${set.length} bosses` : (scope.boss ?? "Full clear") },
     ...(scope.cls ? [{ label: CLASS_DISPLAY[scope.cls], color: CLASS_CSS_VAR[scope.cls] }] : []),
     ...(scope.spec ? [{ label: scope.spec, color: CLASS_CSS_VAR[scope.cls!] }] : []),
-    ...(scope.subSpec ? [{ label: scope.subSpec, color: CLASS_CSS_VAR[scope.cls!] }] : []),
+    ...(scope.subSpec !== undefined ? [{ label: scope.subSpec || "None", color: CLASS_CSS_VAR[scope.cls!] }] : []),
   ]
 
   const changeRole = (next: HubRole) => {

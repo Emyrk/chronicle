@@ -80,41 +80,69 @@ def quad_is_hole(c, i, j):
 
 
 def read_mh2o(buf, off, size, chunk_list):
-    """-> list of (chunk index, [quads]) ; quad = 4 world xyz corners."""
-    base = off
+    """Read height/depth (format 0) liquids, rejecting unsupported or corrupt data.
+
+    Zeroes outside active quads are legal. Never guess an active height from the
+    layer's mean or treat an unsupported vertex format as float heights.
+    """
+    def checked(relative, length):
+        if relative < 0 or length < 0 or relative + length > size or off + relative + length > len(buf):
+            raise ValueError("malformed MH2O payload range")
+        return off + relative
+
+    checked(0, 256 * 12)
     out = []
     for ci in range(256):
-        oi, nlayers, _oa = struct.unpack_from("<3I", buf, base + 12 * ci)
+        oi, nlayers, _oa = struct.unpack_from("<3I", buf, off + 12 * ci)
         if not nlayers:
             continue
+        if ci >= len(chunk_list) or oi < 256 * 12:
+            raise ValueError("malformed MH2O chunk/layer index")
+        checked(oi, nlayers * 24)
         c = chunk_list[ci]
         quads = []
-        for L in range(nlayers):
-            o = base + oi + 24 * L
+        for layer in range(nlayers):
+            o = off + oi + 24 * layer
             ltype, lvf, minh, maxh, xoff, yoff, w, h, obits, overt = struct.unpack_from("<HHffBBBBII", buf, o)
+            if lvf != 0:
+                raise ValueError("unsupported MH2O vertex format %d" % lvf)
+            if not (math.isfinite(minh) and math.isfinite(maxh) and minh <= maxh
+                    and 0 < w <= 8 and 0 < h <= 8 and xoff + w <= 8 and yoff + h <= 8):
+                raise ValueError("malformed MH2O dimensions/heights")
             n = (w + 1) * (h + 1)
-            heights = None
-            if overt and not (abs(maxh - minh) < 1e-3):
-                cand = np.frombuffer(buf, "<f4", n, base + overt).astype(np.float64)
-                if np.all(np.isfinite(cand)) and cand.min() >= minh - 1 and cand.max() <= maxh + 1:
-                    heights = cand
-            if heights is None:
-                heights = np.full(n, minh if abs(maxh - minh) < 1e-3 else (minh + maxh) / 2)
+            if overt:
+                # Format 0 contains float heights followed by one depth byte per vertex.
+                if overt < 256 * 12:
+                    raise ValueError("malformed MH2O vertex offset")
+                pos = checked(overt, n * 5)
+                heights = np.frombuffer(buf, "<f4", n, pos).astype(np.float64)
+            elif minh == maxh:
+                heights = np.full(n, minh)
+            else:
+                raise ValueError("MH2O varying heights without vertex data")
             bits = None
             if obits:
                 nb = (w * h + 7) // 8
-                bits = buf[base + obits: base + obits + nb]
+                if obits < 256 * 12:
+                    raise ValueError("malformed MH2O mask offset")
+                pos = checked(obits, nb)
+                bits = buf[pos:pos + nb]
             for cy in range(h):
                 for cx in range(w):
                     k = cy * w + cx
                     if bits is not None and not (bits[k // 8] >> (k % 8)) & 1:
                         continue
+                    indices = [cy * (w + 1) + cx, cy * (w + 1) + cx + 1,
+                               (cy + 1) * (w + 1) + cx, (cy + 1) * (w + 1) + cx + 1]
+                    if any(not math.isfinite(heights[i]) or not minh - 1e-3 <= heights[i] <= maxh + 1e-3
+                           for i in indices):
+                        raise ValueError("malformed MH2O active vertex height")
                     r, col = yoff + cy, xoff + cx
 
                     def P(dr, dc):
                         return (c["x0"] - (r + dr) * UNIT, c["y0"] - (col + dc) * UNIT,
                                 heights[(cy + dr) * (w + 1) + (cx + dc)])
-                    quads.append((P(0, 0), P(1, 0), P(1, 1), P(0, 1)))  # counter-clockwise from +z
+                    quads.append((P(0, 0), P(1, 0), P(1, 1), P(0, 1)))
         if quads:
             out.append((ci, quads))
     return out
@@ -149,7 +177,27 @@ def read_tex0_adt(path, big_alpha):
     return mdid, per_chunk
 
 
-def decode_alpha(mcal, ofs, flags, big_alpha):
+def decode_alpha(mcal, ofs, flags, big_alpha, strict=False):
+    if strict:
+        payload = mcal[ofs:]
+        if flags & 0x200:
+            decoded = bytearray()
+            p = 0
+            while p < len(payload) and len(decoded) < 4096:
+                cmd = payload[p]
+                p += 1
+                count = cmd & 0x7F
+                needed = 1 if cmd & 0x80 else count
+                if not count or p + needed > len(payload) or len(decoded) + count > 4096:
+                    raise ValueError("malformed MCAL RLE run")
+                decoded.extend(bytes([payload[p]]) * count if cmd & 0x80 else payload[p:p + count])
+                p += needed
+            if len(decoded) != 4096 or p != len(payload):
+                raise ValueError("malformed MCAL RLE length")
+            return np.frombuffer(bytes(decoded), np.uint8).reshape(64, 64).astype(np.float32) / 255.0
+        if len(payload) != (4096 if big_alpha else 2048):
+            raise ValueError("malformed MCAL raw alpha length")
+
     if flags & 0x200:  # RLE, 8-bit
         out = bytearray()
         p = ofs
@@ -191,14 +239,17 @@ def _mcnk_range(buf, off, size, rel, length, what):
     return pos
 
 
-def read_monolithic_adt(path):
-    """Normalize a 1.12 monolithic ADT to the split-reader shape.
+def read_monolithic_adt(path, big_alpha=False, layout="monolithic-1.12"):
+    """Normalize explicitly selected 1.12 or Wrath monolithic ADTs to the split-reader shape.
 
     Legacy MCNK header offsets point directly at MCVT/MCLY/MCAL payloads. Reading them avoids
     treating MCNR bytes as nested chunk headers, which is unreliable in observed 1.12 files.
     M2 placements are counted but intentionally not normalized into geometry. WMO placements
     resolve their name through MWID/MWMO and use the same placement shape as modern obj0 data.
     """
+    if layout not in ("monolithic-1.12", "monolithic-3.3.5"):
+        raise ValueError("unsupported monolithic ADT layout: %s" % layout)
+    wrath = layout == "monolithic-3.3.5"
     with open(path, "rb") as source:
         buf = source.read()
     out = {"chunks": [], "mh2o": None, "textures": [], "m2_placements": 0, "wmo_placements": []}
@@ -254,16 +305,50 @@ def read_monolithic_adt(path):
                 tex, layer_flags, alpha_ofs, _effect = struct.unpack_from("<4I", buf, lp + 16 * i)
                 layers.append({"tex": tex, "flags": layer_flags, "ofs": alpha_ofs})
             if nlayers > 1:
-                ap = _mcnk_range(buf, off, size, mcal_rel, mcal_size, "MCAL")
-                mcal = buf[ap:ap + mcal_size]
+                # Wrath's MCNK size includes the 8-byte MCAL header, while the
+                # payload-relative offset already skips it. Do not consume MCSE.
+                # Patched build 12340 has stale nested MCAL length words (often
+                # 4 or 512) in all examined multilayer chunks. MCNK's span and
+                # MCLY offsets are authoritative; exact layer decoding below
+                # rejects truncation/overruns rather than trusting that word.
+                alpha_size = mcal_size - 8 if wrath else mcal_size
+                ap = _mcnk_range(buf, off, size, mcal_rel, alpha_size, "MCAL")
+                if wrath and buf[ap - 8:ap - 4] != b"LACM":
+                    raise ValueError("malformed MCAL header")
+                if wrath:
+                    # Other MCNK section offsets target their payloads too. Use
+                    # their headers as hard boundaries even when MCAL's nested
+                    # length is stale, so truncated alpha cannot consume MCSE.
+                    boundaries = [off + size]
+                    for field, tag in ((0x14, b"TVCM"), (0x18, b"RNCM"), (0x1C, b"YLCM"),
+                                       (0x20, b"FRCM"), (0x2C, b"HSCM"), (0x58, b"ESCM"), (0x60, b"QLCM")):
+                        relative = struct.unpack_from("<I", buf, off + field)[0]
+                        # An explicitly empty MCSH can share MCAL's offset.
+                        if field == 0x2C and struct.unpack_from("<I", buf, off + 0x30)[0] == 0:
+                            continue
+                        if relative and relative >= mcal_rel:
+                            if relative < 136 or relative > size or buf[off + relative - 8:off + relative - 4] != tag:
+                                raise ValueError("malformed MCAL following section offset/tag")
+                            boundaries.append(off + relative - 8)
+                    if ap + alpha_size > min(boundaries):
+                        raise ValueError("malformed MCAL span overlaps following section")
+                mcal = buf[ap:ap + alpha_size]
             else:
                 mcal = b""
             alphas = [None]
-            for layer in layers[1:]:
-                if layer["ofs"] + 2048 > len(mcal):
-                    raise ValueError("malformed MCAL layer offset %d (alpha size %d)" %
-                                     (layer["ofs"], len(mcal)))
-                alphas.append(decode_alpha(mcal, layer["ofs"], layer["flags"], False))
+            for li, layer in enumerate(layers[1:], 1):
+                if wrath:
+                    if not layer["flags"] & 0x100:
+                        raise ValueError("unsupported MCAL overlay without use-alpha flag")
+                    end = layers[li + 1]["ofs"] if li + 1 < len(layers) else len(mcal)
+                    if not 0 <= layer["ofs"] < end <= len(mcal) or (li == 1 and layer["ofs"] != 0):
+                        raise ValueError("malformed MCAL layer offsets")
+                    alphas.append(decode_alpha(mcal[layer["ofs"]:end], 0, layer["flags"], big_alpha, strict=True))
+                else:
+                    if layer["ofs"] + 2048 > len(mcal):
+                        raise ValueError("malformed MCAL layer offset %d (alpha size %d)" %
+                                         (layer["ofs"], len(mcal)))
+                    alphas.append(decode_alpha(mcal, layer["ofs"], layer["flags"], big_alpha))
             out["chunks"].append({"ix": ix, "iy": iy, "x0": pos[0], "y0": pos[1],
                                   "holes_hi": None, "holes_lo": holes_lo, "heights": heights,
                                   "layers": layers, "alphas": alphas})
@@ -581,13 +666,17 @@ def main():
     ap.add_argument("--m2-yaw", type=float, default=180.0, help="yaw offset (deg) for M2 placements")
     a = ap.parse_args()
     mdir = a.map_dir
-    cfg = yaml.safe_load(open(os.path.join(mdir, "map.yaml")))
+    with open(os.path.join(mdir, "map.yaml")) as source:
+        cfg = yaml.safe_load(source)
     crop = cfg.get("crop")
     raw = os.path.join(mdir, "raw")
-    tiles = json.load(open(os.path.join(raw, "tiles.json")))
-    fetch = json.load(open(os.path.join(mdir, "fetch.json")))
+    with open(os.path.join(raw, "tiles.json")) as source:
+        tiles = json.load(source)
+    with open(os.path.join(mdir, "fetch.json")) as source:
+        fetch = json.load(source)
     layout = fetch.get("layout", "split")
-    big_alpha = bool(fetch.get("mphd_flags", 0) & 0x84)  # 0x4 big alpha, 0x80 height texturing -> 8-bit maps
+    # Wrath uses MPHD 0x4; split modern ADTs also support 0x80 height texturing.
+    big_alpha = bool(fetch.get("mphd_flags", 0) & (0x4 if layout == "monolithic-3.3.5" else 0x84))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     texdir = os.path.join(os.path.dirname(os.path.abspath(a.out)), "textures")
     os.makedirs(texdir, exist_ok=True)
@@ -606,11 +695,11 @@ def main():
 
     for t in tiles:
         tag = "%02d_%02d" % (t["x"], t["y"])
-        if layout == "monolithic-1.12":
+        if layout in ("monolithic-1.12", "monolithic-3.3.5"):
             rootp = os.path.join(raw, "adt", tag + ".adt")
             if not os.path.exists(rootp):
                 continue
-            root = read_monolithic_adt(rootp)
+            root = read_monolithic_adt(rootp, big_alpha=big_alpha if layout == "monolithic-3.3.5" else False, layout=layout)
             mdid = [legacy_texture_key(name) for name in root["textures"]]
             per_chunk = [{"layers": c["layers"], "alphas": c["alphas"]} for c in root["chunks"]]
             stats["m2_placements_omitted"] = stats.get("m2_placements_omitted", 0) + root["m2_placements"]
@@ -653,7 +742,7 @@ def main():
                 obj.quads("liquid_%s" % tag, quads, "liquid")
                 stats["water_quads"] += len(quads)
         # WMO placements. Legacy monolithic ADTs resolve named MWID/MWMO entries in read_monolithic_adt.
-        placements = root["wmo_placements"] if layout == "monolithic-1.12" else read_obj0_modf(
+        placements = root["wmo_placements"] if layout in ("monolithic-1.12", "monolithic-3.3.5") else read_obj0_modf(
             os.path.join(raw, "adt", tag + "_obj0.adt"))
         for n, pl in enumerate(placements):
             # keep a WMO whose MODF extents overlap the crop (not just its origin: the Lordaeron palace
@@ -703,7 +792,7 @@ def main():
                     obj.quads("liquid_wmo_%s_%s_%d_%03d" % (pl["fid"], tag, n, gi), lq, "liquid")
             stats["wmo_instances"] += 1
         # M2 doodads (spike)
-        if a.m2 and layout != "monolithic-1.12":
+        if a.m2 and layout not in ("monolithic-1.12", "monolithic-3.3.5"):
             for n, pl in enumerate(read_obj0_mddf(os.path.join(raw, "adt", tag + "_obj0.adt"))):
                 wx, wy = MAPC - pl["pos"][2], MAPC - pl["pos"][0]
                 if crop and not (crop["x"][0] <= wx <= crop["x"][1] and crop["y"][0] <= wy <= crop["y"][1]):
@@ -735,7 +824,8 @@ def main():
     stats["triangles"] = obj.ntri
     stats["wmo_skipped"] = sorted(set(stats["wmo_skipped"]))
     stats["m2_skipped"] = sorted(stats["m2_skipped"])
-    json.dump(stats, open(os.path.splitext(a.out)[0] + ".stats.json", "w"), indent=2)
+    with open(os.path.splitext(a.out)[0] + ".stats.json", "w") as output:
+        json.dump(stats, output, indent=2)
     print("wrote %s: %s" % (a.out, json.dumps(stats)), file=sys.stderr)
 
 

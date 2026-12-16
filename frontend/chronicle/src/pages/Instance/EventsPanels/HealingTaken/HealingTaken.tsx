@@ -67,6 +67,7 @@ export function createHealingTakenPanel(
       { value: "name", label: "By Pet Name" },
     ] satisfies GroupingOption[],
     fixedFilters,
+    lineChartRow: { side: "target", stream: "effective_heal" },
     defaultFilters,
     
     render: (props: PanelRenderProps<UnifiedHealingResult>) => {

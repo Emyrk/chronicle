@@ -202,7 +202,7 @@ miniatureDashboard.get("/internal/miniatures", (c) => c.html(
           }
           function selectClip(index) {
             if(!mixer||!clips[index])return;
-            mixer.stopAllAction();activeClip=clips[index];activeAction=mixer.clipAction(activeClip);activeAction.reset().play();playing=true;updateAnimationUI();
+            mixer.stopAllAction();activeClip=clips[index];activeAction=mixer.clipAction(activeClip);activeAction.reset().play();mixer.update(0);model.updateMatrixWorld(true);playing=true;updateAnimationUI();
           }
           function installClips(nextClips,preferredName) {
             clips=nextClips;
@@ -222,6 +222,8 @@ miniatureDashboard.get("/internal/miniatures", (c) => c.html(
           function fit() {
             if(!model)return;
             modelRoot.scale.setScalar(baseScale*currentScale);modelRoot.position.set(0,0,0);
+            // SkinnedMesh caches its bounds. Refresh them after posing, not in the bind pose.
+            modelRoot.updateMatrixWorld(true);model.traverse(child=>{if(child.isSkinnedMesh)child.computeBoundingBox();});
             let box=new THREE.Box3().setFromObject(modelRoot);const center=box.getCenter(new THREE.Vector3());
             modelRoot.position.set(-center.x,-box.min.y,-center.z);box=new THREE.Box3().setFromObject(modelRoot);
             player.position.set(box.min.x-1.5,0,0);
@@ -233,7 +235,7 @@ miniatureDashboard.get("/internal/miniatures", (c) => c.html(
           function resize() { const width=Math.max(1,stage.clientWidth),height=Math.max(1,stage.clientHeight);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix(); }
           const observer=new ResizeObserver(resize);observer.observe(stage);resize();
           function animate() { if(disposed)return;frame=requestAnimationFrame(animate);const delta=Math.min(.05,clock.getDelta());if(playing)mixer?.update(delta*playbackSpeed);updateAnimationUI();controls.update();renderer.render(scene,camera); }
-          previewLoader.load(url,gltf=>{if(disposed){disposeObject(gltf.scene);return;}model=gltf.scene;model.traverse(child=>{if(child.isMesh){child.castShadow=true;child.receiveShadow=true;}});modelRoot.add(model);const nativeBox=new THREE.Box3().setFromObject(model);const nativeHeight=Math.max(.001,nativeBox.max.y-nativeBox.min.y);baseScale=worldHeight===undefined?(isGameModel?BASE_MODEL_HEIGHT/nativeHeight:BASE_MODEL_HEIGHT)*MESH_MODEL_SCALE:(worldHeight*PLAYER_GEOMETRY_HEIGHT)/(PLAYER_WORLD_HEIGHT*nativeHeight);installClips(gltf.animations,'Stand');if(animationUrl){previewLoader.load(animationUrl,pack=>{if(disposed){disposeObject(pack.scene);return;}const preferred=activeClip?.name;const packClips=pack.animations;disposeObject(pack.scene);installClips([...gltf.animations,...packClips],preferred);},undefined,error=>{if(disposed)return;console.error('Unable to load animation preview',error);});}fit();},undefined,error=>{if(disposed)return;console.error('Unable to load model preview',error);stage.insertAdjacentHTML('beforeend','<div class="preview-empty"><div><strong>Preview failed</strong>Open the asset to inspect it directly.</div></div>');});
+          previewLoader.load(url,gltf=>{if(disposed){disposeObject(gltf.scene);return;}model=gltf.scene;model.traverse(child=>{if(child.isMesh){child.castShadow=true;child.receiveShadow=true;}});modelRoot.add(model);installClips(gltf.animations,'Stand');model.traverse(child=>{if(child.isSkinnedMesh)child.computeBoundingBox();});const nativeBox=new THREE.Box3().setFromObject(model);const nativeHeight=Math.max(.001,nativeBox.max.y-nativeBox.min.y);baseScale=worldHeight===undefined?(isGameModel?BASE_MODEL_HEIGHT/nativeHeight:BASE_MODEL_HEIGHT)*MESH_MODEL_SCALE:(worldHeight*PLAYER_GEOMETRY_HEIGHT)/(PLAYER_WORLD_HEIGHT*nativeHeight);if(animationUrl){previewLoader.load(animationUrl,pack=>{if(disposed){disposeObject(pack.scene);return;}const preferred=activeClip?.name;const packClips=pack.animations;disposeObject(pack.scene);installClips([...gltf.animations,...packClips],preferred);},undefined,error=>{if(disposed)return;console.error('Unable to load animation preview',error);});}fit();},undefined,error=>{if(disposed)return;console.error('Unable to load model preview',error);stage.insertAdjacentHTML('beforeend','<div class="preview-empty"><div><strong>Preview failed</strong>Open the asset to inspect it directly.</div></div>');});
           animate();
           preview={setScale(scale){currentScale=scale;fit();},dispose(){disposed=true;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();mixer?.stopAllAction();disposeObject(scene);renderer.dispose();renderer.domElement.remove();}};
         }

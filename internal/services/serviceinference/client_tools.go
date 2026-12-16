@@ -11,6 +11,7 @@ import (
 
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
 	"github.com/Emyrk/chronicle/database"
+	"github.com/google/uuid"
 )
 
 const (
@@ -107,6 +108,14 @@ var luaEditorClientTools = []clientToolDefinition{
 	},
 	{
 		ToolDefinition: ToolDefinition{Name: "run_preview", Description: "Replay the current unsaved working copy in a fresh sandboxed browser worker against the instance the user picked in the Preview pane, exactly like the preview. Pass encounter_ids to choose encounters (this also selects them in the user's Preview pane); omit it to use the user's current selection. Pass replay_ms to preview the panel in Replay mode with the playhead that many milliseconds after the selection starts; the panel must declare replay in project.json. Every result lists the instance's encounters (id, name, boss, kill_type, selected) so you can choose. Returns ok, the panel's error message if it stopped, event and timing metrics, and an indented text outline of every UI object it drew (kind, id, text, size, position, colors, hidden). If it reports that an instance must be selected first, ask the user to pick one in the Preview pane.", Parameters: json.RawMessage(`{"type":"object","properties":{"encounter_ids":{"type":"array","minItems":1,"maxItems":100,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":200}},"replay_ms":{"type":"number","minimum":0}},"additionalProperties":false}`)},
+		CapabilityID:   luaEditorCapabilityID, CapabilityVersion: luaEditorCapabilityVersion, Effect: "read", Confirmation: "never",
+	},
+	{
+		ToolDefinition: ToolDefinition{Name: "generate_report", Description: "Start fresh asynchronous report generation from the unsaved working copy in the visible browser Preview tab. Pass expected_revision from read_lua_files. Optional instance_ids replace Preview sources; optional parameters replace Preview parameters. Omitted fields use current Preview values. Returns generation_id and status, not a completed report. Call read_report_output with that ID to check status, errors, and results. No saves, releases, hosted artifacts, or background processing outside the visible tab. After stale_state read again before retrying once; do not retry unavailable or rejected actions.", Parameters: json.RawMessage(`{"type":"object","properties":{"expected_revision":{"type":"integer","minimum":0},"instance_ids":{"type":"array","minItems":1,"maxItems":100,"uniqueItems":true,"items":{"type":"string","format":"uuid"}},"parameters":{"type":"object","description":"JSON object, at most 16000 UTF-8 serialized bytes"}},"required":["expected_revision"],"additionalProperties":false}`)},
+		CapabilityID:   luaEditorCapabilityID, CapabilityVersion: luaEditorCapabilityVersion, Effect: "view_mutation", Confirmation: "never",
+	},
+	{
+		ToolDefinition: ToolDefinition{Name: "read_report_output", Description: "Read status and errors for the current report generation_id returned by generate_report. Stale IDs are rejected. Returns a bounded rendered UI outline (at most 8000 characters) and a paginated serialized result slice (at most 12000 characters); use offset and limit to page the result. Generation may still be running: only claim completion when status confirms it. Processing runs only in the visible browser tab; no hosted artifacts.", Parameters: json.RawMessage(`{"type":"object","properties":{"generation_id":{"type":"string","minLength":1,"maxLength":200},"offset":{"type":"integer","minimum":0,"maximum":100000000},"limit":{"type":"integer","minimum":1,"maximum":12000}},"required":["generation_id"],"additionalProperties":false}`)},
 		CapabilityID:   luaEditorCapabilityID, CapabilityVersion: luaEditorCapabilityVersion, Effect: "read", Confirmation: "never",
 	},
 	{
@@ -365,6 +374,62 @@ func validateClientToolArguments(name, raw string) (json.RawMessage, error) {
 				if id == "" || len(id) > 200 {
 					return nil, errors.New("invalid update_instance_ui id")
 				}
+			}
+		}
+	case "generate_report":
+		var input struct {
+			ExpectedRevision *int64          `json:"expected_revision"`
+			InstanceIDs      json.RawMessage `json:"instance_ids"`
+			Parameters       json.RawMessage `json:"parameters"`
+		}
+		if err := decodeStrict(raw, &input); err != nil || input.ExpectedRevision == nil || *input.ExpectedRevision < 0 {
+			return nil, errors.New("invalid generate_report arguments")
+		}
+		if len(input.InstanceIDs) > 0 {
+			var ids []string
+			if err := json.Unmarshal(input.InstanceIDs, &ids); err != nil || len(ids) < 1 || len(ids) > 100 {
+				return nil, errors.New("invalid generate_report instance_ids")
+			}
+			seen := make(map[uuid.UUID]bool, len(ids))
+			for _, id := range ids {
+				parsed, err := uuid.Parse(id)
+				if err != nil || len(id) != 36 || seen[parsed] {
+					return nil, errors.New("invalid generate_report instance id")
+				}
+				seen[parsed] = true
+			}
+		}
+		if len(input.Parameters) > 0 {
+			// Decode nested numbers too: JSON numbers outside float64's finite range
+			// cannot be represented by the browser's JSON object.
+			var parameters map[string]any
+			if err := json.Unmarshal(input.Parameters, &parameters); err != nil || parameters == nil {
+				return nil, errors.New("invalid generate_report parameters")
+			}
+			var compact bytes.Buffer
+			if err := json.Compact(&compact, input.Parameters); err != nil || compact.Len() > 16000 {
+				return nil, errors.New("generate_report parameters exceed 16000 bytes")
+			}
+		}
+	case "read_report_output":
+		var input struct {
+			GenerationID string          `json:"generation_id"`
+			Offset       json.RawMessage `json:"offset"`
+			Limit        json.RawMessage `json:"limit"`
+		}
+		if err := decodeStrict(raw, &input); err != nil || strings.TrimSpace(input.GenerationID) == "" || len(input.GenerationID) > 200 {
+			return nil, errors.New("invalid read_report_output arguments")
+		}
+		for _, field := range []struct {
+			raw      json.RawMessage
+			min, max int64
+		}{{input.Offset, 0, 100000000}, {input.Limit, 1, 12000}} {
+			if len(field.raw) == 0 {
+				continue
+			}
+			var value *int64
+			if err := json.Unmarshal(field.raw, &value); err != nil || value == nil || *value < field.min || *value > field.max {
+				return nil, errors.New("invalid read_report_output pagination")
 			}
 		}
 	case "run_preview":

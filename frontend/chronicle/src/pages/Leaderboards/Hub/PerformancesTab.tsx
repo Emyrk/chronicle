@@ -85,7 +85,7 @@ export function PerformancesTab({
             Best {metric.toUpperCase()} · {where}
           </h2>
           <span className="text-xs text-muted-foreground">
-            {who} · {scope.boss ? "one kill each" : "best single kill on any boss"}
+            {who} · {scope.boss ? "one kill each" : "best single log performance"}
           </span>
         </div>
         {onPeriod && (

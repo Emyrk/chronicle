@@ -27,7 +27,11 @@ const basePost: BlogPostDefinition = {
 
 describe("blog registry", () => {
   it("hydrates every JSON metadata item with its runtime component", () => {
-    expect(BLOG_POSTS).toHaveLength(27);
+    expect(BLOG_POSTS).toHaveLength(28);
+    expect(BLOG_POSTS.find((post) => post.id === "automatic-storage-cleanup")).toMatchObject({
+      rarity: "uncommon",
+      title: "Automatic storage cleanup",
+    });
     expect(new Set(BLOG_POSTS.map((post) => post.id)).size).toBe(BLOG_POSTS.length);
     expect(BLOG_POSTS.every((post) => typeof post.component === "function")).toBe(true);
   });

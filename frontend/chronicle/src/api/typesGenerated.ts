@@ -1416,7 +1416,7 @@ export interface CreateLuaProjectReleaseRequest {
 
 // From chroniclesdk/lua_project.go
 export interface CreateLuaProjectRequest {
-    readonly kind: string;
+    readonly kind: string; // panel, guide, or report. Reports use the panel package format with main.lua.
     readonly name: string;
     readonly slug: string;
 }
@@ -3534,6 +3534,10 @@ export interface InstanceReport {
      * UnknownUnits groups finalized uncategorized GUIDs with valid, nonzero entry IDs.
      */
     readonly unknown_units?: Record<number, UnknownUnit>;
+    /**
+     * TalentCoverage is absent on older reports or when combat stats are unavailable.
+     */
+    readonly talent_coverage?: TalentCoverageReport;
 }
 
 // From chroniclesdk/instance_search.go
@@ -4879,7 +4883,7 @@ export interface LogosPayload {
 export interface LuaProject {
     readonly id: string;
     readonly owner_id: string;
-    readonly kind: string;
+    readonly kind: string; // panel, guide, or report.
     readonly name: string;
     readonly slug: string;
     readonly revision: number;
@@ -4974,7 +4978,7 @@ export interface LuaProjectPermissions {
  */
 export interface LuaProjectQuota {
     readonly owned: number;
-    readonly limit: number;
+    readonly limit: number; // -1 means unlimited ownership.
 }
 
 // From chroniclesdk/lua_project.go
@@ -5897,6 +5901,16 @@ export interface RecentInstance {
      * has a replay. Set by /raidlogs/recent only.
      */
     readonly has_positions?: boolean;
+    /**
+     * KillTimeParse is the run's average server-wide boss kill-time parse
+     * (0-100). Set by /raidlogs/top only.
+     */
+    readonly kill_time_parse?: number;
+    /**
+     * ClassCounts is the number of players per class (WARRIOR, DEATH_KNIGHT, ...).
+     * Set by /raidlogs/top only.
+     */
+    readonly class_counts?: Record<string, number>;
 }
 
 // From chroniclesdk/log.go
@@ -6406,9 +6420,9 @@ export interface SidekickIssueReport {
 }
 
 // From chroniclesdk/sidekick.go
-export type SidekickLogFormat = "1.12a-cc-addon" | "1.12a-superwow-addon" | "2.4.3-cc-addon" | "3.3.5a-cc-addon" | "azerothcore-mod" | "hermesproxy_1_14_2_cc" | "v22-cleu" | "v9-cleu";
+export type SidekickLogFormat = "1.12a-cc-addon" | "1.12a-superwow-addon" | "2.4.3-cc-addon" | "3.3.5a-cc-addon" | "azerothcore-mod" | "crusader_2_5_3_cc" | "hermesproxy_1_14_2_cc" | "v22-cleu" | "v9-cleu";
 
-export const SidekickLogFormats: SidekickLogFormat[] = ["1.12a-cc-addon", "1.12a-superwow-addon", "2.4.3-cc-addon", "3.3.5a-cc-addon", "azerothcore-mod", "hermesproxy_1_14_2_cc", "v22-cleu", "v9-cleu"];
+export const SidekickLogFormats: SidekickLogFormat[] = ["1.12a-cc-addon", "1.12a-superwow-addon", "2.4.3-cc-addon", "3.3.5a-cc-addon", "azerothcore-mod", "crusader_2_5_3_cc", "hermesproxy_1_14_2_cc", "v22-cleu", "v9-cleu"];
 
 // From chroniclesdk/sidekick.go
 export interface SidekickStatusRequest {
@@ -6623,6 +6637,26 @@ export const SocialPlatforms: SocialPlatform[] = ["discord", "twitch", "twitter"
 export interface SocketBonus {
     readonly enchantment_id: number;
     readonly name: string;
+}
+
+// From chroniclesdk/spec_inference.go
+/**
+ * SpecInferenceTrigger identifies a dataset-backed successful-cast trigger.
+ * It is not a talent build; actual talent-node ownership takes precedence.
+ */
+export interface SpecInferenceTrigger {
+    readonly class_id: number;
+    readonly class_name: string;
+    readonly spec: string;
+    readonly spell_id: number;
+    readonly talent_name: string;
+    readonly icon_texture?: string;
+}
+
+// From chroniclesdk/spec_inference.go
+export interface SpecInferenceTriggersResponse {
+    readonly dataset_id: string;
+    readonly triggers: readonly SpecInferenceTrigger[];
 }
 
 // From chroniclesdk/log.go
@@ -6880,6 +6914,12 @@ export interface SpeedrunRulesResponse {
     readonly level_range?: SpeedrunLevelRangeRequirement;
 }
 
+// From chroniclesdk/spell_ranks.go
+export interface SpellRankLink {
+    readonly previous: number;
+    readonly next: number;
+}
+
 // From chroniclesdk/account.go
 export interface StartAccountPurgeRequest {
     /**
@@ -6963,6 +7003,40 @@ export interface TalentBuild {
     readonly sub_spec?: string;
     readonly talent_summary: readonly number[];
     readonly talent_layout: string;
+}
+
+// From chroniclesdk/log.go
+/**
+ * TalentCoverageIssue identifies an absent or short talent snapshot for one fight.
+ * Point counts are absent when no snapshot or no known player level is available.
+ */
+export interface TalentCoverageIssue {
+    readonly encounter_id: string;
+    readonly encounter_name: string;
+    readonly player_guid: string;
+    readonly player_name: string;
+    readonly status: string; // "missing_snapshot" or "incomplete_build"
+    readonly recorded_points?: number;
+    readonly expected_points?: number;
+    readonly missing_points?: number;
+}
+
+// From chroniclesdk/log.go
+/**
+ * TalentCoverageReport measures player-fight snapshots in retained encounters with
+ * combat stats, including trash and wipes. Pets and NPCs are excluded. A shortfall
+ * is diagnostic only: the player may genuinely have unspent points. Unknown levels
+ * cannot be checked for completeness. Percentages use PlayerFights as denominator.
+ */
+export interface TalentCoverageReport {
+    readonly player_fights: number;
+    readonly missing_snapshots: number;
+    readonly incomplete_builds: number;
+    readonly unknown_level_builds: number;
+    readonly affected_players: number;
+    readonly missing_snapshot_percent: number;
+    readonly incomplete_build_percent: number;
+    readonly issues?: readonly TalentCoverageIssue[];
 }
 
 // From chroniclesdk/telemetry_notice.go
@@ -7592,6 +7666,15 @@ export interface UploadKey {
      * Secret is only populated on creation response (shown once).
      */
     readonly secret?: string;
+}
+
+// From chroniclesdk/spell_ranks.go
+/**
+ * UploadSpellRanksRequest is a complete snapshot of explicit client rank links.
+ * A non-nil, empty list explicitly replaces the snapshot with no chains.
+ */
+export interface UploadSpellRanksRequest {
+    readonly links: readonly SpellRankLink[];
 }
 
 // From chroniclesdk/user.go

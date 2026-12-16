@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { delay, http, HttpResponse } from "msw"
 import { strToU8, zipSync } from "fflate"
-import { userEvent, within } from "storybook/test"
+import { expect, userEvent, waitFor, within } from "storybook/test"
 import { createMemoryRouter, Route, RouterProvider, Routes } from "react-router-dom"
 import { Toaster } from "@/components/ui/Sonner/Sonner"
 import { TooltipProvider } from "@/components/ui/Tooltip/tooltip"
@@ -15,6 +15,7 @@ import damageFixture from "../Instance/EventsPanels/__fixtures__/damage.bin?url"
 import healFixture from "../Instance/EventsPanels/__fixtures__/heal.bin?url"
 import type { LuaProject } from "./api"
 import { ModuleWorkspaceByPath } from "./LuaProjectWorkspacePage"
+import { initialEditorFiles } from "./editorFiles"
 
 /*
  * The real Module Workshop route (/modules/<author>/<slug>/edit) over MSW: the module API, a recorded
@@ -102,6 +103,8 @@ const TOOLS = [
   { name: "save_lua_files", description: "Save the browser working copy to main.", input_schema: schema({ expected_revision: { type: "integer" } }, ["expected_revision"]),
     capability_id: "lua-editor", capability_version: 1, effect: "view_mutation", confirmation: "never" },
   { name: "run_preview", description: "Replay the working copy against the Preview pane's instance.", input_schema: schema({ encounter_ids: { type: "array" } }), capability_id: "lua-editor", capability_version: 1, effect: "read", confirmation: "never" },
+  { name: "generate_report", description: "Generate the visible report.", input_schema: schema({ expected_revision: { type: "integer" }, instance_ids: { type: "array" }, parameters: { type: "object" } }, ["expected_revision"]), capability_id: "lua-editor", capability_version: 1, effect: "view_mutation", confirmation: "never" },
+  { name: "read_report_output", description: "Inspect report output.", input_schema: schema({ generation_id: { type: "string" }, offset: { type: "integer" }, limit: { type: "integer" } }, ["generation_id"]), capability_id: "lua-editor", capability_version: 1, effect: "read", confirmation: "never" },
   { name: "control_preview_replay", description: "Drive Replay in the visible Preview pane.", input_schema: schema({ enabled: { type: "boolean" }, playing: { type: "boolean" }, position_ms: { type: "number" }, speed: { type: "number" } }),
     capability_id: "lua-editor", capability_version: 1, effect: "view_mutation", confirmation: "never" },
   { name: "run_startup_check", description: "Check Lua startup in a sandboxed worker.", input_schema: schema(), capability_id: "lua-editor", capability_version: 1, effect: "read", confirmation: "never" },
@@ -109,10 +112,10 @@ const TOOLS = [
 
 /** One scripted agent call. args sees the previous tool's result, e.g. to pass its revision. */
 type AgentStep = { toolName: string; args: (last: Record<string, unknown>) => Record<string, unknown> }
-type AgentOptions = { owner?: { id: string; name: string; version: string } | null; steps?: AgentStep[]; pauseMs?: number }
+type AgentOptions = { owner?: { id: string; name: string; version: string } | null; steps?: AgentStep[]; pauseMs?: number; onResult?: (name: string, result: Record<string, unknown>) => void }
 
 /** A protocol-3 chronicle-mcp daemon with one browser connection and an optional scripted agent. */
-function fakeDaemon({ owner = null, steps = [], pauseMs = 1800 }: AgentOptions = {}) {
+function fakeDaemon({ owner = null, steps = [], pauseMs = 1800, onResult }: AgentOptions = {}) {
   let connection: { id: string; name: string; page: { url: string; generation: string; sessionId: string }; owner: AgentOptions["owner"]; ownershipRevision: number } | null = null
   let tools: Array<{ name: string; capability: unknown }> = []
   let pending: { id: string; toolName: string; arguments: unknown; generation: string; capability: unknown } | null = null
@@ -144,6 +147,7 @@ function fakeDaemon({ owner = null, steps = [], pauseMs = 1800 }: AgentOptions =
       connection = { id: body.clientId, name: body.name, page: body.page, owner: connection?.owner ?? null, ownershipRevision: connection?.ownershipRevision ?? 0 }
       if (body.result && pending?.id === body.result.id) {
         last = body.result.result.result ?? {}
+        onResult?.(pending.toolName, last)
         pending = null
         readyAt = Date.now() + pauseMs
       }
@@ -314,4 +318,34 @@ export const AgentDrivesReplay: Story = {
 export const NewModule: Story = {
   beforeEach: () => seedBrowser({ selection: false }),
   parameters: { msw: { handlers: [...api({ current: project({ main: undefined, releases: [], revision: 1 }) }), ...noDaemon] } },
+}
+
+
+const REPORT_PROJECT = project({ kind: "report" })
+const REPORT_FILES = initialEditorFiles(REPORT_PROJECT)
+const REPORT_ZIP = zipSync({ "project.json": strToU8(REPORT_FILES.manifest), "main.lua": strToU8(REPORT_FILES.lua), "README.md": strToU8(REPORT_FILES.readme) })
+const reportCalls: Array<{ name: string; result: Record<string, unknown> }> = []
+/** Catalog discovery through the local MCP bridge, then the real visible report worker. */
+export const AgentGeneratesReport: Story = {
+  beforeEach: () => { seedBrowser({}); reportCalls.length = 0 },
+  parameters: { msw: { handlers: [...api({ current: REPORT_PROJECT, draft: REPORT_ZIP }), ...fakeDaemon({
+    owner: { id: "report-agent", name: "Report agent", version: "1" }, pauseMs: 400,
+    steps: [
+      { toolName: "read_lua_files", args: () => ({}) },
+      { toolName: "generate_report", args: last => ({ expected_revision: last.revision, instance_ids: [INSTANCE_ID], parameters: {} }) },
+      ...Array.from({ length: 8 }, () => ({ toolName: "read_report_output", args: (last: Record<string, unknown>) => ({ generation_id: last.generation_id }) })),
+    ],
+    onResult: (name, result) => reportCalls.push({ name, result }),
+  })] } },
+  play: async ({ canvasElement }) => {
+    await within(canvasElement).findByRole("textbox", { name: "Report source logs" }, { timeout: 10_000 })
+    await userEvent.click(await within(canvasElement).findByRole("button", { name: "Connect agent" }, { timeout: 15_000 }))
+    await waitFor(() => expect(reportCalls.some(call => call.name === "read_report_output" && call.result.status === "ready")).toBe(true), { timeout: 30_000 })
+    const generation = reportCalls.find(call => call.name === "generate_report")!.result
+    expect(generation).toMatchObject({ ok: true, status: "running" })
+    const output = reportCalls.find(call => call.result.status === "ready")!.result
+    expect(output.output).toContain("Total damage:")
+    expect(JSON.parse(output.serialized_result as string)).toMatchObject({ logs: 1 })
+    await expect(within(canvasElement).getByText(/Total damage: .* across 1 logs/)).toBeInTheDocument()
+  },
 }

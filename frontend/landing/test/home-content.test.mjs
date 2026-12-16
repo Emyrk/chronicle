@@ -7,7 +7,7 @@ import { createServer } from "vite";
 
 // Render the real component tree without a browser or network requests.
 // This exercises the same server-renderable content used by the production build.
-test("home page renders the raid replay hero, server directory, and about section", async (t) => {
+test("home page renders the raid replay hero and about section", async (t) => {
   const server = await createServer({
     root: fileURLToPath(new URL("..", import.meta.url)),
     configFile: false,
@@ -26,28 +26,35 @@ test("home page renders the raid replay hero, server directory, and about sectio
     "Replaying now",
     "Replaying now · Ruins of Lordaeron · WoW Forever",
     "Open this run&#x27;s report",
-    "All supported servers",
+    "What is a combat log?",
+    "From a log to a Chronicle report",
     "What makes Chronicle different",
   ]) {
     assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
   }
   assert.ok(html.includes('href="https://legacy.chronicleclassic.com/instances/fea15eb4-3261-4738-8962-5f21d8a7da8e?chr_src=main&amp;chr_pos=featured_raid_report"'), "report opens on legacy");
-  assert.ok(html.includes('src="https://forever.chronicleclassic.com/embed/replay?instance=fea15eb4-3261-4738-8962-5f21d8a7da8e"'), "hero frames the raid's 3D replay");
+  assert.ok(html.includes('src="https://forever.chronicleclassic.com/embed/replay?instance=fea15eb4-3261-4738-8962-5f21d8a7da8e&amp;autoplay=1"'), "hero frames the raid's 3D replay");
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin allow-popups"'));
-  assert.ok(html.includes('href="#supported-servers"'));
+  assert.ok(html.includes('href="/servers/"'));
   assert.ok(html.includes('href="/about/"'));
   assert.ok(html.includes('href="/contact/"'));
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+
+  assert.ok(html.indexOf("What is a combat log?") < html.indexOf("What makes Chronicle different"));
+  assert.ok(!html.includes('id="supported-servers"'));
+  assert.ok(!html.includes('href="/guides/'));
 
   // WoW Forever is the grid's first card even when it is the least active server.
   const { SERVERS } = await server.ssrLoadModule("/src/data/servers.ts");
   const busy = { ...SERVERS[0], id: "busy", name: "Busy Server", sponsored: true, uniquePlayers14d: 5000 };
   const forever = { ...SERVERS[0], id: "forever", name: "WoW Forever", chronicleUrl: "https://forever.chronicleclassic.com", uniquePlayers14d: 1 };
   const grid = renderToStaticMarkup(createElement(App, {
-    pathname: "/",
+    pathname: "/servers/",
     initialServers: [busy, forever],
     copyrightYear: 2026,
   }));
+  assert.ok(grid.includes("All supported servers"));
+  assert.ok(!grid.includes("<iframe"));
   const directory = grid.slice(grid.indexOf('id="supported-servers"'));
   assert.ok(directory.includes("WoW Forever") && directory.includes("Busy Server"));
   assert.ok(directory.indexOf("WoW Forever") < directory.indexOf("Busy Server"), "WoW Forever is the first card");

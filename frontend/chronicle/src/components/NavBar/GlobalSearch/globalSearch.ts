@@ -43,6 +43,8 @@ function initials(name: string): string {
 /** Nicknames raiders type that initials alone do not produce. */
 const RAID_ALIASES: Record<string, string[]> = {
   "Blackwing Lair": ["bwl"],
+  "Zul'Gurub": ["zg"],
+  "Zul'Aman": ["za"],
   "Temple of Ahn'Qiraj": ["aq40", "aq"],
   "Ruins of Ahn'Qiraj": ["aq20"],
   "Onyxia's Lair": ["ony", "onyxia"],

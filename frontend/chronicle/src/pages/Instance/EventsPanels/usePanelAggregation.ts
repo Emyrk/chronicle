@@ -18,6 +18,7 @@ import { useSyncModeContextOptional } from "../SyncModeContext";
 import { processIncrementally, timestampMovedBackward, type IncrementalProcessorState } from "./mainThreadProcessor";
 import { usePanelTimingContext } from "./PanelTimingContext";
 import type { PanelFilter } from "./processors/filters";
+import { isPlayerGuidFast } from "./processors/guidCache";
 import { useTimeRangeContextOptional } from "../TimeRangeContext";
 
 export interface UsePanelAggregationOptions<TResult> {
@@ -75,6 +76,19 @@ export function toSerializableContext(
     }
   }
   
+  // Older vehicle-only reports may omit drivers from the roster. Retain their
+  // recorded names as a display fallback without inventing class or level data.
+  for (const interval of ctx.instance.vehicleControlIntervals?.intervals ?? []) {
+    const guid = interval.controller_guid;
+    if (!interval.controller_name || guid === "0x0000000000000000" || !isPlayerGuidFast(guid)) continue;
+    if (players[guid]?.name) continue;
+    players[guid] = {
+      ...players[guid],
+      name: units[guid]?.name || interval.controller_name,
+      class: players[guid]?.class || "UNKNOWN",
+    };
+  }
+
   const vehicleControlIntervals = ctx.instance.vehicleControlIntervals?.intervals?.map((interval) => ({
     vehicleGuid: interval.vehicle_guid,
     controllerGuid: interval.controller_guid,
@@ -97,60 +111,6 @@ export function toSerializableContext(
     capabilities: ctx.instance.capabilities ?? [],
     positionCoordinateSpace: ctx.instance.positionCoordinateSpace,
   };
-}
-
-// Marker used by worker to identify serialized Maps
-const MAP_MARKER = "__serializedMap__";
-
-interface SerializedMap {
-  [MAP_MARKER]: true;
-  entries: [unknown, unknown][];
-}
-
-function isSerializedMap(value: unknown): value is SerializedMap {
-  return (
-    value !== null &&
-    typeof value === "object" &&
-    MAP_MARKER in value &&
-    (value as SerializedMap)[MAP_MARKER] === true
-  );
-}
-
-/**
- * Recursively deserialize a value from worker.
- * Objects with MAP_MARKER are converted back to Maps.
- */
-function deepDeserialize(value: unknown): unknown {
-  // Check for serialized Map marker
-  if (isSerializedMap(value)) {
-    return new Map(
-      value.entries.map(([k, v]) => [k, deepDeserialize(v)])
-    );
-  }
-  
-  // Recursively deserialize arrays
-  if (Array.isArray(value)) {
-    return value.map(deepDeserialize);
-  }
-  
-  // Recursively deserialize object properties
-  if (value !== null && typeof value === "object") {
-    const result: Record<string, unknown> = {};
-    for (const [key, val] of Object.entries(value)) {
-      result[key] = deepDeserialize(val);
-    }
-    return result;
-  }
-  
-  return value;
-}
-
-/**
- * Deserialize worker result back to the expected type.
- * Worker serializes Maps with a marker for identification.
- */
-function deserializeResult<TResult>(result: unknown): TResult {
-  return deepDeserialize(result) as TResult;
 }
 
 interface AggregationState<TResult> {
@@ -391,6 +351,7 @@ export function usePanelAggregation<TResult>(
           filters: mergedFilters,
         },
         streams: fetchedStreams,
+        lowPriority: panel.lowPriority,
       };
 
       const workerStartMs = performance.now();
@@ -408,9 +369,9 @@ export function usePanelAggregation<TResult>(
         return;
       }
 
-      const deserializeStartMs = performance.now();
-      const deserializedResult = deserializeResult<TResult>(response.result);
-      const deserializationTimeMs = performance.now() - deserializeStartMs;
+      // Structured clone already rebuilt the result (Maps included).
+      const deserializedResult = response.result as TResult;
+      const deserializationTimeMs = 0;
 
       const wallTimeMs = fetchTimeMs + workerRoundTripMs + deserializationTimeMs;
       const queueWaitMs = response.queueWaitMs;

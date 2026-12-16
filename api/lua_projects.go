@@ -334,6 +334,13 @@ func (a *API) canLuaProjectViewOrUse(w http.ResponseWriter, r *http.Request, id 
 }
 
 func (a *API) luaProjectLimit(ctx context.Context, userID uuid.UUID) (int64, error) {
+	roles, err := a.Opts.Zed.UserChronicleRoles(ctx, userID)
+	if err != nil {
+		return 0, err
+	}
+	if slices.Contains(roles, "technical_admin") {
+		return -1, nil // Negative quota limits represent unlimited ownership.
+	}
 	exalted, err := a.Opts.Zed.CheckOne(ctx, nil, policy.New().GlobalChronicle().CanHas_exalted_User(policy.New().User(userID)))
 	if err != nil {
 		return 0, err
@@ -382,11 +389,24 @@ func (a *API) CreateLuaProject(w http.ResponseWriter, r *http.Request) {
 	if !httpapi.Read(r.Context(), w, r, &req) {
 		return
 	}
-	if (req.Kind != "panel" && req.Kind != "guide") || len(req.Name) < 1 || len(req.Name) > 120 || strings.TrimSpace(req.Name) != req.Name || len(req.Slug) > 80 || !luaProjectSlug.MatchString(req.Slug) {
+	if (req.Kind != "panel" && req.Kind != "guide" && req.Kind != "report") || len(req.Name) < 1 || len(req.Name) > 120 || strings.TrimSpace(req.Name) != req.Name || len(req.Slug) > 80 || !luaProjectSlug.MatchString(req.Slug) {
 		httpapi.Write(r.Context(), w, http.StatusBadRequest, chroniclesdk.Response{Message: "Invalid project name, kind or slug."})
 		return
 	}
 	owner := chronauth.MustAuthenticatedClaims(r.Context()).Subject
+	// Report and guide creation require technical-admin access; ordinary module
+	// creation permission is still required by the route middleware.
+	if req.Kind == "report" || req.Kind == "guide" {
+		allowed, err := a.Opts.Zed.CheckOne(r.Context(), nil, policy.New().GlobalChronicle().CanAdminister_authz_User(policy.New().User(owner)))
+		if err != nil {
+			httpapi.InternalServerError(w, err)
+			return
+		}
+		if !allowed {
+			httpapi.Forbidden(w, nil)
+			return
+		}
+	}
 	author, err := a.Opts.Zed.GetModuleAuthorByUser(r.Context(), owner)
 	if errors.Is(err, pgx.ErrNoRows) {
 		httpapi.Write(r.Context(), w, http.StatusConflict, chroniclesdk.Response{Message: "Claim an author name first; it is part of every module's address."})
@@ -417,7 +437,7 @@ func (a *API) CreateLuaProject(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			return err
 		}
-		if owned >= limit {
+		if limit >= 0 && owned >= limit {
 			return &luaProjectQuotaError{owned: owned, limit: limit}
 		}
 		p, err = tx.CreateLuaProject(r.Context(), database.CreateLuaProjectParams{OwnerID: owner, Kind: req.Kind, Name: req.Name, Slug: req.Slug})

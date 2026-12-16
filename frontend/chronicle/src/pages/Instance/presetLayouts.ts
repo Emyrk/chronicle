@@ -94,11 +94,11 @@ export function resizeMapPresetForViewport(layoutItems: readonly GridEditorItem[
 
 const TIMELINE_SERIES = {
   series: [
-    { id: "s0", name: "Damage Done", stream: "damage", aggregation: "rolling_avg", color: "#117ae4", filters: [{ type: "source_type", value: ["pet", "player"], applyTo: ["damage"] }, { type: "target_type", value: ["enemy_pet", "enemy"], combinator: "and", applyTo: ["damage"] }] },
-    { id: "s1", name: "Healing", stream: "heal", aggregation: "rolling_avg", color: "#c1e194", filters: [{ type: "source_type", value: ["pet", "player"], applyTo: ["heal", "absorbed"] }, { type: "target_type", value: ["player", "pet"], combinator: "and", applyTo: ["heal", "absorbed"] }] },
-    { id: "s2", name: "Damage Taken", stream: "damage", aggregation: "rolling_avg", color: "#ec1337", filters: [{ type: "source_type", value: ["enemy", "enemy_pet"] }, { type: "target_type", value: ["player", "pet"], combinator: "and" }] },
-    { id: "s3", name: "Effective Healing", stream: "effective_heal", aggregation: "rolling_avg", color: "#85e203", filters: [{ type: "source_type", value: ["player", "pet"] }, { type: "target_type", value: ["pet", "player"], combinator: "and" }] },
-    { id: "s4", name: "Friendly Fire", stream: "damage", aggregation: "sum", color: "#FF7D0A", filters: [{ type: "source_type", value: ["player", "pet"] }, { type: "target_type", value: ["player", "pet"], combinator: "and" }] },
+    { id: "s0", name: "Damage Done", stream: "damage", aggregation: "rolling_avg", color: "#117ae4", filters: [{ type: "source_type", value: "selected_players", applyTo: ["damage"] }, { type: "target_type", value: "selected_enemies", combinator: "and", applyTo: ["damage"] }] },
+    { id: "s1", name: "Healing Taken", stream: "heal", aggregation: "rolling_avg", color: "#c1e194", filters: [{ type: "source_type", value: ["player", "pet"], applyTo: ["heal", "absorbed"] }, { type: "target_type", value: "selected_players", combinator: "and", applyTo: ["heal", "absorbed"] }] },
+    { id: "s2", name: "Damage Taken", stream: "damage", aggregation: "rolling_avg", color: "#ec1337", filters: [{ type: "source_type", value: "selected_enemies" }, { type: "target_type", value: "selected_players", combinator: "and" }] },
+    { id: "s3", name: "Effective Healing Taken", stream: "effective_heal", aggregation: "rolling_avg", color: "#85e203", filters: [{ type: "source_type", value: ["player", "pet"] }, { type: "target_type", value: "selected_players", combinator: "and" }] },
+    { id: "s4", name: "Friendly Fire", stream: "damage", aggregation: "sum", color: "#FF7D0A", filters: [{ type: "source_type", value: "selected_players" }, { type: "target_type", value: ["player", "pet"], combinator: "and" }] },
   ],
   settings: {
     binMs: 500,
@@ -107,12 +107,14 @@ const TIMELINE_SERIES = {
   },
 };
 
-/** Build the full panel-1 option string for the timeline with the given hidden series. */
-function timelineOption(hiddenSeries: string[]): string {
+/** Build the full panel-1 option string for the timeline with the given hidden series. Series in `omitSeries` are left out entirely. */
+function timelineOption(hiddenSeries: string[], settings: Partial<typeof TIMELINE_SERIES.settings> = {}, omitSeries: string[] = []): string {
   const obj = {
     ...TIMELINE_SERIES,
+    series: TIMELINE_SERIES.series.filter((s) => !omitSeries.includes(s.id)),
     settings: {
       ...TIMELINE_SERIES.settings,
+      ...settings,
       ...(hiddenSeries.length > 0 ? { hiddenSeries } : {}),
     },
   };
@@ -125,20 +127,57 @@ function timelineOption(hiddenSeries: string[]): string {
 /** 5-panel grid: 1 full-width top + 2×2 below */
 const FIVE_PANEL_GRID = DEFAULT_INSTANCE_LAYOUT_ITEMS;
 
-/** 4-panel grid: 2×2 */
-const FOUR_PANEL_GRID: GridEditorItem[] = [
-  { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 6, h: 5, minW: 4 },
-  { id: "panel-2", title: "Panel 2", x: 6, y: 0, w: 6, h: 5, minW: 4 },
-  { id: "panel-3", title: "Panel 3", x: 0, y: 5, w: 6, h: 5, minW: 4 },
-  { id: "panel-4", title: "Panel 4", x: 6, y: 5, w: 6, h: 5, minW: 4 },
-];
-
 /** 3-panel grid: 1 full-width + 2 half-width */
 const THREE_PANEL_GRID: GridEditorItem[] = [
   { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 12, h: 5, minW: 4 },
   { id: "panel-2", title: "Panel 2", x: 0, y: 5, w: 6, h: 5, minW: 4 },
   { id: "panel-3", title: "Panel 3", x: 6, y: 5, w: 6, h: 5, minW: 4 },
 ];
+
+/** Line chart at Summary's height (4 rows), a wide panel (8 cols) and a narrow one (4 cols) below */
+const LINE_CHART_WIDE_NARROW_GRID: GridEditorItem[] = [
+  { id: "panel-1", title: "Panel 1", x: 0, y: 0, w: 12, h: 4, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+  { id: "panel-2", title: "Panel 2", x: 0, y: 4, w: 8, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+  { id: "panel-3", title: "Friendly Fire", x: 8, y: 4, w: 4, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+];
+
+/** Summary's grid with the first row of half-width panels one row taller (6). */
+const FIVE_PANEL_TALL_GRID: GridEditorItem[] = FIVE_PANEL_GRID.map((item) => {
+  if (item.id === "panel-2" || item.id === "panel-3") return { ...item, h: 6 };
+  if (item.id === "panel-4" || item.id === "panel-5") return { ...item, y: item.y + 1 };
+  return item;
+});
+
+/** Rows the collapsed Events group takes under the line chart. */
+const EVENTS_GROUP_ROWS = 7;
+
+/**
+ * Put a collapsed "Events" group holding an Event Log right under the line
+ * chart (panel-1), moving the rest of the grid down to make room.
+ */
+function withEventsGroup(grid: readonly GridEditorItem[], logId: string): GridEditorItem[] {
+  const chart = grid.find((item) => item.id === "panel-1");
+  const y = chart ? chart.y + chart.h : 0;
+  return [
+    ...grid.map((item) => (item.y >= y ? { ...item, y: item.y + EVENTS_GROUP_ROWS } : item)),
+    {
+      id: "group-events",
+      kind: "group",
+      title: "Events",
+      description: "The raw events behind the line chart",
+      collapsedByDefault: true,
+      x: 0,
+      y,
+      w: 12,
+      h: EVENTS_GROUP_ROWS,
+      minW: 12,
+      maxW: 12,
+    },
+    { id: logId, title: "Event Log", groupId: "group-events", kind: "panel", x: 0, y: 0, w: 12, h: 6, minW: 4, minH: 4, maxW: 12, maxH: 20 },
+  ];
+}
+
+const EVENT_LOG_FILTERS: PanelFilter[] = [{ type: "time_range", value: "controller" }];
 
 // ── Standard damage filters ─────────────────────────────────────────────────
 
@@ -175,18 +214,17 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
   },
   {
     id: "damage",
-    label: "Damage",
+    label: "Dmg Done",
     kind: "panels",
-    layoutItems: FIVE_PANEL_GRID,
+    layoutItems: withEventsGroup(LINE_CHART_WIDE_NARROW_GRID, "panel-4"),
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_done",
-      "panel-3": "enemy_damage_done",
-      "panel-4": "damage_done_friendly_fire",
-      "panel-5": "enemy_damage_taken",
+      "panel-3": "damage_done_friendly_fire",
+      "panel-4": "event_log",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s1", "s3"]),  // hide Healing, Effective Healing
+      "panel-1": timelineOption(["s4"], { background: "none" }, ["s1", "s2", "s3"]),  // Damage Done (+ hidden Friendly Fire), no durability
     },
     panelFilters: {
       "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_TARGET_ENEMIES_FILTER],
@@ -194,30 +232,48 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
         DAMAGE_TIME_RANGE_FILTER,
         { type: "target_type", value: "selected_players", applyTo: ["damage"] },
       ],
-      "panel-4": [
+      "panel-4": EVENT_LOG_FILTERS,
+    },
+  },
+  {
+    id: "damage_taken",
+    label: "Dmg Taken",
+    kind: "panels",
+    layoutItems: withEventsGroup(LINE_CHART_WIDE_NARROW_GRID.map((item) => (item.id === "panel-3" ? { ...item, title: "Enemy Damage" } : item)), "panel-4"),
+    panelTypes: {
+      "panel-1": "timeline",
+      "panel-2": "damage_taken",
+      "panel-3": "enemy_damage_done",
+      "panel-4": "event_log",
+    },
+    panelOptions: {
+      "panel-1": timelineOption([], {}, ["s0", "s1", "s3", "s4"]),  // only Damage Taken, over raid durability
+      "panel-2": "g:default,p:individual",
+    },
+    panelFilters: {
+      "panel-2": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_SOURCE_ENEMIES_FILTER],
+      "panel-3": [
         DAMAGE_TIME_RANGE_FILTER,
         { type: "target_type", value: "selected_players", applyTo: ["damage"] },
       ],
-      "panel-5": [
-        DAMAGE_TIME_RANGE_FILTER,
-        { type: "source_type", value: "selected_players", applyTo: ["damage"] },
-      ],
+      "panel-4": EVENT_LOG_FILTERS,
     },
   },
   {
     id: "healing",
     label: "Healing",
     kind: "panels",
-    layoutItems: FIVE_PANEL_GRID,
+    layoutItems: withEventsGroup(FIVE_PANEL_TALL_GRID, "panel-6"),
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "healing_done",
       "panel-3": "healing_taken",
       "panel-4": "damage_taken",
       "panel-5": "judgement",
+      "panel-6": "event_log",
     },
     panelOptions: {
-      "panel-1": timelineOption(["s0", "s2", "s4"]),  // hide Damage Done, Damage Taken, Friendly Fire
+      "panel-1": timelineOption([], {}, ["s0", "s2", "s4"]),  // Healing Taken + Effective Healing only
       "panel-2": "g:merged,p:owner",
       "panel-3": "g:merged,p:owner",
     },
@@ -228,6 +284,7 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
         DAMAGE_TIME_RANGE_FILTER,
         DAMAGE_SOURCE_ENEMIES_FILTER,
       ],
+      "panel-6": EVENT_LOG_FILTERS,
     },
   },
   {
@@ -263,21 +320,18 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     id: "deaths",
     label: "Deaths",
     kind: "panels",
-    layoutItems: FOUR_PANEL_GRID,
+    layoutItems: [
+      { id: "panel-1", title: "Death Log", x: 0, y: 0, w: 8, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+      { id: "panel-2", title: "Deaths", x: 8, y: 0, w: 4, h: 6, minW: 4, kind: "panel", minH: 4, maxW: 12, maxH: 20 },
+    ],
     panelTypes: {
-      "panel-1": "deaths",
-      "panel-2": "death_log",
-      "panel-3": "damage_taken",
-      "panel-4": "death_log",
+      "panel-1": "death_log",
+      "panel-2": "deaths",
     },
     panelOptions: {
-      "panel-2": "m:players",
-      "panel-3": "g:default,p:individual",
-      "panel-4": "m:enemies",
+      "panel-1": "m:players",
     },
-    panelFilters: {
-      "panel-3": [DAMAGE_TIME_RANGE_FILTER, DAMAGE_SOURCE_ENEMIES_FILTER],
-    },
+    panelFilters: {},
   },
   {
     id: "player_timeline",

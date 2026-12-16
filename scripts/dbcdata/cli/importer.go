@@ -13,6 +13,7 @@ import (
 type DBCFile string
 
 const (
+	FileSkillLineAbility          DBCFile = "SkillLineAbility.dbc"
 	FileSpell                     DBCFile = "Spell.dbc"
 	FileSpellIcon                 DBCFile = "SpellIcon.dbc"
 	FileTalent                    DBCFile = "Talent.dbc"
@@ -38,6 +39,7 @@ const (
 	UploadDBC UploadKind = "dbc"
 	// UploadTalentTrees PUTs computed talent-tree JSON for a dataset.
 	UploadTalentTrees UploadKind = "talent-trees"
+	UploadSpellRanks  UploadKind = "spell-ranks"
 )
 
 // Artifact is a produced output ready to export to disk or upload via HTTP.
@@ -73,6 +75,7 @@ type Importer interface {
 func Registry() []Importer {
 	return []Importer{
 		&talentImporter{},
+		&spellRankImporter{},
 		// Companion spell tables must be uploaded before Spell.dbc. The server
 		// resolves legacy spell metadata from these dataset-scoped rows while
 		// deriving cooldowns and parser metadata.

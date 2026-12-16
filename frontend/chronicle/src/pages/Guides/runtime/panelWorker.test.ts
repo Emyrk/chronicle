@@ -115,6 +115,7 @@ describe("Lua panel worker damage replay", () => {
     expect(replay("everything" as "instance")).toContainEqual(expect.objectContaining({ type: "error", message: "unsupported stream scope" }))
   })
 
+  // Replaying 60,000 events through Lua can exceed Vitest's 5s default on shared CI runners.
   it("replays more events than the old fixed caps and reports progress", () => {
     const counter = `
       local label = CreateFrame("FontString", "out", UIParent)
@@ -127,7 +128,7 @@ describe("Lua panel worker damage replay", () => {
     expect(messages).toContainEqual({ type: "progress", events: 60_000 })
     expect(finalText(messages).at(-1)).toBe("done 60000")
     expect(messages.at(-1)).toMatchObject({ type: "replay-complete" })
-  })
+  }, 30_000)
 
   it("ends the replay at events.stop and still runs onComplete", () => {
     const stopper = `

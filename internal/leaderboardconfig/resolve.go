@@ -18,7 +18,7 @@ type Store interface {
 }
 
 // Resolve projects the dataset plus tenant flavor union. Unknown/server tags
-// cannot select layers, except the explicitly supported Lunatic challenge tag.
+// cannot select layers, except explicit Forever content and Lunatic challenge tags.
 // Unconfigured awards are distinguished by HasPoints.
 // Conflict diagnostics are never exposed as a successful partial configuration.
 func Resolve(ctx context.Context, db Store, dataset, tenant database.WoWFlavor) ([]database.ResolveLeaderboardConfigurationRow, error) {

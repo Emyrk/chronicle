@@ -18,7 +18,8 @@ test("canonical topics are current, deterministic, and contain every signature e
   // No source prose is rewritten by generation, and every generated block
   // belongs to the canonical topic that contains it.
   const topics = generated.split(/^<!-- LUA API TOPIC: /m).slice(1);
-  assert.equal(topics.length, 12);
+  assert.equal(topics.length, 13);
+  assert.ok(topics.some((topic) => topic.startsWith("reports | ")));
   for (const topic of topics) {
     const id = topic.split(" | ")[0];
     for (const match of topic.matchAll(/^<!-- BEGIN GENERATED LUA API REFERENCE: ([a-z0-9-]+) -->/gm)) {

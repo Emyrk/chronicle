@@ -2,9 +2,17 @@
 // pre-computed talent tree data from the database.
 package talents
 
+// SpellRankChain is a dataset-local world_spell_chain relationship, not a name match.
+type SpellRankChain struct {
+	SpellID, PrevSpell, FirstSpell, Rank int32
+}
+
 // TalentTreeData is the top-level JSON structure keyed by class ID.
-// This matches the frontend's TalentTreeJSON type exactly.
+// Its JSON matches the frontend's TalentTreeJSON type exactly.
 type TalentTreeData struct {
+	// SpellRankChains is loaded alongside talent metadata, never accepted from its JSON.
+	SpellRankChains []SpellRankChain `json:"-"`
+
 	Classes               map[int32]ClassTalentData `json:"classes"`
 	Pets                  map[int32]ClassTalentData `json:"pets,omitempty"`
 	LegacyTrees           []LegacyTalentTreeData    `json:"legacyTrees,omitempty"`

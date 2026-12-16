@@ -4,6 +4,9 @@ Encounter-specific character factories can compose reusable wrappers from this
 package around a `CharacterBase`. Wrappers add lifecycle behavior while keeping
 boss-specific logic out of the instance fight detector.
 
+For explicit START/END markers, boss inactivity deadlines, and missing-marker
+recovery, see [Encounter boundaries and inactivity](../../../../docs/encounter-boundaries.md).
+
 ## Starting a new fight
 
 Use `NewStartsNewFight` for a boss whose first activity is a hard boundary from

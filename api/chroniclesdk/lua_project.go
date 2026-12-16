@@ -8,11 +8,11 @@ import (
 // LuaProjectQuota is the caller's owned-module resource allowance.
 type LuaProjectQuota struct {
 	Owned int64 `json:"owned"`
-	Limit int64 `json:"limit"`
+	Limit int64 `json:"limit"` // -1 means unlimited ownership.
 }
 
 type CreateLuaProjectRequest struct {
-	Kind string `json:"kind"`
+	Kind string `json:"kind"` // panel, guide, or report. Reports use the panel package format with main.lua.
 	Name string `json:"name"`
 	Slug string `json:"slug"`
 }
@@ -46,7 +46,7 @@ type LuaProjectRelease struct {
 type LuaProject struct {
 	ID       uuid.UUID `json:"id"`
 	OwnerID  uuid.UUID `json:"owner_id"`
-	Kind     string    `json:"kind"`
+	Kind     string    `json:"kind"` // panel, guide, or report.
 	Name     string    `json:"name"`
 	Slug     string    `json:"slug"`
 	Revision int64     `json:"revision"`

@@ -156,15 +156,21 @@ export function PlayerTimelineHelp({ onExit }: PlayerTimelineHelpProps) {
   const activeRect = active ? rects.get(active) : undefined;
   // What the pointer is over in the example, for the description bar.
   const [hovered, setHovered] = useState<(Callout & { anchor: string })[]>([]);
+  // Where the pointer is in the example (viewport coordinates); the description follows it.
+  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const hoverFrame = useRef(0);
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const { clientX, clientY, currentTarget } = e;
     cancelAnimationFrame(hoverFrame.current);
-    hoverFrame.current = requestAnimationFrame(() => setHovered(calloutsAt(currentTarget, clientX, clientY)));
+    hoverFrame.current = requestAnimationFrame(() => {
+      setHovered(calloutsAt(currentTarget, clientX, clientY));
+      setPointer({ x: clientX, y: clientY });
+    });
   };
   const onPointerLeave = () => {
     cancelAnimationFrame(hoverFrame.current);
     setHovered([]);
+    setPointer(null);
   };
   // A hovered badge or legend entry wins over what is under the pointer.
   const described = active ? NUMBERED.filter((c) => c.anchor === active) : hovered;
@@ -269,8 +275,7 @@ export function PlayerTimelineHelp({ onExit }: PlayerTimelineHelpProps) {
             })}
         </div>
 
-        {/* Room for the description bar, so it never covers the last legend entries. */}
-        <div className="columns-1 gap-6 pb-24 md:columns-2 xl:columns-3">
+        <div className="columns-1 gap-6 md:columns-2 xl:columns-3">
           {CALLOUT_SECTIONS.map((section) => (
             <section key={section.title} className="mb-5 break-inside-avoid">
               <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{section.title}</h2>
@@ -311,9 +316,22 @@ export function PlayerTimelineHelp({ onExit }: PlayerTimelineHelpProps) {
         </div>
       </div>
 
-      {showCallouts && described.length > 0 && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
-          <div className="flex w-full max-w-3xl flex-col gap-2 rounded-lg border-2 border-school-holy/70 bg-zinc-950/95 px-4 py-3 shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-school-holy)_15%,transparent),0_12px_40px_rgba(0,0,0,0.7)] backdrop-blur">
+      {/*
+        Above the pointer, so it stays clear of the timeline's own tooltips (which open below it); below only near the
+        top of the window. Legend hovers need none: their text is already there.
+      */}
+      {showCallouts && pointer && described.length > 0 && (
+        <div
+          className="pointer-events-none fixed z-50"
+          style={{
+            left: pointer.x,
+            top: pointer.y,
+            transform: `translate(${pointer.x > window.innerWidth / 2 ? "calc(-100% - 12px)" : "16px"}, ${
+              pointer.y > 220 ? "calc(-100% - 16px)" : "24px"
+            })`,
+          }}
+        >
+          <div className="flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-2 rounded-lg border-2 border-school-holy/70 bg-zinc-950/95 px-4 py-3 shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-school-holy)_15%,transparent),0_12px_40px_rgba(0,0,0,0.7)] backdrop-blur">
             {described.map((c) => (
               <div key={c.anchor} className="flex gap-2.5 text-sm">
                 <span className="mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full bg-school-holy font-mono text-[10px] font-bold text-background">

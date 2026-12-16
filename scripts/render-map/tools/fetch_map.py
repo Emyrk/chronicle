@@ -465,10 +465,23 @@ def mpq_archive_provenance(chain):
             for path in chain.archives]
 
 
+def mpq_terrain_options(cfg, mphd_flags):
+    """Keep legacy decoding unchanged; Wrath requires an explicit profile/build pin."""
+    profile = cfg.get("mpq_profile", "vanilla-1.12")
+    if profile == "vanilla-1.12":
+        return {"layout": "monolithic-1.12", "big_alpha": False}
+    if profile != "wrath-3.3.5":
+        raise ValueError("unsupported MPQ profile: %s" % profile)
+    if not cfg.get("build"):
+        raise ValueError("Wrath MPQ profile requires an explicit client build")
+    return {"layout": "monolithic-3.3.5", "big_alpha": bool(mphd_flags & 0x4)}
+
+
 def fetch_mpq(a, cfg, mdir, raw, need):
     sys.path.insert(0, HERE)
     import mpq_chain
-    chain = mpq_chain.Chain(cfg["client"])
+    mpq_terrain_options(cfg, 0)  # Validate profile/build before opening or building tools.
+    chain = mpq_chain.Chain(cfg["client"], cfg.get("mpq_profile", "vanilla-1.12"))
     got = {}
 
     def get(name, rel):
@@ -491,7 +504,7 @@ def fetch_mpq(a, cfg, mdir, raw, need):
 
 
 def fetch_mpq_terrain(a, cfg, mdir, raw, need, chain, get, got, wdt):
-    """Fetch and convert named 1.12 monolithic terrain ADTs through the resolved MPQ chain."""
+    """Fetch explicitly selected monolithic terrain ADTs through the resolved MPQ chain."""
     from PIL import Image
     sys.path.insert(0, HERE)
     import adt2obj
@@ -499,9 +512,12 @@ def fetch_mpq_terrain(a, cfg, mdir, raw, need, chain, get, got, wdt):
     import wmo2obj
 
     directory = cfg["directory"]
+    options = mpq_terrain_options(cfg, wdt_mphd_flags(wdt))
     tiles = wdt_tiles(wdt)
+    if options["layout"] == "monolithic-3.3.5":
+        tiles = [tile for tile in tiles if tile_in_crop(tile, cfg.get("crop"))]
     if not tiles:
-        raise SystemExit("legacy terrain WDT has no active MAIN tiles")
+        raise SystemExit("MPQ terrain WDT has no active tiles in the crop")
     use_minimap = cfg.get("minimap", True)
     os.makedirs(os.path.join(raw, "adt"), exist_ok=True)
     if use_minimap:
@@ -519,7 +535,7 @@ def fetch_mpq_terrain(a, cfg, mdir, raw, need, chain, get, got, wdt):
         adt_name = "World\\Maps\\%s\\%s_%d_%d.adt" % (directory, directory, x, y)
         adt_rel = os.path.join("adt", tag + ".adt")
         adt_path = get(adt_name, adt_rel)
-        parsed = adt2obj.read_monolithic_adt(adt_path)
+        parsed = adt2obj.read_monolithic_adt(adt_path, **options)
         texture_names.update(parsed["textures"])
         for placement in parsed["wmo_placements"]:
             named_wmos[placement["fid"]] = placement["name"]
@@ -590,9 +606,10 @@ def fetch_mpq_terrain(a, cfg, mdir, raw, need, chain, get, got, wdt):
             path = os.path.join(dp, fn)
             files[os.path.relpath(path, raw)] = sha(path)
     prov = {
-        "slug": a.slug, "kind": "terrain", "source": "mpq", "layout": "monolithic-1.12",
+        "slug": a.slug, "kind": "terrain", "source": "mpq", "layout": options["layout"],
+        "mpq_profile": cfg.get("mpq_profile", "vanilla-1.12"),
         "fetched": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "product": None, "region": None, "build": None, "wdt_fid": None, "root_fid": None,
+        "product": None, "region": None, "build": cfg.get("build"), "wdt_fid": None, "root_fid": None,
         "client": cfg["client"], "stormlib_commit": mpq_chain.STORMLIB_COMMIT,
         "archives": mpq_archive_provenance(chain), "mpq_files": got,
         "tiles": normalized_tiles, "minimap": use_minimap,
@@ -626,7 +643,7 @@ def fetch_mpq_wmo(a, cfg, mdir, raw, need, chain=None, get=None, got=None, wdt=N
     import mpq_chain
     import wmo2obj
     if chain is None:
-        chain = mpq_chain.Chain(cfg["client"])
+        chain = mpq_chain.Chain(cfg["client"], cfg.get("mpq_profile", "vanilla-1.12"))
         got = {}
 
         def get(name, rel):

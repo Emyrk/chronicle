@@ -41,6 +41,24 @@ YAML
 The first `fetch_map.py` builds CascLib + `cache/casc/cascget` and, when `data/wdt-index.csv` is
 missing, downloads the community listfile to build it (`--refresh-wdt-index` rebuilds it).
 
+### Pinned Nix shell
+
+From the repository root:
+
+```bash
+nix-shell scripts/render-map/shell.nix
+blender --background --factory-startup --python-expr 'import bpy; print(bpy.app.version_string)'
+python3 -I -m unittest discover -s scripts/render-map/tests
+```
+
+This shell pins nixpkgs by revision and content hash to provide **Blender 4.3.2**,
+plus Python with NumPy, Pillow, and PyYAML. It does not change global configuration.
+The first invocation can download substantial dependencies or build Blender when
+substitutes are unavailable; allow sufficient disk space for the build.
+Use `command -v blender` and `command -v python3` inside the shell when configuring
+those paths in your local settings. Existing `local.yaml` paths are not overridden
+by entering the shell. Client archives and generated assets must remain outside the repo.
+
 ## Local settings: `local.yaml` and `LOCAL.md`
 
 Both are gitignored and looked up in `scripts/render-map/` first, then
@@ -550,3 +568,55 @@ scripts/render-map/            (this repo: code + docs only)
 The workdir may be a git repo of its own (to version manifests next to the tools that made them),
 but only one with no pushable remote (a `DISABLED` push URL or a `.invalid` host does not count): Blizzard-derived files must stay private, GLBs included (they embed the
 textures). Never post renders publicly.
+
+## Explicit Wrath 3.3.5 MPQ terrain
+
+Wrath is opt-in; omitting `mpq_profile` keeps the existing 1.12 archive order,
+4-bit monolithic alpha interpretation, and fetch footprint unchanged. For a
+verified 3.3.5 client, use a separately named client in `local.yaml` and:
+
+```yaml
+source: mpq
+client: wrath-client
+mpq_profile: wrath-3.3.5
+build: "3.3.5.12340" # operator-verified local client build, not a CDN lookup
+directory: UlduarRaid
+crop: {x: [2220, 2460], y: [-100, 100]}
+minimap: false # only when the preview does not need native minimap reference
+```
+
+`directory` must match the client's WDT/ADT member names. `UlduarRaid` and
+`Ulduar` are not interchangeable. The profile loads `common`, `common-2`,
+`expansion`, `lichking`, then `patch` and `patch-?` archives in name order,
+read-only. Later archives win. Locale archives are not part of the world chain.
+The CLI inventory equivalent is `mpq_chain.py --client <name> --profile
+wrath-3.3.5 ...`. A build is required but remains an operator assertion;
+archive and extracted-file hashes pin the actual inputs.
+
+Wrath fetches only active WDT tiles intersecting the crop. `fetch.json` records
+`mpq_profile`, the build, `layout: monolithic-3.3.5`, MPHD flags and archive/file
+provenance. Its monolithic reader uses MPHD's `0x4` flag for 8-bit alpha and
+strictly checks the header-inclusive MCNK alpha span, per-layer spans, and RLE
+output. Patched build 12340's nested MCAL length words are stale (often 4 or 512);
+the reader deliberately uses MCNK/MCLY spans rather than those nested lengths.
+Legacy 1.12 defaults and the modern split ADT reader remain distinct.
+
+MH2O now fails closed on unsupported vertex formats instead of guessing heights.
+Only height/depth vertex format 0 is supported. It validates payload bounds,
+active masks, and active vertex heights; unused zero vertices are legal. Flat
+layers with no vertex buffer use their explicitly stored constant height.
+Unsupported formats and malformed data abort conversion, including in older
+layouts. Revalidate existing maps if their liquids relied on the former fallback.
+
+This is terrain/texture/water support, not an M2 extractor. Missing trees, rocks,
+and other doodads must be disclosed. WMO placement validation and all existing
+render/GLB/compression/publication gates still apply. Do not interpret a successful
+reader test as approval of a rendered asset. Use the configured interpreter and
+Blender 4.3 unless the operator explicitly approves an isolated override; never
+reuse another worktree's interpreter or write derived assets into this repository.
+
+Synthetic regression tests (no client fixtures are tracked):
+
+```sh
+<approved-python> -I -m unittest discover -s scripts/render-map/tests
+```

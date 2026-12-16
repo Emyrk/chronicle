@@ -19,6 +19,7 @@ import { InstructionsSuperwow } from "./InstructionsSuperwow";
 import { InstructionsWotlk } from "./InstructionsWotlk";
 import { InstructionsChronicleCompanion } from "./InstructionsChronicleCompanion";
 import { InstructionsForever } from "./InstructionsForever";
+import { InstructionsCrusader } from "./InstructionsCrusader";
 import type { RawLogCleanup } from "@/api/typesGenerated";
 import { RawLogCleanupSummary } from "./RawLogCleanupSummary";
 import { RootCommunityUploadPrompt } from "@/components/RootCommunityContext/RootCommunityContext";
@@ -570,6 +571,8 @@ export function UploadView({
           <div className="space-y-6 text-sm">
             {effectiveFormat === "1.12a-superwow-addon" ? (
               <InstructionsSuperwow />
+            ) : effectiveFormat === "crusader_2_5_3_cc" ? (
+              <InstructionsCrusader />
             ) : effectiveFormat === "v22-cleu" ? (
               <InstructionsForever />
             ) : effectiveFormat === "2.4.3-cc-addon" || effectiveFormat === "3.3.5a-cc-addon" || effectiveFormat === "azerothcore-mod" || effectiveFormat === "hermesproxy_1_14_2_cc" ? (

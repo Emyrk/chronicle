@@ -1,6 +1,7 @@
 package frontend
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -20,6 +21,32 @@ func TestInstanceBackground(t *testing.T) {
 	background, ok = InstanceBackground("Unknown Instance")
 	require.False(t, ok)
 	require.Empty(t, background)
+}
+
+func TestForeverRaidBackgrounds(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct {
+		name   string
+		screen string
+	}{
+		{name: "The Barrow Deeps", screen: "LoadScreenBarrowDeeps"},
+		{name: "Hyjal Summit", screen: "LoadScreenHyjalSummit"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			for _, name := range []string{tc.name, strings.ToLower(tc.name)} {
+				background, ok := InstanceBackground(name)
+				require.True(t, ok)
+				require.Equal(t, "/c/images/loadingscreens/"+tc.screen+".webp", background)
+
+				imagePath, ok := InstanceOGImage(name)
+				require.True(t, ok)
+				require.Equal(t, "/c/images/og/loadingscreens/"+tc.screen+".jpg", imagePath)
+			}
+		})
+	}
 }
 
 func TestCityOfDalaranBackground(t *testing.T) {

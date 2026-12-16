@@ -40,7 +40,7 @@ export function RecentNightsCard({ instances, nightScores, lootByInstance, onOpe
   }, [instances]);
 
   return (
-    <Card className="gap-0 py-4">
+    <Card className="h-full gap-0 py-4">
       <CardHeader className="pb-3">
         <CardTitle>Recent nights</CardTitle>
         <CardDescription>

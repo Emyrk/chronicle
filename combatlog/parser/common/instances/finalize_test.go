@@ -949,6 +949,12 @@ func TestCathedralWhitemaneDeathWaitsForMograine(t *testing.T) {
 		}))
 	}
 
+	// The fixture omits intervening combat; keep both living bosses active.
+	for at := base.Add(30 * time.Second); at.Before(base.Add(2*time.Minute + 47*time.Second)); at = at.Add(30 * time.Second) {
+		for _, boss := range []guid.GUID{mograine, whitemane} {
+			require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: boss, Amount: 1}))
+		}
+	}
 	whitemaneDeath := base.Add(2*time.Minute + 47*time.Second)
 	require.NoError(t, h.Process(&messages.Slain{
 		MessageBase: messages.Base(whitemaneDeath),
@@ -983,7 +989,7 @@ func TestCathedralWhitemaneDeathWaitsForMograine(t *testing.T) {
 	require.Equal(t, mograineDeath, h.completedFights[0].End)
 }
 
-func TestEncounterBoundaryKeepsFightActiveUntilEnd(t *testing.T) {
+func TestEncounterBoundaryEndsActiveFightBeforeTimeout(t *testing.T) {
 	t.Parallel()
 
 	base := time.Date(2026, time.September, 8, 12, 0, 0, 0, time.UTC)
@@ -996,14 +1002,14 @@ func TestEncounterBoundaryKeepsFightActiveUntilEnd(t *testing.T) {
 	}))
 	_, boss := startFinalizeTestFight(t, h, base.Add(time.Second))
 
-	require.NoError(t, h.Process(messages.TimedOut(base.Add(2*characters.InactivityTimeout))))
-	require.True(t, h.currentFight.active(), "inactivity must not close an explicit encounter")
+	require.NoError(t, h.Process(messages.TimedOut(base.Add(20*time.Second))))
+	require.True(t, h.currentFight.active(), "activity must survive until its deadline")
 	require.Empty(t, h.completedFights)
 	bossCharacter, ok := h.Characters.Get(boss)
 	require.True(t, ok)
 	require.True(t, bossCharacter.IsActive())
 
-	end := base.Add(3 * characters.InactivityTimeout)
+	end := base.Add(30 * time.Second)
 	success := true
 	require.NoError(t, h.Process(&messages.EncounterBoundary{
 		MessageBase: messages.Base(end),
@@ -1125,37 +1131,48 @@ func TestFinalizeSkipsHostilesWithoutActivityInsideFightWindow(t *testing.T) {
 	require.Empty(t, h.completedFights[0].Hostiles)
 }
 
-func TestEncounterStartAdoptsImmediatePreBoundaryActivity(t *testing.T) {
+func TestEncounterStartAdoptsPreBoundaryActivityWithinFiveSeconds(t *testing.T) {
 	t.Parallel()
 
-	base := time.Date(2026, time.September, 8, 12, 0, 0, 0, time.UTC)
-	h := newFinalizeTestHookable(t)
-	_, boss := startFinalizeTestFight(t, h, base)
+	for _, delay := range []time.Duration{100 * time.Millisecond, 3586 * time.Millisecond, 5 * time.Second} {
+		t.Run(delay.String(), func(t *testing.T) {
+			t.Parallel()
+			base := time.Date(2026, time.September, 8, 12, 0, 0, 0, time.UTC)
+			// Non-boss activity exercises the grace window independently of the
+			// rule that always preserves ongoing boss combat.
+			hostiles := make(map[uint32]Identity)
+			LoadAdds(hostiles, map[uint32]string{finalizeTestBossEntry: "Opening Add"})
+			h := newFinalizeTestHookableWithHostiles(t, hostiles)
+			_, hostile := startFinalizeTestFight(t, h, base)
 
-	start := base.Add(100 * time.Millisecond)
-	require.NoError(t, h.Process(&messages.EncounterBoundary{
-		MessageBase: messages.Base(start),
-		Active:      true,
-		EncounterID: 1,
-		Name:        "Authoritative Boss",
-	}))
-	require.Empty(t, h.completedFights)
-	require.True(t, h.currentFight.active())
-	require.Equal(t, start, h.currentFight.Start.Timestamp.Date())
-	require.Equal(t, "Authoritative Boss", h.currentFight.AuthoritativeName)
-	bossCharacter, ok := h.Characters.Get(boss)
-	require.True(t, ok)
-	require.True(t, bossCharacter.IsActive())
+			require.NoError(t, h.Process(&messages.EncounterBoundary{
+				MessageBase: messages.Base(base.Add(delay)),
+				Active:      true,
+				EncounterID: 1,
+				Name:        "Authoritative Boss",
+			}))
+			require.Empty(t, h.completedFights)
+			require.True(t, h.currentFight.active())
+			require.Equal(t, base, h.currentFight.Start.Timestamp.Date(), "keep the opening activity")
+			require.Equal(t, "Authoritative Boss", h.currentFight.AuthoritativeName)
+			character, ok := h.Characters.Get(hostile)
+			require.True(t, ok)
+			require.True(t, character.IsActive())
+			require.Len(t, character.Periods(), 1)
+		})
+	}
 }
 
-func TestEncounterStartSeparatesExistingFight(t *testing.T) {
+func TestEncounterStartSeparatesExistingTrashFightOutsideGrace(t *testing.T) {
 	t.Parallel()
 
 	base := time.Date(2026, time.September, 8, 12, 0, 0, 0, time.UTC)
-	h := newFinalizeTestHookable(t)
+	hostiles := make(map[uint32]Identity)
+	LoadAdds(hostiles, map[uint32]string{finalizeTestBossEntry: "Unrelated Trash"})
+	h := newFinalizeTestHookableWithHostiles(t, hostiles)
 	_, boss := startFinalizeTestFight(t, h, base)
 
-	start := base.Add(10 * time.Second)
+	start := base.Add(5*time.Second + time.Millisecond)
 	require.NoError(t, h.Process(&messages.EncounterBoundary{
 		MessageBase: messages.Base(start),
 		Active:      true,

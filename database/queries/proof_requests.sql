@@ -5,13 +5,13 @@ SELECT id FROM users WHERE id = $1 FOR UPDATE;
 
 -- name: GetProofCooldown :one
 -- Do not tenant-filter: switching sites must not bypass the account limit.
--- Limit per workflow so future guild proofs have an independent cooldown.
+-- The tenth most recent character proof (first for other purposes) sets the cooldown.
 -- The existing proof_requests_applicant_created index supports this lookup.
 SELECT (created_at + interval '24 hours')::timestamptz AS next_submission_at
 FROM proof_requests
 WHERE applicant_id = $1 AND purpose = $2 AND created_at > now() - interval '24 hours'
 ORDER BY created_at DESC
-LIMIT 1;
+LIMIT 1 OFFSET CASE WHEN $2 = 'character-link' THEN 9 ELSE 0 END;
 
 -- name: InsertProofRequest :one
 INSERT INTO proof_requests (id, applicant_id, purpose, evidence_key, message, tenant_id)

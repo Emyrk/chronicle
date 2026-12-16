@@ -27,6 +27,7 @@ type slainReentryCharacter struct {
 	id guid.GUID
 }
 
+func (c *slainReentryCharacter) ActivityTimeoutDue(time.Time) bool   { return false }
 func (c *slainReentryCharacter) ID() guid.GUID                       { return c.id }
 func (c *slainReentryCharacter) IsActive() bool                      { return false }
 func (c *slainReentryCharacter) String() string                      { return c.id.String() }

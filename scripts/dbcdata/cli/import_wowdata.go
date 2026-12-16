@@ -42,7 +42,7 @@ func ImportWowdataCmd() *serpent.Command {
 			{Name: "token", Description: "Bearer token.", Flag: "token", Env: "CHRONICLE_TOKEN", Value: serpent.StringOf(&token)},
 			{Name: "cookie", Description: "Session cookie to exchange for a token.", Flag: "cookie", Env: "CHRONICLE_COOKIE", Value: serpent.StringOf(&cookie)},
 			{Name: "product", Description: "Expected product or product to extract.", Flag: "product", Default: "wow_classic_beta", Value: serpent.StringOf(&product)},
-			{Name: "build", Description: "Expected build; empty accepts the snapshot manifest build.", Flag: "build", Value: serpent.StringOf(&build)},
+			{Name: "build", Description: "Build to extract (default: latest); with --snapshot, empty accepts its manifest build.", Flag: "build", Value: serpent.StringOf(&build)},
 			{Name: "dry-run", Description: "Extract if needed and convert without uploading.", Flag: "dry-run", Value: serpent.BoolOf(&dryRun)},
 			{Name: "out", Description: "Optional path for the converted gzip JSON payload.", Flag: "out", Value: serpent.StringOf(&out)},
 		},
@@ -60,6 +60,23 @@ func ImportWowdataCmd() *serpent.Command {
 				resolvedWowdata, err := resolveWowdataBinary(inv, wowdataBin)
 				if err != nil {
 					return err
+				}
+				// Pin latest before extraction so conversion verifies the exact same build.
+				if build == "" || build == "latest" {
+					build, err = resolveWowdataBuild(inv.Context(), inv.Stderr, wowMapExtractOptions{
+						WowdataBin: resolvedWowdata,
+						Client:     client,
+						Product:    product,
+						Build:      "latest",
+						Source:     source,
+						Region:     region,
+						Locale:     locale,
+						Cache:      cache,
+					})
+					if err != nil {
+						return err
+					}
+					_, _ = fmt.Fprintf(inv.Stdout, "Resolved latest %s build to %s\n", product, build)
 				}
 				var cleanup func()
 				snapshot, cleanup, err = extractWowdata(inv, wowdataExtractOptions{

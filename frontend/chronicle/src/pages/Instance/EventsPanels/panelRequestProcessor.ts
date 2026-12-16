@@ -284,38 +284,48 @@ function processStreams<TResult>(
   return { result: state, totalEvents };
 }
 
-// Marker to identify serialized Maps during deserialization
-const MAP_MARKER = "__serializedMap__";
-
-interface SerializedMap {
-  [MAP_MARKER]: true;
-  entries: [unknown, unknown][];
-}
-
 /**
- * Deep serialize a value for postMessage (Maps don't serialize through postMessage).
- * Recursively converts Maps to marked objects with serialized entries.
+ * Prepare a result for postMessage. Structured clone already carries Maps,
+ * Sets and typed arrays, so this only drops _-prefixed keys: transient
+ * worker-only fields (e.g. compiled filter caches) that may hold functions.
+ * Subtrees without such keys are returned as they are, so a large result
+ * (e.g. the map's position samples) is neither copied here nor walked again
+ * on the main thread.
  */
-function serializeResult(result: unknown): unknown {
+export function serializeResult(result: unknown): unknown {
   if (result instanceof Map) {
-    const serialized: SerializedMap = {
-      [MAP_MARKER]: true,
-      entries: Array.from(result.entries()).map(([k, v]) => [k, serializeResult(v)]),
-    };
-    return serialized;
+    let entries: [unknown, unknown][] | null = null;
+    let index = 0;
+    for (const [key, value] of result) {
+      const serialized = serializeResult(value);
+      if (serialized !== value && !entries) entries = Array.from(result).slice(0, index);
+      entries?.push([key, serialized]);
+      index++;
+    }
+    return entries ? new Map(entries) : result;
   }
   if (Array.isArray(result)) {
-    return result.map(serializeResult);
-  }
-  if (result !== null && typeof result === "object") {
-    const serialized: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(result)) {
-      // Skip _-prefixed keys — these are transient worker-only fields (e.g.
-      // compiled filter caches) that contain non-cloneable values like functions.
-      if (key.startsWith("_")) continue;
-      serialized[key] = serializeResult(value);
+    let copy: unknown[] | null = null;
+    for (let index = 0; index < result.length; index++) {
+      const value = result[index];
+      const serialized = serializeResult(value);
+      if (serialized !== value && !copy) copy = result.slice(0, index);
+      copy?.push(serialized);
     }
-    return serialized;
+    return copy ?? result;
+  }
+  if (result !== null && typeof result === "object" && !ArrayBuffer.isView(result)) {
+    let copy: Record<string, unknown> | null = null;
+    const entries = Object.entries(result);
+    for (let index = 0; index < entries.length; index++) {
+      const [key, value] = entries[index];
+      const serialized = key.startsWith("_") ? undefined : serializeResult(value);
+      if ((key.startsWith("_") || serialized !== value) && !copy) {
+        copy = Object.fromEntries(entries.slice(0, index).filter(([earlier]) => !earlier.startsWith("_")));
+      }
+      if (copy && !key.startsWith("_")) copy[key] = serialized;
+    }
+    return copy ?? result;
   }
   return result;
 }

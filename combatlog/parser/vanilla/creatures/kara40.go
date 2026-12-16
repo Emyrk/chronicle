@@ -33,6 +33,14 @@ func NewNetherInfernal(id guid.GUID, all *characters.Characters) (characters.Cha
 	return c, true
 }
 
+func NewGreenAffinity(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	entry, ok := id.GetEntry()
+	if !ok || entry != 59985 {
+		return nil, false
+	}
+	return characters.NewNamedNeverActive(id, all, "Green Affinity"), true
+}
+
 func NewLivingStone(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
 	if entry, ok := id.GetEntry(); !ok || entry != 59959 {
 		return nil, false
@@ -150,6 +158,14 @@ func NewDraeneiNetherWalker(id guid.GUID, all *characters.Characters) (character
 	}
 	return characters.NewCommonCharacter(id, all).
 		WithTimeoutAsDeathIf(characters.IfEntryAlive(59981)), true
+}
+
+// Astral Insight can deal damage after the Astrologist is slain. It must not
+// start or extend the creature's activity, but remains in the damage stream.
+func NewLingeringAstrologist(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	return characters.NewIgnoreCast(61956,
+		58026, // Astral Insight
+	)(id, all)
 }
 
 func NewNightmareCrawler(id guid.GUID, all *characters.Characters) (characters.Character, bool) {

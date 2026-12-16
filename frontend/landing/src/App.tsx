@@ -1,3 +1,5 @@
+import { CaseStudiesPage } from "./components/CaseStudiesPage";
+import { ZugZugPage } from "./components/ZugZugPage";
 import { ServerGrid } from "./components/ServerGrid";
 import { Hero } from "./components/Hero";
 import { HomeAbout } from "./components/HomeAbout";
@@ -20,13 +22,14 @@ export interface AppProps {
   copyrightYear?: number;
 }
 
-function HomePage({ initialServers }: Pick<AppProps, "initialServers">) {
+function ServerDirectory({ initialServers }: Pick<AppProps, "initialServers">) {
   const { servers, loading } = useDiscovery(SERVERS, DISCOVERY_URLS, initialServers);
   return (
     <>
-      <Hero />
+      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
+        <a href="/" className="text-sm text-muted-foreground hover:text-foreground">← Chronicle home</a>
+      </div>
       <ServerGrid servers={servers} loading={loading} />
-      <HomeAbout />
     </>
   );
 }
@@ -40,10 +43,19 @@ export function App({ pathname, initialServers, copyrightYear }: AppProps) {
   const isPrivacyPage = pathname.endsWith("/privacy");
   const isAdsPage = pathname.endsWith("/ads");
   const isWarcraftLogsPage = pathname.endsWith("/warcraft-logs");
-  const isStandalonePage = isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
+  const isDirectory = pathname.endsWith("/servers");
+  const isZugZugPage = pathname === "/case-studies/zug-zug-blackwing-lair";
+  const isCaseStudiesPage = pathname === "/case-studies";
+  const isStandalonePage = isZugZugPage || isCaseStudiesPage || isDirectory || isAboutPage || isContactPage || isSupportPage || isSelfHostingPage || isPrivacyPage || isAdsPage || isWarcraftLogsPage;
 
-  let page = <HomePage initialServers={initialServers} />;
-  if (isAboutPage) {
+  let page = <><Hero /><HomeAbout /></>;
+  if (isDirectory) {
+    page = <ServerDirectory initialServers={initialServers} />;
+  } else if (isZugZugPage) {
+    page = <ZugZugPage />;
+  } else if (isCaseStudiesPage) {
+    page = <CaseStudiesPage />;
+  } else if (isAboutPage) {
     page = <AboutPage />;
   } else if (isContactPage) {
     page = <ContactPage />;

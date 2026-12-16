@@ -9,6 +9,11 @@ import "github.com/Emyrk/chronicle/database"
 // Most ordering is shared across flavors. Flavor-specific replacements belong
 // in the override maps so the same instance name can occupy a different tier.
 func RaidProgressionOrder(name string, flavor database.WoWFlavor) int {
+	if flavor.Has(database.FlavorWoWForever) {
+		if order, ok := foreverRaidProgressionOrder[name]; ok {
+			return order
+		}
+	}
 	if flavor.Has(database.FlavorWrath) {
 		if order, ok := wrathRaidProgressionOrder[name]; ok {
 			return order
@@ -58,4 +63,10 @@ var raidProgressionOrder = map[string]int{
 var wrathRaidProgressionOrder = map[string]int{
 	"Naxxramas":     2030,
 	"Onyxia's Lair": 2000,
+}
+
+// Forever's release raids share the level 60 tier (orders 1 through 999).
+var foreverRaidProgressionOrder = map[string]int{
+	"The Barrow Deeps": 100,
+	"Hyjal Summit":     100,
 }

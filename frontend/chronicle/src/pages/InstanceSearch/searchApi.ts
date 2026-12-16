@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type {
+  AdminBulkSelectedReparseResponse,
   InstanceSearchCursor,
   InstanceSearchExplainResponse,
   InstanceSearchFieldsResponse,
@@ -173,4 +174,18 @@ export function useSearchLimit() {
     retry: false,
     staleTime: SEARCH_LIMIT_REFETCH_MS,
   });
+}
+
+export async function reparseSearch(query: InstanceSearchQuery): Promise<AdminBulkSelectedReparseResponse> {
+  const response = await fetch("/api/v1/raidlogs/search/reparse", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(query),
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    const message = error.message || "Reparse request failed. Check log status before retrying.";
+    throw new Error([400, 403, 422, 429, 503].includes(response.status) ? `No logs were queued. ${message}` : message);
+  }
+  return response.json();
 }

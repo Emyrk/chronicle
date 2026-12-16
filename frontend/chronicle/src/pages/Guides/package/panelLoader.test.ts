@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { zipSync, strToU8 } from "fflate"
-import { loadPanelPackage } from "./panelLoader"
+import { loadPanelPackage, loadReportPackage } from "./panelLoader"
 
 const manifest = { manifest_version: 1, kind: "panel", name: "Damage", slug: "damage", entrypoint: "main.lua",
   capabilities: ["ui", "input"], streams: ["damage"], assets: [] }
@@ -49,4 +49,13 @@ describe("Lua panel packages", () => {
     await expect(loadPanelPackage(archive({ streams: ["chat"] }))).rejects.toThrow(/stream/)
     await expect(loadPanelPackage(archive({ streams: ["damage", "damage"] }))).rejects.toThrow(/stream/)
   })
+})
+
+it("keeps report and panel loading positively separated", async () => {
+  await expect(loadReportPackage(archive({ kind: "report", replay: "full" }))).rejects.toThrow(/report/)
+  await expect(loadReportPackage(archive({ kind: "report", filter_mode: "manual" }))).rejects.toThrow(/report/)
+
+  await expect(loadPanelPackage(archive({ kind: "report" }))).rejects.toThrow(/manifest/)
+  expect((await loadReportPackage(archive({ kind: "report" }))).streams).toEqual(["damage"])
+  await expect(loadReportPackage(archive())).rejects.toThrow(/manifest/)
 })

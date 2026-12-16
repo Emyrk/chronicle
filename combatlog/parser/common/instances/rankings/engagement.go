@@ -151,8 +151,10 @@ func (t *EngagementTracker) classify(g guid.GUID) {
 	case g.IsObject():
 		cat = CategoryObject
 	default:
-		if entry, ok := g.GetEntry(); ok {
-			if _, isTotem := totems.EntryIsTotem(entry); isTotem {
+		if _, ok := g.GetEntry(); ok {
+			// Pet entry bits are not creature template IDs. Use the GUID-aware
+			// registry lookup so collisions cannot turn pets/vehicles into totems.
+			if _, isTotem := totems.IsTotem(g); isTotem {
 				cat = CategoryTotem
 			} else if g.IsPet() {
 				cat = CategoryPet

@@ -4,9 +4,9 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
-	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 	"github.com/Emyrk/chronicle/internal/bitmask"
 	"github.com/Emyrk/chronicle/internal/ptr"
@@ -19,6 +19,7 @@ const (
 	spellMessageHeal
 	spellMessageAura
 	spellMessageAuraCast
+	spellMessageResourceChange
 )
 
 // PetTargetingOmitted lists spells that match pet-targeting heuristics but
@@ -37,6 +38,10 @@ var PetTargetingOmitted = map[chrondbc.SpellID]string{
 // context a spell is valid in (e.g. Soul Link only on aura application, not
 // when it appears in damage events).
 var petOwnerSpells = map[chrondbc.SpellID]spellMessageType{
+	// Priest Shadowfiend returns mana to its owner on each melee hit.
+	// TBC client logs may omit SPELL_SUMMON for the fiend.
+	34650: spellMessageResourceChange,
+
 	// Hunter — Mend Pet (all ranks): heal only
 	136: spellMessageHeal, 3111: spellMessageHeal, 3661: spellMessageHeal, 3662: spellMessageHeal,
 	13542: spellMessageHeal, 13543: spellMessageHeal, 13544: spellMessageHeal, 27046: spellMessageHeal,
@@ -88,8 +93,8 @@ type petKey struct {
 }
 
 // petOwnership detects pet-to-owner relationships from spell interactions in
-// WotLK logs that lack SPELL_SUMMON for permanent pets (hunter pets, warlock
-// demons). When ownership is detected it emits NewOwner +
+// WotLK and TBC logs that lack SPELL_SUMMON for pets (hunter pets, warlock
+// demons, Shadowfiends). When ownership is detected it emits NewOwner +
 // UnitClassificationEvent messages, identical to what suffixSummon produces.
 //
 // Two signal strengths exist:
@@ -128,10 +133,21 @@ func (po *petOwnership) ProcessMessages(msgs []messages.Message) []messages.Mess
 		}
 	}
 
-	// Second pass: strong signals from petOwnerSpells (Heal / Aura / AuraCast).
+	// Second pass: strong signals from petOwnerSpells, restricted by message type.
 	var add []messages.Message
 	for _, msg := range msgs {
 		switch m := msg.(type) {
+		case *messages.ResourceChange:
+			if m.SpellData == nil || m.Caster == nil {
+				continue
+			}
+			if allowed, ok := petOwnerSpells[m.SpellData.ID]; !ok || allowed&spellMessageResourceChange == 0 {
+				continue
+			}
+			if m.Caster.IsPet() && m.Target.IsPlayer() {
+				add = po.emitStrong(add, m.Date(), *m.Caster, m.Target)
+			}
+
 		case *messages.Heal:
 			// Player heals their pet (Mend Pet, Fel Synergy, Health Funnel).
 			if m.SpellData == nil {

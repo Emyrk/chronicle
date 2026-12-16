@@ -6,6 +6,7 @@ import {
   corsTextureUrl,
   dungeonMeshLiquid,
   dungeonMeshPlacement,
+  dungeonFloorProbeHeight,
   dungeonMeshUrl,
   floorBelow,
   FloorHeightCache,
@@ -288,5 +289,41 @@ describe("FloorHeightCache", () => {
     cache.clear();
     expect(cache.heightAt("b", 0, 2)).toBe(2);
     expect(sample).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe("dungeonFloorProbeHeight", () => {
+  it("starts above transformed high-altitude terrain rather than below it", () => {
+    const geometry = new THREE.PlaneGeometry(20, 20);
+    geometry.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial());
+    mesh.position.y = 425;
+    const group = new THREE.Group();
+    group.scale.setScalar(100 / 233.3333);
+    group.add(mesh);
+    group.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(group);
+    const ray = new THREE.Raycaster();
+    const cast = (fromY: number) => {
+      ray.set(new THREE.Vector3(0, fromY, 0), new THREE.Vector3(0, -1, 0));
+      return ray.intersectObject(mesh)[0]?.point.y ?? null;
+    };
+    expect(cast(100)).toBeNull(); // Old fixed origin was beneath Freya's ground.
+    const top = dungeonFloorProbeHeight(bounds.max.y);
+    expect(top).toBeGreaterThan(bounds.max.y);
+    expect(cast(top)).toBeCloseTo(425 * group.scale.y);
+    expect(floorBelow(cast, top, undefined)).toBeCloseTo(425 * group.scale.y);
+    expect(floorBelow(cast, top, 0)).toBeCloseTo(425 * group.scale.y);
+    geometry.dispose();
+    mesh.material.dispose();
+  });
+
+  it.each([undefined, NaN, Infinity, -Infinity, -200, 0, 98])("preserves the legacy minimum for %s", (maxY) => {
+    expect(dungeonFloorProbeHeight(maxY)).toBe(100);
+  });
+
+  it("has clearance even when geometry reaches the legacy origin", () => {
+    expect(dungeonFloorProbeHeight(100)).toBe(101);
+    expect(dungeonFloorProbeHeight(20_000)).toBe(20_001);
   });
 });

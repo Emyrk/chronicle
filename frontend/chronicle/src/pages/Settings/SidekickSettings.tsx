@@ -180,6 +180,8 @@ function tenantHost(baseURL?: string): string {
 
 function logFormatLabel(format?: SidekickLogFormat): string {
   switch (format) {
+    case "crusader_2_5_3_cc":
+      return "Crusader 2.5.3";
     case "1.12a-superwow-addon":
       return "Vanilla 1.12a with SuperWoW";
     case "1.12a-cc-addon":

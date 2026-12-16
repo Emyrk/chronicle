@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/Emyrk/chronicle/internal/testutil"
 	"github.com/coder/serpent"
 	"github.com/stretchr/testify/require"
 )
@@ -137,4 +138,54 @@ touch "$out/extracted"
 
 	cleanup()
 	require.NoDirExists(t, snapshot)
+}
+
+// Not parallel: executes freshly written scripts, like TestExtractWowdataUsesTemporarySnapshot.
+func TestImportWowdataPinsLatestBuild(t *testing.T) {
+	for _, requested := range []string{"", "latest", "1.60.1.71139"} {
+		t.Run("build="+requested, func(t *testing.T) {
+			dir := t.TempDir()
+			binary := filepath.Join(dir, "wowdata")
+			require.NoError(t, os.WriteFile(binary, []byte(`#!/usr/bin/env bash
+set -euo pipefail
+printf 'resolver: %s\n' "$*" >&2
+printf '%s\n' '{"ok":true,"data":{"buildName":"1.60.1.71139"}}'
+`), 0o755))
+			extractor := filepath.Join(dir, "extract.sh")
+			require.NoError(t, os.WriteFile(extractor, []byte(`#!/usr/bin/env bash
+set -euo pipefail
+out=""
+build=""
+while (($# > 0)); do
+  case "$1" in
+    --out) out="$2"; shift 2 ;;
+    --build) build="$2"; shift 2 ;;
+    *) shift ;;
+  esac
+done
+printf 'extract build=%s\n' "$build"
+# A different snapshot build must be rejected before conversion or upload.
+printf '%s\n' '{"format":"chronicle-wowdata-snapshot-v1","target":{"product":"wowf","buildName":"1.60.1.71140"}}' >"$out/manifest.json"
+`), 0o755))
+			args := []string{
+				"--client", dir, "--wowdata", binary, "--extractor", extractor,
+				"--product", "wowf", "--source", "remote", "--dry-run",
+			}
+			if requested != "" {
+				args = append(args, "--build", requested)
+			}
+			var output bytes.Buffer
+			inv := ImportWowdataCmd().Invoke(args...).WithContext(testutil.Context(t, testutil.WaitShort))
+			inv.Stdout, inv.Stderr = &output, &output
+			err := inv.Run()
+			require.ErrorContains(t, err, `manifest build "1.60.1.71140", want "1.60.1.71139"`)
+			require.Contains(t, output.String(), "extract build=1.60.1.71139")
+			if requested == "1.60.1.71139" {
+				require.NotContains(t, output.String(), "resolver:")
+			} else {
+				require.Contains(t, output.String(), "resolver: casc info --source remote --region us --product wowf --build latest --locale enUS")
+				require.Contains(t, output.String(), "Resolved latest wowf build to 1.60.1.71139")
+			}
+		})
+	}
 }

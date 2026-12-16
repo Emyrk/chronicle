@@ -63,9 +63,10 @@ func ParseLineUnixMillis(content string) (time.Time, string, *Matched, error) {
 // COMBAT_LOG_EVENT_UNFILTERED line. Fields are consumed sequentially via typed
 // getter methods. The first parse error is recorded and never overwritten.
 type Matched struct {
-	parts []string
-	index int
-	err   error
+	normalizeGUID func(guid.GUID) guid.GUID
+	parts         []string
+	index         int
+	err           error
 }
 
 // ParseLine parses a WotLK combat log line of the form:
@@ -202,6 +203,9 @@ func (m *Matched) Guid() guid.GUID {
 		if err != nil {
 			return 0, err
 		}
+		if m.normalizeGUID != nil {
+			id = m.normalizeGUID(id)
+		}
 		return syntheticGUID(id), nil
 	})
 }
@@ -215,6 +219,9 @@ func (m *Matched) OptionalGuid() *guid.GUID {
 		id, err := guid.FromString(s)
 		if err != nil {
 			return nil, err
+		}
+		if m.normalizeGUID != nil {
+			id = m.normalizeGUID(id)
 		}
 		if id == 0 {
 			return nil, nil

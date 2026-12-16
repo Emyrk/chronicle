@@ -78,6 +78,7 @@ type SidekickService interface {
 }
 
 type InferenceService interface {
+	ClientToolRoutes() http.Handler
 	Routes() http.Handler
 	AccountRoutes() http.Handler
 }
@@ -495,13 +496,10 @@ func (api *API) Routes() chi.Router {
 				r.Post("/share", api.CreateShare)
 			})
 			if api.Opts.Inference != nil {
-				r.Group(func(r chi.Router) {
-					r.Use(
-						api.Auth.Authenticated(false),
-						httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanUse_inference_chat_User),
-					)
-					r.Mount("/inference", api.Opts.Inference.Routes())
-				})
+				mountInferenceRoutes(r, api.Opts.Inference,
+					api.Auth.Authenticated(false),
+					httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanUse_inference_chat_User),
+				)
 			}
 			r.Group(api.publicLuaProjectRoutes)
 			r.Mount("/custom-panels", api.CustomPanels.Routes())
@@ -776,6 +774,7 @@ func (api *API) Routes() chi.Router {
 			r.Get("/armory/{realm}/{player}", api.GetArmoryPlayer)
 			r.Get("/armory/{realm}/{player}/gear-history", api.GetArmoryPlayerGearHistory)
 			r.Get("/armory/{realm}/{player}/loot", api.GetArmoryPlayerLoot)
+			r.Get("/armory/{realm}/{player}/loot/history", api.GetArmoryPlayerLootHistory)
 			r.Get("/armory/{realm}/{player}/career", api.GetArmoryPlayerCareer)
 
 			// Public item pricing routes
@@ -795,11 +794,14 @@ func (api *API) Routes() chi.Router {
 				r.Route("/raidlogs", func(r chi.Router) {
 					r.Get("/supported", api.SupportedInstances)
 					r.Get("/recent", api.RecentInstances)
+					r.Get("/top", api.TopRaids)
 					r.Get("/range", api.InstancesByTimeRange)
 					r.Post("/search", api.InstanceSearch)
 					r.Get("/search/limit", api.InstanceSearchLimit)
 					r.Get("/search/fields", api.InstanceSearchFields)
 					r.Post("/search/explain", api.InstanceSearchExplain)
+					// Keep search tenant-scoped, outside the admin routes' RLS bypass.
+					r.Method(http.MethodPost, "/search/reparse", api.instanceSearchReparseRoute())
 					r.Route("/logs", func(r chi.Router) {
 						r.Get("/by-file-hash/{file-hash}", api.WoWLogGroupByFile)
 						r.Route("/{logID}", func(r chi.Router) {
@@ -1057,4 +1059,13 @@ func (api *API) redirectToRankings(target string) http.HandlerFunc {
 
 func (api *API) Close() error {
 	return nil
+}
+
+// Local MCP tools require sign-in, but do not use Chronicle's model inference.
+func mountInferenceRoutes(r chi.Router, inference InferenceService, authenticate, canInfer func(http.Handler) http.Handler) {
+	r.Route("/inference", func(r chi.Router) {
+		r.Use(authenticate)
+		r.Mount("/client-tools", inference.ClientToolRoutes())
+		r.With(canInfer).Mount("/", inference.Routes())
+	})
 }

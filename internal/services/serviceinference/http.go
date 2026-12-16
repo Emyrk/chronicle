@@ -172,14 +172,21 @@ func (s *Service) writeInferenceSettings(w http.ResponseWriter, r *http.Request)
 	})
 }
 
+// ClientToolRoutes exposes provider-independent definitions and validation for local MCP.
+// The API requires authentication, but intentionally does not require use_inference_chat.
+func (s *Service) ClientToolRoutes() http.Handler {
+	r := chi.NewRouter()
+	r.Get("/", s.listClientTools)
+	r.Post("/validate", s.validateClientTool)
+	r.Get("/context", s.clientPageContext)
+	r.Get("/skills", s.listClientSkills)
+	r.Get("/skills/{skillID}", s.readClientSkill)
+	return r
+}
+
 func (s *Service) routes() http.Handler {
 	r := chi.NewRouter()
-	// Catalog and validation need permission, but no configured inference provider.
-	r.Get("/client-tools", s.listClientTools)
-	r.Post("/client-tools/validate", s.validateClientTool)
-	r.Get("/client-tools/context", s.clientPageContext)
-	r.Get("/client-tools/skills", s.listClientSkills)
-	r.Get("/client-tools/skills/{skillID}", s.readClientSkill)
+	r.Mount("/client-tools", s.ClientToolRoutes())
 	r.Group(func(r chi.Router) {
 		r.Use(s.requireEnabled)
 		r.Get("/connections", s.listConnections)

@@ -97,7 +97,10 @@ export function createAbsorbedDamageProcessor(): PanelProcessor<AbsorbedDamageRe
         if (ability.spellId == null) ability.spellId = absorbedEvent.absorbSpellId;
         attribution.byAbility.set(abilityName, ability);
 
-        const sourceID = absorbedEvent.caster || "__unknown__";
+        // Legacy estimated shields can preserve the spell but not its caster.
+        const sourceID = absorbedEvent.caster && absorbedEvent.caster !== "0x0000000000000000"
+          ? absorbedEvent.caster
+          : "__unknown__";
         attribution.bySource.set(sourceID, (attribution.bySource.get(sourceID) || 0) + absorbedEvent.amount);
         return;
       }

@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
 )
@@ -16,6 +17,12 @@ func PrometheusMW(register prometheus.Registerer, tenantLabel func(*http.Request
 		Subsystem: "api",
 		Name:      "requests_processed_total",
 		Help:      "The total number of processed API requests",
+	}, []string{"method", "path", "tenant"})
+	responseBytes := factory.NewCounterVec(prometheus.CounterOpts{
+		Namespace: "chronicle",
+		Subsystem: "api",
+		Name:      "response_bytes_total",
+		Help:      "The total number of successfully written HTTP response body bytes after compression.",
 	}, []string{"method", "path", "tenant"})
 	requestsConcurrent := factory.NewGauge(prometheus.GaugeOpts{
 		Namespace: "chronicle",
@@ -43,11 +50,15 @@ func PrometheusMW(register prometheus.Registerer, tenantLabel func(*http.Request
 			requestsConcurrent.Inc()
 			defer requestsConcurrent.Dec()
 
-			next.ServeHTTP(w, r)
+			// PrometheusMW must wrap Compress to count compressed body bytes,
+			// including bytes written when the compressor closes.
+			wrapped := middleware.NewWrapResponseWriter(w, r.ProtoMajor)
+			next.ServeHTTP(wrapped, r)
 
 			path := rctx.RoutePattern()
 
 			requestsProcessed.WithLabelValues(method, path, tenant).Inc()
+			responseBytes.WithLabelValues(method, path, tenant).Add(float64(wrapped.BytesWritten()))
 			requestsDist.WithLabelValues(method, path, tenant).Observe(time.Since(start).Seconds())
 		})
 	}

@@ -132,6 +132,7 @@ export interface WowMapFloorBounds {
 }
 
 export interface WowMapInstanceFloor {
+  generated?: { name: string; bounds: WowMapFloorBounds };
   floor: number;
   width: number;
   height: number;

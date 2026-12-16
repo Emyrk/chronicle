@@ -25,6 +25,16 @@ func NewFlameLeviathan(id guid.GUID, all *characters.Characters) (characters.Cha
 	), true
 }
 
+func NewSaroniteVapors(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	entry, ok := id.GetEntry()
+	if !ok || entry != 33488 {
+		return nil, false
+	}
+
+	// Vapors can disappear without a slain event when they form the Animus.
+	return characters.NewCommonCharacter(id, all).WithTimeoutAsDeath(), true
+}
+
 func NewGeneralVezax(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
 	entry, ok := id.GetEntry()
 	if !ok || (entry != 33449 && entry != 33271) {

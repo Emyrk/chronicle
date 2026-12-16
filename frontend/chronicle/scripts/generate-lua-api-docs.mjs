@@ -18,10 +18,12 @@ const ownerTopics = {
   ChronicleLineChart: "line-charts",
   ChronicleCanvas: "canvas",
   Panel: "events",
+  Report: "reports",
 };
 const functionTopics = {
   "Chronicle.GetUnit": "units",
   "Chronicle.GetPlayers": "units",
+  "Chronicle.GetInstructionUsage": "project-configuration",
   "Chronicle.Filter": "project-configuration",
   "Chronicle.GetSpell": "text-textures-interaction",
   "Chronicle.SetTimeRange": "time-replay",

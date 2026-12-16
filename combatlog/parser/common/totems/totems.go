@@ -103,6 +103,22 @@ func init() {
 		variant{id: 3909, duration: 60 * time.Second},
 	)
 
+	// Hyjal report 3ik82vQvIpLyk_RL records summons 10479 -> 7413,
+	// 10601 -> 7469 and 17354 -> 11100. Classic spell tooltips specify two
+	// minutes for resistance totems and 12 seconds for Mana Tide.
+	// TODO: Resolve the resistance duration difference: Classic appears to use
+	// 2 minutes, while Forever tooltips specify 5 minutes. The shared registry
+	// currently uses 2 minutes; fix Forever's duration when flavor support is added.
+	// Sources: https://nether.wowhead.com/{classic,forever}/tooltip/spell/{10479,10601,17354}
+	// Totemic Mastery (16189) changes radius, not duration, in both datasets.
+	// Do not inherit the existing duration modifier from other totem families.
+	register("Frost Resistance Totem", 0,
+		variant{id: 7413, duration: 120 * time.Second})
+	register("Nature Resistance Totem", 0,
+		variant{id: 7469, duration: 120 * time.Second})
+	register("Mana Tide Totem", 0,
+		variant{id: 11100, duration: 12 * time.Second})
+
 	register("Fire Resistance Totem",
 		modifierTotemicMastery,
 		variant{id: 5927, duration: 120 * time.Second},

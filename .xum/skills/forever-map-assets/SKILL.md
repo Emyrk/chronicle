@@ -34,7 +34,19 @@ There is **no** public `rendered` or path-only `3d` layer. The standalone `rende
    # Legacy: go run ./scripts/dbcdata extract-legacy-maps --server=turtle --metadata-only --out="$out"
    ```
 2. Add manual PNG metadata to `map-layers/<server>/manifest.renders.json` or mesh metadata to `meshes/<server>/manifest.meshes.json`; keep other entries. To reuse an identical instance, Map Foundry's **Copy map** action snapshots the source manifest body into `manifest.reuses.json`, rewrites art/render/mesh paths to allowlisted absolute Chronicle CDN URLs, and records `reusedFrom`; it does not copy assets or auto-refresh. Verify referenced source objects remain immutable and live. Do not commit GLBs or generated tiles.
-3. Validate before publishing:
+3. **Check every GLB for size reduction before upload**, including manual meshes and replacements.
+   Follow `.agents/skills/render-map/SKILL.md` → **GLB size and quality gate** and
+   `frontend/chronicle/scripts/mesh-compression/README.md`. Keep the baseline local, try pinned
+   Meshopt compression without simplification/texture recompression, and require the decoded
+   comparison to pass. If quantization fails, try `-noq`; never relax gates just to pass.
+   If no passing candidate is smaller or the input is already compressed, report that and propose
+   keeping the original. Start the local linked-camera viewer, provide its URL and size/quality
+   results, and get explicit per-map/floor and namespace approval before uploading. Numerical
+   success alone is not approval; retain the real-replay/real-log preview checks. Upload only the
+   selected reviewed GLB, verify its SHA-256, and use a new immutable content-addressed URL.
+   Keep bounds/calibration unchanged. Record the baseline/candidate hashes, bytes, compressor
+   version/arguments, comparison report, and approval. Do not upload a parallel raw variant.
+4. Validate before publishing:
    ```bash
    go test ./scripts/dbcdata/cli ./scripts/dbcdata
    bash -n frontend/imagecache/upload-maps-r2.sh frontend/imagecache/tests/upload-maps-r2.test.sh
@@ -43,8 +55,8 @@ There is **no** public `rendered` or path-only `3d` layer. The standalone `rende
    make -n SERVER=turtle maps
    git diff --check
    ```
-4. Publish **only when requested** with the correct `SERVER` and R2 credentials. For native art use `SERVER=forever make maps` or `make maps/turtle` (also `azerothcore`, `tbc`). For independent sources use `SERVER=forever make maps/renders-upload`, `make maps/forever-meshes-upload` (local GLBs), `make maps/forever-meshes-manifest-upload` (GLBs already uploaded), or `make maps/forever-styled-upload`.
-5. Verify the merged manifest and referenced objects on R2; the public URL can cache JSON for up to an hour. Only then run `make clean-maps` if desired: it removes **all servers'** generated `frontend/imagecache/<server>/maps/` directories. Never delete assets still referenced by published manifests; a reuse-manifest export does not restore reused tiles locally.
+5. Publish **only when requested** with the correct `SERVER` and R2 credentials. For native art use `SERVER=forever make maps` or `make maps/turtle` (also `azerothcore`, `tbc`). For independent sources use `SERVER=forever make maps/renders-upload`, `make maps/forever-meshes-upload` (local GLBs), `make maps/forever-meshes-manifest-upload` (GLBs already uploaded), or `make maps/forever-styled-upload`.
+6. Verify the merged manifest and referenced objects on R2; the public URL can cache JSON for up to an hour. Only then run `make clean-maps` if desired: it removes **all servers'** generated `frontend/imagecache/<server>/maps/` directories. Never delete assets still referenced by published manifests; a reuse-manifest export does not restore reused tiles locally.
 
 ## Publishing invariants
 

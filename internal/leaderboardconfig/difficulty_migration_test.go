@@ -45,6 +45,7 @@ func TestDifficultyMigrationPreservesConfiguration(t *testing.T) {
 	t.Parallel()
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
+	removeForeverHyjalSeeds(t, ctx, pool)
 	db := database.New(pool)
 	vanilla, err := leaderboardconfig.Resolve(ctx, db, database.WoWFlavor{database.FlavorVanilla}, nil)
 	require.NoError(t, err)
@@ -85,6 +86,7 @@ func TestDifficultyMigrationRejectsConflicts(t *testing.T) {
 			t.Parallel()
 			ctx := testutil.Context(t, testutil.WaitLong)
 			pool, _ := dbtestutil.NewPGXPool(t)
+			removeForeverHyjalSeeds(t, ctx, pool)
 			db := database.New(pool)
 			require.NoError(t, db.InsertLeaderboardInstanceVariants(ctx, database.InsertLeaderboardInstanceVariantsParams{InstanceName: "Naxxramas", DifficultyName: "10 Player", MaxPlayers: 10}))
 			switch kind {

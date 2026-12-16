@@ -25,7 +25,8 @@ CREATE TYPE log_format AS ENUM (
     '2.4.3-cc-addon',
     'v9-cleu',
     'hermesproxy_1_14_2_cc',
-    'v22-cleu'
+    'v22-cleu',
+    'crusader_2_5_3_cc'
 );
 
 CREATE TYPE log_instance_event_type AS ENUM (
@@ -3057,8 +3058,7 @@ CREATE TABLE lua_projects (
     description text DEFAULT ''::text NOT NULL,
     flavor text[] DEFAULT '{}'::text[] NOT NULL,
     published boolean DEFAULT false NOT NULL,
-    CONSTRAINT lua_projects_description_length CHECK ((char_length(description) <= 300)),
-    CONSTRAINT lua_projects_kind_check CHECK ((kind = ANY (ARRAY['panel'::text, 'guide'::text])))
+    CONSTRAINT lua_projects_description_length CHECK ((char_length(description) <= 300))
 );
 
 CREATE TABLE oauth_developer_apps (
@@ -4504,7 +4504,7 @@ ALTER TABLE ONLY leaderboard_career_subjects
     ADD CONSTRAINT leaderboard_career_subjects_pkey PRIMARY KEY (tenant_id, subject_kind, realm_id, subject_id, player_class, player_spec, player_sub_spec);
 
 ALTER TABLE ONLY leaderboard_career_variants
-    ADD CONSTRAINT leaderboard_career_variants_pkey PRIMARY KEY (instance_name, difficulty_name, max_players);
+    ADD CONSTRAINT leaderboard_career_variants_pkey PRIMARY KEY (instance_name, difficulty_name, max_players, required_flavors);
 
 ALTER TABLE ONLY leaderboard_dirty_careers
     ADD CONSTRAINT leaderboard_dirty_careers_pkey PRIMARY KEY (tenant_id);
@@ -4748,6 +4748,9 @@ ALTER TABLE ONLY lua_project_releases
 
 ALTER TABLE ONLY lua_project_stars
     ADD CONSTRAINT lua_project_stars_pkey PRIMARY KEY (project_id, user_id);
+
+ALTER TABLE lua_projects
+    ADD CONSTRAINT lua_projects_kind_check CHECK ((kind = ANY (ARRAY['panel'::text, 'guide'::text, 'report'::text]))) NOT VALID;
 
 ALTER TABLE ONLY lua_projects
     ADD CONSTRAINT lua_projects_owner_id_slug_key UNIQUE (owner_id, slug);

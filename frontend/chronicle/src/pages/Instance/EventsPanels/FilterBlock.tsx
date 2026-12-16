@@ -7,6 +7,18 @@ import { useSpell } from "@/api/queries";
 import { useDatasetId } from "@/hooks/useDatasetId";
 import { SpellIconWithTooltip } from "@/components/ui/SpellIconWithTooltip";
 import type { PanelFilter, PanelFilterType } from "./processors/filters";
+import {
+  ENTITY_FILTER_MODE_OPTIONS,
+  FOLLOW_SELECTION_OPTIONS,
+  SOURCE_TYPE_TYPE_OPTIONS,
+  SOURCE_TYPE_KEYS,
+  entityFilterMode,
+  entityFilterModeDefault,
+  toggleEntityTypeSelection,
+  type EntityFilterMode,
+} from "./entityTypeSelection";
+import { describeSelection } from "./entityScope";
+import { useEntityScope } from "./entityScopeContext";
 import { useTimeRangeContextOptional } from "../TimeRangeContext";
 
 const FILTER_TYPES: { value: PanelFilterType; label: string }[] = [
@@ -56,30 +68,6 @@ const HITTYPE_OPTIONS = [
   { label: "Off-hand", value: "offhand" },
   { label: "Split", value: "split" },
 ] as const;
-
-const SOURCE_TYPE_IDENTITY_OPTIONS = [
-  { label: "Selected Players", value: "selected_players" },
-  { label: "Selected Enemies", value: "selected_enemies" },
-  { label: "Custom", value: "custom" },
-] as const;
-
-const SOURCE_TYPE_TYPE_OPTIONS = [
-  { label: "Player", value: "player" },
-  { label: "Pet", value: "pet" },
-  { label: "Enemy Pet", value: "enemy_pet" },
-  { label: "Enemy", value: "enemy" },
-  { label: "Vehicle", value: "vehicle" },
-  { label: "Object", value: "object" },
-  { label: "None", value: "none" },
-] as const;
-
-const SOURCE_TYPE_ALL_OPTIONS = [...SOURCE_TYPE_IDENTITY_OPTIONS, ...SOURCE_TYPE_TYPE_OPTIONS];
-
-/** Known toggle option keys — anything else in the value array is a custom entry */
-const SOURCE_TYPE_KEYS: Set<string> = new Set(SOURCE_TYPE_ALL_OPTIONS.map((o) => o.value));
-
-/** Identity option keys — single-select within this group */
-const SOURCE_TYPE_IDENTITY_KEYS: Set<string> = new Set(SOURCE_TYPE_IDENTITY_OPTIONS.map((o) => o.value));
 
 const APPLY_TO_OPTIONS = [
   { label: "Damage", value: "damage" },
@@ -400,45 +388,40 @@ function EntityTypeEditor({ filter, onChange }: { filter: PanelFilter; onChange:
 
   const toggleValues = arrayValues.filter((v) => SOURCE_TYPE_KEYS.has(v));
   const customValues = arrayValues.filter((v) => !SOURCE_TYPE_KEYS.has(v));
-  const showCustomInput = toggleValues.includes("custom");
+  const mode = entityFilterMode(arrayValues);
+  const showCustomInput = mode === "custom";
+  const scope = useEntityScope();
+  const followKinds = (["players", "enemies"] as const).filter((kind) => arrayValues.includes(`selected_${kind}`));
 
-  const toggleValue = useCallback((val: string) => {
-    const isIdentity = SOURCE_TYPE_IDENTITY_KEYS.has(val);
-    if (isIdentity) {
-      // Identity options are single-select — replace any existing identity, keep type toggles + custom
-      if (toggleValues.includes(val)) {
-        // Deselect: keep type toggles + custom entries
-        const typeToggles = toggleValues.filter((v) => !SOURCE_TYPE_IDENTITY_KEYS.has(v));
-        onChange({ ...filter, value: [...typeToggles, ...customValues] });
-      } else {
-        // Replace any existing identity selection
-        const typeToggles = toggleValues.filter((v) => !SOURCE_TYPE_IDENTITY_KEYS.has(v));
-        const next = val === "custom"
-          ? [val, ...typeToggles, ...customValues]
-          : [val, ...typeToggles];
-        onChange({ ...filter, value: next });
-      }
-    } else {
-      // Type options are multi-select — toggle individually
-      const next = arrayValues.includes(val)
-        ? arrayValues.filter((v) => v !== val)
-        : [...arrayValues, val];
-      onChange({ ...filter, value: next });
-    }
-  }, [toggleValues, customValues, arrayValues, filter, onChange]);
+  const toggleValue = (val: string) => {
+    onChange({ ...filter, value: toggleEntityTypeSelection(arrayValues, val) });
+    setCustomInput("");
+  };
 
-  const addCustomEntry = useCallback((raw: string) => {
+  const switchMode = (next: string) => {
+    if (next === mode) return;
+    onChange({ ...filter, value: entityFilterModeDefault(next as EntityFilterMode) });
+    setCustomInput("");
+  };
+
+  // Follow selection is always one of Players / Enemies; re-clicking keeps it.
+  const selectFollow = (val: string) => {
+    if (arrayValues.includes(val)) return;
+    toggleValue(val);
+  };
+
+  const addCustomEntry = (raw: string) => {
     const entry = raw.trim();
     if (!entry || arrayValues.includes(entry)) return;
     onChange({ ...filter, value: [...arrayValues, entry] });
     setCustomInput("");
-  }, [arrayValues, filter, onChange, setCustomInput]);
+  };
 
-  const removeCustomEntry = useCallback((entry: string) => {
+  const removeCustomEntry = (entry: string) => {
     onChange({ ...filter, value: arrayValues.filter((v) => v !== entry) });
-  }, [arrayValues, filter, onChange]);
+  };
 
-  const handleKeyDown = useCallback((e: KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" || e.key === ",") {
       e.preventDefault();
       addCustomEntry(customInput);
@@ -446,36 +429,26 @@ function EntityTypeEditor({ filter, onChange }: { filter: PanelFilter; onChange:
     if (e.key === "Backspace" && customInput === "" && customValues.length > 0) {
       removeCustomEntry(customValues[customValues.length - 1]);
     }
-  }, [customInput, customValues, addCustomEntry, removeCustomEntry]);
+  };
 
-  const handleBlur = useCallback(() => {
+  const handleBlur = () => {
     if (customInput.trim()) addCustomEntry(customInput);
-  }, [customInput, addCustomEntry]);
+  };
 
   return (
     <div className="flex flex-col gap-1.5 w-full">
-      {/* Wide: two labeled toggle rows */}
-      <div className="hidden filter-wide:flex filter-wide:flex-row filter-wide:flex-wrap filter-wide:items-center gap-1 filter-wide:gap-x-3 filter-wide:gap-y-1">
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] uppercase tracking-wider text-muted-foreground mr-0.5">Identity</span>
-          <SegmentedToggle options={SOURCE_TYPE_IDENTITY_OPTIONS} values={toggleValues} onToggle={toggleValue} multiSelect={false} />
+      <SegmentedToggle options={ENTITY_FILTER_MODE_OPTIONS} values={mode ? [mode] : []} onToggle={switchMode} multiSelect={false} />
+      {mode === "follow" && (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <SegmentedToggle options={FOLLOW_SELECTION_OPTIONS} values={toggleValues} onToggle={selectFollow} multiSelect={false} />
+          {followKinds.map((kind) => (
+            <span key={kind} className="text-[11px] text-muted-foreground">→ {describeSelection(kind, scope)}</span>
+          ))}
         </div>
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] uppercase tracking-wider text-muted-foreground mr-0.5">Type</span>
-          <SegmentedToggle options={SOURCE_TYPE_TYPE_OPTIONS} values={toggleValues} onToggle={toggleValue} />
-        </div>
-      </div>
-      {/* Narrow: two compact dropdown rows (same structure as wide, using SegmentedToggle) */}
-      <div className="filter-wide:hidden flex flex-col gap-1">
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] uppercase tracking-wider text-muted-foreground mr-0.5">Identity</span>
-          <SegmentedToggle options={SOURCE_TYPE_IDENTITY_OPTIONS} values={toggleValues} onToggle={toggleValue} multiSelect={false} />
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] uppercase tracking-wider text-muted-foreground mr-0.5">Type</span>
-          <SegmentedToggle options={SOURCE_TYPE_TYPE_OPTIONS} values={toggleValues} onToggle={toggleValue} />
-        </div>
-      </div>
+      )}
+      {mode === "type" && (
+        <SegmentedToggle options={SOURCE_TYPE_TYPE_OPTIONS} values={toggleValues} onToggle={toggleValue} />
+      )}
       {showCustomInput && (
         <div className="flex flex-wrap items-center gap-1 px-1 py-0.5 rounded border border-input bg-background/60 min-h-[28px]">
           {customValues.map((entry) => (

@@ -5,11 +5,14 @@ import (
 	"log/slog"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
 	"github.com/Emyrk/chronicle/database"
 )
@@ -28,6 +31,7 @@ func TestOverhealingHookRunsBeforeTrackers(t *testing.T) {
 		database.LogFormat112aCcAddon,
 		database.LogFormat112aSuperwowAddon,
 		database.LogFormat243CcAddon,
+		database.LogFormatCrusader253Cc,
 	} {
 		t.Run(string(format), func(t *testing.T) {
 			t.Parallel()
@@ -52,6 +56,18 @@ func TestOverhealingHookRunsBeforeTrackers(t *testing.T) {
 			require.NotEqual(t, -1, trackerIdx, "DPS tracker must be registered when Rankings are set")
 			require.Less(t, overhealIdx, trackerIdx,
 				"Overhealing must run before the DPS tracker so effective healing sees msg.Overheal")
+
+			// The registered estimator derives overheal from the damage deficit,
+			// not from any overheal value supplied on the incoming message.
+			hook := h.hooks[overhealIdx]
+			target := guid.GUID(1)
+			require.NoError(t, hook.ProcessMessage(true, uuid.Nil, &messages.Damage{Target: target, Amount: 300}))
+			heal := &messages.Heal{Target: target, Amount: 800, Overheal: 123}
+			require.NoError(t, hook.ProcessMessage(true, uuid.Nil, heal))
+			require.Equal(t, int32(500), heal.Overheal)
+			heal = &messages.Heal{Target: target, Amount: 200}
+			require.NoError(t, hook.ProcessMessage(true, uuid.Nil, heal))
+			require.Equal(t, int32(200), heal.Overheal)
 		})
 	}
 }

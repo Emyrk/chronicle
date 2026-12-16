@@ -143,12 +143,11 @@ export function executeRequest(request: WorkerRequest): Promise<WorkerResponse> 
   }
 
   return new Promise((resolve, reject) => {
-    requestQueue.push({
-      request,
-      queuedAtMs: performance.now(),
-      resolve,
-      reject,
-    });
+    const queued = { request, queuedAtMs: performance.now(), resolve, reject };
+    // Low-priority requests wait behind every normal one, queued before or after.
+    const firstLow = request.lowPriority ? -1 : requestQueue.findIndex((item) => item.request.lowPriority);
+    if (firstLow === -1) requestQueue.push(queued);
+    else requestQueue.splice(firstLow, 0, queued);
 
     dispatchQueuedRequests();
   });

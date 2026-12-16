@@ -70,7 +70,8 @@ function useNavBarState(searchEnabled: boolean) {
   }, [hasUnreadWhatsNew, markWhatsNewRead, markingWhatsNewRead, whatsNewOpen])
 
   const accountItems: AccountItem[] = [
-    ...(uploadsEnabled ? [{ title: "My Logs", href: "/logs", icon: FileText }, { title: "Upload", href: "/upload", icon: Upload }] : []),
+    { title: "My Logs", href: "/logs", icon: FileText },
+    ...(uploadsEnabled ? [{ title: "Upload", href: "/upload", icon: Upload }] : []),
     { title: "Settings", href: "/account/settings", icon: Settings },
     { title: "What's New", onClick: () => setWhatsNewOpen(true), icon: Sparkles, indicator: hasUnreadWhatsNew },
     // Only invite accounts without a supporter tier.
@@ -292,7 +293,8 @@ function GroupColumn({ group, onSelect, asMenuItems, compact }: { group: NavGrou
 
 /** Every feature, grouped. Used as the desktop mega menu and the mobile menu. */
 function FeatureDirectory({ onSelect, asMenuItems, mobile }: { onSelect?: () => void; asMenuItems?: boolean; mobile?: boolean }) {
-  const groups = navGroups()
+  const { data: siteConfig } = useSiteConfig()
+  const groups = navGroups(siteConfig?.dataset_flavor)
   return (
     <div className={cn("grid", mobile ? "grid-cols-1 gap-4" : "grid-cols-3 gap-6")}>
       <GroupColumn group={groups[0]} onSelect={onSelect} asMenuItems={asMenuItems} compact={mobile} />

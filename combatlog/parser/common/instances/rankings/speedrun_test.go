@@ -34,6 +34,7 @@ type stubChar struct {
 	hasPeriod bool
 }
 
+func (s *stubChar) ActivityTimeoutDue(time.Time) bool   { return false }
 func (s *stubChar) ID() guid.GUID                       { return s.id }
 func (s *stubChar) IsActive() bool                      { return s.active }
 func (s *stubChar) String() string                      { return s.id.String() }

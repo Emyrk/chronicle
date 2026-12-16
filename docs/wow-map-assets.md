@@ -112,6 +112,18 @@ world-Z slicing explicitly, or use an OBJ that already contains only that floor.
 
 #### Map Foundry workflow
 
+When client metadata omits a real interior, a render-layer floor can explicitly
+provide `generated: { name, bounds: { minX, maxX, minY, maxY } }` alongside its
+calibrated `renders` artwork. This creates a non-native floor with empty tiles and
+zero native dimensions; it cannot replace an existing native floor. The mesh
+layer then attaches by the same floor ID, without repeating `generated`.
+Render definitions merge before mesh attachments. Generated floors remain owned
+by the render layer through recovery, reuse and draft editing, rather than being
+promoted into native source metadata. Upload assets without a `floor` field when
+the floor does not exist yet, then attach their returned paths in the draft.
+The current ZIP importer targets existing floors; use the explicit draft API for
+new generated floors.
+
 For multi-floor maps, prefer a deterministic `chronicle-map-foundry-bundle-v1` ZIP built by
 `scripts/render-map/tools/foundry_bundle.py`. It contains root `foundry.json` plus canonical assets
 such as `maps/533/floor-1/render.png` and `maps/533/floor-1/mesh.glb`. The generator verifies exact
@@ -150,7 +162,7 @@ Do not copy mesh bounds from examples or the 2D PNG: derive and verify them from
 
 Ruins of Lordaeron (map 2999, Forever) is a terrain mesh: open sky over a ~570 × 530 yd walled city, exported with `--kind terrain` and published as a floorless instance. The manifest `bounds` are the exact POSITION extent of the GLB and roofs are kept (nothing is ceiling-culled), so without a logged height (see [Unit heights](#unit-heights)) a unit standing inside a building is probed onto its roof.
 
-Zul'Gurub (map 309) is a terrain mesh in the **turtle** namespace, which OctoWoW and Cappy logs read as well as Turtle's: the 1.12 terrain (~1,333 yd square) with its WMOs kept whole (city walls, bridges, huts, the ziggurat), no M2 doodads (trees, small props). Its entry sits on the native instance next to the floor artwork and a calibrated `renders` PNG; bounds x −12600..−11266.67, y −2166.67..−833.33, z −21.85..292.94. The GLB is 38 MB (about half WebP textures, half geometry). Bridges and roofs stand up to ~33 yd over the paths beneath them, so on logs without z, units walking under them are drawn on top. Turtle's own ZG has not been checked against the 1.12 model.
+Zul'Gurub (map 309) is a terrain mesh in the **turtle** namespace, which OctoWoW and Cappy logs read as well as Turtle's: the 1.12 terrain (~1,333 yd square) with its WMOs kept whole (city walls, bridges, huts, the ziggurat), no M2 doodads (trees, small props). Its entry sits on the native instance next to the floor artwork and a calibrated `renders` PNG; bounds x −12600..−11266.67, y −2166.67..−833.33, z −21.85..292.94. The published GLB is 29.3 MB, down from 38.2 MB with Meshopt compression and vertex quantization disabled. Its regenerated floor-support artifact preserves the baseline observations and encounter choices, including the existing `validated:false` status and coverage limitations. Bridges and roofs stand up to ~33 yd over the paths beneath them, so on logs without z, units walking under them are drawn on top. Turtle's own ZG has not been checked against the 1.12 model.
 
 ### Unit heights
 
@@ -159,6 +171,40 @@ A unit stands on the mesh at a probed floor height. When its position samples ca
 ### Liquid colour
 
 The exporter's liquid planes (`liquid_*` nodes) are plain translucent blue. Where the dungeon's liquid is not water, add `liquid` to the mesh entry: `color` is a CSS hex colour (`#rrggbb`) and `opacity` a number in (0, 1]; the frontend sets both on the liquid materials when the mesh loads. Without `liquid` the GLB's own blue shows. The merge rejects any other shape (a named or short colour, an opacity of 0 or above 1, extra fields); the frontend ignores a malformed tint and keeps the mesh.
+
+### Decorative surfaces that cannot support units
+
+### Encounter-only replay calibration
+
+An encounter correction must not silently replace a shared native floor. The replay's
+`encounterMeshCalibration.ts` registry can bind a reviewed mesh and explicit normalized-map
+axis signs to one dataset UUID, world map, telemetry map, native floor and actual encounter
+name plus enemy entry. It also pins the shared source mesh path and native bounds; changes
+to either disable the exception. Whole-run and multiple-encounter selections keep shared
+placement. Native 2D artwork and recorded coordinates remain unchanged.
+
+The override is loaded under an immutable content-addressed URL and requires the exact
+reviewed SHA-256. A missing or mismatched digest rejects the mesh rather than authorizing
+the calibrated placement. Calibrated support uses the ordinary path solver, not a height
+clamp. Missing support (including while the asset or tracks load) hides unmeasured tokens
+and their positional effects; it must not fall back to unrelated geometry, cached heights
+or zero. Recorded relative positions remain available in the native 2D view.
+Other maps retain their existing best-effort fallback.
+
+Review and publish each such asset separately. Keep source and candidate hashes, independent
+anchor provenance, triangle/image preservation checks, coverage and unknown counts outside
+Git with the publish record. Numerical coverage is not a claim of complete floor accuracy.
+
+A GLB node or mesh can set `extras: { "chronicleWalkable": false }` to keep a
+ceiling or dome visible and camera-solid while excluding it from height snapping,
+no-Z floor tracks, and walk-mode ground probes. The exclusion applies to its
+descendants. Unannotated geometry keeps its existing behavior. Split decorative
+triangles from real walkways before annotating; do not exclude an entire material
+that contains both. Use **node or mesh extras**, not primitive extras: Three.js can
+share geometry between primitives, so primitive annotations are not isolated.
+These annotations do not replace recorded heights or alter the selected native
+floor. Changed GLBs still require the usual real-log checks and separate asset
+publication approval.
 
 ### Where the GLB comes from
 
@@ -176,6 +222,23 @@ Meshes are produced outside this repository by the `rendered-maps` pipeline (`re
 | `zMax`         | `bounds_wow.max[2]`    |
 
 Check the result against the GLB before publishing: read the `POSITION` accessors' `min`/`max`, map them with `(wow_x, wow_y, wow_z) = (-x, z, y)`, and the centre should match the entry's centre to within a yard (the open-top cull trims a few yards off the full model's edges, which is fine).
+
+### Compressing a mesh before publishing
+
+Publish one compressed GLB per mesh, not parallel raw/compressed reader variants. Keep the
+uncompressed export locally as the comparison baseline. The existing replay loader supports
+Meshopt compression. Use `gltfpack@0.24.0 -cc -kn -km -vp 16` without mesh simplification or
+texture recompression, then compare decoded geometry, floor probes, liquid nodes and embedded
+texture payloads before publishing. See
+[`scripts/mesh-compression`](../frontend/chronicle/scripts/mesh-compression/README.md)
+for the compression and quality-check commands, thresholds, and limitations.
+
+A passing sampled check is not proof of visual equivalence. Start the linked-camera local viewer
+from that README and give the operator its URL, byte savings, and comparison report. Get explicit
+approval per map/floor and namespace; the viewer does not record approval. Also preview the selected
+candidate in the real replay before publishing, especially bridges, stairs, water, and multi-level areas.
+Keep calibration unchanged and publish under a new content-addressed URL; never overwrite an
+immutable URL. Only the compressed candidate needs to be uploaded or referenced by the manifest.
 
 ### Adding a dungeon
 

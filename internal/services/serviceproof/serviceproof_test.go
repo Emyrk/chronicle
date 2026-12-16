@@ -100,6 +100,12 @@ func TestProofCooldownSerializesConcurrentTenants(t *testing.T) {
 	var photo bytes.Buffer
 	require.NoError(t, jpeg.Encode(&photo, img, nil))
 	subjects := []Subject{{Type: "test", Name: "Example"}}
+	// Leave one slot for two tenants racing to submit the tenth proof.
+	tenant := uuid.New()
+	for range 9 {
+		_, err := svc.Create(servicetenant.WithTenantID(ctx, tenant), tenant, applicant, "character-link", "", photo.Bytes(), subjects)
+		require.NoError(t, err)
+	}
 	type outcome struct {
 		id  uuid.UUID
 		err error
@@ -131,12 +137,12 @@ func TestProofCooldownSerializesConcurrentTenants(t *testing.T) {
 	require.NotEqual(t, uuid.Nil, created)
 	rows, err := zed.ListAllProofRequests(servicetenant.AdminBypass(ctx))
 	require.NoError(t, err)
-	require.Len(t, rows, 1)
+	require.Len(t, rows, 10)
 	require.Equal(t, created, rows[0].ID)
 	next, err := svc.Cooldown(ctx, applicant, "character-link")
 	require.NoError(t, err)
 	require.NotNil(t, next)
-	require.WithinDuration(t, rows[0].CreatedAt.Time.Add(24*time.Hour), *next, time.Second)
+	require.Equal(t, rows[9].CreatedAt.Time.Add(24*time.Hour), *next)
 	independent, err := svc.Cooldown(ctx, applicant, "guild-ownership")
 	require.NoError(t, err)
 	require.Nil(t, independent)

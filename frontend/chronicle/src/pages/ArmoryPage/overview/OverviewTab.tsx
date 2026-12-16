@@ -221,7 +221,7 @@ export function OverviewTab({
             />
           </div>
           <div className="lg:col-span-5">
-            <LootCard items={lootQuery.data?.items} isLoading={lootQuery.isLoading} />
+            <LootCard historyHref={`/armory/${encodeURIComponent(player.realm_name)}/${encodeURIComponent(player.id)}/loot`} items={lootQuery.data?.items} isLoading={lootQuery.isLoading} />
           </div>
         </>
       )}

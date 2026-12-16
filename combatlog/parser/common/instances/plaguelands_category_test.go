@@ -22,8 +22,8 @@ func plaguelandsIdentities(factory *CommonFactory) map[guid.GUID]Identity {
 		}
 	}
 	return map[guid.GUID]Identity{
-		creatureGUID(10432, 1): {Name: "Vectus", EncounterName: "Vectus", Boss: true, Affiliation: types.AffiliationHostile},
-		creatureGUID(10433, 1): {Name: "Marduk Blackpool", EncounterName: "Marduk Blackpool", Boss: true, Affiliation: types.AffiliationHostile},
+		creatureGUID(10432, 1): {Name: "Vectus", Boss: true, Affiliation: types.AffiliationHostile},
+		creatureGUID(10433, 1): {Name: "Marduk Blackpool", Boss: true, Affiliation: types.AffiliationHostile},
 		creatureGUID(11263, 1): {Name: "Spectral Projection", Affiliation: types.AffiliationHostile},
 		creatureGUID(11598, 1): {Name: "Risen Guardian", Affiliation: types.AffiliationHostile},
 		creatureGUID(10475, 1): {Name: "Scholomance Student", Affiliation: types.AffiliationNeutral},
@@ -57,7 +57,12 @@ func TestPlaguelandsStockIdentities(t *testing.T) {
 							category = unitdb.CategoryOrdinary
 						}
 					}
-					require.Equal(t, want, idf.IdentifyUnit(id), "entry %d GUID %s flavor %v", entry, id, flavor)
+					got := idf.IdentifyUnit(id)
+					if want.Boss && (entry == 10432 || entry == 10433) {
+						require.NotNil(t, got.EncounterNameFn)
+						got.EncounterNameFn = nil // Function values cannot be compared by require.Equal.
+					}
+					require.Equal(t, want, got, "entry %d GUID %s flavor %v", entry, id, flavor)
 					require.Equal(t, want.Affiliation == types.AffiliationHostile || want.Affiliation == types.AffiliationNeutral, idf.IdentifyUnit(id).CanBattle())
 					require.Equal(t, category, idf.UnitCategory(id))
 					if id.IsPet() {

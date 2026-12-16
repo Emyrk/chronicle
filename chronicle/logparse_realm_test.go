@@ -230,6 +230,19 @@ continuation line that doesn't have framing`,
 			expected:  "Kronos V",
 		},
 
+		{
+			name:      "crusader/companion_header",
+			logFormat: database.LogFormatCrusader253Cc,
+			input:     `12/3 20:18:06.000  SPELL_CAST_FAILED,Player-1-00000001,"Player-",0x511,0x0,0000000000000000,nil,0x80000000,0x80000000,1,"Spell",0x1,"[1H:0.3-tbc253-test4,Crusader Storm,enUS,2.5.3,42328,abcd,1796329086,60]"`,
+			expected:  "Crusader Storm",
+		},
+		{
+			name:      "crusader/native_without_realm",
+			logFormat: database.LogFormatCrusader253Cc,
+			input:     `12/3 20:18:06.000  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,2.5.3,PROJECT_ID,5`,
+			expected:  "",
+		},
+
 		// ── Blizzard combat log v9 ───────────────────────────────────
 		{
 			name:      "v9/dominant_engaged_realm",

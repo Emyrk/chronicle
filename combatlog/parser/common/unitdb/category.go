@@ -43,6 +43,7 @@ var knownUrsolObjects = map[uint32]Category{
 }
 
 var knownForeverObjects = map[uint32]Category{
+	36727:  CategoryObject, // Summoning Portal, created by Ritual of Summoning (698)
 	656243: CategoryObject, // Portal To the Violet Chamber in the City of Dalaran
 	214589: CategoryObject, // Cozy Sleeping Bag
 }
@@ -50,8 +51,25 @@ var knownForeverObjects = map[uint32]Category{
 // knownForeverCreatures provides semantic categories only, not affiliation,
 // ownership, boss roles, or activity/lifetime rules.
 var knownForeverCreatures = map[uint32]Category{
+	// Totemic Call (437009) summons this helper across all Forever instances.
+	15214:  CategoryScriptedObject, // Invisible Stalker
+	14362:  CategoryGuardian,       // Thornling, Plant Thornling (22792)
+	272012: CategoryGuardian,       // Cat Familiar (1302303)
+	274297: CategoryGuardian,       // Black Dragon Whelp, Zarla's Snack Pouch (1315190)
+	// Mana Tide Totem (1325256) summons this entry, which restores mana via
+	// Mana Tide (1325257). Category only: no inferred lifetime or modifiers.
+	277993: CategoryTotem,    // Mana Tide Totem IV
 	264850: CategoryGuardian, // Hawk
 	268744: CategoryGuardian, // Frog Familiar
+	// Hyjal log 3ik82vQvIpLyk_RL confirms these player summons. Keep these
+	// category-only, without guessing lifetimes.
+	10718: CategoryGuardian, // Shahram, spell 16602; casts Fist of Shahram
+	11199: CategoryGuardian, // Crimson Cannon, spell 6251; casts Cannon Fire
+	12257: CategoryGuardian, // Mechanical Yeti, spell 19363; recorded melee attacks
+	// Rabbit matches Classic template 721 (Level 1 Critter, Wowhead tooltip).
+	// The log's Beetle has max health 8 and dies to player Arcane Explosion.
+	721:   CategoryCritter, // Rabbit
+	15475: CategoryCritter, // Beetle
 }
 
 // CategoryIdentifier supplies zone definitions without coupling the shared unit

@@ -11,6 +11,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
+	"github.com/Emyrk/chronicle/api/chronauth"
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
 	"github.com/Emyrk/chronicle/api/db2sdk"
 	"github.com/Emyrk/chronicle/api/httpapi"
@@ -178,6 +179,59 @@ func (api *API) GetArmoryPlayerLoot(w http.ResponseWriter, r *http.Request) {
 		ReceivedGuid: int64(player.ID),
 		DatasetID:    datasetID,
 		ResultLimit:  limit,
+	})
+	if err != nil {
+		httpapi.InternalServerError(w, err)
+		return
+	}
+
+	items := make([]chroniclesdk.ArmoryLootItem, 0, len(rows))
+	for _, row := range rows {
+		items = append(items, chroniclesdk.ArmoryLootItem{
+			ItemID:       row.ItemID,
+			ItemName:     row.ItemName,
+			Quality:      row.Quality,
+			Icon:         row.Icon,
+			Quantity:     row.Quantity,
+			InstanceID:   row.InstanceID,
+			InstanceName: row.InstanceName,
+			InstanceSlug: row.InstanceSlug.String,
+			ReceivedAt:   row.ReceivedTs.Time,
+		})
+	}
+
+	httpapi.Write(ctx, w, http.StatusOK, chroniclesdk.ArmoryLootResponse{Items: items})
+}
+
+// GetArmoryPlayerLootHistory returns lifetime public loot grouped by item,
+// with each item linked to its earliest recorded acquisition.
+func (api *API) GetArmoryPlayerLootHistory(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	claims, authenticated := chronauth.AuthenticatedClaims(ctx)
+	if !authenticated {
+		httpapi.Write(ctx, w, http.StatusForbidden, chroniclesdk.Response{Message: "Loot history requires Chronicle Revered."})
+		return
+	}
+	allowed, err := api.Zed.CheckOne(ctx, nil, policy.New().GlobalChronicle().CanHas_revered_User(policy.New().User(claims.Subject)))
+	if err != nil {
+		httpapi.InternalServerError(w, err)
+		return
+	}
+	if !allowed {
+		httpapi.Write(ctx, w, http.StatusForbidden, chroniclesdk.Response{Message: "Loot history requires Chronicle Revered."})
+		return
+	}
+
+	player, realmID, ok := api.resolveArmoryPlayer(w, r)
+	if !ok {
+		return
+	}
+
+	datasetID := api.Opts.Dataset.ResolveDatasetForRealm(ctx, realmID)
+	rows, err := api.Opts.Zed.GetCharacterLootHistory(ctx, database.GetCharacterLootHistoryParams{
+		RealmID:      realmID,
+		ReceivedGuid: int64(player.ID),
+		DatasetID:    datasetID,
 	})
 	if err != nil {
 		httpapi.InternalServerError(w, err)

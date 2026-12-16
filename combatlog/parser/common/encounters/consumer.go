@@ -9,10 +9,12 @@ import (
 	"time"
 
 	"github.com/Emyrk/chronicle/combatlog/parseoptions"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/armory"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/auras"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/consumeevidence"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/raidgroups"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/registry"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
@@ -22,6 +24,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/database/gamedb"
+	"github.com/google/uuid"
 )
 
 type timingAccumulator struct {
@@ -63,6 +66,9 @@ type State struct {
 	// Units holds information about all units seen so far.
 	// Friendly/Foe/Relationships, etc.
 	Units *unitdb.Units
+	// outsideArmory consumes talent lifecycle evidence when no instance hook owns
+	// the message. It never persists players or attributes encounter activity.
+	outsideArmory *armory.Tracker
 
 	// Vehicles tracks delayed companion vehicle-control records across the full log.
 	Vehicles *vehicles.Tracker
@@ -108,6 +114,10 @@ func NewWithInstanceResolver(ctx context.Context, logger *slog.Logger, flavor da
 			"encounter_state.instance_process",
 		),
 	}
+	s.outsideArmory = armory.New(s.Units)
+	_, talentData := parsectx.DatasetTalents(ctx)
+	s.outsideArmory.SetTalentData(talentData)
+	s.Auras.AddObserver(s.outsideArmory.ObserveAura)
 	return s
 }
 
@@ -236,6 +246,12 @@ func (s *State) Process(m messages.Message) error {
 	if s.CurrentInstance != nil && forwardToInstance {
 		if err := s.processInstance(s.CurrentInstance, m); err != nil {
 			return fmt.Errorf("instance process: %w", err)
+		}
+	} else if s.CurrentInstance == nil {
+		// Units already merged the raw metadata above. Keep the same ordering as
+		// Hookable, but do not run this lifecycle a second time inside an instance.
+		if err := s.outsideArmory.ProcessMessage(false, uuid.Nil, m); err != nil {
+			return fmt.Errorf("outside-instance talent lifecycle: %w", err)
 		}
 	}
 

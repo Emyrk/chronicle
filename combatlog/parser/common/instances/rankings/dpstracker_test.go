@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/armory"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
@@ -16,6 +17,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/unitinfo"
+	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 )
 
 func setupDPSTracker() (*DPSTracker, *unitdb.Units) {
@@ -837,4 +839,77 @@ func TestRankedDamageTargetTemplateNamespaces(t *testing.T) {
 	require.False(t, tracker.isRankedDamageTarget(guid.GUID(0xF140000000000001|uint64(100)<<24)))
 	require.False(t, tracker.isRankedDamageTarget(makeCreatureGUID(101, 1)))
 	require.True(t, tracker.isRankedDamageTarget(guid.GUID(0xF110000000000001|uint64(101)<<24)))
+}
+
+func TestDPSTracker_InferredSnapshotsAndEpochFence(t *testing.T) {
+	t.Parallel()
+	tracker, units := setupDPSTracker()
+	player := makePlayerGUID(1)
+	units.Info[player] = unitinfo.Info{Guid: player, IsPlayer: true}
+	units.Players[player] = combatant.Combatant{Guid: player}
+	snapshot := func() *UnitCombatStats {
+		id := uuid.New()
+		tracker.FightStarted(id, nil)
+		tracker.damageDone[player] = 100
+		tracker.FightEnded(id, nil)
+		return tracker.Result()[id].Units[player]
+	}
+	unknownBefore := snapshot()
+	inferred := &combatant.InferredSpecialization{Spec: "Holy", SpellID: 20473}
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 1, InferredSpecialization: inferred}
+	holy := snapshot()
+	require.Equal(t, inferred, holy.InferredSpecialization)
+	require.NotSame(t, inferred, holy.InferredSpecialization)
+	require.Equal(t, uint64(1), holy.TalentEpoch)
+	// Later conflicting evidence cannot alter the completed Holy fight.
+	inferred.Spec = "Unknown"
+	conflict := snapshot()
+	require.Equal(t, "Holy", holy.InferredSpecialization.Spec)
+	require.Equal(t, "Unknown", conflict.InferredSpecialization.Spec)
+	// Repair within the inference epoch must not replace inferred snapshots.
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 1, Talents: &combatant.Talents{Summary: [3]uint8{31, 20, 0}}}
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, &messages.CombatantTalents{Guid: player}))
+	require.Nil(t, holy.Talents)
+	require.Nil(t, conflict.Talents)
+	require.Nil(t, unknownBefore.Talents)
+	// A respec opens another epoch. Only its missing snapshot may be filled.
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 2}
+	unknownAfter := snapshot()
+	fresh := &combatant.Talents{Summary: [3]uint8{11, 9, 31}}
+	units.Players[player] = combatant.Combatant{Guid: player, TalentEpoch: 2, Talents: fresh}
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, &messages.CombatantTalents{Guid: player}))
+	require.Nil(t, unknownBefore.Talents)
+	require.Nil(t, unknownBefore.InferredSpecialization)
+	require.Nil(t, holy.Talents)
+	require.Nil(t, conflict.Talents)
+	require.Equal(t, fresh, unknownAfter.Talents)
+	require.NotSame(t, fresh, unknownAfter.Talents)
+}
+
+func TestTalentEpochBeforeFirstMetadataFencesBackfill(t *testing.T) {
+	t.Parallel()
+	tracker, units := setupDPSTracker()
+	player := makePlayerGUID(1)
+	boss := makeCreatureGUID(100, 1)
+	arm := armory.New(units)
+	units.Info[boss] = unitinfo.Info{Guid: boss, Boss: true}
+	finish := func() uuid.UUID {
+		id := uuid.New()
+		tracker.FightStarted(id, nil)
+		require.NoError(t, tracker.ProcessMessage(true, id, &messages.Damage{Caster: &player, Target: boss, Amount: 10}))
+		tracker.FightEnded(id, nil)
+		return id
+	}
+	before := finish()
+	respec := &messages.Aura{Target: player, SpellData: &chrondbc.Spell{ID: 57734}, State: types.AuraStateAdded}
+	require.NoError(t, arm.ProcessMessage(false, uuid.Nil, respec))
+	require.NotContains(t, arm.Players, player, "fencing cannot manufacture armory metadata")
+	after := finish()
+	fresh := &messages.Combatant{Combatant: combatant.Combatant{Guid: player, Talents: &combatant.Talents{Summary: [3]uint8{0, 0, 51}}}}
+	require.NoError(t, units.ProcessMessage(fresh))
+	require.NoError(t, arm.ProcessMessage(false, uuid.Nil, fresh))
+	require.NoError(t, tracker.ProcessMessage(false, uuid.Nil, fresh))
+	require.Nil(t, tracker.Result()[before].Units[player].Talents, "post-respec metadata must not rewrite an earlier fight")
+	require.NotNil(t, tracker.Result()[after].Units[player].Talents, "same-epoch late metadata can repair the post-respec fight")
+	require.Greater(t, tracker.Result()[after].Units[player].TalentEpoch, tracker.Result()[before].Units[player].TalentEpoch)
 }

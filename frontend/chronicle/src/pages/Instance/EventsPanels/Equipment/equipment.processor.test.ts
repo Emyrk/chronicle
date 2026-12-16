@@ -61,6 +61,25 @@ describe("equipmentProcessor", () => {
     expect(gear?.gems).toEqual([{ itemId: 25897, itemLevel: 70 }]);
   });
 
+  it("copies cast inference and preserves inference-only changes and clearing in history", () => {
+    const state = equipmentProcessor.createState();
+    const event = { ...combatantInfo(), talents: null, inferredSpecialization: { spec: "Holy", spellId: 53563 } };
+    equipmentProcessor.processEvent(state, event, "encounter", new Date(0), "combatant_info", context());
+    event.inferredSpecialization.spec = "Unknown";
+    event.inferredSpecialization.spellId = 35395;
+    event.globalOffsetMilli = 5000;
+    equipmentProcessor.processEvent(state, event, "encounter", new Date(0), "combatant_info", context());
+    const cleared = { ...event, globalOffsetMilli: 6000, inferredSpecialization: null };
+    equipmentProcessor.processEvent(state, cleared, "encounter", new Date(0), "combatant_info", context());
+
+    expect(state.history.get("player")?.map(snapshot => snapshot.inferredSpecialization)).toEqual([
+      { spec: "Holy", spellId: 53563 },
+      { spec: "Unknown", spellId: 35395 },
+      null,
+    ]);
+    expect(state.players.get("player")?.inferredSpecialization).toBeNull();
+  });
+
   it("coalesces consecutive identical snapshots while extending their observed duration", () => {
     const state = equipmentProcessor.createState();
     const first = combatantInfo();

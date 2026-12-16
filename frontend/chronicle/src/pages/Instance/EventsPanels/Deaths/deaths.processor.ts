@@ -128,8 +128,8 @@ export type DeathsResult = {
   _outgoingBuffer: Map<string, Map<string, DeathRecapEntry[]>>;
 }
 
-/** Retain enough history for configurable floating breakouts (up to 120 seconds). */
-const RECAP_WINDOW_MS = 120_000;
+/** History kept per death; matches MAX_DEATH_WINDOW_SECONDS in deathBreakoutWindow.ts. */
+const RECAP_WINDOW_MS = 60_000;
 
 /** Helper to resolve a caster's class (returns class name for players, null for hostiles) */
 function resolveCasterClass(guid: string, context: ProcessorContext, guidCache: GuidCache): string | null {

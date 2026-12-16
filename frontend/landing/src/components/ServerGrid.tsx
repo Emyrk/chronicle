@@ -131,7 +131,7 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
     <section id="supported-servers" className="relative mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 pt-12 sm:px-6 lg:px-8">
       <div className="relative mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-wow text-2xl font-bold text-foreground">All supported servers</h2>
+          <h1 className="font-wow text-3xl font-bold text-foreground">All supported servers</h1>
           <p className="mt-1 text-sm text-muted-foreground">Find your server or bring Chronicle to your community.</p>
         </div>
         <div className="relative w-full sm:max-w-md">
@@ -161,7 +161,7 @@ export function ServerGrid({ servers, loading }: { servers: ServerEntry[]; loadi
       </div>
 
       {/* Grid — non-matching cards are greyed out instead of hidden */}
-      <div className="relative grid auto-rows-[1fr] gap-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))" }}>
+      <div className="relative grid auto-rows-[1fr] gap-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(320px, 100%), 1fr))" }}>
         {loading && servers.length === 0 && (
           <>
             {[1, 2, 3].map((i) => (

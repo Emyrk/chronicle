@@ -173,3 +173,12 @@ describe("module publishing", () => {
     expect(html).toContain("It also needs a release with files to appear.")
   })
 })
+
+ it("allows unlimited ownership in the welcome form", () => {
+  vi.mocked(useSession).mockReturnValue({ data: { user_id: "me" }, isLoading: false } as ReturnType<typeof useSession>)
+  vi.mocked(useAuthorizationCheck).mockReturnValue({ data: { createLuaProject: true }, isPending: false } as unknown as ReturnType<typeof useAuthorizationCheck>)
+  const html = render(<NewModuleForm author="steven" />, quotaClient(21, -1))
+  expect(html).toContain("Unlimited module slots")
+  expect(html).toContain("Create and open the Workshop")
+  expect(html).not.toContain("Module ownership limit")
+})

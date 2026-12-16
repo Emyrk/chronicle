@@ -389,6 +389,7 @@ func TestTBCRankedSetsMigrationRoundTrip(t *testing.T) {
 	t.Parallel()
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
+	removeForeverHyjalSeeds(t, ctx, pool)
 	db := database.New(pool)
 	flavor := database.WoWFlavor{database.FlavorTBC}
 	before, err := leaderboardconfig.Resolve(ctx, db, flavor, nil)
@@ -439,6 +440,7 @@ func TestTBCMigrationRoundTrip(t *testing.T) {
 	t.Parallel()
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
+	removeForeverHyjalSeeds(t, ctx, pool)
 	db := database.New(pool)
 	flavors := []database.WoWFlavor{
 		{database.FlavorVanilla},
@@ -505,6 +507,7 @@ func TestTBCRollbackPreservesEditedAward(t *testing.T) {
 	t.Parallel()
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
+	removeForeverHyjalSeeds(t, ctx, pool)
 
 	_, err := pool.Exec(ctx, `UPDATE leaderboard_boss_renown SET points=99 WHERE layer_key='tbc' AND instance_name='Gruul''s Lair' AND encounter_name='Gruul the Dragonkiller'`)
 	require.NoError(t, err)
@@ -525,6 +528,7 @@ func TestTBCRollbackProtectsEditedNewCatalogAward(t *testing.T) {
 	t.Parallel()
 	ctx := testutil.Context(t, testutil.WaitLong)
 	pool, _ := dbtestutil.NewPGXPool(t)
+	removeForeverHyjalSeeds(t, ctx, pool)
 
 	_, err := pool.Exec(ctx, `UPDATE leaderboard_boss_renown SET points=99 WHERE layer_key='tbc' AND instance_name='Black Temple' AND encounter_name='Illidan Stormrage'`)
 	require.NoError(t, err)

@@ -91,6 +91,28 @@ The `path` label contains the matched chi route template, such as `/api/v1/insta
 
 The current HTTP metrics do not include response status, client IP, user ID, or raw URL labels. The dashboard can show which route templates are receiving traffic, but it cannot identify the caller or separate successful requests from errors.
 
+### HTTP response-byte attribution
+
+`chronicle_api_response_bytes_total` counts successfully written HTTP response-body bytes, labeled by `method`, route-template `path`, and `tenant`. The metrics middleware wraps compression, so compressed responses contribute their compressed body size. Counting does not buffer response bodies. Streaming responses are recorded when the handler finishes; hijacked connections are not measured after hijacking.
+
+Largest routes by response bytes over the selected time range:
+
+```promql
+topk(20, sum by (path, method) (
+  increase(chronicle_api_response_bytes_total{job=~"$job"}[$__range])
+))
+```
+
+Response-body throughput by tenant, in bytes per second:
+
+```promql
+sum by (tenant) (
+  rate(chronicle_api_response_bytes_total{job=~"$job"}[$__rate_interval])
+)
+```
+
+These are origin response bytes, not billable Railway egress. They exclude CDN cache hits, HTTP/TLS overhead, database traffic, and outbound storage uploads. Responses served before the metrics middleware are also excluded. Compare against provider usage for the same period, and do not interpret missing data before deployment as zero traffic. The existing `/*` route still groups frontend fallback traffic rather than separating asset types.
+
 ## External developer API dashboard
 
 `chronicle-external-api.json` focuses the shared HTTP metrics on routes mounted under `/api/external/v1`. Its default **All** route selection includes developer-facing data and OpenAPI endpoints, but excludes `/health` so uptime probes do not inflate usage totals. Select the health route explicitly when investigating probe traffic.

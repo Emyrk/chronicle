@@ -10,7 +10,7 @@ import {
   type WowMapManualRender,
   type WowMapRenderedInstance,
 } from "@/pages/Technical/mapGallery";
-import type { MapEncounterPositions, MapHealthSample, MapPositionSample } from "./map.processor";
+import type { MapEncounterPositions, MapEncounterTrack, MapHealthSample, MapPositionSample } from "./map.processor";
 
 export interface MapPoint {
   leftPercent: number;
@@ -428,13 +428,13 @@ export function selectMapEncounter(
   return selected[0];
 }
 
-export function selectMapJourneyEncounters(
-  encounters: Map<string, MapEncounterPositions>,
+export function selectMapJourneyEncounters<T extends MapEncounterTrack>(
+  encounters: Map<string, T>,
   selectedEncounterIds: string[],
-): MapEncounterPositions[] {
+): T[] {
   const selected = selectedEncounterIds
     .map((id) => encounters.get(id))
-    .filter((encounter): encounter is MapEncounterPositions => Boolean(encounter));
+    .filter((encounter): encounter is T => Boolean(encounter));
   if (selected.length === 0) return [];
 
   // The journey runs from the start of the run (the way to the first selected
@@ -462,7 +462,7 @@ function dominantFloor(samples: readonly MapPositionSample[]): number | undefine
 }
 
 export function encounterRouteSamples(
-  encounter: MapEncounterPositions,
+  encounter: MapEncounterTrack,
   includeUnit: (guid: string) => boolean,
   minimumBucketMs = 2_000,
   maximumPoints = 240,
@@ -756,12 +756,13 @@ export function uiMapDungeonMeshPoint(
   sample: MapPositionSample,
   uiBounds: WowMapFloorBounds,
   meshBounds: WowMapFloorBounds,
+  reviewedAxes?: { x: 1 | -1; y: 1 | -1 },
 ): MapPoint | null {
   if (uiBounds.maxX === uiBounds.minX || uiBounds.maxY === uiBounds.minY) return null;
   const rawX = uiBounds.maxY - sample.y * (uiBounds.maxY - uiBounds.minY);
   const rawY = uiBounds.maxX - sample.x * (uiBounds.maxX - uiBounds.minX);
-  const xSign = axisSignNearestBounds(uiBounds.minY, uiBounds.maxY, meshBounds.minX, meshBounds.maxX);
-  const ySign = axisSignNearestBounds(uiBounds.minX, uiBounds.maxX, meshBounds.minY, meshBounds.maxY);
+  const xSign = reviewedAxes?.x ?? axisSignNearestBounds(uiBounds.minY, uiBounds.maxY, meshBounds.minX, meshBounds.maxX);
+  const ySign = reviewedAxes?.y ?? axisSignNearestBounds(uiBounds.minX, uiBounds.maxX, meshBounds.minY, meshBounds.maxY);
   return renderedDungeonMapPoint({
     ...sample,
     x: xSign * rawX,
@@ -864,7 +865,7 @@ function terminalMedianPosition(positions: MapPositionSample[]): MapPositionSamp
 
 export function resolveDungeonMapCalibration(
   mapId: number,
-  encounter: MapEncounterPositions,
+  encounter: MapEncounterTrack,
   unitEntry: (guid: string) => number | undefined,
 ): DungeonMapCalibration | null {
   if (mapId !== 43) return null;

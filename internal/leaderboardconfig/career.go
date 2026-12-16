@@ -115,6 +115,16 @@ func ResolveCareer(ctx context.Context, db CareerStore, tenantID uuid.UUID, data
 	if err != nil {
 		return CareerPool{}, fmt.Errorf("list career configuration: %w", err)
 	}
+	// Flavor policies are independent, not an override hierarchy. Fail closed
+	// before producing any pool if more than one policy applies to a cohort.
+	seen := make(map[CareerKey]bool, len(configs))
+	for _, c := range configs {
+		key := CareerKey{c.InstanceName, c.DifficultyName, c.MaxPlayers}
+		if seen[key] {
+			return CareerPool{}, fmt.Errorf("ambiguous career configuration for %s", key.QueryValue())
+		}
+		seen[key] = true
+	}
 	pool := CareerPool{Variants: []CareerVariant{}, Issues: []CareerIssue{}}
 	for _, c := range configs {
 		key := CareerKey{c.InstanceName, c.DifficultyName, c.MaxPlayers}

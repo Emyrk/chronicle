@@ -29,7 +29,7 @@ export function AdsPage() {
 
       <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         <a
-          href="/"
+          href="/servers/"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />

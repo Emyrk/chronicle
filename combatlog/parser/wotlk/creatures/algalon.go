@@ -36,6 +36,9 @@ type algalonCharacter struct {
 
 func algalonDefeatConfig() characters.ScriptedDefeatConfig {
 	config := scriptedSurrenderWithAuraCleanupConfig(algalonAuraCleanupThreshold)
+	// Evades can precede Ascend on a wipe or occur during combat. They are not
+	// evidence of surrender, even when recorded damage exceeds maximum health.
+	config.Evade = false
 	config.AuraCleanup.DamageWindow = algalonAuraCleanupDamageWindow
 	return config
 }
@@ -65,7 +68,7 @@ func (c *algalonCharacter) Process(m messages.Message) error {
 	}
 	// Common can start a new period internally without calling our Start method.
 	if len(c.Periods()) > periodCount {
-		c.ascended = false
+		c.resetAttempt()
 	}
 	c.observePlayerState(m)
 	c.observeIncomingDamage(m)
@@ -117,13 +120,17 @@ func (c *algalonCharacter) Died(reason string, m messages.Message) {
 
 func (c *algalonCharacter) Start(reason string, m messages.Message) {
 	if !c.IsActive() {
-		clear(c.seenPlayers)
-		clear(c.deadPlayers)
-		c.incomingDamage = 0
-		c.ascended = false
-		c.defeat.Reset()
+		c.resetAttempt()
 	}
 	c.Common.Start(reason, m)
+}
+
+func (c *algalonCharacter) resetAttempt() {
+	clear(c.seenPlayers)
+	clear(c.deadPlayers)
+	c.incomingDamage = 0
+	c.ascended = false
+	c.defeat.Reset()
 }
 
 func (c *algalonCharacter) observePlayerState(m messages.Message) {

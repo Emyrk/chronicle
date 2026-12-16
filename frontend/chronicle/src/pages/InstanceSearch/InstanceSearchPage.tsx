@@ -26,6 +26,7 @@ import { BlockEditor } from "./BlockEditor";
 import { SelectCombo } from "./ComboInput";
 import type { ComboOption } from "./comboOptions";
 import { NATIVE_SELECT } from "./controls";
+import { ReparseSearchButton } from "./ReparseSearchButton";
 import { ResultsTable } from "./ResultsTable";
 import { SearchSummary } from "./SearchSummary";
 import { CelCode } from "./CelCode";
@@ -616,6 +617,8 @@ export function InstanceSearchPage() {
       )}
       </>
       )}
+
+      {submittedParam !== null && <ReparseSearchButton query={buildQuery(submittedTree, undefined, submittedSort)} />}
 
       {error && <ErrorBox error={error} />}
       {results.error && !error && <ErrorBox error={new SearchError("Search failed.", 0)} />}

@@ -6,12 +6,15 @@ export interface PlayerTalentSnapshot {
   heroClass: string;
   summary: readonly number[];
   trees: readonly string[];
+  inferredSpecialization?: { spec: string; spellId: number } | null;
+  hasTalents?: boolean;
 }
 
 export interface PlayerSpecialization {
   name: string;
   iconUrl: string;
   subSpec?: string;
+  inferred?: boolean;
 }
 
 const CLASS_NAME_TO_ID: Record<string, number> = {
@@ -49,6 +52,10 @@ export function resolvePlayerSpecialization(
   classes: Record<string, ClassTalentData>,
   flavor: readonly string[] = [],
 ): PlayerSpecialization | null {
+  if (snapshot.hasTalents === false && snapshot.inferredSpecialization?.spec) {
+    const name = snapshot.inferredSpecialization.spec;
+    return { name, iconUrl: specializationIconUrl(snapshot.heroClass, name), inferred: true };
+  }
   const classID = CLASS_NAME_TO_ID[normalizedClassName(snapshot.heroClass)];
   const classTalents = classID === undefined ? undefined : classes[String(classID)];
   const treeIndex = dominantTalentTreeIndex(snapshot.summary);
@@ -78,5 +85,20 @@ export function resolvePlayerSpecialization(
     name: tab.name,
     iconUrl: specializationIconUrl(snapshot.heroClass, tab.name),
     ...(subSpec ? { subSpec } : {}),
+  };
+}
+
+/** Every event is a replacement, including corrections which remove talent data. */
+export function playerTalentSnapshot(event: {
+  heroClass: string;
+  talents: { summary: readonly number[]; trees: readonly string[] } | null;
+  inferredSpecialization: { spec: string; spellId: number } | null;
+}): PlayerTalentSnapshot {
+  return {
+    heroClass: event.heroClass,
+    summary: [...(event.talents?.summary ?? [])],
+    trees: [...(event.talents?.trees ?? [])],
+    hasTalents: event.talents !== null,
+    inferredSpecialization: event.inferredSpecialization ? { ...event.inferredSpecialization } : null,
   };
 }

@@ -184,7 +184,7 @@ LEFT JOIN guilds g ON g.id = gp.guild_id
 JOIN wow_server_realms ON gp.realm_id = wow_server_realms.id
 WHERE
   gp.realm_id = @realm_id
-  AND (gp.id = @identifier::wow_guid OR lower(gp.name) = lower(@name))
+  AND (gp.id = @identifier::wow_guid OR lower(gp.name) = lower(NULLIF(@name::text, '')))
 ;
 
 

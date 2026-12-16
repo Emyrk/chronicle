@@ -17,10 +17,12 @@ export type LogFormat =
   | "azerothcore-mod"
   | "v9-cleu"
   | "v22-cleu"
-  | "hermesproxy_1_14_2_cc";
+  | "hermesproxy_1_14_2_cc"
+  | "crusader_2_5_3_cc";
 
 /** Selectable parse formats (admin upload/reparse overrides). */
 export const LOG_FORMAT_OPTIONS: readonly { value: LogFormat; label: string }[] = [
+  { value: "crusader_2_5_3_cc", label: "Crusader 2.5.3" },
   { value: "1.12a-superwow-addon", label: "1.12a · SuperWoW" },
   { value: "1.12a-cc-addon", label: "1.12a · ChronicleCompanion" },
   { value: "2.4.3-cc-addon", label: "2.4.3 · ChronicleCompanion" },

@@ -8,7 +8,7 @@
  * frame-by-frame.
  */
 
-import { ChevronDown, ChevronRight, ExternalLink, HelpCircle, MoreVertical, ScrollText, Skull, User } from 'lucide-react'
+import { ChevronDown, ChevronRight, HelpCircle, MoreVertical, ScrollText, Skull, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TooltipProvider } from '@/components/ui/Tooltip/tooltip'
 import { DeathRecap } from './DeathRecap'
@@ -149,10 +149,10 @@ export function DeathLogDemo({
                             {death.playerName}
                           </span>
                           <span
-                            className="shrink-0 rounded p-1 text-muted-foreground"
+                            className="shrink-0 rounded border border-border px-2 py-0.5 text-2xs font-medium text-muted-foreground"
                             data-demo-death-float={index}
                           >
-                            <ExternalLink className="h-3 w-3" />
+                            Recap
                           </span>
                         </div>
                       </td>

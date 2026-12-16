@@ -20,6 +20,35 @@ function timelineSettings(panelOption: string | undefined) {
 }
 
 describe("built-in Timeline settings", () => {
+  it("ties every built-in line chart series to the sidebar selection", () => {
+    const options = [
+      DEFAULT_INSTANCE_PANEL_OPTIONS["panel-1"],
+      ...PRESET_LAYOUTS.filter(isPanelPresetLayout).flatMap((preset) =>
+        Object.entries(preset.panelTypes)
+          .filter(([, type]) => type === "timeline")
+          .map(([id]) => preset.panelOptions[id]),
+      ),
+    ];
+    // Healing lines are healing taken: only the target follows the selection,
+    // so selecting a healer never narrows a line to their self-healing.
+    const expected: Record<string, string[]> = {
+      s0: ["source_type:selected_players", "target_type:selected_enemies"],
+      s1: ["source_type:player,pet", "target_type:selected_players"],
+      s2: ["source_type:selected_enemies", "target_type:selected_players"],
+      s3: ["source_type:player,pet", "target_type:selected_players"],
+      s4: ["source_type:selected_players", "target_type:player,pet"],
+    };
+
+    expect(options.length).toBeGreaterThan(1);
+    for (const option of options) {
+      const config = deserializeTimelineConfig(extractTimelineToken(option));
+      expect(config?.series.length).toBeGreaterThan(0);
+      for (const series of config?.series ?? []) {
+        expect(series.filters.map((filter) => `${filter.type}:${[filter.value].flat().join(",")}`)).toEqual(expected[series.id]);
+      }
+    }
+  });
+
   it("enables Raid Durability and player deaths for the default panel grid", () => {
     const settings = timelineSettings(DEFAULT_INSTANCE_PANEL_OPTIONS["panel-1"]);
 
@@ -27,17 +56,17 @@ describe("built-in Timeline settings", () => {
     expect(settings?.annotations).toEqual(["player_deaths"]);
   });
 
-  it("enables Raid Durability and player deaths for every preset tab containing a line chart", () => {
+  it("enables player deaths on every preset line chart and Raid Durability on all but Dmg Done", () => {
     const timelinePresets = PRESET_LAYOUTS.filter(isPanelPresetLayout).filter((preset) =>
       Object.values(preset.panelTypes).includes("timeline"),
     );
 
-    expect(timelinePresets.map((preset) => preset.label)).toEqual(["Summary", "Damage", "Healing"]);
+    expect(timelinePresets.map((preset) => preset.label)).toEqual(["Summary", "Dmg Done", "Dmg Taken", "Healing"]);
     for (const preset of timelinePresets) {
       const timelinePanelId = Object.entries(preset.panelTypes).find(([, type]) => type === "timeline")?.[0];
       const settings = timelineSettings(timelinePanelId ? preset.panelOptions[timelinePanelId] : undefined);
 
-      expect(settings?.background).toBe("raid_durability");
+      expect(settings?.background).toBe(preset.id === "damage" ? "none" : "raid_durability");
       expect(settings?.annotations).toEqual(["player_deaths"]);
     }
   });

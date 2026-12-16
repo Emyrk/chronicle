@@ -1,14 +1,18 @@
 import type { IncomingEventsWindow } from "../IncomingEvents/IncomingEventsBreakout";
 
-export function normalizeDeathWindow(window: IncomingEventsWindow): IncomingEventsWindow {
-  if (window === "all") return window;
-  return Math.max(5, Math.min(120, Math.round(window)));
+/** Longest recap window, in seconds. The deaths processor keeps exactly this much history. */
+export const MAX_DEATH_WINDOW_SECONDS = 60;
+
+/** Clamps to 5–60 seconds. "all" (from older shared links) becomes the maximum. */
+export function normalizeDeathWindow(window: IncomingEventsWindow): number {
+  if (window === "all") return MAX_DEATH_WINDOW_SECONDS;
+  return Math.max(5, Math.min(MAX_DEATH_WINDOW_SECONDS, Math.round(window)));
 }
 
-export function extractDeathWindow(panelOption: string | null | undefined): IncomingEventsWindow {
+export function extractDeathWindow(panelOption: string | null | undefined): number {
   const token = panelOption?.split(",").map((value) => value.trim()).find((value) => value.startsWith("w:"));
   const value = token?.slice(2);
-  if (value === "all") return "all";
+  if (value === "all") return MAX_DEATH_WINDOW_SECONDS;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? normalizeDeathWindow(parsed) : 30;
 }

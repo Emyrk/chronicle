@@ -1,5 +1,7 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import { iconUrl } from "@/config/iconUrl";
+import { specializationIconUrl } from "@/config/specializationIcon";
+import { SpellIdTooltip } from "@/components/ui/SpellIdTooltip";
 import type { PanelRenderProps } from "../types";
 import type { EquipmentResult, PlayerSnapshot } from "./equipment.processor";
 import { useCachedValue } from "@/hooks/useCachedValue";
@@ -193,7 +195,7 @@ function allocationsToBuildString(allocations: TalentAllocation[]): string {
   return sections.join("-");
 }
 
-function PlayerTalentsView({
+export function PlayerTalentsView({
   player,
   datasetId,
 }: {
@@ -216,6 +218,25 @@ function PlayerTalentsView({
   }
 
   if (!allocations) {
+    const inferred = !player.talents ? player.inferredSpecialization : null;
+    if (inferred) {
+      return (
+        <div className="flex items-start gap-3 p-4">
+          <img src={specializationIconUrl(player.heroClass, inferred.spec)} alt="" className="h-10 w-10 rounded border border-border" />
+          <div className="space-y-1">
+            <p className="font-medium">{inferred.spec}</p>
+            <p className="text-sm text-muted-foreground">
+              inferred by spell cast
+              {inferred.spellId > 0 && <> <Link to={`/wowdb/spell/${inferred.spellId}`} className="inline-flex align-middle text-primary hover:underline">
+                <SpellIdTooltip spellId={inferred.spellId} name={`#${inferred.spellId}`} size={20} />
+              </Link></>}
+            </p>
+            {inferred.spec === "Unknown" && <p className="text-sm text-muted-foreground">Conflicting spell casts prevent a reliable specialization.</p>}
+            <p className="text-sm text-muted-foreground">Talent allocation is unavailable.</p>
+          </div>
+        </div>
+      );
+    }
     return <div className="text-sm text-muted-foreground p-4">No talent data available for this player.</div>;
   }
 

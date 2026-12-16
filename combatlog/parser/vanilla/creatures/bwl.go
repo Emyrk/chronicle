@@ -106,26 +106,37 @@ func isNefarianEntry(entry uint32) bool {
 }
 
 const broodlordLashlayerEntry = 12017
+const firemawEntry = 11983
 
 var broodlordWhelpEntries = []uint32{14022, 14024, 14025, 14023}
 
-type broodlordLashlayer struct {
+type whelpClearingBoss struct {
 	*characters.StartsNewFight
-	all *characters.Characters
+	all          *characters.Characters
+	engageReason string
 }
 
 func NewBroodlordLashlayer(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
-	boss, ok := characters.NewAdsGoWithBoss(broodlordLashlayerEntry, broodlordWhelpEntries...)(id, all)
+	return newWhelpClearingBoss(id, all, broodlordLashlayerEntry, "broodlord_engaged")
+}
+
+func NewFiremaw(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	return newWhelpClearingBoss(id, all, firemawEntry, "firemaw_engaged")
+}
+
+func newWhelpClearingBoss(id guid.GUID, all *characters.Characters, entry uint32, engageReason string) (characters.Character, bool) {
+	boss, ok := characters.NewAdsGoWithBoss(entry, broodlordWhelpEntries...)(id, all)
 	if !ok {
 		return nil, false
 	}
-	return &broodlordLashlayer{
+	return &whelpClearingBoss{
+		engageReason:   engageReason,
 		StartsNewFight: characters.NewStartsNewFight(boss),
 		all:            all,
 	}, true
 }
 
-func (c *broodlordLashlayer) Process(m messages.Message) error {
+func (c *whelpClearingBoss) Process(m messages.Message) error {
 	wasActive := c.IsActive()
 	if err := c.StartsNewFight.Process(m); err != nil {
 		return err
@@ -137,7 +148,7 @@ func (c *broodlordLashlayer) Process(m messages.Message) error {
 				if ender, ok := whelp.(interface {
 					End(string, messages.Message, period.EndState)
 				}); ok {
-					ender.End("broodlord_engaged", m, period.EndStateReset)
+					ender.End(c.engageReason, m, period.EndStateReset)
 				}
 			}
 		}
@@ -151,7 +162,9 @@ func NewBroodlordWhelp(id guid.GUID, all *characters.Characters) (characters.Cha
 		return nil, false
 	}
 	return characters.NewCommonCharacter(id, all).
-		WithTimeoutAsDeathIf(characters.IfEntryAlive(broodlordLashlayerEntry)), true
+		WithTimeoutAsDeathIf(func(all *characters.Characters) bool {
+			return characters.IfEntryAlive(broodlordLashlayerEntry)(all) || characters.IfEntryAlive(firemawEntry)(all)
+		}), true
 }
 
 type RazorAdCharacter struct {

@@ -217,14 +217,14 @@ describe("Death Log breakout window", () => {
     expect(extractDeathWindow("m:players,w:nope")).toBe(30);
   });
 
-  it("clamps numeric values and parses All", () => {
+  it("clamps to 5–60 seconds and maps legacy All to 60", () => {
     expect(extractDeathWindow("w:2")).toBe(5);
-    expect(extractDeathWindow("w:200")).toBe(120);
-    expect(extractDeathWindow("w:all")).toBe("all");
+    expect(extractDeathWindow("w:200")).toBe(60);
+    expect(extractDeathWindow("w:all")).toBe(60);
   });
 
   it("updates the window while preserving unrelated options", () => {
-    expect(updateDeathWindow("m:enemies,foo", "all")).toBe("m:enemies,foo,w:all");
+    expect(updateDeathWindow("m:enemies,foo", "all")).toBe("m:enemies,foo,w:60");
     expect(updateDeathWindow("m:players,w:30", 45)).toBe("m:players,w:45");
   });
 });

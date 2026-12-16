@@ -36,6 +36,7 @@ export const PANEL_AI_DESCRIPTIONS: Record<BuiltinPanelType, string> = {
   map: "Interactive encounter map and replay showing unit movement, positions, routes, and spatial events.",
   mini_map: "Compact encounter map and replay for reviewing spatial positioning and movement.",
   raid_frames: "Replay-oriented raid frames showing health, resources, casts, and unit state over time.",
+  event_log: "Every raw event behind the layout's line chart lines (damage, healing, resources, deaths), scoped to the selected time range; use to read exactly what a line counts.",
   activity_log: "Chronological human-readable log of selected damage, healing, aura, and cast activity.",
   status: "Visualizes player and enemy health, casts, shields, and related status timelines around combat events.",
   healer_casts: "Summarizes healer spell casts, targets, timing, and cast-level healing context.",

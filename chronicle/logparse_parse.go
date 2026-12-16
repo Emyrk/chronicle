@@ -273,7 +273,7 @@ func (w *WorkerLogParse) parseCombatLog(
 			sawSidekickPosition,
 		)...)
 
-	case database.LogFormatV9Cleu, database.LogFormatV22Cleu, database.LogFormatHermesproxy1142Cc:
+	case database.LogFormatV9Cleu, database.LogFormatV22Cleu, database.LogFormatHermesproxy1142Cc, database.LogFormatCrusader253Cc:
 		logCapabilities = append(logCapabilities, "interrupt")
 		loadStart := time.Now()
 		data := preloadedFirst
@@ -300,12 +300,18 @@ func (w *WorkerLogParse) parseCombatLog(
 
 		var p *blizzardmodern.Parser
 		var err error
-		if logFormat == database.LogFormatHermesproxy1142Cc {
+		switch logFormat {
+		case database.LogFormatHermesproxy1142Cc:
 			p, err = blizzardmodern.NewHermesProxy(ctx, logLogger, bytes.NewReader(data), overriddenGameDB, gameDB, reg)
 			if err == nil {
 				p.SetRealmClockInfo(scanCompanionHeaderClock(data))
 			}
-		} else {
+		case database.LogFormatCrusader253Cc:
+			p, err = blizzardmodern.NewCrusader253(ctx, logLogger, bytes.NewReader(data), overriddenGameDB, gameDB, reg)
+			if err == nil {
+				p.SetRealmClockInfo(scanCompanionHeaderClock(data))
+			}
+		default:
 			p, err = blizzardmodern.New(ctx, logLogger, bytes.NewReader(data), overriddenGameDB, gameDB, reg, logFormat)
 		}
 		if err != nil {

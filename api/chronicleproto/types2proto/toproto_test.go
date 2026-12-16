@@ -460,3 +460,16 @@ func TestEventMetaSyntheticRoundTrip(t *testing.T) {
 		require.False(t, meta.IsSynthetic, "non-synthetic message should produce IsSynthetic=false")
 	})
 }
+
+func TestCombatantInfoInferredSpecialization(t *testing.T) {
+	t.Parallel()
+	msg := &messages.Combatant{Combatant: combatant.Combatant{
+		InferredSpecialization: &combatant.InferredSpecialization{Spec: "Retribution", SpellID: 35395},
+	}}
+	got := CombatantInfo(time.Time{}, 0, msg)
+	require.Equal(t, "Retribution", got.InferredSpecialization.Spec)
+	require.Equal(t, int32(35395), got.InferredSpecialization.SpellId)
+	require.Nil(t, got.Talents)
+	msg.InferredSpecialization = nil
+	require.Nil(t, CombatantInfo(time.Time{}, 0, msg).InferredSpecialization)
+}

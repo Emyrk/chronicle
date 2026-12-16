@@ -36,6 +36,8 @@ func (u *uploader) Upload(art Artifact) error {
 	switch art.UploadKind {
 	case UploadDBC:
 		return u.uploadDBC(art)
+	case UploadSpellRanks:
+		return u.uploadSpellRanks(art)
 	case UploadTalentTrees:
 		return u.uploadTalentTrees(art)
 	default:
@@ -98,4 +100,13 @@ func (u *uploader) do(req *http.Request) error {
 		return fmt.Errorf("server returned %d: %s", resp.StatusCode, strings.TrimSpace(string(msg)))
 	}
 	return nil
+}
+func (u *uploader) uploadSpellRanks(art Artifact) error {
+	endpoint := fmt.Sprintf("%s/api/v1/game-data/datasets/%s/spell-ranks", u.baseURL, u.datasetID)
+	req, err := http.NewRequest(http.MethodPut, endpoint, bytes.NewReader(art.Data))
+	if err != nil {
+		return fmt.Errorf("new request: %w", err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	return u.do(req)
 }

@@ -55,6 +55,13 @@ type CombatantInfoV22 struct {
 	SpecID                 int32
 }
 
+// InferredSpecialization records successful capstone-cast evidence, not a talent build.
+// Spec is canonical, or "Unknown" when capstone evidence conflicts.
+type InferredSpecialization struct {
+	Spec    string
+	SpellID int32
+}
+
 // Combatant is the raw parsing. Additional logic should be built on top
 // to handle things like enums.
 type Combatant struct {
@@ -71,11 +78,14 @@ type Combatant struct {
 	Faction   *types.HeroFaction
 	PetName   string
 
-	Guild      *Guild
-	GearSetups []GearItem
-	Talents    *Talents
-	Glyphs     *Glyphs
-	Level      *int32
+	Guild                  *Guild
+	GearSetups             []GearItem
+	Talents                *Talents
+	InferredSpecialization *InferredSpecialization
+	// TalentEpoch fences delayed talent backfills across respec and inference changes.
+	TalentEpoch uint64
+	Glyphs      *Glyphs
+	Level       *int32
 	// PullAurasKnown marks the modern COMBATANT_INFO aura snapshot as authoritative,
 	// including when the reported list is empty.
 	PullAurasKnown bool

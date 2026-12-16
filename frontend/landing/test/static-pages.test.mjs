@@ -80,7 +80,7 @@ test("prerenders every sitemap page, including About and Contact", async () => {
     assert.ok(viteConfig.includes(`${page}: "${page}/index.html"`));
     assert.ok(script.includes(`"/${page}/"`));
   }
-  assert.match(script, /sitemapPaths\.filter\(\(path\) => path !== "\/"\)/);
+  assert.match(script, /sitemapPaths\.filter\(\(path\) => path !== "\/servers\/"\)/);
   assert.match(script, /prerenderPage\(pathname, result.state.copyrightYear\)/);
   assert.match(script, /template.replace\(\s*rootMarker,/);
 });

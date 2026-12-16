@@ -5086,6 +5086,7 @@ export interface ReusableCombatantInfo {
   gear: ReusableCombatantGearSlot[];
   gearCount: number;
   talents: ReusableCombatantTalents | null;
+  inferredSpecialization: { spec: string; spellId: number } | null;
   v22: ReusableCombatantInfoV22 | null;
   activity: ReusableActivityEntry[];
   activityCount: number;
@@ -5106,6 +5107,7 @@ export interface ReusableCombatantInfo {
  *   8: gear (repeated CombatantGearSlot)
  *   9: talents (optional CombatantTalents)
  *   10: v22 (optional CombatantInfoV22)
+ *   11: inferredSpecialization (optional InferredSpecialization)
  */
 export class CombatantInfoDecoder {
   private readonly textDecoder = sharedTextDecoder;
@@ -5124,6 +5126,7 @@ export class CombatantInfoDecoder {
     gear: [],
     gearCount: 0,
     talents: null,
+    inferredSpecialization: null,
     v22: null,
     activity: [],
     activityCount: 0,
@@ -5145,6 +5148,7 @@ export class CombatantInfoDecoder {
     msg.guildName = null;
     msg.gearCount = 0;
     msg.talents = null;
+    msg.inferredSpecialization = null;
     msg.v22 = null;
     msg.activityCount = 0;
     msg.isSynthetic = false;
@@ -5392,6 +5396,32 @@ export class CombatantInfoDecoder {
             }
           }
           msg.v22 = v22;
+        } else if (fieldNumber === 11) {
+          const inferenceEnd = offset + len;
+          const inference = { spec: "", spellId: 0 };
+          while (offset < inferenceEnd) {
+            const tag = readVarintFast(data, offset);
+            offset += tag.bytesRead;
+            const field = tag.value >> 3;
+            const wire = tag.value & 7;
+            if (wire === 2) {
+              const size = readVarintFast(data, offset);
+              offset += size.bytesRead;
+              if (field === 1) inference.spec = this.textDecoder.decode(data.subarray(offset, offset + size.value));
+              offset += size.value;
+            } else if (wire === 0) {
+              const value = readVarintFast(data, offset);
+              offset += value.bytesRead;
+              if (field === 2) inference.spellId = value.value | 0;
+            } else if (wire === 1) {
+              offset += 8;
+            } else if (wire === 5) {
+              offset += 4;
+            } else {
+              throw new Error(`Unexpected InferredSpecialization wire type: ${wire}`);
+            }
+          }
+          msg.inferredSpecialization = inference;
         } else {
           offset += len;
         }

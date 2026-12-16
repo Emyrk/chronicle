@@ -715,6 +715,7 @@ func (p *Parser) suffixCastFailed(ts time.Time, base baseParams, spell *spellInf
 	if companion.IsCompanionMessage(failedType) {
 		if p.companion == nil {
 			p.companion = companion.New(p.logger)
+			p.companion.SetGUIDNormalizer(p.normalizeGUID)
 		}
 		msgs, err := p.companion.Feed(ts, failedType)
 		if err == nil {

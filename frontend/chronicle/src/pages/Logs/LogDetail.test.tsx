@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import type { WoWLogArtifact, WoWLogFile } from "@/api/queries";
 import { UploadedArtifactRow, UploadedLogFileRows } from "./LogDetail";
@@ -49,6 +50,28 @@ const logFile: WoWLogFile = {
 };
 
 describe("UploadedLogFileRows", () => {
+  it("offers Revered instead of exposing raw download URLs", () => {
+    const markup = renderToStaticMarkup(
+      <MemoryRouter>
+        <UploadedLogFileRows logId={logFile.wow_log_id} file={logFile} canDownloadFiles={false} />
+      </MemoryRouter>,
+    );
+
+    expect(markup).toContain('href="/supporter#downloads"');
+    expect(markup).toContain("Get Revered to unlock raw log downloads");
+    expect(markup).not.toContain("/download");
+  });
+
+  it("does not offer downloads or upgrades for deleted files", () => {
+    const file = { ...logFile, parts: [], storage_deleted_at: logFile.created_at };
+    const markup = renderToStaticMarkup(
+      <UploadedLogFileRows logId={file.wow_log_id} file={file} canDownloadFiles={false} />,
+    );
+
+    expect(markup).not.toContain("Get Revered");
+    expect(markup).not.toContain("/download");
+  });
+
   it("renders the base file, appended parts, and their associated artifacts", () => {
     const markup = renderToStaticMarkup(
       <UploadedLogFileRows
@@ -81,9 +104,12 @@ describe("UploadedArtifactRow", () => {
 
   it("hides the download link without raw-log download permission", () => {
     const markup = renderToStaticMarkup(
-      <UploadedArtifactRow logId={artifact.log_group_id} artifact={artifact} canDownloadFiles={false} />,
+      <MemoryRouter>
+        <UploadedArtifactRow logId={artifact.log_group_id} artifact={artifact} canDownloadFiles={false} />
+      </MemoryRouter>,
     );
 
+    expect(markup).toContain("Get Revered to unlock raw log downloads");
     expect(markup).toContain("ChronicleSidekickBridgeWoTLK.lua");
     expect(markup).not.toContain("/download");
   });

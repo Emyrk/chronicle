@@ -19,6 +19,7 @@ import { parseRunPreviewArgs, runPreview, selectionBounds } from "./previewRun"
 import { usePreviewReplay } from "./PreviewReplayControls"
 import { parseReplayControlArgs, replayStatus } from "./previewReplay"
 import { runStartupCheck } from "./startupCheck"
+import { parseGenerateReportArgs, parseReadReportArgs, type ReportPreviewHandle } from "./reportTools"
 import { buildPanelUnits } from "../Guides/runtime/panelUnits"
 import { resolveInstanceUnits } from "../Instance/instanceUnits"
 import { transformToInstance } from "../Instance/transformInstance"
@@ -36,6 +37,7 @@ const LuaWorkshopChat = lazy(() => import("./LuaWorkshopChat").then(module => ({
 const LuaDiffReview = lazy(() => import("./LuaDiffReview").then(module => ({ default: module.LuaDiffReview })))
 // The instance page's own encounter list, so the preview selects encounters the way the page does.
 const EncounterSidebar = lazy(() => import("../Instance/InstancePageView").then(module => ({ default: module.EncounterSidebar })))
+const LuaReportPreview = lazy(() => import("./LuaReportPreview").then(module => ({ default: module.LuaReportPreview })))
 const LuaInstancePreview = lazy(() => import("./LuaInstancePreview").then(module => ({ default: module.LuaInstancePreview })))
 const events = createCachedStreamProvider()
 const proposalTimeoutMs = 5_000
@@ -107,7 +109,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
   // Once an instance is loaded the picker collapses to its name; the back button reopens it.
   const [choosingInstance, setChoosingInstance] = useState(false)
   const [encounterIds, setEncounterIds] = useState<string[]>([])
-  const recent = useQuery({ queryKey: ["lua-editor-recent-instances"],
+  const recent = useQuery({ queryKey: ["lua-editor-recent-instances"], enabled: projectQuery.data?.kind === "panel",
     queryFn: async () => {
       const response = await fetch("/api/v1/raidlogs/recent?days=60&limit=20")
       if (!response.ok) throw new Error(`Recent instances unavailable (${response.status})`)
@@ -120,7 +122,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
     if (!recent.data.instances.some(item => item.id === instanceId)) setInstanceInput(instanceId)
   }
   const validInstanceIdentifier = isInstanceIdentifier(instanceId)
-  const instance = useInstance(instanceId, { enabled: validInstanceIdentifier, retry: false })
+  const instance = useInstance(instanceId, { enabled: validInstanceIdentifier && projectQuery.data?.kind === "panel", retry: false })
   const previewUnits = useMemo(() => instance.data && buildPanelUnits(instance.data.players,
     resolveInstanceUnits(instance.data.units, instance.data.names_by_entry, instance.data.summons_by_owner)), [instance.data])
   const sidebarInstance = useMemo(() => instance.data ? transformToInstance(instance.data) : null, [instance.data])
@@ -195,6 +197,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
   }), [])
 
   // AI tools and undo push whole-file proposals into the editor and wait for its revision check.
+  const reportPreviewRef = useRef<ReportPreviewHandle>(null)
   const copyRef = useRef(copy)
   copyRef.current = copy
   // run_preview replays against whatever the user has selected in the Preview pane.
@@ -263,8 +266,23 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
         const result = await editorHandle.current?.save(current.revision) ?? { ok: false, error: "The editor is still loading." }
         return { ...result, revision: current.revision, saved_to: "main", released: false }
       },
+      generate_report: (args, { signal }) => {
+        const current = requireCopy()
+        if (projectQuery.data?.kind !== "report") throw new Error("capability_unavailable: This module is not a report.")
+        const request = parseGenerateReportArgs(args)
+        if (request.expectedRevision !== current.revision) throw new Error("stale_state")
+        signal.throwIfAborted()
+        if (!current.valid || !reportPreviewRef.current) throw new Error("capability_unavailable: Fix source errors or wait for the report Preview to load.")
+        setLayout({ view: "preview" })
+        return { ...reportPreviewRef.current.generate(request), revision: current.revision }
+      },
+      read_report_output: args => {
+        if (projectQuery.data?.kind !== "report" || !reportPreviewRef.current) throw new Error("capability_unavailable: Report Preview is unavailable.")
+        return reportPreviewRef.current.read(parseReadReportArgs(args))
+      },
       run_preview: async (args, { signal }) => {
         const current = requireCopy()
+        if (projectQuery.data?.kind === "report") return { ok: false, error: "Use generate_report and read_report_output for multi-log reports. The single-instance run_preview tool does not execute reports." }
         let requested: string[] | undefined
         let replayMs: number | undefined
         try { ({ encounterIds: requested, replayMs } = parseRunPreviewArgs(args)) }
@@ -290,6 +308,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
           ...(replay && bounds && { replay_ms: replay.ms, replay_duration_ms: bounds.endMs - bounds.startMs }) }
       },
       control_preview_replay: (args) => {
+        if (projectQuery.data?.kind === "report") return { ok: false, error: "Report generations do not support single-instance replay controls." }
         let control
         try { control = parseReplayControlArgs(args) }
         catch (error) { return { ok: false, error: errorMessage(error, "Invalid control_preview_replay arguments.") } }
@@ -305,7 +324,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
       run_startup_check: async (_args, { signal }) => {
         const current = requireCopy()
         try {
-          return await runStartupCheck(panelPackageFromWorkingCopy(projectQuery.data!, { manifest: current.manifest, lua: current.source, readme: current.readme }), signal)
+          return await runStartupCheck(panelPackageFromWorkingCopy(projectQuery.data!, { manifest: current.manifest, lua: current.source, readme: current.readme }), signal, undefined, projectQuery.data!.kind)
         } catch (error) {
           if (signal.aborted) throw error
           return { ok: false, message: `The working copy is invalid: ${errorMessage(error, "unknown error")}` }
@@ -334,7 +353,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
 
   if (projectQuery.isPending) return <div className="container mx-auto p-8 text-sm text-muted-foreground">Loading project editor…</div>
   if (projectQuery.isError || !project) return <div className="container mx-auto p-8" role="alert">Project unavailable or access denied.</div>
-  if (project.kind !== "panel") return <div className="container mx-auto p-8" role="alert">Browser source editing currently supports panel projects only.</div>
+  if (project.kind !== "panel" && project.kind !== "report") return <div className="container mx-auto p-8" role="alert">Browser source editing currently supports panel and report projects only.</div>
 
   const selectInstance = (id: string) => { setInstanceId(id); setEncounterIds([]); setChoosingInstance(false) }
   const { view, chatOpen } = layout
@@ -413,6 +432,9 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
       <section aria-label="Module canvas" className="flex min-h-[70vh] min-w-0 flex-col lg:col-start-1 lg:row-start-1 lg:min-h-0">
         {/* Preview and code stay mounted, so switching views keeps the editor's state and undo history. */}
         <div role="tabpanel" aria-label="Instance preview" hidden={view !== "preview"} className="min-h-0 flex-1 bg-black/20 [&:not([hidden])]:flex">
+          {project.kind === "report" ? <Suspense fallback={<p role="status" className="p-4 text-xs">Loading report preview…</p>}>
+            {localPanel?.value ? <LuaReportPreview panel={localPanel.value} projectId={project.id} handleRef={reportPreviewRef} /> : <p role="alert" className="p-4 text-xs text-destructive">{localPanel?.error || "Fix the source errors to enable report previews."}</p>}
+          </Suspense> : <>
           {/* Collapsed, the sidebar leaves a full-height rail naming the selection, so it is easy to reopen. */}
           {sidebarInstance && !layout.encountersOpen && <button type="button" onClick={() => setLayout({ encountersOpen: true })}
             title="Show instance and encounters" aria-label="Show encounters"
@@ -471,6 +493,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
                 frameSize={layout.frame} onFrameSizeChange={frame => setLayout({ frame })} />
             </Suspense>}
           </div>
+          </>}
         </div>
         <div role="tabpanel" aria-label="Code" hidden={view !== "code"} className="relative min-h-0 flex-1">
           {diffOpen && aiEdit && <div className="absolute inset-x-0 top-0 z-10 max-h-[60%] overflow-hidden border-b border-border bg-background shadow-lg">
@@ -485,7 +508,7 @@ export default function LuaProjectWorkspacePage({ projectId: resolvedId }: { pro
           <Suspense fallback={<p role="status" className="p-4 text-sm text-muted-foreground">Loading code editor…</p>}>
             <LuaSourceEditor handleRef={editorHandle} project={project} onUploaded={onUploaded} onWorkingCopy={onWorkingCopy}
               proposedSource={proposal} onProposalResult={onProposalResult}
-              footer={localPanel?.value && <LuaBrowserTest key={`${project.revision}:${copy?.revision}`} panel={localPanel.value} />} />
+              footer={localPanel?.value && <LuaBrowserTest key={`${project.revision}:${copy?.revision}`} panel={localPanel.value} kind={project.kind} />} />
           </Suspense>
         </div>
       </section>

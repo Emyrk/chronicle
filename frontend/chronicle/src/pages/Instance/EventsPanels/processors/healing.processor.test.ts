@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createUnifiedHealingProcessor, type UnifiedHealingResult } from './healing.processor';
-import type { HealProcessorEvent, ProcessorContext } from '../processorTypes';
+import type { AbsorbedProcessorEvent, HealProcessorEvent, ProcessorContext } from '../processorTypes';
 
 describe('healingProcessor pet/object caster support', () => {
   const processor = createUnifiedHealingProcessor();
@@ -57,6 +57,21 @@ describe('healingProcessor pet/object caster support', () => {
     }
     return state;
   }
+
+  it.each(['', '0x0000000000000000'])('does not credit an unknown shield caster %s as a healer', (caster) => {
+    const state = processor.createState();
+    const event: AbsorbedProcessorEvent = {
+      type: 'absorbed', index: 0, offsetMilli: 0,
+      activity: [], activityCount: 0, isSynthetic: true,
+      attacker: '0xF130000CE0000001', target: '0x0000000000005678',
+      damageSpellId: null, damageSpellName: null,
+      caster, absorbSpellId: 37515, absorbSpellName: 'Blade Turning',
+      absorbSchools: [1], amount: 200, estimated: true,
+    };
+    processor.processEvent(state, event, 'enc1', new Date(0), 'absorbed', createContext());
+    expect(state.EncounterHealingByHealer.size).toBe(0);
+    expect(state.HealerByAbility.size).toBe(0);
+  });
 
   it('merges pet healing into owner by default (merged grouping, owner petMode)', () => {
     const context = createContext({ panelOption: 'g:merged,p:owner' });

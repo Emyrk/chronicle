@@ -41,6 +41,19 @@ describe("floor support", () => {
     expect(index.candidates(-2, 2, 20)).toEqual([]);
     expect(index.candidates(-9, 9)).toEqual([]);
   });
+  it("loads large geometry buffers without overflowing the base64 validator", () => {
+    // Repeat complete, unpadded float32 triples, avoiding argument-spread limits
+    // in the test encoder. Large outdoor maps exceed the old regex's stack.
+    const floor = { ...artifact.floors[0], positions: artifact.floors[0].positions.repeat(200_000) };
+    const index = indexFloorSupport({ ...artifact, floors: [floor] }, descriptor);
+    expect(index.candidates(-2, 2, 5)).toEqual([1]);
+  });
+  it("rejects malformed base64 before decoding geometry", () => {
+    for (const positions of ["A", "AA=A", "====", "AAAA\nAAAA", "AA-A", "AA_A", "A==="]) {
+      const floor = { ...artifact.floors[0], positions };
+      expect(() => indexFloorSupport({ ...artifact, floors: [floor] }, descriptor)).toThrow("Invalid support buffer");
+    }
+  });
   it("rejects mismatched provenance, invalid indices and nonfinite geometry", () => {
     expect(() => indexFloorSupport({ ...artifact, mapID: 91 }, descriptor)).toThrow();
     expect(() => indexFloorSupport({ ...artifact, datasetID: "another-dataset" }, descriptor)).toThrow();

@@ -13,8 +13,9 @@ import (
 )
 
 const (
-	feignDeathSpellID     chrondbc.SpellID = 28728
-	realDeathDamageWindow                  = 500 * time.Millisecond
+	chromieFeignDeathSpellID chrondbc.SpellID = 28728
+	foreverFeignDeathSpellID chrondbc.SpellID = 5384
+	realDeathDamageWindow                     = 500 * time.Millisecond
 )
 
 type feignDeath struct {
@@ -22,15 +23,18 @@ type feignDeath struct {
 	spells         gamedb.SpellFetcher
 	classForPlayer func(guid.GUID) types.HeroClasses
 	lastDamage     map[guid.GUID]*messages.Damage
+	spellID        chrondbc.SpellID
 	spell          *chrondbc.Spell
 }
 
 func newFeignDeath(
 	ctx context.Context,
 	spells gamedb.SpellFetcher,
+	spellID chrondbc.SpellID,
 	classForPlayer func(guid.GUID) types.HeroClasses,
 ) *feignDeath {
 	return &feignDeath{
+		spellID:        spellID,
 		ctx:            ctx,
 		spells:         spells,
 		classForPlayer: classForPlayer,
@@ -39,7 +43,7 @@ func newFeignDeath(
 }
 
 // ProcessMessages replaces hunter death events that look like Feign Death
-// with a synthetic spell completion. ChromieCraft does not emit the Feign Death
+// with a synthetic spell completion. ChromieCraft and Forever can omit the Feign Death
 // cast. Overkill or damage during the preceding 500 milliseconds identifies a
 // real death; other killerless hunter deaths are treated as Feign Death.
 func (f *feignDeath) ProcessMessages(msgs []messages.Message) ([]messages.Message, error) {
@@ -96,12 +100,12 @@ func (f *feignDeath) feignDeathSpell() (*chrondbc.Spell, error) {
 		return f.spell, nil
 	}
 	if f.spells == nil {
-		return nil, fmt.Errorf("fetching Feign Death spell %d: spell fetcher is nil", feignDeathSpellID)
+		return nil, fmt.Errorf("fetching Feign Death spell %d: spell fetcher is nil", f.spellID)
 	}
 
-	spell, err := f.spells.Spell(f.ctx, feignDeathSpellID)
+	spell, err := f.spells.Spell(f.ctx, f.spellID)
 	if err != nil {
-		return nil, fmt.Errorf("fetching Feign Death spell %d: %w", feignDeathSpellID, err)
+		return nil, fmt.Errorf("fetching Feign Death spell %d: %w", f.spellID, err)
 	}
 	f.spell = spell
 	return spell, nil

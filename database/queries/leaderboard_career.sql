@@ -1,14 +1,14 @@
 -- name: ListLeaderboardCareerVariants :many
 SELECT * FROM leaderboard_career_variants
 WHERE required_flavors <@ @flavors::text[]
-ORDER BY instance_name, difficulty_name, max_players;
+ORDER BY instance_name, difficulty_name, max_players, required_flavors;
 
 -- name: UpsertLeaderboardCareerVariant :exec
 INSERT INTO leaderboard_career_variants
 (instance_name, difficulty_name, max_players, required_flavors, include_average, include_renown, weight)
 VALUES (@instance_name, @difficulty_name, @max_players, @required_flavors, @include_average, @include_renown, sqlc.narg(weight))
-ON CONFLICT (instance_name, difficulty_name, max_players) DO UPDATE SET
-required_flavors = EXCLUDED.required_flavors, include_average = EXCLUDED.include_average,
+ON CONFLICT (instance_name, difficulty_name, max_players, required_flavors) DO UPDATE SET
+include_average = EXCLUDED.include_average,
 include_renown = EXCLUDED.include_renown, weight = EXCLUDED.weight;
 
 -- name: LeaderboardCareerVariantActive :one

@@ -15,6 +15,7 @@ import (
 
 	"github.com/Emyrk/chronicle/api/chronauth"
 	"github.com/Emyrk/chronicle/api/chronauth/claims"
+	"github.com/Emyrk/chronicle/api/httpmw"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/database/authz"
 	"github.com/Emyrk/chronicle/database/authz/policy"
@@ -508,4 +509,53 @@ func TestPublicLuaProjectsMostTrackedFirst(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, projects, 2)
 	require.Equal(t, []uuid.UUID{popular, newest}, []uuid.UUID{projects[0].ID, projects[1].ID}, "stars outrank a newer release")
+}
+
+// Exercise the same ordinary-create middleware as the production route. A crafted
+// report or guide POST must not gain access just because the caller can create panels.
+func TestLuaProjectRestrictedCreationGate(t *testing.T) {
+	t.Parallel()
+	for _, role := range []string{"module_creator", "revered", "exalted", "admin", "technical_admin", ""} {
+		t.Run("role-"+role, func(t *testing.T) {
+			t.Parallel()
+			ctx := testutil.Context(t, testutil.WaitLong)
+			zed := serviceauthz.Authz(testservices.Authz(t))
+			owner := uuid.New()
+			_, err := zed.InsertUser(ctx, database.InsertUserParams{ID: owner, Username: owner.String()})
+			require.NoError(t, err)
+			_, err = zed.InsertModuleAuthor(ctx, database.InsertModuleAuthorParams{UserID: owner, Name: "gate-" + owner.String()[:8]})
+			require.NoError(t, err)
+			if role != "" {
+				roles := []string{role}
+				if role == "admin" {
+					roles = append(roles, "module_creator")
+				}
+				require.NoError(t, zed.SetUserChronicleRoles(ctx, owner, roles))
+			}
+			api := &API{Opts: &Options{Zed: zed, Logger: slog.Default()}}
+			router := chi.NewRouter()
+			router.With(httpmw.Can(zed, policy.New().GlobalChronicle().CanCreate_lua_project_User)).Post("/projects", api.CreateLuaProject)
+			for _, kind := range []string{"report", "guide", "panel"} {
+				req := httptest.NewRequest(http.MethodPost, "/projects", strings.NewReader(`{"kind":"`+kind+`","name":"Example","slug":"`+kind+`"}`)).WithContext(authz.AsUser(chronauth.WithClaims(ctx, &claims.Claims{Subject: owner}), owner))
+				req.Header.Set("Content-Type", "application/json")
+				rec := httptest.NewRecorder()
+				router.ServeHTTP(rec, req)
+				expected := http.StatusCreated
+				if role == "" || (kind != "panel" && role != "technical_admin") {
+					expected = http.StatusForbidden
+				}
+				require.Equal(t, expected, rec.Code, "role=%s kind=%s: %s", role, kind, rec.Body.String())
+			}
+			count, err := zed.CountLuaProjectsByOwner(ctx, owner)
+			require.NoError(t, err)
+			expectedCount := int64(1)
+			switch role {
+			case "":
+				expectedCount = 0
+			case "technical_admin":
+				expectedCount = 3
+			}
+			require.Equal(t, expectedCount, count, "denied requests must not create projects")
+		})
+	}
 }

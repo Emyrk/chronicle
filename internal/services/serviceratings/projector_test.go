@@ -114,6 +114,41 @@ func TestProjectionNormalizesDeathKnightClass(t *testing.T) {
 	require.Equal(t, 2, ratingRows)
 }
 
+func TestProjectionBossKillEligibility(t *testing.T) {
+	t.Parallel()
+	for _, killType := range []string{"clean", "partial", "wipe", "reset"} {
+		t.Run(killType, func(t *testing.T) {
+			t.Parallel()
+			s := newSourceFixture(t)
+			s.times()
+			// Trash extends the encounter beyond the already ranked boss period.
+			s.exec(`UPDATE log_instance_encounters SET kill_type=$2, encounter_variant='normal', end_time=start_time+interval '60 seconds' WHERE id=$1`, s.encounter, killType)
+			s.exec(`UPDATE encounter_dps_rankings SET encounter_variant='normal' WHERE encounter_id=$1`, s.encounter)
+
+			byKind := make(map[int32]database.ProjectLeaderboardRunRow)
+			for _, row := range s.compute() {
+				require.NotContains(t, byKind, row.Kind)
+				byKind[row.Kind] = row
+			}
+			// Clear evidence is independent of this encounter's kill classification.
+			require.Contains(t, byKind, int32(3))
+			if killType == "wipe" || killType == "reset" {
+				require.Len(t, byKind, 1)
+				return
+			}
+			// Player, guild, Renown, career, and variant evidence all accept boss kills.
+			require.Len(t, byKind, 8)
+			for kind := int32(1); kind <= 8; kind++ {
+				require.Contains(t, byKind, kind)
+			}
+			for _, kind := range []int32{2, 8} {
+				require.Equal(t, int64(10000), byKind[kind].DurationMs)
+			}
+			require.Equal(t, float64(100), byKind[1].MetricValue)
+		})
+	}
+}
+
 func TestProjectionFamiliesAndReplay(t *testing.T) {
 	t.Parallel()
 	s := newSourceFixture(t)

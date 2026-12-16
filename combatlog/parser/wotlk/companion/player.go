@@ -66,7 +66,7 @@ func (p *Parser) parsePlayer(ts time.Time, data string) ([]messages.Message, err
 		return nil, fmt.Errorf("player: empty segment")
 	}
 
-	gid, err := guid.FromString(guidStr)
+	gid, err := p.parseGUID(guidStr)
 	if err != nil {
 		return nil, fmt.Errorf("player: invalid GUID %q: %w", guidStr, err)
 	}
@@ -301,7 +301,7 @@ func (p *Parser) parsePet(ts time.Time, pd *PlayerData, data string) ([]messages
 	}
 
 	pd.PetName = parts[0]
-	petGUID, err := guid.FromString(parts[1])
+	petGUID, err := p.parseGUID(parts[1])
 	if err != nil {
 		return nil, fmt.Errorf("pet: invalid GUID %q: %w", parts[1], err)
 	}
