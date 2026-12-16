@@ -1,3 +1,4 @@
+import { StudyBreadcrumb } from "./StudyBreadcrumb";
 import { GuildIntroduction } from "./GuildIntroduction";
 
 const contents = [
@@ -18,15 +19,7 @@ export function ZugZugPage() {
       aria-labelledby="overview-title"
       className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8"
     >
-      <nav aria-label="Breadcrumb" className="py-6 text-sm">
-        <a href="/" className="underline">
-          Chronicle
-        </a>{" "}
-        /{" "}
-        <a href="/case-studies/" className="underline">
-          Guild case studies
-        </a>
-      </nav>
+      <StudyBreadcrumb href="/case-studies/zug-zug-blackwing-lair/" />
       <div className="grid items-start gap-6 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8">
         <nav aria-label="Table of contents" className="lg:sticky lg:top-8">
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">In this study</p>

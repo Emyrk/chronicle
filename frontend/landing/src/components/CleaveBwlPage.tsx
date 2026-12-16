@@ -63,7 +63,7 @@ const findings = [
 
 export function CleaveBwlPage() {
   return (
-    <StudyShell contents={contents} dataHref="https://github.com/Emyrk/chronicle/tree/main/frontend/landing/case-studies/cleave-blackwing-lair/data">
+    <StudyShell href="/case-studies/cleave-blackwing-lair/" contents={contents} dataHref="https://github.com/Emyrk/chronicle/tree/main/frontend/landing/case-studies/cleave-blackwing-lair/data">
       <StudySection
         id="overview"
         kind="info"

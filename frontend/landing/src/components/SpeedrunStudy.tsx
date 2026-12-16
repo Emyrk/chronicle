@@ -1,5 +1,6 @@
 import { FastForward, Pause, Play, Rewind } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { StudyBreadcrumb } from "./StudyBreadcrumb";
 import { classColor } from "./BwlCoreDialog";
 import consumableInfo from "../data/consumableInfo.json";
 import { STATES, clock, split, stateColor, stateLabel, type Encounter, type Run, type State, type Step, type Study } from "../data/speedrunStudy";
@@ -17,18 +18,10 @@ const icon = (name: string) => `https://icons.chronicleclassic.com/turtle/${info
 const basics = ["Food", "Dissolvent Poison II", "Instant Poison VI"];
 
 /** The page frame every study shares: breadcrumb, contents list, and the closing links. */
-export function StudyShell({ contents, dataHref, children }: { contents: string[][]; dataHref: string; children: ReactNode }) {
+export function StudyShell({ href, contents, dataHref, children }: { href: string; contents: string[][]; dataHref: string; children: ReactNode }) {
   return (
     <article aria-labelledby="overview-title" className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="py-6 text-sm">
-        <a href="/" className="underline">
-          Chronicle
-        </a>{" "}
-        /{" "}
-        <a href="/case-studies/" className="underline">
-          Guild case studies
-        </a>
-      </nav>
+      <StudyBreadcrumb href={href} />
       <div className="grid items-start gap-6 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8">
         <nav aria-label="Table of contents" className="lg:sticky lg:top-8">
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">In this study</p>

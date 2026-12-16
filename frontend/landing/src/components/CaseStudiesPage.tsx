@@ -1,14 +1,14 @@
-import { ArrowLeft } from "lucide-react";
+import { StudyBreadcrumb } from "./StudyBreadcrumb";
 import { caseStudies } from "../data/caseStudies";
 
 /** The list of every guild case study. */
 export function CaseStudiesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <a href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Chronicle home
-      </a>
-      <header className="mb-10 mt-10">
+      <div className="-ml-1.5">
+        <StudyBreadcrumb />
+      </div>
+      <header className="mb-10 mt-5">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">From the logs</p>
         <h1 className="mt-3 font-wow text-4xl font-bold sm:text-5xl">Guild case studies</h1>
         <p className="mt-5 text-lg leading-8 text-muted-foreground">

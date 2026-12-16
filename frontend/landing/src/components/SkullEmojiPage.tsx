@@ -51,7 +51,7 @@ const findings = [
 
 export function SkullEmojiPage() {
   return (
-    <StudyShell contents={contents} dataHref="https://github.com/Emyrk/chronicle/tree/main/frontend/landing/case-studies/skull-emoji-molten-core/data">
+    <StudyShell href="/case-studies/skull-emoji-molten-core/" contents={contents} dataHref="https://github.com/Emyrk/chronicle/tree/main/frontend/landing/case-studies/skull-emoji-molten-core/data">
           <StudySection
             id="overview"
             kind="info"
