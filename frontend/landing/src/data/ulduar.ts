@@ -1,0 +1,95 @@
+import snapshot from "../../case-studies/zug-zug-ulduar/snapshot.json";
+import { trackedTenantUrl } from "../trackedLinks";
+import { lockoutWeeks } from "./ulduarWeeks";
+
+export interface Member {
+  name: string;
+  job: string;
+  role: string;
+}
+export interface Run {
+  slug: string;
+  start: string;
+  size: string;
+  team: string;
+  /** Bosses killed, out of all 14 in the raid. */
+  kills: number;
+  wipes: number;
+  roster: Member[];
+}
+export interface Pull {
+  slug: string;
+  boss: string;
+  start: string;
+  ms: number;
+  win: boolean;
+  /** hard, normal, intermediate (part of the hard mode), unknown (not in the log) or standalone (Algalon). */
+  mode: string;
+  /** Milliseconds into the pull of every player death. */
+  deaths: number[];
+  /** Algalon pulls only: who was seen in the fight, and when each died or was revived. */
+  people: { name: string; deaths: number[]; revives: number[] }[];
+}
+
+export const runs: Run[] = [...snapshot.runs].sort((a, b) => a.start.localeCompare(b.start));
+export const pulls: Pull[] = snapshot.pulls;
+
+/** The ten fights with a harder version, in raid order. Algalon has only the one. */
+export const bosses = ["Flame Leviathan", "XT-002 Deconstructor", "Assembly of Iron", "Hodir", "Thorim", "Freya", "Mimiron", "General Vezax", "Yogg-Saron", "Algalon the Observer"];
+export const ALGALON = bosses[9];
+export const shortBoss = (boss: string) => boss.replace(" Deconstructor", "").replace(" the Observer", "");
+
+/** Hard-mode kills are violet everywhere on the page, so they never read as a team colour. */
+export const HARD = "#b48cf2";
+export const WIPE = "#e07a5f";
+export const GOLD = "#ffd100";
+
+/**
+ * The guild's four weekly raids. Two rosters share almost no characters: one raids midweek and one on Sundays.
+ * Each runs a 25-player raid and its own 10-player groups.
+ */
+export const groups = [
+  { key: "midweek25", team: "midweek", size: "25", name: "Midweek 25", color: "#94c9e3" },
+  { key: "midweek10", team: "midweek", size: "10", name: "Midweek 10", color: "#4a86c5" },
+  { key: "sunday25", team: "sunday", size: "25", name: "Sunday 25", color: "#e2b25a" },
+  { key: "sunday10", team: "sunday", size: "10", name: "Sunday 10", color: "#c7893a" },
+] as const;
+export type Group = (typeof groups)[number];
+export const groupOf = (run: Run) => groups.find((g) => g.team === run.team && g.size === run.size)!;
+export const runsOf = (group: Group) => runs.filter((run) => groupOf(run) === group);
+export const [midweek25, midweek10, sunday25, sunday10] = groups.map(runsOf);
+
+const bySlug = new Map(runs.map((run) => [run.slug, run]));
+export const runOf = (pull: Pull) => bySlug.get(pull.slug)!;
+const pullsBySlug = new Map<string, Pull[]>();
+for (const pull of pulls) pullsBySlug.set(pull.slug, [...(pullsBySlug.get(pull.slug) ?? []), pull]);
+export const pullsOf = (run: Run) => pullsBySlug.get(run.slug) ?? [];
+
+/** Hard-mode kills in one raid, out of nine. */
+export const hardKills = (run: Run) => pullsOf(run).filter((p) => p.win && p.mode === "hard").length;
+/** Kills whose mode the log does not say. */
+export const unknownKills = (run: Run) => pullsOf(run).filter((p) => p.win && p.mode === "unknown").length;
+
+export const weeks = lockoutWeeks(runs).length;
+export const characters = new Set(runs.flatMap((run) => run.roster.map((m) => m.name)));
+export const namesOf = (items: Run[]) => new Set(items.flatMap((run) => run.roster.map((m) => m.name)));
+
+export const algalon = pulls.filter((p) => p.boss === ALGALON);
+export const algalonKill = algalon.find((p) => p.win)!;
+
+export const report = (slug: string) => trackedTenantUrl(`https://chromie.chronicleclassic.com/instances/${slug}`, "featured_raid_report");
+
+/** Minutes and seconds. */
+export function clock(ms: number) {
+  const seconds = Math.round(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+/** Hours and minutes, for totals. */
+export function hours(ms: number) {
+  const minutes = Math.round(ms / 60000);
+  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
+}
+// Dates are shown in UTC so the prerendered page and the browser agree.
+const dayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+export const day = (iso: string) => dayFormat.format(Date.parse(iso));
+export const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;

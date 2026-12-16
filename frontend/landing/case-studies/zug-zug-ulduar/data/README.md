@@ -1,11 +1,11 @@
 # Zug Zug on ChromieCraft: the road to Algalon
 
-After 24 recorded 10-player Algalon wipes (70 minutes, 28 seconds of combat),
-Zug Zug won on its eighth pull of [November 23](https://chromie.chronicleclassic.com/instances/TLO38I0jtWffgxLC).
-The [December 8 report](https://chromie.chronicleclassic.com/instances/fmWMZhIXut6LiE_4)
-contains ten more wipes. Nine of eleven listed characters appeared in both
-reports. Report attendance does not establish who played each pull.
-The 25-player reports contain 29 Algalon wipes and no recorded kill.
+Two rosters raid under the Zug Zug tag and share ten characters. One raids
+25-player midweek, the other on Sundays, and each runs its own 10-player groups.
+The midweek 10-player groups killed Algalon on their 20th pull, the eighth of
+[November 23](https://chromie.chronicleclassic.com/instances/TLO38I0jtWffgxLC),
+after 19 wipes. The Sunday 10 has five Algalon wipes. The midweek 25 has 29 and
+no recorded kill.
 
 ## Snapshot
 
@@ -73,7 +73,10 @@ kill. The last lockout is incomplete. Join using `report_slug`, `encounter_id`
 and character name (`name` or `player_name`) as appropriate.
 
 - `weekly`: report counts by size, distinct characters and cross-size overlap.
-- `calendar`: one row per report with lockout start and kills on the ten-boss map.
+- `calendar`: one row per report with lockout start, team and kills on the ten-boss map.
+  `team` is `sunday` for a 25-player report that starts on a Sunday (UTC), otherwise
+  `midweek`. A 10-player report takes the team whose 25-player roster shares more of
+  its characters.
 - `attendance`: one character per report with their most frequent ranked role.
 - `experience`: prior ranked hard kills across sizes per attendee and optional boss.
 - `attempts`: map pulls numbered by size and boss. Gaps are measured from the

@@ -61,8 +61,42 @@ for p in pulls.values():
     if p['people']:
         assert sorted(t for x in p['people'] for t in x['deaths']) == p['deaths']
 
+# Two rosters share the guild tag and almost no characters. A 25-player raid belongs to the Sunday team when it
+# starts on a Sunday (UTC), otherwise to the midweek team. A 10-player raid belongs to whichever of those two
+# rosters more of its characters raid with.
+def names(r):
+    return {x['name'] for x in r['roster']}
+
+
+big = {'midweek': set(), 'sunday': set()}
+for r in runs.values():
+    if r['size'] == '25':
+        r['team'] = 'sunday' if datetime.fromisoformat(r['start']).weekday() == 6 else 'midweek'
+        big[r['team']] |= names(r)
+for r in runs.values():
+    if r['size'] == '10':
+        r['team'] = 'midweek' if len(names(r) & big['midweek']) >= len(names(r) & big['sunday']) else 'sunday'
+
+# Kills and wipes count every boss in the raid, not only the ten with a hard mode. The three elders are part of
+# the Freya fight's setup, so they are left out.
+for r in runs.values():
+    r['bosses'], r['wipes'] = set(), 0
+for x in rows('encounters'):
+    r = runs[x['report_slug']]
+    if x['boss'].startswith('Elder'):
+        continue
+    if x['outcome'] == 'clean':
+        r['bosses'].add(x['boss'])
+    elif x['outcome'] == 'wipe':
+        r['wipes'] += 1
+
 snapshot = dict(runs=[dict(slug=k, **v) for k,v in runs.items()], pulls=list(pulls.values()))
-(root/'snapshot.json').write_text(json.dumps(snapshot, separators=(',',':'))+'\n')
+# The page needs each character's class and role, not the prior-kill counts that experience.csv carries.
+page = dict(
+    runs=[dict(slug=r['slug'], start=r['start'], size=r['size'], team=r['team'], kills=len(r['bosses']), wipes=r['wipes'],
+               roster=[dict(name=x['name'], job=x['job'], role=x['role']) for x in r['roster']]) for r in snapshot['runs']],
+    pulls=snapshot['pulls'])
+(root/'snapshot.json').write_text(json.dumps(page, separators=(',',':'))+'\n')
 
 
 def export(table, records):
@@ -85,7 +119,7 @@ for r in sorted(snapshot['runs'], key=lambda r: r['start']):
         reset -= timedelta(days=7)
     week = reset.isoformat()
     weeks[week].append(r)
-    base = dict(lockout_utc=week, report_slug=r['slug'], raid_size=r['size'], started_utc=r['start'])
+    base = dict(lockout_utc=week, report_slug=r['slug'], raid_size=r['size'], team=r['team'], started_utc=r['start'])
     group = [p for p in pulls.values() if p['slug'] == r['slug']]
     calendar.append(dict(**base, listed=len(r['roster']), map_kills=sum(p['win'] for p in group),
                          hard_kills=sum(p['win'] and p['mode']=='hard' for p in group)))
