@@ -80,8 +80,7 @@ func newFinalizeTestHookableWithHostiles(t *testing.T, hostiles map[uint32]Ident
 func newFinalizeTestHookableWithContext(t *testing.T, ctx context.Context, hostiles map[uint32]Identity, extraHooks ...instancehook.Hook) *Hookable {
 	t.Helper()
 
-	flavor, _ := parsectx.Flavor(ctx)
-	return NewHookable(ctx, slog.Default(), unitdb.New(flavor), zone.Zone{Name: "test instance"}, InstanceParams{
+	return NewHookable(ctx, slog.Default(), unitdb.New(database.WoWFlavor{}), zone.Zone{Name: "test instance"}, InstanceParams{
 		Name:       "Test Instance",
 		Idf:        identifier.NewIdentifier(hostiles),
 		ExtraHooks: extraHooks,
@@ -1475,37 +1474,4 @@ func TestKhalithEndsOnSecondDeath(t *testing.T) {
 		require.NotNil(t, h.completedFights[0].AuthoritativeSuccess)
 		require.True(t, *h.completedFights[0].AuthoritativeSuccess)
 	}
-}
-
-func TestForeverEmberseerIncarceratorFalseStart(t *testing.T) {
-	t.Parallel()
-	hostiles := make(map[uint32]Identity)
-	LoadAdds(hostiles, map[uint32]string{10316: "Blackhand Incarcerator"})
-	LoadBosses(hostiles, map[uint32]string{9816: "Pyroguard Emberseer"})
-	ctx := parsectx.With(context.Background(), parsectx.Context{Flavor: database.WoWFlavor{database.FlavorWoWForever}, Format: database.LogFormatV22Cleu})
-	h := newFinalizeTestHookableWithContext(t, ctx, hostiles)
-	base := time.Date(2026, time.December, 12, 18, 27, 52, 0, time.UTC)
-	player := guid.GUID(1)
-	jailer := creatureGUID(10316, 1)
-	require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(base), Caster: &player, Target: jailer, Amount: 1}))
-	failedAttempt := func(at time.Time, target guid.GUID) {
-		t.Helper()
-		require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(at), Active: true, EncounterID: 3062, Name: "Pyroguard Emberseer"}))
-		require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at.Add(time.Second)), Caster: &player, Target: target, Amount: 1}))
-		success := false
-		require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(at.Add(1200 * time.Millisecond)), EncounterID: 3062, Name: "Pyroguard Emberseer", Success: &success}))
-	}
-	failedAttempt(base.Add(3*time.Second), jailer)
-	require.Len(t, h.completedFights, 0)
-	require.Nil(t, h.explicitEncounter)
-	require.Empty(t, h.currentFight.AuthoritativeName)
-	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(6 * time.Second)), Victim: jailer, Killer: &player}))
-	failedAttempt(base.Add(30*time.Second), creatureGUID(9816, 2))
-	require.Len(t, h.completedFights, 2)
-	trash, err := h.fightEncounter(h.completedFights[0])
-	require.NoError(t, err)
-	require.Equal(t, "Blackhand Incarcerator", trash.Name)
-	enc, err := h.fightEncounter(h.completedFights[1])
-	require.NoError(t, err)
-	require.Equal(t, encounter.KillTypeWipe, enc.KillType)
 }

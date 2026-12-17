@@ -147,6 +147,8 @@ var (
 		},
 		MapIDs:   []uint32{229},
 		Hostiles: FromMap(BlackrockSpireHostiles()),
+		// Forever can report a Pyroguard Emberseer wipe during the Incarcerator pull.
+		IgnoredEncounterBoundaries: map[int32]struct{}{3062: {}},
 	}
 
 	MoltenCoreFactory = &CommonFactory{
