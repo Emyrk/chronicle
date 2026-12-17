@@ -414,6 +414,17 @@ interface MergedEnemy extends Omit<EnemyUnit, 'periods'> {
   periods: ActivityPeriod[];
 }
 
+const ENTITY_TAB_TRIGGER = "border-border bg-muted/40 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer";
+// Mobile selector row: three equal two-line buttons (what it is, then what is selected).
+const MOBILE_SELECTOR_BUTTON = "flex h-auto min-w-0 flex-col items-start justify-center gap-0.5 rounded-md border px-2.5 py-1.5 text-left shadow-sm transition-colors";
+const MOBILE_SELECTOR_LABEL = "flex items-center gap-1 text-[11px] font-normal leading-none text-muted-foreground";
+const MOBILE_SELECTOR_VALUE = "w-full truncate text-sm font-semibold leading-tight text-foreground";
+
+/** "All 43" when nothing narrows the list, otherwise "3 of 43". */
+function selectionSummary(selected: number, total: number): string {
+  return selected > 0 ? `${selected} of ${total}` : `All ${total}`;
+}
+
 function mergeEnemies(encounters: Encounter[]): MergedEnemy[] {
   const enemyMap = new Map<string, MergedEnemy>();
   const remainingSet = new Set<string>();
@@ -1926,30 +1937,28 @@ function EncounterDetail({
         <PopoverPrimitive.Root open={isEntityPanelOpen} onOpenChange={setIsEntityPanelOpen}>
           <PopoverPrimitive.Anchor asChild>
           <Card ref={entityAnchorRef} className={cn("min-w-0 flex-1", isMobile ? "p-3 gap-2" : "p-4")} data-help-entity-panel>
-            {onOpenEncounters && (
-              <button
-                type="button"
-                onClick={onOpenEncounters}
-                className="flex h-10 w-full items-center gap-2 rounded-md border border-primary/60 bg-primary/15 px-3 text-left text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-primary/25 active:bg-primary/30"
-              >
-                <List className="h-4 w-4 shrink-0 text-primary" />
-                <span className="shrink-0">Encounters</span>
-                <span className="min-w-0 flex-1 truncate text-right text-muted-foreground">
-                  {encounters.length === 1 ? encounters[0].name : `${encounters.length} of ${instance.encounters.length} selected`}
-                </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-              </button>
-            )}
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <TabsList className="h-auto gap-2 bg-transparent p-0">
+              <div className={cn("flex items-center gap-3", isMobile && "min-w-0 flex-1")}>
+                <TabsList className={cn("h-auto gap-2 bg-transparent p-0", isMobile && "grid w-full grid-cols-3 items-stretch")}>
+                  {isMobile && onOpenEncounters && (
+                    <button type="button" onClick={onOpenEncounters} className={cn(MOBILE_SELECTOR_BUTTON, "border-primary/60 bg-primary/15 hover:bg-primary/25")}>
+                      <span className={MOBILE_SELECTOR_LABEL}><List className="h-4 w-4 text-primary" />Encounters</span>
+                      <span className={MOBILE_SELECTOR_VALUE}>
+                        {encounters.length === 1 ? encounters[0].name : selectionSummary(encounters.length === instance.encounters.length ? 0 : encounters.length, instance.encounters.length)}
+                      </span>
+                    </button>
+                  )}
                   <TabsTrigger
                     value="enemies"
-                    className={"h-8 gap-1.5 border-border bg-muted/40 px-3 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer"}
+                    className={cn(ENTITY_TAB_TRIGGER, isMobile ? MOBILE_SELECTOR_BUTTON : "h-8 gap-1.5 px-3")}
                     data-picker-open={isEntityPanelOpen && activeTab === "enemies" ? "" : undefined}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleEntityTabClick("enemies")}
                   >
+                    {isMobile ? (<>
+                      <span className={MOBILE_SELECTOR_LABEL}><Skull className="h-4 w-4" />Enemies</span>
+                      <span className={cn(MOBILE_SELECTOR_VALUE, selectedEnemyCount > 0 && "text-primary")}>{selectionSummary(selectedEnemyCount, mergedEnemies.length)}</span>
+                    </>) : (<>
                     <Skull className="h-4 w-4" />
                     Enemies ({mergedEnemies.length})
                     {selectedEnemyCount > 0 && (
@@ -1958,14 +1967,19 @@ function EncounterDetail({
                       </span>
                     )}
                   <ChevronDown className={cn("ml-0.5 h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", isEntityPanelOpen && activeTab === "enemies" && "rotate-180 text-primary")} />
+                    </>)}
                   </TabsTrigger>
                   <TabsTrigger
                     value="players"
-                    className={"h-8 gap-1.5 border-border bg-muted/40 px-3 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer"}
+                    className={cn(ENTITY_TAB_TRIGGER, isMobile ? MOBILE_SELECTOR_BUTTON : "h-8 gap-1.5 px-3")}
                     data-picker-open={isEntityPanelOpen && activeTab === "players" ? "" : undefined}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleEntityTabClick("players")}
                   >
+                    {isMobile ? (<>
+                      <span className={MOBILE_SELECTOR_LABEL}><Users className="h-4 w-4" />Players</span>
+                      <span className={cn(MOBILE_SELECTOR_VALUE, selectedPlayerCount > 0 && "text-primary")}>{selectionSummary(selectedPlayerCount, playerList.length)}</span>
+                    </>) : (<>
                     <Users className="h-4 w-4" />
                     Players ({playerList.length})
                     {selectedPlayerCount > 0 && (
@@ -1974,6 +1988,7 @@ function EncounterDetail({
                       </span>
                     )}
                   <ChevronDown className={cn("ml-0.5 h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", isEntityPanelOpen && activeTab === "players" && "rotate-180 text-primary")} />
+                    </>)}
                   </TabsTrigger>
                 </TabsList>
                 {showHints && !isMobile && (
@@ -1989,7 +2004,7 @@ function EncounterDetail({
                     </TooltipContent>
                   </HintTooltip>
                 )}
-                {hasSelection && (
+                {hasSelection && !isMobile && (
                   <button
                     onClick={onClearSelection}
                     className="flex items-center gap-1 px-2 py-1 rounded text-xs font-medium text-destructive border border-destructive/40 bg-destructive/10 hover:text-destructive-foreground hover:bg-destructive/90 transition-colors"
@@ -2002,7 +2017,20 @@ function EncounterDetail({
                 {!isMobile && durations}
               </div>
             </div>
-            {isMobile && durations}
+            {/* Mobile: the header already shows the whole raid's durations, so only repeat them for a narrower selection. */}
+            {isMobile && (encounters.length < instance.encounters.length || hasSelection) && (
+              <div className="flex items-center justify-between gap-2">
+                {encounters.length < instance.encounters.length ? durations : <span />}
+                {hasSelection && (
+                  <button
+                    onClick={onClearSelection}
+                    className="rounded border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
+                  >
+                    Clear ({totalSelectionCount})
+                  </button>
+                )}
+              </div>
+            )}
           </Card>
           </PopoverPrimitive.Anchor>
 
