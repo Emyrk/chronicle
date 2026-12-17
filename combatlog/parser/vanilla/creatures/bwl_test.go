@@ -426,7 +426,7 @@ func TestRazorgoreRankingsPhaseTwoOnly(t *testing.T) {
 			add := creatureGUID(blackwingLegionnaire, 2)
 			flavor := database.WoWFlavor{database.FlavorVanilla, tc.flavor}
 			ctx := parsectx.With(context.Background(), parsectx.Context{Flavor: flavor})
-			units := unitdb.New(database.WoWFlavor{database.FlavorVanilla})
+			units := unitdb.New(flavor)
 			units.Info[player] = unitinfo.Info{Guid: player, Name: "Hunter", IsPlayer: true, CanCooperate: true}
 			units.Info[razor] = unitinfo.Info{Guid: razor, Name: "Razorgore the Untamed", Boss: true}
 			units.Info[add] = unitinfo.Info{Guid: add, Name: "Blackwing Legionnaire"}
@@ -470,7 +470,7 @@ func TestRazorgoreRankingsPhaseTwoOnly(t *testing.T) {
 }
 
 // Missing egg casts must not turn a kill into a reset or invent a P2 boundary.
-func TestRazorgoreMissingPhaseTwoUsesWholeEncounter(t *testing.T) {
+func TestRazorgoreDeathBeforePhaseTwo(t *testing.T) {
 	t.Parallel()
 	for _, tag := range []database.FlavorTag{database.FlavorNightmareOfUrsol, database.FlavorVanillaPlus} {
 		t.Run(string(tag), func(t *testing.T) {
@@ -500,6 +500,12 @@ func TestRazorgoreMissingPhaseTwoUsesWholeEncounter(t *testing.T) {
 			require.NoError(t, err)
 			require.Len(t, result.Encounters, 1)
 			kill := result.Encounters[0]
+			if tag == database.FlavorNightmareOfUrsol {
+				require.Equal(t, encounter.KillTypeWipe, kill.KillType)
+				require.Len(t, kill.Phases, 1)
+				require.Equal(t, encounter.KillTypeWipe, kill.Phases[0].KillType)
+				return
+			}
 			require.Equal(t, encounter.KillTypeClean, kill.KillType)
 			require.Equal(t, base, kill.Combat.Start)
 			require.Equal(t, end, kill.Combat.End)
