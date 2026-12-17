@@ -91,9 +91,15 @@ const meta: Meta<typeof TopRaids> = {
           const instances = topRaids(count, url.searchParams.getAll("instance_name")).filter(
             (raid) => !guild || raid.guild_name?.toLowerCase().includes(guild),
           );
-          if (url.searchParams.get("sort") === "date") {
-            instances.sort((a, b) => b.first_encounter_time.localeCompare(a.first_encounter_time));
-          }
+          const sign = url.searchParams.get("dir") === "asc" ? 1 : -1;
+          const sort = url.searchParams.get("sort");
+          instances.sort((a, b) =>
+            sort === "date"
+              ? sign * a.first_encounter_time.localeCompare(b.first_encounter_time)
+              : sort === "duration"
+                ? sign * ((a.duration_ms ?? 0) - (b.duration_ms ?? 0))
+                : sign * ((a.kill_time_parse ?? 0) - (b.kill_time_parse ?? 0)),
+          );
           return HttpResponse.json({ instances, has_more: false });
         }),
       ],
@@ -112,9 +118,9 @@ export const OneRaid: Story = {
   parameters: { initialEntries: ["/top?inst=Molten%20Core"] },
 };
 
-/** The quick filters: one guild's clears, newest first. */
-export const GuildNewestFirst: Story = {
-  parameters: { initialEntries: ["/top?days=30&sort=date&guild=salty"] },
+/** The quick filters: one guild's clears, oldest first. */
+export const GuildOldestFirst: Story = {
+  parameters: { initialEntries: ["/top?days=30&sort=date-asc&guild=salty"] },
 };
 
 /** A quiet week: nothing has a kill-time parse yet. */

@@ -1162,6 +1162,8 @@ type sqlcQuerier interface {
 	// One row per logical run: its best-scoring upload. Starts from
 	// idx_log_instances_start_time, then reads the stored time-parse rows.
 	// An optional guild filter: a case-insensitive match anywhere in the run's guild name.
+	// @sort_by is 'date', 'duration' or anything else for the parse; exactly one
+	// of the CASE keys below is non-null, and the parse breaks ties.
 	ListTopRaidRuns(ctx context.Context, arg ListTopRaidRunsParams) ([]ListTopRaidRunsRow, error)
 	ListUnmaterializedLeaderboardPlayerCareers(ctx context.Context, arg ListUnmaterializedLeaderboardPlayerCareersParams) ([]ListUnmaterializedLeaderboardPlayerCareersRow, error)
 	ListUploadKeysByRealm(ctx context.Context, realmID uuid.UUID) ([]ListUploadKeysByRealmRow, error)

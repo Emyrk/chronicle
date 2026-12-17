@@ -428,14 +428,23 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 	require.Equal(t, goodID, rows[0].ID)
 	params.InstanceNames = nil
 
-	// Newest first puts the later, lower-scoring run on top.
-	params.NewestFirst = true
-	rows, err = store.ListTopRaidRuns(ctx, params)
-	require.NoError(t, err)
-	require.Len(t, rows, 2)
-	require.Equal(t, goodID, rows[0].ID)
-	require.Equal(t, bestID, rows[1].ID)
-	params.NewestFirst = false
+	// Each sort column, in both directions. The good run is the later, lower-scoring one.
+	for _, order := range []struct {
+		sortBy    string
+		ascending bool
+		first     uuid.UUID
+	}{
+		{sortBy: "parse", ascending: true, first: goodID},
+		{sortBy: "date", ascending: false, first: goodID},
+		{sortBy: "date", ascending: true, first: bestID},
+	} {
+		params.SortBy, params.Ascending = order.sortBy, order.ascending
+		rows, err = store.ListTopRaidRuns(ctx, params)
+		require.NoError(t, err)
+		require.Len(t, rows, 2)
+		require.Equal(t, order.first, rows[0].ID, "sort %s ascending=%v", order.sortBy, order.ascending)
+	}
+	params.SortBy, params.Ascending = "", false
 
 	// The guild filter matches any part of the name, ignoring case.
 	params.GuildName = "salty"

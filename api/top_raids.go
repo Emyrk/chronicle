@@ -36,7 +36,8 @@ const (
 // @Param days query int false "Number of days to look back (default 7, max 30)"
 // @Param instance_name query []string false "Filter by instance names"
 // @Param limit query int false "Max runs (default 24, max 100)"
-// @Param sort query string false "Order: parse (default, best first) or date (newest first)"
+// @Param sort query string false "Sort column: parse (default), date or duration"
+// @Param dir query string false "Sort direction: desc (default) or asc"
 // @Param guild query string false "Only runs whose guild name contains this text"
 // @Success 200 {object} chroniclesdk.RecentInstancesResponse
 // @Router /api/v1/raidlogs/top [get]
@@ -76,7 +77,8 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 		QueryVersion:  timeparsepolicy.QueryVersion,
 		StartTime:     pgtype.Timestamptz{Time: time.Now().AddDate(0, 0, -days), Valid: true},
 		InstanceNames: q["instance_name"],
-		NewestFirst:   q.Get("sort") == "date",
+		SortBy:        q.Get("sort"),
+		Ascending:     q.Get("dir") == "asc",
 		GuildName:     guildName,
 		LimitCount:    int32(limit),
 	})

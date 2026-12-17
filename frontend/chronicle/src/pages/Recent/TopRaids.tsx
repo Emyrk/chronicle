@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Box, Castle, Loader2, Search, Medal, Users, Youtube } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, Box, Castle, Loader2, Search, Medal, Users, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/Card/Card";
 import { Button } from "@/components/ui/button";
@@ -26,10 +26,53 @@ const WINDOWS = [
   { days: "30", label: "This month" },
 ] as const;
 
-const SORTS = [
-  { key: "parse", label: "Parse", title: "Best average boss kill-time parse first" },
-  { key: "date", label: "Date", title: "Newest first" },
-] as const;
+type SortKey = "parse" | "date" | "duration";
+type SortDir = "asc" | "desc";
+
+/** Each sortable column and the direction a first click gives it. */
+const SORT_DEFAULT_DIR: Record<SortKey, SortDir> = { parse: "desc", date: "desc", duration: "asc" };
+
+const SORT_SUMMARY: Record<SortKey, Record<SortDir, string>> = {
+  parse: { desc: "best average boss kill-time parse first", asc: "lowest average boss kill-time parse first" },
+  date: { desc: "newest first", asc: "oldest first" },
+  duration: { asc: "shortest first", desc: "longest first" },
+};
+
+/** A column heading that sorts by its column; a second click flips the direction. */
+function SortHeader({
+  column,
+  label,
+  align,
+  className,
+  sort,
+  dir,
+  onSort,
+}: {
+  column: SortKey;
+  label: string;
+  align: "left" | "center" | "right";
+  className: string;
+  sort: SortKey;
+  dir: SortDir;
+  onSort: (column: SortKey) => void;
+}) {
+  const active = sort === column;
+  const Arrow = !active ? ArrowUpDown : dir === "asc" ? ArrowUp : ArrowDown;
+  const justify = align === "right" ? "justify-end" : align === "center" ? "justify-center" : "justify-start";
+  return (
+    <th className={className} aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"}>
+      <button
+        type="button"
+        onClick={() => onSort(column)}
+        title={`Sort by ${label.toLowerCase()}`}
+        className={`group/sort inline-flex w-full items-center gap-1 font-medium tracking-wider uppercase hover:text-foreground ${justify} ${active ? "text-foreground" : ""}`}
+      >
+        {label}
+        <Arrow className={`size-3 ${active ? "" : "opacity-40 group-hover/sort:opacity-100"}`} aria-hidden />
+      </button>
+    </th>
+  );
+}
 
 const HEADER_LINK =
   "inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors";
@@ -173,13 +216,15 @@ function TopRaidRow({ raid }: { raid: RecentInstance }) {
 
 async function fetchTopRaids(
   days: string,
-  sort: string,
+  sort: SortKey,
+  dir: SortDir,
   guild: string,
   instanceNames: string[],
 ): Promise<RecentInstancesResponse> {
   // Defaults stay off the URL so the common request shares one cached response.
   const params = new URLSearchParams({ days });
   if (sort !== "parse") params.set("sort", sort);
+  if (dir !== "desc") params.set("dir", dir);
   if (guild) params.set("guild", guild);
   for (const name of instanceNames) params.append("instance_name", name);
   const response = await fetch(`/api/v1/raidlogs/top?${params}`);
@@ -196,7 +241,16 @@ export function TopRaids() {
   const [rawSort, setRawSort] = useUrlState("sort", "parse", serializers.string);
   const [guild, setGuild] = useUrlState("guild", "", serializers.string);
   const range = WINDOWS.find((option) => option.days === rawDays) ?? WINDOWS[0];
-  const sort = SORTS.find((option) => option.key === rawSort) ?? SORTS[0];
+  // One URL value carries column and direction ("date", "date-asc"): two
+  // separate URL writes in one click would overwrite each other.
+  const [sortColumn, sortDir] = rawSort.split("-");
+  const sort: SortKey = sortColumn === "date" || sortColumn === "duration" ? sortColumn : "parse";
+  const dir: SortDir = sortDir === "asc" || sortDir === "desc" ? sortDir : SORT_DEFAULT_DIR[sort];
+  const sortBy = (column: SortKey) => {
+    const next = column === sort ? (dir === "asc" ? "desc" : "asc") : SORT_DEFAULT_DIR[column];
+    // A column's own default direction stays off the URL.
+    setRawSort(next === SORT_DEFAULT_DIR[column] ? column : `${column}-${next}`);
+  };
 
   // The box is typed into freely; the URL (and so the request) follows once typing pauses.
   const [guildInput, setGuildInput] = useState(guild);
@@ -215,8 +269,8 @@ export function TopRaids() {
   // useUrlState(stringArray) deserializes to a new array each render; key the query on a stable string.
   const selectedKey = [...selectedInstances].sort((a, b) => a.localeCompare(b)).join("\u0000");
   const { data, isPending, isFetching, error, refetch } = useQuery({
-    queryKey: ["raidlogs", "top", range.days, sort.key, guild, selectedKey],
-    queryFn: () => fetchTopRaids(range.days, sort.key, guild, expandInstanceQuery(selectedKey ? selectedKey.split("\u0000") : [])),
+    queryKey: ["raidlogs", "top", range.days, sort, dir, guild, selectedKey],
+    queryFn: () => fetchTopRaids(range.days, sort, dir, guild, expandInstanceQuery(selectedKey ? selectedKey.split("\u0000") : [])),
     placeholderData: (previous) => previous,
     staleTime: 60_000,
   });
@@ -235,7 +289,7 @@ export function TopRaids() {
               Top raids
             </h1>
             <p className="text-muted-foreground mt-1">
-              Full raid clears from the last {range.days} days, {sort.key === "date" ? "newest first" : "best average boss kill-time parse first"}.
+              Full raid clears from the last {range.days} days, {SORT_SUMMARY[sort][dir]}.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -262,19 +316,6 @@ export function TopRaids() {
               size="sm"
               variant={range.days === option.days ? "default" : "outline"}
               onClick={() => setRawDays(option.days)}
-            >
-              {option.label}
-            </Button>
-          ))}
-          <span className="ml-3 text-xs tracking-wider text-muted-foreground uppercase">Sort</span>
-          {SORTS.map((option) => (
-            <Button
-              key={option.key}
-              size="sm"
-              variant={sort.key === option.key ? "default" : "outline"}
-              title={option.title}
-              aria-pressed={sort.key === option.key}
-              onClick={() => setRawSort(option.key)}
             >
               {option.label}
             </Button>
@@ -340,11 +381,11 @@ export function TopRaids() {
           <table aria-label="Top raids" className="w-full border-separate border-spacing-x-0 border-spacing-y-1.5 text-sm">
             <thead className="text-[11px] tracking-wider text-muted-foreground uppercase">
               <tr>
-                <th className="px-2 pb-1 text-center font-medium">Parse</th>
+                <SortHeader column="parse" label="Parse" align="center" className="px-2 pb-1" sort={sort} dir={dir} onSort={sortBy} />
                 <th className="px-4 pb-1 text-left font-medium">Raid</th>
-                <th className="px-3 pb-1 text-right font-medium">Duration</th>
+                <SortHeader column="duration" label="Duration" align="right" className="px-3 pb-1" sort={sort} dir={dir} onSort={sortBy} />
                 <th className="hidden px-3 pb-1 text-left font-medium md:table-cell">Raid composition</th>
-                <th className="hidden px-4 pb-1 text-right font-medium sm:table-cell">Date</th>
+                <SortHeader column="date" label="Date" align="right" className="hidden px-4 pb-1 sm:table-cell" sort={sort} dir={dir} onSort={sortBy} />
               </tr>
             </thead>
             <tbody>

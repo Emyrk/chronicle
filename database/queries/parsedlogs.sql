@@ -974,8 +974,14 @@ WHERE (
     @guild_name::text = ''
     OR strpos(lower(g.name), lower(@guild_name::text)) > 0
 )
+-- @sort_by is 'date', 'duration' or anything else for the parse; exactly one
+-- of the CASE keys below is non-null, and the parse breaks ties.
 ORDER BY
-    CASE WHEN @newest_first::boolean THEN li.start_time END DESC NULLS LAST,
+    CASE WHEN @sort_by::text = 'date' AND @ascending::boolean THEN li.start_time END ASC,
+    CASE WHEN @sort_by::text = 'date' AND NOT @ascending::boolean THEN li.start_time END DESC,
+    CASE WHEN @sort_by::text = 'duration' AND @ascending::boolean THEN encounters.duration_ms END ASC,
+    CASE WHEN @sort_by::text = 'duration' AND NOT @ascending::boolean THEN encounters.duration_ms END DESC,
+    CASE WHEN @sort_by::text NOT IN ('date', 'duration') AND @ascending::boolean THEN best.kill_time_parse END ASC,
     best.kill_time_parse DESC,
     li.id
 LIMIT @limit_count;
