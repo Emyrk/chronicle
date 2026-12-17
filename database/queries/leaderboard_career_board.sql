@@ -1,10 +1,14 @@
 -- name: ListLeaderboardCareerSubjects :many
 -- Every published career row of one subject kind for the tenant. Mastery and
 -- Peak are reduced in Go with the current weights, so rows carry inputs.
-SELECT * FROM leaderboard_career_subjects
+SELECT * FROM leaderboard_career_subjects s
 WHERE tenant_id = @tenant_id::uuid AND subject_kind = @subject_kind::text
  AND (@realm_filter::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR realm_id = @realm_filter::uuid)
  AND (@player_class::text = '' OR player_class = @player_class::text)
+ AND (@race::text = '' OR EXISTS (
+  SELECT 1 FROM game_players p WHERE p.realm_id = s.realm_id AND p.id = s.subject_id
+   AND p.race = NULLIF(@race::text, '')::wow_playable_race
+ ))
 ORDER BY realm_id, subject_id, player_class, player_spec, player_sub_spec;
 
 -- name: ListLeaderboardCareerPlayerNames :many

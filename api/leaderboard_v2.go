@@ -38,7 +38,11 @@ func (api *API) LeaderboardV2(w http.ResponseWriter, r *http.Request) {
 		bad("max_players must be a nonnegative integer")
 		return
 	}
-	req := leaderboardread.Request{Instance: q.Get("instance"), Difficulty: q.Get("difficulty"), MaxPlayers: int16(size), Subject: q.Get("subject"), Kind: q.Get("kind"), Score: q.Get("score"), Boss: q.Get("boss"), Bosses: q["bosses"], Set: q.Get("set"), Class: q.Get("class"), Spec: q.Get("spec"), SubSpec: q.Get("sub_spec"), FilterSubSpec: q.Has("sub_spec"), ShowUnknowns: q.Get("show_unknown") == "true", Metric: q.Get("metric"), Search: strings.TrimSpace(q.Get("search"))}
+	req := leaderboardread.Request{Instance: q.Get("instance"), Difficulty: q.Get("difficulty"), MaxPlayers: int16(size), Subject: q.Get("subject"), Kind: q.Get("kind"), Score: q.Get("score"), Boss: q.Get("boss"), Bosses: q["bosses"], Set: q.Get("set"), Race: q.Get("race"), Class: q.Get("class"), Spec: q.Get("spec"), SubSpec: q.Get("sub_spec"), FilterSubSpec: q.Has("sub_spec"), ShowUnknowns: q.Get("show_unknown") == "true", Metric: q.Get("metric"), Search: strings.TrimSpace(q.Get("search"))}
+	if req.Race != "" && (req.Subject == "guild" || !database.WowPlayableRace(req.Race).Valid()) {
+		bad("race must be a valid player race on a character board")
+		return
+	}
 	req.EncounterVariant = q.Get("encounter_variant")
 	if raw := q.Get("encounter_variants"); raw != "" {
 		if len(raw) > 16384 || json.Unmarshal([]byte(raw), &req.EncounterVariants) != nil || req.EncounterVariants == nil {
@@ -131,7 +135,7 @@ func (api *API) LeaderboardV2(w http.ResponseWriter, r *http.Request) {
 		leaders, err := db.ListLeaderboardV2BossLeaders(ctx, database.ListLeaderboardV2BossLeadersParams{
 			TenantID: tenant.ID, InstanceName: req.Instance, DifficultyName: req.Difficulty, MaxPlayers: req.MaxPlayers,
 			Bosses: selection.Bosses, Awards: selection.Awards, Metric: req.Metric, RealmFilter: req.Realm,
-			PlayerClass: req.Class, PlayerSpec: req.Spec, FilterSubSpec: req.FilterSubSpec, PlayerSubSpec: req.SubSpec, ShowUnknowns: req.ShowUnknowns,
+			Race: req.Race, PlayerClass: req.Class, PlayerSpec: req.Spec, FilterSubSpec: req.FilterSubSpec, PlayerSubSpec: req.SubSpec, ShowUnknowns: req.ShowUnknowns,
 		})
 		if err != nil {
 			httpapi.InternalServerError(w, err)
@@ -198,7 +202,7 @@ func (api *API) LeaderboardV2(w http.ResponseWriter, r *http.Request) {
 	result, err := db.ListLeaderboardV2(ctx, database.ListLeaderboardV2Params{
 		EncounterVariant: req.EncounterVariant, EncounterVariants: variantJSON,
 		TenantID: tenant.ID, InstanceName: req.Instance, DifficultyName: req.Difficulty, MaxPlayers: req.MaxPlayers,
-		SubjectKind: req.Subject, BoardKind: req.Kind, ScoreMetric: req.Score, PlayerClass: req.Class, PlayerSpec: req.Spec, PlayerSubSpec: req.SubSpec, FilterSubSpec: req.FilterSubSpec, ShowUnknowns: req.ShowUnknowns, Metric: req.Metric,
+		SubjectKind: req.Subject, BoardKind: req.Kind, ScoreMetric: req.Score, Race: req.Race, PlayerClass: req.Class, PlayerSpec: req.Spec, PlayerSubSpec: req.SubSpec, FilterSubSpec: req.FilterSubSpec, ShowUnknowns: req.ShowUnknowns, Metric: req.Metric,
 		Bosses: selection.Bosses, Awards: selection.Awards, Denominator: selection.Denominator, RealmFilter: req.Realm, Search: req.Search,
 		PageSize: limit + 1, HasCursor: q.Get("cursor") != "", AfterScore: cursor.Score, AfterRealm: cursor.Realm, AfterSubject: cursor.Subject, AfterClass: cursor.Class, AfterSpec: cursor.Spec, AfterSubSpec: cursor.SubSpec,
 	})

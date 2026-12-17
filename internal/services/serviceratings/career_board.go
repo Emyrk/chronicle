@@ -22,6 +22,8 @@ type CareerBoardFilter struct {
 	// Metric is "" for each spec's chosen metric, or "dps"/"hps" to score every
 	// spec with that metric. Characters only.
 	Metric string
+	// Race filters current characters without changing their scores.
+	Race string
 	// Class, Spec, and SubSpec narrow characters. A spec filter takes Mastery and
 	// Peak from that spec; Renown still adds up every spec.
 	Class, Spec, SubSpec string
@@ -145,7 +147,7 @@ func ReadCareerBoard(ctx context.Context, store database.Store, tenant uuid.UUID
 			kind, class = "guild", ""
 		}
 		rows, err := tx.ListLeaderboardCareerSubjects(ctx, database.ListLeaderboardCareerSubjectsParams{
-			TenantID: tenant, SubjectKind: kind, RealmFilter: filter.Realm, PlayerClass: class,
+			TenantID: tenant, SubjectKind: kind, RealmFilter: filter.Realm, PlayerClass: class, Race: filter.Race,
 		})
 		if err != nil {
 			return err

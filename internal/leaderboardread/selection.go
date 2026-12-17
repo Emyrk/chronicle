@@ -31,6 +31,7 @@ type Request struct {
 	Bosses                                                           []string
 	Class, Spec, SubSpec, Metric                                     string
 	Realm                                                            uuid.UUID
+	Race                                                             string `json:",omitempty"`
 	Search                                                           string
 	FilterSubSpec, ShowUnknowns                                      bool
 	CompanionMetric, CompanionClass, CompanionSpec, CompanionSubSpec string

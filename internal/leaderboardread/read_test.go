@@ -442,10 +442,11 @@ INSERT INTO leaderboard_player_renown_counts (tenant_id,instance_name,difficulty
 VALUES ('00000000-0000-4000-8000-000000000001','Class raid','',0,'Ragnaros','00000000-0000-4000-8000-0000000000a2','0x00000000000000A3',2,1,1),
        ('00000000-0000-4000-8000-000000000001','Class raid','',0,'Ragnaros','00000000-0000-4000-8000-0000000000a2','0x00000000000000A4',1,1,1);`)
 	require.NoError(t, err)
-	rows, err := database.NewQueries(conn).ListLeaderboardV2(ctx, database.ListLeaderboardV2Params{
+	params := database.ListLeaderboardV2Params{
 		TenantID: uuid.MustParse("00000000-0000-4000-8000-000000000001"), InstanceName: "Class raid", SubjectKind: "player", BoardKind: "renown", ScoreMetric: "renown",
 		Bosses: []string{"Ragnaros"}, Awards: []float64{5}, Denominator: 1, PageSize: 50,
-	})
+	}
+	rows, err := database.NewQueries(conn).ListLeaderboardV2(ctx, params)
 	require.NoError(t, err)
 	require.Len(t, rows, 2)
 	require.Equal(t, "Warlocky", rows[0].SubjectName)
@@ -457,6 +458,15 @@ VALUES ('00000000-0000-4000-8000-000000000001','Class raid','',0,'Ragnaros','000
 	require.Empty(t, rows[1].SubjectClass, "an unknown character has no class")
 	require.Empty(t, rows[1].GuildName, "an unknown character has no guild")
 	require.Empty(t, rows[1].GuildID)
+
+	params.Race = "Human"
+	filtered, err := database.NewQueries(conn).ListLeaderboardV2(ctx, params)
+	require.NoError(t, err)
+	require.Equal(t, rows[:1], filtered, "filtering preserves scores and drops missing player records")
+	params.Race = "Troll"
+	filtered, err = database.NewQueries(conn).ListLeaderboardV2(ctx, params)
+	require.NoError(t, err)
+	require.Empty(t, filtered)
 
 	// Guild boards return the guild page's logo; a guild without a page has none.
 	_, err = conn.Exec(ctx, `
