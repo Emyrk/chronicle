@@ -1,0 +1,406 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Baron Geddon,2026-11-14 15:28:53.99+00,Holy,hps,39,536,874,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Basalthar & Smoldaris,2026-11-14 16:03:31.541+00,Holy,hps,37,550,874,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Garr,2026-11-14 15:21:32.385+00,Holy,hps,70,266,878,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Golemagg the Incinerator,2026-11-14 15:47:21.577+00,Holy,hps,61,344,881,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Incindis,2026-11-14 15:10:02.455+00,Holy,hps,70,258,844,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Lucifron,2026-11-14 15:53:03.559+00,Holy,hps,18,702,860,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Magmadar,2026-11-14 15:58:37.133+00,Holy,hps,44,492,875,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Majordomo Executus,2026-11-14 16:25:53.784+00,Holy,hps,58,374,881,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Ragnaros,2026-11-14 16:37:33.784+00,Holy,hps,85,133,892,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Shazzrah,2026-11-14 15:32:56.379+00,Holy,hps,8,810,876,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Sorcerer-Thane Thaurissan,2026-11-14 16:13:32.81+00,Holy,hps,67,290,869,ok
+Brighteous,yXqe4CvNf8eCb7qp,Molten Core,Sulfuron Harbinger,2026-11-14 15:41:59.253+00,Holy,hps,51,436,887,ok
+Brighteous,KR4sKqWkVmYOpz7F,Onyxia's Lair,Broodcommander Axelus,2026-11-14 17:19:46.592+00,Holy,hps,33,606,904,ok
+Brighteous,KR4sKqWkVmYOpz7F,Onyxia's Lair,Onyxia,2026-11-14 17:11:25.966+00,Holy,hps,62,344,891,ok
+Brighteous,VhCnCJcn0ZEuLDxS,Onyxia's Lair,Broodcommander Axelus,2026-08-14 16:12:54.429+00,Holy,hps,23,189,243,ok
+Brighteous,VhCnCJcn0ZEuLDxS,Onyxia's Lair,Onyxia,2026-08-14 17:10:53.371+00,Holy,hps,13,207,237,ok
+Brighteous,8hsnBX3GHwn9eDUK,Onyxia's Lair,Broodcommander Axelus,2026-08-16 17:05:03.801+00,Holy,dps,93,21,295,ok
+Brighteous,8hsnBX3GHwn9eDUK,Onyxia's Lair,Onyxia,2026-08-16 17:38:07.881+00,Holy,dps,12,263,297,ok
+Brighteous,8hsnBX3GHwn9eDUK,Onyxia's Lair,Broodcommander Axelus,2026-08-16 17:05:03.801+00,Holy,dps,94,26,423,ok
+Brighteous,8hsnBX3GHwn9eDUK,Onyxia's Lair,Onyxia,2026-08-16 17:38:07.881+00,Holy,dps,15,388,455,ok
+Brighteous,WHr--vdTODmv1SjF,Lower Tower of Karazhan,Brood Queen Araxxna,2026-08-18 19:47:09.743+00,Protection,dps,19,86,105,ok
+Brighteous,WHr--vdTODmv1SjF,Lower Tower of Karazhan,Clawlord Howlfang,2026-08-18 19:36:25.39+00,Protection,dps,20,90,111,ok
+Brighteous,WHr--vdTODmv1SjF,Lower Tower of Karazhan,Grizikil,2026-08-18 19:58:24.197+00,Protection,dps,3,102,104,ok
+Brighteous,WHr--vdTODmv1SjF,Lower Tower of Karazhan,Lord Blackwald II,2026-08-18 19:27:28.512+00,Protection,dps,14,89,103,ok
+Brighteous,WHr--vdTODmv1SjF,Lower Tower of Karazhan,Moroes,2026-08-18 20:13:08.522+00,Protection,dps,29,79,110,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Baron Geddon,2026-08-23 14:40:11.699+00,Holy,hps,62,123,318,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Basalthar & Smoldaris,2026-08-23 15:14:14.652+00,Holy,hps,24,243,321,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Garr,2026-08-23 14:23:58.396+00,Holy,hps,7,295,316,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Golemagg the Incinerator,2026-08-23 15:00:35.593+00,Holy,hps,48,168,322,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Incindis,2026-08-23 14:04:37.929+00,Holy,hps,22,236,302,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Lucifron,2026-08-23 15:06:37.892+00,Holy,hps,22,242,309,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Magmadar,2026-08-23 15:10:36.177+00,Holy,hps,10,285,315,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Majordomo Executus,2026-08-23 15:33:02.32+00,Holy,dps,83,49,281,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Ragnaros,2026-08-23 15:44:38.85+00,Holy,hps,15,264,310,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Shazzrah,2026-08-23 14:44:41.501+00,Holy,hps,42,187,321,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Sorcerer-Thane Thaurissan,2026-08-23 15:23:48.863+00,Holy,hps,18,263,320,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Sulfuron Harbinger,2026-08-23 14:53:43.122+00,Holy,hps,23,247,319,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Baron Geddon,2026-08-23 14:40:11.699+00,Holy,hps,63,190,506,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Basalthar & Smoldaris,2026-08-23 15:14:14.652+00,Holy,hps,31,354,509,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Garr,2026-08-23 14:23:58.396+00,Holy,hps,10,454,502,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Golemagg the Incinerator,2026-08-23 15:00:35.593+00,Holy,hps,57,220,510,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Incindis,2026-08-23 14:04:37.929+00,Holy,hps,18,400,485,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Lucifron,2026-08-23 15:06:37.892+00,Holy,hps,23,382,495,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Magmadar,2026-08-23 15:10:36.177+00,Holy,hps,13,436,501,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Majordomo Executus,2026-08-23 15:33:02.32+00,Holy,dps,85,64,408,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Ragnaros,2026-08-23 15:44:38.85+00,Holy,hps,16,425,506,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Shazzrah,2026-08-23 14:44:41.501+00,Holy,hps,48,266,508,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Sorcerer-Thane Thaurissan,2026-08-23 15:23:48.863+00,Holy,hps,19,417,512,ok
+Brighteous,TjpjXBEXVTafswYX,Molten Core,Sulfuron Harbinger,2026-08-23 14:53:43.122+00,Holy,hps,25,378,506,ok
+Brighteous,fRO9zYWC9N0qNLK5,Blackwing Lair,Ezzel Darkbrewer,2026-11-15 16:04:08.438+00,Holy,hps,14,226,261,ok
+Brighteous,fRO9zYWC9N0qNLK5,Blackwing Lair,Firemaw,2026-11-15 15:44:33.722+00,Holy,hps,27,194,265,ok
+Brighteous,fRO9zYWC9N0qNLK5,Blackwing Lair,Nefarian,2026-11-15 16:47:21.674+00,Holy,hps,80,50,251,ok
+Brighteous,fRO9zYWC9N0qNLK5,Blackwing Lair,Razorgore the Untamed,2026-11-15 15:05:27.537+00,Holy,hps,44,154,273,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Baron Geddon,2026-09-06 15:03:30.626+00,Holy,hps,46,240,439,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Basalthar & Smoldaris,2026-09-06 14:27:12.994+00,Holy,hps,27,323,441,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Garr,2026-09-06 15:25:51.699+00,Holy,hps,54,205,443,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Golemagg the Incinerator,2026-09-06 14:47:39.934+00,Holy,hps,48,233,448,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Incindis,2026-09-06 14:07:06.891+00,Holy,hps,67,144,430,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Lucifron,2026-09-06 14:18:39.044+00,Holy,hps,71,128,434,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Magmadar,2026-09-06 14:22:03.027+00,Holy,hps,25,334,441,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Majordomo Executus,2026-09-06 15:35:31.204+00,Holy,hps,9,405,442,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Ragnaros,2026-09-06 15:48:09.29+00,Holy,hps,19,362,443,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Shazzrah,2026-09-06 15:10:39.889+00,Holy,hps,46,241,444,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Sorcerer-Thane Thaurissan,2026-09-06 14:36:04.451+00,Holy,hps,38,275,442,ok
+Brighteous,7mIqGJl32C-t5KIJ,Molten Core,Sulfuron Harbinger,2026-09-06 14:56:05.254+00,Holy,hps,41,262,443,ok
+Brighteous,1Cd483G7-wFt2_57,Onyxia's Lair,Broodcommander Axelus,2026-09-01 21:06:58.587+00,Holy,hps,40,247,409,ok
+Brighteous,1Cd483G7-wFt2_57,Onyxia's Lair,Onyxia,2026-09-01 20:55:48.676+00,Holy,hps,34,264,396,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Baron Geddon,2026-09-13 15:50:17.05+00,Holy,hps,71,142,492,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Garr,2026-09-13 16:07:41.4+00,Holy,hps,7,463,495,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Golemagg the Incinerator,2026-09-13 15:18:40.092+00,Protection,dps,16,371,439,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Incindis,2026-09-13 14:39:11.051+00,Holy,dps,99,6,452,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Lucifron,2026-09-13 14:48:52.174+00,Protection,dps,22,337,431,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Magmadar,2026-09-13 14:53:15.575+00,Protection,dps,26,317,428,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Majordomo Executus,2026-09-13 16:45:00.044+00,Protection,dps,38,274,442,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Ragnaros,2026-09-13 17:25:58.391+00,Holy,hps,75,126,495,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Shazzrah,2026-09-13 15:57:25.464+00,Holy,hps,55,221,495,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 15:07:27.658+00,Protection,dps,11,384,429,ok
+Brighteous,h_wjUzNz1xjfsH3n,Molten Core,Sulfuron Harbinger,2026-09-13 15:26:32.287+00,Protection,dps,46,238,437,ok
+Brighteous,N28vV8cmcsmQeGpV,Onyxia's Lair,Broodcommander Axelus,2026-09-07 17:13:23.928+00,Holy,hps,25,353,471,ok
+Brighteous,N28vV8cmcsmQeGpV,Onyxia's Lair,Onyxia,2026-09-07 17:04:12.261+00,Holy,hps,52,220,458,ok
+Brighteous,Yj75YIgBfpoJ_c8V,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-11 09:40:03.928+00,Protection,dps,39,113,184,ok
+Brighteous,Yj75YIgBfpoJ_c8V,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-11 09:14:47.876+00,Protection,dps,48,99,191,ok
+Brighteous,Yj75YIgBfpoJ_c8V,Lower Tower of Karazhan,Grizikil,2026-09-11 09:26:08.807+00,Protection,dps,19,151,186,ok
+Brighteous,Yj75YIgBfpoJ_c8V,Lower Tower of Karazhan,Lord Blackwald II,2026-09-11 08:55:19.985+00,Protection,dps,46,101,185,ok
+Brighteous,Yj75YIgBfpoJ_c8V,Lower Tower of Karazhan,Moroes,2026-09-11 09:53:09.702+00,Protection,dps,28,140,193,ok
+Brighteous,U-GEIht8bdxHD35-,Onyxia's Lair,Broodcommander Axelus,2026-11-28 21:32:27.943+00,Holy,hps,43,548,958,ok
+Brighteous,U-GEIht8bdxHD35-,Onyxia's Lair,Onyxia,2026-11-28 21:24:32.479+00,Holy,hps,28,679,945,ok
+Brighteous,B-D5jEla97VhY0I0,Onyxia's Lair,Broodcommander Axelus,2026-09-21 17:04:17.754+00,Holy,hps,15,511,599,ok
+Brighteous,B-D5jEla97VhY0I0,Onyxia's Lair,Onyxia,2026-09-21 17:19:04.169+00,Holy,dps,24,429,566,ok
+Brighteous,JRDP_v57HE7RhnvO,Onyxia's Lair,Broodcommander Axelus,2026-09-17 16:04:17.666+00,Holy,hps,58,232,548,ok
+Brighteous,JRDP_v57HE7RhnvO,Onyxia's Lair,Onyxia,2026-09-17 16:21:46.551+00,Holy,hps,25,404,535,ok
+Brighteous,J4X_uKSqUwU7STvq,Zul'Gurub,Bloodlord Mandokir,2026-10-03 08:29:16.643+00,Holy,hps,22,23,28,ok
+Brighteous,J4X_uKSqUwU7STvq,Zul'Gurub,Hakkar,2026-10-03 09:15:10.791+00,Holy,hps,28,21,28,ok
+Brighteous,J4X_uKSqUwU7STvq,Zul'Gurub,High Priestess Mar'li,2026-10-03 08:44:36.077+00,Holy,hps,70,9,26,ok
+Brighteous,J4X_uKSqUwU7STvq,Zul'Gurub,High Priest Thekal,2026-10-03 08:03:40.921+00,Holy,dps,74,8,25,ok
+Brighteous,J4X_uKSqUwU7STvq,Zul'Gurub,Jin'do the Hexxer,2026-10-03 07:46:53.158+00,Holy,dps,39,14,21,ok
+Brighteous,i3UIrTiBRsavz9o6,Zul'Gurub,Gri'lek,2026-11-26 15:58:51.163+00,Holy,hps,30,36,50,ok
+Brighteous,i3UIrTiBRsavz9o6,Zul'Gurub,High Priestess Jeklik,2026-11-26 16:35:01.604+00,Holy,hps,66,227,672,ok
+Brighteous,i3UIrTiBRsavz9o6,Zul'Gurub,High Priest Thekal,2026-11-26 15:43:55.356+00,Holy,hps,87,90,672,ok
+Brighteous,O6j6_eGy1XKOOsCd,Zul'Gurub,High Priestess Arlokk,2026-10-03 07:53:08.872+00,Holy,dps,100,1,26,ok
+Brighteous,O6j6_eGy1XKOOsCd,Zul'Gurub,High Priest Venoxis,2026-10-03 08:50:37.349+00,Holy,hps,41,18,28,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Baron Geddon,2026-10-04 14:23:23.281+00,Holy,hps,96,27,651,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Basalthar & Smoldaris,2026-10-04 14:55:59.52+00,Holy,hps,74,169,653,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Garr,2026-10-04 14:16:45.866+00,Holy,hps,49,330,650,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Golemagg the Incinerator,2026-10-04 14:42:29.434+00,Holy,dps,96,18,489,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Incindis,2026-10-04 14:04:56.212+00,Holy,hps,86,90,615,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Lucifron,2026-10-04 14:46:24.641+00,Holy,hps,42,369,636,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Magmadar,2026-10-04 14:51:16.425+00,Holy,hps,38,405,651,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Majordomo Executus,2026-10-04 15:30:43.2+00,Holy,hps,20,530,663,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Ragnaros,2026-10-04 15:42:17.733+00,Holy,hps,67,222,663,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Shazzrah,2026-10-04 14:29:52.224+00,Holy,hps,65,232,652,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Sorcerer-Thane Thaurissan,2026-10-04 15:04:02.563+00,Holy,hps,25,487,652,ok
+Brighteous,OnzmOO7s8Gx85pUs,Molten Core,Sulfuron Harbinger,2026-10-04 14:37:23.517+00,Holy,dps,98,11,572,ok
+Brighteous,pJHc-lQ8DWBrwkSS,Onyxia's Lair,Broodcommander Axelus,2026-10-04 17:25:10.827+00,Holy,hps,42,375,649,ok
+Brighteous,pJHc-lQ8DWBrwkSS,Onyxia's Lair,Onyxia,2026-10-04 17:10:43.444+00,Holy,hps,38,393,638,ok
+Brighteous,xKDkuAztrCCWpI8b,Onyxia's Lair,Broodcommander Axelus,2026-10-04 17:25:12.784+00,Holy,hps,42,375,649,ok
+Brighteous,xKDkuAztrCCWpI8b,Onyxia's Lair,Onyxia,2026-10-04 17:10:45.389+00,Holy,hps,38,393,638,ok
+Brighteous,bZhdiB7BC_T7GO0z,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-05 15:16:59.221+00,Protection,dps,21,161,202,ok
+Brighteous,bZhdiB7BC_T7GO0z,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-05 15:07:37.752+00,Protection,dps,38,131,209,ok
+Brighteous,bZhdiB7BC_T7GO0z,Lower Tower of Karazhan,Grizikil,2026-10-05 15:27:05.529+00,Protection,dps,25,154,205,ok
+Brighteous,bZhdiB7BC_T7GO0z,Lower Tower of Karazhan,Lord Blackwald II,2026-10-05 14:59:33.189+00,Protection,dps,19,169,206,ok
+Brighteous,bZhdiB7BC_T7GO0z,Lower Tower of Karazhan,Moroes,2026-10-05 15:43:39.685+00,Protection,dps,20,172,214,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,Bloodlord Mandokir,2026-10-06 13:56:01.906+00,Protection,dps,14,42,48,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,Gahz'ranka,2026-10-06 13:33:06.419+00,Protection,dps,58,15,33,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,Hakkar,2026-10-06 14:23:33.606+00,Protection,dps,51,26,51,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,High Priestess Arlokk,2026-10-06 13:29:27.626+00,Protection,dps,38,30,47,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,High Priestess Jeklik,2026-10-06 14:14:29.112+00,Protection,dps,14,42,48,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,High Priestess Mar'li,2026-10-06 14:03:03.724+00,Protection,dps,19,40,48,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,High Priest Thekal,2026-10-06 13:37:57.12+00,Protection,dps,28,37,50,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,High Priest Venoxis,2026-10-06 14:07:14.77+00,Protection,dps,16,42,49,ok
+Brighteous,mrlY7cnHy7GH3lMd,Zul'Gurub,Jin'do the Hexxer,2026-10-06 13:24:39.531+00,Protection,dps,54,24,49,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Baron Geddon,2026-10-11 15:07:02.442+00,Holy,hps,45,365,666,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Basalthar & Smoldaris,2026-10-11 14:28:26.779+00,Holy,hps,51,326,666,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Garr,2026-10-11 15:24:01.784+00,Holy,hps,81,130,665,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Golemagg the Incinerator,2026-10-11 14:50:02.453+00,Holy,hps,33,446,664,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Incindis,2026-10-11 14:10:22.062+00,Holy,hps,11,558,627,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Lucifron,2026-10-11 14:19:10.482+00,Holy,hps,45,357,649,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Magmadar,2026-10-11 14:22:45.882+00,Holy,hps,82,120,664,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Majordomo Executus,2026-10-11 15:46:12.423+00,Holy,hps,37,430,677,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Ragnaros,2026-10-11 15:56:27.142+00,Holy,hps,43,387,679,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Shazzrah,2026-10-11 15:12:41.947+00,Holy,hps,77,153,667,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Sorcerer-Thane Thaurissan,2026-10-11 14:35:38.701+00,Holy,dps,59,260,628,ok
+Brighteous,qT9euCMi83mKb0z7,Molten Core,Sulfuron Harbinger,2026-10-11 14:57:52.059+00,Holy,dps,97,18,590,ok
+Brighteous,wLPuhVOq6LqDAcls,Onyxia's Lair,Broodcommander Axelus,2026-10-09 16:28:28.094+00,Holy,hps,71,192,669,ok
+Brighteous,wLPuhVOq6LqDAcls,Onyxia's Lair,Onyxia,2026-10-09 16:17:36.157+00,Holy,hps,75,168,660,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Baron Geddon,2026-10-18 15:15:05.528+00,Holy,hps,52,338,706,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Basalthar & Smoldaris,2026-10-18 14:32:12.608+00,Holy,dps,94,32,553,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Garr,2026-10-18 15:41:09.932+00,Holy,hps,61,279,706,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Golemagg the Incinerator,2026-10-18 15:00:01.052+00,Holy,hps,30,494,702,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Incindis,2026-10-18 14:12:41.333+00,Holy,hps,90,68,672,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Lucifron,2026-10-18 14:22:55.702+00,Holy,hps,55,313,693,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Magmadar,2026-10-18 14:27:13.281+00,Holy,hps,40,423,704,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Ragnaros,2026-10-18 16:07:50.842+00,Holy,hps,90,76,721,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Shazzrah,2026-10-18 15:22:16.58+00,Holy,hps,46,380,704,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Sorcerer-Thane Thaurissan,2026-10-18 14:50:29.337+00,Holy,hps,58,299,702,ok
+Brighteous,9Xs1CGd4yd3owoFg,Molten Core,Sulfuron Harbinger,2026-10-18 15:06:54.065+00,Holy,hps,49,362,706,ok
+Brighteous,0pe9k-UZjUjHRLSG,Molten Core,Majordomo Executus,2026-10-18 15:54:23.733+00,Holy,hps,80,141,714,ok
+Brighteous,QGdGZMS5XzrDpKEf,Onyxia's Lair,Broodcommander Axelus,2026-10-18 16:57:53.295+00,Holy,hps,23,544,707,ok
+Brighteous,QGdGZMS5XzrDpKEf,Onyxia's Lair,Onyxia,2026-10-18 16:49:47.653+00,Holy,hps,22,546,695,ok
+Brighteous,gA1K1N3K9WJpKjc4,Zul'Gurub,Hakkar,2026-10-19 15:30:45.044+00,Protection,dps,14,187,216,ok
+Brighteous,gA1K1N3K9WJpKjc4,Zul'Gurub,High Priestess Arlokk,2026-10-19 14:43:34.029+00,Protection,dps,74,53,203,ok
+Brighteous,gA1K1N3K9WJpKjc4,Zul'Gurub,High Priestess Jeklik,2026-10-19 15:21:43.392+00,Protection,dps,56,94,212,ok
+Brighteous,gA1K1N3K9WJpKjc4,Zul'Gurub,High Priestess Mar'li,2026-10-19 15:11:07.708+00,Protection,dps,47,100,187,ok
+Brighteous,sXYMiyqnf-JSTLvn,Onyxia's Lair,Broodcommander Axelus,2026-10-20 20:58:18.41+00,Holy,hps,25,542,717,ok
+Brighteous,sXYMiyqnf-JSTLvn,Onyxia's Lair,Onyxia,2026-10-20 20:49:49.043+00,Holy,hps,11,631,707,ok
+Brighteous,sXYMiyqnf-JSTLvn,Onyxia's Lair,Broodcommander Axelus,2026-10-20 20:58:18.41+00,Holy,hps,35,651,996,ok
+Brighteous,sXYMiyqnf-JSTLvn,Onyxia's Lair,Onyxia,2026-10-20 20:49:49.043+00,Holy,hps,14,843,979,ok
+Brighteous,zehvCYx042wsLOho,Blackwing Lair,Broodlord Lashlayer,2026-11-15 15:31:35.215+00,Holy,hps,84,44,270,ok
+Brighteous,zehvCYx042wsLOho,Blackwing Lair,Chromaggus,2026-11-15 16:27:25.785+00,Holy,hps,83,47,265,ok
+Brighteous,zehvCYx042wsLOho,Blackwing Lair,Ebonroc,2026-11-15 16:13:27.239+00,Holy,hps,57,112,258,ok
+Brighteous,zehvCYx042wsLOho,Blackwing Lair,Flamegor,2026-11-15 16:17:10.33+00,Holy,hps,40,158,261,ok
+Brighteous,zehvCYx042wsLOho,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-15 15:10:46.706+00,Holy,hps,53,130,271,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Baron Geddon,2026-10-25 14:45:05.54+00,Holy,hps,84,118,737,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Basalthar & Smoldaris,2026-10-25 14:17:16.923+00,Holy,hps,78,164,732,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Garr,2026-10-25 15:01:31.112+00,Holy,hps,42,429,737,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Golemagg the Incinerator,2026-10-25 14:32:14.359+00,Holy,hps,23,562,731,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Incindis,2026-10-25 14:03:37.624+00,Holy,hps,69,219,702,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Lucifron,2026-10-25 14:10:37.587+00,Holy,hps,32,489,719,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Magmadar,2026-10-25 14:13:27.538+00,Holy,hps,59,304,732,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Majordomo Executus,2026-10-25 15:23:44.162+00,Holy,hps,40,444,738,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Ragnaros,2026-10-25 15:33:44.4+00,Holy,hps,80,150,751,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Shazzrah,2026-10-25 14:50:35.254+00,Holy,hps,25,552,733,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Sorcerer-Thane Thaurissan,2026-10-25 14:24:22.165+00,Holy,hps,61,284,730,ok
+Brighteous,TeanpcZVk44tO-8P,Molten Core,Sulfuron Harbinger,2026-10-25 14:38:45.419+00,Holy,hps,57,316,734,ok
+Brighteous,t95gH86_Gh69XRc0,Onyxia's Lair,Broodcommander Axelus,2026-10-25 16:27:54.124+00,Holy,hps,48,394,762,ok
+Brighteous,t95gH86_Gh69XRc0,Onyxia's Lair,Onyxia,2026-10-25 16:18:27.93+00,Holy,hps,41,446,753,ok
+Brighteous,nlKdgvUNt8lihgzX,Onyxia's Lair,Broodcommander Axelus,2026-10-18 16:56:03.176+00,Holy,hps,23,535,690,ok
+Brighteous,nlKdgvUNt8lihgzX,Onyxia's Lair,Onyxia,2026-10-18 16:47:57.56+00,Holy,hps,22,536,683,ok
+Brighteous,IW2Equ2yk7j6DeHL,Zul'Gurub,Bloodlord Mandokir,2026-10-19 15:03:32.228+00,Protection,dps,39,132,215,ok
+Brighteous,IW2Equ2yk7j6DeHL,Zul'Gurub,High Priest Thekal,2026-10-19 14:53:08.014+00,Protection,dps,7,202,216,ok
+Brighteous,IW2Equ2yk7j6DeHL,Zul'Gurub,High Priest Venoxis,2026-10-19 15:14:38.688+00,Protection,dps,22,167,213,ok
+Brighteous,IW2Equ2yk7j6DeHL,Zul'Gurub,Jin'do the Hexxer,2026-10-19 14:34:18.608+00,Protection,dps,11,189,212,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,Bloodlord Mandokir,2026-10-21 19:31:52.978+00,Protection,dps,4,245,255,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,Gahz'ranka,2026-10-21 19:08:22.498+00,Protection,dps,41,108,182,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,Hakkar,2026-10-21 20:04:24.239+00,Protection,dps,5,238,251,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,High Priestess Arlokk,2026-10-21 19:03:51.449+00,Protection,dps,13,211,243,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,High Priestess Jeklik,2026-10-21 19:52:03.652+00,Protection,dps,21,197,249,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,High Priestess Mar'li,2026-10-21 19:38:39.892+00,Protection,dps,4,215,224,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,High Priest Thekal,2026-10-21 19:12:55.971+00,Protection,dps,43,148,257,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,High Priest Venoxis,2026-10-21 19:42:50.693+00,Protection,dps,8,233,251,ok
+Brighteous,wIinI_HYLPU7RsH-,Zul'Gurub,Jin'do the Hexxer,2026-10-21 18:57:38.351+00,Protection,dps,18,208,251,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,Bloodlord Mandokir,2026-10-24 21:18:27.161+00,Protection,dps,14,254,295,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,Gahz'ranka,2026-10-24 20:55:08.554+00,Protection,dps,32,143,209,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,Hakkar,2026-10-24 21:48:03.84+00,Protection,dps,18,245,297,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,High Priestess Arlokk,2026-10-24 20:50:58.2+00,Protection,dps,5,266,278,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,High Priestess Jeklik,2026-10-24 21:37:53.422+00,Protection,dps,18,240,291,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,High Priestess Mar'li,2026-10-24 21:26:53.602+00,Protection,dps,20,208,260,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,High Priest Thekal,2026-10-24 21:00:55.508+00,Protection,dps,17,245,296,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,High Priest Venoxis,2026-10-24 21:30:28.656+00,Protection,dps,3,285,292,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,Jin'do the Hexxer,2026-10-24 20:44:03.004+00,Protection,dps,19,234,289,ok
+Brighteous,FWaVwa0kHlfCrpBV,Zul'Gurub,Renataki,2026-10-24 21:10:28.658+00,Protection,dps,17,18,21,ok
+Brighteous,4lZRjRopY3sK7xpu,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-07 01:38:16.456+00,Protection,dps,39,168,275,ok
+Brighteous,4lZRjRopY3sK7xpu,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-07 01:18:48.367+00,Protection,dps,32,192,281,ok
+Brighteous,4lZRjRopY3sK7xpu,Lower Tower of Karazhan,Grizikil,2026-11-07 01:30:03.94+00,Protection,dps,29,196,277,ok
+Brighteous,4lZRjRopY3sK7xpu,Lower Tower of Karazhan,Lord Blackwald II,2026-11-07 01:10:02.861+00,Protection,dps,49,141,274,ok
+Brighteous,4lZRjRopY3sK7xpu,Lower Tower of Karazhan,Moroes,2026-11-07 01:51:06.694+00,Protection,dps,10,256,283,ok
+Brighteous,DdhP8Xyf0LLrWfyq,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-31 03:43:44.984+00,Holy,hps,14,171,197,ok
+Brighteous,DdhP8Xyf0LLrWfyq,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-31 03:24:04.55+00,Holy,hps,49,104,200,ok
+Brighteous,DdhP8Xyf0LLrWfyq,Lower Tower of Karazhan,Grizikil,2026-10-31 03:35:09.366+00,Holy,hps,18,166,201,ok
+Brighteous,DdhP8Xyf0LLrWfyq,Lower Tower of Karazhan,Lord Blackwald II,2026-10-31 03:16:12.233+00,Holy,hps,26,150,201,ok
+Brighteous,DdhP8Xyf0LLrWfyq,Lower Tower of Karazhan,Moroes,2026-10-31 03:58:34.859+00,Holy,hps,58,84,197,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Baron Geddon,2026-10-31 14:24:44.264+00,Holy,hps,28,553,768,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Basalthar & Smoldaris,2026-10-31 14:52:54.348+00,Holy,hps,39,470,763,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Garr,2026-10-31 14:19:07.596+00,Holy,hps,84,122,768,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Golemagg the Incinerator,2026-10-31 14:41:55.685+00,Holy,hps,21,604,766,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Incindis,2026-10-31 14:08:53.409+00,Holy,hps,82,135,723,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Lucifron,2026-10-31 14:47:03.114+00,Holy,hps,16,621,742,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Magmadar,2026-10-31 14:49:11.574+00,Holy,hps,46,409,758,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Majordomo Executus,2026-10-31 15:07:30.875+00,Holy,hps,32,527,777,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Ragnaros,2026-10-31 15:19:03.936+00,Holy,hps,87,107,789,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Shazzrah,2026-10-31 14:29:08.388+00,Holy,hps,47,411,767,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Sorcerer-Thane Thaurissan,2026-10-31 14:59:22.936+00,Holy,hps,23,589,761,ok
+Brighteous,I4jRIexm1HitOqRX,Molten Core,Sulfuron Harbinger,2026-10-31 14:35:53.914+00,Holy,hps,44,432,769,ok
+Brighteous,OJfFnJYsxSVUdsIT,Onyxia's Lair,Broodcommander Axelus,2026-10-31 16:06:40.495+00,Holy,hps,66,278,825,ok
+Brighteous,OJfFnJYsxSVUdsIT,Onyxia's Lair,Onyxia,2026-10-31 15:59:43.456+00,Holy,hps,42,475,821,ok
+Brighteous,1DxCkOrCI2h__E4z,Onyxia's Lair,Onyxia,2026-11-22 17:12:12.262+00,Holy,hps,72,260,932,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Baron Geddon,2026-11-08 18:43:18.821+00,Holy,hps,64,304,836,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Basalthar & Smoldaris,2026-11-08 19:15:52.962+00,Holy,hps,21,664,837,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Garr,2026-11-08 18:37:06.905+00,Holy,hps,84,134,841,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Golemagg the Incinerator,2026-11-08 19:02:35.255+00,Holy,hps,46,454,842,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Lucifron,2026-11-08 19:06:33.671+00,Holy,hps,37,513,819,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Magmadar,2026-11-08 19:11:30.337+00,Holy,hps,76,205,837,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Ragnaros,2026-11-08 19:59:34.153+00,Holy,hps,67,282,857,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Shazzrah,2026-11-08 18:47:11.531+00,Holy,hps,60,333,837,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Sorcerer-Thane Thaurissan,2026-11-08 19:24:49.396+00,Holy,hps,62,320,833,ok
+Brighteous,myJkLSrj5ouOoevD,Molten Core,Sulfuron Harbinger,2026-11-08 18:55:53.876+00,Holy,hps,75,213,846,ok
+Brighteous,hcGsQeCkRD4mT2Ca,Molten Core,Majordomo Executus,2026-11-08 19:49:26.61+00,Holy,hps,27,616,845,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,Bloodlord Mandokir,2026-11-10 03:18:41.039+00,Protection,dps,14,424,492,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,Gahz'ranka,2026-11-10 02:56:29.822+00,Protection,dps,12,315,357,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,Hakkar,2026-11-10 03:45:35.064+00,Protection,dps,48,258,491,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,High Priestess Arlokk,2026-11-10 02:52:05.784+00,Protection,dps,61,180,466,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,High Priestess Jeklik,2026-11-10 03:37:39.584+00,Protection,dps,15,413,487,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,High Priestess Mar'li,2026-11-10 03:26:40.487+00,Protection,dps,28,315,435,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,High Priest Thekal,2026-11-10 03:03:12.889+00,Protection,dps,40,296,492,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,High Priest Venoxis,2026-11-10 03:30:34.609+00,Protection,dps,19,399,490,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,Jin'do the Hexxer,2026-11-10 02:46:43.906+00,Protection,dps,28,350,482,ok
+Brighteous,6NBcRHfihQ0cXsYl,Zul'Gurub,Wushoolay,2026-11-10 03:09:45.728+00,Protection,dps,25,29,37,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Baron Geddon,2026-11-21 15:29:29.883+00,Holy,hps,69,282,912,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Basalthar & Smoldaris,2026-11-21 16:16:45.885+00,Holy,hps,36,586,914,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Garr,2026-11-21 15:17:50.593+00,Holy,hps,43,527,922,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Golemagg the Incinerator,2026-11-21 16:02:48.672+00,Holy,hps,67,309,924,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Incindis,2026-11-21 15:08:15.027+00,Holy,hps,75,224,884,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Lucifron,2026-11-21 16:07:17.398+00,Holy,hps,60,365,900,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Magmadar,2026-11-21 16:12:17.153+00,Holy,hps,79,197,917,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Majordomo Executus,2026-11-21 16:42:04.99+00,Holy,hps,33,622,920,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Ragnaros,2026-11-21 16:53:18.931+00,Holy,hps,92,78,930,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Shazzrah,2026-11-21 15:35:02.999+00,Holy,hps,48,477,918,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Sorcerer-Thane Thaurissan,2026-11-21 16:24:20.919+00,Holy,hps,69,283,907,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Sulfuron Harbinger,2026-11-21 15:45:48.812+00,Holy,hps,22,727,929,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Baron Geddon,2026-11-21 15:29:29.883+00,Holy,hps,73,370,1344,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Basalthar & Smoldaris,2026-11-21 16:16:45.885+00,Holy,hps,42,780,1343,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Garr,2026-11-21 15:17:50.593+00,Holy,hps,55,602,1350,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Golemagg the Incinerator,2026-11-21 16:02:48.672+00,Holy,hps,75,341,1348,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Incindis,2026-11-21 15:08:15.027+00,Holy,hps,75,332,1300,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Lucifron,2026-11-21 16:07:17.398+00,Holy,hps,64,474,1317,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Magmadar,2026-11-21 16:12:17.153+00,Holy,hps,82,235,1333,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Majordomo Executus,2026-11-21 16:42:04.99+00,Holy,hps,42,771,1328,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Ragnaros,2026-11-21 16:53:18.931+00,Holy,hps,93,88,1343,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Shazzrah,2026-11-21 15:35:02.999+00,Holy,hps,58,559,1339,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Sorcerer-Thane Thaurissan,2026-11-21 16:24:20.919+00,Holy,hps,72,371,1319,ok
+Brighteous,YxQA0PXpJr0qB4H3,Molten Core,Sulfuron Harbinger,2026-11-21 15:45:48.812+00,Holy,hps,29,963,1353,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,Bloodlord Mandokir,2026-11-11 03:43:23.624+00,Protection,dps,16,421,499,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,Gahz'ranka,2026-11-11 03:26:36.975+00,Protection,dps,20,292,361,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,Hakkar,2026-11-11 04:16:04.969+00,Protection,dps,24,381,499,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,High Priestess Arlokk,2026-11-11 03:22:14.504+00,Protection,dps,23,364,473,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,High Priestess Jeklik,2026-11-11 04:06:03.387+00,Protection,dps,48,260,495,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,High Priestess Mar'li,2026-11-11 03:52:12.821+00,Protection,dps,12,389,441,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,High Priest Thekal,2026-11-11 03:31:15.741+00,Protection,dps,31,344,499,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,High Priest Venoxis,2026-11-11 03:56:44.065+00,Protection,dps,7,466,498,ok
+Brighteous,Sms8keCexBbGiM1s,Zul'Gurub,Jin'do the Hexxer,2026-11-11 03:14:33.837+00,Protection,dps,53,231,489,ok
+Brighteous,ppIGkweAgMg-acri,Zul'Gurub,Bloodlord Mandokir,2026-12-08 17:41:58.352+00,Protection,dps,43,374,657,ok
+Brighteous,ppIGkweAgMg-acri,Zul'Gurub,Gahz'ranka,2026-12-08 17:30:01.479+00,Protection,dps,25,357,472,ok
+Brighteous,ppIGkweAgMg-acri,Zul'Gurub,Hakkar,2026-12-08 17:59:24.747+00,Protection,dps,72,185,653,ok
+Brighteous,ppIGkweAgMg-acri,Zul'Gurub,High Priestess Arlokk,2026-12-08 17:26:13.575+00,Protection,dps,72,180,632,ok
+Brighteous,ppIGkweAgMg-acri,Zul'Gurub,High Priestess Jeklik,2026-12-08 17:52:23.829+00,Protection,dps,51,323,652,ok
+Brighteous,ppIGkweAgMg-acri,Zul'Gurub,Jin'do the Hexxer,2026-12-08 17:21:03.662+00,Protection,dps,54,296,647,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Broodlord Lashlayer,2026-12-13 15:30:59.001+00,Holy,hps,13,605,692,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Chromaggus,2026-12-13 16:34:40.471+00,Holy,hps,39,424,689,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Ebonroc,2026-12-13 16:23:10.419+00,Holy,hps,12,594,676,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Ezzel Darkbrewer,2026-12-13 16:16:01.72+00,Holy,hps,58,284,679,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Firemaw,2026-12-13 15:59:09.011+00,Holy,hps,66,233,683,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Flamegor,2026-12-13 16:25:52.497+00,Holy,hps,51,336,682,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Nefarian,2026-12-13 16:42:37.296+00,Holy,hps,60,267,672,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Razorgore the Untamed,2026-12-13 15:07:06.896+00,Holy,hps,72,194,692,ok
+Brighteous,HJTNocsJ-IP6RzYS,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-13 15:13:11.223+00,Holy,hps,44,390,690,ok
+Brighteous,rpCpldMS_11kxn2f,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-01 18:14:12.774+00,Holy,hps,18,20,23,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Broodlord Lashlayer,2026-11-08 15:41:27.652+00,Holy,hps,14,139,161,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Chromaggus,2026-11-08 16:55:08.196+00,Holy,hps,72,43,152,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Ebonroc,2026-11-08 16:38:39.877+00,Holy,hps,60,62,153,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Ezzel Darkbrewer,2026-11-08 16:29:25.099+00,Holy,hps,14,133,154,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Firemaw,2026-11-08 16:07:26.671+00,Holy,hps,20,129,160,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Flamegor,2026-11-08 16:44:00.28+00,Holy,hps,63,58,153,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Nefarian,2026-11-08 17:34:43.481+00,Holy,hps,89,16,145,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Razorgore the Untamed,2026-11-08 15:13:24.653+00,Holy,hps,53,80,167,ok
+Brighteous,q6RQK3fPm_9zAqIn,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-08 15:20:36.081+00,Holy,hps,39,101,162,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Broodlord Lashlayer,2026-11-22 15:29:31.366+00,Holy,hps,21,294,372,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Chromaggus,2026-11-22 16:14:12.139+00,Holy,hps,39,227,368,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Ebonroc,2026-11-22 16:03:19.533+00,Holy,hps,67,120,359,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Firemaw,2026-11-22 15:40:28.846+00,Holy,hps,71,105,366,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Flamegor,2026-11-22 16:05:59.731+00,Holy,hps,9,332,363,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Nefarian,2026-11-22 16:27:09.721+00,Holy,hps,77,81,355,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Razorgore the Untamed,2026-11-22 15:06:10.213+00,Holy,hps,47,201,376,ok
+Brighteous,rktgMh7qRSocEOBd,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-22 15:11:56.735+00,Holy,dps,88,28,225,ok
+Brighteous,BJZP5It_A9Z2YrDK,Onyxia's Lair,Broodcommander Axelus,2026-11-22 17:19:13.896+00,Holy,hps,66,320,941,ok
+Brighteous,KsdBCOKUiHEDZbyr,Zul'Gurub,High Priest Thekal,2026-12-08 17:33:48.378+00,Protection,dps,75,164,660,ok
+Brighteous,KsdBCOKUiHEDZbyr,Zul'Gurub,High Priest Venoxis,2026-12-08 17:46:09.82+00,Protection,dps,68,212,659,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Bloodlord Mandokir,2026-11-26 16:09:24.425+00,Holy,hps,60,268,669,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Gahz'ranka,2026-11-26 15:40:51.251+00,Holy,hps,81,92,485,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Hakkar,2026-11-26 16:44:37.564+00,Holy,hps,89,76,691,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,High Priestess Arlokk,2026-11-26 15:36:33.804+00,Holy,hps,97,23,642,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,High Priestess Mar'li,2026-11-26 16:17:46.063+00,Holy,hps,61,225,571,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,High Priest Venoxis,2026-11-26 16:27:15.346+00,Holy,hps,60,273,675,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Jin'do the Hexxer,2026-11-26 15:28:54.546+00,Holy,hps,80,132,668,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Bloodlord Mandokir,2026-11-26 16:09:24.425+00,Holy,hps,62,294,764,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Gahz'ranka,2026-11-26 15:40:51.251+00,Holy,hps,82,101,545,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Hakkar,2026-11-26 16:44:37.564+00,Holy,hps,90,81,782,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,High Priestess Arlokk,2026-11-26 15:36:33.804+00,Holy,hps,96,30,731,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,High Priestess Mar'li,2026-11-26 16:17:46.063+00,Holy,hps,61,231,597,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,High Priest Venoxis,2026-11-26 16:27:15.346+00,Holy,hps,59,311,762,ok
+Brighteous,tqCpdX9IOqxGI71z,Zul'Gurub,Jin'do the Hexxer,2026-11-26 15:28:54.546+00,Holy,hps,81,150,771,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,Bloodlord Mandokir,2026-12-01 16:54:15.382+00,Protection,dps,4,639,666,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,Gahz'ranka,2026-12-01 16:37:48.576+00,Protection,dps,2,471,482,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,Hakkar,2026-12-01 17:25:29.011+00,Protection,dps,78,146,664,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,High Priestess Arlokk,2026-12-01 16:34:18.165+00,Protection,dps,12,561,638,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,High Priestess Jeklik,2026-12-01 17:18:19.371+00,Protection,dps,16,556,663,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,High Priestess Mar'li,2026-12-01 17:09:13.315+00,Protection,dps,66,198,573,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,High Priest Thekal,2026-12-01 16:43:13.361+00,Protection,dps,38,418,670,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,High Priest Venoxis,2026-12-01 17:12:31.985+00,Protection,dps,6,626,667,ok
+Brighteous,j3Qz6b0z2-6Za06-,Zul'Gurub,Jin'do the Hexxer,2026-12-01 16:25:51.916+00,Protection,dps,1,647,656,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Baron Geddon,2026-12-05 15:19:12.887+00,Holy,hps,36,626,976,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Basalthar & Smoldaris,2026-12-05 15:44:45.061+00,Holy,hps,46,528,975,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Garr,2026-12-05 15:13:34.149+00,Holy,hps,54,456,988,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Golemagg the Incinerator,2026-12-05 15:34:32.909+00,Holy,hps,15,847,995,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Incindis,2026-12-05 15:03:18.079+00,Holy,hps,77,218,959,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Lucifron,2026-12-05 15:37:57.158+00,Holy,hps,19,787,974,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Magmadar,2026-12-05 15:41:42.458+00,Holy,hps,21,779,985,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Majordomo Executus,2026-12-05 15:58:56.446+00,Holy,hps,29,702,984,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Ragnaros,2026-12-05 16:08:36.959+00,Holy,hps,22,779,993,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Shazzrah,2026-12-05 15:22:50.363+00,Holy,hps,37,622,987,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Sorcerer-Thane Thaurissan,2026-12-05 15:51:20.058+00,Holy,hps,60,390,966,ok
+Brighteous,id3obRBhNtuFsUgz,Molten Core,Sulfuron Harbinger,2026-12-05 15:29:33.652+00,Holy,hps,14,860,1000,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Broodlord Lashlayer,2026-12-06 15:26:59.64+00,Holy,hps,33,400,594,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Chromaggus,2026-12-06 16:22:12.357+00,Holy,hps,55,269,591,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Ebonroc,2026-12-06 16:00:01.12+00,Holy,hps,30,406,578,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Ezzel Darkbrewer,2026-12-06 15:54:00.822+00,Holy,hps,36,374,583,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Firemaw,2026-12-06 15:40:01.996+00,Holy,hps,74,155,585,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Flamegor,2026-12-06 16:02:49.782+00,Holy,hps,76,143,584,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Nefarian,2026-12-06 16:41:38.585+00,Holy,hps,81,111,575,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Razorgore the Untamed,2026-12-06 15:07:25.142+00,Holy,hps,61,235,596,ok
+Brighteous,yD4w9D4RRajmjSXu,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-06 15:12:11.518+00,Holy,hps,25,444,593,ok
+Brighteous,ACnwWAoY3gnAeBkq,Onyxia's Lair,Broodcommander Axelus,2026-12-05 16:43:07.544+00,Holy,hps,57,422,988,ok
+Brighteous,ACnwWAoY3gnAeBkq,Onyxia's Lair,Onyxia,2026-12-05 16:37:30.985+00,Holy,hps,57,417,975,ok
+Brighteous,sZgBNGwjsMeulK9E,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-16 16:02:02.868+00,Protection,dps,29,233,328,ok
+Brighteous,sZgBNGwjsMeulK9E,Lower Tower of Karazhan,Clawlord Howlfang,2026-12-16 15:45:57.688+00,Protection,dps,45,182,332,ok
+Brighteous,sZgBNGwjsMeulK9E,Lower Tower of Karazhan,Grizikil,2026-12-16 15:54:36.602+00,Protection,dps,33,222,329,ok
+Brighteous,sZgBNGwjsMeulK9E,Lower Tower of Karazhan,Lord Blackwald II,2026-12-16 15:34:11.172+00,Protection,dps,52,156,326,ok
+Brighteous,sZgBNGwjsMeulK9E,Lower Tower of Karazhan,Moroes,2026-12-16 16:15:28.786+00,Protection,dps,39,205,332,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,Bloodlord Mandokir,2026-12-11 19:32:09.86+00,Holy,hps,35,423,649,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,Gahz'ranka,2026-12-11 19:19:14.445+00,Holy,dps,8,323,348,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,Hakkar,2026-12-11 19:55:24+00,Holy,hps,30,467,668,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,High Priestess Arlokk,2026-12-11 19:16:14.853+00,Holy,dps,93,42,583,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,High Priestess Jeklik,2026-12-11 19:47:18.158+00,Holy,dps,93,25,333,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,High Priestess Mar'li,2026-12-11 19:38:06.222+00,Holy,hps,33,354,528,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,High Priest Thekal,2026-12-11 19:23:43.785+00,Holy,hps,27,483,656,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,High Priest Venoxis,2026-12-11 19:41:07.508+00,Holy,hps,22,511,654,ok
+Brighteous,9P2iP77F-W1GfSE9,Zul'Gurub,Jin'do the Hexxer,2026-12-11 19:10:37.156+00,Holy,hps,22,504,645,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Baron Geddon,2026-12-12 15:21:32.979+00,Holy,hps,36,645,1006,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Basalthar & Smoldaris,2026-12-12 15:45:45.541+00,Holy,hps,51,487,1001,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Garr,2026-12-12 15:16:34.409+00,Holy,hps,49,522,1016,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Golemagg the Incinerator,2026-12-12 15:35:19.159+00,Holy,hps,7,955,1026,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Incindis,2026-12-12 15:06:24.736+00,Holy,hps,52,475,982,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Lucifron,2026-12-12 15:39:50.592+00,Holy,hps,17,834,999,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Magmadar,2026-12-12 15:43:09.367+00,Holy,hps,23,782,1011,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Majordomo Executus,2026-12-12 15:59:56.542+00,Holy,hps,44,567,1013,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Ragnaros,2026-12-12 16:09:31.488+00,Holy,hps,29,731,1024,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Shazzrah,2026-12-12 15:24:29.67+00,Holy,hps,44,577,1019,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Sorcerer-Thane Thaurissan,2026-12-12 15:52:09.167+00,Holy,hps,84,160,994,ok
+Brighteous,OIG82R9e797Kk06s,Molten Core,Sulfuron Harbinger,2026-12-12 15:30:34.24+00,Holy,hps,12,910,1029,ok
+Brighteous,70H6bjBeERZSJ75z,Onyxia's Lair,Broodcommander Axelus,2026-12-12 17:22:06.551+00,Holy,hps,47,524,991,ok
+Brighteous,70H6bjBeERZSJ75z,Onyxia's Lair,Onyxia,2026-12-12 17:14:54.906+00,Holy,hps,58,413,982,ok
+Brighteous,DiD0C3lkfWnX0SMD,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-12 19:32:50.972+00,Holy,dps,60,80,201,ok
+Brighteous,DiD0C3lkfWnX0SMD,Lower Tower of Karazhan,Clawlord Howlfang,2026-12-12 19:06:25.26+00,Holy,hps,21,180,225,ok
+Brighteous,DiD0C3lkfWnX0SMD,Lower Tower of Karazhan,Grizikil,2026-12-12 19:25:35.182+00,Holy,hps,13,195,224,ok
+Brighteous,DiD0C3lkfWnX0SMD,Lower Tower of Karazhan,Lord Blackwald II,2026-12-12 19:13:30.047+00,Holy,hps,11,200,224,ok
+Brighteous,DiD0C3lkfWnX0SMD,Lower Tower of Karazhan,Moroes,2026-12-12 19:41:35.725+00,Holy,hps,3,218,223,ok

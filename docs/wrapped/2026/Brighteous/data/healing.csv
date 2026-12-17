@@ -1,0 +1,822 @@
+report,caster,spell,events
+BWTCyVMgXJkOVaSd,Mithrescence,Heathen's Light,34
+BWTCyVMgXJkOVaSd,Ultramaggnus,Chain Heal,13
+BWTCyVMgXJkOVaSd,Runesmite,Flash Heal,2
+BWTCyVMgXJkOVaSd,Runesmite,Prayer of Healing,2
+BWTCyVMgXJkOVaSd,Mithrescence,Mending Light,1
+BWTCyVMgXJkOVaSd,Runesmite,Renew,5
+BWTCyVMgXJkOVaSd,Iform,Rejuvenation,5
+BWTCyVMgXJkOVaSd,Iform,Tranquility,7
+BWTCyVMgXJkOVaSd,Ipe,Tranquility,6
+BWTCyVMgXJkOVaSd,Ipe,Healing Touch,1
+VhCnCJcn0ZEuLDxS,Warlyn,Mending Light,14
+VhCnCJcn0ZEuLDxS,Zahel,Unknown Spell (10961),2
+VhCnCJcn0ZEuLDxS,Zahel,Flash Heal,2
+VhCnCJcn0ZEuLDxS,Mithrescence,Mending Light,3
+VhCnCJcn0ZEuLDxS,Parm,Mending Light,5
+VhCnCJcn0ZEuLDxS,Palibery,Mending Light,17
+VhCnCJcn0ZEuLDxS,Mithrescence,Heathen's Light,24
+VhCnCJcn0ZEuLDxS,Onihouse,Prayer of Healing,4
+VhCnCJcn0ZEuLDxS,Zahel,Unknown Spell (27805),3
+VhCnCJcn0ZEuLDxS,Goodsprings,Prayer of Healing,6
+VhCnCJcn0ZEuLDxS,Slammer,Chain Heal,13
+VhCnCJcn0ZEuLDxS,Parm,Heathen's Light,19
+VhCnCJcn0ZEuLDxS,Goodsprings,Unknown Spell (6064),1
+VhCnCJcn0ZEuLDxS,Goodsprings,Flash Heal,1
+VhCnCJcn0ZEuLDxS,Hitche,Flash of Light,1
+VhCnCJcn0ZEuLDxS,Iform,Tranquility,10
+VhCnCJcn0ZEuLDxS,Ipe,Tranquility,2
+BjP-Tg-1i1OF43ek,Woodfist,Chain Heal,8
+BjP-Tg-1i1OF43ek,Fritzpaw,Rejuvenation,3
+BjP-Tg-1i1OF43ek,Slammer,Chain Heal,11
+BjP-Tg-1i1OF43ek,Drizze,Mending Light,3
+BjP-Tg-1i1OF43ek,Onihouse,Flash Heal,2
+BjP-Tg-1i1OF43ek,Lassabe,Prayer of Healing,2
+BjP-Tg-1i1OF43ek,Yphriel,Prayer of Healing,3
+BjP-Tg-1i1OF43ek,Palibery,Mending Light,6
+BjP-Tg-1i1OF43ek,Unimmersed,Mending Light,1
+BjP-Tg-1i1OF43ek,Runesmite,Holy Nova,1
+BjP-Tg-1i1OF43ek,Zahel,Flash Heal,1
+BjP-Tg-1i1OF43ek,Yphriel,Flash Heal,2
+BjP-Tg-1i1OF43ek,Goodsprings,Prayer of Healing,1
+BjP-Tg-1i1OF43ek,Catja,Vampiric Embrace,33
+WHr--vdTODmv1SjF,Slammer,Chain Heal,267
+WHr--vdTODmv1SjF,Slammer,Lesser Healing Wave,76
+WHr--vdTODmv1SjF,Runesmite,Renew,190
+WHr--vdTODmv1SjF,Runesmite,Flash Heal,67
+WHr--vdTODmv1SjF,Slammer,Healing Wave,41
+WHr--vdTODmv1SjF,Daybreaker,Mending Light,88
+WHr--vdTODmv1SjF,Runesmite,Heal,11
+WHr--vdTODmv1SjF,Runesmite,Holy Nova,1
+WHr--vdTODmv1SjF,Runesmite,Prayer of Healing,29
+WHr--vdTODmv1SjF,Runesmite,Greater Heal,5
+xi_vuNtwRybSYCZE,Woodfist,Chain Heal,21
+xi_vuNtwRybSYCZE,Zoalord,Vampiric Embrace,1005
+xi_vuNtwRybSYCZE,Mithrescence,Heathen's Light,32
+xi_vuNtwRybSYCZE,Unimmersed,Mending Light,53
+xi_vuNtwRybSYCZE,Unimmersed,Daybreak,5
+xi_vuNtwRybSYCZE,Warlyn,Mending Light,50
+xi_vuNtwRybSYCZE,Mithrescence,Mending Light,27
+xi_vuNtwRybSYCZE,Unimmersed,Flash of Light,4
+xi_vuNtwRybSYCZE,Micruwuave,Prayer of Healing,4
+xi_vuNtwRybSYCZE,Yphriel,Prayer of Healing,5
+xi_vuNtwRybSYCZE,Zahel,Prayer of Healing,5
+xi_vuNtwRybSYCZE,Zahel,Flash Heal,5
+xi_vuNtwRybSYCZE,Yphriel,Holy Nova,1
+xi_vuNtwRybSYCZE,Palibery,Mending Light,49
+xi_vuNtwRybSYCZE,Yphriel,Flash Heal,1
+xi_vuNtwRybSYCZE,Micruwuave,Flash Heal,3
+xi_vuNtwRybSYCZE,Micruwuave,Holy Nova,1
+1Cd483G7-wFt2_57,Solaire,Mending Light,6
+1Cd483G7-wFt2_57,Iform,Tranquility,6
+1Cd483G7-wFt2_57,Zahel,Prayer of Healing,2
+1Cd483G7-wFt2_57,Mithrescence,Mending Light,2
+1Cd483G7-wFt2_57,Iform,Rejuvenation,12
+1Cd483G7-wFt2_57,Zahel,Flash Heal,3
+1Cd483G7-wFt2_57,Iform,Regrowth,13
+7mIqGJl32C-t5KIJ,Palibery,Mending Light,40
+7mIqGJl32C-t5KIJ,Daybreaker,Mending Light,29
+7mIqGJl32C-t5KIJ,Jonsnow,Heathen's Light,173
+7mIqGJl32C-t5KIJ,Iform,Tranquility,4
+7mIqGJl32C-t5KIJ,Goodsprings,Prayer of Healing,10
+7mIqGJl32C-t5KIJ,Runesmite,Flash Heal,6
+7mIqGJl32C-t5KIJ,Lassabe,Holy Nova,5
+7mIqGJl32C-t5KIJ,Runesmite,Prayer of Healing,2
+7mIqGJl32C-t5KIJ,Zahel,Prayer of Healing,3
+7mIqGJl32C-t5KIJ,Jonsnow,Mending Light,2
+7mIqGJl32C-t5KIJ,Iform,Regrowth,38
+7mIqGJl32C-t5KIJ,Lassabe,Flash Heal,2
+7mIqGJl32C-t5KIJ,Lassabe,Prayer of Healing,11
+7mIqGJl32C-t5KIJ,Iform,Rejuvenation,6
+7mIqGJl32C-t5KIJ,Goodsprings,Flash Heal,1
+7mIqGJl32C-t5KIJ,Runesmite,Renew,6
+7mIqGJl32C-t5KIJ,Fareau,Chain Heal,2
+7mIqGJl32C-t5KIJ,Zoalord,Vampiric Embrace,3
+N28vV8cmcsmQeGpV,Zahel,Prayer of Healing,1
+N28vV8cmcsmQeGpV,Malar,Tranquility,9
+N28vV8cmcsmQeGpV,Daybreaker,Mending Light,5
+N28vV8cmcsmQeGpV,Capnpunch,Mending Light,5
+N28vV8cmcsmQeGpV,Smackthat,Mending Light,5
+N28vV8cmcsmQeGpV,Goodsprings,Prayer of Healing,6
+N28vV8cmcsmQeGpV,Mistletoe,Tranquility,2
+N28vV8cmcsmQeGpV,Lassabe,Prayer of Healing,2
+N28vV8cmcsmQeGpV,Goodsprings,Flash Heal,3
+N28vV8cmcsmQeGpV,Mekansm,Heal,1
+N28vV8cmcsmQeGpV,Lassabe,Flash Heal,1
+N28vV8cmcsmQeGpV,Capnpunch,Flash of Light,2
+N28vV8cmcsmQeGpV,Mithrescence,Mending Light,1
+N28vV8cmcsmQeGpV,Mekansm,Lesser Heal,1
+Yj75YIgBfpoJ_c8V,Cherwind,Flash of Light,471
+Yj75YIgBfpoJ_c8V,Palawinn,Mending Light,74
+Yj75YIgBfpoJ_c8V,Dunie,Mending Light,78
+Yj75YIgBfpoJ_c8V,Cherwind,Holy Shock,18
+Yj75YIgBfpoJ_c8V,Cherwind,Daybreak,100
+Yj75YIgBfpoJ_c8V,Dunie,Flash of Light,146
+Yj75YIgBfpoJ_c8V,Mithrescence,Mending Light,77
+Yj75YIgBfpoJ_c8V,Dunie,Daybreak,41
+Yj75YIgBfpoJ_c8V,Dunie,Holy Light,8
+Yj75YIgBfpoJ_c8V,Dunie,Holy Shock,9
+Yj75YIgBfpoJ_c8V,Cherwind,Holy Light,9
+h_wjUzNz1xjfsH3n,Micruwuave,Renew,22
+h_wjUzNz1xjfsH3n,Shami,Chain Heal,3
+h_wjUzNz1xjfsH3n,Micruwuave,Flash Heal,63
+h_wjUzNz1xjfsH3n,Shami,Lesser Healing Wave,28
+h_wjUzNz1xjfsH3n,Moogged,Rejuvenation,102
+h_wjUzNz1xjfsH3n,Moogged,Regrowth,75
+h_wjUzNz1xjfsH3n,Micruwuave,Prayer of Healing,16
+h_wjUzNz1xjfsH3n,Hitche,Flash of Light,103
+h_wjUzNz1xjfsH3n,Hitche,Mending Light,33
+h_wjUzNz1xjfsH3n,Diva,Flash Heal,40
+h_wjUzNz1xjfsH3n,Hitche,Daybreak,19
+h_wjUzNz1xjfsH3n,Daybreaker,Mending Light,23
+h_wjUzNz1xjfsH3n,Diva,Prayer of Healing,14
+h_wjUzNz1xjfsH3n,Diva,Greater Heal,30
+h_wjUzNz1xjfsH3n,Moogged,Swiftmend,5
+h_wjUzNz1xjfsH3n,Moogged,Healing Touch,2
+h_wjUzNz1xjfsH3n,Diva,Heal,6
+h_wjUzNz1xjfsH3n,Micruwuave,Greater Heal,3
+h_wjUzNz1xjfsH3n,Diva,Renew,15
+h_wjUzNz1xjfsH3n,Shami,Healing Wave,2
+h_wjUzNz1xjfsH3n,Moogged,Tranquility,6
+h_wjUzNz1xjfsH3n,Mleka,Lesser Healing Wave,1
+JRDP_v57HE7RhnvO,Solaire,Mending Light,8
+JRDP_v57HE7RhnvO,Palibery,Mending Light,7
+JRDP_v57HE7RhnvO,Blesisi,Flash of Light,5
+JRDP_v57HE7RhnvO,Mithrescence,Mending Light,1
+JRDP_v57HE7RhnvO,Lassabe,Flash Heal,3
+JRDP_v57HE7RhnvO,Blesisi,Mending Light,5
+JRDP_v57HE7RhnvO,Lassabe,Prayer of Healing,1
+JRDP_v57HE7RhnvO,Zahel,Flash Heal,1
+JRDP_v57HE7RhnvO,Zahel,Heal,1
+JRDP_v57HE7RhnvO,Iform,Tranquility,10
+B-D5jEla97VhY0I0,Mithrescence,Mending Light,5
+B-D5jEla97VhY0I0,Zahel,Prayer of Healing,4
+B-D5jEla97VhY0I0,Slammer,Chain Heal,6
+B-D5jEla97VhY0I0,Doodios,Rejuvenation,8
+B-D5jEla97VhY0I0,Doodios,Regrowth,4
+B-D5jEla97VhY0I0,Zahel,Flash Heal,2
+B-D5jEla97VhY0I0,Runesmite,Flash Heal,2
+B-D5jEla97VhY0I0,Lassabe,Prayer of Healing,2
+B-D5jEla97VhY0I0,Runesmite,Renew,1
+B-D5jEla97VhY0I0,Doodios,Tranquility,8
+B-D5jEla97VhY0I0,Slammer,Lesser Healing Wave,1
+B-D5jEla97VhY0I0,Iform,Rejuvenation,1
+J4X_uKSqUwU7STvq,Loufey,Chain Heal,36
+J4X_uKSqUwU7STvq,Loufey,Bonus Healing,4
+J4X_uKSqUwU7STvq,Loufey,Lesser Healing Wave,3
+J4X_uKSqUwU7STvq,Crowseye,Lesser Healing Wave,2
+J4X_uKSqUwU7STvq,Palawinn,Mending Light,14
+J4X_uKSqUwU7STvq,Witbos,Greater Heal,1
+J4X_uKSqUwU7STvq,Witbos,Lesser Heal,1
+J4X_uKSqUwU7STvq,Crowseye,Chain Heal,18
+J4X_uKSqUwU7STvq,Witbos,Holy Nova,11
+J4X_uKSqUwU7STvq,Meshoo,Holy Nova,8
+J4X_uKSqUwU7STvq,Meshoo,Flash Heal,3
+J4X_uKSqUwU7STvq,Witbos,Heal,1
+J4X_uKSqUwU7STvq,Meshoo,Prayer of Healing,1
+J4X_uKSqUwU7STvq,Capnpunch,Mending Light,16
+J4X_uKSqUwU7STvq,Capnpunch,Flash of Light,1
+J4X_uKSqUwU7STvq,Meshoo,Heal,1
+J4X_uKSqUwU7STvq,Capnpunch,Daybreak,1
+OnzmOO7s8Gx85pUs,Palibery,Mending Light,56
+OnzmOO7s8Gx85pUs,Unimmersed,Mending Light,34
+OnzmOO7s8Gx85pUs,Mithrescence,Mending Light,27
+OnzmOO7s8Gx85pUs,Unimmersed,Daybreak,3
+OnzmOO7s8Gx85pUs,Unimmersed,Flash of Light,5
+OnzmOO7s8Gx85pUs,Micruwuave,Flash Heal,2
+OnzmOO7s8Gx85pUs,Whiteclaw,Rejuvenation,8
+OnzmOO7s8Gx85pUs,Warlyn,Mending Light,31
+OnzmOO7s8Gx85pUs,Barseer,Chain Heal,9
+OnzmOO7s8Gx85pUs,Micruwuave,Prayer of Healing,2
+OnzmOO7s8Gx85pUs,Mensacre,Chain Heal,15
+OnzmOO7s8Gx85pUs,Daybreaker,Mending Light,6
+OnzmOO7s8Gx85pUs,Lassabe,Holy Nova,7
+OnzmOO7s8Gx85pUs,Whiteclaw,Tranquility,9
+OnzmOO7s8Gx85pUs,Mensacre,Healing Wave,2
+pJHc-lQ8DWBrwkSS,Solaire,Mending Light,27
+pJHc-lQ8DWBrwkSS,Micruwuave,Prayer of Healing,11
+pJHc-lQ8DWBrwkSS,Palibery,Mending Light,22
+pJHc-lQ8DWBrwkSS,Warlyn,Mending Light,18
+pJHc-lQ8DWBrwkSS,Mithrescence,Mending Light,14
+pJHc-lQ8DWBrwkSS,Pruavis,Prayer of Healing,8
+pJHc-lQ8DWBrwkSS,Pruavis,Flash Heal,2
+pJHc-lQ8DWBrwkSS,Runesmite,Prayer of Healing,2
+pJHc-lQ8DWBrwkSS,Lassabe,Prayer of Healing,4
+pJHc-lQ8DWBrwkSS,Runesmite,Holy Nova,1
+pJHc-lQ8DWBrwkSS,Iform,Regrowth,1
+pJHc-lQ8DWBrwkSS,Lassabe,Heal,1
+pJHc-lQ8DWBrwkSS,Doodios,Rejuvenation,4
+xKDkuAztrCCWpI8b,Solaire,Mending Light,16
+xKDkuAztrCCWpI8b,Mithrescence,Mending Light,11
+xKDkuAztrCCWpI8b,Micruwuave,Prayer of Healing,9
+xKDkuAztrCCWpI8b,Lassabe,Prayer of Healing,4
+xKDkuAztrCCWpI8b,Runesmite,Prayer of Healing,1
+xKDkuAztrCCWpI8b,Warlyn,Mending Light,7
+xKDkuAztrCCWpI8b,Palibery,Mending Light,17
+xKDkuAztrCCWpI8b,Runesmite,Holy Nova,1
+xKDkuAztrCCWpI8b,Pruavis,Flash Heal,1
+xKDkuAztrCCWpI8b,Pruavis,Prayer of Healing,6
+xKDkuAztrCCWpI8b,Iform,Regrowth,1
+xKDkuAztrCCWpI8b,Lassabe,Heal,1
+xKDkuAztrCCWpI8b,Doodios,Rejuvenation,4
+bZhdiB7BC_T7GO0z,Pruavis,Heal,11
+bZhdiB7BC_T7GO0z,Bejkarna,Chain Heal,166
+bZhdiB7BC_T7GO0z,Pruavis,Flash Heal,47
+bZhdiB7BC_T7GO0z,Pruavis,Prayer of Healing,9
+bZhdiB7BC_T7GO0z,Pruavis,Lesser Heal,8
+bZhdiB7BC_T7GO0z,Bejkarna,Lesser Healing Wave,29
+bZhdiB7BC_T7GO0z,Bejkarna,Healing Wave,40
+bZhdiB7BC_T7GO0z,Pruavis,Greater Heal,9
+bZhdiB7BC_T7GO0z,Utterbutter,Lesser Healing Wave,1
+bZhdiB7BC_T7GO0z,Pruavis,Renew,6
+mrlY7cnHy7GH3lMd,Doodios,Rejuvenation,163
+mrlY7cnHy7GH3lMd,Incantations,Heathen's Light,278
+mrlY7cnHy7GH3lMd,Incantations,Mending Light,65
+mrlY7cnHy7GH3lMd,Doodios,Regrowth,158
+mrlY7cnHy7GH3lMd,Sukutakana,Renew,13
+mrlY7cnHy7GH3lMd,Totaltpsyko,Chain Heal,82
+mrlY7cnHy7GH3lMd,Totaltpsyko,Lesser Healing Wave,3
+mrlY7cnHy7GH3lMd,Mithrescence,Mending Light,42
+mrlY7cnHy7GH3lMd,Sukutakana,Holy Nova,5
+mrlY7cnHy7GH3lMd,Sukutakana,Flash Heal,17
+mrlY7cnHy7GH3lMd,Sukutakana,Heal,22
+mrlY7cnHy7GH3lMd,Sukutakana,Prayer of Healing,9
+mrlY7cnHy7GH3lMd,Totaltpsyko,Healing Wave,2
+mrlY7cnHy7GH3lMd,Sukutakana,Greater Heal,1
+mrlY7cnHy7GH3lMd,Iform,Regrowth,93
+mrlY7cnHy7GH3lMd,Iform,Rejuvenation,27
+mrlY7cnHy7GH3lMd,Iform,Swiftmend,3
+mrlY7cnHy7GH3lMd,Doodios,Swiftmend,3
+mrlY7cnHy7GH3lMd,Ipe,Tranquility,1
+FqsAH7NQHrY-GDYl,Pruavis,Flash Heal,1
+FqsAH7NQHrY-GDYl,Pruavis,Renew,2
+FqsAH7NQHrY-GDYl,Mithrescence,Mending Light,3
+FqsAH7NQHrY-GDYl,Solaire,Mending Light,9
+FqsAH7NQHrY-GDYl,Palibery,Mending Light,4
+FqsAH7NQHrY-GDYl,Farsider,Mending Light,1
+FqsAH7NQHrY-GDYl,Wulf,Flash of Light,2
+FqsAH7NQHrY-GDYl,Warlyn,Mending Light,2
+FqsAH7NQHrY-GDYl,Wulf,Daybreak,1
+FqsAH7NQHrY-GDYl,Lightavenger,Mending Light,1
+FqsAH7NQHrY-GDYl,Pruavis,Prayer of Healing,1
+FqsAH7NQHrY-GDYl,Arthala,Tranquility,9
+qT9euCMi83mKb0z7,Unimmersed,Mending Light,22
+qT9euCMi83mKb0z7,Palibery,Mending Light,51
+qT9euCMi83mKb0z7,Doodios,Rejuvenation,16
+qT9euCMi83mKb0z7,Healurhide,Chain Heal,21
+qT9euCMi83mKb0z7,Unimmersed,Daybreak,1
+qT9euCMi83mKb0z7,Micruwuave,Holy Nova,1
+qT9euCMi83mKb0z7,Micruwuave,Prayer of Healing,8
+qT9euCMi83mKb0z7,Arthala,Tranquility,5
+qT9euCMi83mKb0z7,Doodios,Regrowth,18
+qT9euCMi83mKb0z7,Micruwuave,Flash Heal,5
+qT9euCMi83mKb0z7,Unimmersed,Flash of Light,3
+qT9euCMi83mKb0z7,Doodios,Tranquility,9
+qT9euCMi83mKb0z7,Warlyn,Mending Light,9
+qT9euCMi83mKb0z7,Healurhide,Healing Wave,8
+qT9euCMi83mKb0z7,Doodios,Healing Touch,2
+aKTsWFBgpXUBRieQ,Puavis,Flash of Light,1
+aKTsWFBgpXUBRieQ,Kersala,Chain Heal,6
+aKTsWFBgpXUBRieQ,Doodios,Regrowth,6
+aKTsWFBgpXUBRieQ,Doodios,Rejuvenation,4
+aKTsWFBgpXUBRieQ,Korsha,Mending Light,3
+aKTsWFBgpXUBRieQ,Orlin,Mending Light,2
+aKTsWFBgpXUBRieQ,Roggia,Mending Light,8
+aKTsWFBgpXUBRieQ,Mithrescence,Mending Light,3
+aKTsWFBgpXUBRieQ,Palibery,Mending Light,8
+aKTsWFBgpXUBRieQ,Orlin,Flash of Light,2
+aKTsWFBgpXUBRieQ,Doodios,Tranquility,3
+aKTsWFBgpXUBRieQ,Jettarlic,Tranquility,3
+aKTsWFBgpXUBRieQ,Roggia,Daybreak,1
+aKTsWFBgpXUBRieQ,Darknes,Flash of Light,2
+9Xs1CGd4yd3owoFg,Palibery,Mending Light,77
+9Xs1CGd4yd3owoFg,Korsha,Mending Light,39
+9Xs1CGd4yd3owoFg,Puavis,Mending Light,42
+9Xs1CGd4yd3owoFg,Mithrescence,Mending Light,47
+9Xs1CGd4yd3owoFg,Mensacre,Chain Heal,21
+9Xs1CGd4yd3owoFg,Diakoni,Holy Nova,12
+9Xs1CGd4yd3owoFg,Whiteclaw,Rejuvenation,16
+9Xs1CGd4yd3owoFg,Diakoni,Renew,1
+9Xs1CGd4yd3owoFg,Lassabe,Holy Nova,25
+9Xs1CGd4yd3owoFg,Diakoni,Prayer of Healing,10
+9Xs1CGd4yd3owoFg,Puavis,Daybreak,1
+9Xs1CGd4yd3owoFg,Jettarlic,Tranquility,5
+9Xs1CGd4yd3owoFg,Diakoni,Heal,2
+9Xs1CGd4yd3owoFg,Balbo,Rejuvenation,17
+9Xs1CGd4yd3owoFg,Balbo,Regrowth,12
+9Xs1CGd4yd3owoFg,Mensacre,Healing Wave,2
+9Xs1CGd4yd3owoFg,Puavis,Flash of Light,2
+9Xs1CGd4yd3owoFg,Puavis,Holy Light,1
+9Xs1CGd4yd3owoFg,Jettarlic,Rejuvenation,6
+9Xs1CGd4yd3owoFg,Diakoni,Flash Heal,1
+QGdGZMS5XzrDpKEf,Puavis,Flash of Light,1
+QGdGZMS5XzrDpKEf,Kersala,Chain Heal,6
+QGdGZMS5XzrDpKEf,Doodios,Regrowth,6
+QGdGZMS5XzrDpKEf,Doodios,Rejuvenation,4
+QGdGZMS5XzrDpKEf,Korsha,Mending Light,3
+QGdGZMS5XzrDpKEf,Orlin,Mending Light,2
+QGdGZMS5XzrDpKEf,Roggia,Mending Light,8
+QGdGZMS5XzrDpKEf,Mithrescence,Mending Light,3
+QGdGZMS5XzrDpKEf,Palibery,Mending Light,8
+QGdGZMS5XzrDpKEf,Orlin,Flash of Light,2
+QGdGZMS5XzrDpKEf,Doodios,Tranquility,3
+QGdGZMS5XzrDpKEf,Jettarlic,Tranquility,3
+QGdGZMS5XzrDpKEf,Roggia,Daybreak,1
+QGdGZMS5XzrDpKEf,Darknes,Flash of Light,2
+gA1K1N3K9WJpKjc4,Khayos,Chain Heal,205
+gA1K1N3K9WJpKjc4,Khayos,Healing Wave,55
+gA1K1N3K9WJpKjc4,Kersala,Chain Heal,112
+gA1K1N3K9WJpKjc4,Balbo,Rejuvenation,168
+gA1K1N3K9WJpKjc4,Inmate,Mending Light,23
+gA1K1N3K9WJpKjc4,Skornn,Mending Light,76
+gA1K1N3K9WJpKjc4,Incantations,Mending Light,118
+gA1K1N3K9WJpKjc4,Balbo,Swiftmend,11
+gA1K1N3K9WJpKjc4,Kersala,Lesser Healing Wave,49
+gA1K1N3K9WJpKjc4,Khayos,Lesser Healing Wave,26
+gA1K1N3K9WJpKjc4,Balbo,Regrowth,107
+gA1K1N3K9WJpKjc4,Kersala,Healing Wave,62
+gA1K1N3K9WJpKjc4,Ipe,Tranquility,6
+gA1K1N3K9WJpKjc4,Lassabe,Flash Heal,1
+gA1K1N3K9WJpKjc4,Balbo,Tranquility,9
+sXYMiyqnf-JSTLvn,Darknes,Mending Light,4
+sXYMiyqnf-JSTLvn,Mithrescence,Mending Light,8
+sXYMiyqnf-JSTLvn,Whiteclaw,Rejuvenation,14
+sXYMiyqnf-JSTLvn,Solaire,Mending Light,18
+sXYMiyqnf-JSTLvn,Capnpunch,Mending Light,22
+sXYMiyqnf-JSTLvn,Darknes,Flash of Light,5
+sXYMiyqnf-JSTLvn,Darknes,Daybreak,2
+sXYMiyqnf-JSTLvn,Kersala,Chain Heal,6
+sXYMiyqnf-JSTLvn,Capnpunch,Flash of Light,2
+sXYMiyqnf-JSTLvn,Arthala,Tranquility,5
+sXYMiyqnf-JSTLvn,Diakoni,Flash Heal,1
+sXYMiyqnf-JSTLvn,Capnpunch,Daybreak,2
+sXYMiyqnf-JSTLvn,Solaire,Holy Light,1
+sXYMiyqnf-JSTLvn,Veldrin,Mending Light,2
+GiGprxFIS_o57LJY,Brightbeards,Mending Light,73
+GiGprxFIS_o57LJY,Roggia,Mending Light,74
+GiGprxFIS_o57LJY,Brightbeards,Flash of Light,39
+GiGprxFIS_o57LJY,Brightbeards,Daybreak,14
+GiGprxFIS_o57LJY,Mohee,Prayer of Healing,40
+GiGprxFIS_o57LJY,Roggia,Lifebinding,31
+GiGprxFIS_o57LJY,Brightbeards,Holy Shock,14
+GiGprxFIS_o57LJY,Roggia,Flash of Light,72
+GiGprxFIS_o57LJY,Roggia,Holy Shock,12
+GiGprxFIS_o57LJY,Mohee,Flash Heal,14
+GiGprxFIS_o57LJY,Brightbeards,Holy Light,11
+GiGprxFIS_o57LJY,Sanare,Flash Heal,4
+GiGprxFIS_o57LJY,Sanare,Renew,26
+GiGprxFIS_o57LJY,Sanare,Prayer of Healing,12
+GiGprxFIS_o57LJY,Roggia,Daybreak,21
+GiGprxFIS_o57LJY,Brightbeards,Lifebinding,16
+GiGprxFIS_o57LJY,Diakoni,Prayer of Healing,1
+GiGprxFIS_o57LJY,Mohee,Greater Heal,1
+FWaVwa0kHlfCrpBV,Korsha,Mending Light,131
+FWaVwa0kHlfCrpBV,Swy,Mending Light,101
+FWaVwa0kHlfCrpBV,Havanji,Chain Heal,67
+FWaVwa0kHlfCrpBV,Korsha,Heathen's Light,413
+FWaVwa0kHlfCrpBV,Kersala,Chain Heal,59
+FWaVwa0kHlfCrpBV,Valstrom,Holy Nova,35
+FWaVwa0kHlfCrpBV,Valstrom,Flash Heal,28
+FWaVwa0kHlfCrpBV,Valstrom,Renew,57
+FWaVwa0kHlfCrpBV,Sourdoe,Flash of Light,64
+FWaVwa0kHlfCrpBV,Sourdoe,Daybreak,11
+FWaVwa0kHlfCrpBV,Kersala,Lesser Healing Wave,23
+FWaVwa0kHlfCrpBV,Havanji,Healing Wave,9
+FWaVwa0kHlfCrpBV,Sourdoe,Holy Light,9
+FWaVwa0kHlfCrpBV,Kersala,Healing Wave,16
+EO721yXY8jmG8yrn,Santherix,Flash of Light,19
+EO721yXY8jmG8yrn,Santherix,Daybreak,1
+EO721yXY8jmG8yrn,Farsider,Mending Light,37
+EO721yXY8jmG8yrn,Palibery,Mending Light,45
+EO721yXY8jmG8yrn,Mithrescence,Mending Light,22
+EO721yXY8jmG8yrn,Blesisi,Mending Light,24
+EO721yXY8jmG8yrn,Korsha,Mending Light,18
+EO721yXY8jmG8yrn,Roggia,Mending Light,29
+EO721yXY8jmG8yrn,Santherix,Mending Light,9
+EO721yXY8jmG8yrn,Gumohitsuchi,Mending Light,14
+EO721yXY8jmG8yrn,Capnpunch,Mending Light,7
+EO721yXY8jmG8yrn,Blesisi,Daybreak,1
+EO721yXY8jmG8yrn,Havanji,Chain Heal,17
+EO721yXY8jmG8yrn,Lassabe,Holy Nova,24
+EO721yXY8jmG8yrn,Flappybird,Tranquility,4
+EO721yXY8jmG8yrn,Capnpunch,Flash of Light,7
+EO721yXY8jmG8yrn,Capnpunch,Daybreak,3
+EO721yXY8jmG8yrn,Jettarlic,Tranquility,8
+EO721yXY8jmG8yrn,Borgarbaloo,Tranquility,1
+EO721yXY8jmG8yrn,Santherix,Holy Shock,1
+EO721yXY8jmG8yrn,Roggia,Flash of Light,3
+EO721yXY8jmG8yrn,Capnpunch,Holy Shock,1
+EO721yXY8jmG8yrn,Blesisi,Flash of Light,3
+EO721yXY8jmG8yrn,Roggia,Holy Shock,1
+EO721yXY8jmG8yrn,Havanji,Healing Wave,1
+EO721yXY8jmG8yrn,Roggia,Lifebinding,1
+EO721yXY8jmG8yrn,Roggia,Daybreak,1
+t95gH86_Gh69XRc0,Mithrescence,Mending Light,5
+t95gH86_Gh69XRc0,Kersala,Chain Heal,6
+t95gH86_Gh69XRc0,Havanji,Chain Heal,4
+t95gH86_Gh69XRc0,Farsider,Mending Light,8
+t95gH86_Gh69XRc0,Palibery,Mending Light,7
+t95gH86_Gh69XRc0,Lassabe,Prayer of Healing,1
+DdhP8Xyf0LLrWfyq,Fentdruid,Regrowth,25
+DdhP8Xyf0LLrWfyq,Fentdruid,Rejuvenation,66
+DdhP8Xyf0LLrWfyq,Fentdruid,Tranquility,10
+I4jRIexm1HitOqRX,Farsider,Mending Light,10
+I4jRIexm1HitOqRX,Mensacre,Chain Heal,15
+I4jRIexm1HitOqRX,Kersala,Chain Heal,7
+I4jRIexm1HitOqRX,Micruwuave,Holy Nova,5
+I4jRIexm1HitOqRX,Lemonade,Chain Heal,12
+I4jRIexm1HitOqRX,Lightavenger,Mending Light,11
+I4jRIexm1HitOqRX,Flappybird,Regrowth,1
+I4jRIexm1HitOqRX,Blasphemy,Prayer of Healing,29
+I4jRIexm1HitOqRX,Lemonade,Lesser Healing Wave,2
+I4jRIexm1HitOqRX,Mensacre,Healing Wave,2
+I4jRIexm1HitOqRX,Micruwuave,Prayer of Healing,3
+I4jRIexm1HitOqRX,Mithrescence,Mending Light,4
+I4jRIexm1HitOqRX,Blasphemy,Holy Nova,27
+I4jRIexm1HitOqRX,Palibery,Mending Light,16
+I4jRIexm1HitOqRX,Micruwuave,Flash Heal,5
+I4jRIexm1HitOqRX,Gumohitsuchi,Mending Light,3
+I4jRIexm1HitOqRX,Arthala,Tranquility,8
+I4jRIexm1HitOqRX,Micruwuave,Renew,3
+I4jRIexm1HitOqRX,Flappybird,Tranquility,1
+OJfFnJYsxSVUdsIT,Wulf,Daybreak,1
+OJfFnJYsxSVUdsIT,Fentdruid,Regrowth,3
+OJfFnJYsxSVUdsIT,Palibery,Mending Light,14
+OJfFnJYsxSVUdsIT,Fentdruid,Rejuvenation,14
+OJfFnJYsxSVUdsIT,Fentdruid,Tranquility,3
+OJfFnJYsxSVUdsIT,Lemonade,Chain Heal,3
+OJfFnJYsxSVUdsIT,Havanji,Chain Heal,6
+OJfFnJYsxSVUdsIT,Wulf,Mending Light,2
+OJfFnJYsxSVUdsIT,Farsider,Mending Light,5
+OJfFnJYsxSVUdsIT,Soulcrusher,Mending Light,2
+OJfFnJYsxSVUdsIT,Wulf,Flash of Light,1
+OJfFnJYsxSVUdsIT,Lightavenger,Mending Light,5
+OJfFnJYsxSVUdsIT,Iform,Tranquility,4
+3hueBkfkzxRSwePV,Palibery,Mending Light,21
+3hueBkfkzxRSwePV,Solaire,Mending Light,18
+3hueBkfkzxRSwePV,Capnpunch,Flash of Light,6
+3hueBkfkzxRSwePV,Micruwuave,Renew,2
+3hueBkfkzxRSwePV,Blesisi,Flash of Light,6
+3hueBkfkzxRSwePV,Blesisi,Daybreak,3
+3hueBkfkzxRSwePV,Lemonade,Chain Heal,16
+3hueBkfkzxRSwePV,Lassabe,Prayer of Healing,13
+3hueBkfkzxRSwePV,Micruwuave,Prayer of Healing,9
+3hueBkfkzxRSwePV,Capnpunch,Mending Light,4
+3hueBkfkzxRSwePV,Capnpunch,Daybreak,1
+3hueBkfkzxRSwePV,Micruwuave,Flash Heal,5
+3hueBkfkzxRSwePV,Lassabe,Greater Heal,1
+3hueBkfkzxRSwePV,Doodios,Regrowth,23
+3hueBkfkzxRSwePV,Malar,Tranquility,2
+3hueBkfkzxRSwePV,Mithrescence,Mending Light,9
+3hueBkfkzxRSwePV,Lemonade,Lesser Healing Wave,3
+3hueBkfkzxRSwePV,Blesisi,Holy Shock,1
+3hueBkfkzxRSwePV,Blesisi,Mending Light,5
+3hueBkfkzxRSwePV,Arthala,Tranquility,9
+3hueBkfkzxRSwePV,Doodios,Tranquility,11
+3hueBkfkzxRSwePV,Capnpunch,Holy Light,1
+4lZRjRopY3sK7xpu,Glorian,Flash Heal,70
+4lZRjRopY3sK7xpu,Buckflizard,Flash of Light,149
+4lZRjRopY3sK7xpu,Palawinn,Mending Light,198
+4lZRjRopY3sK7xpu,Glorian,Renew,114
+4lZRjRopY3sK7xpu,Buckflizard,Mending Light,80
+4lZRjRopY3sK7xpu,Buckflizard,Holy Shock,20
+4lZRjRopY3sK7xpu,Buckflizard,Daybreak,41
+4lZRjRopY3sK7xpu,Glorian,Greater Heal,16
+4lZRjRopY3sK7xpu,Glorian,Prayer of Healing,4
+4lZRjRopY3sK7xpu,Glorian,Holy Nova,11
+4lZRjRopY3sK7xpu,Hotsteppa,Lesser Healing Wave,4
+DSQyoaAxX8FPusxW,Solaire,Mending Light,34
+DSQyoaAxX8FPusxW,Kersala,Chain Heal,29
+DSQyoaAxX8FPusxW,Priesthala,Prayer of Healing,17
+DSQyoaAxX8FPusxW,Diakoni,Prayer of Healing,18
+DSQyoaAxX8FPusxW,Malar,Tranquility,4
+DSQyoaAxX8FPusxW,Blasphemy,Prayer of Healing,7
+DSQyoaAxX8FPusxW,Litany,Prayer of Healing,2
+DSQyoaAxX8FPusxW,Palibery,Mending Light,29
+DSQyoaAxX8FPusxW,Gumohitsuchi,Mending Light,6
+DSQyoaAxX8FPusxW,Diakoni,Holy Nova,50
+DSQyoaAxX8FPusxW,Diakoni,Flash Heal,5
+DSQyoaAxX8FPusxW,Blasphemy,Flash Heal,7
+DSQyoaAxX8FPusxW,Litany,Flash Heal,2
+DSQyoaAxX8FPusxW,Litany,Renew,2
+DSQyoaAxX8FPusxW,Priesthala,Flash Heal,2
+DSQyoaAxX8FPusxW,Priesthala,Holy Nova,8
+DSQyoaAxX8FPusxW,Diakoni,Heal,1
+DSQyoaAxX8FPusxW,Diakoni,Renew,2
+DSQyoaAxX8FPusxW,Blasphemy,Renew,2
+myJkLSrj5ouOoevD,Mekansm,Flash Heal,2
+myJkLSrj5ouOoevD,Aer,Mending Light,64
+myJkLSrj5ouOoevD,Mekansm,Lesser Heal,4
+myJkLSrj5ouOoevD,Mekansm,Renew,17
+myJkLSrj5ouOoevD,Mekansm,Heal,6
+myJkLSrj5ouOoevD,Solaire,Mending Light,60
+myJkLSrj5ouOoevD,Palibery,Mending Light,62
+myJkLSrj5ouOoevD,Aborabba,Mending Light,51
+myJkLSrj5ouOoevD,Priesthala,Flash Heal,4
+myJkLSrj5ouOoevD,Diakoni,Flash Heal,6
+myJkLSrj5ouOoevD,Diakoni,Prayer of Healing,2
+myJkLSrj5ouOoevD,Diakoni,Holy Nova,17
+myJkLSrj5ouOoevD,Ravenbloom,Rejuvenation,6
+myJkLSrj5ouOoevD,Priesthala,Prayer of Healing,3
+myJkLSrj5ouOoevD,Ravenbloom,Regrowth,14
+myJkLSrj5ouOoevD,Priesthala,Renew,3
+6NBcRHfihQ0cXsYl,Roggia,Mending Light,50
+6NBcRHfihQ0cXsYl,Roggia,Daybreak,29
+6NBcRHfihQ0cXsYl,Roggia,Flash of Light,120
+6NBcRHfihQ0cXsYl,Micruwuave,Flash Heal,90
+6NBcRHfihQ0cXsYl,Kinnan,Renew,87
+6NBcRHfihQ0cXsYl,Fatgargus,Rejuvenation,6
+6NBcRHfihQ0cXsYl,Micruwuave,Greater Heal,19
+6NBcRHfihQ0cXsYl,Kinnan,Greater Heal,17
+6NBcRHfihQ0cXsYl,Roggia,Holy Shock,16
+6NBcRHfihQ0cXsYl,Kinnan,Prayer of Healing,3
+6NBcRHfihQ0cXsYl,Eko,Lesser Healing Wave,1
+6NBcRHfihQ0cXsYl,Fatgargus,Regrowth,1
+6NBcRHfihQ0cXsYl,Roggia,Lifebinding,60
+6NBcRHfihQ0cXsYl,Micruwuave,Prayer of Healing,18
+6NBcRHfihQ0cXsYl,Micruwuave,Renew,3
+6NBcRHfihQ0cXsYl,Mekansm,Shadow Mend,1
+6NBcRHfihQ0cXsYl,Kinnan,Flash Heal,5
+6NBcRHfihQ0cXsYl,Mekansm,Flash Heal,1
+Sms8keCexBbGiM1s,Farsider,Mending Light,78
+Sms8keCexBbGiM1s,Lightavenger,Heathen's Light,360
+Sms8keCexBbGiM1s,Wulf,Mending Light,22
+Sms8keCexBbGiM1s,Lightavenger,Mending Light,79
+Sms8keCexBbGiM1s,Micruwuave,Renew,16
+Sms8keCexBbGiM1s,Micruwuave,Flash Heal,71
+Sms8keCexBbGiM1s,Litany,Flash Heal,163
+Sms8keCexBbGiM1s,Wulf,Flash of Light,73
+Sms8keCexBbGiM1s,Pinse,Healing Touch,61
+Sms8keCexBbGiM1s,Andeloris,Regrowth,268
+Sms8keCexBbGiM1s,Micruwuave,Prayer of Healing,33
+Sms8keCexBbGiM1s,Valstrom,Prayer of Healing,2
+Sms8keCexBbGiM1s,Litany,Prayer of Healing,14
+Sms8keCexBbGiM1s,Andeloris,Rejuvenation,88
+Sms8keCexBbGiM1s,Litany,Greater Heal,11
+Sms8keCexBbGiM1s,Valstrom,Flash Heal,13
+Sms8keCexBbGiM1s,Wulf,Daybreak,27
+Sms8keCexBbGiM1s,Litany,Renew,79
+Sms8keCexBbGiM1s,Micruwuave,Greater Heal,5
+Sms8keCexBbGiM1s,Wulf,Holy Shock,14
+Sms8keCexBbGiM1s,Wulf,Holy Light,1
+Sms8keCexBbGiM1s,Andeloris,Healing Touch,9
+Sms8keCexBbGiM1s,Valstrom,Renew,4
+Sms8keCexBbGiM1s,Lightavenger,Lay on Hands,1
+Sms8keCexBbGiM1s,Andeloris,Swiftmend,2
+Sms8keCexBbGiM1s,Litany,Heal,4
+yXqe4CvNf8eCb7qp,Gumohitsuchi,Mending Light,18
+yXqe4CvNf8eCb7qp,Micruwuave,Prayer of Healing,9
+yXqe4CvNf8eCb7qp,Palibery,Mending Light,25
+yXqe4CvNf8eCb7qp,Octaviala,Prayer of Healing,2
+yXqe4CvNf8eCb7qp,Micruwuave,Flash Heal,4
+yXqe4CvNf8eCb7qp,Octaviala,Holy Nova,1
+yXqe4CvNf8eCb7qp,Octaviala,Flash Heal,1
+yXqe4CvNf8eCb7qp,Octaviala,Greater Heal,1
+yXqe4CvNf8eCb7qp,Kinnan,Prayer of Healing,1
+yXqe4CvNf8eCb7qp,Octaviala,Heal,1
+yXqe4CvNf8eCb7qp,Fatgargus,Tranquility,2
+QOh5nALBSiXGJ8fM,Lightavenger,Mending Light,8
+QOh5nALBSiXGJ8fM,Palibery,Mending Light,8
+QOh5nALBSiXGJ8fM,Octaviala,Holy Nova,2
+QOh5nALBSiXGJ8fM,Mithrescence,Mending Light,7
+QOh5nALBSiXGJ8fM,Swy,Mending Light,8
+QOh5nALBSiXGJ8fM,Octaviala,Prayer of Healing,3
+QOh5nALBSiXGJ8fM,Darknes,Flash of Light,3
+QOh5nALBSiXGJ8fM,Kersala,Chain Heal,4
+QOh5nALBSiXGJ8fM,Hajrudin,Mending Light,3
+QOh5nALBSiXGJ8fM,Micruwuave,Prayer of Healing,1
+QOh5nALBSiXGJ8fM,Fatgargus,Tranquility,3
+QOh5nALBSiXGJ8fM,Gumohitsuchi,Mending Light,2
+QOh5nALBSiXGJ8fM,Micruwuave,Holy Nova,1
+QOh5nALBSiXGJ8fM,Darknes,Daybreak,1
+GF6ATUJcCIBKJJKZ,Litany,Prayer of Healing,10
+GF6ATUJcCIBKJJKZ,Wulf,Flash of Light,3
+GF6ATUJcCIBKJJKZ,Arthala,Tranquility,4
+GF6ATUJcCIBKJJKZ,Wulf,Holy Shock,1
+GF6ATUJcCIBKJJKZ,Micruwuave,Flash Heal,2
+GF6ATUJcCIBKJJKZ,Octaviala,Heal,1
+GF6ATUJcCIBKJJKZ,Octaviala,Greater Heal,3
+GF6ATUJcCIBKJJKZ,Octaviala,Prayer of Healing,5
+GF6ATUJcCIBKJJKZ,Micruwuave,Prayer of Healing,6
+GF6ATUJcCIBKJJKZ,Swy,Mending Light,17
+GF6ATUJcCIBKJJKZ,Farsider,Mending Light,19
+GF6ATUJcCIBKJJKZ,Palibery,Mending Light,22
+GF6ATUJcCIBKJJKZ,Gumohitsuchi,Mending Light,5
+GF6ATUJcCIBKJJKZ,Octaviala,Holy Nova,11
+GF6ATUJcCIBKJJKZ,Solaire,Mending Light,17
+GF6ATUJcCIBKJJKZ,Octaviala,Renew,2
+GF6ATUJcCIBKJJKZ,Fatgargus,Tranquility,3
+GF6ATUJcCIBKJJKZ,Jettarlic,Tranquility,6
+GF6ATUJcCIBKJJKZ,Wulf,Mending Light,9
+GF6ATUJcCIBKJJKZ,Micruwuave,Holy Nova,1
+GF6ATUJcCIBKJJKZ,Wulf,Daybreak,1
+YxQA0PXpJr0qB4H3,Micruwuave,Prayer of Healing,31
+YxQA0PXpJr0qB4H3,Octaviala,Prayer of Healing,13
+YxQA0PXpJr0qB4H3,Gumohitsuchi,Mending Light,16
+YxQA0PXpJr0qB4H3,Octaviala,Greater Heal,1
+YxQA0PXpJr0qB4H3,Micruwuave,Greater Heal,1
+YxQA0PXpJr0qB4H3,Micruwuave,Flash Heal,11
+YxQA0PXpJr0qB4H3,Kinnan,Prayer of Healing,23
+YxQA0PXpJr0qB4H3,Fatgargus,Tranquility,4
+YxQA0PXpJr0qB4H3,Kinnan,Flash Heal,5
+YxQA0PXpJr0qB4H3,Octaviala,Renew,5
+gvSYIzBo5yDQtprR,Octaviala,Holy Nova,12
+gvSYIzBo5yDQtprR,Monikebabish,Chain Heal,9
+gvSYIzBo5yDQtprR,Micruwuave,Prayer of Healing,8
+gvSYIzBo5yDQtprR,Solaire,Mending Light,5
+gvSYIzBo5yDQtprR,Octaviala,Prayer of Healing,3
+gvSYIzBo5yDQtprR,Litany,Prayer of Healing,6
+gvSYIzBo5yDQtprR,Gumohitsuchi,Mending Light,2
+gvSYIzBo5yDQtprR,Farsider,Mending Light,4
+gvSYIzBo5yDQtprR,Wulf,Mending Light,2
+gvSYIzBo5yDQtprR,Wulf,Flash of Light,1
+gvSYIzBo5yDQtprR,Capnpunch,Flash of Light,4
+gvSYIzBo5yDQtprR,Darknes,Flash of Light,14
+gvSYIzBo5yDQtprR,Darknes,Holy Shock,1
+gvSYIzBo5yDQtprR,Darknes,Daybreak,1
+gvSYIzBo5yDQtprR,Micruwuave,Holy Nova,4
+gvSYIzBo5yDQtprR,Darknes,Mending Light,1
+BJZP5It_A9Z2YrDK,Micruwuave,Holy Nova,2
+BJZP5It_A9Z2YrDK,Farsider,Mending Light,7
+BJZP5It_A9Z2YrDK,Swy,Mending Light,7
+BJZP5It_A9Z2YrDK,Gumohitsuchi,Mending Light,1
+BJZP5It_A9Z2YrDK,Jettarlic,Tranquility,2
+BJZP5It_A9Z2YrDK,Mekansm,Holy Nova,1
+BJZP5It_A9Z2YrDK,Swy,Flash of Light,1
+BJZP5It_A9Z2YrDK,Mekansm,Lesser Heal,1
+BJZP5It_A9Z2YrDK,Mekansm,Renew,1
+BJZP5It_A9Z2YrDK,Meshieldy,Heathen's Light,13
+tqCpdX9IOqxGI71z,Octaviala,Prayer of Healing,17
+tqCpdX9IOqxGI71z,Meshieldy,Heathen's Light,100
+tqCpdX9IOqxGI71z,Octaviala,Flash Heal,8
+tqCpdX9IOqxGI71z,Meshieldy,Mending Light,17
+tqCpdX9IOqxGI71z,Octaviala,Greater Heal,2
+tqCpdX9IOqxGI71z,Octaviala,Holy Nova,5
+tqCpdX9IOqxGI71z,Flappybird,Tranquility,4
+tqCpdX9IOqxGI71z,Octaviala,Renew,2
+U-GEIht8bdxHD35-,Kinnan,Unknown Spell (10961),1
+U-GEIht8bdxHD35-,Meshieldy,Heathen's Light,29
+U-GEIht8bdxHD35-,Aborabba,Mending Light,18
+U-GEIht8bdxHD35-,Wulf,Mending Light,7
+U-GEIht8bdxHD35-,Wulf,Daybreak,1
+U-GEIht8bdxHD35-,Meshieldy,Mending Light,1
+U-GEIht8bdxHD35-,Hajrudin,Flash of Light,2
+U-GEIht8bdxHD35-,Jettarlic,Tranquility,6
+U-GEIht8bdxHD35-,Trollodin,Mending Light,3
+U-GEIht8bdxHD35-,Kersala,Chain Heal,3
+U-GEIht8bdxHD35-,Mithrescence,Mending Light,5
+U-GEIht8bdxHD35-,Kinnan,Flash Heal,2
+U-GEIht8bdxHD35-,Wulf,Flash of Light,2
+U-GEIht8bdxHD35-,Hajrudin,Mending Light,1
+j3Qz6b0z2-6Za06-,Diakoni,Renew,60
+j3Qz6b0z2-6Za06-,Sanare,Renew,112
+j3Qz6b0z2-6Za06-,Diakoni,Holy Nova,26
+j3Qz6b0z2-6Za06-,Sanare,Holy Nova,95
+j3Qz6b0z2-6Za06-,Diakoni,Heal,18
+j3Qz6b0z2-6Za06-,Sanare,Flash Heal,38
+j3Qz6b0z2-6Za06-,Diakoni,Flash Heal,48
+j3Qz6b0z2-6Za06-,Diakoni,Prayer of Healing,11
+j3Qz6b0z2-6Za06-,Sanare,Prayer of Healing,2
+j3Qz6b0z2-6Za06-,Diakoni,Greater Heal,2
+j3Qz6b0z2-6Za06-,Racduck,Mending Light,45
+bWwfavFW6Z642IkM,Farsider,Mending Light,47
+bWwfavFW6Z642IkM,Meshieldy,Mending Light,31
+bWwfavFW6Z642IkM,Parm,Mending Light,19
+bWwfavFW6Z642IkM,Tortoise,Mending Light,20
+bWwfavFW6Z642IkM,Darknes,Mending Light,17
+bWwfavFW6Z642IkM,Darknes,Daybreak,1
+bWwfavFW6Z642IkM,Meshieldy,Heathen's Light,64
+bWwfavFW6Z642IkM,Darknes,Flash of Light,6
+bWwfavFW6Z642IkM,Parm,Daybreak,2
+bWwfavFW6Z642IkM,Kinnan,Flash Heal,4
+bWwfavFW6Z642IkM,Kinnan,Prayer of Healing,7
+bWwfavFW6Z642IkM,Litany,Renew,3
+bWwfavFW6Z642IkM,Litany,Prayer of Healing,3
+bWwfavFW6Z642IkM,Octaviala,Prayer of Healing,9
+bWwfavFW6Z642IkM,Octaviala,Flash Heal,3
+bWwfavFW6Z642IkM,Lassabe,Holy Nova,44
+bWwfavFW6Z642IkM,Litany,Flash Heal,1
+vQ5ySuwJO7jUss4-,Meshieldy,Mending Light,6
+vQ5ySuwJO7jUss4-,Meshieldy,Heathen's Light,32
+vQ5ySuwJO7jUss4-,Whitehammer,Heathen's Light,18
+vQ5ySuwJO7jUss4-,Kinnan,Prayer of Healing,3
+vQ5ySuwJO7jUss4-,Farsider,Mending Light,8
+vQ5ySuwJO7jUss4-,Kinnan,Flash Heal,1
+vQ5ySuwJO7jUss4-,Whitehammer,Mending Light,4
+vQ5ySuwJO7jUss4-,Mekansm,Renew,2
+vQ5ySuwJO7jUss4-,Darknes,Flash of Light,5
+vQ5ySuwJO7jUss4-,Darknes,Mending Light,1
+yD4w9D4RRajmjSXu,Octaviala,Flash Heal,3
+yD4w9D4RRajmjSXu,Octaviala,Prayer of Healing,7
+yD4w9D4RRajmjSXu,Parm,Flash of Light,7
+yD4w9D4RRajmjSXu,Kinnan,Prayer of Healing,7
+yD4w9D4RRajmjSXu,Micruwuave,Prayer of Healing,5
+yD4w9D4RRajmjSXu,Darknes,Flash of Light,9
+yD4w9D4RRajmjSXu,Meshieldy,Mending Light,9
+yD4w9D4RRajmjSXu,Meshieldy,Heathen's Light,24
+yD4w9D4RRajmjSXu,Kinnan,Flash Heal,3
+yD4w9D4RRajmjSXu,Doodios,Regrowth,7
+yD4w9D4RRajmjSXu,Parm,Mending Light,3
+yD4w9D4RRajmjSXu,Borgarbaloo,Tranquility,9
+yD4w9D4RRajmjSXu,Darknes,Mending Light,2
+yD4w9D4RRajmjSXu,Capnpunch,Flash of Light,3
+yD4w9D4RRajmjSXu,Capnpunch,Holy Shock,1
+yD4w9D4RRajmjSXu,Doodios,Tranquility,4
+yD4w9D4RRajmjSXu,Micruwuave,Flash Heal,2
+yD4w9D4RRajmjSXu,Parm,Daybreak,1
+ECU5FdDTTY7t4-Ky,Litany,Flash Heal,144
+ECU5FdDTTY7t4-Ky,Whiteclaw,Rejuvenation,138
+ECU5FdDTTY7t4-Ky,Parm,Flash of Light,121
+ECU5FdDTTY7t4-Ky,Litany,Renew,90
+ECU5FdDTTY7t4-Ky,Sourdoe,Holy Light,9
+ECU5FdDTTY7t4-Ky,Sourdoe,Flash of Light,57
+ECU5FdDTTY7t4-Ky,Whiteclaw,Regrowth,175
+ECU5FdDTTY7t4-Ky,Sourdoe,Daybreak,7
+ECU5FdDTTY7t4-Ky,Parm,Daybreak,29
+ECU5FdDTTY7t4-Ky,Parm,Mending Light,24
+ECU5FdDTTY7t4-Ky,Parm,Holy Shock,13
+ECU5FdDTTY7t4-Ky,Litany,Prayer of Healing,4
+ECU5FdDTTY7t4-Ky,Parm,Holy Light,3
+ECU5FdDTTY7t4-Ky,Whiteclaw,Swiftmend,4
+ECU5FdDTTY7t4-Ky,Sourdoe,Mending Light,4
+ECU5FdDTTY7t4-Ky,Litany,Greater Heal,1
+ECU5FdDTTY7t4-Ky,Litany,Heal,4
+PrELCBLY2xVWvfYW,Octaviala,Flash Heal,7
+PrELCBLY2xVWvfYW,Priesthala,Flash Heal,8
+PrELCBLY2xVWvfYW,Octaviala,Prayer of Healing,4
+PrELCBLY2xVWvfYW,Priesthala,Holy Nova,9
+PrELCBLY2xVWvfYW,Litany,Prayer of Healing,2
+PrELCBLY2xVWvfYW,Priesthala,Prayer of Healing,6
+PrELCBLY2xVWvfYW,Mithrescence,Mending Light,11
+PrELCBLY2xVWvfYW,Blesisi,Mending Light,13
+PrELCBLY2xVWvfYW,Nzi,Lesser Healing Wave,2
+PrELCBLY2xVWvfYW,Priesthala,Renew,3
+PrELCBLY2xVWvfYW,Octaviala,Holy Nova,2
+PrELCBLY2xVWvfYW,Litany,Flash Heal,5
+PrELCBLY2xVWvfYW,Litany,Renew,6
+7wdV-7Qf3siRXVm_,Mekansm,Holy Nova,19
+7wdV-7Qf3siRXVm_,Octaviala,Prayer of Healing,7
+7wdV-7Qf3siRXVm_,Darknes,Mending Light,3
+7wdV-7Qf3siRXVm_,Farsider,Mending Light,12
+7wdV-7Qf3siRXVm_,Mithrescence,Mending Light,4
+7wdV-7Qf3siRXVm_,Darknes,Daybreak,1
+7wdV-7Qf3siRXVm_,Octaviala,Renew,1
+7wdV-7Qf3siRXVm_,Octaviala,Flash Heal,6
+7wdV-7Qf3siRXVm_,Meshieldy,Mending Light,3
+7wdV-7Qf3siRXVm_,Parm,Flash of Light,3
+7wdV-7Qf3siRXVm_,Darknes,Flash of Light,7
+7wdV-7Qf3siRXVm_,Kinnan,Renew,5
+7wdV-7Qf3siRXVm_,Mekansm,Prayer of Healing,2
+7wdV-7Qf3siRXVm_,Kinnan,Flash Heal,1
+7wdV-7Qf3siRXVm_,Kinnan,Prayer of Healing,1
+7wdV-7Qf3siRXVm_,Parm,Mending Light,1
+7wdV-7Qf3siRXVm_,Fatgargus,Tranquility,4
+7wdV-7Qf3siRXVm_,Micruwuave,Prayer of Healing,1
+70H6bjBeERZSJ75z,Gumohitsuchi,Mending Light,3
+70H6bjBeERZSJ75z,Farsider,Mending Light,5
+70H6bjBeERZSJ75z,Whitehammer,Heathen's Light,26
+70H6bjBeERZSJ75z,Darknes,Flash of Light,5
+70H6bjBeERZSJ75z,Darknes,Holy Shock,1
+70H6bjBeERZSJ75z,Darknes,Daybreak,3
+70H6bjBeERZSJ75z,Whitehammer,Mending Light,4
+70H6bjBeERZSJ75z,Litany,Flash Heal,2
+70H6bjBeERZSJ75z,Kinnan,Renew,3
+DiD0C3lkfWnX0SMD,Palawinn,Mending Light,62
+DiD0C3lkfWnX0SMD,Tortoise,Mending Light,68
+DiD0C3lkfWnX0SMD,Swy,Mending Light,55
+DiD0C3lkfWnX0SMD,Swy,Flash of Light,13
+DiD0C3lkfWnX0SMD,Gumby,Flash of Light,7
+DiD0C3lkfWnX0SMD,Swy,Holy Shock,2
+DiD0C3lkfWnX0SMD,Swy,Daybreak,7
+DiD0C3lkfWnX0SMD,Gumby,Mending Light,1
+DiD0C3lkfWnX0SMD,Ardist,Tranquility,4
+5fCiMQmh0nFoLLPl,Darknes,Mending Light,2
+5fCiMQmh0nFoLLPl,Darknes,Flash of Light,17
+5fCiMQmh0nFoLLPl,Micruwuave,Holy Nova,5
+5fCiMQmh0nFoLLPl,Litany,Prayer of Healing,9
+5fCiMQmh0nFoLLPl,Doodios,Regrowth,14
+5fCiMQmh0nFoLLPl,Parm,Flash of Light,2
+5fCiMQmh0nFoLLPl,Doodios,Rejuvenation,2
+5fCiMQmh0nFoLLPl,Micruwuave,Prayer of Healing,5
+5fCiMQmh0nFoLLPl,Doodios,Tranquility,8
+5fCiMQmh0nFoLLPl,Darknes,Daybreak,1
+5fCiMQmh0nFoLLPl,Farsider,Mending Light,6
+5fCiMQmh0nFoLLPl,Helmoo,Mending Light,4
+5fCiMQmh0nFoLLPl,Darknes,Holy Shock,1
+5fCiMQmh0nFoLLPl,Litany,Renew,1
+5fCiMQmh0nFoLLPl,Gumohitsuchi,Mending Light,2
+5fCiMQmh0nFoLLPl,Micruwuave,Greater Heal,2
+5fCiMQmh0nFoLLPl,Micruwuave,Renew,4
+5fCiMQmh0nFoLLPl,Micruwuave,Flash Heal,2
+5fCiMQmh0nFoLLPl,Litany,Holy Nova,10
+5fCiMQmh0nFoLLPl,Parm,Mending Light,1
+sZgBNGwjsMeulK9E,Octaviala,Flash Heal,103
+sZgBNGwjsMeulK9E,Parm,Flash of Light,216
+sZgBNGwjsMeulK9E,Parm,Holy Light,15
+sZgBNGwjsMeulK9E,Parm,Lifebinding,106
+sZgBNGwjsMeulK9E,Octaviala,Renew,86
+sZgBNGwjsMeulK9E,Parm,Daybreak,81
+sZgBNGwjsMeulK9E,Parm,Mending Light,36
+sZgBNGwjsMeulK9E,Parm,Holy Shock,43
+sZgBNGwjsMeulK9E,Octaviala,Prayer of Healing,23
+sZgBNGwjsMeulK9E,Malar,Rejuvenation,6

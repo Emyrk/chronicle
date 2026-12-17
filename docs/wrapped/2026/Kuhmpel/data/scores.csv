@@ -1,0 +1,535 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Baron Geddon,2026-07-29 18:18:27.322+00,Restoration,hps,53,31,64,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Basalthar & Smoldaris,2026-07-29 18:49:09.512+00,Restoration,hps,86,10,65,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Garr,2026-07-29 18:13:05.532+00,Restoration,hps,95,4,65,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Golemagg the Incinerator,2026-07-29 18:38:26.528+00,Restoration,hps,69,21,66,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Lucifron,2026-07-29 18:42:27.98+00,Restoration,hps,88,9,65,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Magmadar,2026-07-29 18:46:00.017+00,Restoration,hps,72,19,64,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Majordomo Executus,2026-07-29 19:01:42.955+00,Restoration,hps,94,4,62,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Ragnaros,2026-07-29 19:11:01.574+00,Restoration,hps,97,3,62,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Shazzrah,2026-07-29 18:20:40.261+00,Restoration,hps,28,47,64,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Sorcerer-Thane Thaurissan,2026-07-29 18:55:26.355+00,Restoration,hps,45,36,63,ok
+Kuhmpel,70S6_WP54_FyoC90,Molten Core,Sulfuron Harbinger,2026-07-29 18:34:07.4+00,Restoration,hps,93,5,65,ok
+Kuhmpel,FJDm2ksMc_MEo5Qo,Onyxia's Lair,Broodcommander Axelus,2026-07-29 19:23:05.676+00,Restoration,hps,85,10,58,ok
+Kuhmpel,FJDm2ksMc_MEo5Qo,Onyxia's Lair,Onyxia,2026-07-29 19:33:36.26+00,Restoration,hps,90,7,60,ok
+Kuhmpel,EJW1AWffrjrJBiVw,Onyxia's Lair,Broodcommander Axelus,2026-08-02 18:21:00.195+00,Restoration,hps,98,3,73,ok
+Kuhmpel,EJW1AWffrjrJBiVw,Onyxia's Lair,Onyxia,2026-08-02 18:45:14.257+00,Restoration,hps,84,13,76,ok
+Kuhmpel,fBlc4A7k6Z7sOlz0,Molten Core,Golemagg the Incinerator,2026-08-05 18:34:37.679+00,Restoration,hps,83,19,109,ok
+Kuhmpel,fBlc4A7k6Z7sOlz0,Molten Core,Lucifron,2026-08-05 18:40:45.015+00,Restoration,hps,96,5,103,ok
+Kuhmpel,fBlc4A7k6Z7sOlz0,Molten Core,Majordomo Executus,2026-08-05 18:59:34.88+00,Restoration,hps,77,25,105,ok
+Kuhmpel,fBlc4A7k6Z7sOlz0,Molten Core,Ragnaros,2026-08-05 19:08:06.408+00,Restoration,hps,96,5,107,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Basalthar & Smoldaris,2026-09-01 18:10:28.916+00,Restoration,hps,69,95,308,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Golemagg the Incinerator,2026-09-01 18:21:41.807+00,Restoration,hps,44,176,310,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Magmadar,2026-09-01 18:07:30.097+00,Restoration,hps,54,141,304,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Majordomo Executus,2026-09-01 18:26:12.552+00,Restoration,hps,92,26,307,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Ragnaros,2026-09-01 18:35:33.366+00,Restoration,hps,51,153,307,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Sorcerer-Thane Thaurissan,2026-09-01 18:16:38.852+00,Restoration,hps,24,236,310,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Basalthar & Smoldaris,2026-09-01 18:10:28.916+00,Restoration,hps,73,142,519,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Golemagg the Incinerator,2026-09-01 18:21:41.807+00,Restoration,hps,56,228,512,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Magmadar,2026-09-01 18:07:30.097+00,Restoration,hps,60,201,500,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Majordomo Executus,2026-09-01 18:26:12.552+00,Restoration,hps,95,28,509,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Ragnaros,2026-09-01 18:35:33.366+00,Restoration,hps,57,223,520,ok
+Kuhmpel,RH40gx0eh4lXMTbH,Molten Core,Sorcerer-Thane Thaurissan,2026-09-01 18:16:38.852+00,Restoration,hps,27,381,519,ok
+Kuhmpel,Vs2VmodNZg66p3rR,Onyxia's Lair,Broodcommander Axelus,2026-08-16 18:22:49.521+00,Restoration,hps,78,38,168,ok
+Kuhmpel,Vs2VmodNZg66p3rR,Onyxia's Lair,Onyxia,2026-08-16 18:33:25.011+00,Restoration,hps,49,86,168,ok
+Kuhmpel,Vs2VmodNZg66p3rR,Onyxia's Lair,Broodcommander Axelus,2026-08-16 18:22:49.521+00,Restoration,hps,83,47,277,ok
+Kuhmpel,Vs2VmodNZg66p3rR,Onyxia's Lair,Onyxia,2026-08-16 18:33:25.011+00,Restoration,hps,56,123,278,ok
+Kuhmpel,CINyzTlhYaCBEAqU,Molten Core,Baron Geddon,2026-08-05 18:21:47.225+00,Restoration,hps,93,8,109,ok
+Kuhmpel,CINyzTlhYaCBEAqU,Molten Core,Garr,2026-08-05 18:15:07.023+00,Restoration,hps,24,83,108,ok
+Kuhmpel,CINyzTlhYaCBEAqU,Molten Core,Shazzrah,2026-08-05 18:25:17.451+00,Restoration,hps,56,48,108,ok
+Kuhmpel,CINyzTlhYaCBEAqU,Molten Core,Sorcerer-Thane Thaurissan,2026-08-05 18:52:33.183+00,Restoration,hps,38,68,108,ok
+Kuhmpel,CINyzTlhYaCBEAqU,Molten Core,Sulfuron Harbinger,2026-08-05 18:30:49.677+00,Restoration,hps,63,41,109,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Baron Geddon,2026-08-19 18:17:31.747+00,Restoration,hps,16,180,212,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Basalthar & Smoldaris,2026-08-19 18:39:58.864+00,Restoration,hps,87,27,207,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Garr,2026-08-19 18:12:33.32+00,Restoration,hps,47,112,208,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Golemagg the Incinerator,2026-08-19 18:30:25.156+00,Restoration,hps,57,92,209,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Incindis,2026-08-19 18:04:47.572+00,Restoration,hps,57,83,193,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Lucifron,2026-08-19 18:34:23.524+00,Restoration,hps,83,36,203,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Magmadar,2026-08-19 18:36:50.789+00,Restoration,hps,92,17,203,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Majordomo Executus,2026-08-19 18:52:34.405+00,Restoration,hps,90,21,208,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Ragnaros,2026-08-19 18:59:37.277+00,Restoration,hps,92,17,211,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Shazzrah,2026-08-19 18:20:20.192+00,Restoration,hps,61,83,209,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Sorcerer-Thane Thaurissan,2026-08-19 18:46:54.435+00,Restoration,hps,9,193,210,ok
+Kuhmpel,GssS6lALPMH4e0yT,Molten Core,Sulfuron Harbinger,2026-08-19 18:26:52.761+00,Restoration,hps,92,17,212,ok
+Kuhmpel,xFopv8YodlYKyHZf,Onyxia's Lair,Broodcommander Axelus,2026-09-02 19:05:39.211+00,Restoration,hps,90,31,301,ok
+Kuhmpel,xFopv8YodlYKyHZf,Onyxia's Lair,Onyxia,2026-09-02 19:41:38.947+00,Restoration,hps,49,155,303,ok
+Kuhmpel,Sg-3d_IXecn0jrXP,Molten Core,Majordomo Executus,2026-09-02 18:48:25.676+00,Restoration,hps,95,18,316,ok
+Kuhmpel,Sg-3d_IXecn0jrXP,Molten Core,Ragnaros,2026-09-02 18:55:06.449+00,Restoration,hps,90,32,317,ok
+Kuhmpel,Sg-3d_IXecn0jrXP,Molten Core,Sorcerer-Thane Thaurissan,2026-09-02 18:41:46.087+00,Restoration,hps,83,56,318,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Baron Geddon,2026-09-27 18:18:41.876+00,Restoration,hps,67,154,457,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Basalthar & Smoldaris,2026-09-27 18:38:35.519+00,Restoration,hps,37,288,458,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Garr,2026-09-27 18:13:51.491+00,Restoration,hps,91,40,450,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Golemagg the Incinerator,2026-09-27 18:30:55.32+00,Restoration,hps,73,123,447,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Lucifron,2026-09-27 18:33:35.837+00,Restoration,hps,82,79,438,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Magmadar,2026-09-27 18:35:59.626+00,Restoration,hps,35,291,443,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Majordomo Executus,2026-09-27 18:50:46.257+00,Restoration,hps,91,43,454,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Ragnaros,2026-09-27 18:58:15.789+00,Restoration,hps,34,304,458,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Shazzrah,2026-09-27 18:21:48.265+00,Restoration,hps,59,189,456,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Sorcerer-Thane Thaurissan,2026-09-27 18:44:21.775+00,Restoration,hps,59,184,453,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Sulfuron Harbinger,2026-09-27 18:27:21.154+00,Restoration,hps,31,316,458,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Baron Geddon,2026-09-27 18:18:41.876+00,Restoration,hps,74,202,766,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Basalthar & Smoldaris,2026-09-27 18:38:35.519+00,Restoration,hps,47,411,770,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Garr,2026-09-27 18:13:51.491+00,Restoration,hps,93,52,756,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Golemagg the Incinerator,2026-09-27 18:30:55.32+00,Restoration,hps,80,150,753,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Lucifron,2026-09-27 18:33:35.837+00,Restoration,hps,86,102,731,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Magmadar,2026-09-27 18:35:59.626+00,Restoration,hps,42,427,740,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Majordomo Executus,2026-09-27 18:50:46.257+00,Restoration,hps,93,53,766,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Ragnaros,2026-09-27 18:58:15.789+00,Restoration,hps,45,431,776,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Shazzrah,2026-09-27 18:21:48.265+00,Restoration,hps,66,258,758,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Sorcerer-Thane Thaurissan,2026-09-27 18:44:21.775+00,Restoration,hps,62,291,765,ok
+Kuhmpel,BBau4pWeffn9o55H,Molten Core,Sulfuron Harbinger,2026-09-27 18:27:21.154+00,Restoration,hps,45,424,763,ok
+Kuhmpel,dZu4rDZjubC4C_n0,Onyxia's Lair,Broodcommander Axelus,2026-08-09 18:03:21.426+00,Restoration,hps,83,16,92,ok
+Kuhmpel,dZu4rDZjubC4C_n0,Onyxia's Lair,Onyxia,2026-08-09 18:12:38.917+00,Restoration,hps,76,23,93,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Baron Geddon,2026-08-12 18:19:52.57+00,Restoration,hps,62,59,154,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Basalthar & Smoldaris,2026-08-12 18:42:00.685+00,Restoration,hps,74,40,151,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Garr,2026-08-12 18:14:54.593+00,Restoration,hps,91,15,153,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Golemagg the Incinerator,2026-08-12 18:32:38.179+00,Restoration,hps,93,12,154,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Incindis,2026-08-12 18:06:19.222+00,Restoration,hps,86,20,141,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Lucifron,2026-08-12 18:36:43.636+00,Restoration,hps,97,5,147,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Magmadar,2026-08-12 18:39:00.787+00,Restoration,hps,72,42,147,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Majordomo Executus,2026-08-12 18:54:28.618+00,Restoration,hps,84,25,152,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Shazzrah,2026-08-12 18:23:43.119+00,Restoration,hps,65,55,153,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Sorcerer-Thane Thaurissan,2026-08-12 18:47:58.508+00,Restoration,hps,72,45,155,ok
+Kuhmpel,fA9Ef3H17J_K55rj,Molten Core,Sulfuron Harbinger,2026-08-12 18:27:42.677+00,Restoration,hps,59,64,154,ok
+Kuhmpel,Oi63FDt4yADCxaRm,Onyxia's Lair,Broodcommander Axelus,2026-08-12 19:14:47.435+00,Restoration,hps,67,37,110,ok
+Kuhmpel,Oi63FDt4yADCxaRm,Onyxia's Lair,Onyxia,2026-08-12 19:23:53.546+00,Restoration,hps,57,48,111,ok
+Kuhmpel,4U03tSIJYGW0EuAt,Molten Core,Basalthar & Smoldaris,2026-08-05 18:46:44.148+00,Restoration,hps,84,18,104,ok
+Kuhmpel,4U03tSIJYGW0EuAt,Molten Core,Incindis,2026-08-05 18:06:49.698+00,Restoration,hps,80,20,96,ok
+Kuhmpel,4U03tSIJYGW0EuAt,Molten Core,Magmadar,2026-08-05 18:43:51.106+00,Restoration,hps,86,15,100,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Baron Geddon,2026-08-26 18:20:17.852+00,Restoration,hps,63,97,261,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Basalthar & Smoldaris,2026-08-26 18:39:39.865+00,Restoration,hps,43,147,256,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Garr,2026-08-26 18:12:42.412+00,Restoration,hps,8,235,255,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Golemagg the Incinerator,2026-08-26 18:30:50.046+00,Restoration,hps,76,62,256,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Incindis,2026-08-26 18:04:07.85+00,Restoration,hps,55,107,238,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Lucifron,2026-08-26 18:34:28.597+00,Restoration,hps,90,26,250,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Magmadar,2026-08-26 18:36:27.598+00,Restoration,hps,59,105,252,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Majordomo Executus,2026-08-26 18:51:39.338+00,Restoration,hps,98,6,257,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Ragnaros,2026-08-26 18:58:26.636+00,Restoration,hps,97,9,257,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Sorcerer-Thane Thaurissan,2026-08-26 18:45:30.779+00,Restoration,hps,72,74,258,ok
+Kuhmpel,9b9261d5-55c4-45f9-b991-af24611119ae,Molten Core,Sulfuron Harbinger,2026-08-26 18:26:51.757+00,Restoration,hps,98,7,261,ok
+Kuhmpel,5378c120-02cf-4e35-b90b-7a32ce1fb6e3,Onyxia's Lair,Broodcommander Axelus,2026-08-26 19:10:50.085+00,Restoration,hps,94,13,207,ok
+Kuhmpel,5378c120-02cf-4e35-b90b-7a32ce1fb6e3,Onyxia's Lair,Onyxia,2026-08-26 19:19:01.188+00,Restoration,hps,80,44,212,ok
+Kuhmpel,1hOH8uxBT91-gs3p,Onyxia's Lair,Broodcommander Axelus,2026-09-27 19:11:33.44+00,Restoration,hps,86,65,443,ok
+Kuhmpel,1hOH8uxBT91-gs3p,Onyxia's Lair,Onyxia,2026-09-27 19:19:57.286+00,Restoration,hps,64,158,441,ok
+Kuhmpel,1hOH8uxBT91-gs3p,Onyxia's Lair,Broodcommander Axelus,2026-09-27 19:11:33.44+00,Restoration,hps,88,81,653,ok
+Kuhmpel,1hOH8uxBT91-gs3p,Onyxia's Lair,Onyxia,2026-09-27 19:19:57.286+00,Restoration,hps,70,197,654,ok
+Kuhmpel,web0RLLp_VEYb-Jd,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-13 20:20:19.273+00,Restoration,hps,92,8,87,ok
+Kuhmpel,web0RLLp_VEYb-Jd,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-13 20:03:28.579+00,Restoration,hps,90,10,92,ok
+Kuhmpel,web0RLLp_VEYb-Jd,Lower Tower of Karazhan,Grizikil,2026-09-13 20:14:33.282+00,Restoration,hps,84,15,87,ok
+Kuhmpel,web0RLLp_VEYb-Jd,Lower Tower of Karazhan,Lord Blackwald II,2026-09-13 19:56:58.242+00,Restoration,hps,96,4,86,ok
+Kuhmpel,web0RLLp_VEYb-Jd,Lower Tower of Karazhan,Moroes,2026-09-13 20:31:46.787+00,Restoration,hps,52,43,87,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Broodlord Lashlayer,2026-11-11 19:30:33.587+00,Enhancement,dps,28,30,40,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Chromaggus,2026-11-11 20:18:05.886+00,Enhancement,dps,39,23,36,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Ebonroc,2026-11-11 20:06:08.253+00,Enhancement,dps,1,38,37,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Ezzel Darkbrewer,2026-11-11 19:59:39.409+00,Enhancement,dps,15,33,37,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Firemaw,2026-11-11 19:44:19.745+00,Enhancement,dps,34,27,39,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Flamegor,2026-11-11 20:09:45.054+00,Enhancement,dps,28,28,37,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Nefarian,2026-11-11 20:37:10.079+00,Enhancement,dps,35,24,35,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Razorgore the Untamed,2026-11-11 19:10:11.317+00,Enhancement,dps,36,28,42,ok
+Kuhmpel,FfiRjkx9A8Js403d,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-11 19:13:53.504+00,Enhancement,dps,21,33,40,ok
+Kuhmpel,kPEvRrm7cvYx2dq0,Onyxia's Lair,Broodcommander Axelus,2026-11-11 20:58:01.898+00,Enhancement,dps,24,120,157,ok
+Kuhmpel,kPEvRrm7cvYx2dq0,Onyxia's Lair,Onyxia,2026-11-11 20:52:15.731+00,Enhancement,dps,48,85,162,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Baron Geddon,2026-09-13 18:11:38.522+00,Restoration,hps,74,100,388,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Basalthar & Smoldaris,2026-09-13 18:32:33.014+00,Restoration,hps,62,147,385,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Garr,2026-09-13 18:06:02.777+00,Restoration,hps,100,1,382,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Golemagg the Incinerator,2026-09-13 18:22:07.003+00,Restoration,hps,89,42,378,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Lucifron,2026-09-13 18:26:12.887+00,Restoration,hps,96,17,370,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Magmadar,2026-09-13 18:28:47.184+00,Restoration,hps,75,96,376,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Majordomo Executus,2026-09-13 18:46:14.059+00,Restoration,hps,73,102,380,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Ragnaros,2026-09-13 18:56:18.518+00,Restoration,hps,88,46,385,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Shazzrah,2026-09-13 18:13:40.541+00,Restoration,hps,57,166,386,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 18:39:23.606+00,Restoration,hps,52,184,384,ok
+Kuhmpel,6iSdKmOndeu7-v4E,Molten Core,Sulfuron Harbinger,2026-09-13 18:18:11.441+00,Restoration,hps,61,152,390,ok
+Kuhmpel,lZMCA3yMkQSXyaXd,Onyxia's Lair,Broodcommander Axelus,2026-09-13 19:07:21.332+00,Restoration,hps,72,106,368,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Baron Geddon,2026-10-07 18:13:50.882+00,Restoration,hps,78,102,461,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Basalthar & Smoldaris,2026-10-07 18:31:09.964+00,Restoration,hps,71,136,467,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Garr,2026-10-07 18:09:54.068+00,Restoration,hps,98,9,455,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Golemagg the Incinerator,2026-10-07 18:23:09.46+00,Restoration,hps,60,183,450,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Incindis,2026-10-07 18:03:30.739+00,Restoration,hps,53,199,422,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Lucifron,2026-10-07 18:26:17.575+00,Restoration,hps,85,67,453,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Magmadar,2026-10-07 18:28:21.956+00,Restoration,hps,84,76,459,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Majordomo Executus,2026-10-07 18:41:41.545+00,Restoration,hps,89,51,459,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Ragnaros,2026-10-07 18:49:12.164+00,Restoration,hps,32,312,461,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Shazzrah,2026-10-07 18:15:45.194+00,Restoration,hps,90,48,459,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Sorcerer-Thane Thaurissan,2026-10-07 18:36:09.657+00,Restoration,hps,58,193,458,ok
+Kuhmpel,29729cc9-52af-4d17-8ce7-9dba5a4e1134,Molten Core,Sulfuron Harbinger,2026-10-07 18:19:51.583+00,Restoration,hps,59,189,460,ok
+Kuhmpel,IaqXoJKqsdi7i-y0,Onyxia's Lair,Onyxia,2026-09-13 19:32:15.665+00,Restoration,hps,84,61,367,ok
+Kuhmpel,0byqhi46BDYdEQIf,Onyxia's Lair,Broodcommander Axelus,2026-10-07 19:14:37.08+00,Restoration,hps,98,11,460,ok
+Kuhmpel,0byqhi46BDYdEQIf,Onyxia's Lair,Onyxia,2026-10-07 19:05:31.788+00,Restoration,hps,78,103,461,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Baron Geddon,2026-11-15 19:17:30.867+00,Enhancement,dps,45,94,169,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Basalthar & Smoldaris,2026-11-15 19:37:04.535+00,Enhancement,dps,9,157,170,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Garr,2026-11-15 19:14:04.808+00,Enhancement,dps,64,62,170,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Golemagg the Incinerator,2026-11-15 19:28:45.901+00,Enhancement,dps,41,105,175,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Incindis,2026-11-15 19:06:13.573+00,Enhancement,dps,23,127,163,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Lucifron,2026-11-15 19:32:35.976+00,Enhancement,dps,52,78,162,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Magmadar,2026-11-15 19:34:45.938+00,Enhancement,dps,50,85,169,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Majordomo Executus,2026-11-15 19:50:46.441+00,Enhancement,dps,59,74,179,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Ragnaros,2026-11-15 19:59:32.307+00,Enhancement,dps,35,111,169,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Shazzrah,2026-11-15 19:20:39.892+00,Enhancement,dps,45,93,169,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Sorcerer-Thane Thaurissan,2026-11-15 19:42:33.986+00,Enhancement,dps,37,110,174,ok
+Kuhmpel,1hhou9ufq7vcQMoe,Molten Core,Sulfuron Harbinger,2026-11-15 19:25:17.881+00,Enhancement,dps,54,83,176,ok
+Kuhmpel,CYR6VVGT9BIUmfyp,Onyxia's Lair,Broodcommander Axelus,2026-11-15 20:22:41.15+00,Enhancement,dps,58,70,164,ok
+Kuhmpel,CYR6VVGT9BIUmfyp,Onyxia's Lair,Onyxia,2026-11-15 20:16:09.339+00,Enhancement,dps,52,82,167,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,Bloodlord Mandokir,2026-11-15 21:32:53.713+00,Restoration,hps,90,40,373,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,Gahz'ranka,2026-11-15 21:12:24.573+00,Restoration,hps,91,28,283,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,Hakkar,2026-11-15 21:56:09.696+00,Restoration,hps,99,5,379,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,High Priestess Arlokk,2026-11-15 21:07:18.581+00,Restoration,hps,87,47,353,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,High Priestess Jeklik,2026-11-15 21:45:44.434+00,Restoration,hps,28,271,377,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,High Priest Thekal,2026-11-15 21:17:22.574+00,Restoration,hps,87,49,382,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,High Priest Venoxis,2026-11-15 21:36:29.967+00,Restoration,hps,75,97,377,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,Jin'do the Hexxer,2026-11-15 21:49:46.999+00,Restoration,hps,70,115,376,ok
+Kuhmpel,Pbu4XnCkSRh1vDIo,Zul'Gurub,Wushoolay,2026-11-15 21:24:34.904+00,Restoration,hps,89,4,24,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Baron Geddon,2026-09-16 18:24:51.968+00,Restoration,hps,3,391,403,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Basalthar & Smoldaris,2026-09-16 18:45:46.228+00,Restoration,hps,66,138,402,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Garr,2026-09-16 18:19:36.488+00,Restoration,hps,99,5,397,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Golemagg the Incinerator,2026-09-16 18:35:38.711+00,Restoration,hps,68,126,394,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Incindis,2026-09-16 18:12:09.363+00,Restoration,hps,89,43,365,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Lucifron,2026-09-16 18:40:40.426+00,Restoration,hps,88,48,387,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Magmadar,2026-09-16 18:43:08.297+00,Restoration,hps,42,230,392,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Majordomo Executus,2026-09-16 18:57:20.888+00,Restoration,hps,67,134,399,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Ragnaros,2026-09-16 19:04:33.673+00,Restoration,hps,91,37,401,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Shazzrah,2026-09-16 18:26:59.659+00,Restoration,hps,85,62,401,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Sorcerer-Thane Thaurissan,2026-09-16 18:51:34.821+00,Restoration,hps,24,305,400,ok
+Kuhmpel,kqyxQ4tDeusgOI-1,Molten Core,Sulfuron Harbinger,2026-09-16 18:31:48.268+00,Restoration,hps,55,184,405,ok
+Kuhmpel,60Fwx35D3eUl0TcR,Onyxia's Lair,Broodcommander Axelus,2026-09-16 19:16:32.004+00,Restoration,hps,92,34,385,ok
+Kuhmpel,BtqII3uvMiyKeFk8,Onyxia's Lair,Onyxia,2026-09-16 19:24:36.58+00,Restoration,hps,55,173,384,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Bloodlord Mandokir,2026-10-07 20:28:50.978+00,Restoration,hps,68,41,125,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Gahz'ranka,2026-10-07 20:10:29.708+00,Restoration,hps,11,63,69,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Hakkar,2026-10-07 20:48:59.411+00,Restoration,hps,62,46,120,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priestess Arlokk,2026-10-07 20:08:04.213+00,Restoration,hps,77,26,107,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priestess Jeklik,2026-10-07 20:44:04.927+00,Restoration,hps,73,34,119,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priestess Mar'li,2026-10-07 20:35:01.047+00,Restoration,hps,14,84,97,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priest Thekal,2026-10-07 20:13:36.391+00,Restoration,hps,77,30,127,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priest Venoxis,2026-10-07 20:37:17.36+00,Restoration,hps,28,87,120,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Jin'do the Hexxer,2026-10-07 20:01:27.544+00,Restoration,hps,22,101,128,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Bloodlord Mandokir,2026-10-07 20:28:50.978+00,Restoration,hps,57,30,67,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Gahz'ranka,2026-10-07 20:10:29.708+00,Restoration,hps,13,39,44,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Hakkar,2026-10-07 20:48:59.411+00,Restoration,hps,49,35,67,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priestess Arlokk,2026-10-07 20:08:04.213+00,Restoration,hps,77,15,61,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priestess Jeklik,2026-10-07 20:44:04.927+00,Restoration,hps,73,19,65,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priestess Mar'li,2026-10-07 20:35:01.047+00,Restoration,hps,8,64,68,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priest Thekal,2026-10-07 20:13:36.391+00,Restoration,hps,61,27,67,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,High Priest Venoxis,2026-10-07 20:37:17.36+00,Restoration,hps,26,51,68,ok
+Kuhmpel,ccak5aYrmd3hSCZd,Zul'Gurub,Jin'do the Hexxer,2026-10-07 20:01:27.544+00,Restoration,hps,17,57,67,ok
+Kuhmpel,ksef1ahBhYaBIKE-,Zul'Gurub,Gahz'ranka,2026-10-16 18:23:31.591+00,Elemental,dps,9,23,24,ok
+Kuhmpel,ksef1ahBhYaBIKE-,Zul'Gurub,Hakkar,2026-10-16 19:01:43.184+00,Elemental,dps,38,22,34,ok
+Kuhmpel,ksef1ahBhYaBIKE-,Zul'Gurub,High Priest Venoxis,2026-10-16 18:49:00.939+00,Elemental,dps,65,13,34,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Baron Geddon,2026-09-30 18:24:19.694+00,Restoration,hps,65,160,453,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Basalthar & Smoldaris,2026-09-30 18:43:17.071+00,Restoration,hps,71,136,460,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Incindis,2026-09-30 18:02:53.027+00,Restoration,hps,98,10,413,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Majordomo Executus,2026-09-30 18:58:29.09+00,Restoration,hps,77,106,453,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Baron Geddon,2026-09-30 18:24:19.694+00,Restoration,hps,72,221,782,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Basalthar & Smoldaris,2026-09-30 18:43:17.071+00,Restoration,hps,76,192,792,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Incindis,2026-09-30 18:02:53.027+00,Restoration,hps,97,25,725,ok
+Kuhmpel,4hNDgrvqRre6ZLFT,Molten Core,Majordomo Executus,2026-09-30 18:58:29.09+00,Restoration,hps,82,144,784,ok
+Kuhmpel,iFC_DqHzEsWFSnJT,Onyxia's Lair,Onyxia,2026-09-30 19:27:17.747+00,Restoration,hps,76,108,440,ok
+Kuhmpel,iFC_DqHzEsWFSnJT,Onyxia's Lair,Onyxia,2026-09-30 19:27:17.747+00,Restoration,hps,80,136,663,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Garr,2026-09-30 18:19:45.471+00,Restoration,hps,99,5,446,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Golemagg the Incinerator,2026-09-30 18:35:38.092+00,Restoration,hps,60,175,441,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Lucifron,2026-09-30 18:38:21.432+00,Restoration,hps,90,43,440,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Magmadar,2026-09-30 18:40:46.309+00,Restoration,hps,75,114,449,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Shazzrah,2026-09-30 18:26:31.564+00,Restoration,hps,47,242,451,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Sorcerer-Thane Thaurissan,2026-09-30 18:51:03.52+00,Restoration,hps,64,163,450,ok
+Kuhmpel,zrAlUu6Ibis0st9w,Molten Core,Sulfuron Harbinger,2026-09-30 18:31:51.637+00,Restoration,hps,69,143,452,ok
+Kuhmpel,xBNKYkvePi8x4MTv,Onyxia's Lair,Broodcommander Axelus,2026-09-30 19:19:08.868+00,Restoration,hps,50,220,442,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,Bloodlord Mandokir,2026-10-04 18:31:32.974+00,Restoration,hps,62,14,34,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,Hakkar,2026-10-04 19:15:46.668+00,Restoration,hps,55,16,33,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,High Priestess Arlokk,2026-10-04 18:58:46.352+00,Restoration,hps,16,28,32,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,High Priestess Jeklik,2026-10-04 18:20:22.921+00,Restoration,hps,42,20,33,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,High Priestess Mar'li,2026-10-04 18:45:45.803+00,Restoration,hps,86,6,34,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,High Priest Thekal,2026-10-04 18:52:36.972+00,Restoration,hps,15,30,34,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,High Priest Venoxis,2026-10-04 18:23:48.348+00,Restoration,hps,73,10,33,ok
+Kuhmpel,e4c7c166-d8f7-4196-846d-4fd8ac3bed7e,Zul'Gurub,Jin'do the Hexxer,2026-10-04 19:05:38.526+00,Restoration,hps,56,16,33,ok
+Kuhmpel,lhBXceHyoSh_8_Kv,Zul'Gurub,Bloodlord Mandokir,2026-10-16 18:38:34.565+00,Elemental,dps,13,29,32,ok
+Kuhmpel,lhBXceHyoSh_8_Kv,Zul'Gurub,High Priestess Mar'li,2026-10-16 18:44:55.728+00,Elemental,dps,29,23,31,ok
+Kuhmpel,gE4gad3UJzD74uSu,Onyxia's Lair,Broodcommander Axelus,2026-10-18 18:16:17.978+00,Restoration,hps,90,52,491,ok
+Kuhmpel,gE4gad3UJzD74uSu,Onyxia's Lair,Onyxia,2026-10-18 18:09:47.612+00,Restoration,hps,60,196,489,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:51:39.651+00,Elemental,dps,64,15,39,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,Gahz'ranka,2026-10-18 19:13:12.254+00,Elemental,dps,0,32,31,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,Hakkar,2026-10-18 19:29:20.332+00,Elemental,dps,79,10,41,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,High Priestess Arlokk,2026-10-18 19:17:17.636+00,Elemental,dps,85,7,40,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,High Priestess Jeklik,2026-10-18 18:42:41.448+00,Elemental,dps,61,17,40,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,High Priestess Mar'li,2026-10-18 18:58:04.389+00,Elemental,dps,85,6,37,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,High Priest Thekal,2026-10-18 19:10:42.856+00,Elemental,dps,55,20,41,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,High Priest Venoxis,2026-10-18 18:45:24.412+00,Elemental,dps,75,11,41,ok
+Kuhmpel,QQVXY-PWvKQWVwXm,Zul'Gurub,Jin'do the Hexxer,2026-10-18 19:23:41.724+00,Elemental,dps,19,33,40,ok
+Kuhmpel,9DNgle50ZuGULYky,Molten Core,Basalthar & Smoldaris,2026-10-14 18:41:55.465+00,Restoration,hps,28,344,474,ok
+Kuhmpel,9DNgle50ZuGULYky,Molten Core,Incindis,2026-10-14 18:05:08.485+00,Restoration,hps,32,291,428,ok
+Kuhmpel,9DNgle50ZuGULYky,Molten Core,Majordomo Executus,2026-10-14 18:58:41.717+00,Restoration,hps,47,246,462,ok
+Kuhmpel,9DNgle50ZuGULYky,Molten Core,Sulfuron Harbinger,2026-10-14 18:27:47.778+00,Restoration,hps,6,441,468,ok
+Kuhmpel,G86t_f16DAL2gdv9,Onyxia's Lair,Broodcommander Axelus,2026-10-14 19:30:03.278+00,Restoration,hps,81,91,479,ok
+Kuhmpel,G86t_f16DAL2gdv9,Onyxia's Lair,Onyxia,2026-10-14 19:23:39.512+00,Restoration,hps,41,283,478,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Baron Geddon,2026-10-14 18:21:42.995+00,Restoration,hps,42,272,467,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Garr,2026-10-14 18:17:54.231+00,Restoration,hps,54,214,461,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Golemagg the Incinerator,2026-10-14 18:31:23.356+00,Restoration,hps,64,167,458,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Lucifron,2026-10-14 18:36:33.787+00,Restoration,hps,37,292,459,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Magmadar,2026-10-14 18:39:01.522+00,Restoration,hps,34,311,466,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Ragnaros,2026-10-14 19:06:32.123+00,Restoration,hps,69,147,466,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Shazzrah,2026-10-14 18:23:24.155+00,Restoration,hps,81,89,464,ok
+Kuhmpel,42I_7WnxoxcOuPxl,Molten Core,Sorcerer-Thane Thaurissan,2026-10-14 18:52:57.708+00,Restoration,hps,56,207,464,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,Bloodlord Mandokir,2026-10-14 20:05:48.967+00,Restoration,hps,66,42,120,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,Gahz'ranka,2026-10-14 20:20:01.282+00,Restoration,hps,64,33,88,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,Hakkar,2026-10-14 20:35:55.773+00,Restoration,hps,99,2,122,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,High Priestess Arlokk,2026-10-14 20:24:16.989+00,Restoration,hps,99,2,113,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,High Priestess Jeklik,2026-10-14 19:56:20.565+00,Restoration,hps,86,18,120,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,High Priestess Mar'li,2026-10-14 20:12:10.272+00,Restoration,hps,64,43,114,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,High Priest Thekal,2026-10-14 20:17:58.494+00,Restoration,hps,76,30,122,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,High Priest Venoxis,2026-10-14 19:59:21.846+00,Restoration,hps,48,64,121,ok
+Kuhmpel,DicO5UyQGR5Bur2p,Zul'Gurub,Jin'do the Hexxer,2026-10-14 20:30:39.28+00,Restoration,hps,91,12,120,ok
+Kuhmpel,sRRS50WDPxTUfeoO,Molten Core,Garr,2026-11-04 20:59:07.17+00,Restoration,hps,69,181,588,ok
+Kuhmpel,sRRS50WDPxTUfeoO,Molten Core,Golemagg the Incinerator,2026-11-04 21:15:08.417+00,Restoration,hps,45,323,589,ok
+Kuhmpel,sRRS50WDPxTUfeoO,Molten Core,Lucifron,2026-11-04 21:18:54.57+00,Restoration,hps,85,87,585,ok
+Kuhmpel,sRRS50WDPxTUfeoO,Molten Core,Majordomo Executus,2026-11-04 21:34:33.572+00,Restoration,hps,67,193,589,ok
+Kuhmpel,sRRS50WDPxTUfeoO,Molten Core,Ragnaros,2026-11-04 21:41:32.544+00,Restoration,hps,95,33,586,ok
+Kuhmpel,sRRS50WDPxTUfeoO,Molten Core,Shazzrah,2026-11-04 21:07:20.999+00,Restoration,hps,72,165,589,ok
+Kuhmpel,-Dukek2D9ndp-KsD,Zul'Gurub,High Priestess Jeklik,2026-10-16 18:55:56.983+00,Elemental,dps,59,15,34,ok
+Kuhmpel,-Dukek2D9ndp-KsD,Zul'Gurub,High Priest Thekal,2026-10-16 18:27:06.642+00,Elemental,dps,62,14,34,ok
+Kuhmpel,-Dukek2D9ndp-KsD,Zul'Gurub,Jin'do the Hexxer,2026-10-16 18:13:42.92+00,Elemental,dps,83,7,32,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Garr,2026-10-21 18:10:48.641+00,Restoration,hps,67,165,495,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Golemagg the Incinerator,2026-10-21 18:26:03.759+00,Restoration,hps,51,242,494,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Incindis,2026-10-21 18:03:14.185+00,Restoration,hps,63,171,457,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Lucifron,2026-10-21 18:29:55.501+00,Restoration,hps,45,271,489,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Sorcerer-Thane Thaurissan,2026-10-21 18:39:31.366+00,Restoration,hps,40,293,489,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Sulfuron Harbinger,2026-10-21 18:21:39.119+00,Restoration,hps,72,143,499,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Garr,2026-10-21 18:10:48.641+00,Restoration,hps,77,195,833,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Golemagg the Incinerator,2026-10-21 18:26:03.759+00,Restoration,hps,63,310,829,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Incindis,2026-10-21 18:03:14.185+00,Restoration,hps,56,345,779,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Lucifron,2026-10-21 18:29:55.501+00,Restoration,hps,53,388,814,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Sorcerer-Thane Thaurissan,2026-10-21 18:39:31.366+00,Restoration,hps,45,460,828,ok
+Kuhmpel,V7H0eArZSsfvXYr5,Molten Core,Sulfuron Harbinger,2026-10-21 18:21:39.119+00,Restoration,hps,78,182,836,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Baron Geddon,2026-10-21 18:14:50.571+00,Restoration,hps,50,252,498,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Magmadar,2026-10-21 18:32:15.211+00,Restoration,hps,34,327,496,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Majordomo Executus,2026-10-21 18:45:16.206+00,Restoration,hps,71,145,491,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Ragnaros,2026-10-21 18:52:46.489+00,Restoration,hps,72,139,497,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Baron Geddon,2026-10-21 18:14:50.571+00,Restoration,hps,58,354,843,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Magmadar,2026-10-21 18:32:15.211+00,Restoration,hps,42,478,824,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Majordomo Executus,2026-10-21 18:45:16.206+00,Restoration,hps,77,189,828,ok
+Kuhmpel,ZcqF1ZdQHnZ8Ltwb,Molten Core,Ragnaros,2026-10-21 18:52:46.489+00,Restoration,hps,77,193,843,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,Bloodlord Mandokir,2026-11-17 22:41:14.51+00,Enhancement,dps,25,135,179,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,Hakkar,2026-11-17 23:33:14.99+00,Enhancement,dps,2,179,182,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,High Priestess Arlokk,2026-11-17 22:22:11.323+00,Enhancement,dps,14,144,165,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,High Priestess Jeklik,2026-11-17 22:57:14.313+00,Enhancement,dps,10,162,180,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,High Priest Thekal,2026-11-17 22:29:35.363+00,Enhancement,dps,47,93,174,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,High Priest Venoxis,2026-11-17 22:47:11.572+00,Enhancement,dps,82,33,181,ok
+Kuhmpel,vwZ9Lk5Iq3XfAblJ,Zul'Gurub,Jin'do the Hexxer,2026-11-17 22:11:47.4+00,Enhancement,dps,38,109,175,ok
+Kuhmpel,4RGxsIgyYN_PsmLF,Onyxia's Lair,Broodcommander Axelus,2026-10-25 19:16:28.855+00,Restoration,hps,95,25,536,ok
+Kuhmpel,4RGxsIgyYN_PsmLF,Onyxia's Lair,Onyxia,2026-10-25 19:09:10.744+00,Restoration,hps,98,11,531,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,Bloodlord Mandokir,2026-10-25 19:46:53.803+00,Restoration,hps,100,1,238,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,Gahz'ranka,2026-10-25 20:03:22.268+00,Restoration,hps,99,3,178,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,Hakkar,2026-10-25 20:21:05.741+00,Restoration,hps,98,6,239,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,High Priestess Arlokk,2026-10-25 20:08:40.605+00,Restoration,hps,99,3,225,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,High Priestess Jeklik,2026-10-25 19:37:09.441+00,Restoration,hps,89,27,237,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,High Priestess Mar'li,2026-10-25 19:55:35.725+00,Restoration,hps,91,20,217,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,High Priest Thekal,2026-10-25 20:00:40.551+00,Restoration,hps,91,23,240,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,High Priest Venoxis,2026-10-25 19:40:43.105+00,Restoration,hps,90,25,238,ok
+Kuhmpel,SuCJcB9gvSLv6erG,Zul'Gurub,Jin'do the Hexxer,2026-10-25 20:14:57.837+00,Restoration,hps,100,2,239,ok
+Kuhmpel,pqijOZWONJVemVl7,Molten Core,Basalthar & Smoldaris,2026-10-21 18:34:20.923+00,Restoration,hps,15,428,503,ok
+Kuhmpel,pqijOZWONJVemVl7,Molten Core,Shazzrah,2026-10-21 18:17:37.018+00,Restoration,hps,90,51,497,ok
+Kuhmpel,Ag4aOayqZqjAFeCH,Onyxia's Lair,Broodcommander Axelus,2026-10-21 19:17:07.033+00,Restoration,hps,84,82,503,ok
+Kuhmpel,Ag4aOayqZqjAFeCH,Onyxia's Lair,Onyxia,2026-10-21 19:09:20.247+00,Restoration,hps,62,190,500,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,Bloodlord Mandokir,2026-10-21 20:13:55.926+00,Restoration,hps,33,136,202,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,Gahz'ranka,2026-10-21 19:55:22.011+00,Restoration,hps,31,107,153,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,Hakkar,2026-10-21 20:40:42.589+00,Restoration,hps,78,45,203,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,High Priestess Arlokk,2026-10-21 19:46:41.677+00,Restoration,hps,95,11,192,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,High Priestess Jeklik,2026-10-21 20:35:42.524+00,Restoration,hps,96,9,201,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,High Priestess Mar'li,2026-10-21 20:23:01.436+00,Restoration,hps,84,31,187,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,High Priest Thekal,2026-10-21 19:58:33.419+00,Restoration,hps,49,105,204,ok
+Kuhmpel,B4iKDW9MCIAXdmIz,Zul'Gurub,High Priest Venoxis,2026-10-21 20:27:19.133+00,Restoration,hps,94,13,202,ok
+Kuhmpel,yQn0klsnkDXo2Ynl,Blackwing Lair,Ezzel Darkbrewer,2026-11-18 20:00:44.401+00,Enhancement,dps,54,28,58,ok
+Kuhmpel,yQn0klsnkDXo2Ynl,Blackwing Lair,Razorgore the Untamed,2026-11-18 19:06:37.549+00,Enhancement,dps,74,16,59,ok
+Kuhmpel,yQn0klsnkDXo2Ynl,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-18 19:10:53.065+00,Enhancement,dps,56,27,59,ok
+Kuhmpel,CKGaMsJRzO18_61w,Molten Core,Garr,2026-11-18 20:56:09.318+00,Enhancement,dps,82,33,174,ok
+Kuhmpel,CKGaMsJRzO18_61w,Molten Core,Golemagg the Incinerator,2026-11-18 21:08:46.834+00,Enhancement,dps,28,128,178,ok
+Kuhmpel,CKGaMsJRzO18_61w,Molten Core,Majordomo Executus,2026-11-18 21:30:05.268+00,Enhancement,dps,23,142,184,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Baron Geddon,2026-10-28 19:11:24.056+00,Restoration,hps,31,376,543,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Basalthar & Smoldaris,2026-10-28 19:28:07.722+00,Restoration,hps,66,187,551,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Garr,2026-10-28 19:08:12.767+00,Restoration,hps,91,51,540,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Golemagg the Incinerator,2026-10-28 19:21:15.409+00,Restoration,hps,24,411,541,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Incindis,2026-10-28 19:02:26.151+00,Restoration,hps,69,154,502,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Lucifron,2026-10-28 19:24:01.118+00,Restoration,hps,93,41,538,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Magmadar,2026-10-28 19:25:53.768+00,Restoration,hps,73,146,545,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Majordomo Executus,2026-10-28 19:38:20.751+00,Restoration,hps,64,197,542,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Ragnaros,2026-10-28 19:44:36.824+00,Restoration,hps,90,55,546,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Shazzrah,2026-10-28 19:13:38.968+00,Restoration,hps,55,244,540,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Sorcerer-Thane Thaurissan,2026-10-28 19:33:35.374+00,Restoration,hps,97,19,539,ok
+Kuhmpel,v5OiNxJoJFtwyT-i,Molten Core,Sulfuron Harbinger,2026-10-28 19:18:10.109+00,Restoration,hps,31,377,545,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,Bloodlord Mandokir,2026-10-28 20:37:21.257+00,Restoration,hps,98,5,264,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,Gahz'ranka,2026-10-28 21:00:07.01+00,Restoration,hps,73,53,194,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,Hakkar,2026-10-28 21:16:14.756+00,Restoration,hps,87,35,265,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,High Priestess Arlokk,2026-10-28 21:04:36.002+00,Restoration,hps,90,27,249,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,High Priestess Jeklik,2026-10-28 20:27:52.678+00,Restoration,hps,42,154,263,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,High Priest Thekal,2026-10-28 20:57:49.238+00,Restoration,hps,76,66,266,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,High Priest Venoxis,2026-10-28 20:30:47.451+00,Restoration,hps,56,117,264,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,Jin'do the Hexxer,2026-10-28 21:10:35.901+00,Restoration,hps,73,71,264,ok
+Kuhmpel,D0k8LZ-8SlbkoeEK,Zul'Gurub,Renataki,2026-10-28 20:53:36.838+00,Restoration,hps,94,3,29,ok
+Kuhmpel,tn4O5YzivPu4Sw_w,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-28 22:02:37.668+00,Enhancement,dps,36,45,69,ok
+Kuhmpel,tn4O5YzivPu4Sw_w,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-28 21:46:38.818+00,Enhancement,dps,32,51,74,ok
+Kuhmpel,tn4O5YzivPu4Sw_w,Lower Tower of Karazhan,Grizikil,2026-10-28 21:56:13.049+00,Enhancement,dps,42,42,71,ok
+Kuhmpel,tn4O5YzivPu4Sw_w,Lower Tower of Karazhan,Lord Blackwald II,2026-10-28 21:40:32.375+00,Enhancement,dps,55,34,72,ok
+Kuhmpel,tn4O5YzivPu4Sw_w,Lower Tower of Karazhan,Moroes,2026-10-28 22:14:12.829+00,Enhancement,dps,13,65,74,ok
+Kuhmpel,ZsyuBdm8dod4n0TH,Molten Core,Baron Geddon,2026-11-04 21:04:10.733+00,Restoration,hps,90,58,595,ok
+Kuhmpel,ZsyuBdm8dod4n0TH,Molten Core,Basalthar & Smoldaris,2026-11-04 21:23:11.661+00,Restoration,hps,47,319,594,ok
+Kuhmpel,ZsyuBdm8dod4n0TH,Molten Core,Incindis,2026-11-04 20:50:46.331+00,Restoration,hps,63,204,553,ok
+Kuhmpel,ZsyuBdm8dod4n0TH,Molten Core,Magmadar,2026-11-04 21:21:03.133+00,Restoration,hps,4,571,593,ok
+Kuhmpel,ZsyuBdm8dod4n0TH,Molten Core,Sorcerer-Thane Thaurissan,2026-11-04 21:28:33.818+00,Restoration,hps,47,306,579,ok
+Kuhmpel,ZsyuBdm8dod4n0TH,Molten Core,Sulfuron Harbinger,2026-11-04 21:11:43.561+00,Restoration,hps,19,483,597,ok
+Kuhmpel,QUkYdfKIlOHcZywn,Onyxia's Lair,Broodcommander Axelus,2026-11-08 19:24:43.062+00,Restoration,hps,88,104,829,ok
+Kuhmpel,QUkYdfKIlOHcZywn,Onyxia's Lair,Onyxia,2026-11-08 19:18:24.533+00,Restoration,hps,66,275,813,ok
+Kuhmpel,QUkYdfKIlOHcZywn,Onyxia's Lair,Broodcommander Axelus,2026-11-08 19:24:43.062+00,Restoration,hps,85,90,608,ok
+Kuhmpel,QUkYdfKIlOHcZywn,Onyxia's Lair,Onyxia,2026-11-08 19:18:24.533+00,Restoration,hps,62,231,608,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,Bloodlord Mandokir,2026-11-08 20:37:30.719+00,Enhancement,dps,30,95,135,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,Gahz'ranka,2026-11-08 20:20:33.689+00,Enhancement,dps,14,80,92,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,Hakkar,2026-11-08 21:04:26.691+00,Enhancement,dps,13,121,139,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,High Priestess Arlokk,2026-11-08 20:16:03.804+00,Enhancement,dps,32,85,124,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,High Priestess Jeklik,2026-11-08 20:56:18.63+00,Enhancement,dps,12,121,136,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,High Priestess Mar'li,2026-11-08 20:44:19.831+00,Enhancement,dps,61,48,120,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,High Priest Thekal,2026-11-08 20:23:58.166+00,Enhancement,dps,20,106,130,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,High Priest Venoxis,2026-11-08 20:47:29.623+00,Enhancement,dps,51,68,137,ok
+Kuhmpel,ckNHLtAfnahWAOOq,Zul'Gurub,Jin'do the Hexxer,2026-11-08 20:59:36.487+00,Enhancement,dps,0,129,128,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Broodlord Lashlayer,2026-11-04 19:31:04.686+00,Restoration,hps,46,45,82,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Chromaggus,2026-11-04 20:28:29.375+00,Restoration,hps,100,1,76,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Ebonroc,2026-11-04 20:11:36.85+00,Restoration,hps,10,72,79,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Ezzel Darkbrewer,2026-11-04 20:05:44.406+00,Restoration,hps,80,17,80,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Firemaw,2026-11-04 19:40:32.906+00,Restoration,hps,48,43,80,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Flamegor,2026-11-04 20:15:11.13+00,Restoration,hps,56,35,77,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Nefarian,2026-11-04 20:39:08.342+00,Restoration,dps,91,4,33,ok
+Kuhmpel,zNN55k9WWgVNayko,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-04 19:12:55.555+00,Restoration,hps,28,60,82,ok
+Kuhmpel,jjuXa9OIlKTTX-Mu,Onyxia's Lair,Broodcommander Axelus,2026-11-01 20:33:55.8+00,Restoration,hps,30,410,584,ok
+Kuhmpel,jjuXa9OIlKTTX-Mu,Onyxia's Lair,Onyxia,2026-11-01 20:27:07.696+00,Restoration,hps,40,349,580,ok
+Kuhmpel,IRgZH_MWvdXHrxKE,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-02 11:31:57.889+00,Enhancement,dps,54,36,77,ok
+Kuhmpel,IRgZH_MWvdXHrxKE,Lower Tower of Karazhan,Grizikil,2026-11-02 11:53:00.955+00,Enhancement,dps,35,48,73,ok
+Kuhmpel,IRgZH_MWvdXHrxKE,Lower Tower of Karazhan,Moroes,2026-11-02 12:14:34.547+00,Enhancement,dps,36,51,78,ok
+Kuhmpel,67SFYnz-hsOdRuVX,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-02 11:59:56.6+00,Enhancement,dps,5,69,72,ok
+Kuhmpel,67SFYnz-hsOdRuVX,Lower Tower of Karazhan,Lord Blackwald II,2026-11-02 11:42:58.284+00,Enhancement,dps,20,61,74,ok
+Kuhmpel,Ye_Gc1_usCvgllbQ,Onyxia's Lair,Broodcommander Axelus,2026-12-13 19:13:51.857+00,Enhancement,dps,84,37,223,ok
+Kuhmpel,Ye_Gc1_usCvgllbQ,Onyxia's Lair,Onyxia,2026-12-13 19:07:55.809+00,Enhancement,dps,49,114,220,ok
+Kuhmpel,b9WipXIZNCtr1n1C,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-27 20:55:49.281+00,Enhancement,dps,12,101,113,ok
+Kuhmpel,b9WipXIZNCtr1n1C,Lower Tower of Karazhan,Lord Blackwald II,2026-11-27 20:41:06.696+00,Enhancement,dps,43,67,115,ok
+Kuhmpel,LnirltkpzWCy8BFe,Onyxia's Lair,Broodcommander Axelus,2026-11-29 19:31:01.077+00,Enhancement,dps,83,33,192,ok
+Kuhmpel,LnirltkpzWCy8BFe,Onyxia's Lair,Onyxia,2026-11-29 19:22:34.082+00,Enhancement,dps,87,25,192,ok
+Kuhmpel,4QP5E6EbDfSMR_3Z,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-29 22:25:10.175+00,Enhancement,dps,15,97,112,ok
+Kuhmpel,4QP5E6EbDfSMR_3Z,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-29 22:17:37.519+00,Enhancement,dps,29,82,114,ok
+Kuhmpel,4QP5E6EbDfSMR_3Z,Lower Tower of Karazhan,Grizikil,2026-11-29 22:33:09.768+00,Enhancement,dps,26,84,112,ok
+Kuhmpel,4QP5E6EbDfSMR_3Z,Lower Tower of Karazhan,Lord Blackwald II,2026-11-29 22:10:16.552+00,Enhancement,dps,24,88,114,ok
+Kuhmpel,4QP5E6EbDfSMR_3Z,Lower Tower of Karazhan,Moroes,2026-11-29 22:42:53.457+00,Enhancement,dps,63,44,114,ok
+Kuhmpel,n_4SQMxtzUxXhvpk,Onyxia's Lair,Broodcommander Axelus,2026-11-22 19:19:31.602+00,Restoration,hps,50,344,680,ok
+Kuhmpel,n_4SQMxtzUxXhvpk,Onyxia's Lair,Onyxia,2026-11-22 19:11:31.963+00,Restoration,hps,12,600,677,ok
+Kuhmpel,CPoXxJX956tTiA9y,Blackwing Lair,Broodlord Lashlayer,2026-11-18 19:25:50.482+00,Enhancement,dps,31,42,60,ok
+Kuhmpel,CPoXxJX956tTiA9y,Blackwing Lair,Chromaggus,2026-11-18 20:27:08.64+00,Restoration,hps,70,68,223,ok
+Kuhmpel,CPoXxJX956tTiA9y,Blackwing Lair,Ebonroc,2026-11-18 20:06:35.921+00,Enhancement,dps,43,34,58,ok
+Kuhmpel,CPoXxJX956tTiA9y,Blackwing Lair,Firemaw,2026-11-18 19:47:46.33+00,Enhancement,dps,45,33,59,ok
+Kuhmpel,CPoXxJX956tTiA9y,Blackwing Lair,Flamegor,2026-11-18 20:09:21.466+00,Enhancement,dps,46,32,58,ok
+Kuhmpel,CPoXxJX956tTiA9y,Blackwing Lair,Nefarian,2026-11-18 20:35:31.444+00,Restoration,hps,84,37,219,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Baron Geddon,2026-11-18 20:59:36.757+00,Enhancement,dps,48,91,172,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Basalthar & Smoldaris,2026-11-18 21:18:04.096+00,Enhancement,dps,1,173,174,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Incindis,2026-11-18 20:49:15.441+00,Enhancement,dps,75,43,166,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Lucifron,2026-11-18 21:11:58.003+00,Enhancement,dps,47,89,167,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Magmadar,2026-11-18 21:14:20.588+00,Enhancement,dps,56,77,173,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Shazzrah,2026-11-18 21:01:52.812+00,Enhancement,dps,32,119,172,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Sorcerer-Thane Thaurissan,2026-11-18 21:23:56.236+00,Enhancement,dps,34,119,178,ok
+Kuhmpel,KvjaXxVddx-ZINAS,Molten Core,Sulfuron Harbinger,2026-11-18 21:05:19.617+00,Enhancement,dps,54,83,180,ok
+Kuhmpel,tHr7WXdVz3CI77Mo,Blackwing Lair,Firemaw,2026-11-25 19:33:24.934+00,Enhancement,dps,44,46,80,ok
+Kuhmpel,tHr7WXdVz3CI77Mo,Blackwing Lair,Flamegor,2026-11-25 19:55:28.457+00,Enhancement,dps,71,25,84,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Baron Geddon,2026-11-25 20:35:42.062+00,Enhancement,dps,94,12,186,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Basalthar & Smoldaris,2026-11-25 20:53:20.018+00,Enhancement,dps,3,184,188,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Garr,2026-11-25 20:32:00.006+00,Enhancement,dps,64,70,189,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Magmadar,2026-11-25 20:50:46.445+00,Enhancement,dps,94,12,188,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Majordomo Executus,2026-11-25 21:03:14.762+00,Enhancement,dps,63,77,206,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Shazzrah,2026-11-25 20:37:43.606+00,Enhancement,dps,94,11,190,ok
+Kuhmpel,dP427F9NbYlKAwDX,Molten Core,Sorcerer-Thane Thaurissan,2026-11-25 20:58:03.777+00,Enhancement,dps,82,35,192,ok
+Kuhmpel,Oo9IrM-oe4uH5rFf,Blackwing Lair,Broodlord Lashlayer,2026-11-25 19:23:48.925+00,Enhancement,dps,37,53,83,ok
+Kuhmpel,Oo9IrM-oe4uH5rFf,Blackwing Lair,Ebonroc,2026-11-25 19:52:48.251+00,Enhancement,dps,57,37,84,ok
+Kuhmpel,Oo9IrM-oe4uH5rFf,Blackwing Lair,Ezzel Darkbrewer,2026-11-25 19:48:00.329+00,Enhancement,dps,54,39,82,ok
+Kuhmpel,Oo9IrM-oe4uH5rFf,Blackwing Lair,Nefarian,2026-11-25 20:19:51.842+00,Enhancement,dps,66,29,81,ok
+Kuhmpel,Oo9IrM-oe4uH5rFf,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-25 19:09:44.06+00,Enhancement,dps,47,44,82,ok
+Kuhmpel,DSXi6rHgmNrrzw6v,Molten Core,Incindis,2026-11-25 20:25:37.947+00,Enhancement,dps,77,43,181,ok
+Kuhmpel,DSXi6rHgmNrrzw6v,Molten Core,Lucifron,2026-11-25 20:49:11.998+00,Enhancement,dps,31,125,181,ok
+Kuhmpel,DSXi6rHgmNrrzw6v,Molten Core,Ragnaros,2026-11-25 21:12:46.106+00,Enhancement,dps,69,61,196,ok
+Kuhmpel,Lm40RHDmadie4v8T,Onyxia's Lair,Broodcommander Axelus,2026-11-25 21:34:11.831+00,Enhancement,dps,93,16,206,ok
+Kuhmpel,Lm40RHDmadie4v8T,Onyxia's Lair,Broodcommander Axelus,2026-11-25 21:34:11.831+00,Enhancement,dps,93,15,186,ok
+Kuhmpel,DjoYiv9MNLP8xHch,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-27 20:47:45.435+00,Enhancement,dps,13,101,115,ok
+Kuhmpel,DjoYiv9MNLP8xHch,Lower Tower of Karazhan,Grizikil,2026-11-27 21:03:47.614+00,Enhancement,dps,56,51,113,ok
+Kuhmpel,DjoYiv9MNLP8xHch,Lower Tower of Karazhan,Moroes,2026-11-27 21:16:48.014+00,Enhancement,dps,54,54,115,ok
+Kuhmpel,DjoYiv9MNLP8xHch,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-27 20:47:45.435+00,Enhancement,dps,14,109,126,ok
+Kuhmpel,DjoYiv9MNLP8xHch,Lower Tower of Karazhan,Grizikil,2026-11-27 21:03:47.614+00,Enhancement,dps,56,56,124,ok
+Kuhmpel,DjoYiv9MNLP8xHch,Lower Tower of Karazhan,Moroes,2026-11-27 21:16:48.014+00,Enhancement,dps,53,60,126,ok
+Kuhmpel,9kMRckbGEdWMCdht,Blackwing Lair,Chromaggus,2026-11-25 20:01:55.694+00,Enhancement,dps,80,18,84,ok
+Kuhmpel,9kMRckbGEdWMCdht,Blackwing Lair,Razorgore the Untamed,2026-11-25 19:06:33.744+00,Enhancement,dps,71,25,82,ok
+Kuhmpel,7G_-X1auEXMqeqgI,Molten Core,Golemagg the Incinerator,2026-11-25 20:44:41.616+00,Enhancement,dps,40,118,196,ok
+Kuhmpel,7G_-X1auEXMqeqgI,Molten Core,Sulfuron Harbinger,2026-11-25 20:41:30.046+00,Enhancement,dps,68,65,198,ok
+Kuhmpel,sBB8om3BfEqhuyHr,Onyxia's Lair,Onyxia,2026-11-25 21:26:38.432+00,Enhancement,dps,93,14,189,ok
+Kuhmpel,88rN_WVyQgvPJgnL,Blackwing Lair,Razorgore the Untamed,2026-12-02 19:07:26.23+00,Enhancement,dps,51,52,104,ok
+Kuhmpel,88rN_WVyQgvPJgnL,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-02 19:09:50.387+00,Enhancement,dps,81,21,105,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Broodlord Lashlayer,2026-12-02 19:24:07.241+00,Enhancement,dps,66,37,107,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Chromaggus,2026-12-02 19:58:37.778+00,Enhancement,dps,67,36,107,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Ebonroc,2026-12-02 19:49:38.623+00,Enhancement,dps,37,69,108,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Ezzel Darkbrewer,2026-12-02 19:45:15.337+00,Enhancement,dps,60,43,106,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Firemaw,2026-12-02 19:32:13.212+00,Enhancement,dps,35,67,101,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Flamegor,2026-12-02 19:52:10.833+00,Enhancement,dps,20,89,109,ok
+Kuhmpel,HfZby-VKXdeMS0yq,Blackwing Lair,Nefarian,2026-12-02 20:06:44.553+00,Enhancement,dps,62,41,105,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Baron Geddon,2026-12-02 20:30:13.012+00,Enhancement,dps,83,34,194,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Basalthar & Smoldaris,2026-12-02 20:45:44.812+00,Enhancement,dps,24,150,196,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Garr,2026-12-02 20:26:35.98+00,Enhancement,dps,75,50,199,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Golemagg the Incinerator,2026-12-02 20:38:20.479+00,Enhancement,dps,46,111,205,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Incindis,2026-12-02 20:19:48.961+00,Enhancement,dps,95,11,193,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Lucifron,2026-12-02 20:41:50.256+00,Enhancement,dps,50,97,192,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Magmadar,2026-12-02 20:43:32.547+00,Enhancement,dps,80,41,196,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Majordomo Executus,2026-12-02 20:55:29.875+00,Enhancement,dps,62,82,215,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Ragnaros,2026-12-02 21:01:51.315+00,Enhancement,dps,77,47,200,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Shazzrah,2026-12-02 20:32:14.267+00,Enhancement,dps,88,25,199,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Sorcerer-Thane Thaurissan,2026-12-02 20:50:30.11+00,Enhancement,dps,98,4,196,ok
+Kuhmpel,WNJrI40Wlkoxu0kA,Molten Core,Sulfuron Harbinger,2026-12-02 20:35:39.731+00,Enhancement,dps,26,155,207,ok
+Kuhmpel,3wPhfFpuybnoGsWR,Onyxia's Lair,Broodcommander Axelus,2026-12-06 19:19:23.235+00,Enhancement,dps,14,178,206,ok
+Kuhmpel,3wPhfFpuybnoGsWR,Onyxia's Lair,Onyxia,2026-12-06 19:11:03.864+00,Enhancement,dps,23,160,205,ok
+Kuhmpel,3wPhfFpuybnoGsWR,Onyxia's Lair,Broodcommander Axelus,2026-12-06 19:19:23.235+00,Enhancement,dps,16,194,229,ok
+Kuhmpel,3wPhfFpuybnoGsWR,Onyxia's Lair,Onyxia,2026-12-06 19:11:03.864+00,Enhancement,dps,21,178,224,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Bloodlord Mandokir,2026-12-06 19:51:30.06+00,Enhancement,dps,44,131,232,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Gahz'ranka,2026-12-06 19:41:47.968+00,Enhancement,dps,44,95,169,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Hakkar,2026-12-06 20:06:55.547+00,Enhancement,dps,60,96,237,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priestess Arlokk,2026-12-06 19:39:26.93+00,Enhancement,dps,37,138,216,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priestess Jeklik,2026-12-06 20:02:16.447+00,Enhancement,dps,55,107,237,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priest Thekal,2026-12-06 19:44:33.258+00,Enhancement,dps,18,188,229,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priest Venoxis,2026-12-06 19:54:58.402+00,Enhancement,dps,76,57,236,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Jin'do the Hexxer,2026-12-06 19:34:42.201+00,Enhancement,dps,34,148,224,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Bloodlord Mandokir,2026-12-06 19:51:30.06+00,Enhancement,dps,43,138,240,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Gahz'ranka,2026-12-06 19:41:47.968+00,Enhancement,dps,44,98,173,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Hakkar,2026-12-06 20:06:55.547+00,Enhancement,dps,59,101,246,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priestess Arlokk,2026-12-06 19:39:26.93+00,Enhancement,dps,36,143,222,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priestess Jeklik,2026-12-06 20:02:16.447+00,Enhancement,dps,56,109,247,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priest Thekal,2026-12-06 19:44:33.258+00,Enhancement,dps,18,197,239,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,High Priest Venoxis,2026-12-06 19:54:58.402+00,Enhancement,dps,76,61,246,ok
+Kuhmpel,wC2EfyRtOGKVBSu5,Zul'Gurub,Jin'do the Hexxer,2026-12-06 19:34:42.201+00,Enhancement,dps,34,155,232,ok
+Kuhmpel,Q3y-DmPFVEocqGru,Zul'Gurub,Bloodlord Mandokir,2026-12-02 21:30:13.998+00,Enhancement,dps,45,125,226,ok
+Kuhmpel,Q3y-DmPFVEocqGru,Zul'Gurub,Gahz'ranka,2026-12-02 21:36:14.767+00,Enhancement,dps,55,75,163,ok
+Kuhmpel,Q3y-DmPFVEocqGru,Zul'Gurub,High Priest Thekal,2026-12-02 21:34:39.881+00,Enhancement,dps,26,165,222,ok
+Kuhmpel,Q3y-DmPFVEocqGru,Zul'Gurub,Jin'do the Hexxer,2026-12-02 21:20:30.155+00,Enhancement,dps,65,78,222,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Broodlord Lashlayer,2026-12-09 19:27:11.951+00,Enhancement,dps,42,79,135,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Chromaggus,2026-12-09 20:15:40.716+00,Enhancement,dps,78,30,132,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Ebonroc,2026-12-09 20:06:48.12+00,Enhancement,dps,0,134,133,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Ezzel Darkbrewer,2026-12-09 20:01:11.999+00,Enhancement,dps,80,28,130,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Firemaw,2026-12-09 19:37:08.836+00,Enhancement,dps,49,65,125,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Flamegor,2026-12-09 20:09:30.687+00,Enhancement,dps,15,115,134,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Nefarian,2026-12-09 20:33:39.839+00,Enhancement,dps,64,48,130,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Razorgore the Untamed,2026-12-09 19:06:39.171+00,Enhancement,dps,35,85,130,ok
+Kuhmpel,J2bSVSFK_tqdtLK8,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-09 19:09:42.968+00,Enhancement,dps,12,117,131,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Baron Geddon,2026-12-09 21:00:55.225+00,Enhancement,dps,100,1,214,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Basalthar & Smoldaris,2026-12-09 21:19:38.075+00,Enhancement,dps,4,207,215,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Garr,2026-12-09 20:56:06.083+00,Enhancement,dps,64,79,218,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Golemagg the Incinerator,2026-12-09 21:12:14.621+00,Enhancement,dps,29,165,230,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Incindis,2026-12-09 20:49:44.641+00,Enhancement,dps,50,106,210,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Lucifron,2026-12-09 21:15:26.022+00,Enhancement,dps,33,142,210,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Magmadar,2026-12-09 21:17:35.745+00,Enhancement,dps,63,79,214,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Majordomo Executus,2026-12-09 21:30:02.511+00,Enhancement,dps,30,168,239,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Ragnaros,2026-12-09 21:36:45.319+00,Enhancement,dps,85,34,221,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Shazzrah,2026-12-09 21:02:40.603+00,Enhancement,dps,71,65,218,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Sorcerer-Thane Thaurissan,2026-12-09 21:24:44.358+00,Enhancement,dps,79,47,215,ok
+Kuhmpel,u23g7IIM1pR1nWBu,Molten Core,Sulfuron Harbinger,2026-12-09 21:07:46.006+00,Enhancement,dps,34,151,227,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Broodlord Lashlayer,2026-12-16 19:25:28.157+00,Enhancement,dps,78,37,161,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Chromaggus,2026-12-16 20:00:46.298+00,Enhancement,dps,92,14,156,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Ebonroc,2026-12-16 19:51:49.161+00,Enhancement,dps,52,77,157,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Ezzel Darkbrewer,2026-12-16 19:46:16.415+00,Enhancement,dps,80,32,154,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Firemaw,2026-12-16 19:32:46.768+00,Enhancement,dps,25,113,149,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Flamegor,2026-12-16 19:54:45.732+00,Enhancement,dps,18,131,158,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Nefarian,2026-12-16 20:08:49.673+00,Enhancement,dps,90,16,154,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Razorgore the Untamed,2026-12-16 19:07:59.309+00,Enhancement,dps,36,99,153,ok
+Kuhmpel,nuiSe9eAx04pVeUr,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-16 19:11:43.391+00,Enhancement,dps,71,46,155,ok

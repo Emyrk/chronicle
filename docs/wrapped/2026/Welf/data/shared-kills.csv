@@ -1,0 +1,838 @@
+name,report,boss,killed_at,player_spec,player_role,recorded_guild,companion,companion_spec,companion_role,run
+Welf,AsFkBMwpUcigep6F,Incindis,2026-07-26 12:04:38.032+00,Unknown,dps,Cleave,Warriortypeb,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Incindis,2026-07-26 12:04:38.032+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Incindis,2026-07-26 12:04:38.032+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Lucifron,2026-07-26 12:10:51.84+00,Unknown,dps,Cleave,Warriortypeb,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Lucifron,2026-07-26 12:10:51.84+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Lucifron,2026-07-26 12:10:51.84+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Magmadar,2026-07-26 12:15:51.351+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Magmadar,2026-07-26 12:15:51.351+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Magmadar,2026-07-26 12:15:51.351+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Garr,2026-07-26 12:27:57.959+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Garr,2026-07-26 12:27:57.959+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Garr,2026-07-26 12:27:57.959+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Baron Geddon,2026-07-26 12:35:59.6+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Baron Geddon,2026-07-26 12:35:59.6+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Baron Geddon,2026-07-26 12:35:59.6+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Shazzrah,2026-07-26 12:41:06.063+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Shazzrah,2026-07-26 12:41:06.063+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Shazzrah,2026-07-26 12:41:06.063+00,Unknown,dps,Cleave,Warriortypeb,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Sulfuron Harbinger,2026-07-26 12:46:39.383+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Sulfuron Harbinger,2026-07-26 12:46:39.383+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Sulfuron Harbinger,2026-07-26 12:46:39.383+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Golemagg the Incinerator,2026-07-26 12:53:31.404+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Golemagg the Incinerator,2026-07-26 12:53:31.404+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Golemagg the Incinerator,2026-07-26 12:53:31.404+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Basalthar & Smoldaris,2026-07-26 12:57:20.689+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Basalthar & Smoldaris,2026-07-26 12:57:20.689+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Basalthar & Smoldaris,2026-07-26 12:57:20.689+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Sorcerer-Thane Thaurissan,2026-07-26 13:04:11.628+00,Unknown,dps,Cleave,Warriortypeb,Unknown,tank,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Sorcerer-Thane Thaurissan,2026-07-26 13:04:11.628+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Sorcerer-Thane Thaurissan,2026-07-26 13:04:11.628+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Ragnaros,2026-07-26 13:39:07.866+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Ragnaros,2026-07-26 13:39:07.866+00,Unknown,dps,Cleave,Warriortypeb,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,AsFkBMwpUcigep6F,Ragnaros,2026-07-26 13:39:07.866+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,e4badc5f-d8b0-4a95-8e3f-915cc6a86922
+Welf,OjnVO2pdnF-VUAm7,Incindis,2026-08-02 14:05:34.058+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Incindis,2026-08-02 14:05:34.058+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Garr,2026-08-02 14:19:52.114+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Garr,2026-08-02 14:19:52.114+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Baron Geddon,2026-08-02 14:26:56.676+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Baron Geddon,2026-08-02 14:26:56.676+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Shazzrah,2026-08-02 14:29:26.437+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Shazzrah,2026-08-02 14:29:26.437+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Sulfuron Harbinger,2026-08-02 14:36:01.776+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Sulfuron Harbinger,2026-08-02 14:36:01.776+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Golemagg the Incinerator,2026-08-02 14:40:57.551+00,Unknown,tank,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Golemagg the Incinerator,2026-08-02 14:40:57.551+00,Unknown,tank,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Lucifron,2026-08-02 14:45:25.825+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Lucifron,2026-08-02 14:45:25.825+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Magmadar,2026-08-02 14:48:44.391+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Magmadar,2026-08-02 14:48:44.391+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Basalthar & Smoldaris,2026-08-02 14:51:39.853+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Basalthar & Smoldaris,2026-08-02 14:51:39.853+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Sorcerer-Thane Thaurissan,2026-08-02 14:57:45.83+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Sorcerer-Thane Thaurissan,2026-08-02 14:57:45.83+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Majordomo Executus,2026-08-02 15:13:33.873+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Majordomo Executus,2026-08-02 15:13:33.873+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Ragnaros,2026-08-02 15:22:11.06+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,OjnVO2pdnF-VUAm7,Ragnaros,2026-08-02 15:22:11.06+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,20dfbeec-bc7c-4b9c-81ff-997538477809
+Welf,zYvQdr5gffcpE2Vc,Onyxia,2026-08-02 15:41:11.016+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,ed122863-8502-4cd4-87ff-28df54132664
+Welf,zYvQdr5gffcpE2Vc,Onyxia,2026-08-02 15:41:11.016+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,ed122863-8502-4cd4-87ff-28df54132664
+Welf,zYvQdr5gffcpE2Vc,Broodcommander Axelus,2026-08-02 15:48:44.556+00,Unknown,dps,Cleave,Hungrig,Unknown,dps,ed122863-8502-4cd4-87ff-28df54132664
+Welf,zYvQdr5gffcpE2Vc,Broodcommander Axelus,2026-08-02 15:48:44.556+00,Unknown,dps,Cleave,Sylvon,Unknown,heal,ed122863-8502-4cd4-87ff-28df54132664
+Welf,yQi2Z1yjw3--eVPT,Incindis,2026-08-09 14:08:17.118+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Incindis,2026-08-09 14:08:17.118+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Incindis,2026-08-09 14:08:17.118+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Garr,2026-08-09 14:17:15.464+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Garr,2026-08-09 14:17:15.464+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Garr,2026-08-09 14:17:15.464+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Baron Geddon,2026-08-09 14:21:16.623+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Baron Geddon,2026-08-09 14:21:16.623+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Baron Geddon,2026-08-09 14:21:16.623+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Shazzrah,2026-08-09 14:23:31.12+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Shazzrah,2026-08-09 14:23:31.12+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Shazzrah,2026-08-09 14:23:31.12+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Sulfuron Harbinger,2026-08-09 14:27:38.386+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Sulfuron Harbinger,2026-08-09 14:27:38.386+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Sulfuron Harbinger,2026-08-09 14:27:38.386+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Golemagg the Incinerator,2026-08-09 14:31:33.386+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Golemagg the Incinerator,2026-08-09 14:31:33.386+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Golemagg the Incinerator,2026-08-09 14:31:33.386+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Lucifron,2026-08-09 14:35:14.762+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Lucifron,2026-08-09 14:35:14.762+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Lucifron,2026-08-09 14:35:14.762+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Magmadar,2026-08-09 14:37:52.496+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Magmadar,2026-08-09 14:37:52.496+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Magmadar,2026-08-09 14:37:52.496+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Basalthar & Smoldaris,2026-08-09 14:41:09.105+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Basalthar & Smoldaris,2026-08-09 14:41:09.105+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Basalthar & Smoldaris,2026-08-09 14:41:09.105+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Sorcerer-Thane Thaurissan,2026-08-09 14:47:24.88+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Sorcerer-Thane Thaurissan,2026-08-09 14:47:24.88+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Sorcerer-Thane Thaurissan,2026-08-09 14:47:24.88+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Majordomo Executus,2026-08-09 14:52:42.244+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Majordomo Executus,2026-08-09 14:52:42.244+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Majordomo Executus,2026-08-09 14:52:42.244+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Ragnaros,2026-08-09 14:59:21.249+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Ragnaros,2026-08-09 14:59:21.249+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,yQi2Z1yjw3--eVPT,Ragnaros,2026-08-09 14:59:21.249+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,e1d61d2e-2d33-4a8f-9766-a5fa78eb27d2
+Welf,AyQKB6Ef1Dc2EY6U,Onyxia,2026-08-09 16:03:51.833+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f71554c0-e8d6-4bd3-a907-980f7a4c54fb
+Welf,AyQKB6Ef1Dc2EY6U,Onyxia,2026-08-09 16:03:51.833+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f71554c0-e8d6-4bd3-a907-980f7a4c54fb
+Welf,AyQKB6Ef1Dc2EY6U,Onyxia,2026-08-09 16:03:51.833+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,f71554c0-e8d6-4bd3-a907-980f7a4c54fb
+Welf,AyQKB6Ef1Dc2EY6U,Broodcommander Axelus,2026-08-09 16:09:54.973+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f71554c0-e8d6-4bd3-a907-980f7a4c54fb
+Welf,AyQKB6Ef1Dc2EY6U,Broodcommander Axelus,2026-08-09 16:09:54.973+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,f71554c0-e8d6-4bd3-a907-980f7a4c54fb
+Welf,AyQKB6Ef1Dc2EY6U,Broodcommander Axelus,2026-08-09 16:09:54.973+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f71554c0-e8d6-4bd3-a907-980f7a4c54fb
+Welf,d4d19bac-1fd5-46d3-97de-d8779abd087a,Onyxia,2026-08-15 15:49:04.05+00,Fury,dps,Cleave,Sylvon,Restoration,heal,3e7d92eb-680a-41d4-9ce2-8fa983078134
+Welf,d4d19bac-1fd5-46d3-97de-d8779abd087a,Onyxia,2026-08-15 15:49:04.05+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,3e7d92eb-680a-41d4-9ce2-8fa983078134
+Welf,d4d19bac-1fd5-46d3-97de-d8779abd087a,Onyxia,2026-08-15 15:49:04.05+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,3e7d92eb-680a-41d4-9ce2-8fa983078134
+Welf,d4d19bac-1fd5-46d3-97de-d8779abd087a,Broodcommander Axelus,2026-08-15 15:57:49.46+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,3e7d92eb-680a-41d4-9ce2-8fa983078134
+Welf,d4d19bac-1fd5-46d3-97de-d8779abd087a,Broodcommander Axelus,2026-08-15 15:57:49.46+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,3e7d92eb-680a-41d4-9ce2-8fa983078134
+Welf,d4d19bac-1fd5-46d3-97de-d8779abd087a,Broodcommander Axelus,2026-08-15 15:57:49.46+00,Fury,dps,Cleave,Sylvon,Restoration,heal,3e7d92eb-680a-41d4-9ce2-8fa983078134
+Welf,00BxGUDW8ZqPKXdk,Incindis,2026-08-16 13:13:39.068+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Incindis,2026-08-16 13:13:39.068+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Incindis,2026-08-16 13:13:39.068+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Garr,2026-08-16 13:20:44.104+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Garr,2026-08-16 13:20:44.104+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Garr,2026-08-16 13:20:44.104+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Baron Geddon,2026-08-16 13:24:08.805+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Baron Geddon,2026-08-16 13:24:08.805+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Baron Geddon,2026-08-16 13:24:08.805+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Shazzrah,2026-08-16 13:25:38.488+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Shazzrah,2026-08-16 13:25:38.488+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Shazzrah,2026-08-16 13:25:38.488+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Sulfuron Harbinger,2026-08-16 13:29:52.307+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Sulfuron Harbinger,2026-08-16 13:29:52.307+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Sulfuron Harbinger,2026-08-16 13:29:52.307+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Golemagg the Incinerator,2026-08-16 13:33:33.686+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Golemagg the Incinerator,2026-08-16 13:33:33.686+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Golemagg the Incinerator,2026-08-16 13:33:33.686+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,nIpTc-WW9pitBOE7,Lucifron,2026-08-16 13:36:50.541+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,nIpTc-WW9pitBOE7,Lucifron,2026-08-16 13:36:50.541+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,nIpTc-WW9pitBOE7,Lucifron,2026-08-16 13:36:50.541+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Magmadar,2026-08-16 13:38:33.503+00,Fury,tank,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Magmadar,2026-08-16 13:38:33.503+00,Fury,tank,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Magmadar,2026-08-16 13:38:33.503+00,Fury,tank,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Basalthar & Smoldaris,2026-08-16 13:40:23.691+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Basalthar & Smoldaris,2026-08-16 13:40:23.691+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Basalthar & Smoldaris,2026-08-16 13:40:23.691+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Sorcerer-Thane Thaurissan,2026-08-16 13:55:11.199+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Sorcerer-Thane Thaurissan,2026-08-16 13:55:11.199+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Sorcerer-Thane Thaurissan,2026-08-16 13:55:11.199+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Majordomo Executus,2026-08-16 13:59:44.945+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Majordomo Executus,2026-08-16 13:59:44.945+00,Fury,dps,Cleave,Warriortypeb,Fury,tank,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Majordomo Executus,2026-08-16 13:59:44.945+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Ragnaros,2026-08-16 14:06:43.064+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Ragnaros,2026-08-16 14:06:43.064+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,00BxGUDW8ZqPKXdk,Ragnaros,2026-08-16 14:06:43.064+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5cfc2268-1d95-4755-9d3a-3405c62be922
+Welf,I7XIB-wsEdYlIOWm,Onyxia,2026-08-16 14:27:24.793+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,c7766422-1c79-4b37-88f8-8bbc8a393047
+Welf,I7XIB-wsEdYlIOWm,Onyxia,2026-08-16 14:27:24.793+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c7766422-1c79-4b37-88f8-8bbc8a393047
+Welf,I7XIB-wsEdYlIOWm,Onyxia,2026-08-16 14:27:24.793+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,c7766422-1c79-4b37-88f8-8bbc8a393047
+Welf,I7XIB-wsEdYlIOWm,Broodcommander Axelus,2026-08-16 14:33:24.165+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,c7766422-1c79-4b37-88f8-8bbc8a393047
+Welf,I7XIB-wsEdYlIOWm,Broodcommander Axelus,2026-08-16 14:33:24.165+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c7766422-1c79-4b37-88f8-8bbc8a393047
+Welf,I7XIB-wsEdYlIOWm,Broodcommander Axelus,2026-08-16 14:33:24.165+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,c7766422-1c79-4b37-88f8-8bbc8a393047
+Welf,cpz9CBFvkMWlAoWR,Clawlord Howlfang,2026-08-17 18:23:28.708+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f4be8a60-97e1-46a5-a21e-56b43276808a
+Welf,cpz9CBFvkMWlAoWR,Lord Blackwald II,2026-08-17 18:33:47.768+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f4be8a60-97e1-46a5-a21e-56b43276808a
+Welf,cpz9CBFvkMWlAoWR,Brood Queen Araxxna,2026-08-17 18:42:02.235+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f4be8a60-97e1-46a5-a21e-56b43276808a
+Welf,cpz9CBFvkMWlAoWR,Grizikil,2026-08-17 18:48:03.761+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f4be8a60-97e1-46a5-a21e-56b43276808a
+Welf,cpz9CBFvkMWlAoWR,Moroes,2026-08-17 18:57:21.184+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,f4be8a60-97e1-46a5-a21e-56b43276808a
+Welf,qU3TotwDRyHnN_Mg,Incindis,2026-08-23 13:07:42.661+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Incindis,2026-08-23 13:07:42.661+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Incindis,2026-08-23 13:07:42.661+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,ETI09q2Ba4F4hoqx,Garr,2026-08-23 13:13:59.495+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,ETI09q2Ba4F4hoqx,Garr,2026-08-23 13:13:59.495+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,ETI09q2Ba4F4hoqx,Garr,2026-08-23 13:13:59.495+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Baron Geddon,2026-08-23 13:18:07.653+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Baron Geddon,2026-08-23 13:18:07.653+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Baron Geddon,2026-08-23 13:18:07.653+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Shazzrah,2026-08-23 13:20:05.778+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Shazzrah,2026-08-23 13:20:05.778+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Shazzrah,2026-08-23 13:20:05.778+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,tizYYjJFDb35CpJP,Sulfuron Harbinger,2026-08-23 13:24:07.618+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,tizYYjJFDb35CpJP,Sulfuron Harbinger,2026-08-23 13:24:07.618+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,tizYYjJFDb35CpJP,Sulfuron Harbinger,2026-08-23 13:24:07.618+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Golemagg the Incinerator,2026-08-23 13:26:47.157+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Golemagg the Incinerator,2026-08-23 13:26:47.157+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Golemagg the Incinerator,2026-08-23 13:26:47.157+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,tizYYjJFDb35CpJP,Lucifron,2026-08-23 13:30:19.012+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,tizYYjJFDb35CpJP,Lucifron,2026-08-23 13:30:19.012+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,tizYYjJFDb35CpJP,Lucifron,2026-08-23 13:30:19.012+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Magmadar,2026-08-23 13:31:55.578+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Magmadar,2026-08-23 13:31:55.578+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Magmadar,2026-08-23 13:31:55.578+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Basalthar & Smoldaris,2026-08-23 13:34:07.816+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Basalthar & Smoldaris,2026-08-23 13:34:07.816+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Basalthar & Smoldaris,2026-08-23 13:34:07.816+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Sorcerer-Thane Thaurissan,2026-08-23 13:38:34.036+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Sorcerer-Thane Thaurissan,2026-08-23 13:38:34.036+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,KsNC2K6rQ8UJI_J4,Sorcerer-Thane Thaurissan,2026-08-23 13:38:34.036+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Majordomo Executus,2026-08-23 13:42:40.942+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Majordomo Executus,2026-08-23 13:42:40.942+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Majordomo Executus,2026-08-23 13:42:40.942+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Ragnaros,2026-08-23 13:49:01.116+00,Fury,dps,Cleave,Sylvon,Restoration,heal,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Ragnaros,2026-08-23 13:49:01.116+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,qU3TotwDRyHnN_Mg,Ragnaros,2026-08-23 13:49:01.116+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,0b51577b-a1e8-442c-a321-752a10ef5ea3
+Welf,59q2VrMX1L_Xzt_C,Onyxia,2026-08-23 14:17:39.613+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,3cf3186f-64db-4e63-8e3a-602f8af4b17a
+Welf,59q2VrMX1L_Xzt_C,Onyxia,2026-08-23 14:17:39.613+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,3cf3186f-64db-4e63-8e3a-602f8af4b17a
+Welf,59q2VrMX1L_Xzt_C,Onyxia,2026-08-23 14:17:39.613+00,Fury,dps,Cleave,Sylvon,Restoration,heal,3cf3186f-64db-4e63-8e3a-602f8af4b17a
+Welf,59q2VrMX1L_Xzt_C,Broodcommander Axelus,2026-08-23 14:22:40.511+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,3cf3186f-64db-4e63-8e3a-602f8af4b17a
+Welf,59q2VrMX1L_Xzt_C,Broodcommander Axelus,2026-08-23 14:22:40.511+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,3cf3186f-64db-4e63-8e3a-602f8af4b17a
+Welf,59q2VrMX1L_Xzt_C,Broodcommander Axelus,2026-08-23 14:22:40.511+00,Fury,dps,Cleave,Sylvon,Restoration,heal,3cf3186f-64db-4e63-8e3a-602f8af4b17a
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Incindis,2026-08-30 13:07:46.851+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Incindis,2026-08-30 13:07:46.851+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Garr,2026-08-30 13:13:21.123+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Garr,2026-08-30 13:13:21.123+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Baron Geddon,2026-08-30 13:16:39.794+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Baron Geddon,2026-08-30 13:16:39.794+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Shazzrah,2026-08-30 13:19:27+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Shazzrah,2026-08-30 13:19:27+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Sulfuron Harbinger,2026-08-30 13:23:08.594+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Sulfuron Harbinger,2026-08-30 13:23:08.594+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Golemagg the Incinerator,2026-08-30 13:26:52.259+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Golemagg the Incinerator,2026-08-30 13:26:52.259+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Lucifron,2026-08-30 13:30:03.517+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Lucifron,2026-08-30 13:30:03.517+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Magmadar,2026-08-30 13:31:43.426+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Magmadar,2026-08-30 13:31:43.426+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Basalthar & Smoldaris,2026-08-30 13:34:04.8+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Basalthar & Smoldaris,2026-08-30 13:34:04.8+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Sorcerer-Thane Thaurissan,2026-08-30 13:38:38.201+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,c391b0d3-faca-433f-a99d-be16cd5d4206,Sorcerer-Thane Thaurissan,2026-08-30 13:38:38.201+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Majordomo Executus,2026-08-30 13:43:44.568+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Majordomo Executus,2026-08-30 13:43:44.568+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Ragnaros,2026-08-30 13:49:39.175+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,048f8628-1872-4509-8609-bdc48c579357,Ragnaros,2026-08-30 13:49:39.175+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7beb27a5-121f-48f7-9c56-8bac0dadbadf
+Welf,eb5e36ff-4efe-4586-93d9-ea73b6677f88,Onyxia,2026-08-30 14:08:50.854+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7772d5b1-a023-46be-aef2-14c89dd85301
+Welf,eb5e36ff-4efe-4586-93d9-ea73b6677f88,Onyxia,2026-08-30 14:08:50.854+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7772d5b1-a023-46be-aef2-14c89dd85301
+Welf,eb5e36ff-4efe-4586-93d9-ea73b6677f88,Onyxia,2026-08-30 14:08:50.854+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,7772d5b1-a023-46be-aef2-14c89dd85301
+Welf,eb5e36ff-4efe-4586-93d9-ea73b6677f88,Broodcommander Axelus,2026-08-30 14:13:38.691+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,7772d5b1-a023-46be-aef2-14c89dd85301
+Welf,eb5e36ff-4efe-4586-93d9-ea73b6677f88,Broodcommander Axelus,2026-08-30 14:13:38.691+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,7772d5b1-a023-46be-aef2-14c89dd85301
+Welf,eb5e36ff-4efe-4586-93d9-ea73b6677f88,Broodcommander Axelus,2026-08-30 14:13:38.691+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7772d5b1-a023-46be-aef2-14c89dd85301
+Welf,LblIGSz9LrkQJdae,Lord Blackwald II,2026-09-01 15:08:36.926+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Lord Blackwald II,2026-09-01 15:08:36.926+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Clawlord Howlfang,2026-09-01 15:19:54.958+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Clawlord Howlfang,2026-09-01 15:19:54.958+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Brood Queen Araxxna,2026-09-01 15:29:38.688+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Brood Queen Araxxna,2026-09-01 15:29:38.688+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Grizikil,2026-09-01 15:38:09.31+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Grizikil,2026-09-01 15:38:09.31+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Moroes,2026-09-01 15:53:31.504+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,LblIGSz9LrkQJdae,Moroes,2026-09-01 15:53:31.504+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,a46664c4-5247-4348-8385-be2eb2ada6f6
+Welf,K0fXJqYpcpy313pi,Incindis,2026-09-06 13:13:13.496+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Incindis,2026-09-06 13:13:13.496+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Incindis,2026-09-06 13:13:13.496+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Garr,2026-09-06 13:16:33.294+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Garr,2026-09-06 13:16:33.294+00,Fury,dps,Cleave,Sylvon,Restoration,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Garr,2026-09-06 13:16:33.294+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Baron Geddon,2026-09-06 13:18:34.685+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Baron Geddon,2026-09-06 13:18:34.685+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Baron Geddon,2026-09-06 13:18:34.685+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Shazzrah,2026-09-06 13:19:57.491+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Shazzrah,2026-09-06 13:19:57.491+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Shazzrah,2026-09-06 13:19:57.491+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Sulfuron Harbinger,2026-09-06 13:24:18.857+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Sulfuron Harbinger,2026-09-06 13:24:18.857+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Sulfuron Harbinger,2026-09-06 13:24:18.857+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Golemagg the Incinerator,2026-09-06 13:28:05.319+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Golemagg the Incinerator,2026-09-06 13:28:05.319+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Golemagg the Incinerator,2026-09-06 13:28:05.319+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Lucifron,2026-09-06 13:30:06.897+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Lucifron,2026-09-06 13:30:06.897+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Lucifron,2026-09-06 13:30:06.897+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Magmadar,2026-09-06 13:31:23.819+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Magmadar,2026-09-06 13:31:23.819+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Magmadar,2026-09-06 13:31:23.819+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Basalthar & Smoldaris,2026-09-06 13:32:54.984+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Basalthar & Smoldaris,2026-09-06 13:32:54.984+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Basalthar & Smoldaris,2026-09-06 13:32:54.984+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Sorcerer-Thane Thaurissan,2026-09-06 13:37:13.195+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Sorcerer-Thane Thaurissan,2026-09-06 13:37:13.195+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Sorcerer-Thane Thaurissan,2026-09-06 13:37:13.195+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Majordomo Executus,2026-09-06 13:40:50.417+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Majordomo Executus,2026-09-06 13:40:50.417+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Majordomo Executus,2026-09-06 13:40:50.417+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Ragnaros,2026-09-06 13:47:28.419+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Ragnaros,2026-09-06 13:47:28.419+00,Fury,dps,Cleave,Sylvon,Restoration,heal,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,K0fXJqYpcpy313pi,Ragnaros,2026-09-06 13:47:28.419+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,62f86077-fe93-4962-acf3-e64aeea0e827
+Welf,0vocb3oXT8GSm1SS,Onyxia,2026-09-06 14:21:16.594+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,c5355739-46d4-46e9-9779-66d869b0c9fe
+Welf,0vocb3oXT8GSm1SS,Onyxia,2026-09-06 14:21:16.594+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c5355739-46d4-46e9-9779-66d869b0c9fe
+Welf,0vocb3oXT8GSm1SS,Onyxia,2026-09-06 14:21:16.594+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c5355739-46d4-46e9-9779-66d869b0c9fe
+Welf,0vocb3oXT8GSm1SS,Broodcommander Axelus,2026-09-06 14:26:08.065+00,Fury,dps,Cleave,Hungrig,Beast Mastery,dps,c5355739-46d4-46e9-9779-66d869b0c9fe
+Welf,0vocb3oXT8GSm1SS,Broodcommander Axelus,2026-09-06 14:26:08.065+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,c5355739-46d4-46e9-9779-66d869b0c9fe
+Welf,0vocb3oXT8GSm1SS,Broodcommander Axelus,2026-09-06 14:26:08.065+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c5355739-46d4-46e9-9779-66d869b0c9fe
+Welf,EiwlXsMAc-pozOMU,Incindis,2026-09-13 13:05:47.998+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,EiwlXsMAc-pozOMU,Incindis,2026-09-13 13:05:47.998+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,EiwlXsMAc-pozOMU,Incindis,2026-09-13 13:05:47.998+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Garr,2026-09-13 13:12:11.484+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Garr,2026-09-13 13:12:11.484+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Garr,2026-09-13 13:12:11.484+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Baron Geddon,2026-09-13 13:16:43.348+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Baron Geddon,2026-09-13 13:16:43.348+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Baron Geddon,2026-09-13 13:16:43.348+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Shazzrah,2026-09-13 13:18:28.261+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Shazzrah,2026-09-13 13:18:28.261+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Shazzrah,2026-09-13 13:18:28.261+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,EiwlXsMAc-pozOMU,Sulfuron Harbinger,2026-09-13 13:22:04.233+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,EiwlXsMAc-pozOMU,Sulfuron Harbinger,2026-09-13 13:22:04.233+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,EiwlXsMAc-pozOMU,Sulfuron Harbinger,2026-09-13 13:22:04.233+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Golemagg the Incinerator,2026-09-13 13:25:19.773+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Golemagg the Incinerator,2026-09-13 13:25:19.773+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Golemagg the Incinerator,2026-09-13 13:25:19.773+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Lucifron,2026-09-13 13:28:08.659+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Lucifron,2026-09-13 13:28:08.659+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Lucifron,2026-09-13 13:28:08.659+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Ragnaros,2026-09-13 14:05:56.351+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Ragnaros,2026-09-13 14:05:56.351+00,Fury,dps,Cleave,Warriortypeb,Unknown,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,WNkvyKyhXu5mzUqL,Ragnaros,2026-09-13 14:05:56.351+00,Fury,dps,Cleave,Hungrig,Survival,dps,5ac04403-6947-49ea-8177-b27bdf4909de
+Welf,Nh5MvxR4CPqKv-N9,Incindis,2026-09-20 13:10:28.916+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Incindis,2026-09-20 13:10:28.916+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Incindis,2026-09-20 13:10:28.916+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Garr,2026-09-20 13:12:56.679+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Garr,2026-09-20 13:12:56.679+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Garr,2026-09-20 13:12:56.679+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Baron Geddon,2026-09-20 13:15:33.425+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Baron Geddon,2026-09-20 13:15:33.425+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Baron Geddon,2026-09-20 13:15:33.425+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Shazzrah,2026-09-20 13:16:48.803+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Shazzrah,2026-09-20 13:16:48.803+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Shazzrah,2026-09-20 13:16:48.803+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Sulfuron Harbinger,2026-09-20 13:20:43.326+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Sulfuron Harbinger,2026-09-20 13:20:43.326+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Sulfuron Harbinger,2026-09-20 13:20:43.326+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Golemagg the Incinerator,2026-09-20 13:23:56.507+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Golemagg the Incinerator,2026-09-20 13:23:56.507+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Golemagg the Incinerator,2026-09-20 13:23:56.507+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Lucifron,2026-09-20 13:25:48.107+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Lucifron,2026-09-20 13:25:48.107+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Lucifron,2026-09-20 13:25:48.107+00,Fury,dps,Cleave,Sylvon,Restoration,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Magmadar,2026-09-20 13:27:36.435+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Magmadar,2026-09-20 13:27:36.435+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Magmadar,2026-09-20 13:27:36.435+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Basalthar & Smoldaris,2026-09-20 13:29:15.965+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Basalthar & Smoldaris,2026-09-20 13:29:15.965+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Basalthar & Smoldaris,2026-09-20 13:29:15.965+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Sorcerer-Thane Thaurissan,2026-09-20 13:33:33.435+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Sorcerer-Thane Thaurissan,2026-09-20 13:33:33.435+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Sorcerer-Thane Thaurissan,2026-09-20 13:33:33.435+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Majordomo Executus,2026-09-20 13:37:11.129+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Majordomo Executus,2026-09-20 13:37:11.129+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Majordomo Executus,2026-09-20 13:37:11.129+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Ragnaros,2026-09-20 13:42:33.62+00,Fury,dps,Cleave,Sylvon,Restoration,heal,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Ragnaros,2026-09-20 13:42:33.62+00,Fury,dps,Cleave,Hungrig,Survival,dps,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,Nh5MvxR4CPqKv-N9,Ragnaros,2026-09-20 13:42:33.62+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,74657ee3-c9a5-4173-aaaf-f61e30c1a549
+Welf,sGWrxTF5Iz1MWZAL,Broodcommander Axelus,2026-09-20 14:14:08.89+00,Fury,dps,Cleave,Sylvon,Restoration,heal,ed5695d4-ce1d-4212-832f-f0fd1da4f30a
+Welf,sGWrxTF5Iz1MWZAL,Broodcommander Axelus,2026-09-20 14:14:08.89+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,ed5695d4-ce1d-4212-832f-f0fd1da4f30a
+Welf,sGWrxTF5Iz1MWZAL,Broodcommander Axelus,2026-09-20 14:14:08.89+00,Fury,dps,Cleave,Hungrig,Survival,dps,ed5695d4-ce1d-4212-832f-f0fd1da4f30a
+Welf,zbbRLqbMzPPcrT8J,Onyxia,2026-09-20 14:19:29.153+00,Fury,dps,Cleave,Sylvon,Restoration,heal,ed5695d4-ce1d-4212-832f-f0fd1da4f30a
+Welf,zbbRLqbMzPPcrT8J,Onyxia,2026-09-20 14:19:29.153+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,ed5695d4-ce1d-4212-832f-f0fd1da4f30a
+Welf,zbbRLqbMzPPcrT8J,Onyxia,2026-09-20 14:19:29.153+00,Fury,dps,Cleave,Hungrig,Survival,dps,ed5695d4-ce1d-4212-832f-f0fd1da4f30a
+Welf,K6c_IFB6bEWhkSOW,Lord Blackwald II,2026-09-20 15:30:02.804+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Lord Blackwald II,2026-09-20 15:30:02.804+00,Fury,dps,Cleave,Hungrig,Survival,dps,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Clawlord Howlfang,2026-09-20 15:34:52.372+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Clawlord Howlfang,2026-09-20 15:34:52.372+00,Fury,dps,Cleave,Hungrig,Survival,dps,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Brood Queen Araxxna,2026-09-20 15:41:13.465+00,Fury,dps,Cleave,Hungrig,Survival,dps,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Brood Queen Araxxna,2026-09-20 15:41:13.465+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Grizikil,2026-09-20 15:46:34.072+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Grizikil,2026-09-20 15:46:34.072+00,Fury,dps,Cleave,Hungrig,Survival,dps,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Moroes,2026-09-20 15:53:18.745+00,Fury,dps,Cleave,Hungrig,Survival,dps,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,K6c_IFB6bEWhkSOW,Moroes,2026-09-20 15:53:18.745+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f2fe1d39-50b7-4e00-9171-7399ead8ca8e
+Welf,D4Z2d5Iad7-FyQhn,Jin'do the Hexxer,2026-10-02 20:37:52.203+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,High Priestess Arlokk,2026-10-02 20:43:10.312+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,Gahz'ranka,2026-10-02 20:46:48.309+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,High Priest Thekal,2026-10-02 20:50:49.072+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,Gri'lek,2026-10-02 20:55:58.67+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,Bloodlord Mandokir,2026-10-02 21:03:20.443+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,High Priestess Mar'li,2026-10-02 21:09:27.638+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,High Priest Venoxis,2026-10-02 21:13:02.134+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,High Priestess Jeklik,2026-10-02 21:17:55.194+00,Fury,tank,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,D4Z2d5Iad7-FyQhn,Hakkar,2026-10-02 21:23:37.027+00,Fury,dps,Cleave,Sylvon,Restoration,heal,030a313b-24bc-4de3-bacd-40c6950ea9c9
+Welf,3AugNayucrjSN_zY,Incindis,2026-10-04 13:09:11.726+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Incindis,2026-10-04 13:09:11.726+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Incindis,2026-10-04 13:09:11.726+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Garr,2026-10-04 13:13:17.019+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Garr,2026-10-04 13:13:17.019+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Garr,2026-10-04 13:13:17.019+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Baron Geddon,2026-10-04 13:16:18.024+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Baron Geddon,2026-10-04 13:16:18.024+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Baron Geddon,2026-10-04 13:16:18.024+00,Fury,dps,Cleave,Hungrig,Survival,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Shazzrah,2026-10-04 13:17:01.968+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Shazzrah,2026-10-04 13:17:01.968+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Shazzrah,2026-10-04 13:17:01.968+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Sulfuron Harbinger,2026-10-04 13:20:21.662+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Sulfuron Harbinger,2026-10-04 13:20:21.662+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Sulfuron Harbinger,2026-10-04 13:20:21.662+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Golemagg the Incinerator,2026-10-04 13:23:03.577+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Golemagg the Incinerator,2026-10-04 13:23:03.577+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Golemagg the Incinerator,2026-10-04 13:23:03.577+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Lucifron,2026-10-04 13:25:36.205+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Lucifron,2026-10-04 13:25:36.205+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Lucifron,2026-10-04 13:25:36.205+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Magmadar,2026-10-04 13:26:29.816+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Magmadar,2026-10-04 13:26:29.816+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Magmadar,2026-10-04 13:26:29.816+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Basalthar & Smoldaris,2026-10-04 13:28:21.225+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Basalthar & Smoldaris,2026-10-04 13:28:21.225+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Basalthar & Smoldaris,2026-10-04 13:28:21.225+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Sorcerer-Thane Thaurissan,2026-10-04 13:31:57.477+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Sorcerer-Thane Thaurissan,2026-10-04 13:31:57.477+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Sorcerer-Thane Thaurissan,2026-10-04 13:31:57.477+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Majordomo Executus,2026-10-04 13:35:19.789+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Majordomo Executus,2026-10-04 13:35:19.789+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Majordomo Executus,2026-10-04 13:35:19.789+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Ragnaros,2026-10-04 13:40:09.84+00,Fury,dps,Cleave,Hungrig,Survival,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Ragnaros,2026-10-04 13:40:09.84+00,Fury,dps,Cleave,Sylvon,Restoration,heal,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,3AugNayucrjSN_zY,Ragnaros,2026-10-04 13:40:09.84+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,707397ce-6aaf-4d7f-ba5b-dc63cadf90b1
+Welf,UlmbXP2ILCZaQLJL,Jin'do the Hexxer,2026-10-05 14:30:32.312+00,Fury,tank,Cleave,Warriortypeb,Protection,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,Jin'do the Hexxer,2026-10-05 14:30:32.312+00,Fury,tank,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priestess Arlokk,2026-10-05 14:36:45.424+00,Fury,dps,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priestess Arlokk,2026-10-05 14:36:45.424+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priest Thekal,2026-10-05 14:41:14.729+00,Fury,dps,Cleave,Hungrig,Survival,tank,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priest Thekal,2026-10-05 14:41:14.729+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,EnzPpSeUG8nHOQ2Z,Bloodlord Mandokir,2026-10-05 14:53:08.937+00,Fury,dps,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,EnzPpSeUG8nHOQ2Z,Bloodlord Mandokir,2026-10-05 14:53:08.937+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priestess Mar'li,2026-10-05 15:01:20.822+00,Fury,dps,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priestess Mar'li,2026-10-05 15:01:20.822+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priest Venoxis,2026-10-05 15:03:45.296+00,Fury,tank,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priest Venoxis,2026-10-05 15:03:45.296+00,Fury,tank,Cleave,Warriortypeb,Protection,tank,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priestess Jeklik,2026-10-05 15:09:20.169+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,High Priestess Jeklik,2026-10-05 15:09:20.169+00,Fury,dps,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,Hakkar,2026-10-05 15:17:09.798+00,Fury,tank,Cleave,Warriortypeb,Protection,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,Hakkar,2026-10-05 15:17:09.798+00,Fury,tank,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,Gahz'ranka,2026-10-05 15:21:31.74+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,UlmbXP2ILCZaQLJL,Gahz'ranka,2026-10-05 15:21:31.74+00,Fury,dps,Cleave,Hungrig,Survival,dps,422eb860-8415-46fd-a3a5-62a90932fcee
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Clawlord Howlfang,2026-10-07 14:12:55.264+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Clawlord Howlfang,2026-10-07 14:12:55.264+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Lord Blackwald II,2026-10-07 14:20:05.07+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Lord Blackwald II,2026-10-07 14:20:05.07+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Brood Queen Araxxna,2026-10-07 14:27:54.714+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Brood Queen Araxxna,2026-10-07 14:27:54.714+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Grizikil,2026-10-07 14:33:35.34+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Grizikil,2026-10-07 14:33:35.34+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Moroes,2026-10-07 14:43:51.202+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,1ec2901d-8614-49a6-ba6c-8121bfabf3d7,Moroes,2026-10-07 14:43:51.202+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,1ec2901d-8614-49a6-ba6c-8121bfabf3d7
+Welf,YpJw_cexQLnIQTt5,Jin'do the Hexxer,2026-10-07 15:06:01.542+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Jin'do the Hexxer,2026-10-07 15:06:01.542+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priestess Arlokk,2026-10-07 15:14:26.559+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priestess Arlokk,2026-10-07 15:14:26.559+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Gahz'ranka,2026-10-07 15:18:56.036+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Gahz'ranka,2026-10-07 15:18:56.036+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priest Thekal,2026-10-07 15:20:54.766+00,Fury,tank,Cleave,Warriortypeb,Protection,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priest Thekal,2026-10-07 15:20:54.766+00,Fury,tank,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Hazza'rah,2026-10-07 15:28:35.282+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Hazza'rah,2026-10-07 15:28:35.282+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Bloodlord Mandokir,2026-10-07 15:35:24.827+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Bloodlord Mandokir,2026-10-07 15:35:24.827+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,VXqHGxo8ImIC7MWT,High Priestess Mar'li,2026-10-07 15:43:40.698+00,Fury,tank,Cleave,Warriortypeb,Protection,dps,61aae215-8515-4ac5-9824-4c5fc70858ec
+Welf,VXqHGxo8ImIC7MWT,High Priestess Mar'li,2026-10-07 15:43:40.698+00,Fury,tank,Cleave,Hungrig,Marksmanship,dps,61aae215-8515-4ac5-9824-4c5fc70858ec
+Welf,YpJw_cexQLnIQTt5,High Priestess Mar'li,2026-10-07 15:44:40.688+00,Fury,tank,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priestess Mar'li,2026-10-07 15:44:40.688+00,Fury,tank,Cleave,Warriortypeb,Protection,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,VXqHGxo8ImIC7MWT,High Priest Venoxis,2026-10-07 15:47:07.897+00,Fury,tank,Cleave,Hungrig,Marksmanship,dps,61aae215-8515-4ac5-9824-4c5fc70858ec
+Welf,VXqHGxo8ImIC7MWT,High Priest Venoxis,2026-10-07 15:47:07.897+00,Fury,tank,Cleave,Warriortypeb,Protection,tank,61aae215-8515-4ac5-9824-4c5fc70858ec
+Welf,YpJw_cexQLnIQTt5,High Priest Venoxis,2026-10-07 15:48:07.837+00,Fury,tank,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priest Venoxis,2026-10-07 15:48:07.837+00,Fury,tank,Cleave,Warriortypeb,Protection,tank,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priestess Jeklik,2026-10-07 15:59:55.041+00,Fury,dps,Cleave,Hungrig,Marksmanship,tank,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,High Priestess Jeklik,2026-10-07 15:59:55.041+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,VXqHGxo8ImIC7MWT,Hakkar,2026-10-07 16:06:22.859+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,61aae215-8515-4ac5-9824-4c5fc70858ec
+Welf,VXqHGxo8ImIC7MWT,Hakkar,2026-10-07 16:06:22.859+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,61aae215-8515-4ac5-9824-4c5fc70858ec
+Welf,YpJw_cexQLnIQTt5,Hakkar,2026-10-07 16:07:22.701+00,Fury,dps,Cleave,Hungrig,Marksmanship,dps,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,YpJw_cexQLnIQTt5,Hakkar,2026-10-07 16:07:22.701+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,3e625457-2d31-4f06-a038-d8766cfd4223
+Welf,Mas4gE0euEtNW2bM,Broodcommander Axelus,2026-10-09 17:09:47.776+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c4dee134-76b7-45d2-bf6a-29101547854b
+Welf,Mas4gE0euEtNW2bM,Broodcommander Axelus,2026-10-09 17:09:47.776+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c4dee134-76b7-45d2-bf6a-29101547854b
+Welf,Mas4gE0euEtNW2bM,Onyxia,2026-10-09 17:26:43.446+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c4dee134-76b7-45d2-bf6a-29101547854b
+Welf,Mas4gE0euEtNW2bM,Onyxia,2026-10-09 17:26:43.446+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c4dee134-76b7-45d2-bf6a-29101547854b
+Welf,wO6DOhCYQGltaqjx,Jin'do the Hexxer,2026-10-10 15:14:20.788+00,Fury,dps,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,Jin'do the Hexxer,2026-10-10 15:14:20.788+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,Jin'do the Hexxer,2026-10-10 15:14:20.788+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priestess Arlokk,2026-10-10 15:16:59.466+00,Fury,dps,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priestess Arlokk,2026-10-10 15:16:59.466+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priestess Arlokk,2026-10-10 15:16:59.466+00,Fury,dps,Cleave,Sylvon,Restoration,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priest Thekal,2026-10-10 15:19:31.673+00,Fury,tank,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priest Thekal,2026-10-10 15:19:31.673+00,Fury,tank,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priest Thekal,2026-10-10 15:19:31.673+00,Fury,tank,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,Bloodlord Mandokir,2026-10-10 15:23:23.828+00,Fury,dps,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,Bloodlord Mandokir,2026-10-10 15:23:23.828+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,Bloodlord Mandokir,2026-10-10 15:23:23.828+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,High Priestess Mar'li,2026-10-10 15:26:05.562+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,High Priestess Mar'li,2026-10-10 15:26:05.562+00,Fury,dps,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,High Priestess Mar'li,2026-10-10 15:26:05.562+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priest Venoxis,2026-10-10 15:27:48.443+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priest Venoxis,2026-10-10 15:27:48.443+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,High Priest Venoxis,2026-10-10 15:27:48.443+00,Fury,dps,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,High Priestess Jeklik,2026-10-10 15:30:37.381+00,Fury,dps,Cleave,Hungrig,Survival,tank,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,High Priestess Jeklik,2026-10-10 15:30:37.381+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,High Priestess Jeklik,2026-10-10 15:30:37.381+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,Hakkar,2026-10-10 15:33:30.705+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,Hakkar,2026-10-10 15:33:30.705+00,Fury,dps,Cleave,Hungrig,Survival,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,2KD_m_GXf6UEVVK9,Hakkar,2026-10-10 15:33:30.705+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,Gahz'ranka,2026-10-10 15:39:12.317+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,wO6DOhCYQGltaqjx,Gahz'ranka,2026-10-10 15:39:12.317+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e50dec7b-1112-42a7-9410-8785c5afc81f
+Welf,RUp0TZRwubgsmL9f,Incindis,2026-10-11 13:08:37.129+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Incindis,2026-10-11 13:08:37.129+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Incindis,2026-10-11 13:08:37.129+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Garr,2026-10-11 13:15:37.981+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Garr,2026-10-11 13:15:37.981+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Garr,2026-10-11 13:15:37.981+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Baron Geddon,2026-10-11 13:19:44.896+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Baron Geddon,2026-10-11 13:19:44.896+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Baron Geddon,2026-10-11 13:19:44.896+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Shazzrah,2026-10-11 13:23:32.825+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Shazzrah,2026-10-11 13:23:32.825+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Shazzrah,2026-10-11 13:23:32.825+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Sulfuron Harbinger,2026-10-11 13:27:07.962+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Sulfuron Harbinger,2026-10-11 13:27:07.962+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Sulfuron Harbinger,2026-10-11 13:27:07.962+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Golemagg the Incinerator,2026-10-11 13:31:09.203+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Golemagg the Incinerator,2026-10-11 13:31:09.203+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Golemagg the Incinerator,2026-10-11 13:31:09.203+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Lucifron,2026-10-11 13:34:14.263+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Lucifron,2026-10-11 13:34:14.263+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Lucifron,2026-10-11 13:34:14.263+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Magmadar,2026-10-11 13:37:28.769+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Magmadar,2026-10-11 13:37:28.769+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Magmadar,2026-10-11 13:37:28.769+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Basalthar & Smoldaris,2026-10-11 13:40:43.024+00,Fury,dps,Cleave,Warriortypeb,Fury,tank,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Basalthar & Smoldaris,2026-10-11 13:40:43.024+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Basalthar & Smoldaris,2026-10-11 13:40:43.024+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Sorcerer-Thane Thaurissan,2026-10-11 13:45:31.695+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Sorcerer-Thane Thaurissan,2026-10-11 13:45:31.695+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Sorcerer-Thane Thaurissan,2026-10-11 13:45:31.695+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Majordomo Executus,2026-10-11 13:53:38.524+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Majordomo Executus,2026-10-11 13:53:38.524+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Majordomo Executus,2026-10-11 13:53:38.524+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Ragnaros,2026-10-11 13:59:30.481+00,Fury,dps,Cleave,Sylvon,Restoration,heal,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Ragnaros,2026-10-11 13:59:30.481+00,Fury,dps,Cleave,Hungrig,Survival,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,RUp0TZRwubgsmL9f,Ragnaros,2026-10-11 13:59:30.481+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,d9896c62-5f2c-46f8-bde8-3ec8a5e4447d
+Welf,-RR9ZakGT30k7w7K,Broodcommander Axelus,2026-10-11 14:24:56.052+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5e089c77-8e05-410d-94ac-8238a04653d3
+Welf,-RR9ZakGT30k7w7K,Broodcommander Axelus,2026-10-11 14:24:56.052+00,Fury,dps,Cleave,Hungrig,Survival,dps,5e089c77-8e05-410d-94ac-8238a04653d3
+Welf,-RR9ZakGT30k7w7K,Broodcommander Axelus,2026-10-11 14:24:56.052+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5e089c77-8e05-410d-94ac-8238a04653d3
+Welf,OSKv8mI-Kk-ZXjBB,Onyxia,2026-10-11 14:29:59.967+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5e089c77-8e05-410d-94ac-8238a04653d3
+Welf,OSKv8mI-Kk-ZXjBB,Onyxia,2026-10-11 14:29:59.967+00,Fury,dps,Cleave,Hungrig,Survival,dps,5e089c77-8e05-410d-94ac-8238a04653d3
+Welf,OSKv8mI-Kk-ZXjBB,Onyxia,2026-10-11 14:29:59.967+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,5e089c77-8e05-410d-94ac-8238a04653d3
+Welf,327ceSdS3OI58otO,Jin'do the Hexxer,2026-10-15 15:18:59.333+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Jin'do the Hexxer,2026-10-15 15:18:59.333+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priestess Arlokk,2026-10-15 15:22:38.902+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priestess Arlokk,2026-10-15 15:22:38.902+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Gahz'ranka,2026-10-15 15:25:35.188+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Gahz'ranka,2026-10-15 15:25:35.188+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priest Thekal,2026-10-15 15:28:25.164+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priest Thekal,2026-10-15 15:28:25.164+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Hazza'rah,2026-10-15 15:33:50.381+00,Fury,tank,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Hazza'rah,2026-10-15 15:33:50.381+00,Fury,tank,Cleave,Warriortypeb,Protection,tank,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Bloodlord Mandokir,2026-10-15 15:40:00.347+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Bloodlord Mandokir,2026-10-15 15:40:00.347+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priestess Mar'li,2026-10-15 15:45:21.473+00,Fury,tank,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priestess Mar'li,2026-10-15 15:45:21.473+00,Fury,tank,Cleave,Warriortypeb,Protection,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priest Venoxis,2026-10-15 15:47:53.736+00,Fury,tank,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priest Venoxis,2026-10-15 15:47:53.736+00,Fury,tank,Cleave,Warriortypeb,Protection,tank,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priestess Jeklik,2026-10-15 15:52:20.806+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,High Priestess Jeklik,2026-10-15 15:52:20.806+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Hakkar,2026-10-15 15:56:14.835+00,Fury,dps,Cleave,Hungrig,Survival,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,327ceSdS3OI58otO,Hakkar,2026-10-15 15:56:14.835+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5893a811-7497-42a7-ac1b-0254a359aca7
+Welf,bEGipMLSK7xBhrMJ,Incindis,2026-10-18 13:17:19.882+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Incindis,2026-10-18 13:17:19.882+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Incindis,2026-10-18 13:17:19.882+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Garr,2026-10-18 13:19:04.855+00,Fury,dps,Cleave,Hungrig,Survival,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Garr,2026-10-18 13:19:04.855+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Garr,2026-10-18 13:19:04.855+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Baron Geddon,2026-10-18 13:21:32.496+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Baron Geddon,2026-10-18 13:21:32.496+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Baron Geddon,2026-10-18 13:21:32.496+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Shazzrah,2026-10-18 13:22:06.272+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Shazzrah,2026-10-18 13:22:06.272+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Shazzrah,2026-10-18 13:22:06.272+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Sulfuron Harbinger,2026-10-18 13:25:27.146+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Sulfuron Harbinger,2026-10-18 13:25:27.146+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Sulfuron Harbinger,2026-10-18 13:25:27.146+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Golemagg the Incinerator,2026-10-18 13:28:22.818+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Golemagg the Incinerator,2026-10-18 13:28:22.818+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Golemagg the Incinerator,2026-10-18 13:28:22.818+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Lucifron,2026-10-18 13:30:27.279+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Lucifron,2026-10-18 13:30:27.279+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Lucifron,2026-10-18 13:30:27.279+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Magmadar,2026-10-18 13:31:43.939+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Magmadar,2026-10-18 13:31:43.939+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Magmadar,2026-10-18 13:31:43.939+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Basalthar & Smoldaris,2026-10-18 13:33:18.516+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Basalthar & Smoldaris,2026-10-18 13:33:18.516+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Basalthar & Smoldaris,2026-10-18 13:33:18.516+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Sorcerer-Thane Thaurissan,2026-10-18 13:37:02.937+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Sorcerer-Thane Thaurissan,2026-10-18 13:37:02.937+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Sorcerer-Thane Thaurissan,2026-10-18 13:37:02.937+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Majordomo Executus,2026-10-18 13:39:51.659+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Majordomo Executus,2026-10-18 13:39:51.659+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Majordomo Executus,2026-10-18 13:39:51.659+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Ragnaros,2026-10-18 13:46:46.631+00,Fury,dps,Cleave,Hungrig,Survival,dps,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Ragnaros,2026-10-18 13:46:46.631+00,Fury,dps,Cleave,Sylvon,Restoration,heal,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,bEGipMLSK7xBhrMJ,Ragnaros,2026-10-18 13:46:46.631+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,a5eb2e00-6e12-4e87-9088-0007b6af8630
+Welf,XBToh59czL8y0uxm,Onyxia,2026-10-24 13:11:13.297+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c895d924-51fd-4fc2-88cf-a7a2fc026562
+Welf,XBToh59czL8y0uxm,Broodcommander Axelus,2026-10-24 13:17:28.426+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c895d924-51fd-4fc2-88cf-a7a2fc026562
+Welf,J3YvQZaEzZv7nfZo,Incindis,2026-10-25 14:09:23.153+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Incindis,2026-10-25 14:09:23.153+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Garr,2026-10-25 14:11:39.686+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Garr,2026-10-25 14:11:39.686+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Baron Geddon,2026-10-25 14:13:46.794+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Baron Geddon,2026-10-25 14:13:46.794+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Shazzrah,2026-10-25 14:14:38.824+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Shazzrah,2026-10-25 14:14:38.824+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Sulfuron Harbinger,2026-10-25 14:17:47.199+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Sulfuron Harbinger,2026-10-25 14:17:47.199+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Golemagg the Incinerator,2026-10-25 14:20:10.737+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Golemagg the Incinerator,2026-10-25 14:20:10.737+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Lucifron,2026-10-25 14:23:11.021+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Lucifron,2026-10-25 14:23:11.021+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Magmadar,2026-10-25 14:24:11.606+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Magmadar,2026-10-25 14:24:11.606+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Basalthar & Smoldaris,2026-10-25 14:25:53.606+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Basalthar & Smoldaris,2026-10-25 14:25:53.606+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Sorcerer-Thane Thaurissan,2026-10-25 14:29:26.57+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Sorcerer-Thane Thaurissan,2026-10-25 14:29:26.57+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Majordomo Executus,2026-10-25 14:32:29.639+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Majordomo Executus,2026-10-25 14:32:29.639+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Ragnaros,2026-10-25 14:37:05.423+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,J3YvQZaEzZv7nfZo,Ragnaros,2026-10-25 14:37:05.423+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1742cbd8-265b-4432-96d6-c6212bd294fc
+Welf,KAIPx0seb81b2IJ9,Onyxia,2026-10-25 15:10:43.445+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,f7fdc17b-e777-4c41-a622-ddd12dd7878f
+Welf,KAIPx0seb81b2IJ9,Onyxia,2026-10-25 15:10:43.445+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f7fdc17b-e777-4c41-a622-ddd12dd7878f
+Welf,KAIPx0seb81b2IJ9,Broodcommander Axelus,2026-10-25 15:14:04.737+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,f7fdc17b-e777-4c41-a622-ddd12dd7878f
+Welf,KAIPx0seb81b2IJ9,Broodcommander Axelus,2026-10-25 15:14:04.737+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f7fdc17b-e777-4c41-a622-ddd12dd7878f
+Welf,H6n5zJ7q4t1Ma5ho,Incindis,2026-11-01 14:04:21.116+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Incindis,2026-11-01 14:04:21.116+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Incindis,2026-11-01 14:04:21.116+00,Fury,dps,Cleave,Sylvon,Restoration,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,IU1qgNYtjRse5XBR,Garr,2026-11-01 14:09:48.107+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,IU1qgNYtjRse5XBR,Garr,2026-11-01 14:09:48.107+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,IU1qgNYtjRse5XBR,Garr,2026-11-01 14:09:48.107+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,IU1qgNYtjRse5XBR,Baron Geddon,2026-11-01 14:13:12.139+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,IU1qgNYtjRse5XBR,Baron Geddon,2026-11-01 14:13:12.139+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,IU1qgNYtjRse5XBR,Baron Geddon,2026-11-01 14:13:12.139+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Shazzrah,2026-11-01 14:15:14.287+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Shazzrah,2026-11-01 14:15:14.287+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Shazzrah,2026-11-01 14:15:14.287+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Sulfuron Harbinger,2026-11-01 14:18:21.06+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Sulfuron Harbinger,2026-11-01 14:18:21.06+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Sulfuron Harbinger,2026-11-01 14:18:21.06+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Golemagg the Incinerator,2026-11-01 14:21:39.419+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Golemagg the Incinerator,2026-11-01 14:21:39.419+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Golemagg the Incinerator,2026-11-01 14:21:39.419+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Lucifron,2026-11-01 14:23:33.548+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Lucifron,2026-11-01 14:23:33.548+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Lucifron,2026-11-01 14:23:33.548+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Magmadar,2026-11-01 14:25:40.406+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Magmadar,2026-11-01 14:25:40.406+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Magmadar,2026-11-01 14:25:40.406+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Basalthar & Smoldaris,2026-11-01 14:28:46.06+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Basalthar & Smoldaris,2026-11-01 14:28:46.06+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Basalthar & Smoldaris,2026-11-01 14:28:46.06+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Sorcerer-Thane Thaurissan,2026-11-01 14:33:01.51+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Sorcerer-Thane Thaurissan,2026-11-01 14:33:01.51+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,COukvjiCprXs9wPe,Sorcerer-Thane Thaurissan,2026-11-01 14:33:01.51+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Majordomo Executus,2026-11-01 14:39:09.005+00,Fury,tank,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Majordomo Executus,2026-11-01 14:39:09.005+00,Fury,tank,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Majordomo Executus,2026-11-01 14:39:09.005+00,Fury,tank,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Ragnaros,2026-11-01 14:45:08.418+00,Fury,dps,Cleave,Sylvon,Restoration,heal,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Ragnaros,2026-11-01 14:45:08.418+00,Fury,dps,Cleave,Hungrig,Survival,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,H6n5zJ7q4t1Ma5ho,Ragnaros,2026-11-01 14:45:08.418+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,e8802807-89e3-42e8-8122-5dc920d20e43
+Welf,mXd3BOF7SVjPPJov,Onyxia,2026-11-01 15:13:41.363+00,Fury,dps,Cleave,Sylvon,Restoration,heal,91835274-c2e3-4d90-995a-97daf52d184e
+Welf,mXd3BOF7SVjPPJov,Onyxia,2026-11-01 15:13:41.363+00,Fury,dps,Cleave,Hungrig,Survival,dps,91835274-c2e3-4d90-995a-97daf52d184e
+Welf,mXd3BOF7SVjPPJov,Onyxia,2026-11-01 15:13:41.363+00,Fury,dps,Cleave,Warriortypeb,Fury,tank,91835274-c2e3-4d90-995a-97daf52d184e
+Welf,KFvOms5N4hZVjlyW,Broodcommander Axelus,2026-11-01 15:20:57.498+00,Fury,dps,Cleave,Sylvon,Restoration,heal,91835274-c2e3-4d90-995a-97daf52d184e
+Welf,KFvOms5N4hZVjlyW,Broodcommander Axelus,2026-11-01 15:20:57.498+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,91835274-c2e3-4d90-995a-97daf52d184e
+Welf,KFvOms5N4hZVjlyW,Broodcommander Axelus,2026-11-01 15:20:57.498+00,Fury,dps,Cleave,Hungrig,Survival,dps,91835274-c2e3-4d90-995a-97daf52d184e
+Welf,k_Zv4pTQBjEM9FPQ,Razorgore the Untamed,2026-11-01 17:08:14.619+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Razorgore the Untamed,2026-11-01 17:08:14.619+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Razorgore the Untamed,2026-11-01 17:08:14.619+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Vaelastrasz the Corrupt,2026-11-01 17:10:14.627+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Vaelastrasz the Corrupt,2026-11-01 17:10:14.627+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Vaelastrasz the Corrupt,2026-11-01 17:10:14.627+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Broodlord Lashlayer,2026-11-01 17:20:51.93+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Broodlord Lashlayer,2026-11-01 17:20:51.93+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Broodlord Lashlayer,2026-11-01 17:20:51.93+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Firemaw,2026-11-01 17:40:00.25+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Firemaw,2026-11-01 17:40:00.25+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Firemaw,2026-11-01 17:40:00.25+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Ebonroc,2026-11-01 17:52:27.166+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Ebonroc,2026-11-01 17:52:27.166+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Ebonroc,2026-11-01 17:52:27.166+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Flamegor,2026-11-01 17:59:08.656+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Flamegor,2026-11-01 17:59:08.656+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Flamegor,2026-11-01 17:59:08.656+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Chromaggus,2026-11-01 18:03:50.233+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Chromaggus,2026-11-01 18:03:50.233+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Chromaggus,2026-11-01 18:03:50.233+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Nefarian,2026-11-01 18:11:08.31+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Nefarian,2026-11-01 18:11:08.31+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,k_Zv4pTQBjEM9FPQ,Nefarian,2026-11-01 18:11:08.31+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Ezzel Darkbrewer,2026-11-01 18:30:05.788+00,Fury,dps,Cleave,Sylvon,Restoration,heal,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Ezzel Darkbrewer,2026-11-01 18:30:05.788+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,pXkex14hD4KLlhuR,Ezzel Darkbrewer,2026-11-01 18:30:05.788+00,Fury,dps,Cleave,Hungrig,Survival,dps,c63d5769-7e9c-4892-a67f-742b42d559db
+Welf,fF7j6cGsruR2h66b,Razorgore the Untamed,2026-11-08 14:09:44.29+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Razorgore the Untamed,2026-11-08 14:09:44.29+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Razorgore the Untamed,2026-11-08 14:09:44.29+00,Fury,dps,Cleave,Hungrig,Survival,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Vaelastrasz the Corrupt,2026-11-08 14:11:44.524+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Vaelastrasz the Corrupt,2026-11-08 14:11:44.524+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Vaelastrasz the Corrupt,2026-11-08 14:11:44.524+00,Fury,dps,Cleave,Hungrig,Survival,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Broodlord Lashlayer,2026-11-08 14:28:31.658+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Broodlord Lashlayer,2026-11-08 14:28:31.658+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Broodlord Lashlayer,2026-11-08 14:28:31.658+00,Fury,dps,Cleave,Hungrig,Survival,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Firemaw,2026-11-08 14:34:53.116+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Firemaw,2026-11-08 14:34:53.116+00,Fury,dps,Cleave,Hungrig,Survival,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Firemaw,2026-11-08 14:34:53.116+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Ezzel Darkbrewer,2026-11-08 15:49:06.803+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Ezzel Darkbrewer,2026-11-08 15:49:06.803+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Ebonroc,2026-11-08 15:58:17.061+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Ebonroc,2026-11-08 15:58:17.061+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Flamegor,2026-11-08 16:01:58.84+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Flamegor,2026-11-08 16:01:58.84+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Chromaggus,2026-11-08 16:09:44.217+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Chromaggus,2026-11-08 16:09:44.217+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Nefarian,2026-11-08 16:22:28.126+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,fF7j6cGsruR2h66b,Nefarian,2026-11-08 16:22:28.126+00,Fury,dps,Cleave,Sylvon,Restoration,heal,66a96468-0d49-4d80-b635-d012787d5b37
+Welf,PhWtS3tPc4OUUaba,Razorgore the Untamed,2026-12-06 14:08:11.79+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Razorgore the Untamed,2026-12-06 14:08:11.79+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Razorgore the Untamed,2026-12-06 14:08:11.79+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Vaelastrasz the Corrupt,2026-12-06 14:10:06.9+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Vaelastrasz the Corrupt,2026-12-06 14:10:06.9+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Vaelastrasz the Corrupt,2026-12-06 14:10:06.9+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Broodlord Lashlayer,2026-12-06 14:16:06.213+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Broodlord Lashlayer,2026-12-06 14:16:06.213+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Broodlord Lashlayer,2026-12-06 14:16:06.213+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Firemaw,2026-12-06 14:19:09.295+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Firemaw,2026-12-06 14:19:09.295+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Firemaw,2026-12-06 14:19:09.295+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Ezzel Darkbrewer,2026-12-06 14:25:48.028+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Ezzel Darkbrewer,2026-12-06 14:25:48.028+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Ezzel Darkbrewer,2026-12-06 14:25:48.028+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Ebonroc,2026-12-06 14:28:42.471+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Ebonroc,2026-12-06 14:28:42.471+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Ebonroc,2026-12-06 14:28:42.471+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Flamegor,2026-12-06 14:30:02.736+00,Fury,tank,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Flamegor,2026-12-06 14:30:02.736+00,Fury,tank,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Flamegor,2026-12-06 14:30:02.736+00,Fury,tank,Cleave,Warriortypeb,Protection,tank,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Chromaggus,2026-12-06 14:33:13.34+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Chromaggus,2026-12-06 14:33:13.34+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Chromaggus,2026-12-06 14:33:13.34+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Nefarian,2026-12-06 14:39:21.497+00,Fury,dps,Cleave,Sylvon,Restoration,heal,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Nefarian,2026-12-06 14:39:21.497+00,Fury,dps,Cleave,Hungrig,Survival,dps,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,PhWtS3tPc4OUUaba,Nefarian,2026-12-06 14:39:21.497+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,7f78e840-f6ea-4529-8202-581e279a3189
+Welf,Phm9fCPdMoYO8-J4,Incindis,2026-12-06 15:22:18.508+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Incindis,2026-12-06 15:22:18.508+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Incindis,2026-12-06 15:22:18.508+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Garr,2026-12-06 15:26:52.885+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Garr,2026-12-06 15:26:52.885+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Garr,2026-12-06 15:26:52.885+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Baron Geddon,2026-12-06 15:29:29.77+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Baron Geddon,2026-12-06 15:29:29.77+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Baron Geddon,2026-12-06 15:29:29.77+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Shazzrah,2026-12-06 15:30:11.62+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Shazzrah,2026-12-06 15:30:11.62+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Shazzrah,2026-12-06 15:30:11.62+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Sulfuron Harbinger,2026-12-06 15:33:38.862+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Sulfuron Harbinger,2026-12-06 15:33:38.862+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Sulfuron Harbinger,2026-12-06 15:33:38.862+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Golemagg the Incinerator,2026-12-06 15:36:28.237+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Golemagg the Incinerator,2026-12-06 15:36:28.237+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Golemagg the Incinerator,2026-12-06 15:36:28.237+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Basalthar & Smoldaris,2026-12-06 15:38:10.695+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Basalthar & Smoldaris,2026-12-06 15:38:10.695+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Basalthar & Smoldaris,2026-12-06 15:38:10.695+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Lucifron,2026-12-06 15:39:37.599+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Lucifron,2026-12-06 15:39:37.599+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Lucifron,2026-12-06 15:39:37.599+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Magmadar,2026-12-06 15:41:05.1+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Magmadar,2026-12-06 15:41:05.1+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Magmadar,2026-12-06 15:41:05.1+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Majordomo Executus,2026-12-06 15:43:40.921+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Majordomo Executus,2026-12-06 15:43:40.921+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Majordomo Executus,2026-12-06 15:43:40.921+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Ragnaros,2026-12-06 15:48:46.339+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Ragnaros,2026-12-06 15:48:46.339+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Ragnaros,2026-12-06 15:48:46.339+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Sorcerer-Thane Thaurissan,2026-12-06 16:16:25.781+00,Fury,dps,Cleave,Hungrig,Survival,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Sorcerer-Thane Thaurissan,2026-12-06 16:16:25.781+00,Fury,dps,Cleave,Warriortypeb,Protection,dps,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,Phm9fCPdMoYO8-J4,Sorcerer-Thane Thaurissan,2026-12-06 16:16:25.781+00,Fury,dps,Cleave,Sylvon,Restoration,heal,5342535f-5df5-4db3-b9c9-337a70dffd98
+Welf,3dre48mDskv0krZN,Razorgore the Untamed,2026-12-13 14:03:15.47+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Razorgore the Untamed,2026-12-13 14:03:15.47+00,Fury,dps,Cleave,Hungrig,Survival,tank,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Razorgore the Untamed,2026-12-13 14:03:15.47+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Vaelastrasz the Corrupt,2026-12-13 14:07:11.952+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Vaelastrasz the Corrupt,2026-12-13 14:07:11.952+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Vaelastrasz the Corrupt,2026-12-13 14:07:11.952+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Broodlord Lashlayer,2026-12-13 14:18:24.648+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Broodlord Lashlayer,2026-12-13 14:18:24.648+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Broodlord Lashlayer,2026-12-13 14:18:24.648+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Firemaw,2026-12-13 14:24:05.197+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Firemaw,2026-12-13 14:24:05.197+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Firemaw,2026-12-13 14:24:05.197+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Ezzel Darkbrewer,2026-12-13 14:34:57.057+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Ezzel Darkbrewer,2026-12-13 14:34:57.057+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Ezzel Darkbrewer,2026-12-13 14:34:57.057+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Ebonroc,2026-12-13 14:44:30.278+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Ebonroc,2026-12-13 14:44:30.278+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Ebonroc,2026-12-13 14:44:30.278+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Flamegor,2026-12-13 14:47:33.978+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Flamegor,2026-12-13 14:47:33.978+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Flamegor,2026-12-13 14:47:33.978+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Chromaggus,2026-12-13 14:53:46.761+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Chromaggus,2026-12-13 14:53:46.761+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Chromaggus,2026-12-13 14:53:46.761+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Nefarian,2026-12-13 15:01:21.042+00,Fury,dps,Cleave,Hungrig,Survival,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Nefarian,2026-12-13 15:01:21.042+00,Fury,dps,Cleave,Sylvon,Restoration,heal,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,3dre48mDskv0krZN,Nefarian,2026-12-13 15:01:21.042+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,769adb5b-2bf3-4b43-b150-55189550b8af
+Welf,u52sHd3n4pUDcJdB,Incindis,2026-12-13 15:24:01.011+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Incindis,2026-12-13 15:24:01.011+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Incindis,2026-12-13 15:24:01.011+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Garr,2026-12-13 15:28:54.978+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Garr,2026-12-13 15:28:54.978+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Garr,2026-12-13 15:28:54.978+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Baron Geddon,2026-12-13 15:30:56.582+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Baron Geddon,2026-12-13 15:30:56.582+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Baron Geddon,2026-12-13 15:30:56.582+00,Fury,dps,Cleave,Warriortypeb,Fury,tank,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Shazzrah,2026-12-13 15:32:29.981+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Shazzrah,2026-12-13 15:32:29.981+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Shazzrah,2026-12-13 15:32:29.981+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Sulfuron Harbinger,2026-12-13 15:38:25.326+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Sulfuron Harbinger,2026-12-13 15:38:25.326+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Sulfuron Harbinger,2026-12-13 15:38:25.326+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Golemagg the Incinerator,2026-12-13 15:41:45.79+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Golemagg the Incinerator,2026-12-13 15:41:45.79+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Golemagg the Incinerator,2026-12-13 15:41:45.79+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Basalthar & Smoldaris,2026-12-13 15:43:41.348+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Basalthar & Smoldaris,2026-12-13 15:43:41.348+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Basalthar & Smoldaris,2026-12-13 15:43:41.348+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Lucifron,2026-12-13 15:46:01.571+00,Fury,tank,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Lucifron,2026-12-13 15:46:01.571+00,Fury,tank,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Lucifron,2026-12-13 15:46:01.571+00,Fury,tank,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Magmadar,2026-12-13 15:47:55.67+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Magmadar,2026-12-13 15:47:55.67+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Magmadar,2026-12-13 15:47:55.67+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Majordomo Executus,2026-12-13 15:53:52.647+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Majordomo Executus,2026-12-13 15:53:52.647+00,Fury,dps,Cleave,Warriortypeb,Fury,tank,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Majordomo Executus,2026-12-13 15:53:52.647+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Ragnaros,2026-12-13 16:02:29.217+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Ragnaros,2026-12-13 16:02:29.217+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Ragnaros,2026-12-13 16:02:29.217+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Sorcerer-Thane Thaurissan,2026-12-13 16:17:58.13+00,Fury,dps,Cleave,Hungrig,Survival,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Sorcerer-Thane Thaurissan,2026-12-13 16:17:58.13+00,Fury,dps,Cleave,Sylvon,Restoration,heal,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,u52sHd3n4pUDcJdB,Sorcerer-Thane Thaurissan,2026-12-13 16:17:58.13+00,Fury,dps,Cleave,Warriortypeb,Fury,dps,f055e459-041a-4133-97a8-a6b6d812a088
+Welf,dmx3c7XaGhX8vj15,Onyxia,2026-12-13 16:37:40.933+00,Fury,dps,Cleave,Hungrig,Survival,dps,1e045429-a3e5-49e3-ba07-a326646e3df8
+Welf,dmx3c7XaGhX8vj15,Onyxia,2026-12-13 16:37:40.933+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1e045429-a3e5-49e3-ba07-a326646e3df8
+Welf,dmx3c7XaGhX8vj15,Onyxia,2026-12-13 16:37:40.933+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1e045429-a3e5-49e3-ba07-a326646e3df8
+Welf,dmx3c7XaGhX8vj15,Broodcommander Axelus,2026-12-13 16:42:29.913+00,Fury,dps,Cleave,Hungrig,Survival,dps,1e045429-a3e5-49e3-ba07-a326646e3df8
+Welf,dmx3c7XaGhX8vj15,Broodcommander Axelus,2026-12-13 16:42:29.913+00,Fury,dps,Cleave,Warriortypeb,Protection,tank,1e045429-a3e5-49e3-ba07-a326646e3df8
+Welf,dmx3c7XaGhX8vj15,Broodcommander Axelus,2026-12-13 16:42:29.913+00,Fury,dps,Cleave,Sylvon,Restoration,heal,1e045429-a3e5-49e3-ba07-a326646e3df8

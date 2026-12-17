@@ -1,0 +1,508 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Baron Geddon,2026-07-25 20:05:57.356+00,Feral,dps,13,88,100,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Basalthar & Smoldaris,2026-07-25 18:42:33.791+00,Feral,dps,1,97,97,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Garr,2026-07-25 19:56:12.465+00,Feral,dps,10,92,102,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Golemagg the Incinerator,2026-07-25 20:30:29.074+00,Feral,dps,0,103,102,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Incindis,2026-07-25 18:27:43.872+00,Feral,dps,2,98,99,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Lucifron,2026-07-25 19:30:11.876+00,Feral,dps,3,98,100,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Magmadar,2026-07-25 19:36:51.122+00,Feral,dps,7,97,104,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Majordomo Executus,2026-07-25 21:11:13.511+00,Feral,dps,6,93,97,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Ragnaros,2026-07-25 21:28:20.589+00,Feral,dps,20,81,100,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Shazzrah,2026-07-25 20:10:50.12+00,Feral,dps,6,93,98,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Sorcerer-Thane Thaurissan,2026-07-25 18:56:39.105+00,Feral,dps,1,97,97,ok
+Cudie,pwUiZIOUsQmIsNgt,Molten Core,Sulfuron Harbinger,2026-07-25 20:21:16.965+00,Feral,dps,1,102,102,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Baron Geddon,2026-08-01 19:21:54.107+00,Feral,dps,0,157,156,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Basalthar & Smoldaris,2026-08-01 18:31:13.533+00,Feral,dps,10,137,151,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Garr,2026-08-01 19:06:44.797+00,Feral,dps,3,156,159,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Golemagg the Incinerator,2026-08-01 19:47:57.292+00,Feral,dps,0,158,157,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Incindis,2026-08-01 18:09:10.213+00,Feral,dps,0,145,144,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Magmadar,2026-08-01 18:24:15.524+00,Feral,dps,3,150,154,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Majordomo Executus,2026-08-01 19:56:30.236+00,Feral,dps,5,146,152,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Ragnaros,2026-08-01 20:08:24.155+00,Feral,dps,25,112,149,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Shazzrah,2026-08-01 19:28:11.957+00,Feral,dps,2,150,152,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Sorcerer-Thane Thaurissan,2026-08-01 18:45:42.987+00,Feral,dps,1,152,152,ok
+Cudie,DNLHWgcr8Jb_CjBd,Molten Core,Sulfuron Harbinger,2026-08-01 19:40:43.791+00,Feral,dps,4,152,157,ok
+Cudie,1HaWHgnUo328U7Sz,Onyxia's Lair,Broodcommander Axelus,2026-11-28 18:59:45.168+00,Feral,dps,6,480,512,ok
+Cudie,1HaWHgnUo328U7Sz,Onyxia's Lair,Onyxia,2026-11-28 19:10:47.704+00,Feral,dps,11,433,486,ok
+Cudie,SxnUsS8fA7M9Ju1f,Zul'Gurub,Gahz'ranka,2026-11-13 02:24:31.657+00,Feral,dps,72,48,167,ok
+Cudie,SxnUsS8fA7M9Ju1f,Zul'Gurub,High Priestess Arlokk,2026-11-13 01:17:47.544+00,Feral,dps,16,176,209,ok
+Cudie,SxnUsS8fA7M9Ju1f,Zul'Gurub,High Priestess Jeklik,2026-11-13 02:10:50.589+00,Feral,dps,26,166,224,ok
+Cudie,SxnUsS8fA7M9Ju1f,Zul'Gurub,High Priestess Mar'li,2026-11-13 01:56:25.881+00,Feral,dps,46,112,205,ok
+Cudie,SxnUsS8fA7M9Ju1f,Zul'Gurub,High Priest Thekal,2026-11-13 01:25:16.302+00,Feral,dps,94,16,254,ok
+Cudie,7xlGyxuYmHmXOJYh,Blackwing Lair,Broodlord Lashlayer,2026-11-14 19:59:28.782+00,Feral,dps,9,77,84,ok
+Cudie,7xlGyxuYmHmXOJYh,Blackwing Lair,Flamegor,2026-11-14 20:36:11.858+00,Feral,dps,9,66,71,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Baron Geddon,2026-08-08 19:05:29.625+00,Feral,dps,4,204,212,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Basalthar & Smoldaris,2026-08-08 18:28:26.358+00,Feral,dps,42,121,206,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Garr,2026-08-08 18:55:00.676+00,Feral,dps,1,215,215,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Golemagg the Incinerator,2026-08-08 19:25:43.938+00,Feral,dps,2,210,213,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Incindis,2026-08-08 18:02:39.503+00,Feral,dps,12,177,200,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Lucifron,2026-08-08 18:11:26.113+00,Feral,dps,6,196,207,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Magmadar,2026-08-08 18:17:15.01+00,Feral,dps,25,157,208,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Majordomo Executus,2026-08-08 19:35:22.294+00,Feral,dps,10,186,206,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Ragnaros,2026-08-08 19:45:09.921+00,Feral,dps,7,190,204,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Shazzrah,2026-08-08 19:09:57.152+00,Feral,dps,5,195,205,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Sorcerer-Thane Thaurissan,2026-08-08 18:37:38.261+00,Feral,dps,25,159,209,ok
+Cudie,4MzjYoKTJyKLY5AN,Molten Core,Sulfuron Harbinger,2026-08-08 19:19:55.507+00,Feral,dps,9,195,213,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Baron Geddon,2026-08-15 19:10:59.791+00,Feral,dps,21,272,341,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Basalthar & Smoldaris,2026-08-15 18:29:49.559+00,Feral,dps,4,326,339,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Garr,2026-08-15 19:00:29.298+00,Feral,dps,0,347,347,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Golemagg the Incinerator,2026-08-15 19:41:23.995+00,Feral,dps,2,340,345,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Incindis,2026-08-15 18:10:48.616+00,Feral,dps,8,305,332,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Lucifron,2026-08-15 18:18:29.189+00,Feral,dps,7,319,342,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Magmadar,2026-08-15 18:25:14.531+00,Feral,dps,7,320,342,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Majordomo Executus,2026-08-15 19:52:18.923+00,Feral,dps,1,335,338,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Ragnaros,2026-08-15 20:39:22.585+00,Feral,dps,42,200,340,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Shazzrah,2026-08-15 19:19:03.827+00,Feral,dps,0,332,332,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Sorcerer-Thane Thaurissan,2026-08-15 18:39:54.92+00,Feral,dps,10,312,347,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Sulfuron Harbinger,2026-08-15 19:31:41.07+00,Feral,dps,3,339,347,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Baron Geddon,2026-08-15 19:10:59.791+00,Feral,dps,19,216,267,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Basalthar & Smoldaris,2026-08-15 18:29:49.559+00,Feral,dps,4,252,261,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Garr,2026-08-15 19:00:29.298+00,Feral,dps,0,271,271,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Golemagg the Incinerator,2026-08-15 19:41:23.995+00,Feral,dps,1,268,270,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Incindis,2026-08-15 18:10:48.616+00,Feral,dps,6,242,256,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Lucifron,2026-08-15 18:18:29.189+00,Feral,dps,7,246,263,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Magmadar,2026-08-15 18:25:14.531+00,Feral,dps,6,249,264,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Majordomo Executus,2026-08-15 19:52:18.923+00,Feral,dps,1,266,267,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Ragnaros,2026-08-15 20:39:22.585+00,Feral,dps,40,160,264,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Shazzrah,2026-08-15 19:19:03.827+00,Feral,dps,0,262,261,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Sorcerer-Thane Thaurissan,2026-08-15 18:39:54.92+00,Feral,dps,9,245,269,ok
+Cudie,WIbgubuBT_IyKo_M,Molten Core,Sulfuron Harbinger,2026-08-15 19:31:41.07+00,Feral,dps,2,266,270,ok
+Cudie,DWqDD4jJW9dWa0nW,Onyxia's Lair,Broodcommander Axelus,2026-10-31 19:02:11.719+00,Feral,dps,17,373,447,ok
+Cudie,DWqDD4jJW9dWa0nW,Onyxia's Lair,Onyxia,2026-10-31 19:28:29.975+00,Feral,dps,18,361,437,ok
+Cudie,MuWmY3wkY5H1BTg9,Onyxia's Lair,Onyxia,2026-09-26 18:21:57.132+00,Feral,dps,13,248,283,ok
+Cudie,G7x4_m542DU9tW7p,Molten Core,Majordomo Executus,2026-10-31 21:13:18.963+00,Feral,dps,3,355,363,ok
+Cudie,G7x4_m542DU9tW7p,Molten Core,Ragnaros,2026-10-31 21:23:08.473+00,Feral,dps,11,409,456,ok
+Cudie,5eRQODVsFr0sz5u1,Onyxia's Lair,Onyxia,2026-08-16 19:41:25.603+00,Feral,dps,4,259,269,ok
+Cudie,5eRQODVsFr0sz5u1,Onyxia's Lair,Onyxia,2026-08-16 19:41:25.603+00,Feral,dps,7,324,346,ok
+Cudie,UwvDqieGqTe_Kvth,Onyxia's Lair,Broodcommander Axelus,2026-12-12 19:02:52.653+00,Feral,dps,23,440,570,ok
+Cudie,UwvDqieGqTe_Kvth,Onyxia's Lair,Onyxia,2026-12-12 19:14:50.616+00,Feral,dps,16,457,540,ok
+Cudie,B9jT8we5_Di8tnLM,Onyxia's Lair,Onyxia,2026-08-22 18:21:19.14+00,Feral,dps,1,422,424,ok
+Cudie,B9jT8we5_Di8tnLM,Onyxia's Lair,Onyxia,2026-08-22 18:21:19.14+00,Feral,dps,1,333,334,ok
+Cudie,qzbMxV-3tCcQS2aG,Onyxia's Lair,Broodcommander Axelus,2026-08-22 18:02:08.236+00,Feral,dps,4,325,338,ok
+Cudie,qzbMxV-3tCcQS2aG,Onyxia's Lair,Broodcommander Axelus,2026-08-22 18:02:08.236+00,Feral,dps,7,399,427,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Baron Geddon,2026-08-22 20:01:33.438+00,Feral,dps,5,324,340,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Basalthar & Smoldaris,2026-08-22 19:15:04.93+00,Feral,dps,51,165,336,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Garr,2026-08-22 19:53:51.808+00,Feral,dps,6,325,346,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Golemagg the Incinerator,2026-08-22 20:32:41.057+00,Feral,dps,24,261,341,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Incindis,2026-08-22 18:57:33.982+00,Feral,dps,39,203,328,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Lucifron,2026-08-22 19:06:07.774+00,Feral,dps,5,321,337,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Magmadar,2026-08-22 19:11:03.422+00,Feral,dps,8,311,338,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Majordomo Executus,2026-08-22 20:41:34.062+00,Feral,dps,11,304,340,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Ragnaros,2026-08-22 21:17:18.115+00,Feral,dps,21,266,335,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Shazzrah,2026-08-22 20:07:15.231+00,Feral,dps,5,316,331,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Sorcerer-Thane Thaurissan,2026-08-22 19:24:48.056+00,Feral,dps,3,333,343,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Sulfuron Harbinger,2026-08-22 20:16:52.939+00,Feral,dps,6,324,343,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Baron Geddon,2026-08-22 20:01:33.438+00,Feral,dps,6,407,434,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Basalthar & Smoldaris,2026-08-22 19:15:04.93+00,Feral,dps,52,208,430,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Garr,2026-08-22 19:53:51.808+00,Feral,dps,7,412,441,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Golemagg the Incinerator,2026-08-22 20:32:41.057+00,Feral,dps,23,333,433,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Incindis,2026-08-22 18:57:33.982+00,Feral,dps,42,243,420,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Lucifron,2026-08-22 19:06:07.774+00,Feral,dps,5,410,432,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Magmadar,2026-08-22 19:11:03.422+00,Feral,dps,9,395,432,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Majordomo Executus,2026-08-22 20:41:34.062+00,Feral,dps,12,382,431,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Ragnaros,2026-08-22 21:17:18.115+00,Feral,dps,23,333,429,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Shazzrah,2026-08-22 20:07:15.231+00,Feral,dps,6,397,420,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Sorcerer-Thane Thaurissan,2026-08-22 19:24:48.056+00,Feral,dps,4,423,439,ok
+Cudie,jq6i2DYxjV7UmAhI,Molten Core,Sulfuron Harbinger,2026-08-22 20:16:52.939+00,Feral,dps,7,409,439,ok
+Cudie,_qe4CFT41W8tLmML,Onyxia's Lair,Broodcommander Axelus,2026-09-01 19:09:04.32+00,Feral,dps,19,337,416,ok
+Cudie,_qe4CFT41W8tLmML,Onyxia's Lair,Onyxia,2026-09-01 19:25:38.886+00,Feral,dps,3,401,411,ok
+Cudie,_qe4CFT41W8tLmML,Onyxia's Lair,Broodcommander Axelus,2026-09-01 19:09:04.32+00,Feral,dps,22,426,546,ok
+Cudie,_qe4CFT41W8tLmML,Onyxia's Lair,Onyxia,2026-09-01 19:25:38.886+00,Feral,dps,3,523,539,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Baron Geddon,2026-09-01 20:05:45.385+00,Feral,dps,2,438,446,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Basalthar & Smoldaris,2026-09-01 20:50:11.781+00,Feral,dps,54,204,441,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Garr,2026-09-01 19:59:03.947+00,Feral,dps,25,340,451,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Golemagg the Incinerator,2026-09-01 20:22:53.393+00,Feral,dps,20,358,448,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Majordomo Executus,2026-09-01 20:29:26.893+00,Feral,dps,6,419,444,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Ragnaros,2026-09-01 20:41:13.209+00,Feral,dps,44,245,438,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Shazzrah,2026-09-01 20:09:32.159+00,Feral,dps,55,198,433,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Sorcerer-Thane Thaurissan,2026-09-01 20:58:16.107+00,Feral,dps,12,392,445,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Sulfuron Harbinger,2026-09-01 20:17:32.262+00,Feral,dps,8,415,451,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Baron Geddon,2026-09-01 20:05:45.385+00,Feral,dps,3,566,581,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Basalthar & Smoldaris,2026-09-01 20:50:11.781+00,Feral,dps,55,261,579,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Garr,2026-09-01 19:59:03.947+00,Feral,dps,25,440,587,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Golemagg the Incinerator,2026-09-01 20:22:53.393+00,Feral,dps,20,465,578,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Majordomo Executus,2026-09-01 20:29:26.893+00,Feral,dps,7,540,578,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Ragnaros,2026-09-01 20:41:13.209+00,Feral,dps,48,303,576,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Shazzrah,2026-09-01 20:09:32.159+00,Feral,dps,58,234,556,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Sorcerer-Thane Thaurissan,2026-09-01 20:58:16.107+00,Feral,dps,15,499,585,ok
+Cudie,u2sLISV9F3DtYUCn,Molten Core,Sulfuron Harbinger,2026-09-01 20:17:32.262+00,Feral,dps,9,539,590,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Broodlord Lashlayer,2026-11-28 19:59:19.524+00,Feral,dps,11,131,146,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Chromaggus,2026-11-28 20:56:34.208+00,Feral,dps,5,292,305,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Ebonroc,2026-11-28 20:44:32.333+00,Feral,dps,17,131,157,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Ezzel Darkbrewer,2026-11-28 20:37:05.596+00,Feral,dps,2,358,363,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Firemaw,2026-11-28 20:17:59.438+00,Feral,dps,6,133,140,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Flamegor,2026-11-28 20:48:06.428+00,Feral,dps,33,93,137,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Nefarian,2026-11-28 21:05:47.778+00,Feral,dps,34,83,124,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Razorgore the Untamed,2026-11-28 19:35:20.869+00,Feral,dps,66,58,169,ok
+Cudie,_dVlZasNQ982sd2d,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-28 19:40:01.364+00,Feral,dps,30,67,94,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Baron Geddon,2026-09-06 14:20:06.952+00,Feral,dps,8,572,621,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Basalthar & Smoldaris,2026-09-06 13:41:07.679+00,Feral,dps,4,595,620,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Garr,2026-09-06 14:12:15.654+00,Feral,dps,37,398,627,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Golemagg the Incinerator,2026-09-06 14:43:50.884+00,Feral,dps,9,565,620,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Incindis,2026-09-06 13:25:42.796+00,Feral,dps,39,370,606,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Lucifron,2026-09-06 13:33:23.667+00,Feral,dps,16,513,610,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Magmadar,2026-09-06 13:37:21.099+00,Feral,dps,36,391,614,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Shazzrah,2026-09-06 14:24:18.259+00,Feral,hps,99,4,492,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Majordomo Executus,2026-09-06 14:50:38.676+00,Feral,dps,11,556,621,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Ragnaros,2026-09-06 15:01:08.735+00,Feral,dps,9,563,618,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Sorcerer-Thane Thaurissan,2026-09-06 13:51:50.421+00,Feral,dps,12,555,627,ok
+Cudie,xgn0AnygXiTPl-V4,Molten Core,Sulfuron Harbinger,2026-09-06 14:37:40.662+00,Feral,dps,10,564,629,ok
+Cudie,h36a5_eJIYa80Nic,Onyxia's Lair,Broodcommander Axelus,2026-09-18 20:07:51.205+00,Feral,dps,30,222,316,ok
+Cudie,h36a5_eJIYa80Nic,Onyxia's Lair,Onyxia,2026-09-18 20:21:37.122+00,Feral,dps,39,203,329,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Baron Geddon,2026-09-19 20:36:27.625+00,Feral,dps,6,330,349,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Basalthar & Smoldaris,2026-09-19 19:49:01.324+00,Feral,dps,84,56,345,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Garr,2026-09-19 20:20:07.3+00,Feral,dps,8,328,355,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Golemagg the Incinerator,2026-09-19 21:01:42.297+00,Feral,dps,15,290,339,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Incindis,2026-09-19 19:27:33.523+00,Feral,dps,26,247,334,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Lucifron,2026-09-19 19:40:00.343+00,Feral,dps,9,307,336,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Magmadar,2026-09-19 19:45:37.151+00,Feral,dps,35,219,335,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Majordomo Executus,2026-09-19 21:08:53.161+00,Feral,dps,7,336,361,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Ragnaros,2026-09-19 21:22:04.318+00,Feral,dps,28,251,346,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Shazzrah,2026-09-19 20:42:39.073+00,Feral,dps,3,302,310,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Sorcerer-Thane Thaurissan,2026-09-19 19:58:18.948+00,Feral,dps,14,298,344,ok
+Cudie,UdKvUJphYHcRvZaV,Molten Core,Sulfuron Harbinger,2026-09-19 20:53:39.865+00,Feral,dps,13,308,353,ok
+Cudie,sBFGZiUwoQviAPaQ,Onyxia's Lair,Broodcommander Axelus,2026-09-11 20:17:29.935+00,Feral,dps,35,177,273,ok
+Cudie,sBFGZiUwoQviAPaQ,Onyxia's Lair,Onyxia,2026-09-11 20:31:15.162+00,Feral,dps,47,151,284,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Baron Geddon,2026-09-12 19:13:18.517+00,Feral,dps,20,241,298,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Basalthar & Smoldaris,2026-09-12 18:29:26.556+00,Feral,dps,83,51,298,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Garr,2026-09-12 19:01:37.972+00,Feral,dps,19,246,303,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Golemagg the Incinerator,2026-09-12 19:37:38.371+00,Feral,dps,32,202,295,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Incindis,2026-09-12 18:09:39.864+00,Feral,dps,71,84,285,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Lucifron,2026-09-12 18:19:35.006+00,Feral,dps,5,274,288,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Magmadar,2026-09-12 18:24:25.651+00,Feral,dps,70,86,288,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Majordomo Executus,2026-09-12 19:45:32.444+00,Feral,dps,9,286,313,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Ragnaros,2026-09-12 19:56:19.416+00,Feral,dps,14,258,298,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Shazzrah,2026-09-12 19:18:24.172+00,Feral,dps,8,244,266,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Sorcerer-Thane Thaurissan,2026-09-12 18:39:59.666+00,Feral,dps,33,198,295,ok
+Cudie,itME4px-Au1kSvh6,Molten Core,Sulfuron Harbinger,2026-09-12 19:29:20.529+00,Feral,dps,7,282,303,ok
+Cudie,JoZpaGSDRcl6Kr_r,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-18 18:50:20.113+00,Feral,dps,60,37,89,ok
+Cudie,JoZpaGSDRcl6Kr_r,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-18 18:41:25.091+00,Feral,dps,74,24,91,ok
+Cudie,JoZpaGSDRcl6Kr_r,Lower Tower of Karazhan,Grizikil,2026-09-18 18:36:14.453+00,Feral,dps,18,73,88,ok
+Cudie,JoZpaGSDRcl6Kr_r,Lower Tower of Karazhan,Lord Blackwald II,2026-09-18 18:16:29.087+00,Feral,dps,25,68,89,ok
+Cudie,JoZpaGSDRcl6Kr_r,Lower Tower of Karazhan,Moroes,2026-09-18 19:01:45.66+00,Feral,dps,42,54,92,ok
+Cudie,lQIH9ZCo6xaPn7v_,Onyxia's Lair,Onyxia,2026-09-26 18:21:54.653+00,Feral,dps,14,313,363,ok
+Cudie,lQIH9ZCo6xaPn7v_,Onyxia's Lair,Onyxia,2026-09-26 18:21:54.653+00,Feral,dps,13,250,285,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Baron Geddon,2026-09-26 20:48:36.837+00,Feral,dps,43,210,368,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Basalthar & Smoldaris,2026-09-26 19:14:36.246+00,Feral,dps,25,278,367,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Garr,2026-09-26 19:41:51.406+00,Feral,dps,12,331,374,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Golemagg the Incinerator,2026-09-26 21:19:21.552+00,Feral,dps,6,341,363,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Incindis,2026-09-26 18:56:38.705+00,Feral,dps,21,277,352,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Lucifron,2026-09-26 19:05:04.897+00,Feral,dps,20,287,356,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Magmadar,2026-09-26 19:10:58.799+00,Feral,dps,18,295,356,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Majordomo Executus,2026-09-26 21:31:50.222+00,Feral,dps,15,330,385,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Ragnaros,2026-09-26 21:59:23.365+00,Feral,dps,43,213,370,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Shazzrah,2026-09-26 20:54:52.078+00,Feral,hps,98,7,288,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Sorcerer-Thane Thaurissan,2026-09-26 19:26:42.993+00,Feral,dps,39,222,365,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Sulfuron Harbinger,2026-09-26 21:08:13.537+00,Feral,dps,39,227,373,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Baron Geddon,2026-09-26 20:48:36.837+00,Feral,dps,36,183,283,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Basalthar & Smoldaris,2026-09-26 19:14:36.246+00,Feral,dps,24,213,280,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Garr,2026-09-26 19:41:51.406+00,Feral,dps,13,250,286,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Golemagg the Incinerator,2026-09-26 21:19:21.552+00,Feral,dps,5,271,284,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Incindis,2026-09-26 18:56:38.705+00,Feral,dps,15,224,264,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Lucifron,2026-09-26 19:05:04.897+00,Feral,dps,19,221,271,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Magmadar,2026-09-26 19:10:58.799+00,Feral,dps,16,229,272,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Majordomo Executus,2026-09-26 21:31:50.222+00,Feral,dps,13,256,293,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Ragnaros,2026-09-26 21:59:23.365+00,Feral,dps,37,176,277,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Shazzrah,2026-09-26 20:54:52.078+00,Feral,hps,97,7,224,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Sorcerer-Thane Thaurissan,2026-09-26 19:26:42.993+00,Feral,dps,35,181,277,ok
+Cudie,zGahAY6_rpYF506T,Molten Core,Sulfuron Harbinger,2026-09-26 21:08:13.537+00,Feral,dps,38,177,282,ok
+Cudie,A3UqxKViTXXLAPVc,Zul'Gurub,Bloodlord Mandokir,2026-10-01 20:14:46.463+00,Feral,dps,46,13,22,ok
+Cudie,A3UqxKViTXXLAPVc,Zul'Gurub,High Priest Thekal,2026-10-01 19:56:45.252+00,Feral,dps,26,17,22,ok
+Cudie,A3UqxKViTXXLAPVc,Zul'Gurub,Jin'do the Hexxer,2026-10-01 19:27:50.005+00,Feral,dps,83,5,22,ok
+Cudie,R6DXS6OHo6X2YNuK,Onyxia's Lair,Broodcommander Axelus,2026-10-03 18:03:58.241+00,Feral,dps,43,161,283,ok
+Cudie,R6DXS6OHo6X2YNuK,Onyxia's Lair,Onyxia,2026-10-03 18:34:37.507+00,Feral,dps,15,251,293,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Baron Geddon,2026-10-03 20:32:53.888+00,Feral,dps,9,271,297,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Basalthar & Smoldaris,2026-10-03 19:44:46.129+00,Feral,dps,33,200,296,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Garr,2026-10-03 20:51:30.838+00,Feral,dps,36,192,300,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Golemagg the Incinerator,2026-10-03 22:04:53.076+00,Feral,dps,4,290,300,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Incindis,2026-10-03 19:14:49.053+00,Feral,dps,41,165,278,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Lucifron,2026-10-03 19:30:05.53+00,Feral,dps,0,287,286,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Magmadar,2026-10-03 19:38:36.322+00,Feral,dps,4,275,287,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Majordomo Executus,2026-10-03 22:13:25.666+00,Feral,dps,12,277,312,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Ragnaros,2026-10-03 22:31:32.301+00,Feral,dps,33,199,295,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Shazzrah,2026-10-03 20:41:02.885+00,Feral,dps,2,265,269,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Sorcerer-Thane Thaurissan,2026-10-03 19:58:31.19+00,Feral,dps,11,260,292,ok
+Cudie,VV2YtiCOUwYL2A9e,Molten Core,Sulfuron Harbinger,2026-10-03 21:06:58.17+00,Feral,dps,15,251,295,ok
+Cudie,RaKBJ0M46Jp6Od31,Zul'Gurub,Hakkar,2026-10-10 01:24:56.098+00,Feral,dps,15,49,57,ok
+Cudie,RaKBJ0M46Jp6Od31,Zul'Gurub,High Priestess Arlokk,2026-10-10 00:11:24.545+00,Feral,dps,3,57,57,ok
+Cudie,RaKBJ0M46Jp6Od31,Zul'Gurub,High Priestess Jeklik,2026-10-10 01:13:38.655+00,Feral,dps,30,41,57,ok
+Cudie,RaKBJ0M46Jp6Od31,Zul'Gurub,High Priestess Mar'li,2026-10-10 00:56:30.374+00,Feral,dps,1,55,54,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,Bloodlord Mandokir,2026-10-04 19:10:40.355+00,Feral,dps,25,18,23,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,Hakkar,2026-10-04 19:51:06.344+00,Feral,dps,93,3,24,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,High Priestess Arlokk,2026-10-04 18:23:46.304+00,Feral,dps,61,10,23,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,High Priestess Jeklik,2026-10-04 19:38:42.923+00,Feral,dps,88,4,24,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,High Priestess Mar'li,2026-10-04 19:22:43.896+00,Feral,dps,30,16,22,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,High Priest Thekal,2026-10-04 18:39:13.217+00,Feral,dps,12,21,23,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,High Priest Venoxis,2026-10-04 19:29:36.652+00,Feral,dps,18,21,24,ok
+Cudie,4SES0SDXcgMEjubQ,Zul'Gurub,Jin'do the Hexxer,2026-10-04 18:14:36.282+00,Feral,dps,54,12,23,ok
+Cudie,lsHHnsDW0uLht9Bz,Onyxia's Lair,Onyxia,2026-10-10 18:57:23.439+00,Feral,dps,9,288,315,ok
+Cudie,-KgOYk_LAm8ISAgg,Onyxia's Lair,Broodcommander Axelus,2026-10-17 17:49:44.046+00,Feral,dps,70,94,312,ok
+Cudie,-KgOYk_LAm8ISAgg,Onyxia's Lair,Onyxia,2026-10-17 18:07:03.925+00,Feral,dps,50,161,318,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Baron Geddon,2026-10-17 19:36:19.47+00,Feral,dps,2,323,328,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Basalthar & Smoldaris,2026-10-17 19:04:28.464+00,Feral,dps,87,42,327,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Garr,2026-10-17 19:28:55.305+00,Feral,dps,19,271,333,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Golemagg the Incinerator,2026-10-17 20:02:10.303+00,Feral,dps,42,191,330,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Incindis,2026-10-17 18:39:20.971+00,Feral,dps,59,127,307,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Lucifron,2026-10-17 18:55:19.361+00,Feral,dps,17,266,318,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Magmadar,2026-10-17 18:59:53.405+00,Feral,dps,14,273,317,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Majordomo Executus,2026-10-17 20:10:27.992+00,Feral,dps,24,258,339,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Ragnaros,2026-10-17 20:19:02.355+00,Feral,dps,20,262,325,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Shazzrah,2026-10-17 19:42:37.316+00,Feral,dps,4,289,300,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Sorcerer-Thane Thaurissan,2026-10-17 19:12:26.953+00,Feral,dps,43,184,318,ok
+Cudie,CQtpkmKMtvWQfHQd,Molten Core,Sulfuron Harbinger,2026-10-17 19:53:23.575+00,Feral,dps,10,289,320,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,Bloodlord Mandokir,2026-11-16 20:01:03.512+00,Feral,dps,11,227,254,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,Hakkar,2026-11-16 20:38:32.312+00,Feral,dps,48,136,258,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,High Priestess Jeklik,2026-11-16 20:25:00.934+00,Feral,dps,39,138,226,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,High Priestess Mar'li,2026-11-16 20:09:41.429+00,Feral,dps,13,183,208,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,High Priest Thekal,2026-11-16 19:42:27.605+00,Feral,dps,27,193,261,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,High Priest Venoxis,2026-11-16 20:14:10.734+00,Feral,dps,10,224,247,ok
+Cudie,AOQWTHyxONHP7vde,Zul'Gurub,Jin'do the Hexxer,2026-11-16 19:25:12.273+00,Feral,dps,67,78,236,ok
+Cudie,W0ZAP9m_E7xSzGl4,Zul'Gurub,Bloodlord Mandokir,2026-10-10 00:43:37.935+00,Feral,dps,14,56,64,ok
+Cudie,W0ZAP9m_E7xSzGl4,Zul'Gurub,Gahz'ranka,2026-10-10 00:23:38.59+00,Feral,dps,4,39,40,ok
+Cudie,W0ZAP9m_E7xSzGl4,Zul'Gurub,High Priest Thekal,2026-10-10 00:20:03.162+00,Feral,dps,5,64,66,ok
+Cudie,W0ZAP9m_E7xSzGl4,Zul'Gurub,High Priest Venoxis,2026-10-10 01:01:56.931+00,Feral,dps,20,54,66,ok
+Cudie,W0ZAP9m_E7xSzGl4,Zul'Gurub,Jin'do the Hexxer,2026-10-10 00:02:56.99+00,Feral,dps,10,60,66,ok
+Cudie,4kZUckpot9OHBPpi,Onyxia's Lair,Onyxia,2026-10-10 18:57:21.99+00,Feral,dps,9,290,318,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Baron Geddon,2026-10-10 20:14:05.165+00,Feral,dps,9,292,320,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Basalthar & Smoldaris,2026-10-10 19:33:03.048+00,Feral,dps,69,100,318,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Garr,2026-10-10 19:54:54.785+00,Feral,dps,6,305,324,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Golemagg the Incinerator,2026-10-10 20:34:20.562+00,Feral,dps,13,282,324,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Incindis,2026-10-10 19:19:42.21+00,Feral,dps,40,179,299,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Lucifron,2026-10-10 19:26:34.062+00,Feral,dps,29,220,310,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Magmadar,2026-10-10 19:29:42.29+00,Feral,dps,55,141,310,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Majordomo Executus,2026-10-10 20:40:06.964+00,Feral,dps,89,37,333,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Ragnaros,2026-10-10 20:49:47.445+00,Feral,dps,56,139,315,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Shazzrah,2026-10-10 20:19:41.657+00,Feral,dps,11,261,291,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Sorcerer-Thane Thaurissan,2026-10-10 19:40:40.973+00,Feral,dps,31,215,310,ok
+Cudie,GmsHSzV7c2wIBeYp,Molten Core,Sulfuron Harbinger,2026-10-10 20:28:37.862+00,Feral,dps,44,177,316,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,Bloodlord Mandokir,2026-10-15 00:55:21.861+00,Feral,dps,32,49,71,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,Gahz'ranka,2026-10-15 00:27:53.891+00,Feral,dps,12,41,46,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,Hakkar,2026-10-15 01:35:47.942+00,Feral,dps,24,56,73,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,High Priestess Arlokk,2026-10-15 00:13:59.693+00,Feral,dps,3,70,71,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,High Priestess Jeklik,2026-10-15 01:25:51.961+00,Feral,dps,24,56,72,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,High Priestess Mar'li,2026-10-15 01:08:25.399+00,Feral,dps,4,67,69,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,High Priest Thekal,2026-10-15 00:33:30.696+00,Feral,dps,7,69,73,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,High Priest Venoxis,2026-10-15 01:13:45.523+00,Feral,dps,6,70,73,ok
+Cudie,b31d46e8-ec3e-484e-878a-92b16f8b8842,Zul'Gurub,Jin'do the Hexxer,2026-10-15 00:04:27.522+00,Feral,dps,0,74,73,ok
+Cudie,o6CroIYcCn6-gVu5,Zul'Gurub,Hazza'rah,2026-10-20 00:31:39.868+00,Feral,dps,79,6,24,ok
+Cudie,o6CroIYcCn6-gVu5,Zul'Gurub,High Priestess Arlokk,2026-10-20 00:13:19.958+00,Feral,dps,13,107,121,ok
+Cudie,o6CroIYcCn6-gVu5,Zul'Gurub,High Priestess Jeklik,2026-10-20 01:06:47.119+00,Feral,dps,34,83,124,ok
+Cudie,o6CroIYcCn6-gVu5,Zul'Gurub,High Priestess Mar'li,2026-10-20 00:51:10.528+00,Feral,dps,3,106,108,ok
+Cudie,o6CroIYcCn6-gVu5,Zul'Gurub,Jin'do the Hexxer,2026-10-20 00:04:23.264+00,Feral,dps,17,103,123,ok
+Cudie,OIHAYWDYzJ3AOWy8,Zul'Gurub,Bloodlord Mandokir,2026-10-20 00:41:25.721+00,Feral,dps,80,26,125,ok
+Cudie,OIHAYWDYzJ3AOWy8,Zul'Gurub,Gahz'ranka,2026-10-20 00:18:15.138+00,Feral,dps,26,69,91,ok
+Cudie,OIHAYWDYzJ3AOWy8,Zul'Gurub,Hakkar,2026-10-20 01:16:51.366+00,Feral,dps,69,41,128,ok
+Cudie,OIHAYWDYzJ3AOWy8,Zul'Gurub,High Priest Thekal,2026-10-20 00:22:03.751+00,Feral,dps,11,111,124,ok
+Cudie,OIHAYWDYzJ3AOWy8,Zul'Gurub,High Priest Venoxis,2026-10-20 00:55:36.809+00,Feral,dps,49,66,126,ok
+Cudie,g0IKTWvuYxku4MJb,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-23 18:54:12.215+00,Feral,dps,6,96,101,ok
+Cudie,g0IKTWvuYxku4MJb,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-23 18:35:30.61+00,Feral,dps,0,100,99,ok
+Cudie,g0IKTWvuYxku4MJb,Lower Tower of Karazhan,Grizikil,2026-10-23 18:46:38.486+00,Feral,dps,8,94,101,ok
+Cudie,g0IKTWvuYxku4MJb,Lower Tower of Karazhan,Lord Blackwald II,2026-10-23 18:23:04.075+00,Feral,dps,8,98,105,ok
+Cudie,g0IKTWvuYxku4MJb,Lower Tower of Karazhan,Moroes,2026-10-23 19:11:45.534+00,Feral,dps,8,90,97,ok
+Cudie,Z0ETLfrgQ05RI1Mt,Zul'Gurub,Bloodlord Mandokir,2026-11-13 01:46:18.919+00,Feral,dps,12,219,247,ok
+Cudie,Z0ETLfrgQ05RI1Mt,Zul'Gurub,Hakkar,2026-11-13 02:20:37.086+00,Feral,dps,56,112,252,ok
+Cudie,Z0ETLfrgQ05RI1Mt,Zul'Gurub,High Priest Venoxis,2026-11-13 02:01:14.159+00,Feral,dps,43,138,241,ok
+Cudie,Z0ETLfrgQ05RI1Mt,Zul'Gurub,Jin'do the Hexxer,2026-11-13 01:11:08.911+00,Feral,dps,7,216,231,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Chromaggus,2026-11-14 20:48:37.674+00,Feral,dps,8,55,59,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Ebonroc,2026-11-14 20:32:15.633+00,Feral,dps,1,80,80,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Ezzel Darkbrewer,2026-11-14 20:25:17.271+00,Feral,dps,1,198,199,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Firemaw,2026-11-14 20:08:40.079+00,Feral,dps,8,70,75,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Nefarian,2026-11-14 20:58:49.229+00,Feral,dps,3,63,64,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Razorgore the Untamed,2026-11-14 19:11:26.492+00,Feral,dps,0,95,94,ok
+Cudie,sIoIrCT828VcnMve,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-14 19:38:14.205+00,Feral,dps,22,39,49,ok
+Cudie,7lyOHLcXd4reAu4B,Onyxia's Lair,Broodcommander Axelus,2026-11-14 21:12:55.549+00,Feral,dps,11,444,496,ok
+Cudie,7lyOHLcXd4reAu4B,Onyxia's Lair,Onyxia,2026-11-14 21:25:00.515+00,Feral,dps,16,299,355,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Baron Geddon,2026-11-17 22:09:38.968+00,Feral,dps,36,160,248,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Basalthar & Smoldaris,2026-11-17 21:33:08.324+00,Feral,dps,54,140,303,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Garr,2026-11-17 22:02:39.752+00,Feral,dps,11,303,340,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Golemagg the Incinerator,2026-11-17 22:27:52.806+00,Feral,dps,19,281,344,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Incindis,2026-11-17 21:13:11.044+00,Feral,dps,27,415,570,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Lucifron,2026-11-17 21:23:04.005+00,Feral,dps,16,439,524,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Magmadar,2026-11-17 21:27:35.465+00,Feral,dps,23,460,594,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Majordomo Executus,2026-11-17 22:41:59.58+00,Feral,dps,12,342,389,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Ragnaros,2026-11-17 22:51:49.227+00,Feral,dps,27,399,548,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Shazzrah,2026-11-17 22:13:57.744+00,Feral,dps,7,235,252,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Sorcerer-Thane Thaurissan,2026-11-17 21:41:45.196+00,Feral,dps,63,209,563,ok
+Cudie,PF9_NmZBFOn1M2np,Molten Core,Sulfuron Harbinger,2026-11-17 22:23:27.597+00,Feral,dps,33,217,323,ok
+Cudie,AoQfbfYRsG-eB_De,Molten Core,Garr,2026-10-24 19:18:58.866+00,Feral,dps,20,278,345,ok
+Cudie,AoQfbfYRsG-eB_De,Molten Core,Incindis,2026-10-24 18:36:01.194+00,Feral,dps,60,129,323,ok
+Cudie,AoQfbfYRsG-eB_De,Molten Core,Magmadar,2026-10-24 18:52:03.876+00,Feral,dps,45,182,330,ok
+Cudie,AoQfbfYRsG-eB_De,Molten Core,Shazzrah,2026-10-24 19:43:32.991+00,Feral,dps,8,290,313,ok
+Cudie,AoQfbfYRsG-eB_De,Molten Core,Sorcerer-Thane Thaurissan,2026-10-24 19:04:47.384+00,Feral,dps,74,85,330,ok
+Cudie,8Sll3VYV5VdSTbCE,Onyxia's Lair,Broodcommander Axelus,2026-10-24 17:58:22.07+00,Feral,dps,61,138,350,ok
+Cudie,FqccyXFmhUNPZIJe,Molten Core,Baron Geddon,2026-10-24 19:39:13.728+00,Feral,dps,0,339,338,ok
+Cudie,FqccyXFmhUNPZIJe,Molten Core,Basalthar & Smoldaris,2026-10-24 18:56:14.641+00,Feral,dps,34,286,434,ok
+Cudie,FqccyXFmhUNPZIJe,Molten Core,Golemagg the Incinerator,2026-10-24 20:01:18.033+00,Feral,dps,14,368,426,ok
+Cudie,FqccyXFmhUNPZIJe,Molten Core,Lucifron,2026-10-24 18:45:04.066+00,Feral,dps,1,327,328,ok
+Cudie,FqccyXFmhUNPZIJe,Molten Core,Ragnaros,2026-10-24 20:19:21.931+00,Feral,dps,24,323,424,ok
+Cudie,e6C-LgwxEda_tUAo,Zul'Gurub,Hakkar,2026-10-27 20:38:40.982+00,Feral,dps,10,159,176,ok
+Cudie,e6C-LgwxEda_tUAo,Zul'Gurub,High Priestess Arlokk,2026-10-27 19:18:07.45+00,Feral,dps,6,157,166,ok
+Cudie,e6C-LgwxEda_tUAo,Zul'Gurub,High Priest Thekal,2026-10-27 19:30:30.196+00,Feral,dps,2,170,172,ok
+Cudie,e6C-LgwxEda_tUAo,Zul'Gurub,High Priest Venoxis,2026-10-27 20:12:37.326+00,Feral,dps,56,76,171,ok
+Cudie,e6C-LgwxEda_tUAo,Zul'Gurub,Jin'do the Hexxer,2026-10-27 19:08:43.957+00,Feral,dps,34,113,170,ok
+Cudie,DdYqu-9MPc7O-pLC,Onyxia's Lair,Onyxia,2026-10-24 18:11:28.208+00,Feral,dps,25,303,403,ok
+Cudie,4M2gx842n3ojDb7N,Molten Core,Majordomo Executus,2026-10-24 20:08:14.483+00,Feral,dps,31,248,355,ok
+Cudie,4M2gx842n3ojDb7N,Molten Core,Sulfuron Harbinger,2026-10-24 19:53:41.935+00,Feral,dps,9,304,334,ok
+Cudie,X2UuwhW4JkhgEjxM,Zul'Gurub,Bloodlord Mandokir,2026-10-27 19:55:01.083+00,Feral,dps,4,166,171,ok
+Cudie,X2UuwhW4JkhgEjxM,Zul'Gurub,Gahz'ranka,2026-10-27 19:24:22.286+00,Feral,dps,49,66,127,ok
+Cudie,X2UuwhW4JkhgEjxM,Zul'Gurub,High Priestess Jeklik,2026-10-27 20:24:17.908+00,Feral,dps,6,159,169,ok
+Cudie,X2UuwhW4JkhgEjxM,Zul'Gurub,High Priestess Mar'li,2026-10-27 20:07:47.869+00,Feral,dps,6,137,145,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,Bloodlord Mandokir,2026-10-29 20:00:30.817+00,Feral,dps,7,176,188,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,Gahz'ranka,2026-10-29 19:27:59.162+00,Feral,dps,3,134,137,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,Hakkar,2026-10-29 20:48:37.56+00,Feral,dps,15,163,192,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,High Priestess Arlokk,2026-10-29 19:22:18.111+00,Feral,dps,3,171,175,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,High Priestess Jeklik,2026-10-29 20:33:23.675+00,Feral,dps,8,167,181,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,High Priestess Mar'li,2026-10-29 20:11:44.129+00,Feral,dps,12,140,159,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,High Priest Thekal,2026-10-29 19:34:13.745+00,Feral,dps,6,178,188,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,High Priest Venoxis,2026-10-29 20:16:38.203+00,Feral,dps,6,176,187,ok
+Cudie,-jx213u6m6MW0t2I,Zul'Gurub,Jin'do the Hexxer,2026-10-29 19:12:05.847+00,Feral,dps,7,172,184,ok
+Cudie,iMnPGK2AgxfG56Hi,Onyxia's Lair,Broodcommander Axelus,2026-11-07 18:53:23.226+00,Feral,dps,18,381,465,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,Bloodlord Mandokir,2026-11-10 01:33:54.958+00,Feral,dps,12,212,239,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,Gahz'ranka,2026-11-10 01:01:47.564+00,Feral,dps,44,125,221,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,Hakkar,2026-11-10 02:18:06.1+00,Feral,dps,36,184,285,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,High Priestess Arlokk,2026-11-10 00:57:42.508+00,Feral,dps,17,172,205,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,High Priestess Jeklik,2026-11-10 01:59:56.941+00,Feral,dps,45,122,219,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,High Priestess Mar'li,2026-11-10 01:44:10.791+00,Feral,dps,6,186,198,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,High Priest Thekal,2026-11-10 01:07:09.073+00,Feral,dps,25,184,243,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,High Priest Venoxis,2026-11-10 01:51:50.307+00,Feral,dps,53,111,234,ok
+Cudie,qLmsE_EDL0diaOg_,Zul'Gurub,Jin'do the Hexxer,2026-11-10 02:07:30.422+00,Feral,dps,14,194,225,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Baron Geddon,2026-11-10 22:41:14.714+00,Feral,dps,3,534,550,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Basalthar & Smoldaris,2026-11-10 22:04:47.529+00,Feral,dps,15,449,525,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Garr,2026-11-10 22:34:48.666+00,Feral,dps,45,195,351,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Golemagg the Incinerator,2026-11-10 23:01:19.119+00,Feral,dps,11,438,493,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Incindis,2026-11-10 21:49:29.587+00,Feral,dps,17,438,528,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Lucifron,2026-11-10 21:57:32.572+00,Feral,dps,7,471,506,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Magmadar,2026-11-10 22:01:22.356+00,Feral,dps,16,466,556,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Majordomo Executus,2026-11-10 23:10:41.677+00,Feral,dps,20,313,388,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Ragnaros,2026-11-10 23:20:23.907+00,Feral,dps,9,474,520,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Shazzrah,2026-11-10 22:46:03.998+00,Feral,dps,0,274,274,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Sorcerer-Thane Thaurissan,2026-11-10 22:14:35.05+00,Feral,dps,30,372,531,ok
+Cudie,9jdCZFYUbN7qIpDz,Molten Core,Sulfuron Harbinger,2026-11-10 22:56:06.816+00,Feral,dps,6,315,334,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Broodlord Lashlayer,2026-11-07 20:00:06.672+00,Feral,dps,12,44,49,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Chromaggus,2026-11-07 21:23:39.662+00,Feral,dps,11,31,33,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Ebonroc,2026-11-07 21:08:26.766+00,Feral,dps,17,42,49,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Ezzel Darkbrewer,2026-11-07 21:00:12.049+00,Feral,dps,16,97,114,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Firemaw,2026-11-07 20:18:52.393+00,Feral,dps,6,81,85,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Flamegor,2026-11-07 21:12:02.616+00,Feral,dps,39,27,43,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Nefarian,2026-11-07 21:34:43.59+00,Feral,dps,29,61,85,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Razorgore the Untamed,2026-11-07 19:27:11.812+00,Feral,dps,15,50,58,ok
+Cudie,-KJDlrQ_bqI8dy5q,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-07 19:31:33.801+00,Feral,dps,55,13,27,ok
+Cudie,IY9ygcOLTur-QZoV,Onyxia's Lair,Onyxia,2026-11-07 19:03:20.117+00,Feral,dps,23,350,453,ok
+Cudie,YXjgVlGlTwlzfmX4,Blackwing Lair,Nefarian,2026-11-21 20:54:36.22+00,Feral,dps,11,84,94,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Broodlord Lashlayer,2026-11-21 19:58:21.584+00,Feral,dps,7,110,117,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Chromaggus,2026-11-21 20:45:37.301+00,Feral,dps,15,73,84,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Ebonroc,2026-11-21 20:30:30.903+00,Feral,dps,5,114,119,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Ezzel Darkbrewer,2026-11-21 20:24:04.244+00,Feral,dps,5,269,281,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Firemaw,2026-11-21 20:06:56.722+00,Feral,dps,11,98,109,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Flamegor,2026-11-21 20:33:43.885+00,Feral,dps,14,93,107,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Nefarian,2026-11-21 20:54:33.778+00,Feral,dps,11,83,93,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Razorgore the Untamed,2026-11-21 19:05:49.053+00,Feral,dps,43,78,134,ok
+Cudie,rvwNcwk2a6YxKML5,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-21 19:38:58.005+00,Feral,dps,0,73,72,ok
+Cudie,p1CSBISbj8JVKRDZ,Onyxia's Lair,Broodcommander Axelus,2026-11-21 21:12:07.714+00,Feral,dps,17,420,507,ok
+Cudie,p1CSBISbj8JVKRDZ,Onyxia's Lair,Onyxia,2026-11-21 21:23:01.281+00,Feral,dps,8,444,483,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,Bloodlord Mandokir,2026-11-25 19:50:17.412+00,Feral,dps,22,230,294,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,Gri'lek,2026-11-25 19:40:06.774+00,Feral,dps,45,14,23,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,Hakkar,2026-11-25 20:25:23.095+00,Feral,dps,42,173,297,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,High Priestess Arlokk,2026-11-25 19:22:25.007+00,Feral,dps,37,151,238,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,High Priestess Jeklik,2026-11-25 20:15:08.014+00,Feral,dps,34,278,419,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,High Priestess Mar'li,2026-11-25 20:00:18.376+00,Feral,dps,6,223,237,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,High Priest Thekal,2026-11-25 19:30:07.757+00,Feral,dps,17,252,304,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,High Priest Venoxis,2026-11-25 20:04:26.801+00,Feral,dps,34,260,390,ok
+Cudie,oLGS40ICp2qbKC-A,Zul'Gurub,Jin'do the Hexxer,2026-11-25 19:15:36.684+00,Feral,dps,42,157,268,ok
+Cudie,uZLwpQHorsJ-tL7a,Zul'Gurub,Hakkar,2026-11-30 22:28:05.281+00,Feral,dps,23,316,410,ok
+Cudie,uZLwpQHorsJ-tL7a,Zul'Gurub,High Priestess Mar'li,2026-11-30 22:03:47.042+00,Feral,dps,4,238,246,ok
+Cudie,uZLwpQHorsJ-tL7a,Zul'Gurub,High Priest Venoxis,2026-11-30 22:08:18.087+00,Feral,dps,5,282,297,ok
+Cudie,uZLwpQHorsJ-tL7a,Zul'Gurub,Jin'do the Hexxer,2026-11-30 21:31:21.902+00,Feral,dps,6,403,429,ok
+Cudie,0933fkIKyFhF6SGy,Blackwing Lair,Chromaggus,2026-11-21 20:45:39.636+00,Feral,dps,15,75,87,ok
+Cudie,0933fkIKyFhF6SGy,Blackwing Lair,Ebonroc,2026-11-21 20:30:33.295+00,Feral,dps,5,118,123,ok
+Cudie,0933fkIKyFhF6SGy,Blackwing Lair,Flamegor,2026-11-21 20:33:46.213+00,Feral,dps,14,96,111,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,Bloodlord Mandokir,2026-11-28 00:56:21.125+00,Feral,dps,30,217,307,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,Hakkar,2026-11-28 01:47:39.204+00,Feral,dps,5,293,308,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,High Priestess Arlokk,2026-11-28 00:36:08.772+00,Feral,dps,16,207,246,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,High Priestess Jeklik,2026-11-28 01:28:50.06+00,Feral,dps,27,192,263,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,High Priestess Mar'li,2026-11-28 01:10:35.703+00,Feral,dps,8,230,249,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,High Priest Thekal,2026-11-28 00:44:44.746+00,Feral,dps,23,245,317,ok
+Cudie,30Mt4RoJxa1pPEbk,Zul'Gurub,High Priest Venoxis,2026-11-28 01:16:39.026+00,Feral,dps,24,227,298,ok
+Cudie,HhV0YbI6HmcADYtq,Zul'Gurub,Bloodlord Mandokir,2026-11-30 21:54:47.303+00,Feral,dps,20,321,399,ok
+Cudie,HhV0YbI6HmcADYtq,Zul'Gurub,High Priestess Arlokk,2026-11-30 21:38:20.376+00,Feral,dps,21,193,244,ok
+Cudie,HhV0YbI6HmcADYtq,Zul'Gurub,High Priestess Jeklik,2026-11-30 22:16:15.598+00,Feral,dps,9,238,261,ok
+Cudie,HhV0YbI6HmcADYtq,Zul'Gurub,High Priest Thekal,2026-11-30 21:44:26.454+00,Feral,dps,15,272,319,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Baron Geddon,2026-12-01 22:01:28.623+00,Feral,dps,10,611,680,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Basalthar & Smoldaris,2026-12-01 21:21:07.837+00,Feral,dps,8,557,606,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Golemagg the Incinerator,2026-12-01 22:19:52.801+00,Feral,dps,36,355,549,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Incindis,2026-12-01 21:03:18.952+00,Feral,dps,17,543,650,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Lucifron,2026-12-01 21:12:43.309+00,Feral,dps,8,283,305,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Magmadar,2026-12-01 21:17:25.679+00,Feral,dps,42,391,673,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Majordomo Executus,2026-12-01 22:36:31.83+00,Feral,dps,27,298,407,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Ragnaros,2026-12-01 22:46:44.692+00,Feral,dps,26,456,615,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Shazzrah,2026-12-01 22:05:27.531+00,Feral,dps,5,208,219,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Sorcerer-Thane Thaurissan,2026-12-01 21:30:08.749+00,Feral,dps,37,408,642,ok
+Cudie,Aey_FUgUDLoFzVN2,Molten Core,Sulfuron Harbinger,2026-12-01 22:15:31.911+00,Feral,dps,22,255,324,ok
+Cudie,a4dU1FAXW4FaGMzK,Zul'Gurub,Bloodlord Mandokir,2026-12-04 00:44:49.639+00,Feral,dps,12,354,402,ok
+Cudie,a4dU1FAXW4FaGMzK,Zul'Gurub,Gahz'ranka,2026-12-04 00:19:24.286+00,Feral,dps,19,271,331,ok
+Cudie,a4dU1FAXW4FaGMzK,Zul'Gurub,High Priestess Jeklik,2026-12-04 01:05:08.115+00,Feral,dps,9,230,251,ok
+Cudie,5Gd4LEUTw3r_6Jax,Lower Tower of Karazhan,Clawlord Howlfang,2026-12-04 20:07:06.784+00,Feral,dps,36,111,172,ok
+Cudie,5Gd4LEUTw3r_6Jax,Lower Tower of Karazhan,Lord Blackwald II,2026-12-04 19:50:30.051+00,Feral,dps,38,81,129,ok
+Cudie,DSJqYFpKK06NrUMW,Molten Core,Garr,2026-12-01 21:48:42.804+00,Feral,dps,12,481,547,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,Hakkar,2026-12-04 01:12:40.782+00,Feral,dps,58,172,411,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,Hazza'rah,2026-12-04 00:36:10.383+00,Feral,dps,14,31,35,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,High Priestess Arlokk,2026-12-04 00:15:33.467+00,Feral,dps,32,301,439,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,High Priestess Mar'li,2026-12-04 00:52:51.541+00,Feral,dps,65,124,349,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,High Priest Thekal,2026-12-04 00:25:19.883+00,Feral,dps,95,18,312,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,High Priest Venoxis,2026-12-04 00:56:16.788+00,Feral,dps,35,268,412,ok
+Cudie,vmcPuib4CnhJp6aG,Zul'Gurub,Jin'do the Hexxer,2026-12-04 00:08:24.073+00,Feral,dps,71,79,265,ok
+Cudie,lg1Ee8XT4OabvUEl,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-04 20:31:21.902+00,Feral,dps,40,104,172,ok
+Cudie,lg1Ee8XT4OabvUEl,Lower Tower of Karazhan,Grizikil,2026-12-04 20:20:40.803+00,Feral,dps,19,138,169,ok
+Cudie,lg1Ee8XT4OabvUEl,Lower Tower of Karazhan,Moroes,2026-12-04 20:45:12.297+00,Feral,dps,78,39,169,ok
+Cudie,Nnna0wBLqWALVIOj,Onyxia's Lair,Broodcommander Axelus,2026-12-05 19:09:12.593+00,Feral,dps,7,505,540,ok
+Cudie,Nnna0wBLqWALVIOj,Onyxia's Lair,Onyxia,2026-12-05 19:20:51.653+00,Feral,dps,31,213,309,ok
+Cudie,Nnna0wBLqWALVIOj,Onyxia's Lair,Broodcommander Axelus,2026-12-05 19:09:12.593+00,Feral,dps,8,569,614,ok
+Cudie,Nnna0wBLqWALVIOj,Onyxia's Lair,Onyxia,2026-12-05 19:20:51.653+00,Feral,dps,35,248,379,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Broodlord Lashlayer,2026-12-05 20:14:08.528+00,Feral,dps,1,180,181,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Ebonroc,2026-12-05 20:58:44.85+00,Feral,dps,1,188,190,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Ezzel Darkbrewer,2026-12-05 20:50:59.672+00,Feral,dps,3,439,451,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Firemaw,2026-12-05 20:31:00.698+00,Feral,dps,3,166,169,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Flamegor,2026-12-05 21:02:18.553+00,Feral,dps,20,134,166,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Razorgore the Untamed,2026-12-05 19:42:08.744+00,Feral,dps,50,105,209,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-05 19:50:04.682+00,Feral,dps,2,397,405,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Broodlord Lashlayer,2026-12-05 20:14:08.528+00,Feral,dps,2,339,344,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Ebonroc,2026-12-05 20:58:44.85+00,Feral,dps,2,343,349,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Ezzel Darkbrewer,2026-12-05 20:50:59.672+00,Feral,dps,4,650,676,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Firemaw,2026-12-05 20:31:00.698+00,Feral,dps,5,292,306,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Flamegor,2026-12-05 21:02:18.553+00,Feral,dps,27,207,281,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Razorgore the Untamed,2026-12-05 19:42:08.744+00,Feral,dps,49,191,374,ok
+Cudie,Qh8YnJr25OGgVuVN,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-05 19:50:04.682+00,Feral,dps,3,553,568,ok
+Cudie,xr2T3IuUQSnF0CLN,Blackwing Lair,Chromaggus,2026-12-05 21:16:33.763+00,Feral,dps,4,366,379,ok
+Cudie,xr2T3IuUQSnF0CLN,Blackwing Lair,Nefarian,2026-12-05 21:43:40.489+00,Feral,dps,2,149,150,ok
+Cudie,xr2T3IuUQSnF0CLN,Blackwing Lair,Chromaggus,2026-12-05 21:16:33.763+00,Feral,dps,6,530,561,ok
+Cudie,xr2T3IuUQSnF0CLN,Blackwing Lair,Nefarian,2026-12-05 21:43:40.489+00,Feral,dps,5,283,295,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Baron Geddon,2026-12-15 21:46:15.942+00,Feral,dps,31,106,152,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Basalthar & Smoldaris,2026-12-15 21:16:24.261+00,Feral,dps,68,84,258,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Garr,2026-12-15 21:38:07.741+00,Feral,dps,55,148,327,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Golemagg the Incinerator,2026-12-15 22:09:45.152+00,Feral,dps,45,187,340,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Incindis,2026-12-15 21:01:32.839+00,Feral,dps,10,673,743,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Lucifron,2026-12-15 21:09:24.998+00,Feral,dps,34,199,299,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Magmadar,2026-12-15 21:13:16.132+00,Feral,dps,25,125,165,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Majordomo Executus,2026-12-15 22:16:39.979+00,Feral,dps,38,265,424,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Ragnaros,2026-12-15 22:26:46.331+00,Feral,dps,45,129,233,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Shazzrah,2026-12-15 21:50:05.156+00,Feral,dps,20,144,180,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Sorcerer-Thane Thaurissan,2026-12-15 21:24:41.829+00,Feral,dps,49,99,193,ok
+Cudie,dYZcGN97KsrXSbjO,Molten Core,Sulfuron Harbinger,2026-12-15 22:01:35.139+00,Feral,dps,17,264,317,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,Bloodlord Mandokir,2026-12-09 22:17:37.152+00,Feral,dps,61,114,288,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,Gahz'ranka,2026-12-09 22:03:49.182+00,Feral,dps,71,53,176,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,Hakkar,2026-12-09 22:48:33.488+00,Feral,dps,25,221,295,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,High Priestess Arlokk,2026-12-09 22:00:16.948+00,Feral,dps,60,89,220,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,High Priestess Jeklik,2026-12-09 22:40:22.434+00,Feral,dps,53,113,238,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,High Priestess Mar'li,2026-12-09 22:27:29.718+00,Feral,dps,45,126,229,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,High Priest Thekal,2026-12-09 22:07:50.228+00,Feral,dps,66,107,307,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,High Priest Venoxis,2026-12-09 22:31:09.436+00,Feral,dps,21,328,412,ok
+Cudie,OnaEiTYQnbKP3A1s,Zul'Gurub,Jin'do the Hexxer,2026-12-09 21:55:14.432+00,Feral,dps,92,22,256,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Broodlord Lashlayer,2026-12-12 20:06:53.781+00,Feral,dps,2,209,212,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Chromaggus,2026-12-12 21:11:02.432+00,Feral,dps,4,153,159,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Ebonroc,2026-12-12 20:56:46.728+00,Feral,dps,8,208,226,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Ezzel Darkbrewer,2026-12-12 20:47:01.077+00,Feral,dps,3,509,524,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Firemaw,2026-12-12 20:26:35.955+00,Feral,dps,8,184,199,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Flamegor,2026-12-12 21:00:56.271+00,Feral,dps,8,183,198,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Nefarian,2026-12-12 21:22:43.853+00,Feral,dps,42,103,176,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Razorgore the Untamed,2026-12-12 19:39:34.086+00,Feral,dps,36,159,247,ok
+Cudie,pGMCrFGIpl9slH9y,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-12 19:44:49.708+00,Feral,dps,22,106,135,ok

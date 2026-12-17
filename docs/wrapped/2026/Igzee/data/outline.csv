@@ -1,0 +1,4 @@
+title,evidence
+A week’s notice,"loot.csv first_copy=1 zAqnlnMtec1XYLSL May 26 Vis’kag, pXkex14hD4KLlhuR Nov 1 sword before gear.csv 5B0MABS1lXBzAYlg same run. Compare slots 0,1,9,15,16 with fF7j6cGsruR2h66b Nov 8; only 15 differs among these. guild.csv Igzee Cleave both Blackwing Lair reports. parses.csv first_copy=1 fF7j6cGsruR2h66b Fury Nefarian."
+"Same chain, different sword","companions.csv Warriortypeb both. events/5B0MABS1lXBzAYlg.json and events/fF7j6cGsruR2h66b.json heal event counts Toro|Chain Heal 48/29, Starbarian|Chain Heal 41/29, Windsofchain|Chain Heal 30/24, Sylvon|Regrowth 38/22."
+Leave the blades out of it,"events/eK40dQSPENKxz1Gt.json and events/hhZqo_IaBFmLD1qL.json Jin’do overlapping victim/spell pairs Exdrummer Heroic Strike and Welfs Deep Wound, not counted separately. events/rJQsHqZJBeJ7uwgX.json Hakkar Frostovskiy Auto Attack and Weepingbaby Execute. Both caster GUID fields match me 0x0000000000000C48."

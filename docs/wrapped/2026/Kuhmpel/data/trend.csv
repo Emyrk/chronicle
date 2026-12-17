@@ -1,0 +1,25 @@
+cid,run,report,boss,killed_at,player_spec,player_role,duration_secs,dps,hps,damage_done,healing_done,player_deaths,alive_percentage,avg_ilvl,difficulty_name,encounter_variant,first_copy
+10,87395141-9a3d-462e-921d-35f02c3508b6,LDlfKkrn2ZLqZc70,Broodcommander Axelus,2026-06-28 18:07:23.931+00,Restoration,heal,138.548,0,313.717989433265,0,43465,,,,,,1
+10,a9bb8e35-1fb6-41a0-ba14-c708f844553c,PLL4hggzGVv_RkrP,Broodcommander Axelus,2026-07-05 18:10:59.945+00,Restoration,heal,144.765,2.8874382620108454,411.72244672400103,418,59603,,,,,,1
+10,3b9f3d01-7cc3-455c-b3aa-e4d82c9e4412,YHoxmAFlqMrFAg76,Broodcommander Axelus,2026-07-08 19:30:57.924+00,Restoration,heal,102.079,0,280.8217165136806,0,28666,,,,,,1
+10,6a8c3698-f83a-47a5-b06d-c02917193d3e,7TezwtHQy9l--MGi,Broodcommander Axelus,2026-07-19 18:05:53.684+00,Restoration,heal,95.291,5.17362605072882,345.4156216221889,493,32915,,,,,,1
+10,2aa4b7bf-ac69-4ed2-8787-d3d65742b3b5,jpHeRiZ_fBz8qVx3,Broodcommander Axelus,2026-07-22 19:16:38.395+00,Restoration,heal,94.779,4.758438050623028,358.1595079078699,451,33946,,,,,,1
+10,e85c65a5-cb59-4b1c-b10f-de8112186c22,FJDm2ksMc_MEo5Qo,Broodcommander Axelus,2026-07-29 19:23:05.676+00,Restoration,heal,102.34,0,385.57748680867695,0,39460,,,,,,1
+10,09075367-ae31-4d95-9c7e-cb9e1d1c6ab6,EJW1AWffrjrJBiVw,Broodcommander Axelus,2026-08-02 18:21:00.195+00,Restoration,heal,104.35,0,506.17153809295644,0,52819,,,,,,1
+10,2730f2c2-54fa-47d1-b4fe-ff794e9805ad,dZu4rDZjubC4C_n0,Broodcommander Axelus,2026-08-09 18:03:21.426+00,Restoration,heal,93.979,0.5426744272656657,386.96942934059734,51,36367,,,,,,1
+10,5cb227a1-39e8-4bc3-8445-61029101fe33,Oi63FDt4yADCxaRm,Broodcommander Axelus,2026-08-12 19:14:47.435+00,Restoration,heal,105.09,0,345.08516509658386,0,36265,,,,,,1
+10,c2c1c83c-07fd-4468-aa36-c938f2758ac6,Vs2VmodNZg66p3rR,Broodcommander Axelus,2026-08-16 18:22:49.521+00,Restoration,heal,97.671,1.105752987068833,377.4815451874149,108,36869,,,,,,1
+10,3d466b64-d401-4e64-ae05-fc9b3547e211,5378c120-02cf-4e35-b90b-7a32ce1fb6e3,Broodcommander Axelus,2026-08-26 19:10:50.085+00,Restoration,heal,85.178,0,500.1291413275729,0,42600,,,,,,1
+10,ab2843ec-85da-40e3-91a5-7dec9b37adc5,xFopv8YodlYKyHZf,Broodcommander Axelus,2026-09-02 19:05:39.211+00,Restoration,heal,86.172,0,451.086199693636,0,38871,,,,,,1
+10,95d23168-9fe0-4942-a1dc-a04a7dd761d8,lZMCA3yMkQSXyaXd,Broodcommander Axelus,2026-09-13 19:07:21.332+00,Restoration,heal,93.246,0,382.92259185380607,0,35706,,,,,,1
+10,e8689ffc-213e-47ed-ad63-c2b7363ed6ca,60Fwx35D3eUl0TcR,Broodcommander Axelus,2026-09-16 19:16:32.004+00,Restoration,heal,88.463,0,470.12875439449266,0,41589,,,,,,1
+10,8f9db193-34d7-41f4-be77-a66e49495385,1hOH8uxBT91-gs3p,Broodcommander Axelus,2026-09-27 19:11:33.44+00,Restoration,heal,92.09,0,430.0141166250407,0,39600,0,100,,,,1
+10,d1407b66-7d66-4fca-b7fc-d73120098fe9,xBNKYkvePi8x4MTv,Broodcommander Axelus,2026-09-30 19:19:08.868+00,Restoration,heal,79.352,5.507107571327754,327.7548139933461,437,26008,0,100,,,,1
+10,b0507b8b-16d2-444e-9020-f9e77765eb7c,0byqhi46BDYdEQIf,Broodcommander Axelus,2026-10-07 19:14:37.08+00,Restoration,heal,106.425,3.382663847780127,563.2511158092553,360,59944,0,100,,,,1
+10,561ac8b6-aa92-4af4-82a3-0f450f6c13c6,G86t_f16DAL2gdv9,Broodcommander Axelus,2026-10-14 19:30:03.278+00,Restoration,heal,99.499,11.1257399571855,420.6072422838421,1107,41850,0,100,,,,1
+10,1c0ceba3-5979-421e-9229-34e74f62b7fb,gE4gad3UJzD74uSu,Broodcommander Axelus,2026-10-18 18:16:17.978+00,Restoration,heal,102.969,0,463.1782381104993,0,47693,0,100,,,,1
+10,d46f5238-aab9-48b2-bf41-be19bdf037e2,Ag4aOayqZqjAFeCH,Broodcommander Axelus,2026-10-21 19:17:07.033+00,Restoration,heal,97.033,0,431.616048148568,0,41881,0,100,,,,1
+10,cc471f5a-a68a-4760-9729-cf4cdb423537,4RGxsIgyYN_PsmLF,Broodcommander Axelus,2026-10-25 19:16:28.855+00,Restoration,heal,118.367,0,531.0348323434741,0,62857,0,100,,,,1
+10,bb0ffd96-7c8b-4002-a6bc-b0a1747d03a4,jjuXa9OIlKTTX-Mu,Broodcommander Axelus,2026-11-01 20:33:55.8+00,Restoration,heal,96.931,0,281.35477814115194,0,27272,0,100,,,,1
+10,e30d1144-999f-43f0-ae0f-b2412896da08,QUkYdfKIlOHcZywn,Broodcommander Axelus,2026-11-08 19:24:43.062+00,Restoration,heal,122.487,0,440.3161151795701,0,53933,0,100,,,,1
+10,1cc4d967-3237-483b-a8b5-ebf5834ed5ae,n_4SQMxtzUxXhvpk,Broodcommander Axelus,2026-11-22 19:19:31.602+00,Restoration,heal,84.004,0,332.198466739679,0,27906,0,100,,,,1

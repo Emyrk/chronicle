@@ -1,0 +1,821 @@
+report,caster,spell,events
+JxIbV_kGbeRPTsUd,Senator Gracchus,Lesser Healing Wave,2
+JxIbV_kGbeRPTsUd,Senator Gracchus,Healing Wave,28
+mRYACSlhXegLok-b,Naqq Abbess,Heal,3
+mRYACSlhXegLok-b,Naqq Abbess,Renew,54
+mRYACSlhXegLok-b,Naqq Abbess,Flash Heal,18
+mRYACSlhXegLok-b,Naqq Abbess,Lesser Heal,12
+RL1Fxp0VeXL0AEUs,Rarkoz Shadow,Renew,219
+RL1Fxp0VeXL0AEUs,Rarkoz Shadow,Flash Heal,72
+FrBOsyBr9SulZoke,Oom Healz,Heal,22
+FrBOsyBr9SulZoke,Oom Healz,Renew,146
+FrBOsyBr9SulZoke,Oom Healz,Lesser Heal,31
+FrBOsyBr9SulZoke,Tuuza Kiisu,Rejuvenation,4
+FrBOsyBr9SulZoke,Xander Kane,Healing Wave,1
+FrBOsyBr9SulZoke,Oom Healz,Prayer of Healing,5
+dHkk9K5G3MRaPAga,Ollmar Gronkerton,Vampiric Embrace,198
+dHkk9K5G3MRaPAga,Fit Miblon,Renew,134
+dHkk9K5G3MRaPAga,Fit Miblon,Lesser Heal,1
+dHkk9K5G3MRaPAga,Fit Miblon,Flash Heal,20
+dHkk9K5G3MRaPAga,Ollmar Gronkerton,Lesser Heal,8
+dHkk9K5G3MRaPAga,Fit Miblon,Heal,3
+dHkk9K5G3MRaPAga,Ollmar Gronkerton,Heal,1
+dHkk9K5G3MRaPAga,Ollmar Gronkerton,Renew,10
+XjbguTNiyWxMumoF,Bonediction Ligma,Penance,41
+XjbguTNiyWxMumoF,Bonediction Ligma,Renew,82
+XjbguTNiyWxMumoF,Bonediction Ligma,Heal,1
+XjbguTNiyWxMumoF,Bonediction Ligma,Prayer of Healing,2
+XjbguTNiyWxMumoF,Tsubasa Hanekawa,Regrowth,202
+XjbguTNiyWxMumoF,Tsubasa Hanekawa,Bloom,26
+XjbguTNiyWxMumoF,Tsubasa Hanekawa,Rejuvenation,21
+XjbguTNiyWxMumoF,Tsubasa Hanekawa,Healing Touch,3
+jxUgdidAAc7h4VhW,Tsubasa Hanekawa,Regrowth,210
+jxUgdidAAc7h4VhW,Tsubasa Hanekawa,Rejuvenation,93
+jxUgdidAAc7h4VhW,Tsubasa Hanekawa,Healing Touch,5
+jxUgdidAAc7h4VhW,Tsubasa Hanekawa,Bloom,40
+jxUgdidAAc7h4VhW,Tsubasa Hanekawa,Tranquility,5
+jxUgdidAAc7h4VhW,Tsubasa Hanekawa,Swiftmend,16
+-u3Q6_EOP08q67Yc,Tsubasa Hanekawa,Regrowth,98
+-u3Q6_EOP08q67Yc,Tsubasa Hanekawa,Bloom,24
+-u3Q6_EOP08q67Yc,Tsubasa Hanekawa,Rejuvenation,55
+-u3Q6_EOP08q67Yc,Tsubasa Hanekawa,Swiftmend,6
+-u3Q6_EOP08q67Yc,Tsubasa Hanekawa,Healing Touch,4
+-u3Q6_EOP08q67Yc,Tsubasa Hanekawa,Tranquility,3
+bbLpJ7aRfMSWoO7w,Vodkaa Inabottle,Renew,27
+bbLpJ7aRfMSWoO7w,Vodkaa Inabottle,Heal,31
+bbLpJ7aRfMSWoO7w,Vodkaa Inabottle,Penance,133
+bbLpJ7aRfMSWoO7w,Vodkaa Inabottle,Lesser Heal,31
+bbLpJ7aRfMSWoO7w,Vodkaa Inabottle,Prayer of Healing,18
+bbLpJ7aRfMSWoO7w,Narthy Light,Holy Light,1
+bbLpJ7aRfMSWoO7w,Vodkaa Inabottle,Flash Heal,1
+PmIUjzNvl2IYO1MT,Rein Toff,Rejuvenation,578
+PmIUjzNvl2IYO1MT,Rein Toff,Regrowth,481
+PmIUjzNvl2IYO1MT,Rein Toff,Healing Touch,25
+PmIUjzNvl2IYO1MT,Rein Toff,Tranquility,14
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Regrowth,365
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Rejuvenation,274
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Bloom,104
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Healing Touch,17
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Swiftmend,23
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Wild Growth,136
+PmIUjzNvl2IYO1MT,Madan Ironthorn,Tranquility,5
+aMX09WtLnRhV7mmX,Cyathea Shifts,Rejuvenation,263
+aMX09WtLnRhV7mmX,Cyathea Shifts,Regrowth,286
+aMX09WtLnRhV7mmX,Cyathea Shifts,Bloom,90
+aMX09WtLnRhV7mmX,Cyathea Shifts,Swiftmend,1
+aMX09WtLnRhV7mmX,Cyathea Shifts,Wild Growth,114
+aMX09WtLnRhV7mmX,Cyathea Shifts,Healing Touch,3
+aMX09WtLnRhV7mmX,Cat Beef,Rejuvenation,4
+aMX09WtLnRhV7mmX,Pope Bierschof,Prayer of Mending,64
+aMX09WtLnRhV7mmX,Pope Bierschof,Renew,267
+aMX09WtLnRhV7mmX,Pope Bierschof,Heal,3
+aMX09WtLnRhV7mmX,Pope Bierschof,Flash Heal,1
+aMX09WtLnRhV7mmX,Pope Bierschof,Lesser Heal,1
+aMX09WtLnRhV7mmX,Pope Bierschof,Greater Heal,1
+aMX09WtLnRhV7mmX,Milkan Forever,Healing Touch,53
+aMX09WtLnRhV7mmX,Milkan Forever,Swiftmend,11
+aMX09WtLnRhV7mmX,Milkan Forever,Rejuvenation,167
+aMX09WtLnRhV7mmX,Milkan Forever,Bloom,68
+aMX09WtLnRhV7mmX,Milkan Forever,Wild Growth,323
+aMX09WtLnRhV7mmX,Milkan Forever,Regrowth,299
+aMX09WtLnRhV7mmX,Milkan Forever,Tranquility,5
+QGEfw98sE5_wfK-w,Tza Tzikili,Renew,379
+QGEfw98sE5_wfK-w,Tza Tzikili,Heal,45
+QGEfw98sE5_wfK-w,Poly Botter,Holy Light,3
+QGEfw98sE5_wfK-w,Poly Botter,First Aid,1
+QGEfw98sE5_wfK-w,Tza Tzikili,Lesser Heal,15
+QGEfw98sE5_wfK-w,Tza Tzikili,Vampiric Embrace,415
+QGEfw98sE5_wfK-w,Shamane Last,Lesser Healing Wave,2
+3cc4lL4wJb4oGc1p,Zerg Amael,Wild Growth,462
+3cc4lL4wJb4oGc1p,Zerg Amael,Rejuvenation,232
+3cc4lL4wJb4oGc1p,Zerg Amael,Bloom,59
+3cc4lL4wJb4oGc1p,Zerg Amael,Healing Touch,5
+3cc4lL4wJb4oGc1p,Zerg Amael,Swiftmend,21
+3cc4lL4wJb4oGc1p,Zerg Amael,Tranquility,9
+3cc4lL4wJb4oGc1p,Zerg Amael,Regrowth,89
+3cc4lL4wJb4oGc1p,Aratal Retlord,Holy Light,1
+I2tCGmuQxd46C4Us,Thirtya Bloom,Rejuvenation,402
+I2tCGmuQxd46C4Us,Thirtya Bloom,Regrowth,540
+I2tCGmuQxd46C4Us,Thirtya Bloom,Bloom,147
+I2tCGmuQxd46C4Us,Thirtya Bloom,Swiftmend,7
+I2tCGmuQxd46C4Us,Thirtya Bloom,Wild Growth,40
+I2tCGmuQxd46C4Us,Thirtya Bloom,Healing Touch,1
+5VchwbpziX6bQrTF,Ponta Triler,Regrowth,15
+5VchwbpziX6bQrTF,Ponta Triler,Rejuvenation,5
+5VchwbpziX6bQrTF,Exul Mortis,Flash Heal,3
+5VchwbpziX6bQrTF,Exul Mortis,Lesser Heal,9
+5VchwbpziX6bQrTF,Exul Mortis,Penance,141
+5VchwbpziX6bQrTF,Exul Mortis,Greater Heal,15
+5VchwbpziX6bQrTF,Exul Mortis,Renew,107
+5VchwbpziX6bQrTF,Exul Mortis,Heal,4
+5VchwbpziX6bQrTF,Exul Mortis,Prayer of Healing,5
+5VchwbpziX6bQrTF,Doktor Kaktus,Lesser Healing Wave,3
+5VchwbpziX6bQrTF,Doktor Kaktus,Healing Wave,1
+RvW6KnutAX4-NJFx,Aye Jay,Regrowth,675
+RvW6KnutAX4-NJFx,Aye Jay,Rejuvenation,486
+RvW6KnutAX4-NJFx,Aye Jay,Bloom,170
+RvW6KnutAX4-NJFx,Aye Jay,Swiftmend,74
+RvW6KnutAX4-NJFx,Aye Jay,Wild Growth,518
+RvW6KnutAX4-NJFx,Aye Jay,Healing Touch,30
+RvW6KnutAX4-NJFx,Zero Dmg,Healing Wave,10
+RvW6KnutAX4-NJFx,Aye Jay,Tranquility,2
+RvW6KnutAX4-NJFx,Dinky Donky,Holy Light,3
+RvW6KnutAX4-NJFx,Zero Dmg,Lesser Healing Wave,2
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Renew,1039
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Flash Heal,41
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Prayer of Mending,167
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Greater Heal,23
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Heal,23
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Prayer Beads Blessing,4
+Wsv2qUe7CTTkS_fY,Paranoiz Dreadveil,Prayer of Healing,3
+XorH36Zz6RJ1d_nQ,Quack Takeshi,Regrowth,449
+XorH36Zz6RJ1d_nQ,Quack Takeshi,Rejuvenation,257
+XorH36Zz6RJ1d_nQ,Quack Takeshi,Bloom,60
+XorH36Zz6RJ1d_nQ,Quack Takeshi,Wild Growth,159
+XorH36Zz6RJ1d_nQ,Quack Takeshi,Swiftmend,12
+XorH36Zz6RJ1d_nQ,Quack Takeshi,Healing Touch,14
+XorH36Zz6RJ1d_nQ,Kraz Jin,Lesser Healing Wave,3
+XorH36Zz6RJ1d_nQ,Watou Tou,Lesser Healing Wave,10
+XorH36Zz6RJ1d_nQ,Kraz Jin,Healing Wave,2
+XorH36Zz6RJ1d_nQ,Watou Tou,Healing Wave,1
+IibmLgBuK_L652lt,Freakz Xv,Regrowth,485
+IibmLgBuK_L652lt,Freakz Xv,Bloom,81
+IibmLgBuK_L652lt,Freakz Xv,Rejuvenation,208
+IibmLgBuK_L652lt,Freakz Xv,Healing Touch,13
+IibmLgBuK_L652lt,Freakz Xv,Swiftmend,16
+IibmLgBuK_L652lt,Looney Blast,Vampiric Embrace,124
+IibmLgBuK_L652lt,Parano Belfess,Renew,334
+IibmLgBuK_L652lt,Parano Belfess,Penance,105
+IibmLgBuK_L652lt,Parano Belfess,Greater Heal,9
+IibmLgBuK_L652lt,Parano Belfess,Holy Nova,11
+IibmLgBuK_L652lt,Parano Belfess,Prayer of Healing,1
+jYIzgeqXCmQM5Mg_,Sundances Dudu,Rejuvenation,352
+jYIzgeqXCmQM5Mg_,Sundances Dudu,Bloom,73
+jYIzgeqXCmQM5Mg_,Oprah Forever,Vampiric Embrace,524
+jYIzgeqXCmQM5Mg_,Sundances Dudu,Regrowth,168
+jYIzgeqXCmQM5Mg_,Sundances Dudu,Swiftmend,6
+jYIzgeqXCmQM5Mg_,Sundances Dudu,Wild Growth,7
+_04EV5NiVqTqcwdF,Nuno Istgutgenug,Rejuvenation,97
+_04EV5NiVqTqcwdF,Nuno Istgutgenug,Regrowth,78
+_04EV5NiVqTqcwdF,Nuno Istgutgenug,Bloom,22
+_04EV5NiVqTqcwdF,Roxx Forever,Renew,14
+_04EV5NiVqTqcwdF,Nuno Istgutgenug,Swiftmend,8
+_04EV5NiVqTqcwdF,Roxx Forever,Penance,32
+_04EV5NiVqTqcwdF,Nuno Istgutgenug,Wild Growth,7
+_04EV5NiVqTqcwdF,Roxx Forever,Heal,6
+_04EV5NiVqTqcwdF,Roxx Forever,Prayer of Healing,2
+quv6p5KLg4hW2ckC,Nuno Istgutgenug,Rejuvenation,366
+quv6p5KLg4hW2ckC,Nuno Istgutgenug,Bloom,80
+quv6p5KLg4hW2ckC,Nuno Istgutgenug,Regrowth,212
+quv6p5KLg4hW2ckC,Roxx Forever,Heal,44
+quv6p5KLg4hW2ckC,Nuno Istgutgenug,Wild Growth,121
+quv6p5KLg4hW2ckC,Roxx Forever,Prayer of Healing,10
+quv6p5KLg4hW2ckC,Roxx Forever,Penance,49
+quv6p5KLg4hW2ckC,Nuno Istgutgenug,Swiftmend,22
+quv6p5KLg4hW2ckC,Roxx Forever,Renew,10
+quv6p5KLg4hW2ckC,Roxx Forever,Greater Heal,1
+quv6p5KLg4hW2ckC,Nuno Istgutgenug,Healing Touch,1
+rhM8LSDWY_R8JLTU,Kagan Rootcaller,Regrowth,320
+rhM8LSDWY_R8JLTU,Kagan Rootcaller,Rejuvenation,467
+rhM8LSDWY_R8JLTU,Kagan Rootcaller,Bloom,106
+rhM8LSDWY_R8JLTU,Kagan Rootcaller,Swiftmend,11
+rhM8LSDWY_R8JLTU,Kagan Rootcaller,Wild Growth,114
+rhM8LSDWY_R8JLTU,Kagan Rootcaller,Healing Touch,3
+rhM8LSDWY_R8JLTU,Geoff Keighley,Riptide,353
+rhM8LSDWY_R8JLTU,Geoff Keighley,Healing Wave,27
+rhM8LSDWY_R8JLTU,Geoff Keighley,Chain Heal,42
+rhM8LSDWY_R8JLTU,Geoff Keighley,Lesser Healing Wave,5
+eel_SxunLXoIbYf0,Baby Bangoo,Rejuvenation,13
+eel_SxunLXoIbYf0,Baby Bangoo,Bloom,7
+eel_SxunLXoIbYf0,Baby Bangoo,Regrowth,21
+eel_SxunLXoIbYf0,Aye Jay,Rejuvenation,456
+eel_SxunLXoIbYf0,Aye Jay,Regrowth,496
+eel_SxunLXoIbYf0,Aye Jay,Wild Growth,610
+eel_SxunLXoIbYf0,Aye Jay,Bloom,112
+eel_SxunLXoIbYf0,Aye Jay,Healing Touch,28
+eel_SxunLXoIbYf0,Aye Jay,Swiftmend,43
+eel_SxunLXoIbYf0,Aye Jay,Tranquility,7
+xve2B76dWwGuub7n,Galragg Ill,Prayer of Mending,175
+xve2B76dWwGuub7n,Galragg Ill,Renew,262
+xve2B76dWwGuub7n,Galragg Ill,Heal,102
+xve2B76dWwGuub7n,Galragg Ill,Flash Heal,20
+xve2B76dWwGuub7n,Galragg Ill,Prayer of Healing,15
+xve2B76dWwGuub7n,Galragg Ill,Greater Heal,31
+xve2B76dWwGuub7n,Galragg Ill,Holy Nova,1
+bC6KWvPqnqahz1Ya,Coreg Ression,Libram of Divinity,215
+bC6KWvPqnqahz1Ya,Sup Drood,Rejuvenation,443
+bC6KWvPqnqahz1Ya,Sup Drood,Bloom,95
+bC6KWvPqnqahz1Ya,Sup Drood,Regrowth,203
+bC6KWvPqnqahz1Ya,Sup Drood,Swiftmend,24
+bC6KWvPqnqahz1Ya,Sup Drood,Tranquility,5
+bC6KWvPqnqahz1Ya,Sup Drood,Wild Growth,39
+bC6KWvPqnqahz1Ya,Sup Drood,Healing Touch,2
+uQbE41uzmsOvL9Yv,Evi Spenn,Flash of Light,356
+uQbE41uzmsOvL9Yv,Evi Spenn,Holy Shock,13
+uQbE41uzmsOvL9Yv,Evi Spenn,Holy Light,17
+uQbE41uzmsOvL9Yv,Evi Spenn,Light's Vigil,4
+EcS9YtD--fohMZ5l,Dictator Wplus,Libram of Divinity,160
+EcS9YtD--fohMZ5l,Nas Vanguard,Holy Light,3
+EcS9YtD--fohMZ5l,Nas Vanguard,Flash of Light,83
+EcS9YtD--fohMZ5l,Nas Vanguard,Holy Shock,14
+EcS9YtD--fohMZ5l,Krezus Fleshmend,Renew,183
+EcS9YtD--fohMZ5l,Krezus Fleshmend,Heal,11
+EcS9YtD--fohMZ5l,Krezus Fleshmend,Prayer of Mending,100
+EcS9YtD--fohMZ5l,Krezus Fleshmend,Prayer of Healing,12
+EcS9YtD--fohMZ5l,Nas Vanguard,Light's Vigil,5
+EcS9YtD--fohMZ5l,Dictator Wplus,Holy Light,1
+0tvVaLaAC4WCcUWX,Dictator Wplus,Libram of Divinity,171
+0tvVaLaAC4WCcUWX,Krezus Fleshmend,Renew,192
+0tvVaLaAC4WCcUWX,Krezus Fleshmend,Prayer of Mending,110
+0tvVaLaAC4WCcUWX,Nas Vanguard,Flash of Light,74
+0tvVaLaAC4WCcUWX,Nas Vanguard,Holy Shock,10
+0tvVaLaAC4WCcUWX,Krezus Fleshmend,Prayer of Healing,8
+0tvVaLaAC4WCcUWX,Krezus Fleshmend,Heal,14
+0tvVaLaAC4WCcUWX,Nas Vanguard,Light's Vigil,5
+ZcatA6qclJzbIqmW,Krezus Fleshmend,Prayer of Mending,127
+ZcatA6qclJzbIqmW,Krezus Fleshmend,Renew,448
+ZcatA6qclJzbIqmW,Krezus Fleshmend,Heal,68
+ZcatA6qclJzbIqmW,Krezus Fleshmend,Holy Nova,36
+ZcatA6qclJzbIqmW,Krezus Fleshmend,Prayer of Healing,4
+ZcatA6qclJzbIqmW,Krezus Fleshmend,Greater Heal,12
+DW__9W0oinYu7lPJ,Krezus Fleshmend,Renew,604
+DW__9W0oinYu7lPJ,Krezus Fleshmend,Heal,105
+DW__9W0oinYu7lPJ,Krezus Fleshmend,Prayer of Mending,154
+DW__9W0oinYu7lPJ,Krezus Fleshmend,Prayer of Healing,13
+DW__9W0oinYu7lPJ,Krezus Fleshmend,Greater Heal,7
+DW__9W0oinYu7lPJ,Krezus Fleshmend,Holy Nova,4
+DW__9W0oinYu7lPJ,Xano Limbibé,Healing Wave,1
+D2YEble9QRDgY9f1,Krezus Fleshmend,Renew,370
+D2YEble9QRDgY9f1,Krezus Fleshmend,Prayer of Mending,131
+D2YEble9QRDgY9f1,Krezus Fleshmend,Prayer of Healing,10
+D2YEble9QRDgY9f1,Krezus Fleshmend,Heal,48
+D2YEble9QRDgY9f1,Krezus Fleshmend,Greater Heal,12
+D2YEble9QRDgY9f1,Krezus Fleshmend,Holy Nova,7
+6zEPjrWK1H6hwiXo,Hyper Pumper,Libram of Divinity,45
+6zEPjrWK1H6hwiXo,Ciant Luarna,Chain Heal,226
+6zEPjrWK1H6hwiXo,Ciant Luarna,Healing Wave,38
+6zEPjrWK1H6hwiXo,Krezus Fleshmend,Renew,234
+6zEPjrWK1H6hwiXo,Krezus Fleshmend,Prayer of Mending,137
+6zEPjrWK1H6hwiXo,Ciant Luarna,Riptide,169
+6zEPjrWK1H6hwiXo,Krezus Fleshmend,Heal,53
+6zEPjrWK1H6hwiXo,Krezus Fleshmend,Prayer of Healing,10
+6zEPjrWK1H6hwiXo,Krezus Fleshmend,Greater Heal,2
+6zEPjrWK1H6hwiXo,Hyper Pumper,Holy Shock,1
+6zEPjrWK1H6hwiXo,Nicolas Lightburned,Lay on Hands,1
+dqP8NReMHwKusp9q,Forklift Certified,Flash of Light,147
+dqP8NReMHwKusp9q,Forklift Certified,Holy Shock,28
+dqP8NReMHwKusp9q,Forklift Certified,Holy Light,35
+dqP8NReMHwKusp9q,Krezus Fleshmend,Vampiric Embrace,167
+dqP8NReMHwKusp9q,Forklift Certified,Light's Vigil,4
+dqP8NReMHwKusp9q,Krezus Fleshmend,Flash Heal,1
+wHCujW3DgU5jVeGx,Nas Vanguard,Flash of Light,79
+wHCujW3DgU5jVeGx,Krezus Fleshmend,Renew,220
+wHCujW3DgU5jVeGx,Krezus Fleshmend,Prayer of Mending,92
+wHCujW3DgU5jVeGx,Krezus Fleshmend,Heal,26
+wHCujW3DgU5jVeGx,Nas Vanguard,Holy Shock,20
+wHCujW3DgU5jVeGx,Krezus Fleshmend,Prayer of Healing,1
+wHCujW3DgU5jVeGx,Krezus Fleshmend,Greater Heal,6
+wHCujW3DgU5jVeGx,Nas Vanguard,Holy Light,7
+wHCujW3DgU5jVeGx,Krezus Fleshmend,Flash Heal,2
+AU9CF_13Jgcdg0Kd,Reno Reinhard,Riptide,205
+AU9CF_13Jgcdg0Kd,Reno Reinhard,Chain Heal,8
+AU9CF_13Jgcdg0Kd,Reno Reinhard,Lesser Healing Wave,9
+AU9CF_13Jgcdg0Kd,Satoru Goyda,Behemoth Bones,1
+AU9CF_13Jgcdg0Kd,Reno Reinhard,Healing Wave,3
+wnt8F3SMKcNgJ3Ra,Nas Vanguard,Holy Shock,19
+wnt8F3SMKcNgJ3Ra,Dictator Wplus,Libram of Divinity,117
+wnt8F3SMKcNgJ3Ra,Nas Vanguard,Flash of Light,125
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Rejuvenation,193
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Regrowth,194
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Bloom,43
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Wild Growth,23
+wnt8F3SMKcNgJ3Ra,Satoru Goyda,Behemoth Bones,2
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Swiftmend,15
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Tranquility,1
+wnt8F3SMKcNgJ3Ra,Nas Vanguard,Holy Light,12
+wnt8F3SMKcNgJ3Ra,Heladris Nocthar,Healing Touch,4
+wnt8F3SMKcNgJ3Ra,Nas Vanguard,Light's Vigil,2
+wnt8F3SMKcNgJ3Ra,Krezus Fleshmend,Renew,15
+wnt8F3SMKcNgJ3Ra,Krezus Fleshmend,Heal,3
+wnt8F3SMKcNgJ3Ra,Krezus Fleshmend,Greater Heal,1
+wnt8F3SMKcNgJ3Ra,Mirthrae Theslacker,Rejuvenation,468
+wnt8F3SMKcNgJ3Ra,Mirthrae Theslacker,Bloom,114
+wnt8F3SMKcNgJ3Ra,Mirthrae Theslacker,Regrowth,410
+wnt8F3SMKcNgJ3Ra,Mirthrae Theslacker,Wild Growth,57
+wnt8F3SMKcNgJ3Ra,Mirthrae Theslacker,Swiftmend,9
+wnt8F3SMKcNgJ3Ra,Mirthrae Theslacker,Healing Touch,9
+k50QENa18omC7n8b,Nas Vanguard,Holy Shock,68
+k50QENa18omC7n8b,Nas Vanguard,Flash of Light,152
+k50QENa18omC7n8b,Nas Vanguard,Holy Light,29
+k50QENa18omC7n8b,Krezus Fleshmend,Vampiric Embrace,341
+k50QENa18omC7n8b,Nas Vanguard,Light's Vigil,1
+H4lYrO8i0CfsxFft,Sayenne Camorra,Riptide,319
+H4lYrO8i0CfsxFft,Sayenne Camorra,Healing Wave,191
+H4lYrO8i0CfsxFft,Sayenne Camorra,Chain Heal,97
+H4lYrO8i0CfsxFft,Sayenne Camorra,Lesser Healing Wave,16
+9jdLhKedXRZXzCpH,Ra Ging,Lesser Healing Wave,1
+9jdLhKedXRZXzCpH,Jequeenta Lifegiver,Prayer of Mending,31
+9jdLhKedXRZXzCpH,Jequeenta Lifegiver,Flash Heal,12
+9jdLhKedXRZXzCpH,Jequeenta Lifegiver,Prayer of Healing,2
+9jdLhKedXRZXzCpH,Jequeenta Lifegiver,Greater Heal,8
+9jdLhKedXRZXzCpH,Jequeenta Lifegiver,Renew,15
+9jdLhKedXRZXzCpH,Ra Ging,Healing Wave,1
+8cXvOHAgdnVQeY2n,Dictator Wplus,Flash of Light,2
+8cXvOHAgdnVQeY2n,Dictator Wplus,Libram of Divinity,4
+8cXvOHAgdnVQeY2n,Dictator Wplus,Holy Light,1
+hpLHAW8Npnm8bVsm,Winter Aiyuki,Rejuvenation,15
+hpLHAW8Npnm8bVsm,Winter Aiyuki,Regrowth,26
+hpLHAW8Npnm8bVsm,Winter Aiyuki,Bloom,4
+hpLHAW8Npnm8bVsm,Winter Aiyuki,Wild Growth,7
+JJyWrFyUfG5TrW7s,Krezus Fleshmend,Prayer of Mending,130
+JJyWrFyUfG5TrW7s,Krezus Fleshmend,Renew,378
+JJyWrFyUfG5TrW7s,Krezus Fleshmend,Heal,56
+JJyWrFyUfG5TrW7s,Krezus Fleshmend,Greater Heal,10
+JJyWrFyUfG5TrW7s,Krezus Fleshmend,Prayer of Healing,3
+JJyWrFyUfG5TrW7s,Drudruone Stollenbund,Regrowth,205
+JJyWrFyUfG5TrW7s,Drudruone Stollenbund,Rejuvenation,321
+JJyWrFyUfG5TrW7s,Drudruone Stollenbund,Swiftmend,18
+JJyWrFyUfG5TrW7s,Drudruone Stollenbund,Bloom,74
+JJyWrFyUfG5TrW7s,Drudruone Stollenbund,Wild Growth,80
+JJyWrFyUfG5TrW7s,Drudruone Stollenbund,Healing Touch,1
+Ecyb3dyYstHj0-nB,Moocha Mayana,Healing Wave,10
+Ecyb3dyYstHj0-nB,Moocha Mayana,Lesser Healing Wave,41
+Ecyb3dyYstHj0-nB,Krezus Fleshmend,Renew,226
+Ecyb3dyYstHj0-nB,Krezus Fleshmend,Prayer of Mending,122
+Ecyb3dyYstHj0-nB,Dictator Wplus,Libram of Divinity,127
+Ecyb3dyYstHj0-nB,Moocha Mayana,Chain Heal,134
+Ecyb3dyYstHj0-nB,Krezus Fleshmend,Heal,31
+Ecyb3dyYstHj0-nB,Krezus Fleshmend,Prayer of Healing,5
+Ecyb3dyYstHj0-nB,Dictator Wplus,Holy Light,3
+Ecyb3dyYstHj0-nB,Krezus Fleshmend,Greater Heal,3
+L0sdLYXzCKgVG5GE,Lilith Bone,Renew,245
+L0sdLYXzCKgVG5GE,Lilith Bone,Greater Heal,27
+L0sdLYXzCKgVG5GE,Lilith Bone,Penance,12
+GKvIyND8E25RPiHu,Lilith Bone,Renew,131
+GKvIyND8E25RPiHu,Lilith Bone,Greater Heal,15
+GKvIyND8E25RPiHu,Lilith Bone,Penance,26
+GKvIyND8E25RPiHu,Lilith Bone,Prayer of Healing,1
+H5W7WzTkOswCNOkG,Insae Amin,Chain Heal,202
+H5W7WzTkOswCNOkG,Insae Amin,Riptide,141
+H5W7WzTkOswCNOkG,Insae Amin,Lesser Healing Wave,17
+H5W7WzTkOswCNOkG,Roghen Ashbury,Renew,115
+H5W7WzTkOswCNOkG,Roghen Ashbury,Penance,3
+H5W7WzTkOswCNOkG,Insae Amin,Healing Wave,1
+H5W7WzTkOswCNOkG,Roghen Ashbury,Flash Heal,1
+H5W7WzTkOswCNOkG,Roghen Ashbury,Prayer of Healing,2
+h2pgeRzeblS9GuEG,Skyfury Prime,Riptide,106
+h2pgeRzeblS9GuEG,Hossp Muey,Prayer of Mending,77
+h2pgeRzeblS9GuEG,Skyfury Prime,Chain Heal,92
+h2pgeRzeblS9GuEG,Skyfury Prime,Lesser Healing Wave,5
+h2pgeRzeblS9GuEG,Hossp Muey,Greater Heal,6
+h2pgeRzeblS9GuEG,Skyfury Prime,Healing Wave,1
+h2pgeRzeblS9GuEG,Hossp Muey,Heal,12
+h2pgeRzeblS9GuEG,Hossp Muey,Renew,130
+h2pgeRzeblS9GuEG,Hossp Muey,Holy Nova,4
+h2pgeRzeblS9GuEG,Hossp Muey,Prayer of Healing,2
+h2pgeRzeblS9GuEG,Brak Beest,Riptide,160
+h2pgeRzeblS9GuEG,Brak Beest,Chain Heal,115
+h2pgeRzeblS9GuEG,Brak Beest,Healing Wave,27
+h2pgeRzeblS9GuEG,Brak Beest,Lesser Healing Wave,16
+h2pgeRzeblS9GuEG,Ala Taza,Flash of Light,94
+h2pgeRzeblS9GuEG,Ala Taza,Holy Shock,16
+h2pgeRzeblS9GuEG,Ala Taza,Holy Light,3
+rdLKfJIOadVKjbhy,Brak Beest,Riptide,190
+rdLKfJIOadVKjbhy,Brak Beest,Chain Heal,186
+rdLKfJIOadVKjbhy,Brak Beest,Lesser Healing Wave,22
+rdLKfJIOadVKjbhy,Brak Beest,Healing Wave,48
+rdLKfJIOadVKjbhy,Ala Taza,Flash of Light,56
+rdLKfJIOadVKjbhy,Ala Taza,Holy Shock,9
+rdLKfJIOadVKjbhy,Ala Taza,Holy Light,5
+V3iXCWhsVBn8AF_x,Ala Taza,Libram of Divinity,115
+V3iXCWhsVBn8AF_x,Ala Taza,Flash of Light,216
+V3iXCWhsVBn8AF_x,Ala Taza,Holy Shock,26
+V3iXCWhsVBn8AF_x,Ala Taza,Light's Vigil,1
+V3iXCWhsVBn8AF_x,Ala Taza,Holy Light,10
+V3iXCWhsVBn8AF_x,Ala Taza,Lay on Hands,1
+1kthr0C-mPQUiBOm,Mikno Elements,Riptide,222
+1kthr0C-mPQUiBOm,Mikno Elements,Healing Wave,57
+1kthr0C-mPQUiBOm,Mikno Elements,Chain Heal,40
+1kthr0C-mPQUiBOm,Mikno Elements,Lesser Healing Wave,1
+TLjet8ONskM6c7IG,Brak Beest,Riptide,250
+TLjet8ONskM6c7IG,Brak Beest,Healing Wave,49
+TLjet8ONskM6c7IG,Brak Beest,Chain Heal,106
+TLjet8ONskM6c7IG,Brak Beest,Lesser Healing Wave,15
+Yi6JLooGdaO_VDe3,Corgi Light,Holy Shock,37
+Yi6JLooGdaO_VDe3,Corgi Light,Flash of Light,118
+Yi6JLooGdaO_VDe3,Corgi Light,Libram of Divinity,23
+Yi6JLooGdaO_VDe3,Corgi Light,Lay on Hands,1
+Yi6JLooGdaO_VDe3,Corgi Light,Holy Light,18
+Yi6JLooGdaO_VDe3,Corgi Light,Light's Vigil,3
+Yi6JLooGdaO_VDe3,Marryus Forever,Behemoth Bones,1
+tXtUnwR4XDhs3TY2,Yrina Yrini,Wild Growth,439
+tXtUnwR4XDhs3TY2,Yrina Yrini,Rejuvenation,255
+tXtUnwR4XDhs3TY2,Yrina Yrini,Regrowth,256
+tXtUnwR4XDhs3TY2,Yrina Yrini,Bloom,61
+tXtUnwR4XDhs3TY2,Yrina Yrini,Swiftmend,5
+tXtUnwR4XDhs3TY2,Krezus Fleshmend,Vampiric Embrace,76
+tXtUnwR4XDhs3TY2,Yrina Yrini,Healing Touch,1
+20kn-NTLjGy9kelm,Edgy Lurd,Rejuvenation,332
+20kn-NTLjGy9kelm,Edgy Lurd,Regrowth,147
+20kn-NTLjGy9kelm,Edgy Lurd,Bloom,78
+20kn-NTLjGy9kelm,Edgy Lurd,Wild Growth,43
+20kn-NTLjGy9kelm,Edgy Lurd,Swiftmend,11
+B5fdvMoD9_tlI8wK,Doc Lister,Lesser Healing Wave,14
+B5fdvMoD9_tlI8wK,Doc Lister,Riptide,103
+B5fdvMoD9_tlI8wK,Doc Lister,Healing Wave,11
+B5fdvMoD9_tlI8wK,St Wisper,Flash of Light,74
+B5fdvMoD9_tlI8wK,St Wisper,Holy Shock,13
+B5fdvMoD9_tlI8wK,St Wisper,Holy Light,12
+B5fdvMoD9_tlI8wK,Doc Lister,Chain Heal,16
+B5fdvMoD9_tlI8wK,Callazi Vexx,Vampiric Embrace,250
+B5fdvMoD9_tlI8wK,St Wisper,Light's Vigil,5
+X8XItkq8XMmQM2lW,Beef Wacky,Riptide,75
+X8XItkq8XMmQM2lW,Beef Wacky,Healing Wave,9
+X8XItkq8XMmQM2lW,Beef Wacky,Lesser Healing Wave,14
+X8XItkq8XMmQM2lW,Tristar Maccalloway,Heal,6
+X8XItkq8XMmQM2lW,Tristar Maccalloway,Renew,10
+X8XItkq8XMmQM2lW,Tristar Maccalloway,Prayer of Healing,2
+X8XItkq8XMmQM2lW,Tristar Maccalloway,Greater Heal,2
+X8XItkq8XMmQM2lW,Beef Wacky,Chain Heal,1
+X8XItkq8XMmQM2lW,Dictator Wplus,Libram of Divinity,114
+X8XItkq8XMmQM2lW,Mikno Elements,Healing Wave,22
+X8XItkq8XMmQM2lW,Krezus Fleshmend,Prayer of Mending,64
+X8XItkq8XMmQM2lW,Krezus Fleshmend,Renew,179
+X8XItkq8XMmQM2lW,Mikno Elements,Chain Heal,58
+X8XItkq8XMmQM2lW,Krezus Fleshmend,Heal,28
+X8XItkq8XMmQM2lW,Krezus Fleshmend,Prayer of Healing,7
+X8XItkq8XMmQM2lW,Mikno Elements,Riptide,77
+X8XItkq8XMmQM2lW,Krezus Fleshmend,Greater Heal,1
+X8XItkq8XMmQM2lW,Satoru Goyda,Behemoth Bones,1
+4VJLAbqgFG0KmJVo,Dictator Wplus,Libram of Divinity,108
+4VJLAbqgFG0KmJVo,Ardyn Sepulchre,Flash of Light,86
+4VJLAbqgFG0KmJVo,Mikno Elements,Healing Wave,42
+4VJLAbqgFG0KmJVo,Mikno Elements,Chain Heal,71
+4VJLAbqgFG0KmJVo,Ardyn Sepulchre,Holy Light,8
+4VJLAbqgFG0KmJVo,Ardyn Sepulchre,Holy Shock,20
+4VJLAbqgFG0KmJVo,Ardyn Sepulchre,Light's Vigil,31
+4VJLAbqgFG0KmJVo,Mikno Elements,Riptide,93
+R7rCqQxC8R4DnYon,Kattie Strophe,Lesser Heal,51
+R7rCqQxC8R4DnYon,Kattie Strophe,Penance,113
+R7rCqQxC8R4DnYon,Kattie Strophe,Heal,12
+R7rCqQxC8R4DnYon,Kattie Strophe,Renew,72
+R7rCqQxC8R4DnYon,Kattie Strophe,Prayer of Healing,2
+R7rCqQxC8R4DnYon,Kattie Strophe,Flash Heal,3
+R7rCqQxC8R4DnYon,Kattie Strophe,Greater Heal,1
+R7rCqQxC8R4DnYon,Prime Optimus,Rejuvenation,12
+R7rCqQxC8R4DnYon,Prime Optimus,Regrowth,15
+R7rCqQxC8R4DnYon,Prime Optimus,Healing Touch,2
+j9wiKx8pYBsGqtWX,Leyla Brambleborn,Regrowth,279
+j9wiKx8pYBsGqtWX,Leyla Brambleborn,Swiftmend,16
+j9wiKx8pYBsGqtWX,Leyla Brambleborn,Rejuvenation,66
+j9wiKx8pYBsGqtWX,Leyla Brambleborn,Bloom,36
+j9wiKx8pYBsGqtWX,Lay Zy,Vampiric Embrace,312
+j9wiKx8pYBsGqtWX,Leyla Brambleborn,Healing Touch,3
+j9wiKx8pYBsGqtWX,Leyla Brambleborn,Wild Growth,39
+EmyyteZqrB7HdH99,Leyla Brambleborn,Regrowth,280
+EmyyteZqrB7HdH99,Leyla Brambleborn,Swiftmend,21
+EmyyteZqrB7HdH99,Leyla Brambleborn,Wild Growth,119
+EmyyteZqrB7HdH99,Lay Zy,Vampiric Embrace,223
+EmyyteZqrB7HdH99,Leyla Brambleborn,Rejuvenation,91
+EmyyteZqrB7HdH99,Leyla Brambleborn,Bloom,44
+EmyyteZqrB7HdH99,Leyla Brambleborn,Healing Touch,3
+5CgSNZ1WcnOnTe8i,Ardyn Sepulchre,Flash of Light,188
+5CgSNZ1WcnOnTe8i,Ala Taza,Libram of Divinity,142
+5CgSNZ1WcnOnTe8i,Ardyn Sepulchre,Holy Shock,34
+5CgSNZ1WcnOnTe8i,Ardyn Sepulchre,Light's Vigil,31
+5CgSNZ1WcnOnTe8i,Ardyn Sepulchre,Holy Light,8
+5CgSNZ1WcnOnTe8i,Ardyn Sepulchre,Libram of Divinity,4
+VabZmJ2B1qHQcCqE,Ardyn Sepulchre,Flash of Light,202
+VabZmJ2B1qHQcCqE,Ardyn Sepulchre,Holy Shock,24
+VabZmJ2B1qHQcCqE,Ardyn Sepulchre,Light's Vigil,15
+VabZmJ2B1qHQcCqE,Ardyn Sepulchre,Holy Light,16
+VabZmJ2B1qHQcCqE,Ardyn Sepulchre,Libram of Divinity,1
+2s4nlECI7gnU8yZ3,Farenk Lyonsbane,Rejuvenation,379
+2s4nlECI7gnU8yZ3,Farenk Lyonsbane,Bloom,94
+2s4nlECI7gnU8yZ3,Farenk Lyonsbane,Regrowth,349
+2s4nlECI7gnU8yZ3,Farenk Lyonsbane,Wild Growth,68
+2s4nlECI7gnU8yZ3,Farenk Lyonsbane,Swiftmend,7
+2s4nlECI7gnU8yZ3,Ironheydt Ðøømhåmmër,Lesser Healing Wave,5
+2s4nlECI7gnU8yZ3,Ironheydt Ðøømhåmmër,Healing Wave,2
+Xx4k3MlybMLNLGvd,Nas Vanguard,Flash of Light,14
+Xx4k3MlybMLNLGvd,Nas Vanguard,Holy Shock,5
+Xx4k3MlybMLNLGvd,Ala Taza,Libram of Divinity,18
+Xx4k3MlybMLNLGvd,Nas Vanguard,Holy Light,2
+lRa7xRG_RC6Jd147,Nas Vanguard,Holy Shock,25
+lRa7xRG_RC6Jd147,Nas Vanguard,Flash of Light,132
+lRa7xRG_RC6Jd147,Nas Vanguard,Holy Light,20
+lRa7xRG_RC6Jd147,Krezus Fleshmend,Vampiric Embrace,193
+lRa7xRG_RC6Jd147,Nas Vanguard,Light's Vigil,2
+lRa7xRG_RC6Jd147,Nas Vanguard,Lay on Hands,1
+lRa7xRG_RC6Jd147,Nas Vanguard,Grace of the Seven,1
+-LfhYkSDGv3AwqRF,Nas Vanguard,Flash of Light,143
+-LfhYkSDGv3AwqRF,Nas Vanguard,Holy Light,24
+-LfhYkSDGv3AwqRF,Krezus Fleshmend,Vampiric Embrace,139
+-LfhYkSDGv3AwqRF,Nas Vanguard,Holy Shock,27
+-LfhYkSDGv3AwqRF,Nas Vanguard,Lay on Hands,1
+-LfhYkSDGv3AwqRF,Nas Vanguard,Grace of the Seven,2
+BsaCyD2EIb5p1kFn,Krezus Fleshmend,Prayer of Mending,100
+BsaCyD2EIb5p1kFn,Krezus Fleshmend,Renew,290
+BsaCyD2EIb5p1kFn,Krezus Fleshmend,Heal,35
+BsaCyD2EIb5p1kFn,Krezus Fleshmend,Greater Heal,13
+BsaCyD2EIb5p1kFn,Krezus Fleshmend,Prayer of Healing,1
+rgLztnF6XHytJRqL,Ardyn Sepulchre,Flash of Light,145
+rgLztnF6XHytJRqL,Zubie Bones,Renew,183
+rgLztnF6XHytJRqL,Zubie Bones,Penance,83
+rgLztnF6XHytJRqL,Zubie Bones,Heal,22
+rgLztnF6XHytJRqL,Ardyn Sepulchre,Light's Vigil,36
+rgLztnF6XHytJRqL,Zubie Bones,Flash Heal,10
+rgLztnF6XHytJRqL,Ardyn Sepulchre,Holy Light,16
+rgLztnF6XHytJRqL,Zubie Bones,Prayer of Healing,7
+rgLztnF6XHytJRqL,Ardyn Sepulchre,Holy Shock,13
+rgLztnF6XHytJRqL,Zubie Bones,Greater Heal,4
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Tranquility,6
+rgLztnF6XHytJRqL,Spont Ex,Lesser Healing Wave,2
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Regrowth,48
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Rejuvenation,63
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Bloom,14
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Healing Touch,6
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Swiftmend,7
+rgLztnF6XHytJRqL,Mooassfuo Grassmuncher,Wild Growth,14
+bsWqKzgkp1Wr7yOy,Pantoo Wise,Renew,233
+bsWqKzgkp1Wr7yOy,Brak Beest,Chain Heal,179
+bsWqKzgkp1Wr7yOy,Pantoo Wise,Prayer of Mending,71
+bsWqKzgkp1Wr7yOy,Brak Beest,Healing Wave,12
+bsWqKzgkp1Wr7yOy,Brak Beest,Lesser Healing Wave,8
+bsWqKzgkp1Wr7yOy,Pantoo Wise,Flash Heal,7
+bsWqKzgkp1Wr7yOy,Brak Beest,Riptide,56
+bsWqKzgkp1Wr7yOy,Pantoo Wise,Greater Heal,6
+bsWqKzgkp1Wr7yOy,Pantoo Wise,Heal,19
+bsWqKzgkp1Wr7yOy,Nestara Moonwalker,Rejuvenation,5
+bsWqKzgkp1Wr7yOy,Nestara Moonwalker,Regrowth,10
+n8KBPTtZOENHwzCG,Tharvok Valtherion,Prayer of Mending,48
+n8KBPTtZOENHwzCG,Pantoo Wise,Renew,260
+n8KBPTtZOENHwzCG,Tharvok Valtherion,Flash Heal,76
+n8KBPTtZOENHwzCG,Pantoo Wise,Heal,25
+n8KBPTtZOENHwzCG,Pantoo Wise,Prayer of Mending,69
+n8KBPTtZOENHwzCG,Tharvok Valtherion,Greater Heal,18
+n8KBPTtZOENHwzCG,Tharvok Valtherion,Renew,87
+n8KBPTtZOENHwzCG,Pantoo Wise,Flash Heal,2
+n8KBPTtZOENHwzCG,Tharvok Valtherion,Prayer of Healing,1
+n8KBPTtZOENHwzCG,Pantoo Wise,Greater Heal,2
+kwu5YwSaL4Z3nPgO,Pops Floyd,Prayer of Mending,76
+kwu5YwSaL4Z3nPgO,Pops Floyd,Renew,217
+kwu5YwSaL4Z3nPgO,Pops Floyd,Holy Nova,17
+kwu5YwSaL4Z3nPgO,Pops Floyd,Heal,36
+kwu5YwSaL4Z3nPgO,Pops Floyd,Prayer Beads Blessing,3
+kwu5YwSaL4Z3nPgO,Pops Floyd,Prayer of Healing,4
+fSEyeKcx4OK6EB0S,Krzaku Wiadomix,Prayer of Mending,24
+fSEyeKcx4OK6EB0S,Krzaku Wiadomix,Renew,72
+fSEyeKcx4OK6EB0S,Krzaku Wiadomix,Greater Heal,4
+fSEyeKcx4OK6EB0S,Krzaku Wiadomix,Heal,2
+fSEyeKcx4OK6EB0S,Krzaku Wiadomix,Flash Heal,1
+RQjud9f-UE0XYdme,Krezus Fleshmend,Prayer of Mending,154
+RQjud9f-UE0XYdme,Krezus Fleshmend,Renew,303
+RQjud9f-UE0XYdme,Krezus Fleshmend,Lesser Heal,27
+RQjud9f-UE0XYdme,Krezus Fleshmend,Greater Heal,26
+RQjud9f-UE0XYdme,Krezus Fleshmend,Prayer of Healing,1
+QU601D7aTh9Nq2BG,Ardyn Sepulchre,Libram of Divinity,161
+QU601D7aTh9Nq2BG,Krezus Fleshmend,Prayer of Mending,138
+QU601D7aTh9Nq2BG,Krezus Fleshmend,Renew,281
+QU601D7aTh9Nq2BG,Pops Floyd,Renew,169
+QU601D7aTh9Nq2BG,Pops Floyd,Prayer of Mending,72
+QU601D7aTh9Nq2BG,Krezus Fleshmend,Lesser Heal,21
+QU601D7aTh9Nq2BG,Pops Floyd,Heal,10
+QU601D7aTh9Nq2BG,Krezus Fleshmend,Prayer of Healing,9
+QU601D7aTh9Nq2BG,Krezus Fleshmend,Greater Heal,17
+QU601D7aTh9Nq2BG,Pops Floyd,Prayer of Healing,12
+vwcHjR106H9kzIMj,Health Ängel,Libram of Divinity,75
+vwcHjR106H9kzIMj,Xio Oo,Prayer of Mending,80
+vwcHjR106H9kzIMj,Xio Oo,Flash Heal,4
+vwcHjR106H9kzIMj,Xio Oo,Renew,142
+vwcHjR106H9kzIMj,Xio Oo,Heal,16
+vwcHjR106H9kzIMj,Xio Oo,Greater Heal,9
+vwcHjR106H9kzIMj,Xio Oo,Prayer of Healing,1
+ZuSSV2lBYVD5wUMd,Big Visage,Flash of Light,54
+ZuSSV2lBYVD5wUMd,Sylvana Valerievna,Rejuvenation,135
+ZuSSV2lBYVD5wUMd,Sylvana Valerievna,Wild Growth,58
+ZuSSV2lBYVD5wUMd,Sylvana Valerievna,Bloom,26
+ZuSSV2lBYVD5wUMd,Sylvana Valerievna,Swiftmend,2
+ZuSSV2lBYVD5wUMd,Big Visage,Holy Light,15
+ZuSSV2lBYVD5wUMd,Sylvana Valerievna,Regrowth,73
+kyOFFiwf9TEVrTw7,Boomer Testez,Rejuvenation,135
+kyOFFiwf9TEVrTw7,Witchdoctor Zunjo,Riptide,35
+kyOFFiwf9TEVrTw7,Witchdoctor Zunjo,Healing Wave,6
+kyOFFiwf9TEVrTw7,Boomer Testez,Regrowth,109
+kyOFFiwf9TEVrTw7,Boomer Testez,Bloom,33
+kyOFFiwf9TEVrTw7,Boomer Testez,Swiftmend,3
+kyOFFiwf9TEVrTw7,Boomer Testez,Healing Touch,1
+kyOFFiwf9TEVrTw7,Witchdoctor Zunjo,Lesser Healing Wave,9
+kyOFFiwf9TEVrTw7,Witchdoctor Zunjo,Chain Heal,6
+kyOFFiwf9TEVrTw7,Boomer Testez,Wild Growth,20
+kyOFFiwf9TEVrTw7,Dis Charge,Chain Heal,1
+kyOFFiwf9TEVrTw7,Big Paul,Holy Light,1
+JNRINdmlKLah_DIi,Life Line,Renew,132
+JNRINdmlKLah_DIi,Life Line,Greater Heal,24
+JNRINdmlKLah_DIi,Life Line,Penance,76
+JNRINdmlKLah_DIi,Life Line,Prayer of Healing,2
+JNRINdmlKLah_DIi,Brak Beest,Lesser Healing Wave,2
+JNRINdmlKLah_DIi,Brak Beest,Healing Wave,3
+x7qaawUcxdi0WVjQ,Nønoh Xd,Greater Heal,2
+x7qaawUcxdi0WVjQ,Titawe Voilecendre,Renew,39
+x7qaawUcxdi0WVjQ,Pixie Luckylole,Prayer of Healing,3
+x7qaawUcxdi0WVjQ,Titawe Voilecendre,Prayer of Mending,3
+x7qaawUcxdi0WVjQ,Pixie Luckylole,Lesser Heal,3
+x7qaawUcxdi0WVjQ,Pixie Luckylole,Prayer of Mending,29
+x7qaawUcxdi0WVjQ,Titawe Voilecendre,Heal,4
+x7qaawUcxdi0WVjQ,Titawe Voilecendre,Greater Heal,9
+x7qaawUcxdi0WVjQ,Pixie Luckylole,Renew,20
+x7qaawUcxdi0WVjQ,Pixie Luckylole,Greater Heal,12
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Prayer of Mending,69
+AMiXgxMZEnA_Nr44,Metsän Kuningas,Rejuvenation,144
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Renew,162
+AMiXgxMZEnA_Nr44,Metsän Kuningas,Bloom,32
+AMiXgxMZEnA_Nr44,Metsän Kuningas,Regrowth,63
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Heal,5
+AMiXgxMZEnA_Nr44,Metsän Kuningas,Wild Growth,104
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Greater Heal,2
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Prayer of Healing,7
+AMiXgxMZEnA_Nr44,Dictator Wplus,Holy Light,1
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Lesser Heal,1
+AMiXgxMZEnA_Nr44,Metsän Kuningas,Swiftmend,2
+AMiXgxMZEnA_Nr44,Simzalo Rentoni,Flash Heal,3
+AMiXgxMZEnA_Nr44,Moon Owl,Regrowth,150
+AMiXgxMZEnA_Nr44,Moon Owl,Rejuvenation,107
+AMiXgxMZEnA_Nr44,Moon Owl,Healing Touch,20
+2jGUpSekvsCeX3na,Krezus Fleshmend,Renew,23
+2jGUpSekvsCeX3na,Mikno Elements,Riptide,13
+2jGUpSekvsCeX3na,Krezus Fleshmend,Prayer of Mending,7
+2jGUpSekvsCeX3na,Nas Vanguard,Flash of Light,6
+2jGUpSekvsCeX3na,Mikno Elements,Chain Heal,8
+2jGUpSekvsCeX3na,Krezus Fleshmend,Greater Heal,1
+2jGUpSekvsCeX3na,Ardyn Sepulchre,Holy Shock,1
+2jGUpSekvsCeX3na,Ardyn Sepulchre,Flash of Light,2
+2jGUpSekvsCeX3na,Brentoan Thefirst,Holy Light,3
+2jGUpSekvsCeX3na,Ardyn Sepulchre,Light's Vigil,2
+2jGUpSekvsCeX3na,Brentoan Thefirst,Holy Shock,2
+2jGUpSekvsCeX3na,Sadon Disco,Penance,3
+2jGUpSekvsCeX3na,Brentoan Thefirst,Flash of Light,1
+zC9lWgQjMzdvDElm,Krezus Fleshmend,Renew,52
+zC9lWgQjMzdvDElm,Krezus Fleshmend,Prayer of Mending,46
+zC9lWgQjMzdvDElm,Krezus Fleshmend,Lesser Heal,7
+e1pBzSrE4iEAk0BA,Brak Beest,Riptide,174
+e1pBzSrE4iEAk0BA,Brak Beest,Chain Heal,118
+e1pBzSrE4iEAk0BA,Brak Beest,Healing Wave,62
+e1pBzSrE4iEAk0BA,Brak Beest,Lesser Healing Wave,10
+e1pBzSrE4iEAk0BA,Torra Sque,Regrowth,11
+e1pBzSrE4iEAk0BA,Shahzy Ix,Regrowth,18
+e1pBzSrE4iEAk0BA,Shahzy Ix,Bloom,3
+e1pBzSrE4iEAk0BA,Shahzy Ix,Rejuvenation,9
+LRqW0EDcpCD4-jO2,Енотик Обормотик,Rejuvenation,230
+LRqW0EDcpCD4-jO2,Sadon Disco,Renew,102
+LRqW0EDcpCD4-jO2,Енотик Обормотик,Bloom,50
+LRqW0EDcpCD4-jO2,Енотик Обормотик,Swiftmend,31
+LRqW0EDcpCD4-jO2,Sadon Disco,Prayer of Mending,140
+LRqW0EDcpCD4-jO2,Енотик Обормотик,Regrowth,151
+LRqW0EDcpCD4-jO2,Sadon Disco,Heal,3
+LRqW0EDcpCD4-jO2,Ardyn Sepulchre,Libram of Divinity,95
+LRqW0EDcpCD4-jO2,Sadon Disco,Lesser Heal,1
+LRqW0EDcpCD4-jO2,Енотик Обормотик,Wild Growth,94
+LRqW0EDcpCD4-jO2,Sadon Disco,Flash Heal,7
+LRqW0EDcpCD4-jO2,Sadon Disco,Prayer of Healing,4
+LRqW0EDcpCD4-jO2,Sadon Disco,Greater Heal,4
+LRqW0EDcpCD4-jO2,Енотик Обормотик,Healing Touch,1
+t830il4Tq5f3CSgJ,Mikno Elements,Riptide,565
+t830il4Tq5f3CSgJ,Sadon Disco,Renew,527
+t830il4Tq5f3CSgJ,Mikno Elements,Healing Wave,251
+t830il4Tq5f3CSgJ,Sadon Disco,Heal,33
+t830il4Tq5f3CSgJ,Mikno Elements,Chain Heal,53
+t830il4Tq5f3CSgJ,Sadon Disco,Prayer of Mending,292
+t830il4Tq5f3CSgJ,Sadon Disco,Flash Heal,37
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Vampiric Embrace,1286
+t830il4Tq5f3CSgJ,Ala Taza,Holy Light,3
+t830il4Tq5f3CSgJ,Sadon Disco,Greater Heal,27
+t830il4Tq5f3CSgJ,Sadon Disco,Prayer of Healing,9
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Renew,138
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Prayer of Mending,31
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Flash Heal,13
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Greater Heal,8
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Lesser Heal,9
+t830il4Tq5f3CSgJ,Krezus Fleshmend,Prayer of Healing,1
+t830il4Tq5f3CSgJ,Sadon Disco,Prayer Beads Blessing,3
+t830il4Tq5f3CSgJ,Fatal Pal,Holy Light,1
+N6ePudGMURno9C_-,Phulip Nachtrat,Heal,78
+N6ePudGMURno9C_-,Phulip Nachtrat,Renew,234
+N6ePudGMURno9C_-,Phulip Nachtrat,Prayer of Mending,55
+N6ePudGMURno9C_-,Phulip Nachtrat,Greater Heal,29
+qSTwvVYMgKBwyo4p,Sadon Disco,Prayer of Mending,95
+qSTwvVYMgKBwyo4p,Sadon Disco,Renew,278
+qSTwvVYMgKBwyo4p,Sadon Disco,Greater Heal,9
+qSTwvVYMgKBwyo4p,Sadon Disco,Heal,6
+qSTwvVYMgKBwyo4p,Sadon Disco,Flash Heal,1
+qSTwvVYMgKBwyo4p,Sadon Disco,Prayer of Healing,3
+qSTwvVYMgKBwyo4p,Sadon Disco,Lesser Heal,1
+1DWy4sK8BvuoyvW3,Sadon Disco,Renew,280
+1DWy4sK8BvuoyvW3,Sadon Disco,Prayer of Mending,89
+1DWy4sK8BvuoyvW3,Sadon Disco,Prayer of Healing,8
+1DWy4sK8BvuoyvW3,Sadon Disco,Heal,10
+1DWy4sK8BvuoyvW3,Sadon Disco,Greater Heal,19
+1DWy4sK8BvuoyvW3,Sadon Disco,Lesser Heal,1
+1DWy4sK8BvuoyvW3,Sadon Disco,Holy Nova,1
+pcuBTyXYDY5HS2IB,Пивной Пресс,Prayer of Mending,116
+pcuBTyXYDY5HS2IB,Пивной Пресс,Renew,247
+pcuBTyXYDY5HS2IB,Пивной Пресс,Flash Heal,4
+pcuBTyXYDY5HS2IB,Пивной Пресс,Heal,5
+pcuBTyXYDY5HS2IB,Пивной Пресс,Greater Heal,1
+a6wip5khOtvFC7Bg,Nas Vanguard,Holy Shock,33
+a6wip5khOtvFC7Bg,Nas Vanguard,Light's Vigil,8
+a6wip5khOtvFC7Bg,Nas Vanguard,Flash of Light,97
+a6wip5khOtvFC7Bg,Nas Vanguard,Holy Light,9
+tPpr4B5K5kxw8ICR,Nas Vanguard,Holy Shock,27
+tPpr4B5K5kxw8ICR,Nas Vanguard,Flash of Light,150
+tPpr4B5K5kxw8ICR,Nas Vanguard,Holy Light,13
+tPpr4B5K5kxw8ICR,Nas Vanguard,Light's Vigil,9
+C113E2QDraret9Lj,Nas Vanguard,Holy Shock,24
+C113E2QDraret9Lj,Nas Vanguard,Holy Light,9
+C113E2QDraret9Lj,Nas Vanguard,Flash of Light,87
+C113E2QDraret9Lj,Nas Vanguard,Light's Vigil,2
+SWeY4YmNl-czH23b,Nas Vanguard,Flash of Light,112
+SWeY4YmNl-czH23b,Nas Vanguard,Holy Shock,16
+SWeY4YmNl-czH23b,Nas Vanguard,Holy Light,12
+SWeY4YmNl-czH23b,Nas Vanguard,Light's Vigil,2
+JROPgWvHSgbVspme,Marc Keinen,Prayer of Mending,76
+JROPgWvHSgbVspme,Marc Keinen,Renew,132
+JROPgWvHSgbVspme,Marc Keinen,Heal,29
+JROPgWvHSgbVspme,Marc Keinen,Greater Heal,8
+JROPgWvHSgbVspme,Marc Keinen,Prayer of Healing,2
+n3kmJnOlnRgzIJmn,Krezus Fleshmend,Prayer of Mending,132
+n3kmJnOlnRgzIJmn,Krezus Fleshmend,Renew,235
+n3kmJnOlnRgzIJmn,Krezus Fleshmend,Lesser Heal,21
+n3kmJnOlnRgzIJmn,Krezus Fleshmend,Greater Heal,25
+n3kmJnOlnRgzIJmn,Krezus Fleshmend,Prayer of Healing,1
+y2Qoh9SimN97rHlb,Krezus Fleshmend,Prayer of Mending,24
+y2Qoh9SimN97rHlb,Krezus Fleshmend,Renew,63
+y2Qoh9SimN97rHlb,Krezus Fleshmend,Greater Heal,18
+y2Qoh9SimN97rHlb,Krezus Fleshmend,Lesser Heal,1
+KJhlj8EOycwfmK_p,Static Steven,Chain Heal,120
+KJhlj8EOycwfmK_p,Static Steven,Healing Wave,20
+KJhlj8EOycwfmK_p,Static Steven,Riptide,62
+KJhlj8EOycwfmK_p,Static Steven,Lesser Healing Wave,21
+hKd8oHnehY0VmmtQ,Krezus Fleshmend,Prayer of Mending,14
+hKd8oHnehY0VmmtQ,Krezus Fleshmend,Renew,27
+hKd8oHnehY0VmmtQ,Krezus Fleshmend,Greater Heal,1
+m2bB4M1OFLSTpsGn,Krezus Fleshmend,Renew,2
+5kj6BY7KEcLF-OHo,Laya Yidage,Rejuvenation,145
+5kj6BY7KEcLF-OHo,Laya Yidage,Bloom,31
+5kj6BY7KEcLF-OHo,Laya Yidage,Regrowth,108
+5kj6BY7KEcLF-OHo,Laya Yidage,Swiftmend,5
+5kj6BY7KEcLF-OHo,Laya Yidage,Wild Growth,27
+5kj6BY7KEcLF-OHo,Mortuus Thamoren,Behemoth Bones,2
+5kj6BY7KEcLF-OHo,Laya Yidage,Healing Touch,1
+5f0rT-AbhRZyge6D,Hollymolly Guacamolly,Flash of Light,90
+5f0rT-AbhRZyge6D,Hollymolly Guacamolly,Holy Shock,37
+5f0rT-AbhRZyge6D,Hollymolly Guacamolly,Light's Vigil,4
+5f0rT-AbhRZyge6D,Hollymolly Guacamolly,Holy Light,21
+Lqs-CyqsAyyRvV0N,Cal Hymn,Prayer of Mending,153
+Lqs-CyqsAyyRvV0N,Cal Hymn,Renew,261
+Lqs-CyqsAyyRvV0N,Cal Hymn,Prayer of Healing,7
+Lqs-CyqsAyyRvV0N,Cal Hymn,Heal,38
+Lqs-CyqsAyyRvV0N,Cal Hymn,Flash Heal,3
+Lqs-CyqsAyyRvV0N,Cal Hymn,Greater Heal,10
+oTGO8GQcsTbjWEZW,Krezus Fleshmend,Renew,28
+oTGO8GQcsTbjWEZW,Krezus Fleshmend,Greater Heal,2
+oTGO8GQcsTbjWEZW,Krezus Fleshmend,Prayer of Mending,6
+oTGO8GQcsTbjWEZW,Longhairdude Og,Rejuvenation,29
+oTGO8GQcsTbjWEZW,Mikno Elements,Chain Heal,2
+oTGO8GQcsTbjWEZW,Longhairdude Og,Bloom,7
+oTGO8GQcsTbjWEZW,Pops Floyd,Renew,13
+oTGO8GQcsTbjWEZW,Brak Beest,Chain Heal,11
+oTGO8GQcsTbjWEZW,Nas Vanguard,Flash of Light,2
+oTGO8GQcsTbjWEZW,Moocha Mayana,Chain Heal,9
+oTGO8GQcsTbjWEZW,Sadon Disco,Renew,15
+oTGO8GQcsTbjWEZW,Pops Floyd,Prayer of Mending,5
+oTGO8GQcsTbjWEZW,Brak Beest,Riptide,12
+oTGO8GQcsTbjWEZW,Sadon Disco,Greater Heal,1
+oTGO8GQcsTbjWEZW,Pops Floyd,Heal,1
+oTGO8GQcsTbjWEZW,Longhairdude Og,Regrowth,10
+oTGO8GQcsTbjWEZW,Mikno Elements,Healing Wave,1
+oTGO8GQcsTbjWEZW,Sadon Disco,Prayer of Mending,1
+-6KoShYIktJDKes2,Krezus Fleshmend,Renew,509
+-6KoShYIktJDKes2,Longhairdude Og,Rejuvenation,485
+-6KoShYIktJDKes2,Krezus Fleshmend,Prayer of Mending,137
+-6KoShYIktJDKes2,Longhairdude Og,Wild Growth,104
+-6KoShYIktJDKes2,Longhairdude Og,Bloom,114
+-6KoShYIktJDKes2,Longhairdude Og,Swiftmend,33
+-6KoShYIktJDKes2,Krezus Fleshmend,Prayer of Healing,9
+-6KoShYIktJDKes2,Longhairdude Og,Regrowth,529
+-6KoShYIktJDKes2,Krezus Fleshmend,Greater Heal,27
+-6KoShYIktJDKes2,Krezus Fleshmend,Lesser Heal,6
+-6KoShYIktJDKes2,Mortuus Thamoren,Behemoth Bones,1
+-6KoShYIktJDKes2,Longhairdude Og,Healing Touch,3
+-6KoShYIktJDKes2,Krezus Fleshmend,Flash Heal,17
+-6KoShYIktJDKes2,Mortuus Thamoren,Lesser Healing Wave,1
+49d0jcIsZbJOh575,Healsy Wealsy,Riptide,95
+49d0jcIsZbJOh575,Stero Thelight,Renew,184
+49d0jcIsZbJOh575,Healsy Wealsy,Healing Wave,38
+49d0jcIsZbJOh575,Healsy Wealsy,Chain Heal,122
+49d0jcIsZbJOh575,Stero Thelight,Penance,67
+49d0jcIsZbJOh575,Stero Thelight,Prayer of Healing,15
+49d0jcIsZbJOh575,Stero Thelight,Greater Heal,19
+49d0jcIsZbJOh575,Stero Thelight,Heal,9
+49d0jcIsZbJOh575,Stero Thelight,Flash Heal,2
+-fGF84VJ4pIxrvU2,Theriazh Menethil,Flash of Light,25

@@ -1,0 +1,4 @@
+boss_or_encounter,report,date,zone,encounter,target,caster,damage_caster,spell,matching_stream_rows
+The Prophet Skeram,mDPWVJzNWUjkqtAO,2026-08-16,Temple of Ahn'Qiraj,7113561b-f634-4bde-9bf9-aa2449b3da01,Bigohealies,0x000000000008CC7B,0x000000000008CC7B,Icy Touch,2
+Yogg-Saron,zicjMJ6jJlvIPRnU,2026-09-29,Ulduar,a83caf05-49dd-4384-b9bc-b81bc9788787,Eingar,0x000000000008CC7B,0x000000000008CC7B,Auto Attack,2
+Yogg-Saron,dcZ7RC5KHx4Veqdz,2026-11-21,Ulduar,12134c8d-160b-4201-a8ab-6a57804069be,Mitsky,0x000000000008CC7B,0x000000000008CC7B,Frost Fever,2

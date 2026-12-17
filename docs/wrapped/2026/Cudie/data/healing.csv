@@ -1,0 +1,1189 @@
+report,caster,spell,events
+pwUiZIOUsQmIsNgt,Kos,Regrowth,220
+pwUiZIOUsQmIsNgt,Puffin,Regrowth,370
+pwUiZIOUsQmIsNgt,Kos,Rejuvenation,264
+pwUiZIOUsQmIsNgt,Fairwinds,Chain Heal,96
+pwUiZIOUsQmIsNgt,Oopaw,Regrowth,322
+pwUiZIOUsQmIsNgt,Oopaw,Rejuvenation,171
+pwUiZIOUsQmIsNgt,Enemy,Lesser Healing Wave,105
+pwUiZIOUsQmIsNgt,Puffin,Rejuvenation,297
+pwUiZIOUsQmIsNgt,Fairwinds,Healing Wave,127
+pwUiZIOUsQmIsNgt,Enemy,Chain Heal,7
+pwUiZIOUsQmIsNgt,Enemy,Healing Wave,1
+pwUiZIOUsQmIsNgt,Oopaw,Swiftmend,13
+pwUiZIOUsQmIsNgt,Kos,Swiftmend,17
+pwUiZIOUsQmIsNgt,Puffin,Swiftmend,4
+pwUiZIOUsQmIsNgt,Jezela,Flash Heal,22
+pwUiZIOUsQmIsNgt,Jezela,Greater Heal,39
+pwUiZIOUsQmIsNgt,Jezela,Heal,6
+pwUiZIOUsQmIsNgt,Burningman,Vampiric Embrace,505
+pwUiZIOUsQmIsNgt,Jezela,Renew,41
+pwUiZIOUsQmIsNgt,Jezela,Prayer of Healing,2
+pwUiZIOUsQmIsNgt,Oopaw,Tranquility,7
+DNLHWgcr8Jb_CjBd,Enemy,Lesser Healing Wave,43
+DNLHWgcr8Jb_CjBd,Stompy,Chain Heal,48
+DNLHWgcr8Jb_CjBd,Oopaw,Tranquility,14
+DNLHWgcr8Jb_CjBd,Theshame,Chain Heal,26
+DNLHWgcr8Jb_CjBd,Fairwinds,Chain Heal,100
+DNLHWgcr8Jb_CjBd,Soulblaze,Chain Heal,72
+DNLHWgcr8Jb_CjBd,Oopaw,Rejuvenation,42
+DNLHWgcr8Jb_CjBd,Oopaw,Swiftmend,5
+DNLHWgcr8Jb_CjBd,Stompy,Lesser Healing Wave,9
+DNLHWgcr8Jb_CjBd,Puffin,Rejuvenation,227
+DNLHWgcr8Jb_CjBd,Jezela,Flash Heal,23
+DNLHWgcr8Jb_CjBd,Puffin,Regrowth,150
+DNLHWgcr8Jb_CjBd,Enemy,Chain Heal,5
+DNLHWgcr8Jb_CjBd,Shellshocked,Chain Heal,105
+DNLHWgcr8Jb_CjBd,Theshame,Lesser Healing Wave,2
+DNLHWgcr8Jb_CjBd,Soulblaze,Lesser Healing Wave,2
+DNLHWgcr8Jb_CjBd,Larnag,Tranquility,1
+DNLHWgcr8Jb_CjBd,Shellshocked,Lesser Healing Wave,14
+DNLHWgcr8Jb_CjBd,Oopaw,Regrowth,73
+DNLHWgcr8Jb_CjBd,Soulblaze,Healing Wave,2
+DNLHWgcr8Jb_CjBd,Shellshocked,Healing Wave,1
+DNLHWgcr8Jb_CjBd,Fairwinds,Healing Wave,56
+DNLHWgcr8Jb_CjBd,Enemy,Healing Wave,1
+DNLHWgcr8Jb_CjBd,Puffin,Swiftmend,4
+DNLHWgcr8Jb_CjBd,Jezela,Greater Heal,12
+DNLHWgcr8Jb_CjBd,Theshame,Healing Wave,7
+DNLHWgcr8Jb_CjBd,Jezela,Renew,13
+4MzjYoKTJyKLY5AN,Shellshocked,Chain Heal,72
+4MzjYoKTJyKLY5AN,Oopaw,Rejuvenation,54
+4MzjYoKTJyKLY5AN,Stompy,Chain Heal,63
+4MzjYoKTJyKLY5AN,Fairwinds,Chain Heal,61
+4MzjYoKTJyKLY5AN,Cio,Heal,13
+4MzjYoKTJyKLY5AN,Stompy,Lesser Healing Wave,3
+4MzjYoKTJyKLY5AN,Theshame,Chain Heal,36
+4MzjYoKTJyKLY5AN,Jezela,Flash Heal,5
+4MzjYoKTJyKLY5AN,Oopaw,Tranquility,7
+4MzjYoKTJyKLY5AN,Theshame,Bonus Healing,2
+4MzjYoKTJyKLY5AN,Fairwinds,Healing Wave,5
+4MzjYoKTJyKLY5AN,Stompy,Healing Wave,4
+4MzjYoKTJyKLY5AN,Theshame,Healing Wave,2
+4MzjYoKTJyKLY5AN,Cio,Prayer of Healing,2
+4MzjYoKTJyKLY5AN,Jezela,Renew,7
+4MzjYoKTJyKLY5AN,Oopaw,Swiftmend,1
+4MzjYoKTJyKLY5AN,Jezela,Greater Heal,1
+WIbgubuBT_IyKo_M,Theshame,Chain Heal,103
+WIbgubuBT_IyKo_M,Ranhojicz,Heal,114
+WIbgubuBT_IyKo_M,Jezela,Heal,9
+WIbgubuBT_IyKo_M,Fairwinds,Healing Wave,168
+WIbgubuBT_IyKo_M,Kos,Rejuvenation,269
+WIbgubuBT_IyKo_M,Kos,Regrowth,304
+WIbgubuBT_IyKo_M,Fairwinds,Chain Heal,114
+WIbgubuBT_IyKo_M,Ranhojicz,Renew,74
+WIbgubuBT_IyKo_M,Jezela,Flash Heal,125
+WIbgubuBT_IyKo_M,Jezela,Lesser Heal,3
+WIbgubuBT_IyKo_M,Theshame,Healing Wave,56
+WIbgubuBT_IyKo_M,Kos,Swiftmend,14
+WIbgubuBT_IyKo_M,Theshame,Lesser Healing Wave,4
+WIbgubuBT_IyKo_M,Kos,Tranquility,11
+WIbgubuBT_IyKo_M,Jezela,Prayer of Healing,1
+WIbgubuBT_IyKo_M,Jezela,Renew,11
+WIbgubuBT_IyKo_M,Jezela,Greater Heal,55
+WIbgubuBT_IyKo_M,Ranhojicz,Greater Heal,16
+WIbgubuBT_IyKo_M,Etcetera,Heal,4
+WIbgubuBT_IyKo_M,Etcetera,Renew,9
+WIbgubuBT_IyKo_M,Sult,Chain Heal,5
+WIbgubuBT_IyKo_M,Fairwinds,Lesser Healing Wave,2
+WIbgubuBT_IyKo_M,Roori,Lesser Healing Wave,2
+WIbgubuBT_IyKo_M,Roori,Healing Wave,2
+5eRQODVsFr0sz5u1,Theshame,Chain Heal,6
+5eRQODVsFr0sz5u1,Stompy,Chain Heal,3
+5eRQODVsFr0sz5u1,Shellshocked,Chain Heal,2
+5eRQODVsFr0sz5u1,Kos,Rejuvenation,5
+5eRQODVsFr0sz5u1,Cio,Renew,26
+5eRQODVsFr0sz5u1,Cio,Heal,14
+5eRQODVsFr0sz5u1,Fairwinds,Healing Wave,13
+5eRQODVsFr0sz5u1,Fairwinds,Chain Heal,2
+5eRQODVsFr0sz5u1,Cio,Greater Heal,2
+5eRQODVsFr0sz5u1,Fairwinds,Lesser Healing Wave,3
+z0tZimNLvpvsPrlQ,Theshame,Chain Heal,13
+z0tZimNLvpvsPrlQ,Fairwinds,Chain Heal,9
+z0tZimNLvpvsPrlQ,Kos,Rejuvenation,20
+z0tZimNLvpvsPrlQ,Cio,Renew,5
+z0tZimNLvpvsPrlQ,Oopaw,Rejuvenation,35
+z0tZimNLvpvsPrlQ,Stompy,Chain Heal,6
+z0tZimNLvpvsPrlQ,Ranhojicz,Heal,1
+z0tZimNLvpvsPrlQ,Stompy,Healing Wave,2
+z0tZimNLvpvsPrlQ,Kos,Regrowth,22
+z0tZimNLvpvsPrlQ,Cio,Heal,2
+z0tZimNLvpvsPrlQ,Fairwinds,Healing Wave,3
+z0tZimNLvpvsPrlQ,Theshame,Healing Wave,1
+z0tZimNLvpvsPrlQ,Jezela,Flash Heal,1
+z0tZimNLvpvsPrlQ,Shellshocked,Chain Heal,6
+z0tZimNLvpvsPrlQ,Ranhojicz,Renew,1
+z0tZimNLvpvsPrlQ,Oopaw,Tranquility,7
+z0tZimNLvpvsPrlQ,Cio,Prayer of Healing,1
+z0tZimNLvpvsPrlQ,Kos,Tranquility,9
+z0tZimNLvpvsPrlQ,Fairwinds,Lesser Healing Wave,3
+z0tZimNLvpvsPrlQ,Shellshocked,Healing Wave,1
+jq6i2DYxjV7UmAhI,Stompy,Chain Heal,114
+jq6i2DYxjV7UmAhI,Shellshocked,Chain Heal,136
+jq6i2DYxjV7UmAhI,Elmindreda,Renew,96
+jq6i2DYxjV7UmAhI,Kos,Rejuvenation,160
+jq6i2DYxjV7UmAhI,Jezela,Heal,5
+jq6i2DYxjV7UmAhI,Elmindreda,Heal,26
+jq6i2DYxjV7UmAhI,Kos,Regrowth,160
+jq6i2DYxjV7UmAhI,Jezela,Flash Heal,11
+jq6i2DYxjV7UmAhI,Shellshocked,Healing Wave,44
+jq6i2DYxjV7UmAhI,Jezela,Lesser Heal,3
+jq6i2DYxjV7UmAhI,Jezela,Prayer of Healing,15
+jq6i2DYxjV7UmAhI,Kos,Tranquility,16
+jq6i2DYxjV7UmAhI,Kos,Swiftmend,6
+jq6i2DYxjV7UmAhI,Stompy,Lesser Healing Wave,21
+jq6i2DYxjV7UmAhI,Elmindreda,Prayer of Healing,4
+jq6i2DYxjV7UmAhI,Stompy,Healing Wave,40
+jq6i2DYxjV7UmAhI,Etcetera,Renew,10
+jq6i2DYxjV7UmAhI,Etcetera,Heal,3
+jq6i2DYxjV7UmAhI,Elmindreda,Greater Heal,9
+jq6i2DYxjV7UmAhI,Shellshocked,Lesser Healing Wave,2
+jq6i2DYxjV7UmAhI,Wojak,Lesser Healing Wave,2
+_qe4CFT41W8tLmML,Fairwinds,Chain Heal,17
+_qe4CFT41W8tLmML,Jezela,Flash Heal,3
+_qe4CFT41W8tLmML,Stompy,Chain Heal,22
+_qe4CFT41W8tLmML,Kos,Rejuvenation,17
+_qe4CFT41W8tLmML,Jezela,Prayer of Healing,1
+_qe4CFT41W8tLmML,Oopaw,Rejuvenation,29
+_qe4CFT41W8tLmML,Theshame,Chain Heal,4
+_qe4CFT41W8tLmML,Kos,Regrowth,8
+_qe4CFT41W8tLmML,Oopaw,Tranquility,6
+_qe4CFT41W8tLmML,Shellshocked,Chain Heal,13
+_qe4CFT41W8tLmML,Elmindreda,Prayer of Healing,2
+_qe4CFT41W8tLmML,Stompy,Healing Wave,3
+_qe4CFT41W8tLmML,Oopaw,Swiftmend,2
+_qe4CFT41W8tLmML,Shellshocked,Lesser Healing Wave,1
+_qe4CFT41W8tLmML,Theshame,Lesser Healing Wave,1
+_qe4CFT41W8tLmML,Oopaw,Regrowth,7
+u2sLISV9F3DtYUCn,Senpaillidan,Rejuvenation,11
+u2sLISV9F3DtYUCn,Kos,Rejuvenation,109
+u2sLISV9F3DtYUCn,Shellshocked,Chain Heal,82
+u2sLISV9F3DtYUCn,Fairwinds,Chain Heal,65
+u2sLISV9F3DtYUCn,Stompy,Chain Heal,52
+u2sLISV9F3DtYUCn,Oopaw,Rejuvenation,20
+u2sLISV9F3DtYUCn,Senpaillidan,Healing Touch,4
+u2sLISV9F3DtYUCn,Theshame,Chain Heal,34
+u2sLISV9F3DtYUCn,Stompy,Lesser Healing Wave,7
+u2sLISV9F3DtYUCn,Kos,Regrowth,75
+u2sLISV9F3DtYUCn,Stompy,Healing Wave,9
+u2sLISV9F3DtYUCn,Fairwinds,Healing Wave,9
+u2sLISV9F3DtYUCn,Theshame,Healing Wave,7
+u2sLISV9F3DtYUCn,Kos,Swiftmend,4
+u2sLISV9F3DtYUCn,Jezela,Heal,5
+u2sLISV9F3DtYUCn,Oopaw,Regrowth,8
+u2sLISV9F3DtYUCn,Senpaillidan,Regrowth,9
+u2sLISV9F3DtYUCn,Elmindreda,Prayer of Healing,6
+u2sLISV9F3DtYUCn,Jezela,Flash Heal,4
+u2sLISV9F3DtYUCn,Theshame,Lesser Healing Wave,1
+u2sLISV9F3DtYUCn,Senpaillidan,Swiftmend,3
+u2sLISV9F3DtYUCn,Shellshocked,Lesser Healing Wave,3
+u2sLISV9F3DtYUCn,Elmindreda,Heal,4
+u2sLISV9F3DtYUCn,Shellshocked,Healing Wave,12
+u2sLISV9F3DtYUCn,Oopaw,Swiftmend,1
+u2sLISV9F3DtYUCn,Senpaillidan,Tranquility,13
+u2sLISV9F3DtYUCn,Elmindreda,Renew,15
+xgn0AnygXiTPl-V4,Kos,Rejuvenation,182
+xgn0AnygXiTPl-V4,Kos,Regrowth,43
+xgn0AnygXiTPl-V4,Senpaillidan,Healing Touch,27
+xgn0AnygXiTPl-V4,Senpaillidan,Rejuvenation,120
+xgn0AnygXiTPl-V4,Oopaw,Regrowth,181
+xgn0AnygXiTPl-V4,Oopaw,Swiftmend,4
+xgn0AnygXiTPl-V4,Logiebear,Tranquility,13
+xgn0AnygXiTPl-V4,Jezela,Heal,6
+xgn0AnygXiTPl-V4,Logiebear,Regrowth,189
+xgn0AnygXiTPl-V4,Jezela,Lesser Heal,3
+xgn0AnygXiTPl-V4,Jezela,Flash Heal,38
+xgn0AnygXiTPl-V4,Stompy,Chain Heal,136
+xgn0AnygXiTPl-V4,Oopaw,Rejuvenation,52
+xgn0AnygXiTPl-V4,Inkefer,Rejuvenation,7
+xgn0AnygXiTPl-V4,Senpaillidan,Swiftmend,9
+xgn0AnygXiTPl-V4,Stompy,Healing Wave,19
+xgn0AnygXiTPl-V4,Inkefer,Regrowth,34
+xgn0AnygXiTPl-V4,Logiebear,Rejuvenation,58
+xgn0AnygXiTPl-V4,Jezela,Renew,13
+xgn0AnygXiTPl-V4,Kos,Swiftmend,9
+xgn0AnygXiTPl-V4,Senpaillidan,Regrowth,32
+xgn0AnygXiTPl-V4,Logiebear,Swiftmend,3
+xgn0AnygXiTPl-V4,Stompy,Lesser Healing Wave,8
+xgn0AnygXiTPl-V4,Kos,Tranquility,5
+xgn0AnygXiTPl-V4,Senpaillidan,Bonus Healing,2
+xgn0AnygXiTPl-V4,Burningman,Vampiric Embrace,78
+xgn0AnygXiTPl-V4,Inkefer,Swiftmend,1
+xgn0AnygXiTPl-V4,Inkefer,Tranquility,2
+xgn0AnygXiTPl-V4,Oopaw,Tranquility,4
+W9MV8589MYjn0U2_,Stompy,Chain Heal,18
+W9MV8589MYjn0U2_,Jezela,Flash Heal,1
+W9MV8589MYjn0U2_,Jezela,Renew,7
+W9MV8589MYjn0U2_,Senpaillidan,Swiftmend,2
+W9MV8589MYjn0U2_,Theshame,Chain Heal,11
+W9MV8589MYjn0U2_,Senpaillidan,Rejuvenation,16
+W9MV8589MYjn0U2_,Senpaillidan,Healing Touch,3
+W9MV8589MYjn0U2_,Senpaillidan,Bonus Healing,3
+W9MV8589MYjn0U2_,Senpaillidan,Regrowth,14
+W9MV8589MYjn0U2_,Stompy,Healing Wave,5
+W9MV8589MYjn0U2_,Elmindreda,Greater Heal,4
+W9MV8589MYjn0U2_,Elmindreda,Heal,5
+W9MV8589MYjn0U2_,Theshame,Healing Wave,7
+W9MV8589MYjn0U2_,Elmindreda,Prayer of Healing,2
+W9MV8589MYjn0U2_,Elmindreda,Renew,15
+W9MV8589MYjn0U2_,Jezela,Heal,1
+W9MV8589MYjn0U2_,Stompy,Lesser Healing Wave,8
+-YWwgdcA_vBqxBD1,Shellshocked,Chain Heal,108
+-YWwgdcA_vBqxBD1,Elmindreda,Prayer of Healing,7
+-YWwgdcA_vBqxBD1,Stompy,Chain Heal,68
+-YWwgdcA_vBqxBD1,Cheyenneskye,Prayer of Healing,10
+-YWwgdcA_vBqxBD1,Brokenhoof,Chain Heal,72
+-YWwgdcA_vBqxBD1,Kos,Rejuvenation,130
+-YWwgdcA_vBqxBD1,Cheyenneskye,Renew,42
+-YWwgdcA_vBqxBD1,Ranhojicz,Flash Heal,25
+-YWwgdcA_vBqxBD1,Ranhojicz,Renew,23
+-YWwgdcA_vBqxBD1,Brokenhoof,Lesser Healing Wave,5
+-YWwgdcA_vBqxBD1,Elmindreda,Greater Heal,2
+-YWwgdcA_vBqxBD1,Cheyenneskye,Heal,1
+-YWwgdcA_vBqxBD1,Shellshocked,Lesser Healing Wave,12
+-YWwgdcA_vBqxBD1,Kos,Regrowth,95
+-YWwgdcA_vBqxBD1,Elmindreda,Heal,24
+-YWwgdcA_vBqxBD1,Inkefer,Rejuvenation,24
+-YWwgdcA_vBqxBD1,Inkefer,Regrowth,15
+-YWwgdcA_vBqxBD1,Kos,Tranquility,15
+-YWwgdcA_vBqxBD1,Stompy,Healing Wave,6
+-YWwgdcA_vBqxBD1,Stompy,Lesser Healing Wave,6
+-YWwgdcA_vBqxBD1,Inkefer,Tranquility,5
+-YWwgdcA_vBqxBD1,Elmindreda,Renew,33
+-YWwgdcA_vBqxBD1,Shellshocked,Healing Wave,21
+-YWwgdcA_vBqxBD1,Elmindreda,Flash Heal,1
+-YWwgdcA_vBqxBD1,Brokenhoof,Healing Wave,3
+-YWwgdcA_vBqxBD1,Ranhojicz,Heal,3
+sHNYTcd4W_42a86b,Jezela,Flash Heal,3
+sHNYTcd4W_42a86b,Jezela,Renew,14
+sHNYTcd4W_42a86b,Jezela,Greater Heal,2
+JoZpaGSDRcl6Kr_r,Kos,Rejuvenation,294
+JoZpaGSDRcl6Kr_r,Kos,Regrowth,300
+JoZpaGSDRcl6Kr_r,Exposednerve,Lesser Healing Wave,23
+JoZpaGSDRcl6Kr_r,Exposednerve,Chain Heal,96
+JoZpaGSDRcl6Kr_r,Kos,Swiftmend,7
+JoZpaGSDRcl6Kr_r,Exposednerve,Healing Wave,12
+JoZpaGSDRcl6Kr_r,Sult,Chain Heal,44
+JoZpaGSDRcl6Kr_r,Sult,Lesser Healing Wave,3
+_PU6XgLrnYhlrHve,Kos,Rejuvenation,19
+_PU6XgLrnYhlrHve,Brokenhoof,Chain Heal,13
+_PU6XgLrnYhlrHve,Elmindreda,Prayer of Healing,1
+_PU6XgLrnYhlrHve,Logiebear,Regrowth,6
+_PU6XgLrnYhlrHve,Stompy,Chain Heal,7
+_PU6XgLrnYhlrHve,Senpaillidan,Regrowth,14
+_PU6XgLrnYhlrHve,Jezela,Flash Heal,2
+_PU6XgLrnYhlrHve,Stompy,Lesser Healing Wave,3
+_PU6XgLrnYhlrHve,Elmindreda,Renew,24
+_PU6XgLrnYhlrHve,Senpaillidan,Rejuvenation,14
+_PU6XgLrnYhlrHve,Elmindreda,Greater Heal,4
+_PU6XgLrnYhlrHve,Elmindreda,Heal,5
+_PU6XgLrnYhlrHve,Jezela,Renew,2
+_PU6XgLrnYhlrHve,Senpaillidan,Healing Touch,9
+_PU6XgLrnYhlrHve,Logiebear,Tranquility,9
+_PU6XgLrnYhlrHve,Senpaillidan,Bonus Healing,2
+UdKvUJphYHcRvZaV,Stompy,Chain Heal,130
+UdKvUJphYHcRvZaV,Stompy,Lesser Healing Wave,12
+UdKvUJphYHcRvZaV,Kos,Rejuvenation,102
+UdKvUJphYHcRvZaV,Kos,Regrowth,73
+UdKvUJphYHcRvZaV,Jezela,Flash Heal,25
+UdKvUJphYHcRvZaV,Stompy,Healing Wave,17
+UdKvUJphYHcRvZaV,Kos,Swiftmend,2
+UdKvUJphYHcRvZaV,Senpaillidan,Rejuvenation,161
+UdKvUJphYHcRvZaV,Willferal,Rejuvenation,21
+UdKvUJphYHcRvZaV,Willferal,Regrowth,306
+UdKvUJphYHcRvZaV,Senpaillidan,Swiftmend,19
+UdKvUJphYHcRvZaV,Senpaillidan,Regrowth,87
+UdKvUJphYHcRvZaV,Willferal,Tranquility,11
+UdKvUJphYHcRvZaV,Senpaillidan,Bonus Healing,4
+UdKvUJphYHcRvZaV,Kos,Tranquility,7
+UdKvUJphYHcRvZaV,Delhii,Tranquility,9
+UdKvUJphYHcRvZaV,Jezela,Greater Heal,2
+UdKvUJphYHcRvZaV,Jezela,Heal,1
+UdKvUJphYHcRvZaV,Jezela,Renew,5
+UdKvUJphYHcRvZaV,Willferal,Swiftmend,4
+UdKvUJphYHcRvZaV,Senpaillidan,Healing Touch,15
+UdKvUJphYHcRvZaV,Delhii,Regrowth,79
+UdKvUJphYHcRvZaV,Senpaillidan,Tranquility,14
+UdKvUJphYHcRvZaV,Delhii,Rejuvenation,47
+UdKvUJphYHcRvZaV,Tary,Lesser Healing Wave,22
+UdKvUJphYHcRvZaV,Delhii,Swiftmend,3
+CELXyYracWWHuose,Brokenhoof,Chain Heal,7
+CELXyYracWWHuose,Theshame,Chain Heal,9
+CELXyYracWWHuose,Senpaillidan,Rejuvenation,6
+CELXyYracWWHuose,Senpaillidan,Swiftmend,1
+CELXyYracWWHuose,Ranhojicz,Renew,18
+CELXyYracWWHuose,Kos,Rejuvenation,20
+CELXyYracWWHuose,Senpaillidan,Regrowth,13
+CELXyYracWWHuose,Elmindreda,Prayer of Healing,1
+CELXyYracWWHuose,Ranhojicz,Flash Heal,1
+CELXyYracWWHuose,Jezela,Renew,2
+CELXyYracWWHuose,Elmindreda,Renew,7
+CELXyYracWWHuose,Elmindreda,Heal,6
+CELXyYracWWHuose,Elmindreda,Greater Heal,2
+CELXyYracWWHuose,Logiebear,Swiftmend,1
+CELXyYracWWHuose,Kos,Tranquility,5
+CELXyYracWWHuose,Tary,Lesser Healing Wave,1
+CELXyYracWWHuose,Senpaillidan,Tranquility,10
+CELXyYracWWHuose,Logiebear,Tranquility,6
+lQIH9ZCo6xaPn7v_,Brokenhoof,Chain Heal,7
+lQIH9ZCo6xaPn7v_,Theshame,Chain Heal,9
+lQIH9ZCo6xaPn7v_,Senpaillidan,Rejuvenation,6
+lQIH9ZCo6xaPn7v_,Senpaillidan,Swiftmend,1
+lQIH9ZCo6xaPn7v_,Ranhojicz,Renew,18
+lQIH9ZCo6xaPn7v_,Kos,Rejuvenation,20
+lQIH9ZCo6xaPn7v_,Senpaillidan,Regrowth,13
+lQIH9ZCo6xaPn7v_,Elmindreda,Prayer of Healing,1
+lQIH9ZCo6xaPn7v_,Ranhojicz,Flash Heal,1
+lQIH9ZCo6xaPn7v_,Jezela,Renew,2
+lQIH9ZCo6xaPn7v_,Elmindreda,Renew,7
+lQIH9ZCo6xaPn7v_,Elmindreda,Heal,6
+lQIH9ZCo6xaPn7v_,Elmindreda,Greater Heal,2
+lQIH9ZCo6xaPn7v_,Logiebear,Swiftmend,1
+lQIH9ZCo6xaPn7v_,Kos,Tranquility,5
+lQIH9ZCo6xaPn7v_,Tary,Lesser Healing Wave,1
+lQIH9ZCo6xaPn7v_,Senpaillidan,Tranquility,10
+lQIH9ZCo6xaPn7v_,Logiebear,Tranquility,6
+zGahAY6_rpYF506T,Brokenhoof,Healing Wave,47
+zGahAY6_rpYF506T,Delhii,Rejuvenation,213
+zGahAY6_rpYF506T,Brokenhoof,Chain Heal,138
+zGahAY6_rpYF506T,Kos,Rejuvenation,188
+zGahAY6_rpYF506T,Delhii,Regrowth,532
+zGahAY6_rpYF506T,Jezela,Greater Heal,16
+zGahAY6_rpYF506T,Kos,Regrowth,112
+zGahAY6_rpYF506T,Inkefer,Rejuvenation,118
+zGahAY6_rpYF506T,Kos,Swiftmend,6
+zGahAY6_rpYF506T,Brokenhoof,Lesser Healing Wave,54
+zGahAY6_rpYF506T,Jezela,Flash Heal,56
+zGahAY6_rpYF506T,Jezela,Renew,33
+zGahAY6_rpYF506T,Delhii,Swiftmend,10
+zGahAY6_rpYF506T,Inkefer,Regrowth,139
+zGahAY6_rpYF506T,Jezela,Heal,15
+zGahAY6_rpYF506T,Kos,Tranquility,7
+zGahAY6_rpYF506T,Delhii,Healing Touch,1
+zGahAY6_rpYF506T,Jezela,Prayer of Healing,1
+zGahAY6_rpYF506T,Inkefer,Tranquility,6
+zGahAY6_rpYF506T,Inkefer,Swiftmend,1
+zGahAY6_rpYF506T,Calze,Lesser Healing Wave,6
+zGahAY6_rpYF506T,Tourni,Lesser Healing Wave,2
+A3UqxKViTXXLAPVc,Logiebear,Regrowth,366
+A3UqxKViTXXLAPVc,Logiebear,Rejuvenation,175
+A3UqxKViTXXLAPVc,Stompy,Chain Heal,133
+A3UqxKViTXXLAPVc,Cheyenneskye,Renew,249
+A3UqxKViTXXLAPVc,Cheyenneskye,Prayer of Healing,2
+A3UqxKViTXXLAPVc,Cheyenneskye,Heal,26
+A3UqxKViTXXLAPVc,Stompy,Lesser Healing Wave,77
+A3UqxKViTXXLAPVc,Razzum,Lesser Healing Wave,2
+A3UqxKViTXXLAPVc,Stompy,Healing Wave,33
+A3UqxKViTXXLAPVc,Logiebear,Tranquility,13
+A3UqxKViTXXLAPVc,Logiebear,Swiftmend,5
+A3UqxKViTXXLAPVc,Cheyenneskye,Holy Nova,13
+A3UqxKViTXXLAPVc,Cheyenneskye,Greater Heal,2
+R6DXS6OHo6X2YNuK,Delhii,Regrowth,31
+R6DXS6OHo6X2YNuK,Stompy,Chain Heal,17
+R6DXS6OHo6X2YNuK,Theshame,Chain Heal,12
+R6DXS6OHo6X2YNuK,Delhii,Rejuvenation,37
+R6DXS6OHo6X2YNuK,Kos,Rejuvenation,19
+R6DXS6OHo6X2YNuK,Ranhojicz,Heal,1
+R6DXS6OHo6X2YNuK,Burzomiot,Chain Heal,13
+R6DXS6OHo6X2YNuK,Kos,Tranquility,9
+R6DXS6OHo6X2YNuK,Inkefer,Tranquility,4
+R6DXS6OHo6X2YNuK,Inkefer,Rejuvenation,31
+R6DXS6OHo6X2YNuK,Ranhojicz,Renew,6
+R6DXS6OHo6X2YNuK,Inkefer,Regrowth,47
+R6DXS6OHo6X2YNuK,Ranhojicz,Flash Heal,1
+R6DXS6OHo6X2YNuK,Ranhojicz,Prayer of Healing,1
+R6DXS6OHo6X2YNuK,Jezela,Greater Heal,1
+R6DXS6OHo6X2YNuK,Inkefer,Swiftmend,1
+R6DXS6OHo6X2YNuK,Burzomiot,Healing Wave,4
+R6DXS6OHo6X2YNuK,Jezela,Flash Heal,1
+R6DXS6OHo6X2YNuK,Jezela,Heal,1
+VV2YtiCOUwYL2A9e,Brokenhoof,Chain Heal,97
+VV2YtiCOUwYL2A9e,Brokenhoof,Healing Wave,29
+VV2YtiCOUwYL2A9e,Brokenhoof,Lesser Healing Wave,76
+VV2YtiCOUwYL2A9e,Delhii,Rejuvenation,169
+VV2YtiCOUwYL2A9e,Tary,Lesser Healing Wave,49
+VV2YtiCOUwYL2A9e,Jezela,Flash Heal,47
+VV2YtiCOUwYL2A9e,Tary,Chain Heal,5
+VV2YtiCOUwYL2A9e,Delhii,Regrowth,265
+VV2YtiCOUwYL2A9e,Larnag,Rejuvenation,3
+VV2YtiCOUwYL2A9e,Jezela,Pain Spike,5
+VV2YtiCOUwYL2A9e,Jezela,Heal,7
+VV2YtiCOUwYL2A9e,Tary,Healing Wave,3
+VV2YtiCOUwYL2A9e,Larnag,Tranquility,8
+VV2YtiCOUwYL2A9e,Delhii,Swiftmend,3
+VV2YtiCOUwYL2A9e,Jezela,Greater Heal,6
+VV2YtiCOUwYL2A9e,Burzomiot,Chain Heal,84
+VV2YtiCOUwYL2A9e,Burzomiot,Healing Wave,5
+VV2YtiCOUwYL2A9e,Cheyenneskye,Renew,45
+VV2YtiCOUwYL2A9e,Cheyenneskye,Heal,1
+VV2YtiCOUwYL2A9e,Cheyenneskye,Greater Heal,1
+VV2YtiCOUwYL2A9e,Fairwinds,Chain Heal,14
+VV2YtiCOUwYL2A9e,Tourni,Healing Wave,1
+VV2YtiCOUwYL2A9e,Willferal,Rejuvenation,6
+4SES0SDXcgMEjubQ,Delhii,Rejuvenation,31
+4SES0SDXcgMEjubQ,Stompy,Chain Heal,68
+4SES0SDXcgMEjubQ,Theshame,Chain Heal,53
+4SES0SDXcgMEjubQ,Stompy,Lesser Healing Wave,21
+4SES0SDXcgMEjubQ,Theshame,Healing Wave,4
+4SES0SDXcgMEjubQ,Kos,Regrowth,43
+4SES0SDXcgMEjubQ,Kos,Rejuvenation,113
+4SES0SDXcgMEjubQ,Delhii,Regrowth,71
+4SES0SDXcgMEjubQ,Kos,Swiftmend,6
+4SES0SDXcgMEjubQ,Theshame,Lesser Healing Wave,5
+4SES0SDXcgMEjubQ,Cheyenneskye,Renew,24
+4SES0SDXcgMEjubQ,Kos,Tranquility,11
+4SES0SDXcgMEjubQ,Cheyenneskye,Heal,3
+4SES0SDXcgMEjubQ,Stompy,Healing Wave,3
+4SES0SDXcgMEjubQ,Delhii,Swiftmend,1
+4SES0SDXcgMEjubQ,Cheyenneskye,Prayer of Healing,1
+RaKBJ0M46Jp6Od31,Logiebear,Rejuvenation,39
+RaKBJ0M46Jp6Od31,Jezela,Flash Heal,29
+RaKBJ0M46Jp6Od31,Logiebear,Regrowth,115
+RaKBJ0M46Jp6Od31,Logiebear,Tranquility,12
+RaKBJ0M46Jp6Od31,Theshame,Chain Heal,99
+RaKBJ0M46Jp6Od31,Theshame,Lesser Healing Wave,3
+RaKBJ0M46Jp6Od31,Jezela,Heal,6
+RaKBJ0M46Jp6Od31,Jezela,Greater Heal,6
+RaKBJ0M46Jp6Od31,Jezela,Prayer of Healing,3
+RaKBJ0M46Jp6Od31,Logiebear,Swiftmend,1
+lEwno-y1cwJxGbli,Jezela,Renew,84
+lEwno-y1cwJxGbli,Jezela,Prayer of Healing,36
+lEwno-y1cwJxGbli,Jezela,Flash Heal,19
+lEwno-y1cwJxGbli,Jezela,Greater Heal,12
+lEwno-y1cwJxGbli,Jezela,Heal,3
+FRnoGLEdrYks3G1a,Senpaillidan,Healing Touch,4
+FRnoGLEdrYks3G1a,Ranhojicz,Renew,2
+FRnoGLEdrYks3G1a,Ranhojicz,Heal,1
+FRnoGLEdrYks3G1a,Jezela,Greater Heal,1
+FRnoGLEdrYks3G1a,Delhii,Regrowth,3
+FRnoGLEdrYks3G1a,Stompy,Chain Heal,6
+FRnoGLEdrYks3G1a,Jezela,Prayer of Healing,1
+FRnoGLEdrYks3G1a,Senpaillidan,Rejuvenation,9
+FRnoGLEdrYks3G1a,Elmindreda,Heal,2
+FRnoGLEdrYks3G1a,Stompy,Lesser Healing Wave,2
+FRnoGLEdrYks3G1a,Delhii,Rejuvenation,3
+FRnoGLEdrYks3G1a,Cheyenneskye,Renew,5
+FRnoGLEdrYks3G1a,Ranhojicz,Flash Heal,1
+4kZUckpot9OHBPpi,Senpaillidan,Healing Touch,4
+4kZUckpot9OHBPpi,Ranhojicz,Renew,2
+4kZUckpot9OHBPpi,Ranhojicz,Heal,1
+4kZUckpot9OHBPpi,Jezela,Greater Heal,1
+4kZUckpot9OHBPpi,Delhii,Regrowth,3
+4kZUckpot9OHBPpi,Stompy,Chain Heal,6
+4kZUckpot9OHBPpi,Jezela,Prayer of Healing,1
+4kZUckpot9OHBPpi,Senpaillidan,Rejuvenation,9
+4kZUckpot9OHBPpi,Elmindreda,Heal,2
+4kZUckpot9OHBPpi,Stompy,Lesser Healing Wave,2
+4kZUckpot9OHBPpi,Delhii,Rejuvenation,3
+4kZUckpot9OHBPpi,Cheyenneskye,Renew,5
+4kZUckpot9OHBPpi,Ranhojicz,Flash Heal,1
+3eS8Kq0oXx72h-XP,Stompy,Chain Heal,43
+3eS8Kq0oXx72h-XP,Jezela,Prayer of Healing,13
+3eS8Kq0oXx72h-XP,Inkefer,Rejuvenation,48
+3eS8Kq0oXx72h-XP,Senpaillidan,Healing Touch,29
+3eS8Kq0oXx72h-XP,Delhii,Rejuvenation,17
+3eS8Kq0oXx72h-XP,Elmindreda,Heal,23
+3eS8Kq0oXx72h-XP,Cheyenneskye,Prayer of Healing,3
+3eS8Kq0oXx72h-XP,Jezela,Flash Heal,11
+3eS8Kq0oXx72h-XP,Senpaillidan,Bonus Healing,5
+3eS8Kq0oXx72h-XP,Ranhojicz,Heal,3
+3eS8Kq0oXx72h-XP,Stompy,Healing Wave,2
+3eS8Kq0oXx72h-XP,Senpaillidan,Regrowth,20
+3eS8Kq0oXx72h-XP,Stompy,Lesser Healing Wave,11
+3eS8Kq0oXx72h-XP,Cheyenneskye,Renew,31
+3eS8Kq0oXx72h-XP,Inkefer,Regrowth,28
+3eS8Kq0oXx72h-XP,Tary,Lesser Healing Wave,22
+3eS8Kq0oXx72h-XP,Elmindreda,Prayer of Healing,7
+3eS8Kq0oXx72h-XP,Delhii,Regrowth,45
+3eS8Kq0oXx72h-XP,Senpaillidan,Rejuvenation,4
+3eS8Kq0oXx72h-XP,Senpaillidan,Tranquility,7
+3eS8Kq0oXx72h-XP,Inkefer,Tranquility,8
+3eS8Kq0oXx72h-XP,Ranhojicz,Renew,18
+3eS8Kq0oXx72h-XP,Tary,Chain Heal,3
+3eS8Kq0oXx72h-XP,Ranhojicz,Flash Heal,4
+3eS8Kq0oXx72h-XP,Elmindreda,Greater Heal,15
+3eS8Kq0oXx72h-XP,Cheyenneskye,Heal,10
+3eS8Kq0oXx72h-XP,Elmindreda,Renew,12
+3eS8Kq0oXx72h-XP,Senpaillidan,Swiftmend,1
+3eS8Kq0oXx72h-XP,Tary,Healing Wave,3
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Shellshocked,Chain Heal,9
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Delhii,Rejuvenation,14
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Delhii,Regrowth,15
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Ranhojicz,Flash Heal,2
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Stompy,Chain Heal,1
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Jezela,Greater Heal,29
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Jezela,Flash Heal,82
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Senpaillidan,Rejuvenation,180
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Jezela,Prayer of Healing,12
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Senpaillidan,Healing Touch,40
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Jezela,Heal,15
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Senpaillidan,Swiftmend,4
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Jezela,Renew,25
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Senpaillidan,Regrowth,85
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Senpaillidan,Bonus Healing,18
+b31d46e8-ec3e-484e-878a-92b16f8b8842,Senpaillidan,Tranquility,12
+R5i8Mj7se2vf9m7F,Cheyenneskye,Prayer of Healing,3
+R5i8Mj7se2vf9m7F,Stompy,Chain Heal,11
+R5i8Mj7se2vf9m7F,Delhii,Regrowth,23
+R5i8Mj7se2vf9m7F,Kos,Rejuvenation,18
+R5i8Mj7se2vf9m7F,Stompy,Healing Wave,2
+R5i8Mj7se2vf9m7F,Inkefer,Rejuvenation,7
+R5i8Mj7se2vf9m7F,Cheyenneskye,Renew,5
+R5i8Mj7se2vf9m7F,Logiebear,Rejuvenation,18
+R5i8Mj7se2vf9m7F,Logiebear,Regrowth,10
+R5i8Mj7se2vf9m7F,Elmindreda,Heal,7
+R5i8Mj7se2vf9m7F,Inkefer,Regrowth,1
+R5i8Mj7se2vf9m7F,Ranhojicz,Heal,1
+R5i8Mj7se2vf9m7F,Ranhojicz,Renew,5
+R5i8Mj7se2vf9m7F,Delhii,Rejuvenation,6
+R5i8Mj7se2vf9m7F,Elmindreda,Renew,8
+R5i8Mj7se2vf9m7F,Elmindreda,Greater Heal,1
+R5i8Mj7se2vf9m7F,Kos,Regrowth,4
+R5i8Mj7se2vf9m7F,Logiebear,Swiftmend,1
+CQtpkmKMtvWQfHQd,Kos,Rejuvenation,78
+CQtpkmKMtvWQfHQd,Tary,Chain Heal,1
+CQtpkmKMtvWQfHQd,Mccloud,Rejuvenation,54
+CQtpkmKMtvWQfHQd,Elmindreda,Heal,21
+CQtpkmKMtvWQfHQd,Logiebear,Regrowth,93
+CQtpkmKMtvWQfHQd,Mccloud,Regrowth,75
+CQtpkmKMtvWQfHQd,Jezela,Prayer of Healing,45
+CQtpkmKMtvWQfHQd,Elmindreda,Flash Heal,2
+CQtpkmKMtvWQfHQd,Kos,Regrowth,28
+CQtpkmKMtvWQfHQd,Elmindreda,Prayer of Healing,10
+CQtpkmKMtvWQfHQd,Mccloud,Swiftmend,4
+CQtpkmKMtvWQfHQd,Jezela,Flash Heal,11
+CQtpkmKMtvWQfHQd,Tary,Lesser Healing Wave,20
+CQtpkmKMtvWQfHQd,Logiebear,Rejuvenation,29
+CQtpkmKMtvWQfHQd,Kos,Swiftmend,5
+CQtpkmKMtvWQfHQd,Kos,Tranquility,14
+CQtpkmKMtvWQfHQd,Elmindreda,Renew,15
+CQtpkmKMtvWQfHQd,Elmindreda,Greater Heal,11
+CQtpkmKMtvWQfHQd,Jezela,Heal,2
+CQtpkmKMtvWQfHQd,Kamakazii,Lesser Healing Wave,5
+CQtpkmKMtvWQfHQd,Logiebear,Swiftmend,4
+o6CroIYcCn6-gVu5,Jezela,Flash Heal,21
+o6CroIYcCn6-gVu5,Logiebear,Rejuvenation,49
+o6CroIYcCn6-gVu5,Senpaillidan,Healing Touch,53
+o6CroIYcCn6-gVu5,Jezela,Prayer of Healing,48
+o6CroIYcCn6-gVu5,Cheyenneskye,Renew,40
+o6CroIYcCn6-gVu5,Cheyenneskye,Prayer of Healing,11
+o6CroIYcCn6-gVu5,Logiebear,Regrowth,111
+o6CroIYcCn6-gVu5,Jezela,Greater Heal,4
+o6CroIYcCn6-gVu5,Cheyenneskye,Heal,2
+o6CroIYcCn6-gVu5,Jezela,Heal,6
+o6CroIYcCn6-gVu5,Senpaillidan,Rejuvenation,48
+o6CroIYcCn6-gVu5,Senpaillidan,Regrowth,5
+o6CroIYcCn6-gVu5,Logiebear,Swiftmend,1
+o6CroIYcCn6-gVu5,Senpaillidan,Swiftmend,2
+o6CroIYcCn6-gVu5,Senpaillidan,Bonus Healing,1
+o6CroIYcCn6-gVu5,Cheyenneskye,Flash Heal,1
+o6CroIYcCn6-gVu5,Jezela,Renew,6
+o6CroIYcCn6-gVu5,Logiebear,Tranquility,1
+g0IKTWvuYxku4MJb,Insult,Vampiric Embrace,980
+g0IKTWvuYxku4MJb,Delhii,Regrowth,114
+g0IKTWvuYxku4MJb,Cheyenneskye,Prayer of Healing,6
+g0IKTWvuYxku4MJb,Cheyenneskye,Renew,43
+g0IKTWvuYxku4MJb,Delhii,Rejuvenation,87
+g0IKTWvuYxku4MJb,Cheyenneskye,Flash Heal,10
+g0IKTWvuYxku4MJb,Cheyenneskye,Greater Heal,2
+g0IKTWvuYxku4MJb,Cheyenneskye,Holy Nova,53
+g0IKTWvuYxku4MJb,Delhii,Swiftmend,3
+Euujy0OdAPmoUNEu,Ranhojicz,Renew,3
+Euujy0OdAPmoUNEu,Senpaillidan,Rejuvenation,3
+Euujy0OdAPmoUNEu,Logiebear,Regrowth,17
+Euujy0OdAPmoUNEu,Stompy,Chain Heal,8
+Euujy0OdAPmoUNEu,Ranhojicz,Flash Heal,1
+Euujy0OdAPmoUNEu,Elmindreda,Prayer of Healing,6
+Euujy0OdAPmoUNEu,Jezela,Prayer of Healing,10
+Euujy0OdAPmoUNEu,Delhii,Regrowth,5
+Euujy0OdAPmoUNEu,Logiebear,Tranquility,3
+Euujy0OdAPmoUNEu,Inkefer,Rejuvenation,9
+Euujy0OdAPmoUNEu,Senpaillidan,Healing Touch,7
+Euujy0OdAPmoUNEu,Stompy,Healing Wave,1
+Euujy0OdAPmoUNEu,Logiebear,Swiftmend,1
+Euujy0OdAPmoUNEu,Delhii,Rejuvenation,4
+Euujy0OdAPmoUNEu,Logiebear,Rejuvenation,4
+Euujy0OdAPmoUNEu,Elmindreda,Greater Heal,3
+Euujy0OdAPmoUNEu,Ranhojicz,Heal,2
+Euujy0OdAPmoUNEu,Elmindreda,Renew,3
+Euujy0OdAPmoUNEu,Elmindreda,Heal,2
+Euujy0OdAPmoUNEu,Stompy,Lesser Healing Wave,1
+AoQfbfYRsG-eB_De,Stompy,Chain Heal,132
+AoQfbfYRsG-eB_De,Mccloud,Rejuvenation,70
+AoQfbfYRsG-eB_De,Lover,Heal,5
+AoQfbfYRsG-eB_De,Ranhojicz,Renew,35
+AoQfbfYRsG-eB_De,Jezela,Prayer of Healing,27
+AoQfbfYRsG-eB_De,Delhii,Regrowth,118
+AoQfbfYRsG-eB_De,Ranhojicz,Flash Heal,11
+AoQfbfYRsG-eB_De,Lover,Flash Heal,10
+AoQfbfYRsG-eB_De,Lover,Greater Heal,2
+AoQfbfYRsG-eB_De,Jezela,Flash Heal,37
+AoQfbfYRsG-eB_De,Mccloud,Regrowth,72
+AoQfbfYRsG-eB_De,Delhii,Rejuvenation,100
+AoQfbfYRsG-eB_De,Ranhojicz,Heal,12
+AoQfbfYRsG-eB_De,Stompy,Healing Wave,19
+AoQfbfYRsG-eB_De,Stompy,Lesser Healing Wave,21
+AoQfbfYRsG-eB_De,Mccloud,Swiftmend,1
+AoQfbfYRsG-eB_De,Jezela,Greater Heal,3
+AoQfbfYRsG-eB_De,Delhii,Swiftmend,1
+AoQfbfYRsG-eB_De,Calze,Lesser Healing Wave,7
+AoQfbfYRsG-eB_De,Jezela,Heal,1
+e6C-LgwxEda_tUAo,Mccloud,Rejuvenation,38
+e6C-LgwxEda_tUAo,Stompy,Chain Heal,184
+e6C-LgwxEda_tUAo,Stompy,Lesser Healing Wave,16
+e6C-LgwxEda_tUAo,Mccloud,Regrowth,216
+e6C-LgwxEda_tUAo,Stompy,Healing Wave,30
+e6C-LgwxEda_tUAo,Mccloud,Swiftmend,2
+e6C-LgwxEda_tUAo,Tary,Lesser Healing Wave,2
+-jx213u6m6MW0t2I,Ranhojicz,Renew,133
+-jx213u6m6MW0t2I,Theshame,Chain Heal,158
+-jx213u6m6MW0t2I,Theshame,Lesser Healing Wave,37
+-jx213u6m6MW0t2I,Ranhojicz,Flash Heal,51
+-jx213u6m6MW0t2I,Theshame,Healing Wave,45
+-jx213u6m6MW0t2I,Ranhojicz,Heal,40
+6KU18zJLcEuFm7Xj,Delhii,Regrowth,6
+6KU18zJLcEuFm7Xj,Logiebear,Tranquility,5
+6KU18zJLcEuFm7Xj,Stompy,Chain Heal,13
+6KU18zJLcEuFm7Xj,Ranhojicz,Renew,12
+6KU18zJLcEuFm7Xj,Logiebear,Regrowth,11
+6KU18zJLcEuFm7Xj,Senpaillidan,Rejuvenation,21
+6KU18zJLcEuFm7Xj,Sult,Chain Heal,6
+6KU18zJLcEuFm7Xj,Elmindreda,Renew,27
+6KU18zJLcEuFm7Xj,Senpaillidan,Bonus Healing,1
+6KU18zJLcEuFm7Xj,Senpaillidan,Regrowth,1
+6KU18zJLcEuFm7Xj,Ranhojicz,Flash Heal,7
+6KU18zJLcEuFm7Xj,Senpaillidan,Healing Touch,2
+6KU18zJLcEuFm7Xj,Logiebear,Rejuvenation,1
+6KU18zJLcEuFm7Xj,Elmindreda,Heal,5
+6KU18zJLcEuFm7Xj,Delhii,Rejuvenation,2
+6KU18zJLcEuFm7Xj,Elmindreda,Flash Heal,3
+6KU18zJLcEuFm7Xj,Ranhojicz,Heal,1
+6KU18zJLcEuFm7Xj,Senpaillidan,Swiftmend,1
+6KU18zJLcEuFm7Xj,Jezela,Prayer of Healing,4
+6KU18zJLcEuFm7Xj,Senpaillidan,Tranquility,6
+A6hUx3whvyPclyke,Senpaillidan,Tranquility,10
+A6hUx3whvyPclyke,Senpaillidan,Rejuvenation,11
+A6hUx3whvyPclyke,Ranhojicz,Heal,5
+A6hUx3whvyPclyke,Senpaillidan,Swiftmend,1
+A6hUx3whvyPclyke,Stompy,Chain Heal,3
+A6hUx3whvyPclyke,Sult,Chain Heal,1
+A6hUx3whvyPclyke,Delhii,Regrowth,9
+A6hUx3whvyPclyke,Senpaillidan,Bonus Healing,1
+A6hUx3whvyPclyke,Senpaillidan,Healing Touch,1
+1yD2v228Yswk8FSF,Logiebear,Regrowth,52
+1yD2v228Yswk8FSF,Stompy,Chain Heal,56
+1yD2v228Yswk8FSF,Logiebear,Rejuvenation,54
+1yD2v228Yswk8FSF,Shellshocked,Chain Heal,91
+1yD2v228Yswk8FSF,Elmindreda,Prayer of Healing,24
+1yD2v228Yswk8FSF,Delhii,Regrowth,47
+1yD2v228Yswk8FSF,Ranhojicz,Greater Heal,6
+1yD2v228Yswk8FSF,Senpaillidan,Regrowth,20
+1yD2v228Yswk8FSF,Theshame,Lesser Healing Wave,5
+1yD2v228Yswk8FSF,Kos,Rejuvenation,34
+1yD2v228Yswk8FSF,Senpaillidan,Rejuvenation,27
+1yD2v228Yswk8FSF,Senpaillidan,Bonus Healing,2
+1yD2v228Yswk8FSF,Kos,Tranquility,3
+1yD2v228Yswk8FSF,Theshame,Chain Heal,58
+1yD2v228Yswk8FSF,Senpaillidan,Swiftmend,4
+1yD2v228Yswk8FSF,Krystalkin,Tranquility,3
+1yD2v228Yswk8FSF,Jezela,Prayer of Healing,11
+1yD2v228Yswk8FSF,Senpaillidan,Healing Touch,12
+1yD2v228Yswk8FSF,Delhii,Rejuvenation,23
+1yD2v228Yswk8FSF,Kos,Swiftmend,2
+1yD2v228Yswk8FSF,Jezela,Flash Heal,6
+1yD2v228Yswk8FSF,Ranhojicz,Renew,17
+1yD2v228Yswk8FSF,Elmindreda,Heal,8
+1yD2v228Yswk8FSF,Senpaillidan,Tranquility,7
+1yD2v228Yswk8FSF,Willferal,Tranquility,7
+1yD2v228Yswk8FSF,Theshame,Healing Wave,1
+1yD2v228Yswk8FSF,Logiebear,Swiftmend,1
+1yD2v228Yswk8FSF,Kos,Regrowth,10
+1yD2v228Yswk8FSF,Logiebear,Tranquility,3
+1yD2v228Yswk8FSF,Ranhojicz,Flash Heal,9
+1yD2v228Yswk8FSF,Stompy,Lesser Healing Wave,1
+1yD2v228Yswk8FSF,Stompy,Healing Wave,1
+1yD2v228Yswk8FSF,Elmindreda,Greater Heal,2
+1yD2v228Yswk8FSF,Shellshocked,Lesser Healing Wave,3
+1yD2v228Yswk8FSF,Elmindreda,Renew,1
+1yD2v228Yswk8FSF,Delhii,Tranquility,1
+iMnPGK2AgxfG56Hi,Stompy,Chain Heal,12
+iMnPGK2AgxfG56Hi,Theshame,Chain Heal,12
+iMnPGK2AgxfG56Hi,Elmindreda,Prayer of Healing,4
+iMnPGK2AgxfG56Hi,Kos,Rejuvenation,21
+iMnPGK2AgxfG56Hi,Elmindreda,Renew,27
+iMnPGK2AgxfG56Hi,Shellshocked,Chain Heal,5
+iMnPGK2AgxfG56Hi,Delhii,Regrowth,10
+iMnPGK2AgxfG56Hi,Kos,Tranquility,7
+iMnPGK2AgxfG56Hi,Jezela,Prayer of Healing,5
+iMnPGK2AgxfG56Hi,Elmindreda,Flash Heal,3
+iMnPGK2AgxfG56Hi,Ranhojicz,Flash Heal,1
+iMnPGK2AgxfG56Hi,Stompy,Lesser Healing Wave,1
+iMnPGK2AgxfG56Hi,Jezela,Flash Heal,1
+iMnPGK2AgxfG56Hi,Shellshocked,Lesser Healing Wave,1
+iMnPGK2AgxfG56Hi,Elmindreda,Heal,1
+-KJDlrQ_bqI8dy5q,Elmindreda,Prayer of Healing,30
+-KJDlrQ_bqI8dy5q,Shellshocked,Chain Heal,69
+-KJDlrQ_bqI8dy5q,Stompy,Chain Heal,85
+-KJDlrQ_bqI8dy5q,Theshame,Chain Heal,74
+-KJDlrQ_bqI8dy5q,Kos,Rejuvenation,80
+-KJDlrQ_bqI8dy5q,Kos,Regrowth,33
+-KJDlrQ_bqI8dy5q,Logiebear,Swiftmend,2
+-KJDlrQ_bqI8dy5q,Delhii,Regrowth,78
+-KJDlrQ_bqI8dy5q,Jezela,Prayer of Healing,12
+-KJDlrQ_bqI8dy5q,Delhii,Rejuvenation,50
+-KJDlrQ_bqI8dy5q,Jezela,Flash Heal,8
+-KJDlrQ_bqI8dy5q,Elmindreda,Flash Heal,22
+-KJDlrQ_bqI8dy5q,Elmindreda,Renew,18
+-KJDlrQ_bqI8dy5q,Ranhojicz,Renew,16
+-KJDlrQ_bqI8dy5q,Ranhojicz,Flash Heal,24
+-KJDlrQ_bqI8dy5q,Logiebear,Regrowth,40
+-KJDlrQ_bqI8dy5q,Shellshocked,Lesser Healing Wave,1
+-KJDlrQ_bqI8dy5q,Delhii,Swiftmend,1
+-KJDlrQ_bqI8dy5q,Logiebear,Rejuvenation,23
+-KJDlrQ_bqI8dy5q,Elmindreda,Heal,16
+-KJDlrQ_bqI8dy5q,Krystalkin,Tranquility,8
+-KJDlrQ_bqI8dy5q,Kos,Swiftmend,2
+-KJDlrQ_bqI8dy5q,Theshame,Healing Wave,4
+-KJDlrQ_bqI8dy5q,Larnag,Regrowth,1
+-KJDlrQ_bqI8dy5q,Theshame,Lesser Healing Wave,3
+-KJDlrQ_bqI8dy5q,Ranhojicz,Greater Heal,1
+-KJDlrQ_bqI8dy5q,Stompy,Lesser Healing Wave,1
+-KJDlrQ_bqI8dy5q,Jezela,Heal,1
+-KJDlrQ_bqI8dy5q,Delhii,Tranquility,3
+qLmsE_EDL0diaOg_,Senpaillidan,Healing Touch,84
+qLmsE_EDL0diaOg_,Jezela,Flash Heal,35
+qLmsE_EDL0diaOg_,Jezela,Renew,8
+qLmsE_EDL0diaOg_,Jezela,Prayer of Healing,20
+qLmsE_EDL0diaOg_,Byk,Rejuvenation,71
+qLmsE_EDL0diaOg_,Senpaillidan,Bonus Healing,2
+qLmsE_EDL0diaOg_,Senpaillidan,Rejuvenation,76
+qLmsE_EDL0diaOg_,Byk,Regrowth,225
+qLmsE_EDL0diaOg_,Senpaillidan,Regrowth,15
+qLmsE_EDL0diaOg_,Jezela,Greater Heal,7
+qLmsE_EDL0diaOg_,Jezela,Heal,8
+qLmsE_EDL0diaOg_,Senpaillidan,Tranquility,5
+qLmsE_EDL0diaOg_,Senpaillidan,Swiftmend,2
+OhmYakK_Gz8daZ-v,Moo,Chain Heal,135
+OhmYakK_Gz8daZ-v,Jezela,Flash Heal,9
+OhmYakK_Gz8daZ-v,Ownly,Renew,45
+OhmYakK_Gz8daZ-v,Mushka,Rejuvenation,49
+OhmYakK_Gz8daZ-v,Theshame,Lesser Healing Wave,1
+OhmYakK_Gz8daZ-v,Ownly,Flash Heal,9
+OhmYakK_Gz8daZ-v,Theshame,Chain Heal,72
+OhmYakK_Gz8daZ-v,Ownly,Prayer of Healing,22
+OhmYakK_Gz8daZ-v,Byk,Regrowth,65
+OhmYakK_Gz8daZ-v,Mushka,Regrowth,78
+OhmYakK_Gz8daZ-v,Jezela,Prayer of Healing,21
+OhmYakK_Gz8daZ-v,Theshame,Healing Wave,6
+OhmYakK_Gz8daZ-v,Byk,Rejuvenation,21
+OhmYakK_Gz8daZ-v,Byk,Swiftmend,1
+OhmYakK_Gz8daZ-v,Jezela,Greater Heal,2
+OhmYakK_Gz8daZ-v,Mushka,Tranquility,1
+OhmYakK_Gz8daZ-v,Ownly,Heal,1
+OhmYakK_Gz8daZ-v,Tourni,Lesser Healing Wave,5
+OhmYakK_Gz8daZ-v,Moo,Lesser Healing Wave,4
+HbrFkqrGsU0H2_2F,Jezela,Prayer of Healing,53
+HbrFkqrGsU0H2_2F,Theshame,Chain Heal,192
+HbrFkqrGsU0H2_2F,Jezela,Flash Heal,73
+HbrFkqrGsU0H2_2F,Theshame,Lesser Healing Wave,14
+HbrFkqrGsU0H2_2F,Jezela,Greater Heal,3
+HbrFkqrGsU0H2_2F,Jezela,Heal,5
+HbrFkqrGsU0H2_2F,Theshame,Healing Wave,51
+HbrFkqrGsU0H2_2F,Jezela,Renew,4
+mNF36ndXtrrc9qly,Elmindreda,Heal,8
+mNF36ndXtrrc9qly,Theshame,Healing Wave,2
+mNF36ndXtrrc9qly,Elmindreda,Renew,18
+mNF36ndXtrrc9qly,Stompy,Chain Heal,70
+mNF36ndXtrrc9qly,Moo,Chain Heal,33
+mNF36ndXtrrc9qly,Jezela,Prayer of Healing,7
+mNF36ndXtrrc9qly,Theshame,Chain Heal,47
+mNF36ndXtrrc9qly,Ranhojicz,Greater Heal,2
+mNF36ndXtrrc9qly,Delhii,Tranquility,9
+mNF36ndXtrrc9qly,Jezela,Flash Heal,11
+mNF36ndXtrrc9qly,Elmindreda,Prayer of Healing,44
+mNF36ndXtrrc9qly,Moo,Lesser Healing Wave,2
+mNF36ndXtrrc9qly,Ranhojicz,Renew,5
+mNF36ndXtrrc9qly,Ranhojicz,Flash Heal,26
+mNF36ndXtrrc9qly,Theshame,Lesser Healing Wave,4
+mNF36ndXtrrc9qly,Senpaillidan,Tranquility,10
+mNF36ndXtrrc9qly,Delhii,Regrowth,51
+mNF36ndXtrrc9qly,Delhii,Rejuvenation,40
+mNF36ndXtrrc9qly,Senpaillidan,Healing Touch,13
+mNF36ndXtrrc9qly,Elmindreda,Flash Heal,7
+mNF36ndXtrrc9qly,Jezela,Heal,1
+mNF36ndXtrrc9qly,Senpaillidan,Rejuvenation,16
+mNF36ndXtrrc9qly,Stompy,Healing Wave,1
+mNF36ndXtrrc9qly,Senpaillidan,Bonus Healing,4
+mNF36ndXtrrc9qly,Stompy,Lesser Healing Wave,4
+mNF36ndXtrrc9qly,Senpaillidan,Swiftmend,4
+mNF36ndXtrrc9qly,Senpaillidan,Regrowth,14
+mNF36ndXtrrc9qly,Delhii,Swiftmend,1
+4WbzZVYlFESAjaF9,Elmindreda,Heal,1
+4WbzZVYlFESAjaF9,Elmindreda,Prayer of Healing,2
+4WbzZVYlFESAjaF9,Stompy,Healing Wave,1
+4WbzZVYlFESAjaF9,Stompy,Lesser Healing Wave,1
+Rq9jjkccLosJzt7x,Theshame,Chain Heal,15
+Rq9jjkccLosJzt7x,Ranhojicz,Flash Heal,8
+Rq9jjkccLosJzt7x,Burzomiot,Chain Heal,7
+Rq9jjkccLosJzt7x,Stompy,Chain Heal,12
+Rq9jjkccLosJzt7x,Jezela,Prayer of Healing,11
+Rq9jjkccLosJzt7x,Ranhojicz,Renew,3
+Rq9jjkccLosJzt7x,Theshame,Healing Wave,1
+Rq9jjkccLosJzt7x,Sult,Chain Heal,11
+Rq9jjkccLosJzt7x,Elmindreda,Renew,10
+Rq9jjkccLosJzt7x,Delhii,Regrowth,9
+Rq9jjkccLosJzt7x,Elmindreda,Prayer of Healing,6
+Rq9jjkccLosJzt7x,Elmindreda,Flash Heal,11
+Rq9jjkccLosJzt7x,Delhii,Rejuvenation,17
+Rq9jjkccLosJzt7x,Elmindreda,Heal,7
+Rq9jjkccLosJzt7x,Delhii,Tranquility,2
+Rq9jjkccLosJzt7x,Jezela,Flash Heal,2
+Rq9jjkccLosJzt7x,Delhii,Swiftmend,1
+Vy2Gkq6mOT0WErgy,Person,Chain Heal,1
+Vy2Gkq6mOT0WErgy,Person,Healing Wave,4
+Vy2Gkq6mOT0WErgy,Jezela,Flash Heal,5
+Vy2Gkq6mOT0WErgy,Jezela,Greater Heal,12
+Vy2Gkq6mOT0WErgy,Jezela,Renew,20
+Vy2Gkq6mOT0WErgy,Jezela,Heal,3
+AOQWTHyxONHP7vde,Ownly,Flash Heal,27
+AOQWTHyxONHP7vde,Delhii,Rejuvenation,105
+AOQWTHyxONHP7vde,Ownly,Prayer of Healing,22
+AOQWTHyxONHP7vde,Byk,Regrowth,221
+AOQWTHyxONHP7vde,Mushka,Rejuvenation,58
+AOQWTHyxONHP7vde,Mushka,Regrowth,33
+AOQWTHyxONHP7vde,Byk,Rejuvenation,69
+AOQWTHyxONHP7vde,Ownly,Renew,75
+AOQWTHyxONHP7vde,Delhii,Regrowth,113
+AOQWTHyxONHP7vde,Cheyenneskye,Renew,31
+AOQWTHyxONHP7vde,Cheyenneskye,Prayer of Healing,7
+AOQWTHyxONHP7vde,Byk,Swiftmend,18
+AOQWTHyxONHP7vde,Cheyenneskye,Flash Heal,13
+AOQWTHyxONHP7vde,Ownly,Greater Heal,4
+AOQWTHyxONHP7vde,Byk,Tranquility,5
+AOQWTHyxONHP7vde,Delhii,Swiftmend,6
+AOQWTHyxONHP7vde,Ownly,Heal,4
+AOQWTHyxONHP7vde,Delhii,Tranquility,13
+AOQWTHyxONHP7vde,Tary,Lesser Healing Wave,2
+AOQWTHyxONHP7vde,Mushka,Tranquility,3
+PF9_NmZBFOn1M2np,Mushka,Rejuvenation,116
+PF9_NmZBFOn1M2np,Moo,Chain Heal,177
+PF9_NmZBFOn1M2np,Shellshocked,Chain Heal,153
+PF9_NmZBFOn1M2np,Byk,Regrowth,204
+PF9_NmZBFOn1M2np,Jezela,Greater Heal,2
+PF9_NmZBFOn1M2np,Jezela,Prayer of Healing,31
+PF9_NmZBFOn1M2np,Mushka,Regrowth,86
+PF9_NmZBFOn1M2np,Byk,Rejuvenation,24
+PF9_NmZBFOn1M2np,Jezela,Renew,7
+PF9_NmZBFOn1M2np,Moo,Lesser Healing Wave,25
+PF9_NmZBFOn1M2np,Shellshocked,Healing Wave,60
+PF9_NmZBFOn1M2np,Shellshocked,Lesser Healing Wave,26
+PF9_NmZBFOn1M2np,Jezela,Flash Heal,20
+PF9_NmZBFOn1M2np,Byk,Swiftmend,8
+PF9_NmZBFOn1M2np,Jezela,Heal,2
+PF9_NmZBFOn1M2np,Lover,Heal,3
+PF9_NmZBFOn1M2np,Byk,Tranquility,2
+PiAApvH9Do25k-NX,Moo,Chain Heal,1
+PiAApvH9Do25k-NX,Stompy,Healing Wave,1
+AnRh35n0o5YxYusj,Moo,Chain Heal,72
+AnRh35n0o5YxYusj,Stompy,Chain Heal,71
+AnRh35n0o5YxYusj,Delhii,Rejuvenation,42
+AnRh35n0o5YxYusj,Senpaillidan,Healing Touch,11
+AnRh35n0o5YxYusj,Elmindreda,Prayer of Healing,54
+AnRh35n0o5YxYusj,Elmindreda,Renew,26
+AnRh35n0o5YxYusj,Theshame,Chain Heal,40
+AnRh35n0o5YxYusj,Jezela,Flash Heal,14
+AnRh35n0o5YxYusj,Logiebear,Tranquility,20
+AnRh35n0o5YxYusj,Delhii,Tranquility,17
+AnRh35n0o5YxYusj,Senpaillidan,Bonus Healing,3
+AnRh35n0o5YxYusj,Senpaillidan,Regrowth,14
+AnRh35n0o5YxYusj,Stompy,Lesser Healing Wave,5
+AnRh35n0o5YxYusj,Logiebear,Regrowth,32
+AnRh35n0o5YxYusj,Logiebear,Rejuvenation,31
+AnRh35n0o5YxYusj,Jezela,Renew,5
+AnRh35n0o5YxYusj,Senpaillidan,Rejuvenation,12
+AnRh35n0o5YxYusj,Senpaillidan,Swiftmend,4
+AnRh35n0o5YxYusj,Jezela,Heal,1
+AnRh35n0o5YxYusj,Jezela,Prayer of Healing,3
+AnRh35n0o5YxYusj,Elmindreda,Heal,10
+AnRh35n0o5YxYusj,Delhii,Regrowth,30
+AnRh35n0o5YxYusj,Senpaillidan,Tranquility,1
+AnRh35n0o5YxYusj,Elmindreda,Flash Heal,2
+AnRh35n0o5YxYusj,Logiebear,Swiftmend,2
+AnRh35n0o5YxYusj,Theshame,Healing Wave,2
+YXjgVlGlTwlzfmX4,Stompy,Chain Heal,23
+YXjgVlGlTwlzfmX4,Theshame,Chain Heal,16
+YXjgVlGlTwlzfmX4,Senpaillidan,Regrowth,4
+YXjgVlGlTwlzfmX4,Jezela,Flash Heal,4
+YXjgVlGlTwlzfmX4,Delhii,Regrowth,13
+YXjgVlGlTwlzfmX4,Moo,Chain Heal,21
+YXjgVlGlTwlzfmX4,Logiebear,Swiftmend,1
+YXjgVlGlTwlzfmX4,Theshame,Healing Wave,2
+YXjgVlGlTwlzfmX4,Stompy,Lesser Healing Wave,4
+YXjgVlGlTwlzfmX4,Elmindreda,Flash Heal,1
+YXjgVlGlTwlzfmX4,Elmindreda,Renew,5
+YXjgVlGlTwlzfmX4,Logiebear,Rejuvenation,7
+YXjgVlGlTwlzfmX4,Elmindreda,Heal,2
+YXjgVlGlTwlzfmX4,Logiebear,Regrowth,13
+YXjgVlGlTwlzfmX4,Elmindreda,Prayer of Healing,1
+YXjgVlGlTwlzfmX4,Senpaillidan,Bonus Healing,1
+YXjgVlGlTwlzfmX4,Senpaillidan,Swiftmend,1
+YXjgVlGlTwlzfmX4,Senpaillidan,Healing Touch,2
+YXjgVlGlTwlzfmX4,Senpaillidan,Rejuvenation,2
+YXjgVlGlTwlzfmX4,Jezela,Prayer of Healing,1
+YXjgVlGlTwlzfmX4,Delhii,Rejuvenation,5
+YXjgVlGlTwlzfmX4,Logiebear,Tranquility,6
+YXjgVlGlTwlzfmX4,Delhii,Tranquility,7
+RNM__Ns1Il_B0PqI,Moo,Chain Heal,17
+RNM__Ns1Il_B0PqI,Stompy,Chain Heal,26
+RNM__Ns1Il_B0PqI,Theshame,Chain Heal,13
+RNM__Ns1Il_B0PqI,Jezela,Prayer of Healing,6
+RNM__Ns1Il_B0PqI,Senpaillidan,Tranquility,6
+RNM__Ns1Il_B0PqI,Elmindreda,Prayer of Healing,6
+RNM__Ns1Il_B0PqI,Delhii,Regrowth,10
+RNM__Ns1Il_B0PqI,Elmindreda,Renew,17
+RNM__Ns1Il_B0PqI,Stompy,Lesser Healing Wave,3
+RNM__Ns1Il_B0PqI,Senpaillidan,Swiftmend,1
+RNM__Ns1Il_B0PqI,Elmindreda,Flash Heal,5
+RNM__Ns1Il_B0PqI,Elmindreda,Heal,2
+RNM__Ns1Il_B0PqI,Delhii,Rejuvenation,2
+oLGS40ICp2qbKC-A,Ownly,Renew,73
+oLGS40ICp2qbKC-A,Jezela,Flash Heal,39
+oLGS40ICp2qbKC-A,Theshame,Chain Heal,165
+oLGS40ICp2qbKC-A,Ownly,Prayer of Healing,48
+oLGS40ICp2qbKC-A,Jezela,Heal,10
+oLGS40ICp2qbKC-A,Shami,Chain Heal,106
+oLGS40ICp2qbKC-A,Shami,Lesser Healing Wave,9
+oLGS40ICp2qbKC-A,Ownly,Flash Heal,26
+oLGS40ICp2qbKC-A,Shami,Healing Wave,12
+oLGS40ICp2qbKC-A,Theshame,Healing Wave,8
+oLGS40ICp2qbKC-A,Jezela,Greater Heal,7
+oLGS40ICp2qbKC-A,Jezela,Prayer of Healing,10
+oLGS40ICp2qbKC-A,Jezela,Renew,5
+oLGS40ICp2qbKC-A,Theshame,Lesser Healing Wave,3
+oLGS40ICp2qbKC-A,Ownly,Holy Nova,53
+oLGS40ICp2qbKC-A,Etcetera,Holy Nova,9
+30Mt4RoJxa1pPEbk,Burzomiot,Chain Heal,6
+30Mt4RoJxa1pPEbk,Akuula,Prayer of Healing,9
+30Mt4RoJxa1pPEbk,Byk,Regrowth,370
+30Mt4RoJxa1pPEbk,Byk,Swiftmend,16
+30Mt4RoJxa1pPEbk,Byk,Rejuvenation,107
+30Mt4RoJxa1pPEbk,Jezela,Flash Heal,53
+30Mt4RoJxa1pPEbk,Jezela,Heal,11
+30Mt4RoJxa1pPEbk,Jezela,Greater Heal,17
+30Mt4RoJxa1pPEbk,Akuula,Flash Heal,30
+30Mt4RoJxa1pPEbk,Akuula,Heal,4
+30Mt4RoJxa1pPEbk,Akuula,Renew,37
+30Mt4RoJxa1pPEbk,Akuula,Greater Heal,7
+30Mt4RoJxa1pPEbk,Jezela,Prayer of Healing,9
+30Mt4RoJxa1pPEbk,Byk,Tranquility,9
+1HaWHgnUo328U7Sz,Moo,Chain Heal,15
+1HaWHgnUo328U7Sz,Senpaillidan,Regrowth,4
+1HaWHgnUo328U7Sz,Delhii,Rejuvenation,5
+1HaWHgnUo328U7Sz,Theshame,Chain Heal,11
+1HaWHgnUo328U7Sz,Stompy,Chain Heal,7
+1HaWHgnUo328U7Sz,Jezela,Prayer of Healing,3
+1HaWHgnUo328U7Sz,Ranhojicz,Flash Heal,1
+1HaWHgnUo328U7Sz,Elmindreda,Prayer of Healing,1
+1HaWHgnUo328U7Sz,Jezela,Flash Heal,1
+1HaWHgnUo328U7Sz,Elmindreda,Heal,3
+1HaWHgnUo328U7Sz,Elmindreda,Renew,14
+1HaWHgnUo328U7Sz,Ranhojicz,Greater Heal,2
+1HaWHgnUo328U7Sz,Logiebear,Regrowth,3
+1HaWHgnUo328U7Sz,Elmindreda,Aegis Heal,5
+1HaWHgnUo328U7Sz,Elmindreda,Flash Heal,1
+1HaWHgnUo328U7Sz,Logiebear,Rejuvenation,2
+1HaWHgnUo328U7Sz,Logiebear,Swiftmend,1
+YcQJOSH9T1elB7z9,Stompy,Chain Heal,43
+YcQJOSH9T1elB7z9,Delhii,Rejuvenation,54
+YcQJOSH9T1elB7z9,Moo,Chain Heal,62
+YcQJOSH9T1elB7z9,Senpaillidan,Regrowth,78
+YcQJOSH9T1elB7z9,Ranhojicz,Greater Heal,2
+YcQJOSH9T1elB7z9,Elmindreda,Renew,10
+YcQJOSH9T1elB7z9,Theshame,Chain Heal,47
+YcQJOSH9T1elB7z9,Logiebear,Regrowth,51
+YcQJOSH9T1elB7z9,Jezela,Heal,2
+YcQJOSH9T1elB7z9,Jezela,Flash Heal,8
+YcQJOSH9T1elB7z9,Logiebear,Tranquility,12
+YcQJOSH9T1elB7z9,Senpaillidan,Tranquility,5
+YcQJOSH9T1elB7z9,Jezela,Unknown Spell (10961),1
+YcQJOSH9T1elB7z9,Elmindreda,Unknown Spell (10961),8
+YcQJOSH9T1elB7z9,Jezela,Prayer of Healing,9
+YcQJOSH9T1elB7z9,Delhii,Regrowth,33
+YcQJOSH9T1elB7z9,Logiebear,Rejuvenation,13
+YcQJOSH9T1elB7z9,Logiebear,Swiftmend,4
+YcQJOSH9T1elB7z9,Ranhojicz,Renew,15
+YcQJOSH9T1elB7z9,Elmindreda,Prayer of Healing,16
+YcQJOSH9T1elB7z9,Ranhojicz,Flash Heal,15
+YcQJOSH9T1elB7z9,Ownly,Renew,1
+YcQJOSH9T1elB7z9,Elmindreda,Flash Heal,5
+YcQJOSH9T1elB7z9,Delhii,Swiftmend,1
+YcQJOSH9T1elB7z9,Ownly,Flash Heal,7
+YcQJOSH9T1elB7z9,Stompy,Lesser Healing Wave,2
+YcQJOSH9T1elB7z9,Elmindreda,Heal,5
+YcQJOSH9T1elB7z9,Ownly,Unknown Spell (10961),1
+YcQJOSH9T1elB7z9,Theshame,Lesser Healing Wave,1
+YcQJOSH9T1elB7z9,Jezela,Greater Heal,2
+YcQJOSH9T1elB7z9,Theshame,Healing Wave,3
+uZLwpQHorsJ-tL7a,Senpaillidan,Regrowth,262
+uZLwpQHorsJ-tL7a,Senpaillidan,Swiftmend,5
+uZLwpQHorsJ-tL7a,Senpaillidan,Rejuvenation,14
+uZLwpQHorsJ-tL7a,Senpaillidan,Bonus Healing,2
+uZLwpQHorsJ-tL7a,Akuula,Greater Heal,1
+uZLwpQHorsJ-tL7a,Akuula,Flash Heal,5
+uZLwpQHorsJ-tL7a,Senpaillidan,Healing Touch,1
+uZLwpQHorsJ-tL7a,Senpaillidan,Tranquility,9
+uZLwpQHorsJ-tL7a,Akuula,Renew,2
+uZLwpQHorsJ-tL7a,Akuula,Heal,1
+Aey_FUgUDLoFzVN2,Theshame,Healing Wave,5
+Aey_FUgUDLoFzVN2,Theshame,Chain Heal,62
+Aey_FUgUDLoFzVN2,Moo,Chain Heal,91
+Aey_FUgUDLoFzVN2,Byk,Rejuvenation,42
+Aey_FUgUDLoFzVN2,Byk,Regrowth,74
+Aey_FUgUDLoFzVN2,Ownly,Renew,12
+Aey_FUgUDLoFzVN2,Shellshocked,Chain Heal,104
+Aey_FUgUDLoFzVN2,Jezela,Flash Heal,5
+Aey_FUgUDLoFzVN2,Ownly,Flash Heal,8
+Aey_FUgUDLoFzVN2,Jezela,Greater Heal,2
+Aey_FUgUDLoFzVN2,Byk,Tranquility,1
+Aey_FUgUDLoFzVN2,Shami,Chain Heal,9
+Aey_FUgUDLoFzVN2,Byk,Swiftmend,2
+Aey_FUgUDLoFzVN2,Shami,Healing Wave,7
+Aey_FUgUDLoFzVN2,Jezela,Prayer of Healing,23
+Aey_FUgUDLoFzVN2,Jezela,Heal,1
+Aey_FUgUDLoFzVN2,Ownly,Prayer of Healing,18
+Aey_FUgUDLoFzVN2,Theshame,Lesser Healing Wave,1
+Aey_FUgUDLoFzVN2,Shami,Lesser Healing Wave,4
+Aey_FUgUDLoFzVN2,Ownly,Heal,4
+Aey_FUgUDLoFzVN2,Ownly,Greater Heal,1
+a4dU1FAXW4FaGMzK,Jezela,Flash Heal,22
+a4dU1FAXW4FaGMzK,Cheyenneskye,Prayer of Healing,50
+a4dU1FAXW4FaGMzK,Cheyenneskye,Renew,29
+a4dU1FAXW4FaGMzK,Jezela,Greater Heal,9
+a4dU1FAXW4FaGMzK,Cheyenneskye,Flash Heal,8
+a4dU1FAXW4FaGMzK,Jezela,Prayer of Healing,8
+a4dU1FAXW4FaGMzK,Jezela,Heal,3
+a4dU1FAXW4FaGMzK,Jezela,Renew,3
+a4dU1FAXW4FaGMzK,Cheyenneskye,Heal,1
+5Gd4LEUTw3r_6Jax,Shellshocked,Chain Heal,181
+5Gd4LEUTw3r_6Jax,Rottenvirgin,Renew,115
+5Gd4LEUTw3r_6Jax,Shellshocked,Healing Wave,43
+5Gd4LEUTw3r_6Jax,Rottenvirgin,Greater Heal,10
+5Gd4LEUTw3r_6Jax,Shellshocked,Lesser Healing Wave,5
+qzvKTSrlxy_uQkBs,Moo,Chain Heal,20
+qzvKTSrlxy_uQkBs,Cheyenneskye,Prayer of Healing,20
+qzvKTSrlxy_uQkBs,Delhii,Rejuvenation,1
+qzvKTSrlxy_uQkBs,Senpaillidan,Regrowth,18
+qzvKTSrlxy_uQkBs,Stompy,Chain Heal,16
+qzvKTSrlxy_uQkBs,Elmindreda,Flash Heal,6
+qzvKTSrlxy_uQkBs,Elmindreda,Prayer of Healing,9
+qzvKTSrlxy_uQkBs,Logiebear,Tranquility,3
+qzvKTSrlxy_uQkBs,Delhii,Regrowth,4
+qzvKTSrlxy_uQkBs,Senpaillidan,Swiftmend,2
+qzvKTSrlxy_uQkBs,Logiebear,Regrowth,5
+qzvKTSrlxy_uQkBs,Elmindreda,Heal,3
+qzvKTSrlxy_uQkBs,Cheyenneskye,Renew,3
+qzvKTSrlxy_uQkBs,Stompy,Lesser Healing Wave,1
+qzvKTSrlxy_uQkBs,Elmindreda,Renew,15
+qzvKTSrlxy_uQkBs,Senpaillidan,Bonus Healing,2
+qzvKTSrlxy_uQkBs,Moo,Lesser Healing Wave,1
+L9kPkVZhHTg1H1Mt,Ownly,Renew,3
+cVxfCycS5lztXSAI,Cheyenneskye,Prayer of Healing,22
+cVxfCycS5lztXSAI,Elmindreda,Prayer of Healing,33
+cVxfCycS5lztXSAI,Ownly,Prayer of Healing,24
+cVxfCycS5lztXSAI,Stompy,Chain Heal,74
+cVxfCycS5lztXSAI,Senpaillidan,Regrowth,97
+cVxfCycS5lztXSAI,Senpaillidan,Swiftmend,1
+cVxfCycS5lztXSAI,Moo,Chain Heal,91
+cVxfCycS5lztXSAI,Logiebear,Tranquility,1
+cVxfCycS5lztXSAI,Senpaillidan,Tranquility,8
+cVxfCycS5lztXSAI,Ownly,Renew,19
+cVxfCycS5lztXSAI,Delhii,Rejuvenation,41
+cVxfCycS5lztXSAI,Moo,Lesser Healing Wave,2
+cVxfCycS5lztXSAI,Cheyenneskye,Renew,17
+cVxfCycS5lztXSAI,Ownly,Flash Heal,8
+cVxfCycS5lztXSAI,Logiebear,Rejuvenation,12
+cVxfCycS5lztXSAI,Logiebear,Regrowth,25
+cVxfCycS5lztXSAI,Delhii,Regrowth,29
+cVxfCycS5lztXSAI,Ownly,Greater Heal,3
+cVxfCycS5lztXSAI,Stompy,Lesser Healing Wave,16
+cVxfCycS5lztXSAI,Senpaillidan,Bonus Healing,2
+cVxfCycS5lztXSAI,Elmindreda,Flash Heal,2
+cVxfCycS5lztXSAI,Elmindreda,Renew,4
+cVxfCycS5lztXSAI,Elmindreda,Heal,2
+cVxfCycS5lztXSAI,Logiebear,Swiftmend,1
+cVxfCycS5lztXSAI,Stompy,Healing Wave,1
+cVxfCycS5lztXSAI,Cheyenneskye,Flash Heal,1
+cVxfCycS5lztXSAI,Cheyenneskye,Heal,1
+OnaEiTYQnbKP3A1s,Moo,Chain Heal,275
+OnaEiTYQnbKP3A1s,Shellshocked,Chain Heal,8
+OnaEiTYQnbKP3A1s,Shellshocked,Lesser Healing Wave,1
+OnaEiTYQnbKP3A1s,Shellshocked,Healing Wave,1
+OnaEiTYQnbKP3A1s,Beyonce,Lesser Healing Wave,42
+OnaEiTYQnbKP3A1s,Beyonce,Healing Wave,24
+OnaEiTYQnbKP3A1s,Beyonce,Chain Heal,69
+OnaEiTYQnbKP3A1s,Moo,Lesser Healing Wave,33
+OnaEiTYQnbKP3A1s,Etcetera,Renew,1
+UwvDqieGqTe_Kvth,Moo,Chain Heal,21
+UwvDqieGqTe_Kvth,Shellshocked,Chain Heal,19
+UwvDqieGqTe_Kvth,Stompy,Chain Heal,20
+UwvDqieGqTe_Kvth,Senpaillidan,Rejuvenation,1
+UwvDqieGqTe_Kvth,Elmindreda,Renew,12
+UwvDqieGqTe_Kvth,Cheyenneskye,Prayer of Healing,2
+UwvDqieGqTe_Kvth,Elmindreda,Flash Heal,4
+UwvDqieGqTe_Kvth,Jezela,Prayer of Healing,1
+UwvDqieGqTe_Kvth,Senpaillidan,Regrowth,18
+UwvDqieGqTe_Kvth,Ranhojicz,Greater Heal,2
+UwvDqieGqTe_Kvth,Jezela,Flash Heal,1
+UwvDqieGqTe_Kvth,Delhii,Regrowth,7
+UwvDqieGqTe_Kvth,Ranhojicz,Renew,4
+UwvDqieGqTe_Kvth,Elmindreda,Prayer of Healing,3
+UwvDqieGqTe_Kvth,Ranhojicz,Flash Heal,2
+UwvDqieGqTe_Kvth,Delhii,Rejuvenation,3
+UwvDqieGqTe_Kvth,Shellshocked,Lesser Healing Wave,1
+UwvDqieGqTe_Kvth,Moo,Lesser Healing Wave,1
+UwvDqieGqTe_Kvth,Elmindreda,Heal,4
+UwvDqieGqTe_Kvth,Delhii,Tranquility,4
+UwvDqieGqTe_Kvth,Senpaillidan,Bonus Healing,1
+nG753llDKcjtw9QY,Stompy,Chain Heal,51
+nG753llDKcjtw9QY,Elmindreda,Prayer of Healing,14
+nG753llDKcjtw9QY,Moo,Chain Heal,89
+nG753llDKcjtw9QY,Delhii,Rejuvenation,11
+nG753llDKcjtw9QY,Ranhojicz,Greater Heal,8
+nG753llDKcjtw9QY,Shellshocked,Chain Heal,95
+nG753llDKcjtw9QY,Jezela,Greater Heal,6
+nG753llDKcjtw9QY,Senpaillidan,Regrowth,72
+nG753llDKcjtw9QY,Jezela,Prayer of Healing,12
+nG753llDKcjtw9QY,Elmindreda,Renew,3
+nG753llDKcjtw9QY,Delhii,Regrowth,10
+nG753llDKcjtw9QY,Ranhojicz,Renew,6
+nG753llDKcjtw9QY,Ranhojicz,Flash Heal,16
+nG753llDKcjtw9QY,Jezela,Flash Heal,29
+nG753llDKcjtw9QY,Cheyenneskye,Prayer of Healing,1
+nG753llDKcjtw9QY,Senpaillidan,Swiftmend,1
+nG753llDKcjtw9QY,Senpaillidan,Rejuvenation,5
+nG753llDKcjtw9QY,Shellshocked,Healing Wave,2
+nG753llDKcjtw9QY,Elmindreda,Heal,4
+nG753llDKcjtw9QY,Stompy,Healing Wave,1
+nG753llDKcjtw9QY,Ranhojicz,Prayer of Healing,1
+nG753llDKcjtw9QY,Senpaillidan,Bonus Healing,1
+nG753llDKcjtw9QY,Elmindreda,Flash Heal,1
+nG753llDKcjtw9QY,Moo,Healing Wave,1
+dYZcGN97KsrXSbjO,Ownly,Renew,212
+dYZcGN97KsrXSbjO,Shami,Chain Heal,69
+dYZcGN97KsrXSbjO,Keeynzor,Chain Heal,127
+dYZcGN97KsrXSbjO,Ownly,Flash Heal,13
+dYZcGN97KsrXSbjO,Jezela,Greater Heal,122
+dYZcGN97KsrXSbjO,Theshame,Chain Heal,305
+dYZcGN97KsrXSbjO,Theshame,Healing Wave,120
+dYZcGN97KsrXSbjO,Shami,Healing Wave,47
+dYZcGN97KsrXSbjO,Jezela,Flash Heal,46
+dYZcGN97KsrXSbjO,Jezela,Prayer of Healing,20
+dYZcGN97KsrXSbjO,Ownly,Prayer of Healing,31
+dYZcGN97KsrXSbjO,Theshame,Lesser Healing Wave,33
+dYZcGN97KsrXSbjO,Keeynzor,Healing Wave,63
+dYZcGN97KsrXSbjO,Shami,Lesser Healing Wave,4
+dYZcGN97KsrXSbjO,Ownly,Greater Heal,2
+dYZcGN97KsrXSbjO,Ownly,Heal,3
+dYZcGN97KsrXSbjO,Delhii,Rejuvenation,4
+dYZcGN97KsrXSbjO,Delhii,Regrowth,9
+dYZcGN97KsrXSbjO,Jezela,Renew,35
