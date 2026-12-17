@@ -39,14 +39,14 @@ export function hubPath(tab: HubTab, params: URLSearchParams, instance?: string 
 }
 
 /** Keep filter query state while changing one of the remaining query-backed selections. */
-export function hubParams(params: URLSearchParams, key: "realm_ids" | "encounters" | "race", value?: string): URLSearchParams {
+export function hubParams(params: URLSearchParams, key: "realm_ids" | "encounters" | "race", value?: string | string[]): URLSearchParams {
   const next = new URLSearchParams(params)
   // Filter changes start at the first page. The single-boss parameter predates
   // multi-boss selection; any encounter write replaces it.
   next.delete("page")
   if (key === "encounters") next.delete("encounter")
-  if (value) next.set(key, value)
-  else next.delete(key)
+  next.delete(key)
+  for (const item of [value ?? []].flat()) if (item) next.append(key, item)
   return next
 }
 

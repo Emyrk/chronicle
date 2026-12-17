@@ -5,9 +5,9 @@ SELECT * FROM leaderboard_career_subjects s
 WHERE tenant_id = @tenant_id::uuid AND subject_kind = @subject_kind::text
  AND (@realm_filter::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR realm_id = @realm_filter::uuid)
  AND (@player_class::text = '' OR player_class = @player_class::text)
- AND (@race::text = '' OR EXISTS (
+ AND (COALESCE(cardinality(@races::text[]), 0) = 0 OR EXISTS (
   SELECT 1 FROM game_players p WHERE p.realm_id = s.realm_id AND p.id = s.subject_id
-   AND p.race = NULLIF(@race::text, '')::wow_playable_race
+   AND p.race::text = ANY(@races::text[])
  ))
 ORDER BY realm_id, subject_id, player_class, player_spec, player_sub_spec;
 

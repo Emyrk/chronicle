@@ -57,7 +57,8 @@ export interface MasteryParts {
 /** Where a board sits in the drill-down: raid → boss → class → spec. */
 export interface RatingScope {
   boss?: string
-  race?: string
+  /** Any of these races; empty or missing means every race. */
+  races?: string[]
   cls?: string
   spec?: string
   /** Talent-build cohort inside a spec, e.g. Feral (Cat) vs Feral (Bear). */

@@ -140,7 +140,7 @@ export interface HubLiveTabContext {
 
 export interface HubLiveData {
   races?: RaceFilter
-  onRace?: (value?: string, reset?: boolean) => void
+  onRace?: (value?: string[], reset?: boolean) => void
   /** Optional sidebar presentation, shared by desktop and mobile. */
   encounterSidebarExtras?: EncounterSidebarExtras
   bosses: readonly string[]
@@ -276,7 +276,7 @@ export function LeaderboardHub({
     }
   }
   // Guilds have no class or spec: Guilds mode sets the class filter aside (kept for switching back).
-  const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : { ...classScope, race: live?.races?.selected?.value }) }
+  const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : { ...classScope, races: live?.races?.values }) }
   /** Boards and cards narrow by scope: a boss opens that boss, a class/spec narrows the class filter. */
   const setScope = (next: RatingScope) => {
     if (next.boss !== scope.boss) selectEncounter(next.boss ? { kind: "bosses", bosses: [next.boss] } : FULL_CLEAR)
@@ -343,7 +343,7 @@ export function LeaderboardHub({
   // banner, and a "Guilds" crumb. Characters is the default and stays neutral.
   const guildMode = subject === "guilds"
   const compactFilterSummary = [
-    live?.races?.selected?.label,
+    live?.races?.label,
     scope.cls ? CLASS_DISPLAY[scope.cls] : undefined,
     scope.spec,
     scope.subSpec,
@@ -394,7 +394,7 @@ export function LeaderboardHub({
                   onChange={(next) => {
                     // "Whole raid" clears everything, the encounter choice included.
                     const reset = Object.keys(next).length === 0
-                    if (next.race !== scope.race) live?.onRace?.(next.race, reset)
+                    if (String(next.races ?? []) !== String(scope.races ?? [])) live?.onRace?.(next.races, reset)
                     else if (reset) selectEncounter(FULL_CLEAR)
                     setClassScope({ cls: next.cls, spec: next.spec, subSpec: next.subSpec })
                   }}

@@ -248,7 +248,7 @@ function LiveInstanceHub({ instanceName, names, summary, stale, realm, realmIDs,
   const { data: config } = useSiteConfig()
   const live = {
     races: tab === "ratings" && subject === "characters" ? raceFilter(variantParams, config?.dataset_flavor) : undefined,
-    onRace: (value?: string, reset?: boolean) => setVariantParams(previous =>
+    onRace: (value?: string[], reset?: boolean) => setVariantParams(previous =>
       hubParams(reset ? hubParams(previous, "encounters") : previous, "race", value)),
     encounterSidebarExtras: bosses.some(boss => supportsEncounterVariant(instanceName, boss)) ? {
       actions: <button type="button" aria-label="Hard mode" aria-pressed={hardMode} disabled={!variantsEnabled}

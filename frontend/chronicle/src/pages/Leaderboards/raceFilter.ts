@@ -12,8 +12,14 @@ export function raceFilter(params: URLSearchParams, flavor: readonly string[] = 
   if (forever) races.push("Skyborne")
   const options = races.map(value => ({ value, label: raceName(value, flavor) }))
     .sort((a, b) => a.label.localeCompare(b.label))
-  const selected = options.find(option => option.value === params.get("race"))
-  return { options, selected }
+  const chosen = params.getAll("race")
+  const selected = options.filter(option => chosen.includes(option.value))
+  return {
+    options,
+    selected,
+    values: selected.length ? selected.map(option => option.value) : undefined,
+    label: selected.map(option => option.label).join(", ") || undefined,
+  }
 }
 
 export type RaceFilter = ReturnType<typeof raceFilter>

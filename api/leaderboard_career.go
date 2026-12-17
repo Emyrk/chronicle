@@ -29,7 +29,7 @@ const (
 // at the edge.
 //
 // Query: subject=characters|guilds, metric=dps|hps (characters; default each
-// spec's chosen metric), race, class, spec, sub_spec (characters), raid (repeatable,
+// spec's chosen metric), race (repeatable), class, spec, sub_spec (characters), raid (repeatable,
 // `Instance|Difficulty|MaxPlayers` from raid_options; default every raid),
 // realm, search (name contains), offset, and limit (per board).
 func (api *API) LeaderboardCareer(w http.ResponseWriter, r *http.Request) {
@@ -56,8 +56,8 @@ func (api *API) LeaderboardCareer(w http.ResponseWriter, r *http.Request) {
 		bad("metric must be dps or hps")
 		return
 	}
-	filter.Race = q.Get("race")
-	if filter.Race != "" && (filter.Guilds || !database.WowPlayableRace(filter.Race).Valid()) {
+	filter.Races = playerRaces(q["race"])
+	if !validPlayerRaces(filter.Races, filter.Guilds) {
 		bad("race must be a valid player race on a character board")
 		return
 	}

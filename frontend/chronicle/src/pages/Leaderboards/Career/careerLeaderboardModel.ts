@@ -33,7 +33,7 @@ export function careerLeaderboardParams(filters: CareerFilters, limit: number): 
   if (filters.subject === "guilds") params.set("subject", "guilds")
   else {
     if (filters.role !== "all") params.set("metric", filters.role === "dps" ? "dps" : "hps")
-    if (filters.scope.race) params.set("race", filters.scope.race)
+    for (const race of filters.scope.races ?? []) params.append("race", race)
     if (filters.scope.cls) params.set("class", filters.scope.cls)
     if (filters.scope.spec) params.set("spec", filters.scope.spec)
     if (filters.scope.subSpec) params.set("sub_spec", filters.scope.subSpec)

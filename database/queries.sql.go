@@ -14450,9 +14450,9 @@ SELECT tenant_id, subject_kind, realm_id, subject_id, player_class, player_spec,
 WHERE tenant_id = $1::uuid AND subject_kind = $2::text
  AND ($3::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR realm_id = $3::uuid)
  AND ($4::text = '' OR player_class = $4::text)
- AND ($5::text = '' OR EXISTS (
+ AND (COALESCE(cardinality($5::text[]), 0) = 0 OR EXISTS (
   SELECT 1 FROM game_players p WHERE p.realm_id = s.realm_id AND p.id = s.subject_id
-   AND p.race = NULLIF($5::text, '')::wow_playable_race
+   AND p.race::text = ANY($5::text[])
  ))
 ORDER BY realm_id, subject_id, player_class, player_spec, player_sub_spec
 `
@@ -14462,7 +14462,7 @@ type ListLeaderboardCareerSubjectsParams struct {
 	SubjectKind string    `db:"subject_kind" json:"subject_kind"`
 	RealmFilter uuid.UUID `db:"realm_filter" json:"realm_filter"`
 	PlayerClass string    `db:"player_class" json:"player_class"`
-	Race        string    `db:"race" json:"race"`
+	Races       []string  `db:"races" json:"races"`
 }
 
 // Every published career row of one subject kind for the tenant. Mastery and
@@ -14473,7 +14473,7 @@ func (q *sqlQuerier) ListLeaderboardCareerSubjects(ctx context.Context, arg List
 		arg.SubjectKind,
 		arg.RealmFilter,
 		arg.PlayerClass,
-		arg.Race,
+		arg.Races,
 	)
 	if err != nil {
 		return nil, err
@@ -19446,7 +19446,7 @@ SELECT s.realm_id, s.player_guid COLLATE "C" AS subject_id,
  AND s.tenant_id = $5::uuid AND s.instance_name = $6::text AND s.difficulty_name = $7::text AND s.max_players = $8::smallint
  AND ($9::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR s.realm_id = $9::uuid)
  AND ($10::text = '' OR position(lower($10::text) IN lower(COALESCE(m.name, s.player_guid))) > 0)
- AND ($11::text = '' OR m.race = NULLIF($11::text, '')::wow_playable_race)
+ AND (COALESCE(cardinality($11::text[]), 0) = 0 OR m.race::text = ANY($11::text[]))
  AND s.encounter_name = ANY($12::text[])
  AND ($13::text = '' OR s.player_class = $13::text)
  AND ($14::text = '' OR s.player_spec = $14::text)
@@ -19495,7 +19495,7 @@ SELECT s.realm_id, s.player_guid COLLATE "C" AS subject_id,
  AND s.tenant_id = $5::uuid AND s.instance_name = $6::text AND s.difficulty_name = $7::text AND s.max_players = $8::smallint
  AND ($9::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR s.realm_id = $9::uuid)
  AND ($10::text = '' OR position(lower($10::text) IN lower(COALESCE(m.name, s.player_guid))) > 0)
- AND ($11::text = '' OR m.race = NULLIF($11::text, '')::wow_playable_race)
+ AND (COALESCE(cardinality($11::text[]), 0) = 0 OR m.race::text = ANY($11::text[]))
  UNION ALL
 SELECT s.realm_id, s.guild_id::text COLLATE "C" AS subject_id,
  ''::text COLLATE "C" AS player_class, ''::text COLLATE "C" AS player_spec, ''::text COLLATE "C" AS player_sub_spec,
@@ -19566,7 +19566,7 @@ type ListLeaderboardV2Params struct {
 	MaxPlayers        int16     `db:"max_players" json:"max_players"`
 	RealmFilter       uuid.UUID `db:"realm_filter" json:"realm_filter"`
 	Search            string    `db:"search" json:"search"`
-	Race              string    `db:"race" json:"race"`
+	Races             []string  `db:"races" json:"races"`
 	Bosses            []string  `db:"bosses" json:"bosses"`
 	PlayerClass       string    `db:"player_class" json:"player_class"`
 	PlayerSpec        string    `db:"player_spec" json:"player_spec"`
@@ -19626,7 +19626,7 @@ func (q *sqlQuerier) ListLeaderboardV2(ctx context.Context, arg ListLeaderboardV
 		arg.MaxPlayers,
 		arg.RealmFilter,
 		arg.Search,
-		arg.Race,
+		arg.Races,
 		arg.Bosses,
 		arg.PlayerClass,
 		arg.PlayerSpec,
@@ -19699,7 +19699,7 @@ WITH boss_scores AS MATERIALIZED (
  LEFT JOIN game_players p ON p.realm_id = s.realm_id AND p.id = s.player_guid
  JOIN leaderboard_player_boss_benchmarks b ON b.tenant_id = s.tenant_id AND b.instance_name = s.instance_name AND b.difficulty_name = s.difficulty_name AND b.max_players = s.max_players AND b.encounter_name = s.encounter_name AND b.player_class = s.player_class AND b.player_spec = s.player_spec AND b.player_sub_spec = s.player_sub_spec AND b.metric = s.metric
  WHERE s.tenant_id = $1::uuid AND s.instance_name = $2::text AND s.difficulty_name = $3::text AND s.max_players = $4::smallint
-  AND ($5::text = '' OR p.race = NULLIF($5::text, '')::wow_playable_race)
+  AND (COALESCE(cardinality($5::text[]), 0) = 0 OR p.race::text = ANY($5::text[]))
   AND s.encounter_name = ANY($6::text[]) AND s.metric = $7::text
   AND ($8::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR s.realm_id = $8::uuid)
   AND ($9::text = '' OR s.player_class = $9::text)
@@ -19728,7 +19728,7 @@ WITH boss_scores AS MATERIALIZED (
   JOIN (SELECT unnest($6::text[]) AS encounter_name, unnest($14::double precision[]) AS points) a ON a.encounter_name = c.encounter_name
   WHERE c.tenant_id = $1::uuid AND c.instance_name = $2::text AND c.difficulty_name = $3::text AND c.max_players = $4::smallint
    AND ($8::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR c.realm_id = $8::uuid)
-   AND ($5::text = '' OR p.race = NULLIF($5::text, '')::wow_playable_race)
+   AND (COALESCE(cardinality($5::text[]), 0) = 0 OR p.race::text = ANY($5::text[]))
    AND c.kill_count * a.points > 0
   ORDER BY c.encounter_name, c.kill_count * a.points DESC, c.realm_id, c.player_guid)
 )
@@ -19750,7 +19750,7 @@ type ListLeaderboardV2BossLeadersParams struct {
 	InstanceName   string    `db:"instance_name" json:"instance_name"`
 	DifficultyName string    `db:"difficulty_name" json:"difficulty_name"`
 	MaxPlayers     int16     `db:"max_players" json:"max_players"`
-	Race           string    `db:"race" json:"race"`
+	Races          []string  `db:"races" json:"races"`
 	Bosses         []string  `db:"bosses" json:"bosses"`
 	Metric         string    `db:"metric" json:"metric"`
 	RealmFilter    uuid.UUID `db:"realm_filter" json:"realm_filter"`
@@ -19789,7 +19789,7 @@ func (q *sqlQuerier) ListLeaderboardV2BossLeaders(ctx context.Context, arg ListL
 		arg.InstanceName,
 		arg.DifficultyName,
 		arg.MaxPlayers,
-		arg.Race,
+		arg.Races,
 		arg.Bosses,
 		arg.Metric,
 		arg.RealmFilter,

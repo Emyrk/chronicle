@@ -45,7 +45,7 @@ export function v2RatingParams(
     throw new Error("Choose one realm or All realms.");
   if (context.realmIDs?.[0]) p.set("realm", context.realmIDs[0]);
   if (context.showUnknowns) p.set("show_unknown", "true");
-  if (context.subject === "player" && scope.race) p.set("race", scope.race);
+  if (context.subject === "player") for (const race of scope.races ?? []) p.append("race", race);
   if (search.trim()) p.set("search", search.trim());
   if (metric === "renown" && context.subject === "player") {
     p.set("companion_metric", context.performance);

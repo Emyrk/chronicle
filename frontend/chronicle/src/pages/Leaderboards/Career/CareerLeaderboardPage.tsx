@@ -29,7 +29,7 @@ export function CareerLeaderboardPage() {
   const filters: CareerFilters = {
     subject: guilds ? "guilds" : "characters",
     role: !guilds && requestedRole && ROLES.includes(requestedRole) ? requestedRole : "all",
-    scope: guilds ? {} : { race: races.selected?.value, cls: params.get("class") ?? undefined, spec: params.get("spec") ?? undefined, subSpec: params.get("sub_spec") ?? undefined },
+    scope: guilds ? {} : { races: races.values, cls: params.get("class") ?? undefined, spec: params.get("spec") ?? undefined, subSpec: params.get("sub_spec") ?? undefined },
     raids: params.getAll("raid"),
     realmID: realm?.id,
   }
@@ -67,7 +67,8 @@ export function CareerLeaderboardPage() {
         const set = (key: string, value?: string) => (value ? updated.set(key, value) : updated.delete(key))
         set("subject", next.subject === "guilds" ? "guilds" : undefined)
         set("role", next.role === "all" ? undefined : next.role)
-        set("race", next.subject === "guilds" ? undefined : next.scope.race)
+        updated.delete("race")
+        if (next.subject !== "guilds") for (const race of next.scope.races ?? []) updated.append("race", race)
         updated.delete("page")
         set("class", next.scope.cls)
         set("spec", next.scope.spec)

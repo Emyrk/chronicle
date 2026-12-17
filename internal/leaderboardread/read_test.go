@@ -459,11 +459,11 @@ VALUES ('00000000-0000-4000-8000-000000000001','Class raid','',0,'Ragnaros','000
 	require.Empty(t, rows[1].GuildName, "an unknown character has no guild")
 	require.Empty(t, rows[1].GuildID)
 
-	params.Race = "Human"
+	params.Races = []string{"Troll", "Human"}
 	filtered, err := database.NewQueries(conn).ListLeaderboardV2(ctx, params)
 	require.NoError(t, err)
 	require.Equal(t, rows[:1], filtered, "filtering preserves scores and drops missing player records")
-	params.Race = "Troll"
+	params.Races = []string{"Troll"}
 	filtered, err = database.NewQueries(conn).ListLeaderboardV2(ctx, params)
 	require.NoError(t, err)
 	require.Empty(t, filtered)

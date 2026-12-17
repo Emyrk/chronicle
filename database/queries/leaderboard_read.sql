@@ -34,7 +34,7 @@ SELECT s.realm_id, s.player_guid COLLATE "C" AS subject_id,
  AND s.tenant_id = @tenant_id::uuid AND s.instance_name = @instance_name::text AND s.difficulty_name = @difficulty_name::text AND s.max_players = @max_players::smallint
  AND (@realm_filter::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR s.realm_id = @realm_filter::uuid)
  AND (@search::text = '' OR position(lower(@search::text) IN lower(COALESCE(m.name, s.player_guid))) > 0)
- AND (@race::text = '' OR m.race = NULLIF(@race::text, '')::wow_playable_race)
+ AND (COALESCE(cardinality(@races::text[]), 0) = 0 OR m.race::text = ANY(@races::text[]))
  AND s.encounter_name = ANY(@bosses::text[])
  AND (@player_class::text = '' OR s.player_class = @player_class::text)
  AND (@player_spec::text = '' OR s.player_spec = @player_spec::text)
@@ -83,7 +83,7 @@ SELECT s.realm_id, s.player_guid COLLATE "C" AS subject_id,
  AND s.tenant_id = @tenant_id::uuid AND s.instance_name = @instance_name::text AND s.difficulty_name = @difficulty_name::text AND s.max_players = @max_players::smallint
  AND (@realm_filter::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR s.realm_id = @realm_filter::uuid)
  AND (@search::text = '' OR position(lower(@search::text) IN lower(COALESCE(m.name, s.player_guid))) > 0)
- AND (@race::text = '' OR m.race = NULLIF(@race::text, '')::wow_playable_race)
+ AND (COALESCE(cardinality(@races::text[]), 0) = 0 OR m.race::text = ANY(@races::text[]))
  UNION ALL
 SELECT s.realm_id, s.guild_id::text COLLATE "C" AS subject_id,
  ''::text COLLATE "C" AS player_class, ''::text COLLATE "C" AS player_spec, ''::text COLLATE "C" AS player_sub_spec,
@@ -343,7 +343,7 @@ WITH boss_scores AS MATERIALIZED (
  LEFT JOIN game_players p ON p.realm_id = s.realm_id AND p.id = s.player_guid
  JOIN leaderboard_player_boss_benchmarks b ON b.tenant_id = s.tenant_id AND b.instance_name = s.instance_name AND b.difficulty_name = s.difficulty_name AND b.max_players = s.max_players AND b.encounter_name = s.encounter_name AND b.player_class = s.player_class AND b.player_spec = s.player_spec AND b.player_sub_spec = s.player_sub_spec AND b.metric = s.metric
  WHERE s.tenant_id = @tenant_id::uuid AND s.instance_name = @instance_name::text AND s.difficulty_name = @difficulty_name::text AND s.max_players = @max_players::smallint
-  AND (@race::text = '' OR p.race = NULLIF(@race::text, '')::wow_playable_race)
+  AND (COALESCE(cardinality(@races::text[]), 0) = 0 OR p.race::text = ANY(@races::text[]))
   AND s.encounter_name = ANY(@bosses::text[]) AND s.metric = @metric::text
   AND (@realm_filter::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR s.realm_id = @realm_filter::uuid)
   AND (@player_class::text = '' OR s.player_class = @player_class::text)
@@ -372,7 +372,7 @@ WITH boss_scores AS MATERIALIZED (
   JOIN (SELECT unnest(@bosses::text[]) AS encounter_name, unnest(@awards::double precision[]) AS points) a ON a.encounter_name = c.encounter_name
   WHERE c.tenant_id = @tenant_id::uuid AND c.instance_name = @instance_name::text AND c.difficulty_name = @difficulty_name::text AND c.max_players = @max_players::smallint
    AND (@realm_filter::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR c.realm_id = @realm_filter::uuid)
-   AND (@race::text = '' OR p.race = NULLIF(@race::text, '')::wow_playable_race)
+   AND (COALESCE(cardinality(@races::text[]), 0) = 0 OR p.race::text = ANY(@races::text[]))
    AND c.kill_count * a.points > 0
   ORDER BY c.encounter_name, c.kill_count * a.points DESC, c.realm_id, c.player_guid)
 )

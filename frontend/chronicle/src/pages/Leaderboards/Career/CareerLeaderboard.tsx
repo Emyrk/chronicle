@@ -121,7 +121,7 @@ export function CareerLeaderboard({ view, onView, filters, races, subSpecs, onFi
               subSpecs={[...subSpecs]}
               onChange={(next) => onFilters({ ...filters, scope: next })}
               compact={isMobile}
-              compactSummary={[guildMode ? undefined : races?.selected?.label, scope.cls ? CLASS_DISPLAY[scope.cls] : undefined, scope.spec, scope.subSpec, guildMode ? undefined : roleLabel, guildMode ? "Guilds" : "Characters"].filter(Boolean).join(" · ")}
+              compactSummary={[guildMode ? undefined : races?.label, scope.cls ? CLASS_DISPLAY[scope.cls] : undefined, scope.spec, scope.subSpec, guildMode ? undefined : roleLabel, guildMode ? "Guilds" : "Characters"].filter(Boolean).join(" · ")}
               extra={
                 <>
                   {!guildMode && (
@@ -203,7 +203,7 @@ export function CareerLeaderboard({ view, onView, filters, races, subSpecs, onFi
                 // add empty per-raid side boards.
                 bosses={view === "peak" ? raids : []}
                 scope={scope}
-                onScope={(next) => onFilters({ ...filters, scope: { race: scope.race, cls: next.cls, spec: next.spec, subSpec: next.subSpec } })}
+                onScope={(next) => onFilters({ ...filters, scope: { races: scope.races, cls: next.cls, spec: next.spec, subSpec: next.subSpec } })}
                 view={view}
                 onView={onView}
                 period="all"

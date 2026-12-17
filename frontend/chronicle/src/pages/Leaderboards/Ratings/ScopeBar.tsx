@@ -1,16 +1,20 @@
 import type { RaceFilter } from "../raceFilter"
 import { Fragment, useState, type ReactNode } from "react"
-import { ChevronDown, ChevronRight, RotateCcw, SlidersHorizontal } from "lucide-react"
+import { ChevronDown, ChevronRight, RotateCcw, SlidersHorizontal, UserRound } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu/DropdownMenu"
+import { useIconBaseUrl } from "@/hooks/useDatasetId"
+import { getRaceIconUrl } from "@/pages/ArmoryPage/characterDisplay"
 import { ClassIcon } from "@/pages/RaidPlanner/ClassIcon"
 import { CLASS_CSS_VAR, CLASS_DISPLAY } from "@/pages/Rankings/classDisplay"
 import { MOLTEN_CORE_BOSSES, scopeKind, type RatingScope } from "./ratingBoards.fixtures"
@@ -79,12 +83,7 @@ export function ScopeBar({
         </>
       )}
       {races && !classDisabled && (
-        <Picker
-          label="Race"
-          value={scope.race ?? ALL}
-          options={[{ value: ALL, label: "All races" }, ...races.options]}
-          onChange={value => onChange({ ...scope, race: value === ALL ? undefined : value })}
-        />
+        <RacePicker races={races} value={scope.races ?? []} onChange={(value) => onChange({ ...scope, races: value.length ? value : undefined })} />
       )}
       {classDisabled ? (
         <div title={classDisabled} aria-disabled className="pointer-events-auto cursor-not-allowed opacity-30 grayscale">
@@ -97,7 +96,7 @@ export function ScopeBar({
       )}
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {extra}
-        {(scope.race || scopeKind(scope) !== "raid") && (
+        {(scope.races?.length || scopeKind(scope) !== "raid") && (
           <button
             type="button"
             onClick={() => onChange({})}
@@ -175,7 +174,7 @@ function ClassSpecPicker({
               aria-pressed={on}
               aria-label={CLASS_DISPLAY[c]}
               title={on ? `${CLASS_DISPLAY[c]}: click again for all classes` : CLASS_DISPLAY[c]}
-              onClick={() => onChange({ boss: scope.boss, race: scope.race, cls: on ? undefined : c })}
+              onClick={() => onChange({ boss: scope.boss, races: scope.races, cls: on ? undefined : c })}
               className={cn(
                 "cursor-pointer rounded-md p-0.5 transition-all hover:opacity-100 hover:grayscale-0",
                 scope.cls && !on && "opacity-40 grayscale",
@@ -200,7 +199,7 @@ function ClassSpecPicker({
                   aria-pressed={on}
                   aria-label={sp}
                   title={on ? `${sp}: click again for all specs` : sp}
-                  onClick={() => onChange({ boss: scope.boss, race: scope.race, cls: scope.cls, spec: on ? undefined : sp })}
+                  onClick={() => onChange({ boss: scope.boss, races: scope.races, cls: scope.cls, spec: on ? undefined : sp })}
                   className={cn(
                     "flex h-8 cursor-pointer items-center gap-1.5 rounded-md border pr-2.5 pl-1 text-xs transition-colors",
                     on ? "bg-white/5" : "border-transparent text-muted-foreground hover:bg-white/5 hover:text-foreground",
@@ -314,6 +313,63 @@ function Picker({
             </Fragment>
           ))}
         </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+/** How many chosen faces the race trigger shows before counting the rest. */
+const RACE_FACES_SHOWN = 3
+
+/** A face that opens a checklist of race faces; any number can be checked. */
+function RacePicker({ races, value, onChange }: { races: RaceFilter; value: string[]; onChange: (value: string[]) => void }) {
+  const iconBaseUrl = useIconBaseUrl()
+  const face = (race: string, className: string) => (
+    <img src={getRaceIconUrl(race, "Male", iconBaseUrl)} alt="" className={cn("rounded-sm bg-black/30", className)} />
+  )
+  const chosen = races.options.filter((o) => value.includes(o.value))
+  const label = chosen.length ? chosen.map((o) => o.label).join(", ") : "All races"
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Race: ${label}`}
+        title={`Race: ${label}`}
+        className={cn(
+          "flex h-9 cursor-pointer items-center gap-1 rounded-md border bg-background/60 pr-1.5 pl-1 text-xs transition-colors outline-none hover:bg-white/5 focus-visible:border-ring",
+          chosen.length > 0 && "border-[color:var(--metric)]/60",
+        )}
+      >
+        {chosen.length === 0 && (
+          <span className="flex size-7 items-center justify-center rounded-sm bg-white/5 text-muted-foreground">
+            <UserRound className="size-4" aria-hidden />
+          </span>
+        )}
+        {chosen.slice(0, RACE_FACES_SHOWN).map((o) => (
+          <Fragment key={o.value}>{face(o.value, "size-7")}</Fragment>
+        ))}
+        {chosen.length > RACE_FACES_SHOWN && <span className="px-0.5 text-muted-foreground">+{chosen.length - RACE_FACES_SHOWN}</span>}
+        <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="styled-scrollbar min-w-44">
+        <DropdownMenuLabel className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">Race</DropdownMenuLabel>
+        {races.options.map((o) => (
+          <DropdownMenuCheckboxItem
+            key={o.value}
+            checked={value.includes(o.value)}
+            // Stay open so several races can be checked in one visit.
+            onSelect={(event) => event.preventDefault()}
+            onCheckedChange={(checked) =>
+              onChange(races.options.map((option) => option.value).filter((race) => (race === o.value ? checked : value.includes(race))))
+            }
+          >
+            {face(o.value, "size-6")}
+            {o.label}
+          </DropdownMenuCheckboxItem>
+        ))}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem disabled={chosen.length === 0} onSelect={() => onChange([])}>
+          All races
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )
