@@ -52,7 +52,7 @@ export const groups = [
   { key: "tuggin25", team: "tuggin", size: "25", name: "Tuggin n Zuggin 25", short: "NA 25", color: "#94c9e3" },
   { key: "tuggin10", team: "tuggin", size: "10", name: "Tuggin n Zuggin 10", short: "NA 10", color: "#4a86c5" },
   { key: "zeug25", team: "zeug", size: "25", name: "zEUg zEUg 25", short: "EU 25", color: "#e2b25a" },
-  { key: "zeug10", team: "zeug", size: "10", name: "zEUg zEUg 10", short: "EU 10", color: "#c7893a" },
+  { key: "zeug10", team: "zeug", size: "10", name: "zEUg zEUg 10", short: "EU 10", color: "#e2b25a" },
 ] as const;
 export type Group = (typeof groups)[number];
 export const groupOf = (run: Run) => groups.find((g) => g.team === run.team && g.size === run.size)!;
@@ -95,6 +95,9 @@ export const day = (iso: string) => dayFormat.format(Date.parse(iso));
 export const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
 
 /** The nine fights with a hard mode: every boss on the list but Algalon. */
+/** A filled swatch for a raid: solid for 25-player, hatched for 10-player, the way lines are solid and dashed. */
+export const fill = (group: Group) =>
+  group.size === "25" ? group.color : `repeating-linear-gradient(135deg, ${group.color} 0 3px, color-mix(in srgb, ${group.color} 35%, transparent) 3px 6px)`;
 export const hardBosses = bosses.slice(0, 9);
 /** A raid's first hard-mode kill of each boss, in the order they came. */
 export const firstHard = (group: Group) => {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, groupOf, groups, hours, mean, tuggin10, tuggin25, pulls, pullsOf, report, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, fill, groupOf, groups, hours, mean, tuggin10, tuggin25, pulls, pullsOf, report, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
 import { StudySection } from "./StudySection";
 
 // Every Algalon night in order, each with the team that pulled. Two groups of one team on the same night share a night.
@@ -177,7 +177,7 @@ export function UlduarWipes() {
                   key={part.group.key}
                   onMouseEnter={() => setHover({ boss, part })}
                   className="h-full border-r border-background last:border-r-0 hover:brightness-125"
-                  style={{ width: `${(100 * part.ms) / longest.ms}%`, background: part.group.color }}
+                  style={{ width: `${(100 * part.ms) / longest.ms}%`, background: fill(part.group) }}
                 />
               ))}
             </span>
@@ -191,7 +191,7 @@ export function UlduarWipes() {
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         {groups.map((group) => (
           <span key={group.key} className="flex items-center gap-1.5">
-            <span className="size-3 rounded-[2px]" style={{ background: group.color }} />
+            <span className="size-3 rounded-[2px]" style={{ background: fill(group) }} />
             {group.name}
           </span>
         ))}
