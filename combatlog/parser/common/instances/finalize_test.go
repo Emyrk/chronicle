@@ -1439,3 +1439,25 @@ func TestFinalizeExcludesRaidMarkerOnlyReferences(t *testing.T) {
 	require.Equal(t, 1, result.UnknownUnits[13996].Count)
 	require.Equal(t, []guid.GUID{laterObserved}, result.UnknownUnits[13996].Samples)
 }
+
+func TestKhalithEndsOnSecondDeath(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorWoWForever}
+	ctx := parsectx.With(t.Context(), parsectx.Context{Flavor: flavor, Format: database.LogFormatV22Cleu})
+	base := time.Date(2026, time.December, 13, 22, 7, 17, 0, time.UTC)
+	player := guid.GUID(1)
+	khalith, arrax := creatureGUID(259902, 1), creatureGUID(271308, 1)
+	for _, order := range [][2]guid.GUID{{khalith, arrax}, {arrax, khalith}} {
+		h := newFinalizeTestHookableWithContext(t, ctx, BarrowDeepsHostiles(flavor))
+		require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(base), Active: true, EncounterID: 3489, Name: "Khalith the Dreadspinner"}))
+		for i, boss := range order {
+			at := base.Add(time.Duration(i*2+1) * time.Second)
+			require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: boss, Amount: 1}))
+			require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(at.Add(time.Second)), Killer: &player, Victim: boss}))
+			require.Len(t, h.completedFights, i)
+		}
+		require.Equal(t, base.Add(4*time.Second), h.completedFights[0].End)
+		require.NotNil(t, h.completedFights[0].AuthoritativeSuccess)
+		require.True(t, *h.completedFights[0].AuthoritativeSuccess)
+	}
+}

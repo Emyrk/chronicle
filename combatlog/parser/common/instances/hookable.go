@@ -756,7 +756,29 @@ func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 		return false
 	}
 	identity := h.IdentifyUnit(slain.Victim)
-	return identity.Boss && !identity.BossDeathDoesNotEndEncounter && !h.activeBossExcept(slain.Victim) && !h.hasPendingBossMarker()
+	if !identity.Boss || identity.BossDeathDoesNotEndEncounter || h.activeBossExcept(slain.Victim) || h.hasPendingBossMarker() {
+		return false
+	}
+	if identity.RequiredPartnerEntry == 0 {
+		return true
+	}
+	// An inactive partner may have timed out or never engaged. Only a death counts.
+	for id := range h.currentFight.ActiveHostiles {
+		if entry, ok := id.GetEntry(); !ok || entry != identity.RequiredPartnerEntry {
+			continue
+		}
+		char, ok := h.Characters.Get(id)
+		if !ok {
+			continue
+		}
+		period, ok := char.CurrentPeriod()
+		if ok && period.End != nil {
+			if death, ok := period.End.Timestamp.(*messages.Slain); ok && death.Victim == id {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // WoW Forever can emit a successful ENCOUNTER_END a few milliseconds before

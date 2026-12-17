@@ -34,8 +34,8 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 		}{
 			{259867, "Chillhowl", "Chillhowl", false},
 			{259913, "Umbrinoth", "Umbrinoth", false},
-			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", true},
-			{271308, "Broodweaver Arrax", "Khalith the Dreadspinner", true},
+			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", false},
+			{271308, "Broodweaver Arrax", "Khalith the Dreadspinner", false},
 			{259907, "Amethrax", "Amethrax", false},
 			{259905, "Ravus", "Ravus and Darlissa", true},
 			{259906, "Darlissa", "Ravus and Darlissa", true},
@@ -91,6 +91,12 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 					if flavor.Has(database.FlavorWoWForever) && (id.IsCreature() || id.IsVehicle()) {
 						want = unitdb.CategoryOrdinary
 						identity = Identity{Name: tc.name, EncounterName: tc.encounter, Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: tc.deferDeath}
+						switch tc.entry {
+						case 259902:
+							identity.RequiredPartnerEntry = 271308
+						case 271308:
+							identity.RequiredPartnerEntry = 259902
+						}
 					}
 					require.Equal(t, identity, idf.IdentifyUnit(id), "%d %s", tc.entry, flavor)
 					require.Equal(t, want, idf.UnitCategory(id))
