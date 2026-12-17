@@ -113,7 +113,8 @@ export function CareerLeaderboard({ view, onView, filters, races, subSpecs, onFi
           onTab={onView}
           filters={
             <ScopeBar
-              races={guildMode ? undefined : races}
+              races={races}
+              raceDisabled={guildMode ? "Guild ratings don't split by race. Switch to Characters to filter by race." : undefined}
               scope={scope}
               showBoss={false}
               classDisabled={guildMode ? "Guild ratings don't split by class. Switch to Characters to filter by class." : undefined}

@@ -24,6 +24,7 @@ import { BossPortrait, SpecIcon } from "./RatingParts"
 /** Boss, class, and spec pickers: where you are, and the way to go anywhere else. */
 export function ScopeBar({
   races,
+  raceDisabled,
   scope,
   specs,
   subSpecs = [],
@@ -38,6 +39,8 @@ export function ScopeBar({
   compactIndicator,
 }: {
   races?: RaceFilter
+  /** Why the race picker is unavailable (e.g. guild boards, other tabs); dims it when set. */
+  raceDisabled?: string
   scope: RatingScope
   specs: string[]
   /** Subspecs of the chosen spec, shown after it when there are any. */
@@ -82,9 +85,15 @@ export function ScopeBar({
           <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />
         </>
       )}
-      {races && !classDisabled && (
+      {races && (raceDisabled ? (
+        <div title={raceDisabled} aria-disabled className="cursor-not-allowed opacity-30 grayscale">
+          <div className="pointer-events-none">
+            <RacePicker races={races} value={[]} onChange={() => {}} disabled />
+          </div>
+        </div>
+      ) : (
         <RacePicker races={races} value={scope.races ?? []} onChange={(value) => onChange({ ...scope, races: value.length ? value : undefined })} />
-      )}
+      ))}
       {classDisabled ? (
         <div title={classDisabled} aria-disabled className="pointer-events-auto cursor-not-allowed opacity-30 grayscale">
           <div className="pointer-events-none flex flex-wrap items-center gap-2">
@@ -322,7 +331,7 @@ function Picker({
 const RACE_FACES_SHOWN = 3
 
 /** A face that opens a checklist of race faces; any number can be checked. */
-function RacePicker({ races, value, onChange }: { races: RaceFilter; value: string[]; onChange: (value: string[]) => void }) {
+function RacePicker({ races, value, onChange, disabled }: { races: RaceFilter; value: string[]; onChange: (value: string[]) => void; disabled?: boolean }) {
   const iconBaseUrl = useIconBaseUrl()
   const face = (race: string, className: string) => (
     <img src={getRaceIconUrl(race, "Male", iconBaseUrl)} alt="" className={cn("rounded-sm bg-black/30", className)} />
@@ -332,6 +341,7 @@ function RacePicker({ races, value, onChange }: { races: RaceFilter; value: stri
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        disabled={disabled}
         aria-label={`Race: ${label}`}
         title={`Race: ${label}`}
         className={cn(

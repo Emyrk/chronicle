@@ -140,6 +140,8 @@ export interface HubLiveTabContext {
 
 export interface HubLiveData {
   races?: RaceFilter
+  /** Why the race picker is unavailable here (other tabs, guild boards); dims it when set. */
+  raceDisabled?: string
   onRace?: (value?: string[], reset?: boolean) => void
   /** Optional sidebar presentation, shared by desktop and mobile. */
   encounterSidebarExtras?: EncounterSidebarExtras
@@ -276,7 +278,7 @@ export function LeaderboardHub({
     }
   }
   // Guilds have no class or spec: Guilds mode sets the class filter aside (kept for switching back).
-  const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : { ...classScope, races: live?.races?.values }) }
+  const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : { ...classScope, races: live?.raceDisabled ? undefined : live?.races?.values }) }
   /** Boards and cards narrow by scope: a boss opens that boss, a class/spec narrows the class filter. */
   const setScope = (next: RatingScope) => {
     if (next.boss !== scope.boss) selectEncounter(next.boss ? { kind: "bosses", bosses: [next.boss] } : FULL_CLEAR)
@@ -343,7 +345,7 @@ export function LeaderboardHub({
   // banner, and a "Guilds" crumb. Characters is the default and stays neutral.
   const guildMode = subject === "guilds"
   const compactFilterSummary = [
-    live?.races?.label,
+    live?.raceDisabled ? undefined : live?.races?.label,
     scope.cls ? CLASS_DISPLAY[scope.cls] : undefined,
     scope.spec,
     scope.subSpec,
@@ -386,6 +388,7 @@ export function LeaderboardHub({
             filters={
                 <ScopeBar
                   races={live?.races}
+                  raceDisabled={live?.raceDisabled}
                   scope={scope}
                   classDisabled={subject === "guilds" ? "Guild ratings don't split by class. Switch to Characters to filter by class." : undefined}
                   showBoss={false}

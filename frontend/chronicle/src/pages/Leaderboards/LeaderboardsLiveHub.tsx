@@ -247,7 +247,9 @@ function LiveInstanceHub({ instanceName, names, summary, stale, realm, realmIDs,
   const hardMode = hardBosses.length > 0 && hardBosses.every(boss => encounterVariants?.[boss] === highestEncounterVariant(instanceName, boss))
   const { data: config } = useSiteConfig()
   const live = {
-    races: tab === "ratings" && subject === "characters" ? raceFilter(variantParams, config?.dataset_flavor) : undefined,
+    races: raceFilter(variantParams, config?.dataset_flavor),
+    raceDisabled: subject !== "characters" ? "Guild ratings don't split by race. Switch to Characters to filter by race."
+      : tab !== "ratings" ? "Race filters the Ratings tab only." : undefined,
     onRace: (value?: string[], reset?: boolean) => setVariantParams(previous =>
       hubParams(reset ? hubParams(previous, "encounters") : previous, "race", value)),
     encounterSidebarExtras: bosses.some(boss => supportsEncounterVariant(instanceName, boss)) ? {
