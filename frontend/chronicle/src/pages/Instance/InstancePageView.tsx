@@ -2420,7 +2420,7 @@ function EncounterDetail({
             className={cn(
               "py-1.5 text-sm font-medium rounded-md whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
               // Mobile: only the active tab may shrink (long names); the last one drops on very narrow phones.
-              isMobile ? cn("px-2.5", activePresetId === preset.id ? "min-w-0 truncate" : "shrink-0", index === MOBILE_INLINE_PRESETS - 1 && "@max-[24rem]:hidden") : "px-3",
+              isMobile ? cn("px-2.5", activePresetId === preset.id ? "min-w-0 truncate" : "shrink-0", index === MOBILE_INLINE_PRESETS - 1 && "@max-[21rem]:hidden") : "px-3",
               activePresetId === preset.id
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted",
@@ -2432,9 +2432,8 @@ function EncounterDetail({
         {isMobile && availablePresetLayouts.length > MOBILE_INLINE_PRESETS && (
           <PopoverPrimitive.Root open={layoutGalleryOpen} onOpenChange={setLayoutGalleryOpen}>
             <PopoverPrimitive.Trigger asChild>
-              <Button size="sm" disabled={Boolean(layoutEditor)} className="ml-auto h-auto shrink-0 gap-1.5 border border-primary/50 px-2.5 py-1.5">
+              <Button size="sm" disabled={Boolean(layoutEditor)} title="All layouts" aria-label="All layouts" className="ml-auto h-auto shrink-0 gap-1 border border-primary/50 px-2.5 py-1.5">
                 <LayoutGrid className="h-4 w-4" />
-                Layouts
                 <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", layoutGalleryOpen && "rotate-180")} />
               </Button>
             </PopoverPrimitive.Trigger>
