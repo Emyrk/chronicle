@@ -113,42 +113,23 @@ func NewOrmanos(id guid.GUID, all *characters.Characters) (characters.Character,
 }
 
 func NewUrsol(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
-	boss, ok := characters.NewAdsGoWithBoss(62947,
+	return characters.NewAdsGoWithBoss(62947,
 		29481, // Ursan Horror
 		29482, // Nightmare Fiend
 	)(id, all)
-	if !ok {
-		return nil, false
-	}
-	return &ursol{boss}, true
 }
 
-type ursol struct{ *characters.AdsGoWithBoss }
-
-func (u *ursol) Process(m messages.Message) error {
-	if err := u.AdsGoWithBoss.Process(m); err != nil {
-		return err
-	}
-	// Ursol disappears for over two minutes during the add phase. Only
-	// refresh a live pull, after normal timeout and death handling.
-	damage, ok := m.(*messages.Damage)
-	if !ok || !u.IsActive() {
-		return nil
-	}
-	for _, id := range damage.Affects() {
-		if entry, ok := id.GetEntry(); ok && (entry == 29481 || entry == 29482) {
-			u.Bump("ursol_add_activity", m)
-			break
-		}
-	}
-	return nil
-}
-
-func NewNightmareFiend(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
-	if entry, ok := id.GetEntry(); !ok || entry != 29482 {
+// Ursol disappears for over two minutes while the raid fights waves of adds.
+func NewUrsolAdd(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	entry, ok := id.GetEntry()
+	if !ok || (entry != 29481 && entry != 29482) {
 		return nil, false
 	}
-	return characters.NewCommonCharacter(id, all).WithTimeoutAsDeath(), true
+	add := characters.NewCommonCharacter(id, all)
+	if entry == 29482 { // Nightmare Fiends can despawn without a death event.
+		add.WithTimeoutAsDeath()
+	}
+	return add.WithBumpBoss(62947, "ursol_add_activity"), true
 }
 
 func NewVileSkitterer(id guid.GUID, all *characters.Characters) (characters.Character, bool) {

@@ -118,7 +118,7 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 			NewChieftainPartath,
 			NewOrmanos,
 			NewUrsol,
-			NewNightmareFiend,
+			NewUrsolAdd,
 			NewVileSkitterer,
 			NewSelenaxxFoulheart,
 			NewLoktanagTheVile,
