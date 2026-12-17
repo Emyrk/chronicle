@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { useState } from "react";
-import { ALGALON, GOLD, HARD, WIPE, bosses, clock, day, groups, pullsOf, report, runsOf, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, HARD, WIPE, bosses, clock, day, groups, pullsOf, report, runs, runsOf, shortBoss, unmarked, type Group, type Pull, type Run } from "../data/ulduar";
 import { StudySection } from "./StudySection";
 import { TeamTabs } from "./TeamTabs";
 
@@ -11,7 +11,7 @@ const findings = [
   "One more hard mode each week from September 24, three by October 8. Seven on October 22, all nine on October 29.",
   "Hard modes from the first night: five by September 28, seven on October 10, eight on October 26, all nine on November 23.",
   "Normal clears with XT-002 on hard, then seven hard kills in one night on November 29.",
-  "Eight hard kills on November 5 and all nine on November 12, 17 days before the zEUg zEUg 25 followed.",
+  "Eight hard kills on October 15, all nine on November 12, 17 days before the zEUg zEUg 25 followed.",
 ];
 
 interface Cell {
@@ -28,7 +28,7 @@ const describe = ({ kill, wipes, boss }: Cell) => {
   const tries = wipes ? ` after ${wipes} ${wipes === 1 ? "wipe" : "wipes"}` : "";
   if (!kill) return wipes ? `${wipes} ${wipes === 1 ? "wipe" : "wipes"}, no kill` : "not pulled";
   if (boss === ALGALON) return `killed in ${clock(kill.ms)}${tries}`;
-  const mode = { hard: "hard-mode kill", normal: "normal kill", intermediate: "kill with part of the hard mode" }[kill.mode];
+  const mode = { hard: "hard-mode kill", normal: "normal kill", intermediate: "kill with part of the hard mode", unknown: "kill, mode not in the log" }[kill.mode];
   return `${mode} in ${clock(kill.ms)}${tries}`;
 };
 
@@ -43,7 +43,9 @@ function Square({ cell }: { cell: Cell }) {
         ? { background: HARD, color: "#141312" }
         : kill.mode === "intermediate"
           ? { background: `repeating-linear-gradient(135deg, ${HARD} 0 3px, ${NORMAL} 3px 6px)`, color: "#141312" }
-          : { background: NORMAL, color: "#141312" };
+          : kill.mode === "unknown"
+            ? { boxShadow: `inset 0 0 0 1px ${NORMAL}`, color: "#a8a29e" }
+            : { background: NORMAL, color: "#141312" };
   return (
     <span className="flex h-6 items-center justify-center rounded-[3px] text-[11px] font-semibold leading-none tabular-nums" style={style}>
       {kill && boss === ALGALON && <Star aria-hidden="true" className="mr-0.5 size-3 fill-current" />}
@@ -96,6 +98,7 @@ function Grid({ group }: { group: Group }) {
           ["Hard mode", { background: HARD }],
           ["Part of the hard mode", { background: `repeating-linear-gradient(135deg, ${HARD} 0 3px, ${NORMAL} 3px 6px)` }],
           ["Normal", { background: NORMAL }],
+          ["Kill, mode not in the log", { boxShadow: `inset 0 0 0 1px ${NORMAL}` }],
           ["Wipes only", { boxShadow: `inset 0 0 0 1px ${WIPE}` }],
         ].map(([label, style]) => (
           <span key={label as string} className="flex items-center gap-1.5">
@@ -109,6 +112,9 @@ function Grid({ group }: { group: Group }) {
   );
 }
 
+const missing = runs.filter(unmarked).length;
+const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
 /** Every boss with a hard mode, every night, one grid per team. */
 export function UlduarModes() {
   return (
@@ -116,12 +122,12 @@ export function UlduarModes() {
       id="modes"
       title="From normal to hard"
       insight="Each team learned hard modes in 10-player first"
-      takeaway="Tuggin n Zuggin’s 10-player groups had five hard kills by September 28. Its 25 switched on October 22. zEUg zEUg did the same in November: its 10 on the 5th, its 25 on the 29th."
+      takeaway="Tuggin n Zuggin’s 10-player groups had five hard kills by September 28. Its 25 switched on October 22. zEUg zEUg’s 10 had eight by October 15, and its 25 followed on November 29."
     >
       <TeamTabs tabs={groups}>{(i) => <Grid group={groups[i]} />}</TeamTabs>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">
         Hard mode means four towers on Flame Leviathan, three elders on Freya and one light or none on Yogg-Saron. A kill the report does
-        not label as hard counts as normal.
+        not label as hard counts as normal. {words[missing]} reports name no mode on any kill; their kills are outlined.
       </p>
     </StudySection>
   );

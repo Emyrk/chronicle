@@ -34,7 +34,7 @@ hard, towers_4, trees_3, lights_1 or lights_0. Only clean kills with these
 labels count in runs.hard_kills. `other_variant` includes intermediate and
 normal settings. `standalone` identifies Algalon separately. `animus` marks
 Vezax pulls with hostile Saronite Animus (entry 33524) and no target label.
-These five wipes have direct activation evidence. In `encounters.csv`, `unknown` evidence means the report has no label; `modes.csv` counts such a kill as normal.
+These five wipes have direct activation evidence. In `encounters.csv`, `unknown` evidence means the report has no label for that encounter.
 
 Progression targets include variant, standalone and animus. No wipe had an
 explicit variant. Only Algalon and Vezax have classified wipes in this pass.
@@ -55,7 +55,8 @@ These signals agree with all 33 explicitly hard kills for those two bosses
 and add 15 otherwise unlabeled kills and 49 wipes. Absence proves nothing.
 
 `mode` trusts Chronicle's label on kills: a clean kill with no `variant` is `normal`, aura or not, and
-`activation` keeps the aura for reference. Wipes carry no label, so their `mode` still comes from the aura.
+`activation` keeps the aura for reference. Four reports label no kill at all (September 13, 22 and 27, and the
+10-player raid of October 8); their kills are `unknown`. Wipes carry no label, so their `mode` still comes from the aura.
 
 ## Algalon and display tables
 

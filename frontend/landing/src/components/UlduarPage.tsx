@@ -101,25 +101,25 @@ const journeys = [
     takeaway: `The 10 finished its hard modes on November 12. The 25 raided ${words[zeug25.length]} times in ${weeks} weeks and got ${zeugBig} on November 29. ${missing.join(" and ")} are left.`,
     steps: [
       {
-        when: "September 13 to October 29",
+        when: "September 13 to October 8",
         from: "2026-09-07",
-        to: "2026-11-04",
+        to: "2026-10-14",
         title: "Normal clears",
-        text: "Normal clears. The 10 has three hard kills on September 29 and the 25 takes XT-002 on hard on October 4.",
+        text: "The 10 has three hard kills on September 29 and the 25 takes XT-002 on hard on October 4. Four of these logs name no mode.",
         ticks: [
           tick("25-player bosses", zeug25[0].kills, on(zeug25, "2026-10-04").kills, "higher"),
-          tick("10-player hard modes learned", learned(3, "2026-09-23"), learned(3, "2026-11-04"), "higher"),
+          tick("10-player hard modes learned", learned(3, "2026-09-23"), learned(3, "2026-10-14"), "higher"),
         ],
       },
       {
-        when: "November 5 to 12",
-        from: "2026-11-04",
+        when: "October 15 to November 12",
+        from: "2026-10-14",
         to: "2026-11-18",
-        title: "The 10 finishes its hard modes",
-        text: `Eight hard kills on November 5 and all nine on November 12, with ${algalonPulls(on(zeug10, "2026-11-12")).length} pulls on Algalon the same night.`,
+        title: "The 10 takes the hard modes",
+        text: `Eight hard kills on October 15, every one but Yogg-Saron. He falls on November 12, with ${algalonPulls(on(zeug10, "2026-11-12")).length} pulls on Algalon the same night.`,
         ticks: [
           tick("10-player hard kills", hardKills(on(zeug10, "2026-09-29")), hardKills(on(zeug10, "2026-11-12")), "higher"),
-          tick("10-player hard modes learned", learned(3, "2026-11-04"), learned(3, "2026-11-18"), "higher"),
+          tick("10-player hard modes learned", learned(3, "2026-10-14"), learned(3, "2026-11-18"), "higher"),
         ],
       },
       {

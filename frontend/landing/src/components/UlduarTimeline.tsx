@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { useState } from "react";
-import { ALGALON, GOLD, HARD, algalonKill, day, groupOf, groups, hardKills, pullsOf, report, runs, type Group, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, HARD, algalonKill, day, groupOf, groups, hardKills, pullsOf, report, runs, unmarked, type Group, type Run } from "../data/ulduar";
 import { lockoutWeeks } from "../data/ulduarWeeks";
 
 // One column per weekly lockout, one row per raid. A week's raids sit side by side in its cell, so two raids in
@@ -23,9 +23,9 @@ function Dot({ run, active }: { run: Run; active: boolean }) {
   return (
     <span
       className="relative flex size-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums"
-      style={{ ...fill(hardKills(run)), boxShadow: ring }}
+      style={{ ...(unmarked(run) ? { border: "1px dashed #8a8580", color: "#a8a29e" } : fill(hardKills(run))), boxShadow: ring }}
     >
-      {hardKills(run)}
+      {unmarked(run) ? "?" : hardKills(run)}
       {run.slug === algalonKill.slug && <Star aria-hidden="true" className="absolute -right-2 -top-2 size-4" style={{ color: GOLD, fill: GOLD }} />}
     </span>
   );
@@ -60,7 +60,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                       <button
                         key={run.slug}
                         type="button"
-                        aria-label={`${group.name}, ${localDay.format(Date.parse(run.start))}: ${hardKills(run)} hard-mode kills, ${run.kills} bosses`}
+                        aria-label={`${group.name}, ${localDay.format(Date.parse(run.start))}: ${unmarked(run) ? "modes not in the log" : `${hardKills(run)} hard-mode kills`}, ${run.kills} bosses`}
                         onMouseEnter={() => setActive({ run, group, week })}
                         onFocus={() => setActive({ run, group, week })}
                         onClick={() => setActive({ run, group, week })}
@@ -77,7 +77,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                       </p>
                       <dl className="grid grid-cols-3 gap-x-3 px-3 pt-2 tabular-nums">
                         {[
-                          { label: "on hard mode", value: hardKills(active.run), color: HARD },
+                          { label: "on hard mode", value: unmarked(active.run) ? "?" : hardKills(active.run), color: HARD },
                           { label: "of 14 bosses", value: active.run.kills, color: undefined },
                           { label: "wipes", value: active.run.wipes, color: undefined },
                         ].map(({ label, value, color }) => (
@@ -88,7 +88,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                         ))}
                       </dl>
                       <p className="flex justify-between gap-3 px-3 pb-2 pt-1.5 text-xs text-muted-foreground">
-                        <span>{active.run.slug === algalonKill.slug ? "Algalon killed" : pulledAlgalon(active.run) ? "Algalon pulled" : `${active.run.roster.length} characters`}</span>
+                        <span>{active.run.slug === algalonKill.slug ? "Algalon killed" : pulledAlgalon(active.run) ? "Algalon pulled" : unmarked(active.run) ? "Modes not in this log" : `${active.run.roster.length} characters`}</span>
                         <a className="shrink-0 text-[#94c9e3] underline-offset-4 hover:underline" href={report(active.run.slug)}>
                           Open report ↗
                         </a>
@@ -109,6 +109,10 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
               {hard}
             </span>
           ))}
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="flex size-5 items-center justify-center rounded-full border border-dashed border-[#8a8580] text-[11px]">?</span>
+          Modes not in the log
         </span>
         <span className="flex items-center gap-2">
           <span className="size-4 rounded-full" style={{ boxShadow: `inset 0 0 0 2px ${GOLD}` }} />

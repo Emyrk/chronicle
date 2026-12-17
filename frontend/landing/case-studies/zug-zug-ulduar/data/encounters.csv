@@ -325,23 +325,23 @@ gbiCRw3K8wox0M19,10,7b80e6cb-9221-4b6a-b52e-695724a5955c,Yogg-Saron,2026-10-10T0
 gbiCRw3K8wox0M19,10,0ddf0038-9077-4db5-960d-4d0bbd7471ca,Yogg-Saron,2026-10-10T03:50:21.755Z,127415,wipe,,unknown,6,
 gbiCRw3K8wox0M19,10,73783df5-d2ff-4fe3-b27a-ee41335e3970,Yogg-Saron,2026-10-10T03:53:32.014Z,466794,clean,lights_4,other_variant,1,49
 H1LeLePIxu4ZAT0O,10,f6299919-833d-4539-804a-0879444026a4,Flame Leviathan,2026-10-15T17:05:26.625Z,163206,wipe,,unknown,8,
-H1LeLePIxu4ZAT0O,10,c8dc0a42-fc84-4e08-b159-82effa49487e,Flame Leviathan,2026-10-15T17:09:33.708Z,218182,clean,,unknown,4,38
-H1LeLePIxu4ZAT0O,10,3378d6ac-d47e-4c1b-ab80-f38582af8e36,XT-002 Deconstructor,2026-10-15T17:20:22.31Z,267374,clean,,unknown,0,75
-H1LeLePIxu4ZAT0O,10,9b86a9d1-7bee-413f-b9b7-977b4cfdf636,Assembly of Iron,2026-10-15T17:30:56.098Z,257345,clean,,unknown,1,57
+H1LeLePIxu4ZAT0O,10,c8dc0a42-fc84-4e08-b159-82effa49487e,Flame Leviathan,2026-10-15T17:09:33.708Z,218182,clean,towers_4,variant,4,38
+H1LeLePIxu4ZAT0O,10,3378d6ac-d47e-4c1b-ab80-f38582af8e36,XT-002 Deconstructor,2026-10-15T17:20:22.31Z,267374,clean,hard,variant,0,75
+H1LeLePIxu4ZAT0O,10,9b86a9d1-7bee-413f-b9b7-977b4cfdf636,Assembly of Iron,2026-10-15T17:30:56.098Z,257345,clean,hard,variant,1,57
 H1LeLePIxu4ZAT0O,10,fc2ce8a2-3f32-4cd1-b94d-4b61944665c4,Kologarn,2026-10-15T17:38:36.858Z,110964,clean,,unknown,0,71
 H1LeLePIxu4ZAT0O,10,7a2cf592-5e34-496f-80cc-a5d5a643d367,Auriaya,2026-10-15T17:45:53.987Z,108710,clean,,unknown,0,61
-H1LeLePIxu4ZAT0O,10,0401b50e-8da2-457e-9a2d-75d4d3625553,Hodir,2026-10-15T17:55:33.912Z,134068,clean,,unknown,0,85
-H1LeLePIxu4ZAT0O,10,917f4e80-9ad3-4cc4-b28e-7cc116bca128,Thorim,2026-10-15T18:03:12.208Z,268872,clean,,unknown,0,77
-H1LeLePIxu4ZAT0O,10,927a1206-684a-4b12-bc3b-acc309c0ff12,Freya,2026-10-15T18:15:47.893Z,393714,clean,,unknown,0,43
+H1LeLePIxu4ZAT0O,10,0401b50e-8da2-457e-9a2d-75d4d3625553,Hodir,2026-10-15T17:55:33.912Z,134068,clean,hard,variant,0,85
+H1LeLePIxu4ZAT0O,10,917f4e80-9ad3-4cc4-b28e-7cc116bca128,Thorim,2026-10-15T18:03:12.208Z,268872,clean,hard,variant,0,77
+H1LeLePIxu4ZAT0O,10,927a1206-684a-4b12-bc3b-acc309c0ff12,Freya,2026-10-15T18:15:47.893Z,393714,clean,trees_3,variant,0,43
 H1LeLePIxu4ZAT0O,10,d0ce2a4a-4129-4253-ae0a-7f9985fd074a,Mimiron,2026-10-15T18:38:29.392Z,349973,wipe,,unknown,10,
 H1LeLePIxu4ZAT0O,10,7802c231-5889-46b2-a460-5ddccebff5d1,Mimiron,2026-10-15T18:47:05.474Z,135284,wipe,,unknown,9,
 H1LeLePIxu4ZAT0O,10,05635d56-1a05-4fce-ba63-9f7271e69b47,Mimiron,2026-10-15T18:52:04.617Z,153092,wipe,,unknown,11,
 H1LeLePIxu4ZAT0O,10,c4dbac8f-c4db-4f51-a679-18de40de829a,Mimiron,2026-10-15T18:56:55.337Z,260021,wipe,,unknown,10,
 H1LeLePIxu4ZAT0O,10,e47a3faf-859f-4653-b3eb-f9745c077717,Mimiron,2026-10-15T19:02:57.574Z,609633,wipe,,unknown,12,
 H1LeLePIxu4ZAT0O,10,6a0eb2ea-9509-45ce-9f16-838f7ba7a27b,Mimiron,2026-10-15T19:15:12.994Z,433262,wipe,,unknown,8,
-H1LeLePIxu4ZAT0O,10,1f059c69-a447-4bf8-b24e-f2d8f722fccf,Mimiron,2026-10-15T19:24:07.421Z,302090,clean,,unknown,0,93
-H1LeLePIxu4ZAT0O,10,a21fd828-1aee-4934-bb53-17ff01161bc7,General Vezax,2026-10-15T19:42:18.252Z,373951,clean,,unknown,4,13
-H1LeLePIxu4ZAT0O,10,e3131f3e-33bd-4116-9dae-b8919c3ebe2f,Yogg-Saron,2026-10-15T19:51:30.13Z,455185,clean,,unknown,1,65
+H1LeLePIxu4ZAT0O,10,1f059c69-a447-4bf8-b24e-f2d8f722fccf,Mimiron,2026-10-15T19:24:07.421Z,302090,clean,hard,variant,0,93
+H1LeLePIxu4ZAT0O,10,a21fd828-1aee-4934-bb53-17ff01161bc7,General Vezax,2026-10-15T19:42:18.252Z,373951,clean,hard,variant,4,13
+H1LeLePIxu4ZAT0O,10,e3131f3e-33bd-4116-9dae-b8919c3ebe2f,Yogg-Saron,2026-10-15T19:51:30.13Z,455185,clean,lights_4,other_variant,1,65
 yuNVrF8RtbJuJAGe,10,6cb8afe0-6751-4940-84d2-1cfa7ba42a40,Flame Leviathan,2026-10-17T00:25:44.958Z,102434,wipe,,unknown,1,
 yuNVrF8RtbJuJAGe,10,fd5735fb-4d58-4ab6-9fb8-614d2ab1b6c8,Flame Leviathan,2026-10-17T00:54:33.852Z,178067,wipe,,unknown,6,
 yuNVrF8RtbJuJAGe,10,fafef449-ea15-44ca-a31c-115da58c1f67,Flame Leviathan,2026-10-17T00:59:08.872Z,275615,clean,towers_4,variant,0,4
@@ -377,18 +377,18 @@ z8f-jPPQCuOgFB-7,25,1a5edceb-6c86-47ac-a8d5-155170ca712a,Hodir,2026-10-22T02:51:
 z8f-jPPQCuOgFB-7,25,9223a96c-6386-4547-9dc6-e408c60f4fb8,Thorim,2026-10-22T03:00:07.613Z,371038,clean,hard,variant,4,44
 z8f-jPPQCuOgFB-7,25,e42aeb85-a13e-4236-a9ed-1933a384c661,General Vezax,2026-10-22T03:19:49.106Z,624847,partial,hard,variant,19,
 _6IEczuatVqARLUe,10,01634d26-6f74-4dcc-bbdd-c809c40607a4,Flame Leviathan,2026-10-23T16:50:38.687Z,83161,reset,,unknown,0,
-_6IEczuatVqARLUe,10,c1cae970-2f3f-46e3-a74f-fd8e7f07dc94,Flame Leviathan,2026-10-23T17:05:12.475Z,265158,clean,,unknown,4,8
+_6IEczuatVqARLUe,10,c1cae970-2f3f-46e3-a74f-fd8e7f07dc94,Flame Leviathan,2026-10-23T17:05:12.475Z,265158,clean,towers_4,variant,4,8
 _6IEczuatVqARLUe,10,dfd43630-fcb0-417f-a014-4ee1fbbeade0,Razorscale,2026-10-23T17:13:03.463Z,285535,clean,,unknown,0,15
-_6IEczuatVqARLUe,10,c2ea8699-14a8-47ee-9806-88b892943036,XT-002 Deconstructor,2026-10-23T17:22:47.674Z,446947,clean,,unknown,4,0
+_6IEczuatVqARLUe,10,c2ea8699-14a8-47ee-9806-88b892943036,XT-002 Deconstructor,2026-10-23T17:22:47.674Z,446947,clean,hard,variant,4,0
 _6IEczuatVqARLUe,10,96a0369a-2ba7-4b12-b032-482168228509,Kologarn,2026-10-23T17:37:39.433Z,146972,clean,,unknown,0,8
 _6IEczuatVqARLUe,10,f08271d9-c8a4-4fac-b350-921b8d91daec,Auriaya,2026-10-23T17:44:30.574Z,145515,clean,,unknown,0,12
 _6IEczuatVqARLUe,10,1aacf67b-c6b6-4032-a64e-9205bd25f59e,Hodir,2026-10-23T17:56:47.267Z,219769,wipe,,unknown,10,
 _6IEczuatVqARLUe,10,e41cad59-565e-404e-ba3e-caf9d109ba93,Hodir,2026-10-23T18:03:28.925Z,258423,wipe,,unknown,10,
 _6IEczuatVqARLUe,10,92de392d-247b-478d-85f0-36ed615835cb,Hodir,2026-10-23T18:10:16.369Z,216002,wipe,,unknown,7,
-_6IEczuatVqARLUe,10,e8aa9ff4-9f88-49c9-ad9d-68545d554786,Hodir,2026-10-23T18:16:05.037Z,216341,clean,,unknown,3,11
+_6IEczuatVqARLUe,10,e8aa9ff4-9f88-49c9-ad9d-68545d554786,Hodir,2026-10-23T18:16:05.037Z,216341,clean,normal,other_variant,3,11
 _6IEczuatVqARLUe,10,583ec256-054f-4837-b712-11aa4720a944,Thorim,2026-10-23T18:24:52.062Z,313468,wipe,,unknown,9,
-_6IEczuatVqARLUe,10,ad6fc270-340e-44f5-b12f-ece1c0166ed0,Thorim,2026-10-23T18:34:16.642Z,395220,clean,,unknown,2,0
-_6IEczuatVqARLUe,10,f0a9ebbe-c08c-4610-9ba7-c8b9d37fd109,Assembly of Iron,2026-10-23T18:47:05.416Z,280715,clean,,unknown,0,27
+_6IEczuatVqARLUe,10,ad6fc270-340e-44f5-b12f-ece1c0166ed0,Thorim,2026-10-23T18:34:16.642Z,395220,clean,hard,variant,2,0
+_6IEczuatVqARLUe,10,f0a9ebbe-c08c-4610-9ba7-c8b9d37fd109,Assembly of Iron,2026-10-23T18:47:05.416Z,280715,clean,hard,variant,0,27
 _6IEczuatVqARLUe,10,9bea62a2-dbbf-4f36-b14c-e2a33e7714bc,Freya,2026-10-23T19:00:23.216Z,236044,wipe,,unknown,10,
 _6IEczuatVqARLUe,10,ce9ba3d3-a2cb-4f63-9633-78f18c5625cb,Freya,2026-10-23T19:06:27.766Z,216167,wipe,,unknown,5,
 _6IEczuatVqARLUe,10,b344ffd9-7a3a-43c2-a789-f40f3fb796f0,Freya,2026-10-23T19:13:01.263Z,138437,wipe,,unknown,7,
@@ -397,8 +397,8 @@ _6IEczuatVqARLUe,10,5726d609-bc37-4e03-8400-29174babcf01,Freya,2026-10-23T19:20:
 _6IEczuatVqARLUe,10,25ca252a-950a-43e9-a49b-eb6335940f8e,Elder Stonebark,2026-10-23T19:24:33.827Z,79900,clean,,unknown,1,7
 _6IEczuatVqARLUe,10,f6acde24-19a7-4f07-8804-34ecd61f0e24,Elder Ironbranch,2026-10-23T19:26:36.873Z,54108,clean,,unknown,0,38
 _6IEczuatVqARLUe,10,2a2b366d-fc39-453f-8248-a3deb55b7bff,Elder Brightleaf,2026-10-23T19:28:41.067Z,73085,clean,,unknown,0,41
-_6IEczuatVqARLUe,10,bfd2897f-6e2a-4293-a663-c67e72305ac1,Freya,2026-10-23T19:30:35.501Z,311267,clean,,unknown,0,74
-_6IEczuatVqARLUe,10,1d10e80f-7629-4dbe-8501-9ae54616620a,Mimiron,2026-10-23T19:44:15.831Z,386545,clean,,unknown,2,40
+_6IEczuatVqARLUe,10,bfd2897f-6e2a-4293-a663-c67e72305ac1,Freya,2026-10-23T19:30:35.501Z,311267,clean,trees_0,other_variant,0,74
+_6IEczuatVqARLUe,10,1d10e80f-7629-4dbe-8501-9ae54616620a,Mimiron,2026-10-23T19:44:15.831Z,386545,clean,normal,other_variant,2,40
 _6IEczuatVqARLUe,10,64aa8f0e-51ff-438e-bcee-0bfaa8651b06,General Vezax,2026-10-23T20:09:03.818Z,385142,wipe,,unknown,10,
 _6IEczuatVqARLUe,10,8ca980af-2aa1-4375-ba8a-7bb752a58f8d,General Vezax,2026-10-23T20:19:08.583Z,352789,wipe,,unknown,4,
 BzCrztckhoEaKkMQ,10,20c8f6ef-4774-4d1f-b789-cf3d00d736b7,Flame Leviathan,2026-10-26T00:31:47.372Z,187584,clean,towers_4,variant,0,38
@@ -440,26 +440,26 @@ BzCrztckhoEaKkMQ,10,49d660a7-5cec-408f-b241-b43f67d59579,Algalon the Observer,20
 5qmPS2lu8uHrbUQn,25,b6db4a5a-db09-4250-98cd-0792ea760e6c,Yogg-Saron,2026-10-29T03:14:31.683Z,930336,clean,lights_1,variant,10,6
 JXiIvX9Ue3oqFGKZ,10,44ff66f8-12e7-40ac-a133-515d01738f89,Flame Leviathan,2026-10-29T17:43:09.752Z,85969,reset,,unknown,0,
 JXiIvX9Ue3oqFGKZ,10,02953f9b-eb8a-43a9-bda2-34c0ef1e8b73,Flame Leviathan,2026-10-29T17:58:08.185Z,410943,wipe,,unknown,10,
-JXiIvX9Ue3oqFGKZ,10,872f5916-098e-468f-b69d-e18cae4d0712,Flame Leviathan,2026-10-29T18:06:12.34Z,234769,clean,,unknown,2,26
+JXiIvX9Ue3oqFGKZ,10,872f5916-098e-468f-b69d-e18cae4d0712,Flame Leviathan,2026-10-29T18:06:12.34Z,234769,clean,towers_4,variant,2,26
 JXiIvX9Ue3oqFGKZ,10,eec735e8-32f7-4205-93fa-ffcf911e1812,Razorscale,2026-10-29T18:12:46.455Z,156604,clean,,unknown,0,86
-JXiIvX9Ue3oqFGKZ,10,836f1001-3204-4c4f-8f2f-1d9048069869,XT-002 Deconstructor,2026-10-29T18:19:22.534Z,292752,clean,,unknown,0,48
-JXiIvX9Ue3oqFGKZ,10,cabe948e-3889-48d6-b092-725bfd4bd36d,Assembly of Iron,2026-10-29T18:28:52.349Z,275121,clean,,unknown,0,30
+JXiIvX9Ue3oqFGKZ,10,836f1001-3204-4c4f-8f2f-1d9048069869,XT-002 Deconstructor,2026-10-29T18:19:22.534Z,292752,clean,hard,variant,0,48
+JXiIvX9Ue3oqFGKZ,10,cabe948e-3889-48d6-b092-725bfd4bd36d,Assembly of Iron,2026-10-29T18:28:52.349Z,275121,clean,hard,variant,0,30
 JXiIvX9Ue3oqFGKZ,10,937c1f2f-9e3a-44c2-a077-cd1393aae9e7,Kologarn,2026-10-29T18:40:19.164Z,109488,clean,,unknown,0,56
 JXiIvX9Ue3oqFGKZ,10,95aee6fd-1e0c-4b2b-ba0e-ca5047d2fdec,Auriaya,2026-10-29T18:47:25.215Z,96743,clean,,unknown,0,78
-JXiIvX9Ue3oqFGKZ,10,43dcd86f-07dc-4b1a-b79e-36faf6ded09f,Hodir,2026-10-29T18:54:55.274Z,147591,clean,,unknown,0,55
-JXiIvX9Ue3oqFGKZ,10,56d12208-82c9-4de7-a77c-4fa102729ece,Thorim,2026-10-29T19:03:02.385Z,276198,clean,,unknown,0,62
+JXiIvX9Ue3oqFGKZ,10,43dcd86f-07dc-4b1a-b79e-36faf6ded09f,Hodir,2026-10-29T18:54:55.274Z,147591,clean,hard,variant,0,55
+JXiIvX9Ue3oqFGKZ,10,56d12208-82c9-4de7-a77c-4fa102729ece,Thorim,2026-10-29T19:03:02.385Z,276198,clean,hard,variant,0,62
 JXiIvX9Ue3oqFGKZ,10,07c4d4ab-6ba0-4df9-a226-251fc8e1ccbc,Freya,2026-10-29T19:14:35.11Z,300813,wipe,,unknown,12,
 JXiIvX9Ue3oqFGKZ,10,bb02f878-c83f-4317-be78-a8791a48689a,Freya,2026-10-29T19:22:58.926Z,111955,wipe,,unknown,9,
-JXiIvX9Ue3oqFGKZ,10,091645da-c15c-4477-88bf-f0dcb26e1147,Freya,2026-10-29T19:27:00.737Z,407021,clean,,unknown,0,37
+JXiIvX9Ue3oqFGKZ,10,091645da-c15c-4477-88bf-f0dcb26e1147,Freya,2026-10-29T19:27:00.737Z,407021,clean,trees_3,variant,0,37
 JXiIvX9Ue3oqFGKZ,10,2c9836a7-647e-45a6-b141-51ef48d27be7,Mimiron,2026-10-29T19:48:29.688Z,550011,wipe,,unknown,11,
 JXiIvX9Ue3oqFGKZ,10,361fbac1-84ce-4e3f-96ea-3b38f4a238f5,Mimiron,2026-10-29T20:00:13.401Z,518218,wipe,,unknown,12,
 JXiIvX9Ue3oqFGKZ,10,f9727530-21f1-4202-a2c2-2fdfe1228154,Mimiron,2026-10-29T20:11:09.161Z,346194,wipe,,unknown,11,
-JXiIvX9Ue3oqFGKZ,10,51809f33-e023-4612-9d7d-78bceff60a51,Mimiron,2026-10-29T20:20:00.075Z,518023,clean,,unknown,5,8
-JXiIvX9Ue3oqFGKZ,10,38daea03-400f-4d62-84f5-02479fc0a22b,General Vezax,2026-10-29T20:46:30.596Z,254959,clean,,unknown,3,61
+JXiIvX9Ue3oqFGKZ,10,51809f33-e023-4612-9d7d-78bceff60a51,Mimiron,2026-10-29T20:20:00.075Z,518023,clean,hard,variant,5,8
+JXiIvX9Ue3oqFGKZ,10,38daea03-400f-4d62-84f5-02479fc0a22b,General Vezax,2026-10-29T20:46:30.596Z,254959,clean,hard,variant,3,61
 JXiIvX9Ue3oqFGKZ,10,44244a4f-5ea4-4b40-9044-c0875dbbc3a0,Yogg-Saron,2026-10-29T20:54:47.42Z,561236,wipe,,unknown,13,
 JXiIvX9Ue3oqFGKZ,10,64ea08b7-6ca1-4c13-909a-931453ff85b9,Yogg-Saron,2026-10-29T21:06:00.446Z,245857,wipe,,unknown,8,
 JXiIvX9Ue3oqFGKZ,10,5396928f-d46e-4c57-8c3c-6cfe6a89c49e,Yogg-Saron,2026-10-29T21:12:25.905Z,125015,wipe,,unknown,1,
-JXiIvX9Ue3oqFGKZ,10,cb6aac0d-4113-48f3-88c0-8b286b4980fb,Yogg-Saron,2026-10-29T21:14:59.098Z,393325,clean,,unknown,1,94
+JXiIvX9Ue3oqFGKZ,10,cb6aac0d-4113-48f3-88c0-8b286b4980fb,Yogg-Saron,2026-10-29T21:14:59.098Z,393325,clean,lights_4,other_variant,1,94
 ha1v-ubejXI-cmuC,10,bf6e29a0-9513-421a-bc24-bdf1b04968c6,Flame Leviathan,2026-10-31T00:14:59.727Z,60000,reset,,unknown,0,
 ha1v-ubejXI-cmuC,10,2afcf27a-a11f-4d14-9e7e-373da38c706d,Flame Leviathan,2026-10-31T00:34:59.599Z,253217,wipe,,unknown,9,
 ha1v-ubejXI-cmuC,10,90d5e30b-f82d-454f-9902-e5dcdcac6c22,Flame Leviathan,2026-10-31T00:40:53.319Z,302632,wipe,,unknown,7,
