@@ -34,8 +34,8 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 		}{
 			{259867, "Chillhowl", "Chillhowl", false},
 			{259913, "Umbrinoth", "Umbrinoth", false},
-			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", true},
-			{271308, "Broodweaver Arrax", "Khalith the Dreadspinner", true},
+			{259902, "Khalith the Dreadspinner", "Khalith the Dreadspinner", false},
+			{271308, "Broodweaver Arrax", "Khalith the Dreadspinner", false},
 			{259907, "Amethrax", "Amethrax", false},
 			{259905, "Ravus", "Ravus and Darlissa", true},
 			{259906, "Darlissa", "Ravus and Darlissa", true},

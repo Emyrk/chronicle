@@ -2,6 +2,7 @@ package creatures
 
 import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/database"
 )
 
@@ -161,7 +162,22 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 		)...)
 	}
 
+	if flavor.Has(database.FlavorWoWForever) {
+		cres = append(cres, characters.CreatureFactories(newBarrowDeepsBoss)...)
+	}
 	return cres
+}
+
+func newBarrowDeepsBoss(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	const khalith, arrax = 259902, 271308
+	entry, _ := id.GetEntry()
+	switch entry {
+	case khalith:
+		return characters.NewPairedBoss(characters.NewCommonCharacter(id, all), arrax), true
+	case arrax:
+		return characters.NewPairedBoss(characters.NewCommonCharacter(id, all), khalith), true
+	}
+	return nil, false
 }
 
 // TurtleCharacterFactories is a convenience alias for

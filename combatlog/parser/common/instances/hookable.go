@@ -757,7 +757,12 @@ func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 		return false
 	}
 	identity := h.IdentifyUnit(slain.Victim)
-	return identity.Boss && !identity.BossDeathDoesNotEndEncounter && !h.activeBossExcept(slain.Victim) && !h.hasPendingBossMarker()
+	if !identity.Boss || identity.BossDeathDoesNotEndEncounter || h.activeBossExcept(slain.Victim) || h.hasPendingBossMarker() {
+		return false
+	}
+	char, _ := h.Characters.Get(slain.Victim)
+	rule, custom := char.(characters.DeathCompletion)
+	return !custom || rule.ReadyForFinalDeath(h.currentFight.ActiveHostiles)
 }
 
 // WoW Forever can emit a successful ENCOUNTER_END a few milliseconds before
@@ -798,6 +803,16 @@ func (h *Hookable) flushDeferredEncounterEndBefore(m messages.Message) error {
 		return nil
 	}
 
+	// A character waiting for a final death can outlive the normal reorder
+	// window. Fall back to the marker on expiry, a new boundary, or EOF.
+	if !nextIsBoundary && !h.finalizing && delay > bossDeathEncounterEndGrace && h.currentFight != nil {
+		for id := range h.currentFight.ActiveHostiles {
+			char, _ := h.Characters.Get(id)
+			if rule, ok := char.(characters.DeathCompletion); ok && char.IsActive() && !char.ActivityTimeoutDue(m.Date()) && rule.ReadyForFinalDeath(h.currentFight.ActiveHostiles) {
+				return nil
+			}
+		}
+	}
 	h.deferredEncounterEnd = nil
 	h.flushingDeferredEnd = true
 	defer func() { h.flushingDeferredEnd = false }()

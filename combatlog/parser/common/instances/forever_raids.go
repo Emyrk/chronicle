@@ -65,9 +65,9 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		259867: {Name: "Chillhowl", EncounterName: "Chillhowl", Affiliation: types.AffiliationHostile, Boss: true},
 		259913: {Name: "Umbrinoth", EncounterName: "Umbrinoth", Affiliation: types.AffiliationHostile, Boss: true},
 		// Khalith can die while Arrax survives and the group wipes. Neither death
-		// alone completes this encounter; preserve the explicit END outcome.
-		259902: {Name: "Khalith the Dreadspinner", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
-		271308: {Name: "Broodweaver Arrax", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		// alone completes this encounter. The second death does.
+		259902: {Name: "Khalith the Dreadspinner", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true},
+		271308: {Name: "Broodweaver Arrax", EncounterName: "Khalith the Dreadspinner", Affiliation: types.AffiliationHostile, Boss: true},
 		259907: {Name: "Amethrax", EncounterName: "Amethrax", Affiliation: types.AffiliationHostile, Boss: true},
 		// Paired completion is unresolved; neither actor's death alone should end the encounter.
 		259905: {Name: "Ravus", EncounterName: "Ravus and Darlissa", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
