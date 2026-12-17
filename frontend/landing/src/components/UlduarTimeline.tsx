@@ -7,8 +7,10 @@ import { lockoutWeeks } from "../data/ulduarWeeks";
 // one week never overlap.
 const weeks = lockoutWeeks(runs);
 const teams = [{ rows: groups.slice(0, 2) }, { rows: groups.slice(2) }];
-// A report with no modes in it: the kills are real, their difficulty is unknown.
-const unmarked = (run: Run) => unknownKills(run) >= 5;
+// A report that leaves the mode off most kills: the hard kills it does name are a floor, shown as "4+".
+// With none named at all it is a "?".
+const partial = (run: Run) => unknownKills(run) >= 5;
+const count = (run: Run) => (partial(run) ? (hardKills(run) ? `${hardKills(run)}+` : "?") : `${hardKills(run)}`);
 const pulledAlgalon = (run: Run) => pullsOf(run).some((p) => p.boss === ALGALON);
 
 // The hover card only renders after a hover or tap, so it can use the reader's own time zone.
@@ -24,10 +26,10 @@ function Dot({ run, active }: { run: Run; active: boolean }) {
   const ring = active ? "0 0 0 2px #fff" : pulledAlgalon(run) ? `0 0 0 2px ${GOLD}` : undefined;
   return (
     <span
-      className="relative flex size-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums"
-      style={{ ...(unmarked(run) ? { border: "1px dashed #8a8580", color: "#a8a29e" } : fill(hardKills(run))), boxShadow: ring }}
+      className="relative flex size-6 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums"
+      style={{ ...(count(run) === "?" ? { color: "#a8a29e" } : fill(hardKills(run))), border: partial(run) ? "1px dashed #d6d3d1" : undefined, boxShadow: ring }}
     >
-      {unmarked(run) ? "?" : hardKills(run)}
+      {count(run)}
       {run.slug === algalonKill.slug && <Star aria-hidden="true" className="absolute -right-2 -top-2 size-4" style={{ color: GOLD, fill: GOLD }} />}
     </span>
   );
@@ -62,7 +64,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                       <button
                         key={run.slug}
                         type="button"
-                        aria-label={`${group.name}, ${localDay.format(Date.parse(run.start))}: ${unmarked(run) ? "modes not in the log" : `${hardKills(run)} hard-mode kills`}, ${run.kills} bosses`}
+                        aria-label={`${group.name}, ${localDay.format(Date.parse(run.start))}: ${count(run) === "?" ? "modes not in the log" : `${count(run)} hard-mode kills`}, ${run.kills} bosses`}
                         onMouseEnter={() => setActive({ run, group, week })}
                         onFocus={() => setActive({ run, group, week })}
                         onClick={() => setActive({ run, group, week })}
@@ -79,7 +81,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                       </p>
                       <dl className="grid grid-cols-3 gap-x-3 px-3 pt-2 tabular-nums">
                         {[
-                          { label: "on hard mode", value: unmarked(active.run) ? "?" : hardKills(active.run), color: HARD },
+                          { label: "on hard mode", value: count(active.run), color: HARD },
                           { label: "of 14 bosses", value: active.run.kills, color: undefined },
                           { label: "wipes", value: active.run.wipes, color: undefined },
                         ].map(({ label, value, color }) => (
@@ -90,7 +92,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                         ))}
                       </dl>
                       <p className="flex justify-between gap-3 px-3 pb-2 pt-1.5 text-xs text-muted-foreground">
-                        <span>{active.run.slug === algalonKill.slug ? "Algalon killed" : pulledAlgalon(active.run) ? "Algalon pulled" : unmarked(active.run) ? "Modes not in this log" : `${active.run.roster.length} characters`}</span>
+                        <span>{active.run.slug === algalonKill.slug ? "Algalon killed" : pulledAlgalon(active.run) ? "Algalon pulled" : partial(active.run) ? `${unknownKills(active.run)} kills with no mode in the log` : `${active.run.roster.length} characters`}</span>
                         <a className="shrink-0 text-[#94c9e3] underline-offset-4 hover:underline" href={report(active.run.slug)}>
                           Open report ↗
                         </a>
@@ -113,8 +115,9 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
           ))}
         </span>
         <span className="flex items-center gap-2">
-          <span className="flex size-5 items-center justify-center rounded-full border border-dashed border-[#8a8580] text-[11px]">?</span>
-          Mode not in the log
+          <span className="flex size-5 items-center justify-center rounded-full border border-dashed border-[#d6d3d1] text-[10px] font-semibold" style={fill(4)}>4+</span>
+          <span className="flex size-5 items-center justify-center rounded-full border border-dashed border-[#d6d3d1] text-[11px]">?</span>
+          Some kills have no mode in the log
         </span>
         <span className="flex items-center gap-2">
           <span className="size-4 rounded-full" style={{ boxShadow: `inset 0 0 0 2px ${GOLD}` }} />
