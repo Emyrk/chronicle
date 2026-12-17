@@ -1,4 +1,5 @@
 import type { RaceFilter } from "../raceFilter"
+import { Popover } from "radix-ui"
 import { Fragment, useState, type ReactNode } from "react"
 import { ChevronDown, ChevronRight, RotateCcw, SlidersHorizontal, UserRound } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -63,7 +64,6 @@ export function ScopeBar({
   compactIndicator?: ReactNode
 }) {
   const ALL = "all"
-  const [compactOpen, setCompactOpen] = useState(false)
   const controls = (
     <>
       {showBoss && (
@@ -122,24 +122,25 @@ export function ScopeBar({
   if (compact) {
     return (
       <div className="relative border-t border-white/10 bg-card/90 backdrop-blur-sm" role="group" aria-label="Leaderboard scope">
-        <button
-          type="button"
-          aria-expanded={compactOpen}
-          aria-controls="leaderboard-mobile-filters"
-          onClick={() => setCompactOpen((open) => !open)}
-          className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-white/[.03]"
-        >
-          <SlidersHorizontal className="size-4 shrink-0 text-primary" aria-hidden />
-          <span className="text-xs font-semibold">Filters</span>
-          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{compactSummary}</span>
-          {compactIndicator}
-          <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", compactOpen && "rotate-180")} aria-hidden />
-        </button>
-        {compactOpen && (
-          <div id="leaderboard-mobile-filters" className="flex flex-wrap items-center gap-2 border-t border-white/5 px-3 py-3">
-            {controls}
-          </div>
-        )}
+        <Popover.Root>
+          <Popover.Trigger className="group flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-white/[.03]">
+            <SlidersHorizontal className="size-4 shrink-0 text-primary" aria-hidden />
+            <span className="text-xs font-semibold">Filters</span>
+            <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{compactSummary}</span>
+            {compactIndicator}
+            <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+          </Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content
+              aria-label="Leaderboard filters"
+              sideOffset={4}
+              collisionPadding={8}
+              className="styled-scrollbar z-50 flex max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] flex-wrap items-center gap-2 overflow-y-auto overscroll-contain rounded-md border border-white/10 bg-card p-3 shadow-xl"
+            >
+              {controls}
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
       </div>
     )
   }
