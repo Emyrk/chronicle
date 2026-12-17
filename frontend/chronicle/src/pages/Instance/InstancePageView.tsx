@@ -1873,6 +1873,15 @@ function EncounterDetail({
     }];
   };
 
+  const pickerDone = (
+    <PopoverPrimitive.Close asChild>
+      <Button size="sm" className="ml-auto h-7 shrink-0 gap-1 px-3">
+        <Check className="h-3.5 w-3.5" />
+        Done
+      </Button>
+    </PopoverPrimitive.Close>
+  );
+
   // Selected encounters are shown in the sidebar; only durations are surfaced here.
   const durations = (
     <div className={cn("flex items-center whitespace-nowrap text-muted-foreground", isMobile ? "gap-3 text-xs" : "gap-4 text-sm")}>
@@ -1941,8 +1950,8 @@ function EncounterDetail({
               <div className={cn("flex items-center gap-3", isMobile && "min-w-0 flex-1")}>
                 <TabsList className={cn("h-auto gap-2 bg-transparent p-0", isMobile && "grid w-full grid-cols-3 items-stretch")}>
                   {isMobile && onOpenEncounters && (
-                    <button type="button" onClick={onOpenEncounters} className={cn(MOBILE_SELECTOR_BUTTON, "border-primary/60 bg-primary/15 hover:bg-primary/25")}>
-                      <span className={MOBILE_SELECTOR_LABEL}><List className="h-4 w-4 text-primary" />Encounters</span>
+                    <button type="button" onClick={onOpenEncounters} className={cn(MOBILE_SELECTOR_BUTTON, "border-primary/50 bg-primary-darker hover:bg-primary-darker/90")}>
+                      <span className={cn(MOBILE_SELECTOR_LABEL, "text-primary-foreground/75")}><List className="h-4 w-4" />Encounters</span>
                       <span className={MOBILE_SELECTOR_VALUE}>
                         {encounters.length === 1 ? encounters[0].name : selectionSummary(encounters.length === instance.encounters.length ? 0 : encounters.length, instance.encounters.length)}
                       </span>
@@ -2055,8 +2064,8 @@ function EncounterDetail({
               )}
             >
             <EntityActionScope actions={selectPlayerActions}>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-primary/25 bg-primary/10 px-3 py-2">
-                <label className="flex min-w-48 flex-1 items-center gap-2 rounded-md border border-border bg-background/60 px-2 py-1 focus-within:border-primary/60">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-black/15 px-3 py-2">
+                <label className={cn("flex flex-1 items-center gap-2 rounded-md border border-border bg-background/60 px-2 py-1 focus-within:border-primary/60", isMobile ? "min-w-0" : "min-w-48")}>
                   <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <input
                     value={unitQuery}
@@ -2073,6 +2082,9 @@ function EncounterDetail({
                     </button>
                   )}
                 </label>
+                {/* Mobile: Done sits beside the search so it never wraps onto a line of its own. */}
+                {isMobile && pickerDone}
+                {isMobile && <div className="basis-full" />}
                 {activeTab === "players" ? (
                   <PlayerRoleShortcuts context={panelContext} isSelected={isPlayerSelected} onTogglePlayers={onTogglePlayers} />
                 ) : (
@@ -2086,12 +2098,7 @@ function EncounterDetail({
                     </button>
                   )
                 )}
-                <PopoverPrimitive.Close asChild>
-                  <Button size="sm" className="ml-auto h-7 gap-1 px-3">
-                    <Check className="h-3.5 w-3.5" />
-                    Done
-                  </Button>
-                </PopoverPrimitive.Close>
+                {!isMobile && pickerDone}
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto styled-scrollbar p-3">
                 <TabsContent value="enemies" className="mt-0">
