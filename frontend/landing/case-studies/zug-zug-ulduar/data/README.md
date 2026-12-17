@@ -54,6 +54,9 @@ Mimiron units 33432, 33651 or 33670 and Heartbreak on XT-002 (33293).
 These signals agree with all 33 explicitly hard kills for those two bosses
 and add 15 otherwise unlabeled kills and 49 wipes. Absence proves nothing.
 
+`mode` trusts Chronicle's label on kills: a clean kill with the aura but no `variant` stays `unknown`, and
+`activation` keeps the aura for reference. Wipes carry no label, so their `mode` still comes from the aura.
+
 ## Algalon and display tables
 
 `algalon.csv` lists characters directly observed in damage, healing, slain or

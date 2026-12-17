@@ -105,7 +105,7 @@ const journeys = [
         from: "2026-09-07",
         to: "2026-11-04",
         title: "Normal clears",
-        text: "The 25 clears on normal with XT-002 on hard. The 10 picks up hard modes one or two at a time.",
+        text: "Most of these logs do not name a mode. The two that do are normal clears: three hard kills for the 10 on September 29, XT-002 alone for the 25 on October 4.",
         ticks: [
           tick("25-player bosses", zeug25[0].kills, on(zeug25, "2026-10-04").kills, "higher"),
           tick("10-player hard modes learned", learned(3, "2026-09-23"), learned(3, "2026-11-04"), "higher"),
@@ -118,7 +118,7 @@ const journeys = [
         title: "The 10 finishes its hard modes",
         text: `Eight hard kills on November 5 and all nine on November 12, with ${algalonPulls(on(zeug10, "2026-11-12")).length} pulls on Algalon the same night.`,
         ticks: [
-          tick("10-player hard kills", hardKills(on(zeug10, "2026-10-29")), hardKills(on(zeug10, "2026-11-12")), "higher"),
+          tick("10-player hard kills", hardKills(on(zeug10, "2026-09-29")), hardKills(on(zeug10, "2026-11-12")), "higher"),
           tick("10-player hard modes learned", learned(3, "2026-11-04"), learned(3, "2026-11-18"), "higher"),
         ],
       },
