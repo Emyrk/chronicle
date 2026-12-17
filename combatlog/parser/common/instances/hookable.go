@@ -843,6 +843,29 @@ func (h *Hookable) Process(m messages.Message) error {
 	return h.process(m)
 }
 
+// Forever can report a failed Emberseer attempt while the group is still
+// fighting only his jailers. Keep that trash pull open until it actually ends.
+func (h *Hookable) isEmberseerFalseStart(end *messages.EncounterBoundary) bool {
+	const emberseer = 3062
+	const incarcerator = 10316
+	if end.EncounterID != emberseer || end.Success == nil || *end.Success || !h.units.Flavor().Has(database.FlavorWoWForever) {
+		return false
+	}
+	f := h.currentFight
+	if f == nil || len(f.ActiveHostiles) == 0 || len(f.PlayerDeaths) > 0 {
+		return false
+	}
+	if len(h.explicitEncounters) != 1 || f.AuthoritativeStart == nil || f.AuthoritativeStart != h.explicitEncounters[emberseer] {
+		return false
+	}
+	for id := range f.ActiveHostiles {
+		if entry, ok := id.GetEntry(); !ok || entry != incarcerator {
+			return false
+		}
+	}
+	return true
+}
+
 func (h *Hookable) process(m messages.Message) (finalError error) {
 	if boundary, ok := m.(*messages.EncounterBoundary); ok {
 		if _, ignored := h.ignoredEncounterBoundaries[boundary.EncounterID]; ignored {
@@ -932,6 +955,12 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 				}
 			}
 		} else {
+			if h.isEmberseerFalseStart(msg) {
+				h.retireExplicitEncounter(msg.EncounterID)
+				h.currentFight.AuthoritativeStart = nil
+				h.currentFight.AuthoritativeName = ""
+				return nil
+			}
 			h.retireExplicitEncounter(msg.EncounterID)
 			msg.PreserveActivity = h.explicitEncounter != nil
 			if !msg.PreserveActivity && h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
