@@ -6,15 +6,23 @@ export const caseStudies = [
   {
     href: "/case-studies/zug-zug-ulduar/",
     logo: "/case-studies/zug-zug-logo.webp",
-    guild: "Zug Zug",
+    name: "Zug Zug", alt: "Zug Zug guild logo",
     eyebrow: "ChromieCraft · Ulduar · 15 weeks",
     title: "How Zug Zug’s two raid teams worked through Ulduar’s hard modes",
     summary: "Two raid teams, four raids a week. Follow each team’s hard-mode progress, learned in 10-player first, and both Algalon kills.",
   },
   {
+    href: "/case-studies/welf/",
+    logo: "/case-studies/welf.svg",
+    name: "Welf", alt: "",
+    eyebrow: "Welf · Fury Warrior · N’Zoth",
+    title: "Welf and the new sword",
+    summary: "Twelve weeks of Molten Core with one sword: where Welf’s damage started, two rank 1s along the way, and the Sunday Bonereaver’s Edge finally dropped.",
+  },
+  {
     href: "/case-studies/cleave-blackwing-lair/",
     logo: "/case-studies/cleave-logo.webp",
-    guild: "Cleave",
+    name: "Cleave", alt: "Cleave guild logo",
     featured: true,
     eyebrow: "OctoWoW · Blackwing Lair · 35 minutes",
     title: "How Cleave clears Blackwing Lair in 35 minutes",
@@ -24,7 +32,7 @@ export const caseStudies = [
   {
     href: "/case-studies/skull-emoji-molten-core/",
     logo: "/case-studies/skull-emoji-logo.webp",
-    guild: "Skull Emoji",
+    name: "Skull Emoji", alt: "Skull Emoji guild logo",
     featured: true,
     eyebrow: "OctoWoW · Molten Core · 31 minutes",
     title: "How Skull Emoji clears Molten Core in 31 minutes",
@@ -34,7 +42,7 @@ export const caseStudies = [
   {
     href: "/case-studies/zug-zug-blackwing-lair/",
     logo: "/case-studies/zug-zug-logo.webp",
-    guild: "Zug Zug",
+    name: "Zug Zug", alt: "Zug Zug guild logo",
     featured: true,
     eyebrow: "Capy · Blackwing Lair · 20 weeks",
     title: "How Zug Zug managed a fluctuating Blackwing Lair roster over 20 weeks",

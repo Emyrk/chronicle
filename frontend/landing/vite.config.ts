@@ -43,6 +43,7 @@ export default defineConfig({
         privacy: "privacy/index.html",
         caseStudies: "case-studies/index.html",
         ulduar: "case-studies/zug-zug-ulduar/index.html",
+        welf: "case-studies/welf/index.html",
         zugZug: "case-studies/zug-zug-blackwing-lair/index.html",
         skullEmoji: "case-studies/skull-emoji-molten-core/index.html",
         cleave: "case-studies/cleave-blackwing-lair/index.html",

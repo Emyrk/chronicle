@@ -1,5 +1,6 @@
 import { StudyBreadcrumb } from "./StudyBreadcrumb";
 import { StudyContents } from "./StudyContents";
+import { openOutsideLinksInNewTab } from "../studyLinks";
 import { GuildIntroduction } from "./GuildIntroduction";
 
 const contents = [
@@ -18,6 +19,7 @@ export function ZugZugPage() {
     <article
       id="raid-analysis"
       aria-labelledby="overview-title"
+      onClickCapture={openOutsideLinksInNewTab}
       className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8"
     >
       <StudyBreadcrumb href="/case-studies/zug-zug-blackwing-lair/" />

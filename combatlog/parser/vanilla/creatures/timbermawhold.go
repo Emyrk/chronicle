@@ -119,11 +119,45 @@ func NewUrsol(id guid.GUID, all *characters.Characters) (characters.Character, b
 	)(id, all)
 }
 
-func NewNightmareFiend(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
-	if entry, ok := id.GetEntry(); !ok || entry != 29482 {
+// Ursol disappears for over two minutes while the raid fights waves of adds.
+func NewUrsolAdd(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
+	entry, ok := id.GetEntry()
+	if !ok || (entry != 29481 && entry != 29482) {
 		return nil, false
 	}
-	return characters.NewCommonCharacter(id, all).WithTimeoutAsDeath(), true
+	add := characters.NewCommonCharacter(id, all)
+	if entry == 29482 { // Nightmare Fiends can despawn without a death event.
+		add.WithTimeoutAsDeath()
+	}
+	return &ursolAdd{add}, true
+}
+
+type ursolAdd struct{ *characters.Common }
+
+func (c *ursolAdd) Process(m messages.Message) error {
+	if cur, ok := c.Activity.Current(); ok && !c.Lookup().ExplicitEncounterActive() {
+		cur.HandleTimeout(m.Date())
+	}
+	// Dispatch through the wrapper so both direct and periodic activity propagate.
+	return characters.ProcessCommonActivity(c, m)
+}
+
+func (c *ursolAdd) Start(reason string, m messages.Message) {
+	c.Common.Start(reason, m)
+	c.bumpBoss(m)
+}
+
+func (c *ursolAdd) Bump(reason string, m messages.Message) {
+	c.Common.Bump(reason, m)
+	c.bumpBoss(m)
+}
+
+func (c *ursolAdd) bumpBoss(m messages.Message) {
+	for _, candidate := range c.Lookup().ByEntry[62947] {
+		if boss, ok := candidate.(characters.CharacterBase); ok && boss.IsActive() {
+			boss.Bump("ursol_add_activity", m)
+		}
+	}
 }
 
 func NewVileSkitterer(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
