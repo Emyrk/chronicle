@@ -1,135 +1,130 @@
 import { useState } from "react";
-import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, fill, groupOf, groups, hours, mean, tuggin10, tuggin25, pulls, pullsOf, report, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, fill, groupOf, groups, hours, tuggin10, pulls, pullsOf, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
+import { Star } from "lucide-react";
+import { lockoutWeeks } from "../data/ulduarWeeks";
 import { StudySection } from "./StudySection";
+import { UlduarTeamTabs, useUlduarTeam } from "./UlduarTeamTabs";
 
-// Every Algalon night in order, each with the team that pulled. Two groups of one team on the same night share a night.
-const nights: { run: Run; group: Group; rows: Pull[] }[] = [];
-for (const run of runs) {
-  const rows = pullsOf(run).filter((p) => p.boss === ALGALON);
-  const open = nights.find((night) => night.group === groupOf(run) && day(night.run.start) === day(run.start));
-  if (open) open.rows.push(...rows);
-  else if (rows.length > 0) nights.push({ run, group: groupOf(run), rows });
-}
-const number = (pull: Pull) => algalon.indexOf(pull) + 1;
+// One column per weekly lockout, from the first week anyone pulled Algalon.
+const allWeeks = lockoutWeeks(runs);
+const algalonWeeks = allWeeks.slice(allWeeks.findIndex(({ entries }) => entries.some((run) => pullsOf(run).some((p) => p.boss === ALGALON))));
+// What one raid did on Algalon in one week: its wipes and how low it got him on its best pull.
+const week = (group: Group, entries: Run[]) => {
+  const rows = entries.filter((run) => groupOf(run) === group).flatMap((run) => pullsOf(run).filter((p) => p.boss === ALGALON));
+  if (rows.length === 0) return null;
+  return { wipes: rows.filter((p) => !p.win).length, left: Math.min(...rows.map((p) => p.left ?? 100)), kill: rows.some((p) => p.win) };
+};
+const teamCharts = [0, 1].map((team) => {
+  const rows = [groups[team * 2], groups[team * 2 + 1]].map((group) => ({ group, cells: algalonWeeks.map(({ entries }) => week(group, entries)) }));
+  const [big, small] = rows.map(({ cells }) => {
+    const seen = cells.flatMap((cell) => (cell ? [cell] : []));
+    return { wipes: seen.reduce((sum, cell) => sum + cell.wipes, 0), nights: seen.length, best: Math.min(100, ...seen.map((cell) => cell.left)), kill: seen.some((cell) => cell.kill) };
+  });
+  return { rows, big, small };
+});
+const most = Math.max(...teamCharts.flatMap(({ rows }) => rows.flatMap(({ cells }) => cells.map((cell) => cell?.wipes ?? 0))));
+const killPull = tuggin10.flatMap(pullsOf).filter((p) => p.boss === ALGALON && p.start <= algalonKill.start).length;
+const percent = (left: number) => `${Math.round(left)}%`;
+const texts = [
+  {
+    insight: `One kill in 10-player, ${percent(teamCharts[0].big.best)} left in 25`,
+    takeaway: `The 10-player groups killed Algalon on November 23, on pull ${killPull}. The 25 has ${teamCharts[0].big.wipes} wipes over ${teamCharts[0].big.nights} nights and its best pull left him at ${percent(teamCharts[0].big.best)}.`,
+  },
+  {
+    insight: `${teamCharts[1].small.wipes} pulls, ${percent(teamCharts[1].small.best)} left`,
+    takeaway: `The 10 pulled Algalon ${teamCharts[1].small.wipes} times on November 12 and got him to ${percent(teamCharts[1].small.best)}. The 25 has not pulled him.`,
+  },
+];
+const x = (i: number) => (100 * (i + 0.5)) / algalonWeeks.length;
+const dash = (group: Group) => (group.size === "25" ? undefined : "5 4");
 
-// The chart's ceiling, in milliseconds. No pull ran past six minutes.
-const TOP = 6 * 60000;
-const GRID = [2, 4, 6];
-
-const before = (items: typeof tuggin10) => items.flatMap(pullsOf).filter((p) => p.boss === ALGALON && p.start < algalonKill.start);
-const killPull = before(tuggin10).length + 1;
-const bigNights = nights.filter((night) => night.group.key === "tuggin25");
-const bigWipes = tuggin25.flatMap(pullsOf).filter((p) => p.boss === ALGALON);
-const average = (rows: Pull[]) => clock(mean(rows.map((p) => p.ms)));
-const lastWipe = algalon[algalon.indexOf(algalonKill) - 1];
-
-/** Share of the raid alive through one pull, as an SVG path over a 0..1000 by 0..100 box. */
-function survival(pull: Pull, span: number) {
-  const events = pull.people
-    .flatMap((person) => [...person.deaths.map((t) => ({ t, name: person.name, dead: true })), ...person.revives.map((t) => ({ t, name: person.name, dead: false }))])
-    .sort((a, b) => a.t - b.t);
-  const dead = new Set<string>();
-  let path = "M0 0";
-  for (const event of events) {
-    if (event.dead) dead.add(event.name);
-    else dead.delete(event.name);
-    path += ` H${(1000 * event.t) / span} V${(100 * dead.size) / pull.people.length}`;
-  }
-  return `${path} H${(1000 * pull.ms) / span}`;
-}
-
-/** All 64 Algalon pulls, and how the kill differed from the wipes around it. */
-export function UlduarAlgalon() {
-  const [picked, setPicked] = useState(lastWipe);
-  const [hover, setHover] = useState<Pull | null>(null);
-  const shown = hover ?? picked;
-  const shownGroup = groupOf(runOf(shown));
-  const span = Math.max(algalonKill.ms, picked.ms);
+function TeamChart({ team }: { team: number }) {
+  const { rows } = teamCharts[team];
   return (
-    <StudySection
-      id="algalon"
-      title={`${algalon.length} pulls on Algalon`}
-      insight={`The kill came on pull ${killPull}`}
-      takeaway={`Tuggin n Zuggin’s 10-player groups needed three nights. The kill took ${clock(algalonKill.ms)}. Its 25-player raid has ${bigWipes.length} wipes and no kill yet. Its pulls now last about a minute longer than on its first night.`}
-    >
-      <p className="leading-7 text-foreground">
-        Each bar is one pull and its height is how long the raid lasted. The Tuggin n Zuggin 25 averaged {average(bigNights[0].rows)} on its first night, {average(bigNights[1].rows)} on
-        its second and {average(bigNights[2].rows)} on its third.
-      </p>
-      <p aria-live="polite" className="mt-3 min-h-10 text-sm text-stone-300 sm:min-h-5">
-        Pull {number(shown)} · {shownGroup.name} · {day(shown.start)} · {shown.win ? "kill" : "wipe"} at {clock(shown.ms)}
-        {shown.deaths.length > 0 && ` · first death ${clock(shown.deaths[0])}`}
-      </p>
-      <div className="styled-scrollbar mt-2 overflow-x-auto pb-1 pt-2">
-        <div className="relative flex min-w-[46rem] gap-4 pl-9" onMouseLeave={() => setHover(null)}>
-          {GRID.map((minutes) => (
-            <div key={minutes} className="pointer-events-none absolute inset-x-0 border-t border-white/10" style={{ top: `${(1 - (minutes * 60000) / TOP) * 9}rem` }}>
-              <span className="absolute left-0 -translate-y-1/2 bg-background pr-1 text-xs tabular-nums text-muted-foreground">{minutes}:00</span>
-            </div>
+    <figure>
+      <h3 className="font-semibold">Algalon’s health left on the best pull of the week</h3>
+      <div className="relative ml-10 mt-8 h-44">
+        {[100, 50, 0].map((left) => (
+          <div key={left} className="absolute inset-x-0 border-t border-white/10" style={{ top: `${100 - left}%` }}>
+            <span className="absolute -left-10 -translate-y-1/2 text-xs tabular-nums text-muted-foreground">{left}%</span>
+          </div>
+        ))}
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute size-full overflow-visible" fill="none">
+          {rows.map(({ group, cells }) => (
+            <path
+              key={group.key}
+              d={cells.flatMap((cell, i) => (cell ? [`${x(i)} ${100 - cell.left}`] : [])).map((point, i) => `${i ? "L" : "M"}${point}`).join(" ")}
+              stroke={group.color}
+              strokeWidth={group.size === "25" ? 3 : 2}
+              strokeDasharray={dash(group)}
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
-          {nights.map(({ run, group, rows }) => (
-            <div key={run.slug} style={{ flexGrow: rows.length, flexBasis: 0 }} className="min-w-0">
-              <div className="flex h-36 items-end gap-[3px] border-b border-white/20">
-                {rows.map((pull) => (
-                  <button
-                    key={pull.start}
-                    type="button"
-                    aria-label={`Pull ${number(pull)}, ${pull.win ? "kill" : "wipe"} at ${clock(pull.ms)}`}
-                    aria-pressed={pull === picked}
-                    onMouseEnter={() => setHover(pull)}
-                    onFocus={() => setHover(pull)}
-                    onClick={() => setPicked(pull)}
-                    className="flex h-full min-w-0 flex-1 cursor-pointer items-end outline-none focus-visible:ring-1 focus-visible:ring-white"
-                  >
-                    <span
-                      className={`block w-full rounded-t-[2px] ${pull === shown ? "brightness-125" : ""}`}
-                      style={{ height: `${(100 * pull.ms) / TOP}%`, background: pull.win ? GOLD : group.color, boxShadow: pull === picked ? "0 0 0 1px #fff" : undefined }}
-                    />
-                  </button>
-                ))}
-              </div>
-              <a href={report(run.slug)} className="mt-1.5 block whitespace-nowrap text-[11px] leading-4 hover:underline">
-                <span className="block font-semibold" style={{ color: group.color }}>{day(run.start)}</span>
-                <span className="block text-muted-foreground">{group.short}</span>
-              </a>
-            </div>
-          ))}
-        </div>
+        </svg>
+        {rows.map(({ group, cells }) =>
+          cells.map((cell, i) =>
+            cell ? (
+              <span key={`${group.key}-${i}`} className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center" style={{ left: `${x(i)}%`, top: `${100 - cell.left}%` }}>
+                {cell.kill ? <Star aria-hidden="true" className="size-5" style={{ color: GOLD, fill: GOLD }} /> : <span className="size-2.5 rounded-full border border-background" style={{ background: group.color }} />}
+                <span className={`absolute whitespace-nowrap text-xs font-semibold tabular-nums ${group.size === "25" ? "bottom-full mb-0.5" : "top-full mt-0.5"}`} style={{ color: cell.kill ? GOLD : group.color }}>
+                  {cell.kill ? "Kill" : percent(cell.left)}
+                </span>
+              </span>
+            ) : null,
+          ),
+        )}
       </div>
+      <h3 className="mt-10 font-semibold">Wipes on Algalon that week</h3>
+      <div className="relative ml-10 mt-6 h-24 border-b border-white/15">
+        {algalonWeeks.map(({ start }, i) => (
+          <div key={start} className="absolute bottom-0 flex h-full -translate-x-1/2 items-end gap-0.5 sm:gap-1" style={{ left: `${x(i)}%` }}>
+            {rows.map(({ group, cells }) =>
+              cells[i] ? (
+                <span key={group.key} className="flex h-full w-3 flex-col items-center justify-end sm:w-5" title={`${group.name}: ${cells[i].wipes} wipes`}>
+                  <span className="text-xs font-semibold tabular-nums" style={{ color: group.color }}>{cells[i].wipes}</span>
+                  <span className="w-full rounded-t-[2px]" style={{ height: `${(80 * cells[i].wipes) / most}%`, background: fill(group) }} />
+                </span>
+              ) : null,
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="relative ml-10 mt-1 h-5">
+        {algalonWeeks.map(({ start }, i) => (
+          <span key={start} className={`absolute -translate-x-1/2 whitespace-nowrap text-xs tabular-nums text-muted-foreground ${i % 2 ? "max-sm:hidden" : ""}`} style={{ left: `${x(i)}%` }}>
+            {day(start)}
+          </span>
+        ))}
+      </div>
+      <figcaption className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
+        {rows.map(({ group }) => (
+          <span key={group.key} className="flex items-center gap-2">
+            <svg aria-hidden="true" width="28" height="6" className="shrink-0">
+              <path d="M0 3H28" stroke={group.color} strokeWidth={group.size === "25" ? 3 : 2} strokeDasharray={dash(group)} />
+            </svg>
+            <span className="size-3 rounded-[2px]" style={{ background: fill(group) }} />
+            <span style={{ color: group.color }}>{group.size}-player</span>
+          </span>
+        ))}
+        <span className="flex items-center gap-1.5">
+          <Star aria-hidden="true" className="size-4" style={{ color: GOLD, fill: GOLD }} />
+          Kill
+        </span>
+        <span>Weeks start on Wednesday.</span>
+      </figcaption>
+    </figure>
+  );
+}
 
-      <div className="mt-6 rounded-lg border border-white/15 bg-background p-3 sm:p-5">
-        <h3 className="font-semibold">
-          Raid alive · <span style={{ color: GOLD }}>the kill</span>
-          {picked !== algalonKill && (
-            <>
-              {" "}
-              against <span style={{ color: groupOf(runOf(picked)).color }}>pull {number(picked)}</span>
-            </>
-          )}
-        </h3>
-        <div className="relative mt-3 pl-10">
-          {[100, 50, 0].map((share) => (
-            <span key={share} className="absolute left-0 -translate-y-1/2 text-xs tabular-nums text-muted-foreground" style={{ top: `${100 - share}%` }}>
-              {share}%
-            </span>
-          ))}
-          <svg viewBox="0 -3 1000 106" preserveAspectRatio="none" className="h-32 w-full" role="img" aria-label="Share of the raid alive over the pull, from recorded deaths and revivals">
-            <path d="M0 50H1000" stroke="#ffffff22" vectorEffect="non-scaling-stroke" />
-            <path d="M0 100H1000" stroke="#ffffff33" vectorEffect="non-scaling-stroke" />
-            {picked !== algalonKill && <path d={survival(picked, span)} stroke={groupOf(runOf(picked)).color} strokeWidth={2} vectorEffect="non-scaling-stroke" fill="none" />}
-            <path d={survival(algalonKill, span)} stroke={GOLD} strokeWidth={2.5} vectorEffect="non-scaling-stroke" fill="none" />
-          </svg>
-        </div>
-        <div className="flex justify-between pl-10 pt-1 text-xs tabular-nums text-muted-foreground">
-          <span>0:00</span>
-          <span>{clock(span / 2)}</span>
-          <span>{clock(span)}</span>
-        </div>
-        <p className="mt-3 text-sm leading-6 text-stone-300">
-          On the kill the raid lost one player at {clock(algalonKill.deaths[0])} and nobody else until {clock(algalonKill.deaths[1])}. On the wipe before it, the second death came at{" "}
-          {clock(lastWipe.deaths[1])}. Click any bar above to compare that pull.
-        </p>
-      </div>
+/** Each team on Algalon, week by week: how low its best pull got him and how many times it wiped. */
+export function UlduarAlgalon() {
+  const open = useUlduarTeam();
+  return (
+    <StudySection id="algalon" title="Algalon" insight={texts[open].insight} takeaway={texts[open].takeaway}>
+      <p className="mb-4 leading-7 text-foreground">
+        {algalon.length} pulls, one kill. Health left is the damage Algalon took on a pull against his full health.
+      </p>
+      <UlduarTeamTabs>{(i) => <TeamChart team={i} />}</UlduarTeamTabs>
     </StudySection>
   );
 }

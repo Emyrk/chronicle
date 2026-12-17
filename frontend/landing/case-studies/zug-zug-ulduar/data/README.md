@@ -66,6 +66,10 @@ space-separated millisecond offsets from the pull start. Blank event lists
 mean no such events recorded. Counts do not assume a full raid. Observed
 activity is not proof of an assignment or of participation for the entire pull.
 
+`algalon_health.csv` gives the damage Algalon took on each pull, from the report's damage events, against his
+maximum health (8,367,000 in 10-player, 41,834,998 in 25-player). `health_left_pct` is what remained when the
+pull ended. The fight ends when he yields near 3%, so the kill is listed as 0.
+
 Run `python3 case-studies/zug-zug-ulduar/snapshot.py` from frontend/landing
 (Python 3.11+) after changing CSVs. This rebuilds the page snapshot. It excludes
 resets, partial results and deaths outside pull boundaries. Earlier kill credit

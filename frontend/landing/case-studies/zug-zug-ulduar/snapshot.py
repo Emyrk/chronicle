@@ -36,6 +36,9 @@ for x in rows('algalon'):
     p['people'].append(dict(name=x['name'], deaths=list(map(int,x['deaths_ms'].split())),
                             revives=list(map(int,x['revives_ms'].split()))))
 
+for x in rows('algalon_health'):
+    pulls[x['encounter_id']]['left'] = float(x['health_left_pct'])
+
 roles = defaultdict(Counter)
 credits = defaultdict(list)
 for x in rows('player_kills'):

@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { ALGALON, HARD, algalon, algalonKill, characters, day, firsts, groups, hardBosses, namesOf, pulls, pullsOf, runs, shortBoss, tuggin10, tuggin25, weeks, zeug10, zeug25, type Run } from "../data/ulduar";
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
 import { UlduarAlgalon, UlduarWipes } from "./UlduarAlgalon";
 import { UlduarProgress } from "./UlduarProgress";
 import { UlduarRoster } from "./UlduarRoster";
+import { UlduarTeamTabs, selectUlduarTeam, useUlduarTeam } from "./UlduarTeamTabs";
 import { UlduarTimeline } from "./UlduarTimeline";
 
 const href = "/case-studies/zug-zug-ulduar/";
@@ -115,12 +116,12 @@ function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
 
 /** Both teams' journeys in one section, one tab each. The takeaway beside it follows the open tab. */
 function Teams() {
-  const [open, setOpen] = useState(0);
+  const open = useUlduarTeam();
   // The conclusion links to #tuggin and #zeug: open that team's tab.
   useEffect(() => {
     const follow = () => {
       const index = journeys.findIndex((journey) => `#${journey.id}` === window.location.hash);
-      if (index >= 0) setOpen(index);
+      if (index >= 0) selectUlduarTeam(index);
     };
     follow();
     window.addEventListener("hashchange", follow);
@@ -131,30 +132,7 @@ function Teams() {
       {journeys.map((journey) => (
         <span key={journey.id} id={journey.id} className="block scroll-mt-24" />
       ))}
-      <div className="rounded-lg border border-white/15 bg-background">
-        <div role="tablist" aria-label="Team" className="flex border-b border-white/15">
-          {journeys.map((journey, i) => (
-            <button
-              key={journey.id}
-              type="button"
-              role="tab"
-              aria-selected={i === open}
-              className={`cursor-pointer whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold ${i === open ? "bg-white/[0.04]" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-              style={i === open ? { borderColor: groups[i * 2].color, color: groups[i * 2].color } : undefined}
-              onClick={() => setOpen(i)}
-            >
-              {journey.name}
-            </button>
-          ))}
-        </div>
-        <div className="grid">
-          {journeys.map((journey, i) => (
-            <div key={journey.id} role="tabpanel" inert={i !== open} className={`col-start-1 row-start-1 min-w-0 p-3 sm:p-5 ${i === open ? "" : "invisible"}`}>
-              <TeamJourney journey={journey} index={i} />
-            </div>
-          ))}
-        </div>
-      </div>
+      <UlduarTeamTabs>{(i) => <TeamJourney journey={journeys[i]} index={i} />}</UlduarTeamTabs>
     </StudySection>
   );
 }

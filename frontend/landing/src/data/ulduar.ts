@@ -29,6 +29,8 @@ export interface Pull {
   mode: string;
   /** Milliseconds into the pull of every player death. */
   deaths: number[];
+  /** Algalon pulls only: the share of his health left when the pull ended, 0 to 100. */
+  left?: number;
   /** Algalon pulls only: who was seen in the fight, and when each died or was revived. */
   people: { name: string; deaths: number[]; revives: number[] }[];
 }
