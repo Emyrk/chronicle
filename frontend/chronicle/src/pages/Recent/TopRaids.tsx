@@ -38,6 +38,63 @@ const SORT_SUMMARY: Record<SortKey, Record<SortDir, string>> = {
   duration: { asc: "shortest first", desc: "longest first" },
 };
 
+const SORT_OPTIONS: { key: SortKey; label: string }[] = [
+  { key: "parse", label: "Parse" },
+  { key: "duration", label: "Duration" },
+  { key: "date", label: "Date" },
+];
+
+/** What each direction means for a column, in two words. */
+const SORT_WORDS: Record<SortKey, Record<SortDir, string>> = {
+  parse: { desc: "best first", asc: "lowest first" },
+  date: { desc: "newest first", asc: "oldest first" },
+  duration: { asc: "shortest first", desc: "longest first" },
+};
+
+/**
+ * The toolbar's sort control: a pill track of columns. The chosen column opens
+ * up to say its direction in words; clicking it again flips the arrow and the
+ * words.
+ */
+function SortControl({ sort, dir, onSort }: { sort: SortKey; dir: SortDir; onSort: (column: SortKey) => void }) {
+  return (
+    <div
+      role="group"
+      aria-label="Sort"
+      className="inline-flex h-8 items-center gap-0.5 rounded-full border border-white/10 bg-black/30 p-0.5 shadow-inner"
+    >
+      {SORT_OPTIONS.map((option) => {
+        const active = option.key === sort;
+        return (
+          <button
+            key={option.key}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onSort(option.key)}
+            title={active ? "Click to reverse" : `Sort by ${option.label.toLowerCase()}`}
+            className={`inline-flex h-full items-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap transition-all duration-200 ${
+              active
+                ? "bg-gradient-to-r from-amber-400/25 to-amber-400/5 font-semibold text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.15)] ring-1 ring-amber-400/40"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {option.label}
+            {active && (
+              <>
+                <span className="text-xs font-normal text-amber-200/70">{SORT_WORDS[sort][dir]}</span>
+                <ArrowDown
+                  className={`size-3.5 transition-transform duration-300 ${dir === "asc" ? "rotate-180" : ""}`}
+                  aria-hidden
+                />
+              </>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /** A column heading that sorts by its column; a second click flips the direction. */
 function SortHeader({
   column,
@@ -320,7 +377,9 @@ export function TopRaids() {
               {option.label}
             </Button>
           ))}
-          <span className="ml-3" />
+          <span className="ml-1" />
+          <SortControl sort={sort} dir={dir} onSort={sortBy} />
+          <span className="ml-1" />
           <InstanceCombobox
             options={raidOptions}
             selected={selectedInstances}
