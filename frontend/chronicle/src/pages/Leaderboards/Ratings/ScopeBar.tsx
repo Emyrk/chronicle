@@ -64,6 +64,25 @@ export function ScopeBar({
   compactIndicator?: ReactNode
 }) {
   const ALL = "all"
+  const racePicker = races && (raceDisabled ? (
+    <div title={raceDisabled} aria-disabled className="cursor-not-allowed opacity-30 grayscale">
+      <div className="pointer-events-none">
+        <RacePicker compact={compact} races={races} value={[]} onChange={() => {}} disabled />
+      </div>
+    </div>
+  ) : (
+    <RacePicker compact={compact} races={races} value={scope.races ?? []} onChange={(value) => onChange({ ...scope, races: value.length ? value : undefined })} />
+  ))
+  const reset = ((scope.races?.length ?? 0) > 0 || scopeKind(scope) !== "raid") && (
+    <button
+      type="button"
+      onClick={() => onChange({})}
+      className="cursor-pointer inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+    >
+      <RotateCcw className="size-3.5" />
+      <span className={compact ? "sr-only" : undefined}>Whole raid</span>
+    </button>
+  )
   const controls = (
     <>
       {showBoss && (
@@ -82,48 +101,38 @@ export function ScopeBar({
             ]}
             onChange={(v) => onChange({ ...scope, boss: v === ALL ? undefined : v })}
           />
-          <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />
+          {!compact && <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />}
         </>
       )}
-      {races && (raceDisabled ? (
-        <div title={raceDisabled} aria-disabled className="cursor-not-allowed opacity-30 grayscale">
-          <div className="pointer-events-none">
-            <RacePicker races={races} value={[]} onChange={() => {}} disabled />
-          </div>
+      {compact ? (
+        <div className="flex w-full flex-wrap items-center justify-between gap-1 [&>[role=group]>button]:px-1.5">
+          {racePicker}
+          {extra}
         </div>
-      ) : (
-        <RacePicker races={races} value={scope.races ?? []} onChange={(value) => onChange({ ...scope, races: value.length ? value : undefined })} />
-      ))}
+      ) : racePicker}
       {classDisabled ? (
         <div title={classDisabled} aria-disabled className="pointer-events-auto cursor-not-allowed opacity-30 grayscale">
           <div className="pointer-events-none flex flex-wrap items-center gap-2">
-            <ClassSpecPicker scope={scope} specs={specs} subSpecs={subSpecs} onChange={onChange} />
+            <ClassSpecPicker compact={compact} scope={scope} specs={specs} subSpecs={subSpecs} onChange={onChange} />
           </div>
         </div>
       ) : (
-        <ClassSpecPicker scope={scope} specs={specs} subSpecs={subSpecs} onChange={onChange} />
+        <ClassSpecPicker compact={compact} scope={scope} specs={specs} subSpecs={subSpecs} onChange={onChange} />
       )}
-      <div className="ml-auto flex flex-wrap items-center gap-2">
-        {extra}
-        {(scope.races?.length || scopeKind(scope) !== "raid") && (
-          <button
-            type="button"
-            onClick={() => onChange({})}
-            className="cursor-pointer inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-          >
-            <RotateCcw className="size-3.5" />
-            Whole raid
-          </button>
-        )}
-      </div>
+      {!compact && (
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {extra}
+          {reset}
+        </div>
+      )}
     </>
   )
 
   if (compact) {
     return (
-      <div className="relative border-t border-white/10 bg-card/90 backdrop-blur-sm" role="group" aria-label="Leaderboard scope">
+      <div className="relative flex items-center border-t border-white/10 bg-card/90 backdrop-blur-sm" role="group" aria-label="Leaderboard scope">
         <Popover.Root>
-          <Popover.Trigger className="group flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-white/[.03]">
+          <Popover.Trigger className="group flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-white/[.03]">
             <SlidersHorizontal className="size-4 shrink-0 text-primary" aria-hidden />
             <span className="text-xs font-semibold">Filters</span>
             <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{compactSummary}</span>
@@ -135,12 +144,13 @@ export function ScopeBar({
               aria-label="Leaderboard filters"
               sideOffset={4}
               collisionPadding={8}
-              className="styled-scrollbar z-50 flex max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] flex-wrap items-center gap-2 overflow-y-auto overscroll-contain rounded-md border border-white/10 bg-card p-3 shadow-xl"
+              className="styled-scrollbar z-50 flex max-h-[var(--radix-popover-content-available-height)] w-[calc(100vw-1.5rem)] flex-wrap items-center gap-2 overflow-y-auto overscroll-contain rounded-md border border-white/10 bg-card p-3 shadow-xl"
             >
               {controls}
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>
+        {reset}
       </div>
     )
   }
@@ -161,11 +171,13 @@ export function ScopeBar({
  * the chosen class or spec again widens back out.
  */
 function ClassSpecPicker({
+  compact,
   scope,
   specs,
   subSpecs,
   onChange,
 }: {
+  compact?: boolean
   scope: RatingScope
   specs: string[]
   subSpecs: string[]
@@ -174,7 +186,7 @@ function ClassSpecPicker({
   const color = scope.cls ? CLASS_CSS_VAR[scope.cls] : undefined
   return (
     <>
-      <div role="group" aria-label="Class" className="flex flex-wrap items-center gap-1">
+      <div role="group" aria-label="Class" className={compact ? "flex w-full flex-wrap items-center justify-between" : "flex flex-wrap items-center gap-1"}>
         {CLASS_FILTER_ORDER.map((c) => {
           const on = scope.cls === c
           return (
@@ -198,7 +210,7 @@ function ClassSpecPicker({
       </div>
       {scope.cls && specs.length > 0 && (
         <>
-          <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />
+          {!compact && <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />}
           <div role="group" aria-label={`${CLASS_DISPLAY[scope.cls]} spec`} className="flex flex-wrap items-center gap-1">
             {specs.map((sp) => {
               const on = scope.spec === sp
@@ -212,6 +224,7 @@ function ClassSpecPicker({
                   onClick={() => onChange({ boss: scope.boss, races: scope.races, cls: scope.cls, spec: on ? undefined : sp })}
                   className={cn(
                     "flex h-8 cursor-pointer items-center gap-1.5 rounded-md border pr-2.5 pl-1 text-xs transition-colors",
+                    compact && "gap-1 px-0.5",
                     on ? "bg-white/5" : "border-transparent text-muted-foreground hover:bg-white/5 hover:text-foreground",
                   )}
                   style={on ? { borderColor: color, color } : undefined}
@@ -226,7 +239,7 @@ function ClassSpecPicker({
       )}
       {scope.cls && scope.spec && subSpecs.length > 0 && (
         <>
-          <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />
+          {!compact && <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />}
           <div
             role="group"
             aria-label={`${scope.spec} subspec`}
@@ -342,7 +355,8 @@ function RaceFace({ race, className }: { race: string; className: string }) {
 }
 
 /** A face that opens a checklist of race faces; any number can be checked. */
-function RacePicker({ races, value, onChange, disabled }: { races: RaceFilter; value: string[]; onChange: (value: string[]) => void; disabled?: boolean }) {
+function RacePicker({ compact, races, value, onChange, disabled }: { compact?: boolean; races: RaceFilter; value: string[]; onChange: (value: string[]) => void; disabled?: boolean }) {
+  const faceLimit = compact ? 1 : RACE_FACES_SHOWN
   const chosen = races.options.filter((o) => value.includes(o.value))
   const label = chosen.length ? chosen.map((o) => o.label).join(", ") : "All races"
   return (
@@ -361,10 +375,10 @@ function RacePicker({ races, value, onChange, disabled }: { races: RaceFilter; v
             <UserRound className="size-4" aria-hidden />
           </span>
         )}
-        {chosen.slice(0, RACE_FACES_SHOWN).map((o) => (
+        {chosen.slice(0, faceLimit).map((o) => (
           <RaceFace key={o.value} race={o.value} className="size-7" />
         ))}
-        {chosen.length > RACE_FACES_SHOWN && <span className="px-0.5 text-muted-foreground">+{chosen.length - RACE_FACES_SHOWN}</span>}
+        {chosen.length > faceLimit && <span className="px-0.5 text-muted-foreground">+{chosen.length - faceLimit}</span>}
         <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="styled-scrollbar min-w-44">
