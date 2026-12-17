@@ -29,7 +29,8 @@ import { StatisticsTab, type LiveStatisticsData } from "./Hub/StatisticsTab"
 import { ParsingTab, type LiveParsingData } from "./Hub/ParsingTab"
 import { FULL_CLEAR, defaultSpeedrunsView, type EncounterSelection, type SpeedrunsView } from "./Hub/encounterSelection"
 import { liveHubBosses, liveHubPreset } from "./Hub/liveBosses"
-import { hubEncounterVariants, hubEncounterVariantParams, hubInstanceParams, hubParams, hubPath, hubPerformancePeriod, hubPerformancePeriodParams, hubRatingParams, hubRatingView, hubSubject, hubSubjectParams, hubTab, v2Selection, type PerformancePeriod } from "./v2Selection"
+import type { RatingScope } from "./Ratings/ratingBoards.fixtures"
+import { type HubFilterChange, hubClassScope, hubFilterParams, hubEncounterVariants, hubEncounterVariantParams, hubInstanceParams, hubParams, hubPath, hubPerformancePeriod, hubPerformancePeriodParams, hubRatingParams, hubRatingView, hubSubject, hubSubjectParams, hubTab, v2Selection, type PerformancePeriod } from "./v2Selection"
 import type { RatingView } from "./Ratings/ratingThemes"
 import type { HubSubject } from "./Hub/hub.fixtures"
 import { legacyLeaderboardsTarget } from "./leaderboardsState"
@@ -250,8 +251,10 @@ function LiveInstanceHub({ instanceName, names, summary, stale, realm, realmIDs,
     races: raceFilter(variantParams, config?.dataset_flavor),
     raceDisabled: subject !== "characters" ? "Guild ratings don't split by race. Switch to Characters to filter by race."
       : tab !== "ratings" ? "Race filters the Ratings tab only." : undefined,
-    onRace: (value?: string[], reset?: boolean) => setVariantParams(previous =>
-      hubParams(reset ? hubParams(previous, "encounters") : previous, "race", value)),
+    classScope: hubClassScope(variantParams),
+    role: variantParams.get("role") === "healing" ? "healing" as const : "dps" as const,
+    onFilters: (scope: RatingScope, change: HubFilterChange) =>
+      setVariantParams(previous => hubFilterParams(previous, scope, change)),
     encounterSidebarExtras: bosses.some(boss => supportsEncounterVariant(instanceName, boss)) ? {
       actions: <button type="button" aria-label="Hard mode" aria-pressed={hardMode} disabled={!variantsEnabled}
         title={disabledReason ?? "Use the highest supported tier for selected bosses. Unclassified bosses stay Combined."}

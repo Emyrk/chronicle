@@ -1,5 +1,7 @@
 import { encounterVariantOptions, isEncounterVariant, supportsEncounterVariant, type EncounterVariants } from "@/components/EncounterDifficulty/encounterVariant"
-import type { HubSubject } from "./Hub/hub.fixtures"
+import { CLASS_FILTER_ORDER } from "./Ratings/leaderboardClassOrder"
+import type { RatingScope } from "./Ratings/ratingBoards.fixtures"
+import type { HubRole, HubSubject } from "./Hub/hub.fixtures"
 import { TABS, type HubTab } from "./Hub/hubTabs"
 import { VIEW_ORDER, type RatingView } from "./Ratings/ratingThemes"
 
@@ -47,6 +49,38 @@ export function hubParams(params: URLSearchParams, key: "realm_ids" | "encounter
   if (key === "encounters") next.delete("encounter")
   next.delete(key)
   for (const item of [value ?? []].flat()) if (item) next.append(key, item)
+  return next
+}
+
+export function hubClassScope(params: URLSearchParams): RatingScope {
+  const cls = params.get("class")
+  if (!cls || !CLASS_FILTER_ORDER.includes(cls)) return {}
+  const spec = params.get("spec")
+  if (!spec) return { cls }
+  // An empty sub_spec explicitly selects None, unlike an omitted filter.
+  return { cls, spec, subSpec: params.get("sub_spec") ?? undefined }
+}
+
+export interface HubFilterChange {
+  reset?: boolean
+  updateRace?: boolean
+  updateBoss?: boolean
+  role?: HubRole
+}
+
+// Apply related filters in one navigation, including a Whole raid reset.
+export function hubFilterParams(params: URLSearchParams, scope: RatingScope, change: HubFilterChange = {}) {
+  let next = new URLSearchParams(params)
+  if (change.reset || change.updateBoss) next = hubParams(next, "encounters", scope.boss)
+  if (change.reset || change.updateRace) next = hubParams(next, "race", scope.races)
+  if (change.role === "healing") next.set("role", "healing")
+  if (change.role === "dps") next.delete("role")
+  for (const key of ["page", "class", "spec", "sub_spec"]) next.delete(key)
+  if (scope.cls) next.set("class", scope.cls)
+  if (scope.cls && scope.spec) {
+    next.set("spec", scope.spec)
+    if (scope.subSpec !== undefined) next.set("sub_spec", scope.subSpec)
+  }
   return next
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { hubEncounterVariants, hubEncounterVariantParams, hubInstanceParams, hubParams, hubPath, hubPerformancePeriod, hubPerformancePeriodParams, hubRatingParams, hubRatingView, hubSubject, hubSubjectParams, v2Selection } from "./v2Selection"
+import { hubClassScope, hubFilterParams, hubEncounterVariants, hubEncounterVariantParams, hubInstanceParams, hubParams, hubPath, hubPerformancePeriod, hubPerformancePeriodParams, hubRatingParams, hubRatingView, hubSubject, hubSubjectParams, v2Selection } from "./v2Selection"
 
 describe("leaderboard hub selection", () => {
   it("opens the live overview without selecting a mock instance", () => {
@@ -144,3 +144,13 @@ it("round-trips Yogg light tiers and rejects tiers belonging to another boss", (
  const invalid = new URLSearchParams({ encounter_variants: '{"Yogg-Saron":"hard","Hodir":"lights_0"}' });
  expect(hubEncounterVariants(invalid, "Ulduar")).toEqual({});
 });
+
+it("shares class, spec and explicit None subspec without losing race or encounters", () => {
+  const start = new URLSearchParams("race=Goblin&encounters=Hodir&page=3")
+  const scope = { cls: "WARLOCK", spec: "Demonology", subSpec: "" }
+  const next = hubFilterParams(start, scope)
+  expect(next.toString()).toBe("race=Goblin&encounters=Hodir&class=WARLOCK&spec=Demonology&sub_spec=")
+  expect(hubClassScope(next)).toEqual(scope)
+  expect(hubFilterParams(next, { cls: "MAGE" }).toString()).toBe("race=Goblin&encounters=Hodir&class=MAGE")
+  expect(hubFilterParams(next, {}, { reset: true }).toString()).toBe("")
+})

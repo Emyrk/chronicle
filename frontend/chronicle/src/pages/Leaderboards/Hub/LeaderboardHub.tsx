@@ -20,6 +20,7 @@ import { MetricTabs, PeriodToggle, RatingBoards } from "@/pages/Leaderboards/Rat
 import { BossPortrait, SpecIcon } from "@/pages/Leaderboards/Ratings/RatingParts"
 import { METRIC_THEMES, scopeTitle, type RatingView } from "@/pages/Leaderboards/Ratings/ratingThemes"
 import { ScopeBar } from "@/pages/Leaderboards/Ratings/ScopeBar"
+import type { HubFilterChange } from "../v2Selection"
 import { CLASS_FILTER_ORDER } from "@/pages/Leaderboards/Ratings/leaderboardClassOrder"
 import { formatPeakRaw, peakWithRaw } from "./peakDisplay"
 import { TABS, type HubTab } from "./hubTabs"
@@ -143,7 +144,9 @@ export interface HubLiveData {
   races?: RaceFilter
   /** Why the race picker is unavailable here (other tabs, guild boards); dims it when set. */
   raceDisabled?: string
-  onRace?: (value?: string[], reset?: boolean) => void
+  classScope?: RatingScope
+  role?: HubRole
+  onFilters?: (scope: RatingScope, change: HubFilterChange) => void
   /** Optional sidebar presentation, shared by desktop and mobile. */
   encounterSidebarExtras?: EncounterSidebarExtras
   bosses: readonly string[]
@@ -254,7 +257,8 @@ export function LeaderboardHub({
     setSelection(next)
     live?.onSelection?.(next)
   }
-  const [classScope, setClassScope] = useState<RatingScope>({ cls: initialScope.cls, spec: initialScope.spec, subSpec: initialScope.subSpec })
+  const [ownClassScope, setClassScope] = useState<RatingScope>({ cls: initialScope.cls, spec: initialScope.spec, subSpec: initialScope.subSpec })
+  const classScope = live?.classScope ?? ownClassScope
   // Switching instance keeps tab and filters; only the encounter choice resets, since bosses differ.
   const [shownInstance, setShownInstance] = useState(instanceName)
   if (shownInstance !== instanceName) {
@@ -282,6 +286,7 @@ export function LeaderboardHub({
   const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : { ...classScope, races: live?.raceDisabled ? undefined : live?.races?.values }) }
   /** Boards and cards narrow by scope: a boss opens that boss, a class/spec narrows the class filter. */
   const setScope = (next: RatingScope) => {
+    if (live?.onFilters) return live.onFilters(next, { updateBoss: next.boss !== scope.boss })
     if (next.boss !== scope.boss) selectEncounter(next.boss ? { kind: "bosses", bosses: [next.boss] } : FULL_CLEAR)
     setClassScope({ cls: next.cls, spec: next.spec, subSpec: next.subSpec })
   }
@@ -291,7 +296,8 @@ export function LeaderboardHub({
     [instanceName, selection, bosses, live?.presetBosses, live?.cohort],
   )
   useEntityRaidContext(entityRaid)
-  const [role, setRole] = useState<HubRole>(initialRole)
+  const [ownRole, setRole] = useState<HubRole>(initialRole)
+  const role = live?.role ?? ownRole
   const [ownTab, setOwnTab] = useState<HubTab>(initialTab)
   const tab = controlledTab ?? ownTab
   const tabBarRef = useActiveTabInView<HTMLElement>(tab)
@@ -330,9 +336,11 @@ export function LeaderboardHub({
   ]
 
   const changeRole = (next: HubRole) => {
+    const { cls, spec } = classScope
+    const dropSpec = cls && spec && !(live ? live.specsFor : specsFor)(cls, next).includes(spec)
+    if (live?.onFilters) return live.onFilters(dropSpec ? { cls } : classScope, { role: next })
     setRole(next)
-    // A spec belongs to one role; drop it when it no longer fits.
-    if (scope.cls && scope.spec && !(live ? live.specsFor : specsFor)(scope.cls, next).includes(scope.spec)) setClassScope({ cls: scope.cls })
+    if (dropSpec) setClassScope({ cls })
   }
   const liveContext: HubLiveTabContext = {
     tab, instanceName, realm, onSwitchInstance, scope, role, subject, ratingView, statisticsView, period,
@@ -398,8 +406,8 @@ export function LeaderboardHub({
                   onChange={(next) => {
                     // "Whole raid" clears everything, the encounter choice included.
                     const reset = Object.keys(next).length === 0
-                    if (String(next.races ?? []) !== String(scope.races ?? [])) live?.onRace?.(next.races, reset)
-                    else if (reset) selectEncounter(FULL_CLEAR)
+                    if (live?.onFilters) return live.onFilters(next, { reset, updateRace: !live.raceDisabled })
+                    if (reset) selectEncounter(FULL_CLEAR)
                     setClassScope({ cls: next.cls, spec: next.spec, subSpec: next.subSpec })
                   }}
                   compact={isMobile}
