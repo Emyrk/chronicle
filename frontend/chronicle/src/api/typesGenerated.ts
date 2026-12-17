@@ -295,6 +295,7 @@ export interface AdminInvalidateLogsResponse {
 
 // From chroniclesdk/user.go
 export interface AdminLog {
+    readonly pinned?: boolean;
     readonly id: string;
     readonly owner_id: string;
     readonly owner_name: string;
@@ -311,6 +312,12 @@ export interface AdminLog {
     readonly tenant_names: readonly string[];
     readonly format?: string;
     readonly flavors: readonly string[];
+}
+
+// From chroniclesdk/user.go
+export interface AdminLogPinRequest {
+    readonly log_id: string;
+    readonly pinned: boolean | null;
 }
 
 // From chroniclesdk/user.go
@@ -8182,6 +8189,7 @@ export interface WoWLogGroup {
     readonly flavor?: readonly string[];
     readonly upload_source: string;
     readonly unlisted: boolean;
+    readonly pinned?: boolean;
     readonly raw_files_pinned: boolean;
     readonly invalidated_at?: string;
     readonly invalid_reason?: string;

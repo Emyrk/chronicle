@@ -3954,19 +3954,21 @@ type UserWhatsNewState struct {
 }
 
 type WoWLogGroup struct {
-	ID              uuid.UUID          `db:"id" json:"id"`
-	Owner           uuid.UUID          `db:"owner" json:"owner"`
-	CreatedAt       pgtype.Timestamptz `db:"created_at" json:"created_at"`
-	UpdatedAt       pgtype.Timestamptz `db:"updated_at" json:"updated_at"`
-	LogType         LogType            `db:"log_type" json:"log_type"`
-	Format          NullLogFormat      `db:"format" json:"format"`
-	Flavor          []string           `db:"flavor" json:"flavor"`
-	InvalidatedAt   pgtype.Timestamptz `db:"invalidated_at" json:"invalidated_at"`
-	InvalidReason   string             `db:"invalid_reason" json:"invalid_reason"`
-	ParseGeneration int64              `db:"parse_generation" json:"parse_generation"`
-	Unlisted        bool               `db:"unlisted" json:"unlisted"`
-	UploadSource    UploadSource       `db:"upload_source" json:"upload_source"`
-	RawFilesPinned  bool               `db:"raw_files_pinned" json:"raw_files_pinned"`
+	ID                 uuid.UUID          `db:"id" json:"id"`
+	Owner              uuid.UUID          `db:"owner" json:"owner"`
+	CreatedAt          pgtype.Timestamptz `db:"created_at" json:"created_at"`
+	UpdatedAt          pgtype.Timestamptz `db:"updated_at" json:"updated_at"`
+	LogType            LogType            `db:"log_type" json:"log_type"`
+	Format             NullLogFormat      `db:"format" json:"format"`
+	Flavor             []string           `db:"flavor" json:"flavor"`
+	InvalidatedAt      pgtype.Timestamptz `db:"invalidated_at" json:"invalidated_at"`
+	InvalidReason      string             `db:"invalid_reason" json:"invalid_reason"`
+	ParseGeneration    int64              `db:"parse_generation" json:"parse_generation"`
+	Unlisted           bool               `db:"unlisted" json:"unlisted"`
+	UploadSource       UploadSource       `db:"upload_source" json:"upload_source"`
+	RawFilesPinned     bool               `db:"raw_files_pinned" json:"raw_files_pinned"`
+	AdminPinned        bool               `db:"admin_pinned" json:"admin_pinned"`
+	RawDeletionStarted bool               `db:"raw_deletion_started" json:"raw_deletion_started"`
 }
 
 type World struct {

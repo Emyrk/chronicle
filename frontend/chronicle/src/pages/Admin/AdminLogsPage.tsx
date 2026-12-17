@@ -1,9 +1,11 @@
+import { PinnedBadge } from "@/pages/Logs/components/PinnedBadge";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   useAdminInvalidateLogs,
   useAdminClearLogInvalidation,
   useAdminBulkDeleteLogs,
+  useAdminSetLogPinned,
   useAdminBulkReparseLogs,
   useAdminUsers,
   useAdminLogs,
@@ -25,10 +27,12 @@ import { UserFilterCombobox } from "./UserFilterCombobox";
 interface LogRowProps {
   log: AdminLog;
   selected: boolean;
+  pinDisabled: boolean;
+  onTogglePin: (log: AdminLog) => void;
   onToggleSelected: (logId: string, checked: boolean) => void;
 }
 
-function LogRow({ log, selected, onToggleSelected }: LogRowProps) {
+function LogRow({ log, selected, onToggleSelected, pinDisabled, onTogglePin }: LogRowProps) {
   return (
     <div className="flex items-center gap-3 py-3 px-4 hover:bg-accent/50 transition-colors">
       <Checkbox
@@ -53,6 +57,7 @@ function LogRow({ log, selected, onToggleSelected }: LogRowProps) {
             >
               {log.state}
             </span>
+            {log.pinned && <PinnedBadge />}
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
             <span>by {log.owner_name || "Unknown"}</span>
@@ -86,6 +91,9 @@ function LogRow({ log, selected, onToggleSelected }: LogRowProps) {
         </span>
         <ChevronRight className="h-4 w-4 text-muted-foreground" />
       </Link>
+      <Button size="sm" variant="outline" disabled={pinDisabled} onClick={() => onTogglePin(log)}>
+        {log.pinned ? "Unpin" : "Pin"}
+      </Button>
     </div>
   );
 }
@@ -185,6 +193,7 @@ export function AdminLogsPage() {
   const canInvalidateLogs = authz?.invalidateLogs ?? false;
   const invalidateLogs = useAdminInvalidateLogs();
   const clearInvalidation = useAdminClearLogInvalidation();
+  const setPinned = useAdminSetLogPinned();
   const bulkDeleteLogs = useAdminBulkDeleteLogs();
   const bulkReparseLogs = useAdminBulkReparseLogs();
 
@@ -277,7 +286,8 @@ export function AdminLogsPage() {
   const selectedInvalidLogIds = data?.logs.filter((log) => selectedLogIds.has(log.id) && log.state === "invalid").map((log) => log.id) ?? [];
   const allVisibleSelected = visibleLogIds.length > 0 && selectedVisibleCount === visibleLogIds.length;
   const anyVisibleSelected = selectedVisibleCount > 0;
-  const bulkActionPending = invalidateLogs.isPending || clearInvalidation.isPending || bulkDeleteLogs.isPending || bulkReparseLogs.isPending;
+  const deletableIds = data?.logs.filter((log) => selectedLogIds.has(log.id) && !log.pinned).map((log) => log.id) ?? [];
+  const bulkActionPending = setPinned.isPending || invalidateLogs.isPending || clearInvalidation.isPending || bulkDeleteLogs.isPending || bulkReparseLogs.isPending;
 
   const handleToggleSelected = (logId: string, checked: boolean) => {
     setSelectedLogIds((prev) => {
@@ -398,8 +408,8 @@ export function AdminLogsPage() {
   };
 
   const handleBulkDelete = () => {
-    const logIds = Array.from(selectedLogIds);
-    if (logIds.length === 0) {
+    const logIds = deletableIds;
+    if (logIds.length === 0 || bulkActionPending) {
       return;
     }
 
@@ -607,14 +617,14 @@ export function AdminLogsPage() {
                   variant="destructive"
                   size="sm"
                   onClick={handleBulkDelete}
-                  disabled={bulkActionPending}
+                  disabled={bulkActionPending || !deletableIds.length}
                 >
                   {bulkDeleteLogs.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <Trash2 className="h-4 w-4" />
                   )}
-                  Delete Selected
+                  {deletableIds.length === selectedLogIds.size ? "Delete Selected" : `Delete Unpinned (${deletableIds.length})`}
                 </Button>
                 <Button variant="ghost" size="sm" onClick={clearSelection} disabled={bulkActionPending}>
                   Clear Selection
@@ -691,6 +701,11 @@ export function AdminLogsPage() {
                 log={log}
                 selected={selectedLogIds.has(log.id)}
                 onToggleSelected={handleToggleSelected}
+                pinDisabled={bulkActionPending}
+                onTogglePin={(row) => setPinned.mutate({ logId: row.id, pinned: !row.pinned }, {
+                  onSuccess: () => toast.success(row.pinned ? "Upload unpinned" : "Upload pinned"),
+                  onError: (error) => toast.error(error.message),
+                })}
               />
             ))}
           </Card>

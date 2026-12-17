@@ -284,6 +284,10 @@ func (api *API) DeleteWoWLogFiles(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err = api.Chronicle.DeleteWoWLogGroupFiles(ctx, logID)
+	if errors.Is(err, chronicle.ErrAdminPinned) {
+		httpapi.Write(ctx, w, http.StatusConflict, chroniclesdk.Response{Message: chronicle.ErrAdminPinned.Error()})
+		return
+	}
 	if err != nil {
 		httpapi.HandleResponseError(ctx, w, err, httpapi.APIError{
 			Response: chroniclesdk.Response{

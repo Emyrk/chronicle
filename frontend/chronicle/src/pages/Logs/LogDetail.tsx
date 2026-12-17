@@ -1,3 +1,4 @@
+import { PinnedBadge } from "@/pages/Logs/components/PinnedBadge";
 import { CopyUnknownsButton } from "./CopyUnknownsButton";
 import { IdentitySection } from "./IdentitySection";
 import { useState, useMemo, useRef, useEffect } from "react";
@@ -1266,7 +1267,7 @@ export function LogDetailView({
   canProfile,
   onDeleteFiles,
   isDeletingFiles,
-  canDeleteFiles,
+  canDeleteFiles: mayDeleteFiles,
   canDownloadFiles,
   canUploadYoutube,
   canDeleteInstance,
@@ -1302,6 +1303,7 @@ export function LogDetailView({
   const uploadedArtifacts = allUploadedArtifacts.filter((artifact) =>
     artifact.log_file_part_id == null && artifact.id !== baseArtifact?.id);
   const hasUploadedData = uploadedFiles.length > 0 || allUploadedArtifacts.length > 0;
+  const canDeleteFiles = mayDeleteFiles && !log?.pinned;
   const hasStoredUploadedData = uploadedFiles.some((file) => !file.storage_deleted_at)
     || allUploadedArtifacts.some((artifact) => !artifact.storage_deleted_at);
   // Rare, irreversible action — kept small rather than given its own card.
@@ -1372,6 +1374,7 @@ export function LogDetailView({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-bold">{instanceNames || "Log Upload"}</h1>
+                {log.pinned && <PinnedBadge />}
                 {log.unlisted && <UnlistedBadge />}
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -1573,7 +1576,7 @@ export function LogDetailView({
           <ParsedInstancesSection
             log={log}
             canUploadYoutube={canUploadYoutube}
-            canDeleteInstance={canDeleteInstance}
+            canDeleteInstance={canDeleteInstance && !log.pinned}
             onDeleteInstance={onDeleteInstance}
             isDeletingInstance={isDeletingInstance}
             headerAction={unlistedAction}
@@ -1665,7 +1668,7 @@ export function LogDetailView({
           )}
 
           {/* Delete Section */}
-          {canDeleteInstance && (
+          {canDeleteInstance && !log.pinned && (
             <Card className="p-6 border-destructive/50">
               <h2 className="font-semibold text-lg text-destructive">Danger Zone</h2>
               {showDeleteConfirm ? (
@@ -1773,7 +1776,7 @@ export function LogDetail() {
   };
 
   const handleDelete = () => {
-    if (!logId) return;
+    if (!logId || log?.pinned) return;
     deleteLogGroup.mutate(logId, {
       onSuccess: () => {
         toast.success("Log deleted");
@@ -1816,7 +1819,7 @@ export function LogDetail() {
   };
 
   const handleDeleteFiles = () => {
-    if (!logId) return;
+    if (!logId || log?.pinned) return;
     deleteLogFiles.mutate(logId, {
       onSuccess: () => {
         toast.success("Files deleted", {
@@ -1833,7 +1836,7 @@ export function LogDetail() {
   };
 
   const handleDeleteInstance = (instanceId: string, instanceName: string) => {
-    if (!logId) return;
+    if (!logId || log?.pinned) return;
     deleteLogInstance.mutate({ logId, instanceId }, {
       onSuccess: () => {
         toast.success(`Deleted instance: ${instanceName}`);
@@ -1908,7 +1911,7 @@ export function LogDetailByHash() {
   const markUnlisted = useMarkLogUnlisted(logId || "");
 
   const handleDeleteInstance = (instanceId: string, instanceName: string) => {
-    if (!logId) return;
+    if (!logId || log?.pinned) return;
     deleteLogInstance.mutate({ logId, instanceId }, {
       onSuccess: () => {
         toast.success(`Deleted instance: ${instanceName}`);
@@ -1950,7 +1953,7 @@ export function LogDetailByHash() {
   };
 
   const handleDelete = () => {
-    if (!logId) return;
+    if (!logId || log?.pinned) return;
     deleteLogGroup.mutate(logId, {
       onSuccess: () => {
         toast.success("Log deleted");
@@ -1993,7 +1996,7 @@ export function LogDetailByHash() {
   };
 
   const handleDeleteFiles = () => {
-    if (!logId) return;
+    if (!logId || log?.pinned) return;
     deleteLogFiles.mutate(logId, {
       onSuccess: () => {
         toast.success("Files deleted", {

@@ -108,7 +108,13 @@ type AdminLogsResponse struct {
 	TotalCount int        `json:"total_count"`
 }
 
+type AdminLogPinRequest struct {
+	LogID  uuid.UUID `json:"log_id" validate:"required"`
+	Pinned *bool     `json:"pinned" validate:"required"`
+}
+
 type AdminLog struct {
+	Pinned        bool       `json:"pinned,omitempty"`
 	ID            uuid.UUID  `json:"id"`
 	OwnerID       uuid.UUID  `json:"owner_id"`
 	OwnerName     string     `json:"owner_name"`

@@ -6306,7 +6306,7 @@ func (q *sqlQuerier) RazorgoreRepairInstance(ctx context.Context, instanceID uui
 }
 
 const razorgoreRepairLogGroup = `-- name: RazorgoreRepairLogGroup :one
-SELECT id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned FROM wow_log_groups WHERE id = $1
+SELECT id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned, admin_pinned, raw_deletion_started FROM wow_log_groups WHERE id = $1
 `
 
 func (q *sqlQuerier) RazorgoreRepairLogGroup(ctx context.Context, id uuid.UUID) (WoWLogGroup, error) {
@@ -6326,6 +6326,8 @@ func (q *sqlQuerier) RazorgoreRepairLogGroup(ctx context.Context, id uuid.UUID) 
 		&i.Unlisted,
 		&i.UploadSource,
 		&i.RawFilesPinned,
+		&i.AdminPinned,
+		&i.RawDeletionStarted,
 	)
 	return i, err
 }
@@ -8259,6 +8261,21 @@ func (q *sqlQuerier) ResolveExternalAPIServer(ctx context.Context, server string
 	return i, err
 }
 
+const beginRawLogDeletion = `-- name: BeginRawLogDeletion :one
+UPDATE wow_log_groups SET raw_deletion_started = true
+WHERE id = $1 AND NOT admin_pinned
+RETURNING id
+`
+
+// Commit with the parse fence before object storage I/O. Deletion can be retried,
+// but a pin cannot race in after irreversible removal has started.
+func (q *sqlQuerier) BeginRawLogDeletion(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, beginRawLogDeletion, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
+}
+
 const clearLogEncounterInvalidation = `-- name: ClearLogEncounterInvalidation :execrows
 UPDATE log_instance_encounters lie
 SET invalidated_at = NULL,
@@ -8476,6 +8493,7 @@ JOIN users u ON u.id = lf.owner
 WHERE
   u.raw_log_retention_hours IS NOT NULL
   AND NOT wlg.raw_files_pinned
+  AND NOT wlg.admin_pinned
   AND lf.storage_deleted_at IS NULL
   AND lf.created_at < NOW() - make_interval(hours => u.raw_log_retention_hours)
 LIMIT $1
@@ -8594,7 +8612,7 @@ func (q *sqlQuerier) GetWoWLogFilesByGroupID(ctx context.Context, wowLogID uuid.
 
 const getWoWLogGroupByID = `-- name: GetWoWLogGroupByID :one
 SELECT
-  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned,
+  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned, wow_log_groups.admin_pinned, wow_log_groups.raw_deletion_started,
   u.username AS owner_name,
   COALESCE(
       jsonb_agg(
@@ -8651,6 +8669,8 @@ func (q *sqlQuerier) GetWoWLogGroupByID(ctx context.Context, id uuid.UUID) (GetW
 		&i.WoWLogGroup.Unlisted,
 		&i.WoWLogGroup.UploadSource,
 		&i.WoWLogGroup.RawFilesPinned,
+		&i.WoWLogGroup.AdminPinned,
+		&i.WoWLogGroup.RawDeletionStarted,
 		&i.OwnerName,
 		&i.Files,
 	)
@@ -8659,7 +8679,7 @@ func (q *sqlQuerier) GetWoWLogGroupByID(ctx context.Context, id uuid.UUID) (GetW
 
 const getWoWLogGroupsByOwner = `-- name: GetWoWLogGroupsByOwner :many
 SELECT
-  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned,
+  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned, wow_log_groups.admin_pinned, wow_log_groups.raw_deletion_started,
   files_agg.files,
   instances_output.output AS processing_output,
   parsed_bytes_agg.parsed_bytes
@@ -8793,6 +8813,8 @@ func (q *sqlQuerier) GetWoWLogGroupsByOwner(ctx context.Context, arg GetWoWLogGr
 			&i.WoWLogGroup.Unlisted,
 			&i.WoWLogGroup.UploadSource,
 			&i.WoWLogGroup.RawFilesPinned,
+			&i.WoWLogGroup.AdminPinned,
+			&i.WoWLogGroup.RawDeletionStarted,
 			&i.Files,
 			&i.ProcessingOutput,
 			&i.ParsedBytes,
@@ -8908,7 +8930,7 @@ VALUES
     $7,
     $8
   )
-RETURNING id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned
+RETURNING id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned, admin_pinned, raw_deletion_started
 `
 
 type InsertWoWLogGroupParams struct {
@@ -8950,6 +8972,8 @@ func (q *sqlQuerier) InsertWoWLogGroup(ctx context.Context, arg InsertWoWLogGrou
 		&i.Unlisted,
 		&i.UploadSource,
 		&i.RawFilesPinned,
+		&i.AdminPinned,
+		&i.RawDeletionStarted,
 	)
 	return i, err
 }
@@ -9198,7 +9222,7 @@ func (q *sqlQuerier) InvalidateWoWLogGroup(ctx context.Context, arg InvalidateWo
 
 const listAllWoWLogGroupsWithOwner = `-- name: ListAllWoWLogGroupsWithOwner :many
 SELECT
-  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned,
+  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned, wow_log_groups.admin_pinned, wow_log_groups.raw_deletion_started,
   u.username AS owner_name,
   files_agg.files,
   instances_output.output AS processing_output
@@ -9324,6 +9348,8 @@ func (q *sqlQuerier) ListAllWoWLogGroupsWithOwner(ctx context.Context) ([]ListAl
 			&i.WoWLogGroup.Unlisted,
 			&i.WoWLogGroup.UploadSource,
 			&i.WoWLogGroup.RawFilesPinned,
+			&i.WoWLogGroup.AdminPinned,
+			&i.WoWLogGroup.RawDeletionStarted,
 			&i.OwnerName,
 			&i.Files,
 			&i.ProcessingOutput,
@@ -9340,7 +9366,7 @@ func (q *sqlQuerier) ListAllWoWLogGroupsWithOwner(ctx context.Context) ([]ListAl
 
 const listAllWoWLogGroupsWithOwnerPaginated = `-- name: ListAllWoWLogGroupsWithOwnerPaginated :many
 SELECT
-  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned,
+  wow_log_groups.id, wow_log_groups.owner, wow_log_groups.created_at, wow_log_groups.updated_at, wow_log_groups.log_type, wow_log_groups.format, wow_log_groups.flavor, wow_log_groups.invalidated_at, wow_log_groups.invalid_reason, wow_log_groups.parse_generation, wow_log_groups.unlisted, wow_log_groups.upload_source, wow_log_groups.raw_files_pinned, wow_log_groups.admin_pinned, wow_log_groups.raw_deletion_started,
   u.username AS owner_name,
   files_agg.total_size_bytes,
   EXISTS (
@@ -9519,6 +9545,8 @@ func (q *sqlQuerier) ListAllWoWLogGroupsWithOwnerPaginated(ctx context.Context, 
 			&i.WoWLogGroup.Unlisted,
 			&i.WoWLogGroup.UploadSource,
 			&i.WoWLogGroup.RawFilesPinned,
+			&i.WoWLogGroup.AdminPinned,
+			&i.WoWLogGroup.RawDeletionStarted,
 			&i.OwnerName,
 			&i.TotalSizeBytes,
 			&i.Processed,
@@ -9633,6 +9661,7 @@ JOIN parsed_log_group plg ON plg.id = wlg.id
 WHERE wlg.owner = $1
   AND ($2::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR wlg.id <> $2)
   AND NOT wlg.raw_files_pinned
+  AND NOT wlg.admin_pinned
   AND (
     EXISTS (
       SELECT 1 FROM log_file lf
@@ -9672,6 +9701,36 @@ func (q *sqlQuerier) ListRawLogGroupsForQuotaCleanup(ctx context.Context, arg Li
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockAdminLogPin = `-- name: LockAdminLogPin :one
+SELECT admin_pinned FROM wow_log_groups WHERE id = $1 FOR UPDATE
+`
+
+func (q *sqlQuerier) LockAdminLogPin(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, lockAdminLogPin, id)
+	var admin_pinned bool
+	err := row.Scan(&admin_pinned)
+	return admin_pinned, err
+}
+
+const setAdminLogPin = `-- name: SetAdminLogPin :one
+UPDATE wow_log_groups
+SET admin_pinned = $1, updated_at = NOW()
+WHERE id = $2 AND NOT raw_deletion_started
+RETURNING id
+`
+
+type SetAdminLogPinParams struct {
+	AdminPinned bool      `db:"admin_pinned" json:"admin_pinned"`
+	ID          uuid.UUID `db:"id" json:"id"`
+}
+
+func (q *sqlQuerier) SetAdminLogPin(ctx context.Context, arg SetAdminLogPinParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, setAdminLogPin, arg.AdminPinned, arg.ID)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
 }
 
 const updateWoWLogGroupFlavor = `-- name: UpdateWoWLogGroupFlavor :exec
@@ -9743,7 +9802,7 @@ UPDATE wow_log_groups
 SET raw_files_pinned = $1,
     updated_at = NOW()
 WHERE id = $2
-RETURNING id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned
+RETURNING id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned, admin_pinned, raw_deletion_started
 `
 
 type UpdateWoWLogGroupRawFilesPinnedParams struct {
@@ -9768,6 +9827,8 @@ func (q *sqlQuerier) UpdateWoWLogGroupRawFilesPinned(ctx context.Context, arg Up
 		&i.Unlisted,
 		&i.UploadSource,
 		&i.RawFilesPinned,
+		&i.AdminPinned,
+		&i.RawDeletionStarted,
 	)
 	return i, err
 }
@@ -33164,7 +33225,7 @@ func (q *sqlQuerier) UpsertPendingModificationRequest(ctx context.Context, arg U
 }
 
 const findMatchingServerUpload = `-- name: FindMatchingServerUpload :one
-SELECT wlg.id, wlg.owner, wlg.created_at, wlg.updated_at, wlg.log_type, wlg.format, wlg.flavor, wlg.invalidated_at, wlg.invalid_reason, wlg.parse_generation, wlg.unlisted, wlg.upload_source, wlg.raw_files_pinned
+SELECT wlg.id, wlg.owner, wlg.created_at, wlg.updated_at, wlg.log_type, wlg.format, wlg.flavor, wlg.invalidated_at, wlg.invalid_reason, wlg.parse_generation, wlg.unlisted, wlg.upload_source, wlg.raw_files_pinned, wlg.admin_pinned, wlg.raw_deletion_started
 FROM wow_log_groups wlg
 JOIN server_upload_meta sm ON sm.log_group_id = wlg.id
 WHERE wlg.owner = $1
@@ -33212,6 +33273,8 @@ func (q *sqlQuerier) FindMatchingServerUpload(ctx context.Context, arg FindMatch
 		&i.Unlisted,
 		&i.UploadSource,
 		&i.RawFilesPinned,
+		&i.AdminPinned,
+		&i.RawDeletionStarted,
 	)
 	return i, err
 }
@@ -38581,7 +38644,7 @@ UPDATE wow_log_groups
 SET unlisted = true,
     updated_at = NOW()
 WHERE id = $1
-RETURNING id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned
+RETURNING id, owner, created_at, updated_at, log_type, format, flavor, invalidated_at, invalid_reason, parse_generation, unlisted, upload_source, raw_files_pinned, admin_pinned, raw_deletion_started
 `
 
 func (q *sqlQuerier) MarkWoWLogGroupUnlisted(ctx context.Context, id uuid.UUID) (WoWLogGroup, error) {
@@ -38601,6 +38664,8 @@ func (q *sqlQuerier) MarkWoWLogGroupUnlisted(ctx context.Context, id uuid.UUID) 
 		&i.Unlisted,
 		&i.UploadSource,
 		&i.RawFilesPinned,
+		&i.AdminPinned,
+		&i.RawDeletionStarted,
 	)
 	return i, err
 }

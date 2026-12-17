@@ -37,6 +37,9 @@ export function StorageSettingsView({
   showSupporterCallout = false,
 }: StorageSettingsViewProps) {
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  // A refetch can reveal an admin pin while the confirmation is open.
+  const pendingProtected = pendingAction && logs?.some((log) =>
+    log.pinned && pendingAction.groups.some((group) => group.id === log.id));
   const [videoOpen, setVideoOpen] = useState(false);
 
   return (
@@ -72,7 +75,7 @@ export function StorageSettingsView({
         <LogsTable logs={logs} currentTenantName={currentTenantName} onRequestDelete={setPendingAction} />
       )}
 
-      {pendingAction && <DeleteConfirmDialog action={pendingAction} onClose={() => setPendingAction(null)} />}
+      {pendingAction && !pendingProtected && <DeleteConfirmDialog action={pendingAction} onClose={() => setPendingAction(null)} />}
 
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
         <DialogContent className="max-w-6xl">

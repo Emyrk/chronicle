@@ -547,6 +547,7 @@ func (a *API) AdminListLogs(w http.ResponseWriter, r *http.Request) {
 		}
 
 		resp.Logs[i] = chroniclesdk.AdminLog{
+			Pinned:        l.WoWLogGroup.AdminPinned,
 			ID:            l.WoWLogGroup.ID,
 			OwnerID:       l.WoWLogGroup.Owner,
 			OwnerName:     ownerName,
@@ -837,6 +838,28 @@ func (a *API) enqueueRankingsSummaryRefresh(ctx context.Context, action string) 
 	if _, err := servicerankings.EnqueueRankingsSummaryRefreshAllTenants(ctx, database.New(a.Opts.Pool), a.Queues); err != nil {
 		slog.WarnContext(ctx, "failed to enqueue rankings summary refresh after "+action, slog.Any("error", err))
 	}
+}
+
+func (a *API) AdminSetLogPin(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	var req chroniclesdk.AdminLogPinRequest
+	if !httpapi.Read(ctx, w, r, &req) {
+		return
+	}
+	if req.Pinned == nil || req.LogID == uuid.Nil {
+		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "Log ID and pinned state are required"})
+		return
+	}
+	_, err := a.Zed.SetAdminLogPin(ctx, database.SetAdminLogPinParams{ID: req.LogID, AdminPinned: *req.Pinned})
+	if errors.Is(err, pgx.ErrNoRows) {
+		httpapi.Write(ctx, w, http.StatusConflict, chroniclesdk.Response{Message: "Log not found or file deletion has already started"})
+		return
+	}
+	if err != nil {
+		httpapi.InternalServerError(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func (a *API) AdminBulkDeleteLogs(w http.ResponseWriter, r *http.Request) {

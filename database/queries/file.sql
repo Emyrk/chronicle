@@ -59,6 +59,22 @@ VALUES
 RETURNING *
 ;
 
+-- name: SetAdminLogPin :one
+UPDATE wow_log_groups
+SET admin_pinned = @admin_pinned, updated_at = NOW()
+WHERE id = @id AND NOT raw_deletion_started
+RETURNING id;
+
+-- name: BeginRawLogDeletion :one
+-- Commit with the parse fence before object storage I/O. Deletion can be retried,
+-- but a pin cannot race in after irreversible removal has started.
+UPDATE wow_log_groups SET raw_deletion_started = true
+WHERE id = @id AND NOT admin_pinned
+RETURNING id;
+
+-- name: LockAdminLogPin :one
+SELECT admin_pinned FROM wow_log_groups WHERE id = @id FOR UPDATE;
+
 -- name: UpdateWoWLogGroupRawFilesPinned :one
 UPDATE wow_log_groups
 SET raw_files_pinned = @raw_files_pinned,
@@ -796,6 +812,7 @@ JOIN parsed_log_group plg ON plg.id = wlg.id
 WHERE wlg.owner = @owner
   AND (@exclude_log_group_id::uuid = '00000000-0000-0000-0000-000000000000'::uuid OR wlg.id <> @exclude_log_group_id)
   AND NOT wlg.raw_files_pinned
+  AND NOT wlg.admin_pinned
   AND (
     EXISTS (
       SELECT 1 FROM log_file lf
@@ -821,6 +838,7 @@ JOIN users u ON u.id = lf.owner
 WHERE
   u.raw_log_retention_hours IS NOT NULL
   AND NOT wlg.raw_files_pinned
+  AND NOT wlg.admin_pinned
   AND lf.storage_deleted_at IS NULL
   AND lf.created_at < NOW() - make_interval(hours => u.raw_log_retention_hours)
 LIMIT $1
