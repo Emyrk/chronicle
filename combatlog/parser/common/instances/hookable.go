@@ -33,6 +33,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/realm"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
+	"github.com/Emyrk/chronicle/combatlog/parser/vanilla/creatures"
 	wotlkcreatures "github.com/Emyrk/chronicle/combatlog/parser/wotlk/creatures"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/internal/timings"
@@ -1422,6 +1423,13 @@ func (h *Hookable) fightEncounter(fight encounter.Fight) (encounter.Encounter, e
 		} else {
 			killType = encounter.KillTypeWipe
 		}
+	}
+
+	// On Octo, Razorgore dying before the 20th Destroy Egg is a wipe,
+	// even if no players died. The egg counter opens phase two at 20.
+	if encName.killed[12435] > 0 && h.units.Flavor().Has(database.FlavorNightmareOfUrsol) &&
+		!slices.ContainsFunc(fight.Phases, func(p encounter.Phase) bool { return p.Key == creatures.RazorgorePhaseKeyP2 }) {
+		killType = encounter.KillTypeWipe
 	}
 
 	enc := encounter.Encounter{
