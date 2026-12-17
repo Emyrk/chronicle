@@ -59,7 +59,7 @@ const journeys = [
         from: "2026-09-07",
         to: "2026-10-21",
         title: "Learning the raid",
-        text: "The 25 starts on normal and adds bosses each week. The 10-player groups take hard modes from the first night.",
+        text: "The 25 starts on normal, then adds one hard mode a week from September 24. The 10-player groups take hard modes from the first night.",
         ticks: [
           tick("25-player bosses", tuggin25[0].kills, on(tuggin25, "2026-10-08").kills, "higher"),
           tick("10-player hard kills", hardKills(tuggin10[0]), most(tuggin10, "2026-10-15"), "higher"),

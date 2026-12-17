@@ -8,8 +8,8 @@ const NORMAL = "#7d8794";
 
 // What each team's grid shows, in tab order.
 const findings = [
-  "One or two hard kills a night through September. Seven on October 22, all nine on October 29.",
-  "Hard modes from the first night: five by September 28, eight on October 26, all nine on November 23.",
+  "One more hard mode each week from September 24, three by October 8. Seven on October 22, all nine on October 29.",
+  "Hard modes from the first night: five by September 28, seven on October 10, eight on October 26, all nine on November 23.",
   "Normal clears with XT-002 on hard, then seven hard kills in one night on November 29.",
   "Eight hard kills on November 5 and all nine on November 12, 17 days before the zEUg zEUg 25 followed.",
 ];

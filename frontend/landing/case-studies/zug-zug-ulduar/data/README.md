@@ -12,7 +12,9 @@ no recorded kill.
 
 41 listed Ulduar reports, September 10 through December 10, 2026 UTC. Source:
 [ChromieCraft guild history](https://chromie.chronicleclassic.com/api/v1/guilds/01311f37-91fd-4c16-837d-696c5fdf56ce/speedruns/history?instance_name=Ulduar&since_days=730),
-retrieved December 16. These are observed reports, not necessarily every attempt
+retrieved December 16. Encounter labels (`variant`) were refreshed later that day, after three reports were
+replaced by a duplicate upload of the same raid and others were reparsed: `encounter_id` values are those of the
+first retrieval. These are observed reports, not necessarily every attempt
 or a single team. Separate by raid_size (instance capacity, not headcount).
 Join by report_slug, then encounter_id where present. Names are public in-game
 character names, not account identifiers. Blank fields mean unavailable.

@@ -11,13 +11,13 @@ quKNYrpNGL_aBp15,cf82e7b9-0fd2-42bc-a4e6-b8122939fe70,10,Assembly of Iron,6,2026
 auAM6iOJIcDfNEuc,58dd1f35-26b8-4f33-bd30-84695989d7f3,10,Assembly of Iron,10,2026-10-03T21:04:29.16Z,254377,,clean,hard,hard,0,
 GqBNfYatlt7IoEp0,228b0df3-1856-4c54-83d2-0bc17b2c64b7,10,Assembly of Iron,11,2026-10-08T17:28:08.624Z,133015,,wipe,unknown,unknown,9,24801
 GqBNfYatlt7IoEp0,b74faff5-bd6b-4442-bb7c-67e7b2a8492b,10,Assembly of Iron,12,2026-10-08T17:32:09.271Z,308378,107632,clean,unknown,unknown,2,276154
-gbiCRw3K8wox0M19,2f72c7e4-a250-43a7-8ec5-5c40d30e7ce8,10,Assembly of Iron,13,2026-10-10T01:10:01.034Z,261994,,clean,unknown,unknown,0,
-7dFnw2t13392je-8,cda82908-cece-4330-962b-41556dabc3cc,10,Assembly of Iron,14,2026-10-10T03:33:07.572Z,281563,,clean,unknown,unknown,2,266515
+gbiCRw3K8wox0M19,2f72c7e4-a250-43a7-8ec5-5c40d30e7ce8,10,Assembly of Iron,13,2026-10-10T01:10:01.034Z,261994,,clean,hard,hard,0,
+7dFnw2t13392je-8,cda82908-cece-4330-962b-41556dabc3cc,10,Assembly of Iron,14,2026-10-10T03:33:07.572Z,281563,,clean,hard,hard,2,266515
 H1LeLePIxu4ZAT0O,9b86a9d1-7bee-413f-b9b7-977b4cfdf636,10,Assembly of Iron,15,2026-10-15T17:30:56.098Z,257345,,clean,unknown,unknown,1,17405
 _6IEczuatVqARLUe,f0a9ebbe-c08c-4610-9ba7-c8b9d37fd109,10,Assembly of Iron,16,2026-10-23T18:47:05.416Z,280715,,clean,unknown,unknown,0,
 JXiIvX9Ue3oqFGKZ,cabe948e-3889-48d6-b092-725bfd4bd36d,10,Assembly of Iron,17,2026-10-29T18:28:52.349Z,275121,,clean,unknown,unknown,0,
 ha1v-ubejXI-cmuC,4c3cea6d-80c3-49c9-84da-05d69a9a081e,10,Assembly of Iron,18,2026-10-31T01:11:57.561Z,109811,,wipe,unknown,unknown,8,37667
-ha1v-ubejXI-cmuC,d8df03fc-835c-4878-af17-2292714c2157,10,Assembly of Iron,19,2026-10-31T01:16:29.523Z,295584,162151,clean,unknown,unknown,0,
+ha1v-ubejXI-cmuC,d8df03fc-835c-4878-af17-2292714c2157,10,Assembly of Iron,19,2026-10-31T01:16:29.523Z,295584,162151,clean,hard,hard,0,
 Qz-Ii1lllrf6mbyH,d1777b69-2467-4086-8d8f-fa370b6880b6,10,Assembly of Iron,20,2026-11-05T18:48:49.411Z,245156,,clean,hard,hard,0,
 fF5QJY3-PGICWxfh,5187e28f-a05d-4e11-8607-03c1c91fa24b,10,Assembly of Iron,21,2026-11-07T01:52:31.074Z,305986,,wipe,unknown,unknown,11,192813
 fF5QJY3-PGICWxfh,01856d7e-f8b0-404d-8877-42db92cb5265,10,Assembly of Iron,22,2026-11-07T02:01:36.827Z,232717,239767,clean,unknown,unknown,0,
@@ -46,10 +46,10 @@ auAM6iOJIcDfNEuc,ff46b7b5-00f7-4650-a623-98448a74f531,10,Flame Leviathan,13,2026
 GqBNfYatlt7IoEp0,6d4a9bda-6c1f-42aa-911f-e4d6179d399d,10,Flame Leviathan,14,2026-10-08T16:53:03.336Z,52990,,clean,unknown,unknown,0,
 gbiCRw3K8wox0M19,0292839c-4947-4fab-982a-8f3ca7c64184,10,Flame Leviathan,15,2026-10-10T00:12:40.825Z,114941,,wipe,unknown,unknown,1,3437
 gbiCRw3K8wox0M19,c90ada94-e25d-454e-adab-3eaca07e0a32,10,Flame Leviathan,16,2026-10-10T00:27:29.503Z,367068,773737,wipe,unknown,unknown,7,132620
-gbiCRw3K8wox0M19,ddcaee3a-eb7c-48d8-b99b-0d214200adab,10,Flame Leviathan,17,2026-10-10T00:36:19.421Z,239784,162850,clean,unknown,unknown,0,
+gbiCRw3K8wox0M19,ddcaee3a-eb7c-48d8-b99b-0d214200adab,10,Flame Leviathan,17,2026-10-10T00:36:19.421Z,239784,162850,clean,hard,towers_4,0,
 7dFnw2t13392je-8,97168332-8e26-41f9-b7bd-50486209f153,10,Flame Leviathan,18,2026-10-10T00:37:15.434Z,170622,,wipe,unknown,unknown,5,91656
 7dFnw2t13392je-8,21329985-97f7-4140-8f4c-e8900a9f8740,10,Flame Leviathan,19,2026-10-10T00:41:53.677Z,307777,107621,wipe,unknown,unknown,6,123481
-7dFnw2t13392je-8,7b8f3154-db2d-480f-bbd7-a13a52942487,10,Flame Leviathan,20,2026-10-10T00:49:26.757Z,245262,145303,clean,unknown,unknown,0,
+7dFnw2t13392je-8,7b8f3154-db2d-480f-bbd7-a13a52942487,10,Flame Leviathan,20,2026-10-10T00:49:26.757Z,245262,145303,clean,hard,towers_4,0,
 H1LeLePIxu4ZAT0O,f6299919-833d-4539-804a-0879444026a4,10,Flame Leviathan,21,2026-10-15T17:05:26.625Z,163206,,wipe,unknown,unknown,8,50174
 H1LeLePIxu4ZAT0O,c8dc0a42-fc84-4e08-b159-82effa49487e,10,Flame Leviathan,22,2026-10-15T17:09:33.708Z,218182,83877,clean,unknown,unknown,4,121368
 yuNVrF8RtbJuJAGe,6cb8afe0-6751-4940-84d2-1cfa7ba42a40,10,Flame Leviathan,23,2026-10-17T00:25:44.958Z,102434,,wipe,unknown,unknown,1,6491
@@ -61,7 +61,7 @@ JXiIvX9Ue3oqFGKZ,02953f9b-eb8a-43a9-bda2-34c0ef1e8b73,10,Flame Leviathan,28,2026
 JXiIvX9Ue3oqFGKZ,872f5916-098e-468f-b69d-e18cae4d0712,10,Flame Leviathan,29,2026-10-29T18:06:12.34Z,234769,73212,clean,unknown,unknown,2,100407
 ha1v-ubejXI-cmuC,2afcf27a-a11f-4d14-9e7e-373da38c706d,10,Flame Leviathan,30,2026-10-31T00:34:59.599Z,253217,,wipe,unknown,unknown,9,186737
 ha1v-ubejXI-cmuC,90d5e30b-f82d-454f-9902-e5dcdcac6c22,10,Flame Leviathan,31,2026-10-31T00:40:53.319Z,302632,100503,wipe,unknown,unknown,7,114967
-ha1v-ubejXI-cmuC,7841084e-d866-49af-ba8a-cb5c1409a697,10,Flame Leviathan,32,2026-10-31T00:47:57.956Z,205298,122005,clean,unknown,unknown,0,
+ha1v-ubejXI-cmuC,7841084e-d866-49af-ba8a-cb5c1409a697,10,Flame Leviathan,32,2026-10-31T00:47:57.956Z,205298,122005,clean,hard,towers_4,0,
 Qz-Ii1lllrf6mbyH,0cf7837b-eb89-429d-b472-e178064e8fb5,10,Flame Leviathan,33,2026-11-05T17:59:34.362Z,177169,,clean,hard,towers_4,0,
 fF5QJY3-PGICWxfh,ec1b1952-d53b-4d09-ae53-6721d37f88f6,10,Flame Leviathan,34,2026-11-07T01:05:16.634Z,102715,,wipe,unknown,unknown,2,20150
 fF5QJY3-PGICWxfh,235c932b-9c1d-416a-bbe0-eb9d2698c4f3,10,Flame Leviathan,35,2026-11-07T01:27:41.025Z,197018,1241676,clean,unknown,unknown,2,182055
@@ -93,8 +93,8 @@ GqBNfYatlt7IoEp0,1bd5cc97-de4c-4740-8846-6b52ec8ab762,10,Freya,14,2026-10-08T18:
 GqBNfYatlt7IoEp0,b9e23cb4-10b0-4a67-a3c2-7b3522dee450,10,Freya,15,2026-10-08T18:44:38.742Z,469100,78669,clean,unknown,unknown,0,
 7dFnw2t13392je-8,4b689c01-d83a-42cb-ad80-30c49ee016d3,10,Freya,16,2026-10-10T01:57:10.044Z,523434,,wipe,unknown,unknown,9,312170
 gbiCRw3K8wox0M19,845947b7-c96b-44d3-9ff2-fe4116bd5f74,10,Freya,17,2026-10-10T02:01:09.807Z,221097,,wipe,unknown,unknown,8,150512
-gbiCRw3K8wox0M19,d95575ca-0069-4e41-a000-0076b7551118,10,Freya,18,2026-10-10T02:07:13.798Z,457893,142894,clean,unknown,unknown,0,
-7dFnw2t13392je-8,e54e7b59-800b-4077-9faf-02ac0aec6ac0,10,Freya,19,2026-10-10T02:08:01.398Z,402835,127920,clean,unknown,unknown,1,69483
+gbiCRw3K8wox0M19,d95575ca-0069-4e41-a000-0076b7551118,10,Freya,18,2026-10-10T02:07:13.798Z,457893,142894,clean,hard,trees_3,0,
+7dFnw2t13392je-8,e54e7b59-800b-4077-9faf-02ac0aec6ac0,10,Freya,19,2026-10-10T02:08:01.398Z,402835,127920,clean,hard,trees_3,1,69483
 H1LeLePIxu4ZAT0O,927a1206-684a-4b12-bc3b-acc309c0ff12,10,Freya,20,2026-10-15T18:15:47.893Z,393714,,clean,unknown,unknown,0,
 yuNVrF8RtbJuJAGe,272994ce-863f-43da-8c17-b75a102e6f77,10,Freya,21,2026-10-17T02:19:00.838Z,295359,,wipe,unknown,unknown,5,180249
 yuNVrF8RtbJuJAGe,31594ff2-a379-4abc-a511-600d8fc8ce83,10,Freya,22,2026-10-17T02:26:45.254Z,271396,169057,wipe,unknown,unknown,3,99731
@@ -111,7 +111,7 @@ JXiIvX9Ue3oqFGKZ,07c4d4ab-6ba0-4df9-a226-251fc8e1ccbc,10,Freya,32,2026-10-29T19:
 JXiIvX9Ue3oqFGKZ,bb02f878-c83f-4317-be78-a8791a48689a,10,Freya,33,2026-10-29T19:22:58.926Z,111955,203003,wipe,unknown,unknown,9,22408
 JXiIvX9Ue3oqFGKZ,091645da-c15c-4477-88bf-f0dcb26e1147,10,Freya,34,2026-10-29T19:27:00.737Z,407021,129856,clean,unknown,unknown,0,
 ha1v-ubejXI-cmuC,98222f4e-7f2a-427e-a862-36dae5a6aeed,10,Freya,35,2026-10-31T02:31:47.411Z,204546,,wipe,unknown,unknown,5,52295
-ha1v-ubejXI-cmuC,4d5281b0-da98-4082-988e-719b9fe37b4f,10,Freya,36,2026-10-31T02:37:25.312Z,466914,133355,clean,unknown,unknown,0,
+ha1v-ubejXI-cmuC,4d5281b0-da98-4082-988e-719b9fe37b4f,10,Freya,36,2026-10-31T02:37:25.312Z,466914,133355,clean,hard,trees_3,0,
 Qz-Ii1lllrf6mbyH,5fabc761-14db-46ee-b70d-2c7eeac99dd2,10,Freya,37,2026-11-05T19:32:36.804Z,390649,,clean,hard,trees_3,0,
 fF5QJY3-PGICWxfh,480d2e92-655f-4bfd-8c6a-9558383bd67d,10,Freya,38,2026-11-07T02:44:14.835Z,459732,,clean,unknown,unknown,3,26698
 jMNkEequJ9MSLyVn,a913b43e-96a8-4b96-9bad-e500332d6eff,10,Freya,39,2026-11-12T18:58:43.789Z,228514,,wipe,unknown,unknown,10,137208
@@ -132,9 +132,9 @@ fmWMZhIXut6LiE_4,ee92c3fe-6241-4e41-8e62-6b20f158b95a,10,Freya,50,2026-12-08T03:
 auAM6iOJIcDfNEuc,bde32062-72e6-4f7a-8ce9-e871ccefb850,10,General Vezax,4,2026-10-03T22:51:55.185Z,244426,,clean,hard,hard,1,237311
 GqBNfYatlt7IoEp0,923cc18d-dc09-4d92-be89-a98bd624f233,10,General Vezax,5,2026-10-08T19:39:07.874Z,173856,,wipe,unknown,unknown,10,69663
 GqBNfYatlt7IoEp0,d7c78cf0-9572-482b-a765-43fbfcb9bb75,10,General Vezax,6,2026-10-08T19:44:39.296Z,420092,157566,clean,unknown,unknown,2,132301
-7dFnw2t13392je-8,30482786-0ce2-47b9-8607-4c85ff9c2c6c,10,General Vezax,7,2026-10-10T03:13:33.986Z,249312,,clean,unknown,unknown,2,217480
+7dFnw2t13392je-8,30482786-0ce2-47b9-8607-4c85ff9c2c6c,10,General Vezax,7,2026-10-10T03:13:33.986Z,249312,,clean,hard,hard,2,217480
 gbiCRw3K8wox0M19,8c5c403f-a4a3-43d8-8fac-8c7f45d35212,10,General Vezax,8,2026-10-10T03:22:07.48Z,468945,,wipe,unknown,unknown,6,207088
-gbiCRw3K8wox0M19,a05d24ab-712b-4b72-99e8-c04807ff5f82,10,General Vezax,9,2026-10-10T03:34:40.262Z,284570,283837,clean,unknown,unknown,0,
+gbiCRw3K8wox0M19,a05d24ab-712b-4b72-99e8-c04807ff5f82,10,General Vezax,9,2026-10-10T03:34:40.262Z,284570,283837,clean,hard,hard,0,
 H1LeLePIxu4ZAT0O,a21fd828-1aee-4934-bb53-17ff01161bc7,10,General Vezax,10,2026-10-15T19:42:18.252Z,373951,,clean,unknown,unknown,4,26846
 yuNVrF8RtbJuJAGe,4fde9749-cc0e-4d56-91b4-a313bbe55520,10,General Vezax,11,2026-10-17T03:28:23.531Z,135244,,wipe,unknown,unknown,10,27082
 yuNVrF8RtbJuJAGe,9bb5d60b-bda8-45cf-93df-f1f9f180420c,10,General Vezax,12,2026-10-17T03:35:01.63Z,295083,262855,wipe,unknown,unknown,10,198552
@@ -144,7 +144,7 @@ _6IEczuatVqARLUe,8ca980af-2aa1-4375-ba8a-7bb752a58f8d,10,General Vezax,15,2026-1
 BzCrztckhoEaKkMQ,598bd023-5a42-48e5-a9d2-6120fd3f05fc,10,General Vezax,16,2026-10-26T02:20:52.749Z,251740,,clean,hard,hard,0,
 JXiIvX9Ue3oqFGKZ,38daea03-400f-4d62-84f5-02479fc0a22b,10,General Vezax,17,2026-10-29T20:46:30.596Z,254959,,clean,unknown,unknown,3,25888
 ha1v-ubejXI-cmuC,f2d18f3b-4c40-4d85-96a4-fc551f3c98c2,10,General Vezax,18,2026-10-31T03:20:13.787Z,391233,,wipe,unknown,unknown,10,193689
-ha1v-ubejXI-cmuC,e6c4afff-1c20-4cbc-b537-33c295ed33b1,10,General Vezax,19,2026-10-31T03:31:55.857Z,423866,310837,clean,unknown,unknown,3,218584
+ha1v-ubejXI-cmuC,e6c4afff-1c20-4cbc-b537-33c295ed33b1,10,General Vezax,19,2026-10-31T03:31:55.857Z,423866,310837,clean,hard,hard,3,218584
 fF5QJY3-PGICWxfh,95f58374-8e39-4bf7-aa77-72ad7790bf58,10,General Vezax,20,2026-11-07T04:01:25.5Z,301701,,wipe,hard,animus,8,206057
 fF5QJY3-PGICWxfh,5b921e08-af72-485f-910a-8018029631bb,10,General Vezax,21,2026-11-07T04:09:44.49Z,251279,197289,clean,hard,hard,0,
 jMNkEequJ9MSLyVn,18c58eb9-7eb9-44bb-90e2-c854cf3e2b14,10,General Vezax,22,2026-11-12T19:44:25.254Z,241905,,clean,hard,hard,0,
@@ -163,8 +163,8 @@ auAM6iOJIcDfNEuc,bbe08a55-822f-4674-a655-33c1daaa5147,10,Hodir,7,2026-10-03T21:2
 auAM6iOJIcDfNEuc,315fda8e-5dfb-4508-8feb-844781c937fd,10,Hodir,8,2026-10-03T21:33:52.957Z,233792,142362,wipe,unknown,unknown,9,134607
 auAM6iOJIcDfNEuc,80706568-8d8f-45d8-8c45-576c17eca65a,10,Hodir,9,2026-10-03T21:39:37.404Z,209809,110655,clean,normal,normal,4,127675
 GqBNfYatlt7IoEp0,aa4a1646-cfc6-4ea1-8f1d-2886b57a189e,10,Hodir,10,2026-10-08T17:56:36.909Z,169440,,clean,unknown,unknown,2,61227
-7dFnw2t13392je-8,7c7b1c38-8409-44f6-ac3d-55540cecfb52,10,Hodir,11,2026-10-10T01:23:21.316Z,148371,,clean,unknown,unknown,0,
-gbiCRw3K8wox0M19,4bcb7b32-01f3-4f0e-8e93-d0dec29cdb82,10,Hodir,12,2026-10-10T01:31:20.124Z,157786,,clean,unknown,unknown,6,80395
+7dFnw2t13392je-8,7c7b1c38-8409-44f6-ac3d-55540cecfb52,10,Hodir,11,2026-10-10T01:23:21.316Z,148371,,clean,hard,hard,0,
+gbiCRw3K8wox0M19,4bcb7b32-01f3-4f0e-8e93-d0dec29cdb82,10,Hodir,12,2026-10-10T01:31:20.124Z,157786,,clean,hard,hard,6,80395
 H1LeLePIxu4ZAT0O,0401b50e-8da2-457e-9a2d-75d4d3625553,10,Hodir,13,2026-10-15T17:55:33.912Z,134068,,clean,unknown,unknown,0,
 yuNVrF8RtbJuJAGe,af4b49a5-5afb-472b-bd6f-f6d451014b6d,10,Hodir,14,2026-10-17T01:35:43.652Z,229397,,wipe,unknown,unknown,10,84599
 yuNVrF8RtbJuJAGe,4e45b863-a595-49cc-b886-3349dd802c7a,10,Hodir,15,2026-10-17T01:47:06.324Z,235446,453275,wipe,unknown,unknown,8,104114
@@ -176,7 +176,7 @@ _6IEczuatVqARLUe,e8aa9ff4-9f88-49c9-ad9d-68545d554786,10,Hodir,20,2026-10-23T18:
 BzCrztckhoEaKkMQ,484e98eb-5e0b-482a-b74b-c98470d6ec27,10,Hodir,21,2026-10-26T01:15:56.37Z,114601,,clean,hard,hard,1,91132
 JXiIvX9Ue3oqFGKZ,43dcd86f-07dc-4b1a-b79e-36faf6ded09f,10,Hodir,22,2026-10-29T18:54:55.274Z,147591,,clean,unknown,unknown,0,
 ha1v-ubejXI-cmuC,952195e1-45eb-4ce3-ab70-3b129ddc1b7a,10,Hodir,23,2026-10-31T01:46:13.119Z,192793,,wipe,unknown,unknown,10,29792
-ha1v-ubejXI-cmuC,121b9c6d-0e99-4b48-8841-19fa73109c87,10,Hodir,24,2026-10-31T01:53:17.224Z,164844,231312,clean,unknown,unknown,1,126696
+ha1v-ubejXI-cmuC,121b9c6d-0e99-4b48-8841-19fa73109c87,10,Hodir,24,2026-10-31T01:53:17.224Z,164844,231312,clean,hard,hard,1,126696
 Qz-Ii1lllrf6mbyH,de214ba6-89bf-445e-97c7-60826cbf3413,10,Hodir,25,2026-11-05T19:10:03.158Z,139000,,clean,hard,hard,3,115091
 fF5QJY3-PGICWxfh,796d9be2-8cda-4c02-b64c-83f8154c3fd5,10,Hodir,26,2026-11-07T02:21:10.312Z,183632,,wipe,unknown,unknown,8,34916
 fF5QJY3-PGICWxfh,7b4aa250-fdf8-4c32-9590-f5ab629e3ac7,10,Hodir,27,2026-11-07T02:26:56.644Z,172971,162700,clean,hard,hard,3,128813
@@ -211,11 +211,11 @@ auAM6iOJIcDfNEuc,a9601ab5-2e0d-4c61-99ac-d9e716a28e54,10,Mimiron,16,2026-10-03T2
 GqBNfYatlt7IoEp0,5281c0b1-c28d-466d-9100-303b2df9e9c2,10,Mimiron,17,2026-10-08T19:05:42.097Z,155470,,wipe,hard,Emergency Mode,10,49446
 GqBNfYatlt7IoEp0,1347ff28-c632-4b22-99e7-a14a5de155a7,10,Mimiron,18,2026-10-08T19:11:23.994Z,261380,186427,wipe,hard,Emergency Mode,10,8668
 GqBNfYatlt7IoEp0,c23593bb-f530-4bb0-b898-d32d82119bd9,10,Mimiron,19,2026-10-08T19:18:18.056Z,374260,152682,clean,unknown,unknown,2,299484
-gbiCRw3K8wox0M19,51e338f1-5d8e-4632-91fa-77ec1088827a,10,Mimiron,20,2026-10-10T02:18:06.185Z,319744,,clean,unknown,unknown,0,
+gbiCRw3K8wox0M19,51e338f1-5d8e-4632-91fa-77ec1088827a,10,Mimiron,20,2026-10-10T02:18:06.185Z,319744,,clean,normal,normal,0,
 7dFnw2t13392je-8,c2abcce3-bd32-479a-81ad-9ce266f7bdcb,10,Mimiron,21,2026-10-10T02:24:26.757Z,314662,,wipe,hard,Emergency Mode,9,24464
 7dFnw2t13392je-8,3755acc7-459e-4a4c-8d62-8746d4731670,10,Mimiron,22,2026-10-10T02:32:10.687Z,291234,149268,wipe,hard,Emergency Mode,10,24536
 7dFnw2t13392je-8,59694b7a-8817-4745-9938-8d95895172fc,10,Mimiron,23,2026-10-10T02:39:53.278Z,409079,171357,wipe,hard,Emergency Mode,10,257082
-7dFnw2t13392je-8,e80de9af-9bdb-48fa-97c8-ddcf30a17f4d,10,Mimiron,24,2026-10-10T02:48:51.445Z,354548,129088,clean,unknown,unknown,3,311933
+7dFnw2t13392je-8,e80de9af-9bdb-48fa-97c8-ddcf30a17f4d,10,Mimiron,24,2026-10-10T02:48:51.445Z,354548,129088,clean,normal,normal,3,311933
 H1LeLePIxu4ZAT0O,d0ce2a4a-4129-4253-ae0a-7f9985fd074a,10,Mimiron,25,2026-10-15T18:38:29.392Z,349973,,wipe,hard,Emergency Mode,10,80023
 H1LeLePIxu4ZAT0O,7802c231-5889-46b2-a460-5ddccebff5d1,10,Mimiron,26,2026-10-15T18:47:05.474Z,135284,166109,wipe,hard,Emergency Mode,9,71709
 H1LeLePIxu4ZAT0O,05635d56-1a05-4fce-ba63-9f7271e69b47,10,Mimiron,27,2026-10-15T18:52:04.617Z,153092,163859,wipe,hard,Emergency Mode,11,39730
@@ -232,7 +232,7 @@ JXiIvX9Ue3oqFGKZ,2c9836a7-647e-45a6-b141-51ef48d27be7,10,Mimiron,37,2026-10-29T1
 JXiIvX9Ue3oqFGKZ,361fbac1-84ce-4e3f-96ea-3b38f4a238f5,10,Mimiron,38,2026-10-29T20:00:13.401Z,518218,153702,wipe,hard,Emergency Mode,12,24736
 JXiIvX9Ue3oqFGKZ,f9727530-21f1-4202-a2c2-2fdfe1228154,10,Mimiron,39,2026-10-29T20:11:09.161Z,346194,137542,wipe,hard,Emergency Mode,11,175293
 JXiIvX9Ue3oqFGKZ,51809f33-e023-4612-9d7d-78bceff60a51,10,Mimiron,40,2026-10-29T20:20:00.075Z,518023,184720,clean,hard,Emergency Mode,5,399805
-ha1v-ubejXI-cmuC,5c30efac-801f-40da-839e-07e45be4c99c,10,Mimiron,41,2026-10-31T02:56:17.215Z,437034,,clean,unknown,unknown,3,24870
+ha1v-ubejXI-cmuC,5c30efac-801f-40da-839e-07e45be4c99c,10,Mimiron,41,2026-10-31T02:56:17.215Z,437034,,clean,normal,normal,3,24870
 Qz-Ii1lllrf6mbyH,9a700e39-a22d-42ad-8e6b-abb96ee1347c,10,Mimiron,42,2026-11-05T19:47:50.53Z,577472,,clean,hard,hard,4,434470
 Qz-Ii1lllrf6mbyH,a0a3d272-8edf-4a7f-800f-4f81ce70c863,10,Mimiron,43,2026-11-05T19:57:40.731Z,64951,12729,wipe,hard,Emergency Mode,4,2
 Qz-Ii1lllrf6mbyH,01d6d451-848e-4b64-abcc-9466a8e32e17,10,Mimiron,44,2026-11-05T20:01:12.816Z,535099,147134,clean,hard,hard,4,419314
@@ -268,9 +268,9 @@ auAM6iOJIcDfNEuc,2b6210b2-8557-4465-902b-21aaa4736d7c,10,Thorim,16,2026-10-03T21
 GqBNfYatlt7IoEp0,4374a0a4-118a-4b1f-8c22-b17abf1d42f3,10,Thorim,17,2026-10-08T18:05:27.901Z,320665,,wipe,unknown,unknown,9,190180
 GqBNfYatlt7IoEp0,e2884adf-02d6-476d-8ad3-602aec33a016,10,Thorim,18,2026-10-08T18:12:27.511Z,273825,98945,clean,unknown,unknown,0,
 7dFnw2t13392je-8,1440ec3d-b73b-414b-97eb-338cc79d0138,10,Thorim,19,2026-10-10T01:33:39.856Z,185112,,wipe,unknown,unknown,10,74903
-7dFnw2t13392je-8,70c31b69-85d1-42d0-98a7-3f75336de0c9,10,Thorim,20,2026-10-10T01:39:23.99Z,313066,159022,clean,unknown,unknown,0,
+7dFnw2t13392je-8,70c31b69-85d1-42d0-98a7-3f75336de0c9,10,Thorim,20,2026-10-10T01:39:23.99Z,313066,159022,clean,hard,hard,0,
 gbiCRw3K8wox0M19,7f8f1659-3387-47b4-8201-85180323d1d7,10,Thorim,21,2026-10-10T01:41:37.964Z,241710,,wipe,unknown,unknown,8,112847
-gbiCRw3K8wox0M19,6018bf72-52ed-4cc7-85d8-ecc017fef8f2,10,Thorim,22,2026-10-10T01:47:38.786Z,326927,119112,clean,unknown,unknown,3,230274
+gbiCRw3K8wox0M19,6018bf72-52ed-4cc7-85d8-ecc017fef8f2,10,Thorim,22,2026-10-10T01:47:38.786Z,326927,119112,clean,hard,hard,3,230274
 H1LeLePIxu4ZAT0O,917f4e80-9ad3-4cc4-b28e-7cc116bca128,10,Thorim,23,2026-10-15T18:03:12.208Z,268872,,clean,unknown,unknown,0,
 yuNVrF8RtbJuJAGe,0ecbc3f5-4d70-4aa0-976c-a2f32b740c9d,10,Thorim,24,2026-10-17T02:05:11.658Z,339417,,clean,unknown,unknown,3,231403
 _6IEczuatVqARLUe,583ec256-054f-4837-b712-11aa4720a944,10,Thorim,25,2026-10-23T18:24:52.062Z,313468,,wipe,unknown,unknown,9,163451
@@ -278,7 +278,7 @@ _6IEczuatVqARLUe,ad6fc270-340e-44f5-b12f-ece1c0166ed0,10,Thorim,26,2026-10-23T18
 BzCrztckhoEaKkMQ,f572f17e-fb8c-4d60-bf97-7adb13d3e338,10,Thorim,27,2026-10-26T01:24:09.749Z,292335,,clean,hard,hard,0,
 JXiIvX9Ue3oqFGKZ,56d12208-82c9-4de7-a77c-4fa102729ece,10,Thorim,28,2026-10-29T19:03:02.385Z,276198,,clean,unknown,unknown,0,
 ha1v-ubejXI-cmuC,b9a67c2e-c026-4a95-9065-148691ae7bfb,10,Thorim,29,2026-10-31T02:02:43.453Z,476901,,wipe,unknown,unknown,13,159803
-ha1v-ubejXI-cmuC,966cd189-3fbc-4f3b-a054-470d6aab10b0,10,Thorim,30,2026-10-31T02:17:10.906Z,370597,390552,clean,unknown,unknown,3,175068
+ha1v-ubejXI-cmuC,966cd189-3fbc-4f3b-a054-470d6aab10b0,10,Thorim,30,2026-10-31T02:17:10.906Z,370597,390552,clean,hard,hard,3,175068
 Qz-Ii1lllrf6mbyH,3eff0f0c-3fbc-4daf-9366-017bcd0e27bb,10,Thorim,31,2026-11-05T19:19:46.662Z,314310,,clean,hard,hard,3,231403
 fF5QJY3-PGICWxfh,f99901f5-0128-4989-9dab-59404e5b8c9a,10,Thorim,32,2026-11-07T03:44:19.816Z,299430,,clean,unknown,unknown,0,
 jMNkEequJ9MSLyVn,89b791f2-09df-4273-82e7-a1627ef89dd8,10,Thorim,33,2026-11-12T18:47:10.126Z,282637,,clean,hard,hard,4,185340
@@ -297,14 +297,14 @@ quKNYrpNGL_aBp15,2de86c21-80ae-4c96-bb7c-be1477b76c88,10,XT-002 Deconstructor,5,
 4Y6FmO3hwCrFb1-n,b24baee3-6165-4215-b20e-5f3a904322c2,10,XT-002 Deconstructor,6,2026-09-29T17:25:09.671Z,317535,,clean,hard,hard,0,
 auAM6iOJIcDfNEuc,16b2817b-63d0-41eb-a9a8-9e89b2e60d33,10,XT-002 Deconstructor,7,2026-10-03T20:52:10.546Z,280244,,clean,hard,hard,0,
 GqBNfYatlt7IoEp0,e442b234-ff10-4f64-b58d-17ac52f2f18b,10,XT-002 Deconstructor,8,2026-10-08T17:15:36.186Z,382921,,clean,hard,Heartbreak,0,
-gbiCRw3K8wox0M19,6cd209ca-036c-4f93-a1a9-88b64b5afe50,10,XT-002 Deconstructor,9,2026-10-10T00:55:57.95Z,305330,,clean,hard,Heartbreak,0,
-7dFnw2t13392je-8,cd34a868-df00-426d-bc1d-7f0b83662114,10,XT-002 Deconstructor,10,2026-10-10T01:00:15.719Z,278752,,clean,hard,Heartbreak,0,
+gbiCRw3K8wox0M19,6cd209ca-036c-4f93-a1a9-88b64b5afe50,10,XT-002 Deconstructor,9,2026-10-10T00:55:57.95Z,305330,,clean,hard,hard,0,
+7dFnw2t13392je-8,cd34a868-df00-426d-bc1d-7f0b83662114,10,XT-002 Deconstructor,10,2026-10-10T01:00:15.719Z,278752,,clean,hard,hard,0,
 H1LeLePIxu4ZAT0O,3378d6ac-d47e-4c1b-ab80-f38582af8e36,10,XT-002 Deconstructor,11,2026-10-15T17:20:22.31Z,267374,,clean,hard,Heartbreak,0,
 yuNVrF8RtbJuJAGe,4cd5d9bb-d979-4b90-8c48-c5349e742d8e,10,XT-002 Deconstructor,12,2026-10-17T01:12:20.648Z,301196,,clean,hard,Heartbreak,1,106652
 _6IEczuatVqARLUe,c2ea8699-14a8-47ee-9806-88b892943036,10,XT-002 Deconstructor,13,2026-10-23T17:22:47.674Z,446947,,clean,hard,Heartbreak,4,115184
 BzCrztckhoEaKkMQ,eb59f37f-52ab-4f06-aef6-80a0155aee92,10,XT-002 Deconstructor,14,2026-10-26T00:45:07.353Z,269920,,clean,hard,hard,0,
 JXiIvX9Ue3oqFGKZ,836f1001-3204-4c4f-8f2f-1d9048069869,10,XT-002 Deconstructor,15,2026-10-29T18:19:22.534Z,292752,,clean,hard,Heartbreak,0,
-ha1v-ubejXI-cmuC,4df67072-7d77-4b43-b245-23e8dee10ee1,10,XT-002 Deconstructor,16,2026-10-31T01:00:09.158Z,319197,,clean,hard,Heartbreak,0,
+ha1v-ubejXI-cmuC,4df67072-7d77-4b43-b245-23e8dee10ee1,10,XT-002 Deconstructor,16,2026-10-31T01:00:09.158Z,319197,,clean,hard,hard,0,
 Qz-Ii1lllrf6mbyH,3faeb328-255e-4069-ad3a-c6688d471def,10,XT-002 Deconstructor,17,2026-11-05T18:15:51.599Z,351435,,clean,hard,hard,0,
 fF5QJY3-PGICWxfh,b19c6577-dc92-44c0-9237-d15a39b98187,10,XT-002 Deconstructor,18,2026-11-07T01:42:21.594Z,271730,,clean,hard,hard,0,
 jMNkEequJ9MSLyVn,40b7548d-4eea-45f9-b5a3-35c8ef938489,10,XT-002 Deconstructor,19,2026-11-12T18:11:30.571Z,253854,,clean,hard,hard,0,
@@ -319,10 +319,10 @@ fmWMZhIXut6LiE_4,739bddd8-bd33-4fa6-bda0-2d28d33142c4,10,XT-002 Deconstructor,27
 4Y6FmO3hwCrFb1-n,5f9ed6c8-17bf-41d0-8c6d-8a38f0584da8,10,Yogg-Saron,1,2026-09-29T20:13:30.716Z,297933,,wipe,unknown,unknown,10,123937
 auAM6iOJIcDfNEuc,89f31ea0-88f9-4007-8cd6-6ba2f7dc4b1a,10,Yogg-Saron,2,2026-10-03T22:59:44.014Z,491133,,clean,normal,lights_4,3,333938
 GqBNfYatlt7IoEp0,957c7648-c4da-4293-87a8-7128dd20e101,10,Yogg-Saron,3,2026-10-08T19:54:29.082Z,506147,,clean,unknown,unknown,3,433244
-7dFnw2t13392je-8,5809bed1-48ea-4d7d-9cda-ad58839628fb,10,Yogg-Saron,4,2026-10-10T03:20:47.346Z,453370,,clean,unknown,unknown,1,325840
+7dFnw2t13392je-8,5809bed1-48ea-4d7d-9cda-ad58839628fb,10,Yogg-Saron,4,2026-10-10T03:20:47.346Z,453370,,clean,normal,lights_4,1,325840
 gbiCRw3K8wox0M19,7b80e6cb-9221-4b6a-b52e-695724a5955c,10,Yogg-Saron,5,2026-10-10T03:44:45.21Z,324560,,wipe,unknown,unknown,7,39569
 gbiCRw3K8wox0M19,0ddf0038-9077-4db5-960d-4d0bbd7471ca,10,Yogg-Saron,6,2026-10-10T03:50:21.755Z,127415,11985,wipe,unknown,unknown,6,29021
-gbiCRw3K8wox0M19,73783df5-d2ff-4fe3-b27a-ee41335e3970,10,Yogg-Saron,7,2026-10-10T03:53:32.014Z,466794,62844,clean,unknown,unknown,1,207002
+gbiCRw3K8wox0M19,73783df5-d2ff-4fe3-b27a-ee41335e3970,10,Yogg-Saron,7,2026-10-10T03:53:32.014Z,466794,62844,clean,normal,lights_4,1,207002
 H1LeLePIxu4ZAT0O,e3131f3e-33bd-4116-9dae-b8919c3ebe2f,10,Yogg-Saron,8,2026-10-15T19:51:30.13Z,455185,,clean,unknown,unknown,1,388170
 yuNVrF8RtbJuJAGe,e7876f49-f1d0-4dc8-b44c-236006644a4f,10,Yogg-Saron,9,2026-10-17T04:00:47.04Z,519012,,wipe,unknown,unknown,6,224946
 BzCrztckhoEaKkMQ,28efb8c8-d7dc-4a72-a9c5-828776b6dab5,10,Yogg-Saron,10,2026-10-26T02:29:09.742Z,244983,,wipe,unknown,unknown,1,136684
@@ -332,7 +332,7 @@ JXiIvX9Ue3oqFGKZ,44244a4f-5ea4-4b40-9044-c0875dbbc3a0,10,Yogg-Saron,13,2026-10-2
 JXiIvX9Ue3oqFGKZ,64ea08b7-6ca1-4c13-909a-931453ff85b9,10,Yogg-Saron,14,2026-10-29T21:06:00.446Z,245857,111790,wipe,unknown,unknown,8,128629
 JXiIvX9Ue3oqFGKZ,5396928f-d46e-4c57-8c3c-6cfe6a89c49e,10,Yogg-Saron,15,2026-10-29T21:12:25.905Z,125015,139602,wipe,unknown,unknown,1,12782
 JXiIvX9Ue3oqFGKZ,cb6aac0d-4113-48f3-88c0-8b286b4980fb,10,Yogg-Saron,16,2026-10-29T21:14:59.098Z,393325,28178,clean,unknown,unknown,1,344649
-ha1v-ubejXI-cmuC,c250d7ff-133a-4f43-9d6d-f412334cde5a,10,Yogg-Saron,17,2026-10-31T03:42:13.451Z,460175,,clean,unknown,unknown,3,259873
+ha1v-ubejXI-cmuC,c250d7ff-133a-4f43-9d6d-f412334cde5a,10,Yogg-Saron,17,2026-10-31T03:42:13.451Z,460175,,clean,normal,lights_4,3,259873
 Qz-Ii1lllrf6mbyH,396be5a1-4288-4f66-8ae4-7b39d2e11470,10,Yogg-Saron,18,2026-11-05T20:40:01.61Z,570228,,wipe,unknown,unknown,11,365718
 Qz-Ii1lllrf6mbyH,1057e31e-ccd9-4450-8147-1f4984c8dcb3,10,Yogg-Saron,19,2026-11-05T20:52:03.457Z,847073,151619,wipe,unknown,unknown,12,528448
 Qz-Ii1lllrf6mbyH,5aa7e6f4-3eb7-45e6-9ec7-a9c36ab6d864,10,Yogg-Saron,20,2026-11-05T21:07:51.312Z,591766,100782,wipe,unknown,unknown,6,382705
@@ -392,16 +392,16 @@ fmWMZhIXut6LiE_4,129d0d4d-11b3-498d-a343-aa6e720bbb75,10,Algalon the Observer,35
 yLgggMDYjoEE-pPn,1f79e111-4238-43c8-975c-ceb4dde88d1a,25,Assembly of Iron,1,2026-09-10T01:33:04.382Z,738032,,clean,normal,normal,12,40042
 BpwTxN9YNKFzqqbd,be0e4169-a45c-4157-b58b-8110082693ba,25,Assembly of Iron,2,2026-09-13T18:08:50.141Z,464216,,clean,unknown,unknown,4,147542
 NkJI_0MoR_DZj_V_,7d4f8124-1dae-4271-842d-54213b538469,25,Assembly of Iron,3,2026-09-17T01:52:49.048Z,448954,,clean,normal,normal,8,44940
-OnfnAlJF4dV8CQ52,1dd73512-6d8c-4e13-b799-f81c62058634,25,Assembly of Iron,4,2026-09-24T01:37:09.363Z,428227,,wipe,unknown,unknown,29,190460
-OnfnAlJF4dV8CQ52,b903f49a-01ff-44df-9e56-e644171416d6,25,Assembly of Iron,5,2026-09-24T01:48:29.168Z,380923,251578,wipe,unknown,unknown,26,251030
-OnfnAlJF4dV8CQ52,2b754adb-7acc-461d-a3c4-6587d9b6c40e,25,Assembly of Iron,6,2026-09-24T01:58:05.564Z,419098,195473,wipe,unknown,unknown,25,96533
-OnfnAlJF4dV8CQ52,0cfbc161-ece7-46eb-b679-301bf74cbcae,25,Assembly of Iron,7,2026-09-24T02:08:18.849Z,407622,194187,clean,unknown,unknown,3,231912
+FMa2sescGT2cl3Fu,1dd73512-6d8c-4e13-b799-f81c62058634,25,Assembly of Iron,4,2026-09-24T01:37:09.363Z,428227,,wipe,unknown,unknown,29,190460
+FMa2sescGT2cl3Fu,b903f49a-01ff-44df-9e56-e644171416d6,25,Assembly of Iron,5,2026-09-24T01:48:29.168Z,380923,251578,wipe,unknown,unknown,26,251030
+FMa2sescGT2cl3Fu,2b754adb-7acc-461d-a3c4-6587d9b6c40e,25,Assembly of Iron,6,2026-09-24T01:58:05.564Z,419098,195473,wipe,unknown,unknown,25,96533
+FMa2sescGT2cl3Fu,0cfbc161-ece7-46eb-b679-301bf74cbcae,25,Assembly of Iron,7,2026-09-24T02:08:18.849Z,407622,194187,clean,normal,normal,3,231912
 lLrwl-1HbIx5vWre,26880df7-901d-404e-936e-ea4f1b15d011,25,Assembly of Iron,8,2026-09-27T18:01:43.842Z,336941,,clean,unknown,unknown,0,
 ExkPU5Z_JcxUPvg4,f54d74bb-2e2f-418a-87ee-f6db549b6814,25,Assembly of Iron,9,2026-10-01T01:35:14.346Z,380951,,wipe,unknown,unknown,30,268492
 ExkPU5Z_JcxUPvg4,4cbd05aa-9d4c-4ef5-89c3-fbec5357e6c6,25,Assembly of Iron,10,2026-10-01T01:44:32.852Z,362994,177555,wipe,unknown,unknown,28,95468
 ExkPU5Z_JcxUPvg4,f9cc4925-69ae-4cb9-87f9-2f1074734c72,25,Assembly of Iron,11,2026-10-01T01:54:15.481Z,292662,219635,clean,hard,hard,1,261771
 vFaXWNLoIiclEYxn,67f4b050-5f4b-42d3-b8b4-5d26d9705b06,25,Assembly of Iron,12,2026-10-04T17:42:39.589Z,341155,,clean,normal,normal,2,68423
-opld2YisXBp-0H90,2a78712e-3d2e-41c3-a2b7-317bfbddda12,25,Assembly of Iron,13,2026-10-08T01:17:54.024Z,278826,,clean,unknown,unknown,3,174042
+unAZaf_BmlyBTgli,2a78712e-3d2e-41c3-a2b7-317bfbddda12,25,Assembly of Iron,13,2026-10-08T01:17:54.024Z,278826,,clean,hard,hard,3,174042
 z8f-jPPQCuOgFB-7,e1e00bc3-11da-44c1-ba93-c0e6831f4dc0,25,Assembly of Iron,14,2026-10-22T00:50:57.606Z,254678,,clean,hard,hard,2,226320
 5qmPS2lu8uHrbUQn,c34c74b2-a62b-424c-a1cb-7cc2aad6fca4,25,Assembly of Iron,15,2026-10-29T01:13:39.333Z,239613,,clean,hard,hard,0,
 2Z1UHGyIL3GcuCL7,b8661b79-8f35-4dac-b2f1-2b351e074457,25,Assembly of Iron,16,2026-11-05T01:59:44.382Z,253364,,clean,hard,hard,3,177184
@@ -418,13 +418,13 @@ yLgggMDYjoEE-pPn,7438521f-359f-42ec-8167-a055041e2f44,25,Flame Leviathan,1,2026-
 BpwTxN9YNKFzqqbd,248f8290-2398-4bc6-bb39-eb11f9faaca4,25,Flame Leviathan,2,2026-09-13T17:09:21.806Z,144896,,clean,unknown,unknown,0,
 NkJI_0MoR_DZj_V_,50d26fcc-4c4c-4d1e-a21a-f8dc4646fe07,25,Flame Leviathan,3,2026-09-17T00:48:09.355Z,351859,,wipe,unknown,unknown,23,80274
 NkJI_0MoR_DZj_V_,acc1da73-a948-4bc5-91ed-46e27b7eb0f6,25,Flame Leviathan,4,2026-09-17T01:00:29.346Z,81819,388132,clean,normal,towers_0,0,
-OnfnAlJF4dV8CQ52,8bf0510e-f182-4f37-9340-8535005b1d2a,25,Flame Leviathan,5,2026-09-24T00:46:16.622Z,185344,,clean,unknown,unknown,2,174580
+FMa2sescGT2cl3Fu,8bf0510e-f182-4f37-9340-8535005b1d2a,25,Flame Leviathan,5,2026-09-24T00:46:16.622Z,185344,,clean,intermediate,towers_2,2,174580
 lLrwl-1HbIx5vWre,413b9124-fd70-44d8-b3ba-db68b7cad35c,25,Flame Leviathan,6,2026-09-27T17:07:13.201Z,71743,,clean,unknown,unknown,0,
 ExkPU5Z_JcxUPvg4,46c4e3c1-4632-4507-a745-9b09cda95815,25,Flame Leviathan,7,2026-10-01T00:31:43.525Z,130529,,wipe,unknown,unknown,7,30340
 ExkPU5Z_JcxUPvg4,b407e576-06a6-434d-8c1a-167325e4d35b,25,Flame Leviathan,8,2026-10-01T00:43:00.229Z,339402,546175,wipe,unknown,unknown,22,76491
 ExkPU5Z_JcxUPvg4,ddfe8c3c-8bc7-4b7f-af04-44ab54bcc938,25,Flame Leviathan,9,2026-10-01T00:50:54.444Z,238485,134813,clean,intermediate,towers_3,10,61198
 vFaXWNLoIiclEYxn,9ddbc4eb-654c-47ef-ae05-8989a42f7d07,25,Flame Leviathan,10,2026-10-04T17:01:51.238Z,69581,,clean,normal,towers_0,0,
-opld2YisXBp-0H90,48ab7ebd-d918-47f6-abd9-42f042139c96,25,Flame Leviathan,11,2026-10-08T00:32:40.85Z,249657,,clean,unknown,unknown,5,210661
+unAZaf_BmlyBTgli,48ab7ebd-d918-47f6-abd9-42f042139c96,25,Flame Leviathan,11,2026-10-08T00:32:40.85Z,249657,,clean,intermediate,towers_3,5,210661
 z8f-jPPQCuOgFB-7,e0b151b8-5e6e-45d2-aef9-02f8a2415663,25,Flame Leviathan,12,2026-10-22T00:31:10.199Z,197133,,clean,hard,towers_4,0,
 5qmPS2lu8uHrbUQn,50e5f116-4e70-4f4b-b03d-d1bd71300423,25,Flame Leviathan,13,2026-10-29T00:35:38.541Z,250781,,clean,hard,towers_4,4,39476
 2Z1UHGyIL3GcuCL7,6778abdc-e2c9-4349-a0e1-86ef92e996c0,25,Flame Leviathan,14,2026-11-05T01:25:15.795Z,243832,,clean,hard,towers_4,2,213417
@@ -448,9 +448,9 @@ lLrwl-1HbIx5vWre,3e052cc5-88c8-4985-b300-f056e530587b,25,Freya,5,2026-09-27T19:1
 ExkPU5Z_JcxUPvg4,e186d0d0-53ec-45cf-8414-9ad5566d92c2,25,Freya,6,2026-10-01T02:36:32.478Z,410353,,clean,intermediate,trees_1,5,197805
 vFaXWNLoIiclEYxn,759a3f35-ed89-4608-8526-053568f11d02,25,Freya,7,2026-10-04T18:40:58.603Z,97749,,wipe,unknown,unknown,9,24367
 vFaXWNLoIiclEYxn,e6fb6f56-9e6b-4e21-b81a-eef216941733,25,Freya,8,2026-10-04T18:47:58.141Z,341913,321789,clean,normal,trees_0,10,151424
-opld2YisXBp-0H90,1488db3a-8cd3-48ed-b2e3-8bd4804bfe30,25,Freya,9,2026-10-08T02:12:49.52Z,338508,,wipe,unknown,unknown,15,65036
-opld2YisXBp-0H90,4222cca3-06f4-4b9a-b8fd-f544b5852908,25,Freya,10,2026-10-08T02:20:56.965Z,539541,148937,wipe,unknown,unknown,26,14694
-opld2YisXBp-0H90,ecec5d99-8690-4f0d-9818-7b3b8687fe1e,25,Freya,11,2026-10-08T02:34:25.673Z,296184,269167,clean,unknown,unknown,2,255549
+unAZaf_BmlyBTgli,1488db3a-8cd3-48ed-b2e3-8bd4804bfe30,25,Freya,9,2026-10-08T02:12:49.52Z,338508,,wipe,unknown,unknown,15,65036
+unAZaf_BmlyBTgli,4222cca3-06f4-4b9a-b8fd-f544b5852908,25,Freya,10,2026-10-08T02:20:56.965Z,539541,148937,wipe,unknown,unknown,26,14694
+unAZaf_BmlyBTgli,ecec5d99-8690-4f0d-9818-7b3b8687fe1e,25,Freya,11,2026-10-08T02:34:25.673Z,296184,269167,clean,normal,trees_0,2,255549
 z8f-jPPQCuOgFB-7,8b465563-a471-4a2d-b55b-c8268b9cb73c,25,Freya,12,2026-10-22T01:19:11.042Z,322112,,wipe,unknown,unknown,17,15457
 z8f-jPPQCuOgFB-7,54df55d8-ee49-438c-92e6-2245d6247f1b,25,Freya,13,2026-10-22T01:28:04.918Z,449382,211764,clean,hard,trees_3,5,110949
 5qmPS2lu8uHrbUQn,8ee051de-201e-46fb-9387-427cc3b3aa56,25,Freya,14,2026-10-29T02:08:30.402Z,115226,,wipe,unknown,unknown,21,21995
@@ -469,9 +469,9 @@ EybpISL85eXIm4tX,126fba50-3acd-45b6-abff-90473d51b665,25,Freya,26,2026-12-10T02:
 lLrwl-1HbIx5vWre,17d35ce8-1605-437c-91b7-10ccb74e4f8f,25,General Vezax,1,2026-09-27T20:09:38.31Z,291338,,clean,unknown,unknown,2,186895
 vFaXWNLoIiclEYxn,22f64430-f477-4504-b85b-74562d19cd53,25,General Vezax,2,2026-10-04T19:31:12.974Z,298344,,wipe,hard,animus,26,188771
 vFaXWNLoIiclEYxn,a00203da-6f36-458a-9388-4f24be38ddfe,25,General Vezax,3,2026-10-04T19:41:08.994Z,223761,297676,clean,normal,normal,0,
-opld2YisXBp-0H90,498f0e6f-50d2-430a-a137-3f1c0e42e146,25,General Vezax,4,2026-10-08T03:04:18.991Z,539682,,wipe,unknown,unknown,29,238290
-opld2YisXBp-0H90,3f83b5f9-f6e5-4383-9794-f8c69020674f,25,General Vezax,5,2026-10-08T03:16:39.906Z,332082,201233,wipe,unknown,unknown,23,207816
-opld2YisXBp-0H90,df474975-b5ab-4935-ac05-c76f02ad5478,25,General Vezax,6,2026-10-08T03:29:30.064Z,220707,438076,clean,unknown,unknown,0,
+unAZaf_BmlyBTgli,498f0e6f-50d2-430a-a137-3f1c0e42e146,25,General Vezax,4,2026-10-08T03:04:18.991Z,539682,,wipe,unknown,unknown,29,238290
+unAZaf_BmlyBTgli,3f83b5f9-f6e5-4383-9794-f8c69020674f,25,General Vezax,5,2026-10-08T03:16:39.906Z,332082,201233,wipe,unknown,unknown,23,207816
+unAZaf_BmlyBTgli,df474975-b5ab-4935-ac05-c76f02ad5478,25,General Vezax,6,2026-10-08T03:29:30.064Z,220707,438076,clean,normal,normal,0,
 5qmPS2lu8uHrbUQn,e8860a38-fac2-4f00-a0e8-3bcbda827672,25,General Vezax,7,2026-10-29T03:03:14.845Z,350768,,clean,hard,hard,6,152909
 5qmPS2lu8uHrbUQn,5f011652-3b1e-4f94-b6c6-e63fe6a6a510,25,General Vezax,8,2026-10-29T03:09:08.828Z,60000,3215,wipe,unknown,unknown,1,28
 2Z1UHGyIL3GcuCL7,153b37dc-a345-411f-8f4d-6fb25449bcd4,25,General Vezax,9,2026-11-05T04:11:21.259Z,296927,,clean,hard,hard,7,238904
@@ -488,12 +488,12 @@ yLgggMDYjoEE-pPn,5dda1c02-7cc2-4a6d-8ae4-ea628f5deb8b,25,Hodir,3,2026-09-10T03:0
 yLgggMDYjoEE-pPn,30d85165-727b-4f9c-b121-87947b8c11ac,25,Hodir,4,2026-09-10T03:17:15.267Z,377127,382668,clean,normal,normal,7,115313
 BpwTxN9YNKFzqqbd,459ec5e6-272c-4b03-9a4e-e961c4417588,25,Hodir,5,2026-09-13T18:52:21.077Z,418006,,clean,unknown,unknown,7,41591
 NkJI_0MoR_DZj_V_,0dd441d1-e538-4248-ba8c-040b8b128a11,25,Hodir,6,2026-09-17T02:27:29.222Z,307609,,clean,normal,normal,8,48095
-OnfnAlJF4dV8CQ52,0bf9109c-a813-4bfa-a4b5-dc5792fa752b,25,Hodir,7,2026-09-24T02:45:48.775Z,239343,,wipe,unknown,unknown,27,119016
-OnfnAlJF4dV8CQ52,20ff57e4-d5e9-4991-aa54-62a516b63242,25,Hodir,8,2026-09-24T02:52:22.573Z,340587,154455,clean,unknown,unknown,16,83126
+FMa2sescGT2cl3Fu,0bf9109c-a813-4bfa-a4b5-dc5792fa752b,25,Hodir,7,2026-09-24T02:45:48.775Z,239343,,wipe,unknown,unknown,27,119016
+FMa2sescGT2cl3Fu,20ff57e4-d5e9-4991-aa54-62a516b63242,25,Hodir,8,2026-09-24T02:52:22.573Z,340587,154455,clean,normal,normal,16,83126
 lLrwl-1HbIx5vWre,2f83fa42-29be-43c0-963c-4415aeff4581,25,Hodir,9,2026-09-27T18:35:27.112Z,252436,,clean,unknown,unknown,4,75672
 ExkPU5Z_JcxUPvg4,d3ceb88e-06d6-4cbc-95d7-585e9cbb25fd,25,Hodir,10,2026-10-01T02:22:10.397Z,210862,,clean,normal,normal,1,170290
 vFaXWNLoIiclEYxn,7927387c-379e-43b0-821b-d9d32de8b28a,25,Hodir,11,2026-10-04T18:15:46.22Z,216283,,clean,normal,normal,0,
-opld2YisXBp-0H90,ecfc9ab0-64e9-4786-a16b-e805f37c8613,25,Hodir,12,2026-10-08T01:45:07.91Z,175259,,clean,unknown,unknown,5,69067
+unAZaf_BmlyBTgli,ecfc9ab0-64e9-4786-a16b-e805f37c8613,25,Hodir,12,2026-10-08T01:45:07.91Z,175259,,clean,hard,hard,5,69067
 z8f-jPPQCuOgFB-7,1a5edceb-6c86-47ac-a8d5-155170ca712a,25,Hodir,13,2026-10-22T02:51:02.128Z,164009,,clean,hard,hard,1,139152
 5qmPS2lu8uHrbUQn,75a258e0-b2d9-475e-9eb6-1b7deb64b865,25,Hodir,14,2026-10-29T01:34:57.991Z,223317,,wipe,unknown,unknown,23,72647
 5qmPS2lu8uHrbUQn,c040bd1c-4788-422e-bf50-0145612c0a4a,25,Hodir,15,2026-10-29T01:44:18.756Z,164809,337448,clean,hard,hard,6,61321
@@ -508,11 +508,11 @@ ZUS76IC-diG0cM8s,ca72ba3a-9391-4e29-9549-5fb2665c259a,25,Hodir,23,2026-11-19T04:
 KNmsgdTXLj6zNob2,6295252b-5274-476b-9a7d-b223a390b0e7,25,Hodir,24,2026-11-29T19:05:35.652Z,170218,,clean,hard,hard,1,68781
 8ycW5KrtEA7EvsK_,811ec84a-3987-4875-9f83-477233d556f9,25,Hodir,25,2026-12-03T03:57:50.318Z,148316,,clean,hard,hard,0,
 NkJI_0MoR_DZj_V_,4b127561-60e9-4bf8-b424-bc775f25f664,25,Mimiron,1,2026-09-17T03:25:02.383Z,595014,,wipe,unknown,unknown,27,24601
-OnfnAlJF4dV8CQ52,7b271e04-3f00-4e50-8a95-6a89a3aace1b,25,Mimiron,2,2026-09-24T03:18:19.802Z,441694,,clean,unknown,unknown,5,356209
+FMa2sescGT2cl3Fu,7b271e04-3f00-4e50-8a95-6a89a3aace1b,25,Mimiron,2,2026-09-24T03:18:19.802Z,441694,,clean,normal,normal,5,356209
 lLrwl-1HbIx5vWre,217ec77a-78ef-4e87-bc30-5c624b9b2095,25,Mimiron,3,2026-09-27T19:40:24.7Z,424894,,clean,unknown,unknown,11,25159
 ExkPU5Z_JcxUPvg4,c4e66081-7f4f-462e-91df-6b8477913dc9,25,Mimiron,4,2026-10-01T02:48:14.753Z,385689,,clean,normal,normal,9,54874
 vFaXWNLoIiclEYxn,4cc9dc7e-f572-47f0-82d7-f2e716280fef,25,Mimiron,5,2026-10-04T19:03:23.158Z,416263,,clean,normal,normal,8,61274
-opld2YisXBp-0H90,5d9a4bb9-7b0b-4c80-ba3e-61e428305329,25,Mimiron,6,2026-10-08T02:43:24.219Z,434118,,clean,unknown,unknown,8,54096
+unAZaf_BmlyBTgli,5d9a4bb9-7b0b-4c80-ba3e-61e428305329,25,Mimiron,6,2026-10-08T02:43:24.219Z,434118,,clean,normal,normal,8,54096
 z8f-jPPQCuOgFB-7,f708aa1c-d1ca-4536-9109-1082a905d082,25,Mimiron,7,2026-10-22T01:44:43.589Z,642247,,wipe,hard,Emergency Mode,28,24100
 z8f-jPPQCuOgFB-7,5d4d928d-186e-4d87-b498-a37ba423a755,25,Mimiron,8,2026-10-22T01:58:38.36Z,264114,192524,wipe,hard,Emergency Mode,17,53989
 z8f-jPPQCuOgFB-7,48f263e2-3a2e-4052-832c-6175e8499264,25,Mimiron,9,2026-10-22T02:06:34.345Z,656800,211871,wipe,hard,Emergency Mode,27,154065
@@ -533,14 +533,14 @@ EybpISL85eXIm4tX,23ce1e3a-8899-48fd-bbdc-fb275f7db27a,25,Mimiron,23,2026-12-10T0
 EybpISL85eXIm4tX,94562d0f-932c-4279-a8d6-c702c17e0829,25,Mimiron,24,2026-12-10T03:07:44.171Z,487483,504394,wipe,hard,Emergency Mode,22,149776
 BpwTxN9YNKFzqqbd,b72937ff-068e-4a56-bcf6-9fdd04bea9a4,25,Thorim,1,2026-09-13T19:33:57.897Z,428484,,clean,unknown,unknown,2,200818
 NkJI_0MoR_DZj_V_,67d7e4c8-7522-48cf-8b76-334e07bc64df,25,Thorim,2,2026-09-17T02:44:01.181Z,420042,,clean,normal,normal,0,
-OnfnAlJF4dV8CQ52,863b9391-e3ea-43d5-99b9-b23b3a0f8cf7,25,Thorim,3,2026-09-24T03:06:20.664Z,421150,,clean,unknown,unknown,1,115207
+FMa2sescGT2cl3Fu,863b9391-e3ea-43d5-99b9-b23b3a0f8cf7,25,Thorim,3,2026-09-24T03:06:20.664Z,421150,,clean,normal,normal,1,115207
 lLrwl-1HbIx5vWre,9106acdf-73b3-4ed8-96ea-f5c3441bf5d3,25,Thorim,4,2026-09-27T18:48:47.543Z,359599,,wipe,unknown,unknown,24,88947
 lLrwl-1HbIx5vWre,a7400f91-a256-452c-84e1-d3558cfa1295,25,Thorim,5,2026-09-27T19:01:06.992Z,401045,379850,clean,unknown,unknown,3,292852
 ExkPU5Z_JcxUPvg4,35b6ec0e-9057-493e-85c6-20c22a4b84e2,25,Thorim,6,2026-10-01T03:05:57.737Z,719457,,wipe,unknown,unknown,24,516077
 ExkPU5Z_JcxUPvg4,3ff85483-5b86-4ff3-ab4f-4bf83ba6f0f4,25,Thorim,7,2026-10-01T03:21:03.879Z,424997,186685,wipe,unknown,unknown,28,236904
 ExkPU5Z_JcxUPvg4,d34e5616-065f-42f2-8a56-5df7a2ad3c49,25,Thorim,8,2026-10-01T03:33:09.177Z,450964,300301,wipe,unknown,unknown,27,210997
 vFaXWNLoIiclEYxn,b0a41c87-dd9a-4be3-9e6d-8f1aa2506e16,25,Thorim,9,2026-10-04T18:25:57.38Z,363672,,clean,normal,normal,1,112514
-opld2YisXBp-0H90,87410a4a-4330-47c6-8295-d0329c73ab6c,25,Thorim,10,2026-10-08T01:57:42.082Z,394092,,clean,unknown,unknown,6,318937
+unAZaf_BmlyBTgli,87410a4a-4330-47c6-8295-d0329c73ab6c,25,Thorim,10,2026-10-08T01:57:42.082Z,394092,,clean,hard,hard,6,318937
 z8f-jPPQCuOgFB-7,9223a96c-6386-4547-9dc6-e408c60f4fb8,25,Thorim,11,2026-10-22T03:00:07.613Z,371038,,clean,hard,hard,4,216502
 5qmPS2lu8uHrbUQn,ba72288d-a0ea-4857-ab7d-76da0c468530,25,Thorim,12,2026-10-29T01:56:07.761Z,349425,,clean,hard,hard,9,286415
 2Z1UHGyIL3GcuCL7,438ea486-0a8e-4b11-ad3a-e4499650d89e,25,Thorim,13,2026-11-05T02:51:45.117Z,369882,,clean,hard,hard,6,287328
@@ -556,12 +556,12 @@ yLgggMDYjoEE-pPn,1e8431a1-a272-4e81-b19c-85552e322f3d,25,XT-002 Deconstructor,1,
 BpwTxN9YNKFzqqbd,34d38b16-d16a-4b2b-8610-f778502ce2ae,25,XT-002 Deconstructor,2,2026-09-13T17:53:59.939Z,289700,,clean,unknown,unknown,5,108237
 NkJI_0MoR_DZj_V_,5b1d8975-6d3b-47ad-bc57-3fa7b79361d3,25,XT-002 Deconstructor,3,2026-09-17T01:30:26.03Z,242524,,wipe,unknown,unknown,23,115488
 NkJI_0MoR_DZj_V_,e61a0ff5-cce9-4312-912b-8fa48730789d,25,XT-002 Deconstructor,4,2026-09-17T01:38:48.261Z,213471,259707,clean,normal,normal,0,
-OnfnAlJF4dV8CQ52,c25a9b00-5b82-4e5b-ae6f-be0dfb7caa24,25,XT-002 Deconstructor,5,2026-09-24T01:17:19.415Z,561179,,clean,hard,Heartbreak,3,18115
+FMa2sescGT2cl3Fu,c25a9b00-5b82-4e5b-ae6f-be0dfb7caa24,25,XT-002 Deconstructor,5,2026-09-24T01:17:19.415Z,561179,,clean,hard,hard,3,18115
 lLrwl-1HbIx5vWre,a3d3f9ee-1834-403d-a96d-ec9c7078adca,25,XT-002 Deconstructor,6,2026-09-27T17:46:49.939Z,475027,,clean,hard,Heartbreak,1,64956
 ExkPU5Z_JcxUPvg4,c9252289-adc5-46b5-9472-a65e7e26889a,25,XT-002 Deconstructor,7,2026-10-01T01:20:26.035Z,460488,,clean,hard,hard,0,
 vFaXWNLoIiclEYxn,0914cb46-432d-429e-a44a-cf29eb956641,25,XT-002 Deconstructor,8,2026-10-04T17:28:21.509Z,491183,,clean,hard,hard,3,1361
-opld2YisXBp-0H90,e2ffafea-b201-4552-aad5-bcb74d569149,25,XT-002 Deconstructor,9,2026-10-08T00:59:55.769Z,269812,,wipe,unknown,unknown,23,157470
-opld2YisXBp-0H90,e2a700b4-d293-4892-8370-40d239ffb2b7,25,XT-002 Deconstructor,10,2026-10-08T01:07:57.4Z,258394,211819,wipe,unknown,unknown,2,190260
+unAZaf_BmlyBTgli,e2ffafea-b201-4552-aad5-bcb74d569149,25,XT-002 Deconstructor,9,2026-10-08T00:59:55.769Z,269812,,wipe,unknown,unknown,23,157470
+unAZaf_BmlyBTgli,e2a700b4-d293-4892-8370-40d239ffb2b7,25,XT-002 Deconstructor,10,2026-10-08T01:07:57.4Z,258394,211819,wipe,unknown,unknown,2,190260
 z8f-jPPQCuOgFB-7,f60cfc18-adb4-451d-abf7-9c75ff661933,25,XT-002 Deconstructor,11,2026-10-22T00:39:35.839Z,401139,,clean,hard,hard,0,
 5qmPS2lu8uHrbUQn,d387475e-90c0-44a5-9525-453dbdb60a73,25,XT-002 Deconstructor,12,2026-10-29T01:01:37.568Z,420230,,clean,hard,hard,1,14023
 2Z1UHGyIL3GcuCL7,0b6e66cc-ace7-412a-b2b2-a36874b510b6,25,XT-002 Deconstructor,13,2026-11-05T01:48:45.542Z,393652,,clean,hard,hard,0,
@@ -576,7 +576,7 @@ EybpISL85eXIm4tX,750a3239-43a7-4bd3-861c-391642fbf578,25,XT-002 Deconstructor,21
 lLrwl-1HbIx5vWre,414a19e4-57a7-4ecc-91f5-9ecc19475b70,25,Yogg-Saron,1,2026-09-27T20:18:13.017Z,508970,,wipe,unknown,unknown,21,69657
 vFaXWNLoIiclEYxn,06a31dd0-0025-4649-8fc5-7c29eede50bb,25,Yogg-Saron,2,2026-10-04T19:52:25.273Z,869153,,wipe,unknown,unknown,30,278201
 vFaXWNLoIiclEYxn,52a0fcd0-d7ba-4c3e-aeae-c5fed327859e,25,Yogg-Saron,3,2026-10-04T20:08:44.555Z,685943,110129,clean,normal,lights_4,3,480270
-opld2YisXBp-0H90,96e1455d-2b78-4373-af0f-0a665d74fde7,25,Yogg-Saron,4,2026-10-08T03:38:00.607Z,581856,,clean,unknown,unknown,0,
+unAZaf_BmlyBTgli,96e1455d-2b78-4373-af0f-0a665d74fde7,25,Yogg-Saron,4,2026-10-08T03:38:00.607Z,581856,,clean,normal,lights_4,0,
 5qmPS2lu8uHrbUQn,b6db4a5a-db09-4250-98cd-0792ea760e6c,25,Yogg-Saron,5,2026-10-29T03:14:31.683Z,930336,,clean,hard,lights_1,10,545814
 2Z1UHGyIL3GcuCL7,7ec94f4e-7002-4302-99a4-27bb0a285f3d,25,Yogg-Saron,6,2026-11-05T04:21:38.161Z,228695,,wipe,unknown,unknown,21,118974
 2Z1UHGyIL3GcuCL7,ae9247f4-6eb1-4c97-896d-3fd336f0ccf5,25,Yogg-Saron,7,2026-11-05T04:26:44.283Z,254541,77427,wipe,unknown,unknown,21,141766
