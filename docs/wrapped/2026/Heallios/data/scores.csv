@@ -1,0 +1,311 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Heallios,qGLJA08EROcy61Lg,Molten Core,Baron Geddon,2026-09-02 18:38:56.953+00,Shadow,dps,5,31,32,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Basalthar & Smoldaris,2026-09-02 19:07:58.406+00,Shadow,dps,21,28,34,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Garr,2026-09-02 18:25:28.656+00,Shadow,dps,1,31,30,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Golemagg the Incinerator,2026-09-02 18:52:30.656+00,Shadow,dps,35,23,33,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Incindis,2026-09-02 18:06:58.437+00,Shadow,dps,2,30,30,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Lucifron,2026-09-02 18:59:42.968+00,Shadow,dps,24,25,32,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Magmadar,2026-09-02 19:05:02.796+00,Shadow,dps,27,25,33,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Majordomo Executus,2026-09-02 19:25:54.296+00,Shadow,dps,9,29,31,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Ragnaros,2026-09-02 19:37:13+00,Shadow,dps,13,30,33,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Shazzrah,2026-09-02 18:42:00.796+00,Shadow,dps,41,20,32,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Sorcerer-Thane Thaurissan,2026-09-02 19:15:16.031+00,Shadow,dps,33,24,34,ok
+Heallios,qGLJA08EROcy61Lg,Molten Core,Sulfuron Harbinger,2026-09-02 18:47:57.812+00,Shadow,dps,2,33,32,ok
+Heallios,zdt9BXMi43x7aNuh,Lower Tower of Karazhan,Lord Blackwald II,2026-09-09 11:22:43.451+00,Holy,hps,38,13,20,ok
+Heallios,Md8Ik0CTWRBKaiGb,Onyxia's Lair,Broodcommander Axelus,2026-09-09 20:14:44.143+00,Shadow,dps,21,22,26,ok
+Heallios,Md8Ik0CTWRBKaiGb,Onyxia's Lair,Onyxia,2026-09-09 19:57:26.201+00,Shadow,dps,6,26,26,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Baron Geddon,2026-09-09 18:17:16.674+00,Shadow,dps,46,20,36,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Basalthar & Smoldaris,2026-09-09 18:47:24.892+00,Shadow,dps,18,32,38,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Garr,2026-09-09 18:12:00.261+00,Shadow,dps,13,31,34,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Golemagg the Incinerator,2026-09-09 18:34:22.724+00,Shadow,dps,31,26,36,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Lucifron,2026-09-09 18:39:04.001+00,Shadow,dps,37,23,35,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Magmadar,2026-09-09 18:42:49.021+00,Shadow,dps,29,27,37,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Majordomo Executus,2026-09-09 19:04:43.409+00,Shadow,dps,11,31,34,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Ragnaros,2026-09-09 19:14:26.02+00,Shadow,dps,14,31,35,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Shazzrah,2026-09-09 18:20:51.146+00,Shadow,dps,60,15,36,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Sorcerer-Thane Thaurissan,2026-09-09 18:54:51.261+00,Shadow,dps,33,26,38,ok
+Heallios,wvmI_musDhzA-ztM,Molten Core,Sulfuron Harbinger,2026-09-09 18:28:22.708+00,Shadow,dps,0,36,35,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,Hakkar,2026-09-14 16:07:36.294+00,Holy,hps,80,12,58,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,High Priestess Arlokk,2026-09-14 15:17:13.941+00,Holy,hps,92,5,50,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,High Priestess Jeklik,2026-09-14 15:58:29.366+00,Holy,hps,75,15,57,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,High Priestess Mar'li,2026-09-14 15:48:14.072+00,Holy,hps,89,5,39,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,High Priest Thekal,2026-09-14 15:22:51.083+00,Holy,hps,83,11,57,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,High Priest Venoxis,2026-09-14 15:51:53.35+00,Holy,hps,62,23,59,ok
+Heallios,mmELFVIl9s64WR_A,Zul'Gurub,Jin'do the Hexxer,2026-09-14 15:10:34.215+00,Holy,hps,53,28,57,ok
+Heallios,efOitMyQerKSMB1K,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-14 16:53:14.566+00,Holy,hps,64,10,25,ok
+Heallios,efOitMyQerKSMB1K,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-14 16:44:23.075+00,Holy,hps,68,9,25,ok
+Heallios,efOitMyQerKSMB1K,Lower Tower of Karazhan,Grizikil,2026-09-14 17:01:19.058+00,Holy,hps,58,11,25,ok
+Heallios,efOitMyQerKSMB1K,Lower Tower of Karazhan,Lord Blackwald II,2026-09-14 16:35:44.653+00,Holy,hps,79,6,25,ok
+Heallios,efOitMyQerKSMB1K,Lower Tower of Karazhan,Moroes,2026-09-14 17:09:31.968+00,Holy,hps,92,3,25,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Broodlord Lashlayer,2026-10-07 18:23:49.933+00,Shadow,dps,81,11,51,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Chromaggus,2026-10-07 19:26:17.403+00,Shadow,dps,91,6,48,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Ebonroc,2026-10-07 19:11:07.547+00,Shadow,dps,79,11,49,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Ezzel Darkbrewer,2026-10-07 18:55:32.129+00,Shadow,dps,63,19,49,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Firemaw,2026-10-07 18:39:57.232+00,Shadow,dps,95,4,48,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Flamegor,2026-10-07 19:15:19.784+00,Shadow,dps,39,31,49,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Nefarian,2026-10-07 19:46:50.063+00,Shadow,dps,86,8,49,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Razorgore the Untamed,2026-10-07 18:05:42.805+00,Shadow,dps,30,35,48,ok
+Heallios,IYWAKbM4ouf8cS2-,Blackwing Lair,Vaelastrasz the Corrupt,2026-10-07 18:11:12.826+00,Shadow,dps,65,18,49,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Baron Geddon,2026-11-11 19:24:03.343+00,Shadow,dps,84,7,38,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Basalthar & Smoldaris,2026-11-11 19:49:16.783+00,Shadow,dps,83,7,35,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Garr,2026-11-11 19:20:27.718+00,Shadow,dps,98,2,37,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Golemagg the Incinerator,2026-11-11 19:39:56.945+00,Shadow,dps,92,4,38,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Incindis,2026-11-11 19:11:49.402+00,Shadow,dps,95,3,37,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Lucifron,2026-11-11 19:43:20.231+00,Shadow,dps,0,37,36,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Magmadar,2026-11-11 19:46:41.149+00,Shadow,dps,89,5,36,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Majordomo Executus,2026-11-11 20:03:39.569+00,Shadow,dps,90,5,36,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Ragnaros,2026-11-11 20:18:46.493+00,Shadow,dps,95,3,37,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Shazzrah,2026-11-11 19:26:04.694+00,Shadow,dps,96,2,38,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Sorcerer-Thane Thaurissan,2026-11-11 19:54:53.055+00,Shadow,dps,97,2,35,ok
+Heallios,Uc65zsXnvhZg4xU6,Molten Core,Sulfuron Harbinger,2026-11-11 19:30:43.508+00,Shadow,dps,85,7,37,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Baron Geddon,2026-09-28 19:11:05.801+00,Shadow,dps,14,35,39,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Basalthar & Smoldaris,2026-09-28 19:38:46.202+00,Shadow,dps,58,18,41,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Garr,2026-09-28 19:06:27.554+00,Shadow,dps,55,18,38,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Golemagg the Incinerator,2026-09-28 19:27:08.849+00,Shadow,dps,38,25,39,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Incindis,2026-09-28 18:57:20.304+00,Shadow,dps,29,27,36,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Lucifron,2026-09-28 19:32:15.114+00,Shadow,dps,36,26,39,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Magmadar,2026-09-28 19:35:21.075+00,Shadow,dps,45,23,40,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Majordomo Executus,2026-09-28 19:53:28.99+00,Shadow,dps,38,25,38,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Ragnaros,2026-09-28 20:01:34.238+00,Shadow,dps,37,26,39,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Shazzrah,2026-09-28 19:17:43.704+00,Shadow,dps,16,34,39,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Sorcerer-Thane Thaurissan,2026-09-28 19:45:29.532+00,Shadow,dps,40,26,41,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Sulfuron Harbinger,2026-09-28 19:22:15.354+00,Shadow,dps,70,12,38,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Baron Geddon,2026-09-28 19:11:05.801+00,Shadow,dps,38,149,240,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Basalthar & Smoldaris,2026-09-28 19:38:46.202+00,Shadow,dps,67,80,244,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Garr,2026-09-28 19:06:27.554+00,Shadow,dps,68,75,233,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Golemagg the Incinerator,2026-09-28 19:27:08.849+00,Shadow,dps,32,169,248,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Incindis,2026-09-28 18:57:20.304+00,Shadow,dps,44,128,225,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Lucifron,2026-09-28 19:32:15.114+00,Shadow,dps,54,112,241,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Magmadar,2026-09-28 19:35:21.075+00,Shadow,dps,53,115,242,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Majordomo Executus,2026-09-28 19:53:28.99+00,Shadow,dps,52,118,245,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Ragnaros,2026-09-28 20:01:34.238+00,Shadow,dps,53,118,248,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Shazzrah,2026-09-28 19:17:43.704+00,Shadow,dps,28,177,244,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Sorcerer-Thane Thaurissan,2026-09-28 19:45:29.532+00,Shadow,dps,50,124,243,ok
+Heallios,0NotU7xZrWJZWi--,Molten Core,Sulfuron Harbinger,2026-09-28 19:22:15.354+00,Shadow,dps,74,65,242,ok
+Heallios,p16kZPSRS0OnVsGo,Onyxia's Lair,Broodcommander Axelus,2026-09-28 20:30:06.44+00,Shadow,dps,22,20,25,ok
+Heallios,p16kZPSRS0OnVsGo,Onyxia's Lair,Broodcommander Axelus,2026-09-28 20:30:06.44+00,Shadow,dps,38,121,193,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Broodlord Lashlayer,2026-09-30 18:33:57.462+00,Shadow,dps,1,49,48,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Chromaggus,2026-09-30 19:30:09.123+00,Shadow,dps,86,8,46,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Ebonroc,2026-09-30 19:17:40.28+00,Shadow,dps,91,5,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Firemaw,2026-09-30 18:58:08.56+00,Shadow,dps,17,40,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Flamegor,2026-09-30 19:20:27.564+00,Shadow,dps,42,28,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Nefarian,2026-09-30 20:00:59.896+00,Shadow,dps,87,7,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Razorgore the Untamed,2026-09-30 18:11:32.247+00,Shadow,dps,29,33,45,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Vaelastrasz the Corrupt,2026-09-30 18:18:39.403+00,Shadow,dps,71,14,46,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Broodlord Lashlayer,2026-09-30 18:33:57.462+00,Shadow,dps,1,49,48,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Chromaggus,2026-09-30 19:30:09.123+00,Shadow,dps,86,8,46,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Ebonroc,2026-09-30 19:17:40.28+00,Shadow,dps,91,5,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Firemaw,2026-09-30 18:58:08.56+00,Shadow,dps,17,40,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Flamegor,2026-09-30 19:20:27.564+00,Shadow,dps,42,28,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Nefarian,2026-09-30 20:00:59.896+00,Shadow,dps,87,7,47,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Razorgore the Untamed,2026-09-30 18:11:32.247+00,Shadow,dps,29,33,45,ok
+Heallios,gApnzekZLNt-z_eQ,Blackwing Lair,Vaelastrasz the Corrupt,2026-09-30 18:18:39.403+00,Shadow,dps,71,14,46,ok
+Heallios,2P7O_N8H-27pfrfV,Emerald Sanctum,Solnius (Hard Mode),2026-11-04 20:52:04.829+00,Shadow,dps,80,5,20,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Baron Geddon,2026-10-05 19:05:32.696+00,Shadow,dps,18,34,40,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Basalthar & Smoldaris,2026-10-05 19:32:26.185+00,Shadow,dps,86,7,42,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Garr,2026-10-05 19:01:31.281+00,Shadow,dps,67,14,39,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Golemagg the Incinerator,2026-10-05 19:18:31.796+00,Shadow,dps,84,7,40,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Incindis,2026-10-05 18:52:40.435+00,Shadow,dps,39,24,37,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Lucifron,2026-10-05 19:25:17.261+00,Shadow,dps,7,38,40,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Magmadar,2026-10-05 19:30:05.054+00,Shadow,dps,83,8,41,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Majordomo Executus,2026-10-05 19:47:08.175+00,Shadow,dps,63,15,39,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Ragnaros,2026-10-05 19:55:06.884+00,Shadow,dps,78,10,40,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Shazzrah,2026-10-05 19:08:08.633+00,Shadow,dps,70,13,40,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Sorcerer-Thane Thaurissan,2026-10-05 19:38:05.207+00,Shadow,dps,61,18,42,ok
+Heallios,nlpB__-gnI4q87yu,Molten Core,Sulfuron Harbinger,2026-10-05 19:14:31.204+00,Shadow,dps,91,5,39,ok
+Heallios,NYaQwo4hzpoZFfkI,Onyxia's Lair,Broodcommander Axelus,2026-10-05 20:35:32.404+00,Shadow,dps,80,6,25,ok
+Heallios,NYaQwo4hzpoZFfkI,Onyxia's Lair,Onyxia,2026-10-05 20:17:44.487+00,Shadow,dps,49,13,24,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Broodlord Lashlayer,2026-11-16 19:27:32.686+00,Shadow,dps,53,20,41,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Chromaggus,2026-11-16 20:25:52.557+00,Shadow,dps,94,3,42,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Ebonroc,2026-11-16 20:15:21.39+00,Shadow,dps,76,11,42,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Ezzel Darkbrewer,2026-11-16 20:06:13.438+00,Shadow,dps,92,4,41,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Firemaw,2026-11-16 19:44:50.52+00,Shadow,dps,2,40,40,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Flamegor,2026-11-16 20:17:46.149+00,Shadow,dps,85,7,41,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Nefarian,2026-11-16 20:35:16.137+00,Shadow,dps,75,12,44,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Razorgore the Untamed,2026-11-16 19:12:09.454+00,Shadow,dps,100,1,37,ok
+Heallios,BLJAExNmYBme-ghm,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-16 19:15:38.58+00,Shadow,dps,89,5,39,ok
+Heallios,hzSfWKVpU43-y4LI,Molten Core,Baron Geddon,2026-10-12 19:28:14.57+00,Shadow,dps,74,12,41,ok
+Heallios,n0PXEIml4rJMiXmE,Emerald Sanctum,Solnius (Hard Mode),2026-11-16 21:11:09.133+00,Shadow,dps,84,5,24,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,Bloodlord Mandokir,2026-10-14 09:50:49.915+00,Holy,hps,89,14,127,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,Gahz'ranka,2026-10-14 09:37:56.594+00,Holy,hps,80,15,68,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,Hakkar,2026-10-14 10:09:09.203+00,Holy,hps,45,71,128,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,High Priestess Arlokk,2026-10-14 09:32:29.373+00,Holy,hps,66,39,112,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,High Priestess Jeklik,2026-10-14 10:00:41.243+00,Holy,hps,93,10,127,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,High Priest Thekal,2026-10-14 09:42:42.865+00,Holy,hps,100,1,131,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,High Priest Venoxis,2026-10-14 09:54:42.197+00,Holy,hps,99,3,129,ok
+Heallios,DOVbpNYfSnu9MtPn,Zul'Gurub,Jin'do the Hexxer,2026-10-14 09:26:46.115+00,Holy,hps,92,11,132,ok
+Heallios,0UZ9xoDbtVVOu9T3,Molten Core,Majordomo Executus,2026-10-12 20:12:09.916+00,Shadow,dps,69,13,39,ok
+Heallios,0UZ9xoDbtVVOu9T3,Molten Core,Ragnaros,2026-10-12 20:19:49.081+00,Shadow,dps,70,13,40,ok
+Heallios,o6ntKorbtsldbMza,Onyxia's Lair,Broodcommander Axelus,2026-10-12 20:55:37.269+00,Shadow,dps,9,20,21,ok
+Heallios,o6ntKorbtsldbMza,Onyxia's Lair,Onyxia,2026-10-12 20:49:05.675+00,Shadow,dps,60,9,20,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Broodlord Lashlayer,2026-10-14 18:26:46.075+00,Shadow,dps,26,40,53,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Chromaggus,2026-10-14 19:32:13.399+00,Shadow,dps,60,22,52,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Ebonroc,2026-10-14 19:21:16.473+00,Shadow,dps,100,1,52,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Ezzel Darkbrewer,2026-10-14 18:58:42.346+00,Shadow,dps,79,12,52,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Firemaw,2026-10-14 18:43:04.606+00,Shadow,dps,92,5,50,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Flamegor,2026-10-14 19:23:23.762+00,Shadow,dps,85,9,52,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Nefarian,2026-10-14 19:53:04.097+00,Shadow,dps,88,7,53,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Razorgore the Untamed,2026-10-14 18:07:12.612+00,Shadow,dps,77,13,51,ok
+Heallios,4ad270c1-11cb-4178-99cc-5ebc223bf4b8,Blackwing Lair,Vaelastrasz the Corrupt,2026-10-14 18:11:52.031+00,Shadow,dps,11,46,51,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Baron Geddon,2026-10-19 19:17:15.901+00,Shadow,dps,95,3,45,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Basalthar & Smoldaris,2026-10-19 19:45:12.283+00,Shadow,dps,91,5,45,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Garr,2026-10-19 19:11:07.124+00,Shadow,dps,72,13,44,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Golemagg the Incinerator,2026-10-19 19:33:41.397+00,Shadow,dps,92,5,44,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Incindis,2026-10-19 19:00:10.082+00,Shadow,dps,68,14,42,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Lucifron,2026-10-19 19:37:51.008+00,Shadow,dps,73,13,43,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Magmadar,2026-10-19 19:40:59.129+00,Shadow,dps,92,5,44,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Majordomo Executus,2026-10-19 20:00:57.235+00,Shadow,dps,92,4,43,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Ragnaros,2026-10-19 20:08:47.148+00,Shadow,dps,5,43,44,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Shazzrah,2026-10-19 19:19:53.218+00,Shadow,dps,35,30,45,ok
+Heallios,S0NTwFhIjwU0ELYP,Molten Core,Sorcerer-Thane Thaurissan,2026-10-19 19:51:45.213+00,Shadow,dps,78,11,45,ok
+Heallios,kJA-zj5Grxa_GHoB,Molten Core,Sulfuron Harbinger,2026-10-19 19:28:43.266+00,Shadow,dps,76,11,42,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Broodlord Lashlayer,2026-10-21 18:26:32.723+00,Shadow,dps,47,28,51,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Chromaggus,2026-10-21 19:21:38.889+00,Shadow,dps,20,42,51,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Ebonroc,2026-10-21 19:10:12.608+00,Shadow,dps,96,3,50,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Ezzel Darkbrewer,2026-10-21 19:01:20.152+00,Shadow,dps,90,6,50,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Firemaw,2026-10-21 18:46:40.159+00,Shadow,dps,100,1,48,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Flamegor,2026-10-21 19:13:45.519+00,Shadow,dps,80,11,51,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Nefarian,2026-10-21 19:29:58.542+00,Shadow,dps,89,7,52,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Razorgore the Untamed,2026-10-21 18:06:16.191+00,Shadow,dps,79,11,48,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Vaelastrasz the Corrupt,2026-10-21 18:12:42.516+00,Shadow,dps,49,26,49,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Broodlord Lashlayer,2026-10-21 18:26:32.723+00,Shadow,dps,47,28,51,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Chromaggus,2026-10-21 19:21:38.889+00,Shadow,dps,20,42,51,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Ebonroc,2026-10-21 19:10:12.608+00,Shadow,dps,96,3,50,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Ezzel Darkbrewer,2026-10-21 19:01:20.152+00,Shadow,dps,90,6,50,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Firemaw,2026-10-21 18:46:40.159+00,Shadow,dps,100,1,48,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Flamegor,2026-10-21 19:13:45.519+00,Shadow,dps,80,11,51,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Nefarian,2026-10-21 19:29:58.542+00,Shadow,dps,89,7,52,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Razorgore the Untamed,2026-10-21 18:06:16.191+00,Shadow,dps,79,11,48,ok
+Heallios,JRkBJEzsG2VQIqKM,Blackwing Lair,Vaelastrasz the Corrupt,2026-10-21 18:12:42.516+00,Shadow,dps,49,26,49,ok
+Heallios,9-q47a8EPyL-TVoZ,Onyxia's Lair,Broodcommander Axelus,2026-10-21 19:57:47.709+00,Shadow,dps,77,6,21,ok
+Heallios,9-q47a8EPyL-TVoZ,Onyxia's Lair,Onyxia,2026-10-21 19:52:07.347+00,Shadow,dps,77,6,21,ok
+Heallios,9-q47a8EPyL-TVoZ,Onyxia's Lair,Broodcommander Axelus,2026-10-21 19:57:47.709+00,Shadow,dps,84,39,235,ok
+Heallios,9-q47a8EPyL-TVoZ,Onyxia's Lair,Onyxia,2026-10-21 19:52:07.347+00,Shadow,dps,73,64,236,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Baron Geddon,2026-11-02 19:15:42.71+00,Shadow,dps,61,16,39,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Basalthar & Smoldaris,2026-11-02 19:36:45.359+00,Shadow,dps,91,5,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Garr,2026-11-02 19:11:35.333+00,Shadow,dps,89,5,39,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Golemagg the Incinerator,2026-11-02 19:26:39.563+00,Shadow,dps,90,5,39,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Incindis,2026-11-02 19:03:32.382+00,Shadow,dps,73,11,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Lucifron,2026-11-02 19:30:33.632+00,Shadow,dps,34,26,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Magmadar,2026-11-02 19:33:17.705+00,Shadow,dps,73,11,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Majordomo Executus,2026-11-02 19:49:37.661+00,Shadow,dps,84,7,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Ragnaros,2026-11-02 19:57:24.534+00,Shadow,dps,74,11,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Shazzrah,2026-11-02 19:17:49.25+00,Shadow,dps,90,5,39,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Sorcerer-Thane Thaurissan,2026-11-02 19:43:13.29+00,Shadow,dps,94,3,38,ok
+Heallios,Eg4Un1d79GZ4G0ME,Molten Core,Sulfuron Harbinger,2026-11-02 19:22:38.345+00,Shadow,dps,100,1,37,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Baron Geddon,2026-10-26 19:22:29.301+00,Shadow,dps,60,18,42,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Basalthar & Smoldaris,2026-10-26 19:46:29.433+00,Shadow,dps,0,42,41,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Garr,2026-10-26 19:19:13.678+00,Shadow,dps,53,21,42,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Golemagg the Incinerator,2026-10-26 19:37:52.979+00,Shadow,dps,88,6,42,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Incindis,2026-10-26 19:09:31.57+00,Shadow,dps,82,8,40,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Lucifron,2026-10-26 19:41:21.36+00,Shadow,dps,43,24,41,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Magmadar,2026-10-26 19:43:51.324+00,Shadow,dps,87,6,41,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Majordomo Executus,2026-10-26 19:58:58.435+00,Shadow,dps,36,28,42,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Ragnaros,2026-10-26 20:12:48.514+00,Shadow,dps,88,6,42,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Shazzrah,2026-10-26 19:27:04.57+00,Shadow,dps,82,9,42,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Sorcerer-Thane Thaurissan,2026-10-26 19:52:54.37+00,Shadow,dps,78,10,41,ok
+Heallios,4hHPM86C0pomXHel,Molten Core,Sulfuron Harbinger,2026-10-26 19:32:55.633+00,Shadow,dps,100,1,40,ok
+Heallios,zgrBXit3PuSswEIO,Zul'Gurub,Bloodlord Mandokir,2026-10-29 14:54:16.601+00,Holy,hps,59,65,154,ok
+Heallios,zgrBXit3PuSswEIO,Zul'Gurub,Gahz'ranka,2026-10-29 14:31:56.321+00,Holy,hps,33,60,88,ok
+Heallios,zgrBXit3PuSswEIO,Zul'Gurub,Hakkar,2026-10-29 15:29:36.414+00,Holy,dps,85,10,57,ok
+Heallios,zgrBXit3PuSswEIO,Zul'Gurub,High Priestess Arlokk,2026-10-29 14:28:12.029+00,Holy,hps,76,35,143,ok
+Heallios,zgrBXit3PuSswEIO,Zul'Gurub,High Priestess Jeklik,2026-10-29 15:07:26.92+00,Holy,hps,92,13,154,ok
+Heallios,zgrBXit3PuSswEIO,Zul'Gurub,Jin'do the Hexxer,2026-10-29 14:14:34.786+00,Holy,hps,48,84,162,ok
+Heallios,7UcZnjx-Xyt18eOs,Emerald Sanctum,Solnius (Hard Mode),2026-11-23 21:04:28.518+00,Shadow,dps,100,1,25,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Chromaggus,2026-11-09 19:58:07.269+00,Shadow,dps,76,12,45,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Ebonroc,2026-11-09 19:47:20.184+00,Shadow,dps,57,20,45,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Ezzel Darkbrewer,2026-11-09 19:40:55.872+00,Shadow,dps,58,19,44,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Firemaw,2026-11-09 19:29:05.452+00,Shadow,dps,100,1,43,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Flamegor,2026-11-09 19:49:50.629+00,Shadow,dps,86,7,44,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Nefarian,2026-11-09 20:06:11.407+00,Shadow,dps,84,8,47,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Razorgore the Untamed,2026-11-09 19:09:37.31+00,Discipline,dps,26,52,69,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-09 19:13:05.963+00,Shadow,dps,81,9,42,ok
+Heallios,uY1nHqphCBKwo1YP,Blackwing Lair,Broodlord Lashlayer,2026-11-09 19:24:15.243+00,Shadow,dps,32,30,43,ok
+Heallios,ZP7FBHEnx_0wjXVK,Emerald Sanctum,Solnius (Hard Mode),2026-11-09 20:32:35.312+00,Shadow,dps,94,2,21,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Broodlord Lashlayer,2026-10-28 19:31:38.944+00,Shadow,dps,85,8,51,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Chromaggus,2026-10-28 20:14:49.097+00,Shadow,dps,70,17,52,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Ebonroc,2026-10-28 19:59:59.87+00,Shadow,dps,84,9,51,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Ezzel Darkbrewer,2026-10-28 19:52:21.855+00,Shadow,dps,69,17,51,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Firemaw,2026-10-28 19:37:41.138+00,Shadow,dps,100,1,48,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Flamegor,2026-10-28 20:03:08.277+00,Shadow,dps,39,32,52,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Nefarian,2026-10-28 20:23:57.502+00,Shadow,dps,92,5,54,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Razorgore the Untamed,2026-10-28 19:10:47.378+00,Shadow,dps,54,23,48,ok
+Heallios,U-5R044w5Tt50nI7,Blackwing Lair,Vaelastrasz the Corrupt,2026-10-28 19:14:50.465+00,Shadow,dps,79,11,49,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Broodlord Lashlayer,2026-11-04 19:27:51.213+00,Shadow,dps,46,26,47,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Chromaggus,2026-11-04 20:11:28.823+00,Shadow,dps,10,45,49,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Ebonroc,2026-11-04 19:57:39.662+00,Shadow,dps,96,3,49,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Ezzel Darkbrewer,2026-11-04 19:48:14.413+00,Shadow,dps,83,9,48,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Firemaw,2026-11-04 19:34:07.594+00,Shadow,dps,81,10,46,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Flamegor,2026-11-04 19:59:38.919+00,Shadow,dps,81,10,49,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Nefarian,2026-11-04 20:20:55.768+00,Shadow,dps,78,12,51,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Razorgore the Untamed,2026-11-04 19:09:07.926+00,Shadow,dps,82,9,45,ok
+Heallios,UwiLOkZDUMC_hYWy,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-04 19:14:47.448+00,Shadow,dps,42,28,46,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Basalthar & Smoldaris,2026-10-12 19:52:17.133+00,Shadow,dps,71,13,42,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Garr,2026-10-12 19:22:41.984+00,Shadow,dps,75,12,43,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Golemagg the Incinerator,2026-10-12 19:42:10.583+00,Shadow,dps,85,7,42,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Incindis,2026-10-12 19:12:15.606+00,Shadow,dps,84,7,39,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Lucifron,2026-10-12 19:45:28.136+00,Shadow,dps,60,17,40,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Magmadar,2026-10-12 19:48:45.505+00,Shadow,dps,52,21,41,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Shazzrah,2026-10-12 19:32:32.007+00,Shadow,dps,43,25,43,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Sorcerer-Thane Thaurissan,2026-10-12 19:58:37.972+00,Shadow,dps,70,14,42,ok
+Heallios,vp8Q6RsZ7yXtMdnC,Molten Core,Sulfuron Harbinger,2026-10-12 19:37:30.327+00,Shadow,dps,89,5,41,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Baron Geddon,2026-11-18 19:22:49.268+00,Shadow,dps,98,2,34,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Basalthar & Smoldaris,2026-11-18 19:41:51.449+00,Shadow,dps,95,2,31,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Garr,2026-11-18 19:19:27.633+00,Shadow,dps,95,3,34,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Golemagg the Incinerator,2026-11-18 19:32:44.751+00,Shadow,dps,77,9,34,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Incindis,2026-11-18 19:06:06.972+00,Shadow,dps,68,11,32,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Lucifron,2026-11-18 19:36:53.133+00,Shadow,dps,60,13,31,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Magmadar,2026-11-18 19:39:42.636+00,Shadow,dps,93,3,32,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Majordomo Executus,2026-11-18 19:53:01.021+00,Shadow,dps,89,4,32,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Ragnaros,2026-11-18 20:00:13.251+00,Shadow,dps,93,3,33,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Shazzrah,2026-11-18 19:24:44.919+00,Shadow,dps,85,6,34,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Sorcerer-Thane Thaurissan,2026-11-18 19:47:12.39+00,Shadow,dps,100,1,31,ok
+Heallios,Fdt9pbInkbRTprpY,Molten Core,Sulfuron Harbinger,2026-11-18 19:29:11.892+00,Shadow,dps,82,7,33,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Broodlord Lashlayer,2026-11-23 19:40:20.183+00,Shadow,dps,93,3,34,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Chromaggus,2026-11-23 20:28:24.522+00,Shadow,dps,43,22,36,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Ebonroc,2026-11-23 20:18:10.165+00,Shadow,dps,84,7,35,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Ezzel Darkbrewer,2026-11-23 20:10:54.285+00,Shadow,dps,49,19,35,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Firemaw,2026-11-23 19:47:17.137+00,Shadow,dps,92,4,34,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Flamegor,2026-11-23 20:20:32.45+00,Shadow,dps,1,36,35,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Nefarian,2026-11-23 20:36:36.769+00,Shadow,dps,71,12,37,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Razorgore the Untamed,2026-11-23 19:12:42.958+00,Shadow,dps,51,16,31,ok
+Heallios,UmTbLYltZyMNer_V,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-23 19:25:01.949+00,Shadow,dps,92,3,32,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Baron Geddon,2026-11-30 19:38:20.253+00,Shadow,dps,81,7,34,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Basalthar & Smoldaris,2026-11-30 20:35:22.069+00,Shadow,dps,52,16,31,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Garr,2026-11-30 19:33:42.934+00,Shadow,dps,76,9,33,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Golemagg the Incinerator,2026-11-30 19:54:26.248+00,Shadow,dps,63,13,34,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Incindis,2026-11-30 19:17:50.024+00,Shadow,dps,50,17,32,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Lucifron,2026-11-30 20:01:02.639+00,Shadow,dps,40,20,31,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Magmadar,2026-11-30 20:04:33.524+00,Shadow,dps,70,11,32,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Majordomo Executus,2026-11-30 20:52:00.603+00,Shadow,dps,69,11,32,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Ragnaros,2026-11-30 21:00:49.62+00,Shadow,dps,8,31,32,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Shazzrah,2026-11-30 19:40:57.402+00,Shadow,dps,100,1,34,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Sorcerer-Thane Thaurissan,2026-11-30 20:43:33.152+00,Shadow,dps,1,32,31,ok
+Heallios,j6V9X-w7cLyk-mzE,Molten Core,Sulfuron Harbinger,2026-11-30 19:50:12.554+00,Shadow,dps,78,8,33,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Broodlord Lashlayer,2026-12-14 20:17:58.208+00,Shadow,dps,1,30,29,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Chromaggus,2026-12-14 21:10:24.633+00,Shadow,dps,40,19,30,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Ebonroc,2026-12-14 20:56:51.066+00,Shadow,dps,76,8,29,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Ezzel Darkbrewer,2026-12-14 20:50:06.667+00,Shadow,dps,48,16,30,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Firemaw,2026-12-14 20:32:09.896+00,Shadow,dps,85,5,30,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Flamegor,2026-12-14 20:59:55.415+00,Shadow,dps,80,7,29,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Nefarian,2026-12-14 21:23:24.577+00,Shadow,dps,88,5,30,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Razorgore the Untamed,2026-12-14 19:51:48.793+00,Shadow,dps,55,13,26,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-14 19:58:14.325+00,Shadow,dps,85,5,25,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Broodlord Lashlayer,2026-12-14 20:17:58.208+00,Shadow,dps,0,312,311,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Chromaggus,2026-12-14 21:10:24.633+00,Shadow,dps,34,206,310,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Ebonroc,2026-12-14 20:56:51.066+00,Shadow,dps,68,101,311,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Ezzel Darkbrewer,2026-12-14 20:50:06.667+00,Shadow,dps,35,201,306,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Firemaw,2026-12-14 20:32:09.896+00,Shadow,dps,85,48,308,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Flamegor,2026-12-14 20:59:55.415+00,Shadow,dps,60,124,310,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Nefarian,2026-12-14 21:23:24.577+00,Shadow,dps,78,69,309,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Razorgore the Untamed,2026-12-14 19:51:48.793+00,Shadow,dps,37,198,312,ok
+Heallios,ZnvzAVYDgz17Fv0D,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-14 19:58:14.325+00,Shadow,dps,70,93,306,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Broodlord Lashlayer,2026-12-09 19:42:09.347+00,Holy,hps,74,181,684,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Chromaggus,2026-12-09 20:30:46.724+00,Holy,dps,99,2,34,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Ebonroc,2026-12-09 20:17:31.504+00,Holy,hps,98,17,689,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Ezzel Darkbrewer,2026-12-09 20:05:58.478+00,Holy,hps,89,74,687,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Firemaw,2026-12-09 19:51:42.221+00,Holy,hps,48,359,685,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Flamegor,2026-12-09 20:20:57.732+00,Holy,hps,64,249,689,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Nefarian,2026-12-09 20:42:10.754+00,Holy,dps,97,7,189,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Razorgore the Untamed,2026-12-09 19:17:07.69+00,Shadow,dps,34,19,27,ok
+Heallios,XwXv5zkk-EbAYsJO,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-09 19:24:02.8+00,Holy,hps,36,437,678,ok

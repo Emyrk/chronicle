@@ -1,0 +1,114 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Assembly of Iron,2026-10-29 01:19:19.13+00,Protection,dps,8,115,124,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Assembly of Iron,2026-10-29 01:19:19.13+00,Protection,hps,50,62,124,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Kologarn,2026-10-29 01:25:00.169+00,Protection,hps,56,56,126,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Kologarn,2026-10-29 01:25:00.169+00,Protection,dps,32,87,127,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Auriaya,2026-10-29 01:39:03.154+00,Protection,hps,85,20,123,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Auriaya,2026-10-29 01:39:03.154+00,Protection,dps,1,125,126,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Hodir,2026-10-29 01:51:38.466+00,Protection,dps,7,99,106,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Hodir,2026-10-29 01:51:38.466+00,Protection,hps,11,95,106,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Thorim,2026-10-29 02:06:47.512+00,Protection,hps,29,91,126,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Thorim,2026-10-29 02:06:47.512+00,Protection,dps,47,68,128,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Elder Stonebark,2026-10-29 02:10:23.233+00,Protection,hps,58,30,69,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Elder Stonebark,2026-10-29 02:10:23.233+00,Protection,dps,19,59,72,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Elder Ironbranch,2026-10-29 02:11:59.607+00,Protection,hps,83,9,49,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Elder Ironbranch,2026-10-29 02:11:59.607+00,Protection,dps,37,34,53,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Elder Brightleaf,2026-10-29 02:14:24.528+00,Protection,dps,16,59,69,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Freya,2026-10-29 02:22:06.9+00,Protection,dps,24,96,125,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Freya,2026-10-29 02:22:06.9+00,Protection,hps,16,106,124,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Mimiron,2026-10-29 02:38:57.361+00,Protection,hps,74,30,113,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Mimiron,2026-10-29 02:38:57.361+00,Protection,dps,46,62,112,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,General Vezax,2026-10-29 02:56:21.43+00,Holy,dps,100,1,168,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,General Vezax,2026-10-29 02:56:21.43+00,Holy,hps,3,173,177,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Razorscale,2026-10-29 03:59:55.27+00,Protection,hps,53,50,106,ok
+Handgrenade,3XNlif5wDaY2jVl2,Ulduar,Razorscale,2026-10-29 03:59:55.27+00,Protection,dps,34,72,108,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Anub'Rekhan,2026-11-07 02:06:38.931+00,Protection,hps,97,2,33,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Anub'Rekhan,2026-11-07 02:06:38.931+00,Protection,dps,1,38,37,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Grand Widow Faerlina,2026-11-07 02:14:27.822+00,Protection,hps,78,8,34,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Grand Widow Faerlina,2026-11-07 02:14:27.822+00,Protection,dps,46,20,36,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Maexxna,2026-11-07 02:22:58.423+00,Protection,dps,70,11,33,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Maexxna,2026-11-07 02:22:58.423+00,Protection,hps,76,7,27,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Patchwerk,2026-11-07 02:38:30.664+00,Protection,dps,68,13,39,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Patchwerk,2026-11-07 02:38:30.664+00,Protection,hps,41,22,36,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Grobbulus,2026-11-07 02:45:53.037+00,Protection,hps,90,4,34,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Grobbulus,2026-11-07 02:45:53.037+00,Protection,dps,58,16,36,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Gluth,2026-11-07 03:15:44.805+00,Protection,hps,35,23,34,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Gluth,2026-11-07 03:15:44.805+00,Protection,dps,23,31,39,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Thaddius,2026-11-07 03:27:12.942+00,Protection,hps,100,1,35,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Thaddius,2026-11-07 03:27:12.942+00,Protection,dps,48,20,37,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Instructor Razuvious,2026-11-07 03:38:23.017+00,Protection,dps,17,29,34,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Instructor Razuvious,2026-11-07 03:38:23.017+00,Protection,hps,20,26,31,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Gothik the Harvester,2026-11-07 03:49:42.351+00,Protection,hps,74,9,30,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Gothik the Harvester,2026-11-07 03:49:42.351+00,Protection,dps,21,30,36,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Four Horsemen,2026-11-07 04:00:34.356+00,Protection,hps,64,12,32,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Four Horsemen,2026-11-07 04:00:34.356+00,Protection,dps,75,10,37,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Noth the Plaguebringer,2026-11-07 04:10:53.43+00,Protection,dps,50,18,35,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Noth the Plaguebringer,2026-11-07 04:10:53.43+00,Protection,hps,82,7,32,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Heigan the Unclean,2026-11-07 04:18:26.017+00,Protection,hps,80,6,27,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Heigan the Unclean,2026-11-07 04:18:26.017+00,Protection,dps,51,17,32,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Loatheb,2026-11-07 04:29:54.195+00,Protection,hps,82,7,31,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Loatheb,2026-11-07 04:29:54.195+00,Protection,dps,49,18,33,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Sapphiron,2026-11-07 04:39:25.661+00,Protection,dps,39,20,32,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Sapphiron,2026-11-07 04:39:25.661+00,Protection,hps,43,18,29,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Kel'Thuzad,2026-11-07 04:53:45.956+00,Protection,hps,89,5,33,ok
+Handgrenade,8L4Vn0ldkXHhq3D_,Naxxramas,Kel'Thuzad,2026-11-07 04:53:45.956+00,Protection,dps,77,9,35,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,XT-002 Deconstructor,2026-11-19 02:28:06.089+00,Retribution,dps,4,33,33,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,XT-002 Deconstructor,2026-11-19 02:28:06.089+00,Retribution,hps,0,34,33,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Assembly of Iron,2026-11-19 02:58:31.702+00,Protection,dps,1,26,25,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Assembly of Iron,2026-11-19 02:58:31.702+00,Protection,hps,34,18,25,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Auriaya,2026-11-19 03:15:21.752+00,Protection,hps,67,9,23,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Auriaya,2026-11-19 03:15:21.752+00,Protection,dps,6,23,23,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Hodir,2026-11-19 03:29:41.033+00,Protection,hps,59,10,22,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Hodir,2026-11-19 03:29:41.033+00,Protection,dps,86,4,22,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Thorim,2026-11-19 03:54:24.928+00,Protection,dps,27,20,26,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Thorim,2026-11-19 03:54:24.928+00,Protection,hps,2,26,26,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Freya,2026-11-19 04:07:40.586+00,Protection,hps,1,24,23,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Freya,2026-11-19 04:07:40.586+00,Protection,dps,15,21,23,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Mimiron,2026-11-19 04:18:56.084+00,Protection,hps,13,23,25,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Mimiron,2026-11-19 04:18:56.084+00,Protection,dps,17,22,25,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Yogg-Saron,2026-11-19 05:02:47.312+00,Protection,hps,59,11,25,ok
+Handgrenade,PqqGLTxJ1k_c0lIM,Ulduar,Yogg-Saron,2026-11-19 05:02:47.312+00,Protection,dps,70,9,27,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,XT-002 Deconstructor,2026-12-08 02:16:53.77+00,Protection,hps,18,28,33,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,XT-002 Deconstructor,2026-12-08 02:16:53.77+00,Protection,dps,12,32,35,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Assembly of Iron,2026-12-08 02:34:21.577+00,Protection,dps,38,23,36,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Assembly of Iron,2026-12-08 02:34:21.577+00,Protection,hps,87,5,33,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Kologarn,2026-12-08 02:38:12.494+00,Protection,hps,55,17,36,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Kologarn,2026-12-08 02:38:12.494+00,Protection,dps,6,38,39,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Auriaya,2026-12-08 02:43:05.995+00,Protection,dps,46,22,40,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Auriaya,2026-12-08 02:43:05.995+00,Protection,hps,77,9,37,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Hodir,2026-12-08 02:50:32.96+00,Retribution,hps,8,21,22,ok
+Handgrenade,uOvcEhWonF5Xzw5M,Ulduar,Hodir,2026-12-08 02:50:32.96+00,Retribution,dps,2,23,22,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,XT-002 Deconstructor,2026-12-10 02:15:05.704+00,Retribution,hps,11,76,84,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,XT-002 Deconstructor,2026-12-10 02:15:05.704+00,Retribution,dps,26,64,84,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Assembly of Iron,2026-12-10 02:43:27.973+00,Protection,dps,14,54,61,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Assembly of Iron,2026-12-10 02:43:27.973+00,Protection,hps,85,10,61,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Kologarn,2026-12-10 02:50:31.544+00,Protection,hps,11,53,59,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Kologarn,2026-12-10 02:50:31.544+00,Protection,dps,16,51,59,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Auriaya,2026-12-10 02:56:53.772+00,Protection,dps,24,44,56,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Auriaya,2026-12-10 02:56:53.772+00,Protection,hps,65,20,54,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Hodir,2026-12-10 03:06:34.235+00,Protection,hps,7,53,56,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Hodir,2026-12-10 03:06:34.235+00,Protection,dps,32,39,56,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Thorim,2026-12-10 03:36:20.577+00,Protection,dps,92,6,64,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Thorim,2026-12-10 03:36:20.577+00,Protection,hps,27,48,65,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Freya,2026-12-10 03:49:09.42+00,Protection,hps,12,52,58,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Freya,2026-12-10 03:49:09.42+00,Protection,dps,18,50,59,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Mimiron,2026-12-10 04:05:48.804+00,Protection,dps,29,46,63,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,Mimiron,2026-12-10 04:05:48.804+00,Protection,hps,91,7,62,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,General Vezax,2026-12-10 04:27:29.35+00,Retribution,dps,51,46,91,ok
+Handgrenade,WhBUQsCXHwMlkWuf,Ulduar,General Vezax,2026-12-10 04:27:29.35+00,Retribution,hps,63,34,91,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,XT-002 Deconstructor,2026-12-15 01:48:40.096+00,Protection,dps,20,31,37,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Assembly of Iron,2026-12-15 01:57:48.721+00,Protection,hps,25,27,34,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Assembly of Iron,2026-12-15 01:57:48.721+00,Protection,dps,19,32,39,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Kologarn,2026-12-15 03:14:48.74+00,Protection,dps,8,38,40,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Kologarn,2026-12-15 03:14:48.74+00,Protection,hps,6,36,37,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Auriaya,2026-12-15 03:19:29.158+00,Protection,dps,6,39,40,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Auriaya,2026-12-15 03:19:29.158+00,Protection,hps,8,35,37,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Hodir,2026-12-15 03:26:40.016+00,Protection,hps,55,15,32,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Hodir,2026-12-15 03:26:40.016+00,Protection,dps,15,33,37,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Thorim,2026-12-15 03:36:44.699+00,Protection,hps,69,14,40,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Thorim,2026-12-15 03:36:44.699+00,Protection,dps,45,25,44,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Freya,2026-12-15 03:49:15.754+00,Protection,dps,21,34,42,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Freya,2026-12-15 03:49:15.754+00,Protection,hps,78,10,40,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Mimiron,2026-12-15 04:20:55.29+00,Protection,dps,28,30,40,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,Mimiron,2026-12-15 04:20:55.29+00,Protection,hps,90,5,38,ok
+Handgrenade,O5OdemDupnVwMJhJ,Ulduar,General Vezax,2026-12-15 04:35:08.585+00,Protection,dps,8,31,32,ok

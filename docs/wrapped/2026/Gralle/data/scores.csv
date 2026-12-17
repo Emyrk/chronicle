@@ -1,0 +1,1218 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Gralle,xm9yrxrvAiX2RKEU,Molten Core,Majordomo Executus,2026-07-23 19:14:04.542+00,Feral,dps,41,23,37,ok
+Gralle,zkU9PoUTaU4ZgrvX,Onyxia's Lair,Onyxia,2026-07-23 20:25:47.222+00,Feral,dps,6,37,38,ok
+Gralle,YEvB-2tz1LAsgMvW,Lower Tower of Karazhan,Clawlord Howlfang,2026-07-27 18:40:21.777+00,Feral,hps,55,11,22,ok
+Gralle,YEvB-2tz1LAsgMvW,Lower Tower of Karazhan,Clawlord Howlfang,2026-07-27 18:40:21.777+00,Feral,dps,5,32,32,ok
+Gralle,YEvB-2tz1LAsgMvW,Lower Tower of Karazhan,Moroes,2026-07-27 18:53:27.713+00,Feral,hps,54,13,27,ok
+Gralle,YEvB-2tz1LAsgMvW,Lower Tower of Karazhan,Moroes,2026-07-27 18:53:27.713+00,Feral,dps,10,30,32,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Incindis,2026-08-06 18:04:49.086+00,Balance,dps,40,38,62,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Incindis,2026-08-06 18:04:49.086+00,Balance,dps,33,31,44,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Garr,2026-08-06 18:17:04.36+00,Balance,dps,76,16,64,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Garr,2026-08-06 18:17:04.36+00,Balance,dps,80,9,43,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Baron Geddon,2026-08-06 18:22:34.859+00,Balance,dps,10,41,45,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Baron Geddon,2026-08-06 18:22:34.859+00,Balance,dps,16,56,66,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Shazzrah,2026-08-06 18:27:22.223+00,Balance,dps,38,42,67,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Shazzrah,2026-08-06 18:27:22.223+00,Balance,dps,38,29,46,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Sulfuron Harbinger,2026-08-06 18:36:24.057+00,Balance,dps,100,1,46,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Sulfuron Harbinger,2026-08-06 18:36:24.057+00,Balance,dps,98,2,67,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Golemagg the Incinerator,2026-08-06 18:43:40.51+00,Balance,dps,70,20,64,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Golemagg the Incinerator,2026-08-06 18:43:40.51+00,Balance,dps,63,17,43,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Basalthar & Smoldaris,2026-08-06 18:47:55.115+00,Balance,dps,89,6,45,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Basalthar & Smoldaris,2026-08-06 18:47:55.115+00,Balance,dps,91,7,66,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Sorcerer-Thane Thaurissan,2026-08-06 18:55:22.031+00,Balance,dps,87,7,43,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Sorcerer-Thane Thaurissan,2026-08-06 18:55:22.031+00,Balance,dps,91,7,64,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Lucifron,2026-08-06 18:59:49.405+00,Balance,dps,6,62,65,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Lucifron,2026-08-06 18:59:49.405+00,Balance,dps,4,44,45,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Magmadar,2026-08-06 19:03:59.234+00,Balance,dps,87,7,45,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Magmadar,2026-08-06 19:03:59.234+00,Balance,hps,58,9,20,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Magmadar,2026-08-06 19:03:59.234+00,Balance,dps,88,9,66,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Majordomo Executus,2026-08-06 19:13:25.47+00,Feral,dps,20,192,239,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Majordomo Executus,2026-08-06 19:13:25.47+00,Feral,dps,18,154,188,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Majordomo Executus,2026-08-06 19:13:25.47+00,Feral,hps,43,67,115,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Majordomo Executus,2026-08-06 19:13:25.47+00,Feral,hps,40,96,158,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Ragnaros,2026-08-06 19:24:53.332+00,Balance,dps,100,2,46,ok
+Gralle,El1HQN0xmhYFld1L,Molten Core,Ragnaros,2026-08-06 19:24:53.332+00,Balance,dps,99,2,66,ok
+Gralle,kga4HzeVyBoY8F68,Onyxia's Lair,Onyxia,2026-08-06 19:45:11.56+00,Feral,hps,18,154,186,ok
+Gralle,kga4HzeVyBoY8F68,Onyxia's Lair,Onyxia,2026-08-06 19:45:11.56+00,Feral,dps,32,158,230,ok
+Gralle,kga4HzeVyBoY8F68,Onyxia's Lair,Onyxia,2026-08-06 19:45:11.56+00,Feral,hps,18,112,135,ok
+Gralle,kga4HzeVyBoY8F68,Onyxia's Lair,Onyxia,2026-08-06 19:45:11.56+00,Feral,dps,31,124,179,ok
+Gralle,kga4HzeVyBoY8F68,Onyxia's Lair,Broodcommander Axelus,2026-08-06 19:56:27.922+00,Balance,dps,52,17,33,ok
+Gralle,kga4HzeVyBoY8F68,Onyxia's Lair,Broodcommander Axelus,2026-08-06 19:56:27.922+00,Balance,dps,65,20,55,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Incindis,2026-08-13 18:06:20.355+00,Balance,dps,26,42,55,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Incindis,2026-08-13 18:06:29.193+00,Balance,dps,26,41,55,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Garr,2026-08-13 18:17:43.191+00,Balance,dps,32,37,53,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Garr,2026-08-13 18:17:52.1+00,Balance,dps,32,37,53,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Baron Geddon,2026-08-13 18:27:20.817+00,Balance,dps,74,15,56,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Baron Geddon,2026-08-13 18:27:29.72+00,Balance,dps,74,16,56,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Shazzrah,2026-08-13 18:30:04.882+00,Balance,dps,56,26,57,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Shazzrah,2026-08-13 18:30:13.775+00,Balance,dps,56,26,57,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Sulfuron Harbinger,2026-08-13 18:38:07.381+00,Balance,dps,28,42,57,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Sulfuron Harbinger,2026-08-13 18:38:16.322+00,Balance,dps,28,42,57,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Golemagg the Incinerator,2026-08-13 18:44:23.526+00,Balance,dps,96,3,54,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Golemagg the Incinerator,2026-08-13 18:44:32.479+00,Balance,dps,96,3,54,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Basalthar & Smoldaris,2026-08-13 18:48:42.541+00,Balance,dps,89,7,56,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Basalthar & Smoldaris,2026-08-13 18:48:51.504+00,Balance,dps,89,7,56,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Sorcerer-Thane Thaurissan,2026-08-13 18:55:35.083+00,Balance,dps,78,13,55,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Sorcerer-Thane Thaurissan,2026-08-13 18:55:44.026+00,Balance,dps,78,13,55,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Lucifron,2026-08-13 19:00:39.458+00,Balance,dps,3,55,56,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Lucifron,2026-08-13 19:00:48.454+00,Balance,dps,3,55,56,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Magmadar,2026-08-13 19:04:13.608+00,Balance,dps,81,12,56,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Magmadar,2026-08-13 19:04:22.621+00,Balance,dps,81,12,56,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Majordomo Executus,2026-08-13 19:13:47.106+00,Feral,hps,33,114,168,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Majordomo Executus,2026-08-13 19:13:47.106+00,Feral,dps,29,175,244,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Majordomo Executus,2026-08-13 19:13:56.138+00,Feral,dps,29,175,244,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Majordomo Executus,2026-08-13 19:13:56.138+00,Feral,hps,33,114,168,ok
+Gralle,1cImkugF1B5A0D4d,Molten Core,Ragnaros,2026-08-13 19:23:45.688+00,Balance,dps,87,8,57,ok
+Gralle,cwfUAHyiGZbxfrEf,Molten Core,Ragnaros,2026-08-13 19:23:54.728+00,Balance,dps,87,8,57,ok
+Gralle,IRFPn0czWL4WHgev,Onyxia's Lair,Onyxia,2026-08-13 20:05:13.422+00,Feral,hps,27,143,195,ok
+Gralle,IRFPn0czWL4WHgev,Onyxia's Lair,Onyxia,2026-08-13 20:05:13.422+00,Feral,dps,60,96,237,ok
+Gralle,IRFPn0czWL4WHgev,Onyxia's Lair,Broodcommander Axelus,2026-08-13 20:17:08.645+00,Balance,dps,32,31,44,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Incindis,2026-08-20 18:04:44.669+00,Balance,dps,27,52,70,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Incindis,2026-08-20 18:04:44.669+00,Balance,dps,27,52,70,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Incindis,2026-08-20 18:04:45.146+00,Balance,dps,27,52,70,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Garr,2026-08-20 18:15:53.722+00,Balance,dps,51,34,68,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Garr,2026-08-20 18:15:53.722+00,Balance,dps,51,34,68,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Garr,2026-08-20 18:15:53.988+00,Balance,dps,51,34,68,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Baron Geddon,2026-08-20 18:21:40.959+00,Balance,dps,74,19,70,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Baron Geddon,2026-08-20 18:21:40.959+00,Balance,dps,74,19,70,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Baron Geddon,2026-08-20 18:21:41.379+00,Balance,dps,74,19,70,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Shazzrah,2026-08-20 18:25:48.521+00,Balance,dps,64,27,71,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Shazzrah,2026-08-20 18:25:48.521+00,Balance,dps,64,27,71,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Shazzrah,2026-08-20 18:25:48.793+00,Balance,dps,63,27,71,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Sulfuron Harbinger,2026-08-20 18:32:36.21+00,Balance,dps,53,34,71,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Sulfuron Harbinger,2026-08-20 18:32:36.21+00,Balance,dps,53,34,71,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Sulfuron Harbinger,2026-08-20 18:32:36.491+00,Balance,dps,53,34,71,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Golemagg the Incinerator,2026-08-20 18:38:56.399+00,Balance,dps,71,21,68,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Golemagg the Incinerator,2026-08-20 18:38:56.399+00,Balance,dps,71,21,68,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Golemagg the Incinerator,2026-08-20 18:38:56.685+00,Balance,dps,71,21,68,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Sorcerer-Thane Thaurissan,2026-08-20 18:49:14.797+00,Balance,dps,44,40,69,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Sorcerer-Thane Thaurissan,2026-08-20 18:49:14.797+00,Balance,dps,44,40,69,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Sorcerer-Thane Thaurissan,2026-08-20 18:49:15.083+00,Balance,dps,44,40,69,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Lucifron,2026-08-20 18:53:40.892+00,Balance,dps,100,1,70,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Lucifron,2026-08-20 18:53:40.892+00,Balance,dps,100,1,70,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Lucifron,2026-08-20 18:53:41.208+00,Balance,dps,100,1,70,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Magmadar,2026-08-20 18:56:50.794+00,Balance,dps,99,2,70,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Magmadar,2026-08-20 18:56:50.794+00,Balance,dps,99,2,70,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Magmadar,2026-08-20 18:56:51.087+00,Balance,dps,99,2,70,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Majordomo Executus,2026-08-20 19:05:12.918+00,Balance,dps,3,63,64,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Majordomo Executus,2026-08-20 19:05:12.918+00,Balance,hps,100,1,34,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Majordomo Executus,2026-08-20 19:05:12.918+00,Balance,hps,100,1,34,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Majordomo Executus,2026-08-20 19:05:12.918+00,Balance,dps,3,63,64,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Majordomo Executus,2026-08-20 19:05:13.177+00,Balance,hps,100,1,34,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Majordomo Executus,2026-08-20 19:05:13.177+00,Balance,dps,3,63,64,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Ragnaros,2026-08-20 19:14:18.928+00,Balance,dps,93,6,70,ok
+Gralle,LCyvZLVHGVVvcHAD,Molten Core,Ragnaros,2026-08-20 19:14:18.928+00,Balance,hps,0,43,42,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Ragnaros,2026-08-20 19:14:18.928+00,Balance,dps,93,6,70,ok
+Gralle,YLJ1n1g1My4Y1qwG,Molten Core,Ragnaros,2026-08-20 19:14:18.928+00,Balance,hps,0,43,42,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Ragnaros,2026-08-20 19:14:19.225+00,Balance,dps,93,6,70,ok
+Gralle,fBkLm-AiTNhqi78O,Molten Core,Ragnaros,2026-08-20 19:14:19.225+00,Balance,hps,0,43,42,ok
+Gralle,b-T7LVWscVkzI5Fl,Onyxia's Lair,Onyxia,2026-08-20 19:32:16.21+00,Balance,dps,52,27,55,ok
+Gralle,lNVPL3pvmhsQBsFh,Onyxia's Lair,Onyxia,2026-08-20 19:32:16.21+00,Balance,hps,8,37,39,ok
+Gralle,b-T7LVWscVkzI5Fl,Onyxia's Lair,Onyxia,2026-08-20 19:32:16.21+00,Balance,hps,8,37,39,ok
+Gralle,lNVPL3pvmhsQBsFh,Onyxia's Lair,Onyxia,2026-08-20 19:32:16.21+00,Balance,dps,52,27,55,ok
+Gralle,W_-9q88sf57ghX6F,Onyxia's Lair,Onyxia,2026-08-20 19:32:16.513+00,Balance,hps,8,37,39,ok
+Gralle,W_-9q88sf57ghX6F,Onyxia's Lair,Onyxia,2026-08-20 19:32:16.513+00,Balance,dps,52,27,55,ok
+Gralle,b-T7LVWscVkzI5Fl,Onyxia's Lair,Broodcommander Axelus,2026-08-20 19:43:40.486+00,Balance,dps,17,52,62,ok
+Gralle,lNVPL3pvmhsQBsFh,Onyxia's Lair,Broodcommander Axelus,2026-08-20 19:43:40.486+00,Balance,dps,17,52,62,ok
+Gralle,lNVPL3pvmhsQBsFh,Onyxia's Lair,Broodcommander Axelus,2026-08-20 19:43:40.486+00,Balance,hps,85,5,27,ok
+Gralle,b-T7LVWscVkzI5Fl,Onyxia's Lair,Broodcommander Axelus,2026-08-20 19:43:40.486+00,Balance,hps,85,5,27,ok
+Gralle,W_-9q88sf57ghX6F,Onyxia's Lair,Broodcommander Axelus,2026-08-20 19:43:40.768+00,Balance,hps,85,5,27,ok
+Gralle,W_-9q88sf57ghX6F,Onyxia's Lair,Broodcommander Axelus,2026-08-20 19:43:40.768+00,Balance,dps,17,52,62,ok
+Gralle,9c7719e4-4ce3-4014-b065-385b7c82ece2,Onyxia's Lair,Broodcommander Axelus,2026-08-25 19:36:56.465+00,Restoration,hps,10,162,179,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Incindis,2026-08-27 18:54:37.016+00,Balance,dps,76,23,95,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Incindis,2026-08-27 18:54:37.863+00,Balance,dps,76,23,95,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Garr,2026-08-27 19:05:42.384+00,Balance,dps,45,53,95,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Garr,2026-08-27 19:05:43.249+00,Balance,dps,45,53,95,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Baron Geddon,2026-08-27 19:11:26.225+00,Balance,dps,69,31,97,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Baron Geddon,2026-08-27 19:11:27.102+00,Balance,dps,69,31,97,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Shazzrah,2026-08-27 19:14:57.84+00,Balance,dps,55,45,98,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Shazzrah,2026-08-27 19:14:58.708+00,Balance,dps,55,45,98,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Sulfuron Harbinger,2026-08-27 19:21:53.581+00,Balance,dps,90,11,98,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Sulfuron Harbinger,2026-08-27 19:21:54.447+00,Balance,dps,90,11,98,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Golemagg the Incinerator,2026-08-27 19:27:33.747+00,Balance,dps,37,62,96,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Golemagg the Incinerator,2026-08-27 19:27:34.627+00,Balance,dps,37,62,96,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Basalthar & Smoldaris,2026-08-27 19:31:15.709+00,Balance,dps,96,5,96,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Basalthar & Smoldaris,2026-08-27 19:31:16.582+00,Balance,dps,96,5,96,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Sorcerer-Thane Thaurissan,2026-08-27 19:37:49.661+00,Balance,dps,84,16,95,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Sorcerer-Thane Thaurissan,2026-08-27 19:37:50.531+00,Balance,dps,84,16,95,ok
+Gralle,922c8a6c-81b2-4b47-bc5f-ced654e60fe3,Molten Core,Lucifron,2026-08-27 19:55:59.653+00,Balance,dps,2,94,95,ok
+Gralle,p1syMwpvuoJBE-IO,Molten Core,Lucifron,2026-08-27 19:56:00.657+00,Balance,dps,2,94,95,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Magmadar,2026-09-01 17:59:53.362+00,Balance,dps,92,13,152,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Magmadar,2026-09-01 17:59:53.362+00,Balance,dps,90,12,110,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Magmadar,2026-09-01 17:59:53.362+00,Balance,hps,13,39,43,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Magmadar,2026-09-01 17:59:53.362+00,Balance,hps,19,54,65,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Majordomo Executus,2026-09-01 18:15:38.346+00,Balance,dps,42,83,140,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Majordomo Executus,2026-09-01 18:15:38.346+00,Balance,hps,93,6,74,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Majordomo Executus,2026-09-01 18:15:38.346+00,Balance,hps,91,6,58,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Majordomo Executus,2026-09-01 18:15:38.346+00,Balance,dps,43,61,105,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Ragnaros,2026-09-01 18:25:57.331+00,Balance,hps,62,40,104,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Ragnaros,2026-09-01 18:25:57.331+00,Balance,dps,79,33,151,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Ragnaros,2026-09-01 18:25:57.331+00,Balance,dps,74,30,111,ok
+Gralle,SXSa0DcfHQuhrD0Z,Molten Core,Ragnaros,2026-09-01 18:25:57.331+00,Balance,hps,58,32,75,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Onyxia,2026-09-01 18:49:48.936+00,Balance,hps,32,42,60,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Onyxia,2026-09-01 18:49:48.936+00,Balance,dps,84,14,84,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Onyxia,2026-09-01 18:49:48.936+00,Balance,dps,86,19,131,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Onyxia,2026-09-01 18:49:48.936+00,Balance,hps,37,53,83,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Broodcommander Axelus,2026-09-01 18:59:50.636+00,Balance,dps,41,78,131,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Broodcommander Axelus,2026-09-01 18:59:50.636+00,Balance,dps,37,61,95,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Broodcommander Axelus,2026-09-01 18:59:50.636+00,Balance,hps,88,6,44,ok
+Gralle,H_L-uIuE5dT7raT1,Onyxia's Lair,Broodcommander Axelus,2026-09-01 18:59:50.636+00,Balance,hps,90,6,51,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Incindis,2026-09-13 17:59:21.764+00,Balance,dps,76,33,137,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Incindis,2026-09-13 17:59:22.085+00,Balance,dps,76,33,137,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Incindis,2026-09-13 17:59:22.116+00,Balance,dps,76,33,137,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Incindis,2026-09-13 17:59:22.836+00,Balance,dps,76,33,137,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Garr,2026-09-13 18:09:42.626+00,Balance,dps,5,135,141,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Garr,2026-09-13 18:09:42.908+00,Balance,dps,5,135,141,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Garr,2026-09-13 18:09:42.947+00,Balance,dps,5,135,141,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Garr,2026-09-13 18:09:43.649+00,Balance,dps,5,135,141,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Baron Geddon,2026-09-13 18:15:26.771+00,Balance,dps,10,129,142,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Baron Geddon,2026-09-13 18:15:27.064+00,Balance,dps,10,129,142,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Baron Geddon,2026-09-13 18:15:27.12+00,Balance,dps,10,129,142,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Baron Geddon,2026-09-13 18:15:27.849+00,Balance,dps,10,129,142,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Shazzrah,2026-09-13 18:18:35.583+00,Balance,dps,43,82,143,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Shazzrah,2026-09-13 18:18:35.854+00,Balance,dps,43,82,143,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Shazzrah,2026-09-13 18:18:35.899+00,Balance,dps,43,82,143,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Shazzrah,2026-09-13 18:18:36.646+00,Balance,dps,43,82,143,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Sulfuron Harbinger,2026-09-13 18:24:04.119+00,Balance,dps,65,50,142,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Sulfuron Harbinger,2026-09-13 18:24:04.426+00,Balance,dps,65,50,142,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Sulfuron Harbinger,2026-09-13 18:24:04.451+00,Balance,dps,65,50,142,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Sulfuron Harbinger,2026-09-13 18:24:05.201+00,Balance,dps,65,50,142,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Golemagg the Incinerator,2026-09-13 18:40:36.299+00,Balance,dps,100,1,141,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Golemagg the Incinerator,2026-09-13 18:40:36.576+00,Balance,dps,100,1,141,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Golemagg the Incinerator,2026-09-13 18:40:36.764+00,Balance,dps,100,1,141,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Golemagg the Incinerator,2026-09-13 18:40:37.053+00,Balance,dps,100,1,141,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Basalthar & Smoldaris,2026-09-13 18:43:07.079+00,Balance,dps,98,4,140,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Basalthar & Smoldaris,2026-09-13 18:43:07.366+00,Balance,dps,98,4,140,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Basalthar & Smoldaris,2026-09-13 18:43:07.517+00,Balance,dps,98,4,140,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Basalthar & Smoldaris,2026-09-13 18:43:07.787+00,Balance,dps,98,4,140,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 18:50:20.304+00,Balance,dps,84,23,139,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 18:50:20.601+00,Balance,dps,84,23,139,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 18:50:20.728+00,Balance,dps,84,23,139,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 18:50:21.007+00,Balance,dps,84,23,139,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Lucifron,2026-09-13 18:57:23.58+00,Balance,dps,83,25,139,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Lucifron,2026-09-13 18:57:23.862+00,Balance,dps,83,25,139,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Lucifron,2026-09-13 18:57:24.015+00,Balance,dps,83,25,139,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Lucifron,2026-09-13 18:57:24.326+00,Balance,dps,83,25,139,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Magmadar,2026-09-13 19:00:12.878+00,Balance,dps,90,15,138,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Magmadar,2026-09-13 19:00:13.162+00,Balance,dps,90,15,138,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Magmadar,2026-09-13 19:00:13.296+00,Balance,dps,90,15,138,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Magmadar,2026-09-13 19:00:13.648+00,Balance,dps,90,15,138,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Majordomo Executus,2026-09-13 19:09:24.431+00,Restoration,hps,30,202,287,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Majordomo Executus,2026-09-13 19:09:24.712+00,Restoration,hps,30,202,287,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Majordomo Executus,2026-09-13 19:09:24.813+00,Restoration,hps,30,202,287,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Majordomo Executus,2026-09-13 19:09:25.221+00,Restoration,hps,30,202,287,ok
+Gralle,KIsSeILUso_nNUIe,Molten Core,Ragnaros,2026-09-13 19:33:28.692+00,Restoration,hps,2,281,287,ok
+Gralle,H-azRChrJvceXv2p,Molten Core,Ragnaros,2026-09-13 19:33:28.986+00,Restoration,hps,2,281,287,ok
+Gralle,nVONhvi1Z16b83ug,Molten Core,Ragnaros,2026-09-13 19:33:29.419+00,Restoration,hps,2,281,287,ok
+Gralle,_GXendxnVtilyMBl,Molten Core,Ragnaros,2026-09-13 19:33:29.914+00,Restoration,hps,2,281,287,ok
+Gralle,vQlIwcyFsVN2fP_t,Onyxia's Lair,Onyxia,2026-09-13 19:50:50.994+00,Restoration,hps,58,106,250,ok
+Gralle,NNq7VNH2hd-0Oiux,Onyxia's Lair,Onyxia,2026-09-13 19:50:51.309+00,Restoration,hps,58,106,250,ok
+Gralle,7DR0FbPzXV4hR3HM,Onyxia's Lair,Onyxia,2026-09-13 19:50:51.701+00,Restoration,hps,58,106,250,ok
+Gralle,vQlIwcyFsVN2fP_t,Onyxia's Lair,Broodcommander Axelus,2026-09-13 19:58:23.24+00,Restoration,hps,20,204,255,ok
+Gralle,NNq7VNH2hd-0Oiux,Onyxia's Lair,Broodcommander Axelus,2026-09-13 19:58:23.506+00,Restoration,hps,20,204,255,ok
+Gralle,CE3VHXJ-8Fg4zXDw,Onyxia's Lair,Broodcommander Axelus,2026-09-13 19:58:23.893+00,Restoration,hps,20,204,255,ok
+Gralle,7DR0FbPzXV4hR3HM,Onyxia's Lair,Broodcommander Axelus,2026-09-13 19:58:23.902+00,Restoration,hps,20,204,255,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Lord Blackwald II,2026-09-14 18:21:25.659+00,Balance,dps,89,7,56,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Grizikil,2026-09-14 18:32:47.75+00,Balance,dps,83,10,55,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-14 18:38:56.972+00,Balance,dps,87,8,55,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-14 18:44:13.051+00,Feral,dps,72,21,73,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-14 18:44:13.051+00,Feral,hps,10,62,68,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Moroes,2026-09-14 18:51:27.037+00,Feral,hps,23,52,66,ok
+Gralle,G2OSGmqk5H5ZCmPd,Lower Tower of Karazhan,Moroes,2026-09-14 18:51:27.037+00,Feral,dps,44,42,73,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Incindis,2026-09-17 18:01:06.236+00,Balance,dps,94,11,149,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Incindis,2026-09-17 18:01:06.247+00,Balance,dps,94,11,149,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Incindis,2026-09-17 18:01:06.541+00,Balance,dps,94,11,149,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Lucifron,2026-09-17 18:07:02.674+00,Balance,dps,79,33,152,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Lucifron,2026-09-17 18:07:02.694+00,Balance,dps,79,33,152,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Lucifron,2026-09-17 18:07:02.939+00,Balance,dps,79,33,152,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Magmadar,2026-09-17 18:15:03.099+00,Balance,hps,49,34,64,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Magmadar,2026-09-17 18:15:03.099+00,Balance,dps,41,90,152,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Magmadar,2026-09-17 18:15:03.128+00,Balance,hps,49,34,64,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Magmadar,2026-09-17 18:15:03.128+00,Balance,dps,41,90,152,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Magmadar,2026-09-17 18:15:03.399+00,Balance,dps,41,90,152,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Magmadar,2026-09-17 18:15:03.399+00,Balance,hps,49,34,64,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Garr,2026-09-17 18:25:27.501+00,Balance,dps,3,152,156,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Garr,2026-09-17 18:25:27.501+00,Balance,hps,48,13,24,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Garr,2026-09-17 18:25:27.784+00,Balance,dps,3,152,156,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Garr,2026-09-17 18:25:27.784+00,Balance,hps,48,13,24,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Baron Geddon,2026-09-17 18:31:56.197+00,Balance,dps,95,9,156,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Baron Geddon,2026-09-17 18:31:56.197+00,Balance,hps,43,32,55,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Baron Geddon,2026-09-17 18:31:56.21+00,Balance,hps,43,32,55,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Baron Geddon,2026-09-17 18:31:56.21+00,Balance,dps,95,9,156,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Baron Geddon,2026-09-17 18:31:56.501+00,Balance,hps,43,32,55,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Baron Geddon,2026-09-17 18:31:56.501+00,Balance,dps,95,9,156,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Shazzrah,2026-09-17 18:35:00.05+00,Balance,dps,67,52,157,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Shazzrah,2026-09-17 18:35:00.058+00,Balance,dps,67,52,157,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Shazzrah,2026-09-17 18:35:00.352+00,Balance,dps,67,52,157,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Sulfuron Harbinger,2026-09-17 18:41:31.957+00,Balance,dps,62,60,156,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Sulfuron Harbinger,2026-09-17 18:41:31.968+00,Balance,dps,62,60,156,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Sulfuron Harbinger,2026-09-17 18:41:32.264+00,Balance,dps,62,60,156,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Golemagg the Incinerator,2026-09-17 18:47:45.643+00,Balance,dps,94,11,156,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Golemagg the Incinerator,2026-09-17 18:47:45.76+00,Balance,dps,94,11,156,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Golemagg the Incinerator,2026-09-17 18:47:45.975+00,Balance,dps,94,11,156,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Basalthar & Smoldaris,2026-09-17 18:51:25.267+00,Balance,dps,80,31,153,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Basalthar & Smoldaris,2026-09-17 18:51:25.294+00,Balance,dps,80,31,153,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Basalthar & Smoldaris,2026-09-17 18:51:25.592+00,Balance,dps,80,31,153,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Sorcerer-Thane Thaurissan,2026-09-17 18:58:39.882+00,Balance,dps,90,16,152,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Sorcerer-Thane Thaurissan,2026-09-17 18:58:39.884+00,Balance,dps,90,16,152,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Sorcerer-Thane Thaurissan,2026-09-17 18:58:40.215+00,Balance,dps,90,16,152,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Majordomo Executus,2026-09-17 19:06:58.329+00,Restoration,hps,0,308,307,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Majordomo Executus,2026-09-17 19:06:58.338+00,Restoration,hps,0,308,307,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Majordomo Executus,2026-09-17 19:06:58.681+00,Balance,hps,80,19,91,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Ragnaros,2026-09-17 19:17:02.917+00,Balance,dps,83,27,151,ok
+Gralle,06B1viLNlY6I7jjV,Molten Core,Ragnaros,2026-09-17 19:17:02.917+00,Balance,hps,16,99,116,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Ragnaros,2026-09-17 19:17:02.938+00,Balance,dps,83,27,151,ok
+Gralle,RB7_GUjIX_pi5AXS,Molten Core,Ragnaros,2026-09-17 19:17:02.938+00,Balance,hps,16,99,116,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Ragnaros,2026-09-17 19:17:03.228+00,Balance,hps,16,99,116,ok
+Gralle,jjYh_zcR8Xa7abIL,Molten Core,Ragnaros,2026-09-17 19:17:03.228+00,Balance,dps,83,27,151,ok
+Gralle,dVAMMNjfRfmUDXif,Onyxia's Lair,Onyxia,2026-09-17 19:49:53.71+00,Restoration,hps,54,125,269,ok
+Gralle,HH885WUqOjFNeSoC,Onyxia's Lair,Onyxia,2026-09-17 19:49:53.762+00,Restoration,hps,54,125,269,ok
+Gralle,dy2_xEiK0kc8R1nv,Onyxia's Lair,Onyxia,2026-09-17 19:49:53.919+00,Restoration,hps,54,125,269,ok
+Gralle,dVAMMNjfRfmUDXif,Onyxia's Lair,Broodcommander Axelus,2026-09-17 19:58:24.514+00,Restoration,hps,21,220,276,ok
+Gralle,HH885WUqOjFNeSoC,Onyxia's Lair,Broodcommander Axelus,2026-09-17 19:58:24.519+00,Restoration,hps,21,220,276,ok
+Gralle,dy2_xEiK0kc8R1nv,Onyxia's Lair,Broodcommander Axelus,2026-09-17 19:58:24.705+00,Restoration,hps,21,220,276,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Incindis,2026-09-24 18:05:50.51+00,Balance,dps,96,8,165,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Incindis,2026-09-24 18:05:51.044+00,Balance,dps,96,8,165,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Incindis,2026-09-24 18:05:51.044+00,Balance,dps,96,8,165,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Garr,2026-09-24 18:15:34.678+00,Balance,dps,39,106,172,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Garr,2026-09-24 18:15:34.678+00,Balance,hps,14,28,31,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Garr,2026-09-24 18:15:35.209+00,Balance,dps,39,106,172,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Garr,2026-09-24 18:15:35.209+00,Balance,dps,39,106,172,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Garr,2026-09-24 18:15:35.209+00,Balance,hps,14,28,31,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Garr,2026-09-24 18:15:35.209+00,Balance,hps,14,28,31,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Baron Geddon,2026-09-24 18:20:59.82+00,Balance,dps,74,45,172,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Baron Geddon,2026-09-24 18:21:00.304+00,Balance,dps,74,45,172,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Baron Geddon,2026-09-24 18:21:00.304+00,Balance,dps,74,45,172,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Shazzrah,2026-09-24 18:25:42.695+00,Balance,dps,47,93,173,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Shazzrah,2026-09-24 18:25:43.221+00,Balance,dps,47,94,173,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Shazzrah,2026-09-24 18:25:43.221+00,Balance,dps,47,94,173,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Sulfuron Harbinger,2026-09-24 18:31:59.121+00,Balance,dps,88,22,171,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Sulfuron Harbinger,2026-09-24 18:31:59.619+00,Balance,dps,88,22,171,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Sulfuron Harbinger,2026-09-24 18:31:59.619+00,Balance,dps,88,22,171,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Golemagg the Incinerator,2026-09-24 18:38:06.613+00,Balance,dps,70,52,172,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Golemagg the Incinerator,2026-09-24 18:38:07.12+00,Balance,dps,70,52,172,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Golemagg the Incinerator,2026-09-24 18:38:07.12+00,Balance,dps,70,52,172,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Basalthar & Smoldaris,2026-09-24 18:40:46.345+00,Balance,hps,78,18,77,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Basalthar & Smoldaris,2026-09-24 18:40:46.865+00,Balance,hps,78,18,77,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Basalthar & Smoldaris,2026-09-24 18:40:46.865+00,Balance,hps,78,18,77,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Sorcerer-Thane Thaurissan,2026-09-24 18:48:40.796+00,Balance,dps,82,31,169,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Sorcerer-Thane Thaurissan,2026-09-24 18:48:41.317+00,Balance,dps,82,31,169,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Sorcerer-Thane Thaurissan,2026-09-24 18:48:41.317+00,Balance,dps,82,31,169,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Lucifron,2026-09-24 18:54:06.281+00,Balance,dps,55,77,168,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Lucifron,2026-09-24 18:54:06.787+00,Balance,dps,55,77,168,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Lucifron,2026-09-24 18:54:06.787+00,Balance,dps,55,77,168,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Magmadar,2026-09-24 18:56:44.197+00,Balance,dps,46,92,167,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Magmadar,2026-09-24 18:56:44.683+00,Balance,dps,46,92,167,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Magmadar,2026-09-24 18:56:44.683+00,Balance,dps,46,92,167,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Majordomo Executus,2026-09-24 19:07:02.249+00,Restoration,hps,45,183,330,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Majordomo Executus,2026-09-24 19:07:02.745+00,Restoration,hps,45,184,330,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Majordomo Executus,2026-09-24 19:07:02.745+00,Restoration,hps,45,184,330,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Ragnaros,2026-09-24 19:16:35.145+00,Balance,dps,94,12,167,ok
+Gralle,E00dQ3vxVbj1orbO,Molten Core,Ragnaros,2026-09-24 19:16:35.145+00,Balance,hps,11,115,129,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Ragnaros,2026-09-24 19:16:35.638+00,Balance,dps,94,12,167,ok
+Gralle,bDN6uXFZ19mtQT36,Molten Core,Ragnaros,2026-09-24 19:16:35.638+00,Balance,hps,11,115,129,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Ragnaros,2026-09-24 19:16:35.638+00,Balance,hps,11,115,129,ok
+Gralle,p_jUZhOl2kp791ft,Molten Core,Ragnaros,2026-09-24 19:16:35.638+00,Balance,dps,94,12,167,ok
+Gralle,OmVyf6IIdpnBNpME,Onyxia's Lair,Onyxia,2026-09-24 19:38:24.991+00,Restoration,dps,47,27,49,ok
+Gralle,OmVyf6IIdpnBNpME,Onyxia's Lair,Onyxia,2026-09-24 19:38:24.991+00,Restoration,hps,36,196,307,ok
+Gralle,0ajGLdmGHwfAR0pF,Onyxia's Lair,Onyxia,2026-09-24 19:38:25.445+00,Restoration,hps,36,196,307,ok
+Gralle,0ajGLdmGHwfAR0pF,Onyxia's Lair,Onyxia,2026-09-24 19:38:25.445+00,Restoration,dps,47,27,49,ok
+Gralle,OmVyf6IIdpnBNpME,Onyxia's Lair,Broodcommander Axelus,2026-09-24 19:45:28.064+00,Restoration,hps,15,264,309,ok
+Gralle,0ajGLdmGHwfAR0pF,Onyxia's Lair,Broodcommander Axelus,2026-09-24 19:45:28.512+00,Restoration,hps,15,264,309,ok
+Gralle,265f0ac9-d0b0-4425-837d-e9eb7a4dc821,Onyxia's Lair,Onyxia,2026-09-27 18:08:51.102+00,Restoration,hps,51,159,319,ok
+Gralle,265f0ac9-d0b0-4425-837d-e9eb7a4dc821,Onyxia's Lair,Onyxia,2026-09-27 18:08:51.102+00,Restoration,hps,56,214,487,ok
+Gralle,265f0ac9-d0b0-4425-837d-e9eb7a4dc821,Onyxia's Lair,Broodcommander Axelus,2026-09-27 18:18:27.984+00,Restoration,hps,47,254,479,ok
+Gralle,265f0ac9-d0b0-4425-837d-e9eb7a4dc821,Onyxia's Lair,Broodcommander Axelus,2026-09-27 18:18:27.984+00,Restoration,hps,35,208,318,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Incindis,2026-10-01 18:04:11.384+00,Balance,dps,96,8,177,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Incindis,2026-10-01 18:04:11.814+00,Balance,dps,96,8,177,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Garr,2026-10-01 18:14:28.82+00,Balance,dps,69,58,186,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Garr,2026-10-01 18:14:29.233+00,Balance,dps,69,58,186,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Baron Geddon,2026-10-01 18:20:11.422+00,Balance,dps,19,153,187,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Baron Geddon,2026-10-01 18:20:11.837+00,Balance,dps,19,153,187,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Shazzrah,2026-10-01 18:23:44.076+00,Balance,dps,4,181,188,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Shazzrah,2026-10-01 18:23:44.507+00,Balance,dps,4,181,188,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Sulfuron Harbinger,2026-10-01 18:29:44.009+00,Balance,dps,64,68,186,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Sulfuron Harbinger,2026-10-01 18:29:44.423+00,Balance,dps,64,68,186,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Golemagg the Incinerator,2026-10-01 18:36:36.13+00,Balance,dps,33,125,186,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Golemagg the Incinerator,2026-10-01 18:36:36.557+00,Balance,dps,33,125,186,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Basalthar & Smoldaris,2026-10-01 18:39:30.187+00,Balance,hps,85,13,80,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Basalthar & Smoldaris,2026-10-01 18:39:30.187+00,Balance,dps,0,183,182,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Basalthar & Smoldaris,2026-10-01 18:39:30.614+00,Balance,dps,0,183,182,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Basalthar & Smoldaris,2026-10-01 18:39:30.614+00,Balance,hps,85,13,80,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Sorcerer-Thane Thaurissan,2026-10-01 18:47:17.569+00,Balance,dps,81,36,185,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Sorcerer-Thane Thaurissan,2026-10-01 18:47:17.986+00,Balance,dps,81,36,185,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Lucifron,2026-10-01 18:51:51.202+00,Balance,dps,56,81,181,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Lucifron,2026-10-01 18:51:51.666+00,Balance,dps,56,81,181,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Magmadar,2026-10-01 18:55:13.816+00,Balance,dps,75,46,182,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Magmadar,2026-10-01 18:55:14.273+00,Balance,dps,75,46,182,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Majordomo Executus,2026-10-01 19:02:44.542+00,Balance,dps,62,70,180,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Majordomo Executus,2026-10-01 19:02:45.014+00,Balance,dps,62,70,180,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Ragnaros,2026-10-01 19:14:51.412+00,Balance,hps,16,117,138,ok
+Gralle,uKgMBkHaKa5QhPLz,Molten Core,Ragnaros,2026-10-01 19:14:51.412+00,Balance,dps,65,66,184,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Ragnaros,2026-10-01 19:14:51.885+00,Balance,hps,16,117,138,ok
+Gralle,1ojuxIMtY5cpokZA,Molten Core,Ragnaros,2026-10-01 19:14:51.885+00,Balance,dps,65,66,184,ok
+Gralle,kABskVz5yIrMm9HR,Onyxia's Lair,Onyxia,2026-10-01 19:38:32.503+00,Balance,dps,63,66,174,ok
+Gralle,tpDUYW0baWa4TRXk,Onyxia's Lair,Onyxia,2026-10-01 19:38:32.98+00,Balance,dps,63,66,174,ok
+Gralle,kABskVz5yIrMm9HR,Onyxia's Lair,Broodcommander Axelus,2026-10-01 19:46:14.967+00,Balance,dps,17,153,182,ok
+Gralle,kABskVz5yIrMm9HR,Onyxia's Lair,Broodcommander Axelus,2026-10-01 19:46:14.967+00,Balance,hps,36,61,93,ok
+Gralle,tpDUYW0baWa4TRXk,Onyxia's Lair,Broodcommander Axelus,2026-10-01 19:46:15.4+00,Balance,dps,17,153,182,ok
+Gralle,tpDUYW0baWa4TRXk,Onyxia's Lair,Broodcommander Axelus,2026-10-01 19:46:15.4+00,Balance,hps,36,61,93,ok
+Gralle,OOSJZ8_MM5Dyz296,Zul'Gurub,Jin'do the Hexxer,2026-10-04 18:16:04.924+00,Feral,dps,100,1,23,ok
+Gralle,OOSJZ8_MM5Dyz296,Zul'Gurub,High Priestess Arlokk,2026-10-04 18:20:34.783+00,Feral,dps,48,13,23,ok
+Gralle,1_1n4Nxr6YPlB0_g,Lower Tower of Karazhan,Lord Blackwald II,2026-10-05 18:17:52.318+00,Balance,dps,48,35,64,ok
+Gralle,1_1n4Nxr6YPlB0_g,Lower Tower of Karazhan,Grizikil,2026-10-05 18:28:26.536+00,Balance,dps,68,21,63,ok
+Gralle,1_1n4Nxr6YPlB0_g,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-05 18:34:32.692+00,Balance,dps,88,9,63,ok
+Gralle,1_1n4Nxr6YPlB0_g,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-05 18:39:49.397+00,Balance,dps,45,35,62,ok
+Gralle,1_1n4Nxr6YPlB0_g,Lower Tower of Karazhan,Moroes,2026-10-05 18:49:38.492+00,Balance,dps,86,9,58,ok
+Gralle,QOx8KiwJxI-e4FS7,Lower Tower of Karazhan,Lord Blackwald II,2026-10-12 18:05:25.592+00,Balance,dps,32,44,64,ok
+Gralle,QOx8KiwJxI-e4FS7,Lower Tower of Karazhan,Grizikil,2026-10-12 18:18:46.806+00,Balance,dps,95,4,62,ok
+Gralle,QOx8KiwJxI-e4FS7,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-12 18:24:47.701+00,Balance,dps,49,32,62,ok
+Gralle,QOx8KiwJxI-e4FS7,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-12 18:28:43.676+00,Balance,dps,61,25,61,ok
+Gralle,QOx8KiwJxI-e4FS7,Lower Tower of Karazhan,Moroes,2026-10-12 18:37:01.044+00,Balance,dps,20,47,58,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,Jin'do the Hexxer,2026-10-12 18:59:11.662+00,Balance,dps,70,13,39,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,Jin'do the Hexxer,2026-10-12 18:59:12.59+00,Balance,dps,71,13,40,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,Jin'do the Hexxer,2026-10-12 18:59:12.753+00,Balance,dps,70,13,39,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,High Priestess Arlokk,2026-10-12 19:05:09.222+00,Balance,dps,62,15,37,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,High Priestess Arlokk,2026-10-12 19:05:10.147+00,Balance,dps,63,15,38,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,High Priestess Arlokk,2026-10-12 19:05:10.286+00,Balance,dps,62,15,37,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,Gahz'ranka,2026-10-12 19:08:15.188+00,Balance,dps,59,14,32,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,Gahz'ranka,2026-10-12 19:08:16.126+00,Balance,dps,58,14,32,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,Gahz'ranka,2026-10-12 19:08:16.242+00,Balance,dps,59,14,32,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,High Priest Thekal,2026-10-12 19:13:21.281+00,Balance,dps,22,32,40,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,High Priest Thekal,2026-10-12 19:13:22.216+00,Balance,dps,22,33,41,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,High Priest Thekal,2026-10-12 19:13:22.367+00,Balance,dps,22,32,40,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,Bloodlord Mandokir,2026-10-12 19:21:01.128+00,Balance,dps,64,15,40,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,Bloodlord Mandokir,2026-10-12 19:21:02.097+00,Balance,dps,65,15,41,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,Bloodlord Mandokir,2026-10-12 19:21:02.203+00,Balance,dps,64,15,40,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,High Priestess Mar'li,2026-10-12 19:27:35.416+00,Balance,dps,54,19,39,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,High Priestess Mar'li,2026-10-12 19:27:36.354+00,Balance,dps,53,20,40,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,High Priestess Mar'li,2026-10-12 19:27:36.473+00,Balance,dps,54,19,39,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,High Priest Venoxis,2026-10-12 19:30:35.245+00,Balance,dps,77,10,40,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,High Priest Venoxis,2026-10-12 19:30:36.166+00,Balance,dps,75,11,41,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,High Priest Venoxis,2026-10-12 19:30:36.329+00,Balance,dps,77,10,40,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,High Priestess Jeklik,2026-10-12 19:38:42.85+00,Balance,dps,70,13,41,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,High Priestess Jeklik,2026-10-12 19:38:43.955+00,Balance,dps,70,13,41,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,High Priestess Jeklik,2026-10-12 19:38:44.19+00,Balance,dps,71,13,42,ok
+Gralle,6agfUYmlPEkXe-PO,Zul'Gurub,Hakkar,2026-10-12 19:48:13.287+00,Balance,dps,67,14,40,ok
+Gralle,E3skXTXtKe_0XIHs,Zul'Gurub,Hakkar,2026-10-12 19:48:14.373+00,Balance,dps,67,14,40,ok
+Gralle,9Df-wLGiTqqmLE31,Zul'Gurub,Hakkar,2026-10-12 19:48:14.59+00,Balance,dps,67,14,41,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Incindis,2026-10-15 18:04:38.007+00,Balance,dps,68,61,188,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Incindis,2026-10-15 18:04:38.111+00,Balance,dps,68,61,188,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Incindis,2026-10-15 18:04:38.454+00,Balance,dps,68,61,188,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Garr,2026-10-15 18:16:35.751+00,Balance,dps,76,49,199,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Garr,2026-10-15 18:16:35.874+00,Balance,dps,76,49,199,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Garr,2026-10-15 18:16:36.246+00,Balance,dps,76,49,199,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Baron Geddon,2026-10-15 18:21:49.366+00,Balance,dps,40,122,201,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Baron Geddon,2026-10-15 18:21:49.366+00,Balance,hps,56,31,67,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Baron Geddon,2026-10-15 18:21:49.48+00,Balance,hps,56,31,67,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Baron Geddon,2026-10-15 18:21:49.48+00,Balance,dps,40,122,201,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Baron Geddon,2026-10-15 18:21:49.842+00,Balance,dps,40,122,201,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Baron Geddon,2026-10-15 18:21:49.842+00,Balance,hps,56,31,67,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Shazzrah,2026-10-15 18:26:59.851+00,Balance,dps,0,202,201,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Shazzrah,2026-10-15 18:26:59.962+00,Balance,dps,0,202,201,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Shazzrah,2026-10-15 18:27:00.335+00,Balance,dps,0,202,201,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Sulfuron Harbinger,2026-10-15 18:33:06.736+00,Balance,dps,85,30,201,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Sulfuron Harbinger,2026-10-15 18:33:06.848+00,Balance,dps,85,30,201,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Sulfuron Harbinger,2026-10-15 18:33:07.233+00,Balance,dps,85,30,201,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Golemagg the Incinerator,2026-10-15 18:40:20.496+00,Balance,dps,72,56,199,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Golemagg the Incinerator,2026-10-15 18:40:20.629+00,Balance,dps,72,56,199,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Golemagg the Incinerator,2026-10-15 18:40:21.009+00,Balance,dps,72,56,199,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Basalthar & Smoldaris,2026-10-15 18:43:09.963+00,Balance,dps,92,16,196,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Basalthar & Smoldaris,2026-10-15 18:43:10.085+00,Balance,dps,92,16,196,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Basalthar & Smoldaris,2026-10-15 18:43:10.458+00,Balance,dps,92,16,196,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Sorcerer-Thane Thaurissan,2026-10-15 18:50:15.24+00,Balance,dps,62,77,199,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Sorcerer-Thane Thaurissan,2026-10-15 18:50:15.356+00,Balance,dps,62,77,199,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Sorcerer-Thane Thaurissan,2026-10-15 18:50:15.749+00,Balance,dps,62,77,199,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Lucifron,2026-10-15 18:54:33.358+00,Balance,dps,45,108,194,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Lucifron,2026-10-15 18:54:33.462+00,Balance,dps,45,109,194,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Lucifron,2026-10-15 18:54:33.823+00,Balance,dps,45,108,194,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Magmadar,2026-10-15 18:57:32.24+00,Balance,dps,78,44,195,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Magmadar,2026-10-15 18:57:32.336+00,Balance,dps,78,44,195,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Magmadar,2026-10-15 18:57:32.754+00,Balance,dps,78,44,195,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Majordomo Executus,2026-10-15 19:06:21.352+00,Balance,dps,40,118,194,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Majordomo Executus,2026-10-15 19:06:21.352+00,Balance,hps,85,17,108,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Majordomo Executus,2026-10-15 19:06:21.426+00,Balance,dps,40,118,194,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Majordomo Executus,2026-10-15 19:06:21.426+00,Balance,hps,86,17,108,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Majordomo Executus,2026-10-15 19:06:21.836+00,Balance,hps,85,17,108,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Majordomo Executus,2026-10-15 19:06:21.836+00,Balance,dps,40,118,194,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Ragnaros,2026-10-15 19:15:24.85+00,Balance,dps,81,37,195,ok
+Gralle,GoD_cLFzKl6rXOrK,Molten Core,Ragnaros,2026-10-15 19:15:24.85+00,Balance,hps,23,102,131,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Ragnaros,2026-10-15 19:15:24.933+00,Balance,hps,23,102,131,ok
+Gralle,yqzMIoEZHsl5RGOl,Molten Core,Ragnaros,2026-10-15 19:15:24.933+00,Balance,dps,81,37,195,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Ragnaros,2026-10-15 19:15:25.382+00,Balance,dps,81,37,195,ok
+Gralle,gLLn3-nG1Ooql-uf,Molten Core,Ragnaros,2026-10-15 19:15:25.382+00,Balance,hps,23,102,131,ok
+Gralle,yXSeTKhd-D16b_1H,Onyxia's Lair,Onyxia,2026-10-15 19:37:06.814+00,Balance,dps,58,83,197,ok
+Gralle,JrEnhSkFu7odI_7X,Onyxia's Lair,Onyxia,2026-10-15 19:37:06.917+00,Balance,dps,59,83,198,ok
+Gralle,p5SfoWQJSioS9k3s,Onyxia's Lair,Onyxia,2026-10-15 19:37:07.31+00,Balance,dps,58,83,197,ok
+Gralle,yXSeTKhd-D16b_1H,Onyxia's Lair,Broodcommander Axelus,2026-10-15 19:44:40.261+00,Balance,hps,36,63,97,ok
+Gralle,yXSeTKhd-D16b_1H,Onyxia's Lair,Broodcommander Axelus,2026-10-15 19:44:40.261+00,Balance,dps,35,132,201,ok
+Gralle,JrEnhSkFu7odI_7X,Onyxia's Lair,Broodcommander Axelus,2026-10-15 19:44:40.348+00,Balance,dps,35,132,202,ok
+Gralle,JrEnhSkFu7odI_7X,Onyxia's Lair,Broodcommander Axelus,2026-10-15 19:44:40.348+00,Balance,hps,37,63,98,ok
+Gralle,p5SfoWQJSioS9k3s,Onyxia's Lair,Broodcommander Axelus,2026-10-15 19:44:40.801+00,Balance,hps,36,63,97,ok
+Gralle,p5SfoWQJSioS9k3s,Onyxia's Lair,Broodcommander Axelus,2026-10-15 19:44:40.801+00,Balance,dps,35,132,201,ok
+Gralle,nkGu3BuHo4D4cw4A,Lower Tower of Karazhan,Lord Blackwald II,2026-10-16 18:14:31.204+00,Balance,dps,46,35,64,ok
+Gralle,nkGu3BuHo4D4cw4A,Lower Tower of Karazhan,Grizikil,2026-10-16 18:25:44.741+00,Balance,dps,80,14,62,ok
+Gralle,nkGu3BuHo4D4cw4A,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-16 18:31:40.761+00,Balance,dps,70,20,62,ok
+Gralle,nkGu3BuHo4D4cw4A,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-16 18:36:35.754+00,Balance,dps,83,11,61,ok
+Gralle,nkGu3BuHo4D4cw4A,Lower Tower of Karazhan,Moroes,2026-10-16 18:44:23.609+00,Balance,dps,96,4,59,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,Jin'do the Hexxer,2026-10-16 19:12:07.286+00,Balance,dps,21,45,56,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,High Priestess Arlokk,2026-10-16 19:17:06.462+00,Balance,dps,70,17,53,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,Gahz'ranka,2026-10-16 19:19:53.562+00,Balance,dps,76,12,46,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,High Priest Thekal,2026-10-16 19:23:29.83+00,Balance,dps,48,31,57,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,Bloodlord Mandokir,2026-10-16 19:32:43.59+00,Balance,dps,52,28,57,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,High Priestess Mar'li,2026-10-16 19:39:02.6+00,Balance,dps,32,38,55,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,High Priest Venoxis,2026-10-16 19:42:23.615+00,Balance,dps,51,29,57,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,High Priestess Jeklik,2026-10-16 19:49:53.405+00,Balance,dps,57,26,58,ok
+Gralle,-GpYA5oBOu9YE94o,Zul'Gurub,Hakkar,2026-10-16 19:56:42.57+00,Balance,dps,73,16,56,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Jin'do the Hexxer,2026-10-18 18:19:36.397+00,Feral,dps,83,28,156,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Jin'do the Hexxer,2026-10-18 18:19:36.397+00,Feral,dps,81,24,116,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Jin'do the Hexxer,2026-10-18 18:19:37.534+00,Feral,dps,81,24,116,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priestess Arlokk,2026-10-18 18:27:23.532+00,Feral,dps,31,104,150,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priestess Arlokk,2026-10-18 18:27:23.532+00,Feral,dps,26,87,115,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,High Priestess Arlokk,2026-10-18 18:27:24.706+00,Feral,dps,26,87,115,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Gahz'ranka,2026-10-18 18:31:53.274+00,Feral,hps,37,21,31,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Gahz'ranka,2026-10-18 18:31:53.274+00,Feral,hps,44,22,37,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Gahz'ranka,2026-10-18 18:31:53.274+00,Feral,dps,54,47,101,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Gahz'ranka,2026-10-18 18:31:53.274+00,Feral,dps,51,42,84,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Gahz'ranka,2026-10-18 18:31:54.439+00,Feral,dps,51,40,81,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Gahz'ranka,2026-10-18 18:31:54.439+00,Feral,hps,39,19,29,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priest Thekal,2026-10-18 18:37:12.354+00,Feral,dps,60,64,159,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priest Thekal,2026-10-18 18:37:12.354+00,Feral,hps,44,42,73,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priest Thekal,2026-10-18 18:37:12.354+00,Feral,dps,58,51,119,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priest Thekal,2026-10-18 18:37:12.354+00,Feral,hps,43,32,54,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,High Priest Thekal,2026-10-18 18:37:13.548+00,Feral,hps,43,32,54,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,High Priest Thekal,2026-10-18 18:37:13.548+00,Feral,dps,58,52,119,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:55:58.114+00,Feral,hps,97,3,68,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:55:58.114+00,Feral,dps,1,116,116,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:55:58.114+00,Feral,dps,4,149,153,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:55:58.114+00,Feral,hps,96,3,52,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:55:59.312+00,Feral,hps,96,3,52,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Bloodlord Mandokir,2026-10-18 18:55:59.312+00,Feral,dps,1,116,116,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priestess Mar'li,2026-10-18 19:05:26.398+00,Feral,dps,30,93,131,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priestess Mar'li,2026-10-18 19:05:26.398+00,Feral,dps,30,78,110,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,High Priestess Mar'li,2026-10-18 19:05:27.635+00,Feral,dps,30,78,110,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priest Venoxis,2026-10-18 19:09:26.948+00,Feral,dps,63,57,152,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priest Venoxis,2026-10-18 19:09:26.948+00,Feral,dps,62,46,118,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,High Priest Venoxis,2026-10-18 19:09:28.162+00,Feral,dps,62,46,118,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priestess Jeklik,2026-10-18 19:19:25.416+00,Feral,dps,60,61,150,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,High Priestess Jeklik,2026-10-18 19:19:25.416+00,Feral,dps,58,51,117,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,High Priestess Jeklik,2026-10-18 19:19:26.639+00,Feral,dps,57,52,117,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Hakkar,2026-10-18 19:29:41.223+00,Feral,dps,7,144,154,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Hakkar,2026-10-18 19:29:41.223+00,Feral,hps,82,18,97,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Hakkar,2026-10-18 19:29:41.223+00,Feral,hps,79,16,73,ok
+Gralle,bf6e6412-9a31-451b-b37c-59a4b5d66934,Zul'Gurub,Hakkar,2026-10-18 19:29:41.223+00,Feral,dps,6,115,121,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Hakkar,2026-10-18 19:29:42.497+00,Feral,hps,79,16,73,ok
+Gralle,e7678ec1-676f-45e1-a569-a7c0d41b0ada,Zul'Gurub,Hakkar,2026-10-18 19:29:42.497+00,Feral,dps,6,113,119,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Lord Blackwald II,2026-10-20 18:12:43.115+00,Balance,dps,60,31,75,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Lord Blackwald II,2026-10-20 18:12:43.115+00,Balance,dps,59,28,67,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-20 18:18:49.457+00,Balance,dps,73,18,65,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-20 18:18:49.457+00,Balance,dps,73,20,72,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Grizikil,2026-10-20 18:26:35.468+00,Balance,dps,78,17,74,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Grizikil,2026-10-20 18:26:35.468+00,Balance,dps,75,17,66,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-20 18:31:50.71+00,Balance,dps,55,31,66,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-20 18:31:50.71+00,Balance,dps,59,32,75,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Moroes,2026-10-20 18:39:39.108+00,Balance,dps,72,19,63,ok
+Gralle,TITMMfAh_-ExLmoI,Lower Tower of Karazhan,Moroes,2026-10-20 18:39:39.108+00,Balance,dps,73,20,72,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Jin'do the Hexxer,2026-10-21 18:31:40.59+00,Feral,dps,45,75,136,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Jin'do the Hexxer,2026-10-21 18:31:40.59+00,Feral,hps,61,39,99,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priestess Arlokk,2026-10-21 18:40:10.817+00,Feral,dps,23,103,133,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priestess Arlokk,2026-10-21 18:40:10.817+00,Feral,hps,30,52,74,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Gahz'ranka,2026-10-21 18:45:32.011+00,Feral,dps,53,48,101,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Gahz'ranka,2026-10-21 18:45:32.011+00,Feral,hps,71,22,74,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priest Thekal,2026-10-21 18:59:20.835+00,Feral,hps,65,42,116,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priest Thekal,2026-10-21 18:59:20.835+00,Feral,dps,60,55,135,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Bloodlord Mandokir,2026-10-21 19:16:17.365+00,Feral,dps,27,102,137,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Bloodlord Mandokir,2026-10-21 19:16:17.365+00,Feral,hps,23,90,115,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priestess Mar'li,2026-10-21 19:31:43.208+00,Feral,hps,86,15,100,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priestess Mar'li,2026-10-21 19:31:43.208+00,Feral,dps,77,28,119,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priest Venoxis,2026-10-21 19:39:47.313+00,Feral,hps,65,41,112,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priest Venoxis,2026-10-21 19:39:47.313+00,Feral,dps,72,39,138,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priestess Jeklik,2026-10-21 19:51:30.593+00,Feral,hps,20,77,95,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,High Priestess Jeklik,2026-10-21 19:51:30.593+00,Feral,dps,12,121,137,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Hakkar,2026-10-21 20:18:35.136+00,Feral,hps,47,65,120,ok
+Gralle,9TgEbbtjN9s33_R5,Zul'Gurub,Hakkar,2026-10-21 20:18:35.136+00,Feral,dps,13,122,139,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Incindis,2026-10-22 18:04:35.747+00,Balance,dps,61,77,196,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Incindis,2026-10-22 18:04:35.747+00,Balance,dps,61,99,253,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Garr,2026-10-22 18:15:35.816+00,Balance,dps,47,113,211,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Garr,2026-10-22 18:15:35.816+00,Balance,dps,44,152,271,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Baron Geddon,2026-10-22 18:20:51.856+00,Balance,dps,66,93,272,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Baron Geddon,2026-10-22 18:20:51.856+00,Balance,dps,66,73,214,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Shazzrah,2026-10-22 18:25:45.203+00,Balance,dps,44,151,269,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Shazzrah,2026-10-22 18:25:45.203+00,Balance,dps,43,124,214,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Sulfuron Harbinger,2026-10-22 18:31:38.479+00,Balance,dps,53,102,214,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Sulfuron Harbinger,2026-10-22 18:31:38.479+00,Balance,dps,51,133,269,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Golemagg the Incinerator,2026-10-22 18:39:46.017+00,Balance,dps,69,66,212,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Golemagg the Incinerator,2026-10-22 18:39:46.017+00,Balance,dps,74,70,267,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Basalthar & Smoldaris,2026-10-22 18:42:38.782+00,Balance,dps,66,92,266,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Basalthar & Smoldaris,2026-10-22 18:42:38.782+00,Balance,dps,64,75,208,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Sorcerer-Thane Thaurissan,2026-10-22 18:50:10.392+00,Balance,dps,66,73,210,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Sorcerer-Thane Thaurissan,2026-10-22 18:50:10.392+00,Balance,dps,66,92,270,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Lucifron,2026-10-22 18:55:33.752+00,Balance,dps,67,87,262,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Lucifron,2026-10-22 18:55:33.752+00,Balance,dps,65,73,207,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Magmadar,2026-10-22 18:59:02.544+00,Balance,dps,68,84,263,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Magmadar,2026-10-22 18:59:02.544+00,Balance,dps,66,72,207,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Majordomo Executus,2026-10-22 19:08:15.349+00,Balance,hps,34,90,134,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Majordomo Executus,2026-10-22 19:08:15.349+00,Balance,hps,31,78,111,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Majordomo Executus,2026-10-22 19:08:15.349+00,Balance,dps,69,66,206,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Majordomo Executus,2026-10-22 19:08:15.349+00,Balance,dps,71,77,258,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Ragnaros,2026-10-22 19:16:36.284+00,Balance,dps,90,26,260,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Ragnaros,2026-10-22 19:16:36.284+00,Balance,dps,89,24,208,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Ragnaros,2026-10-22 19:16:36.284+00,Balance,hps,25,104,138,ok
+Gralle,qjEvt1B3tnEnlhmY,Molten Core,Ragnaros,2026-10-22 19:16:36.284+00,Balance,hps,26,127,171,ok
+Gralle,fk-W7jrZQiB7-ZkF,Onyxia's Lair,Onyxia,2026-10-22 19:38:18.74+00,Balance,hps,20,116,144,ok
+Gralle,fk-W7jrZQiB7-ZkF,Onyxia's Lair,Onyxia,2026-10-22 19:38:18.74+00,Balance,hps,20,134,167,ok
+Gralle,fk-W7jrZQiB7-ZkF,Onyxia's Lair,Onyxia,2026-10-22 19:38:18.74+00,Balance,dps,61,98,246,ok
+Gralle,fk-W7jrZQiB7-ZkF,Onyxia's Lair,Onyxia,2026-10-22 19:38:18.74+00,Balance,dps,62,84,215,ok
+Gralle,fk-W7jrZQiB7-ZkF,Onyxia's Lair,Broodcommander Axelus,2026-10-22 19:46:36.559+00,Balance,dps,48,131,248,ok
+Gralle,fk-W7jrZQiB7-ZkF,Onyxia's Lair,Broodcommander Axelus,2026-10-22 19:46:36.559+00,Balance,dps,49,112,218,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Lord Blackwald II,2026-10-25 19:08:45.352+00,Feral,dps,80,21,101,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Grizikil,2026-10-25 19:20:56.139+00,Feral,dps,91,9,96,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-25 19:27:36.735+00,Feral,dps,84,16,96,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-25 19:33:19.049+00,Feral,hps,17,89,106,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-25 19:33:19.049+00,Feral,dps,26,90,120,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Moroes,2026-10-25 19:41:34.888+00,Feral,hps,71,32,110,ok
+Gralle,ugbwirWWyzUqDNNa,Lower Tower of Karazhan,Moroes,2026-10-25 19:41:34.888+00,Feral,dps,76,30,124,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,Jin'do the Hexxer,2026-10-25 20:01:39.419+00,Feral,dps,90,18,165,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,High Priestess Arlokk,2026-10-25 20:06:34.028+00,Feral,dps,98,5,162,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,Gahz'ranka,2026-10-25 20:09:48.949+00,Feral,dps,94,9,133,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,Gahz'ranka,2026-10-25 20:09:48.949+00,Feral,hps,79,11,47,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,High Priest Thekal,2026-10-25 20:14:09.603+00,Feral,dps,48,97,184,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,Bloodlord Mandokir,2026-10-25 20:21:08.577+00,Feral,dps,58,77,181,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,Bloodlord Mandokir,2026-10-25 20:21:08.577+00,Feral,hps,43,51,87,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,High Priestess Mar'li,2026-10-25 20:27:14.034+00,Feral,dps,76,41,164,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,High Priest Venoxis,2026-10-25 20:30:19.656+00,Feral,dps,68,59,181,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,High Priestess Jeklik,2026-10-25 20:38:03.337+00,Feral,dps,72,52,180,ok
+Gralle,4Ws0g_Tkmo2deOP-,Zul'Gurub,Hakkar,2026-10-25 20:44:26.801+00,Feral,dps,31,127,181,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,Jin'do the Hexxer,2026-10-28 18:58:50.158+00,Feral,dps,8,194,209,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,Jin'do the Hexxer,2026-10-28 18:58:50.241+00,Feral,dps,8,194,209,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priestess Arlokk,2026-10-28 19:03:53.294+00,Feral,dps,80,43,211,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priestess Arlokk,2026-10-28 19:03:53.375+00,Feral,dps,80,44,211,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,Gahz'ranka,2026-10-28 19:06:37.806+00,Feral,dps,78,36,155,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,Gahz'ranka,2026-10-28 19:06:37.895+00,Feral,dps,78,36,155,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priest Thekal,2026-10-28 19:10:02.002+00,Feral,dps,70,65,211,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priest Thekal,2026-10-28 19:10:02.002+00,Feral,hps,2,96,97,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priest Thekal,2026-10-28 19:10:02.06+00,Feral,dps,70,65,211,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priest Thekal,2026-10-28 19:10:02.06+00,Feral,hps,2,96,97,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,Bloodlord Mandokir,2026-10-28 19:17:42.623+00,Feral,dps,48,109,208,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,Bloodlord Mandokir,2026-10-28 19:17:42.623+00,Feral,hps,17,80,95,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,Bloodlord Mandokir,2026-10-28 19:17:42.662+00,Feral,dps,48,109,208,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,Bloodlord Mandokir,2026-10-28 19:17:42.662+00,Feral,hps,17,80,95,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priestess Mar'li,2026-10-28 19:24:03.862+00,Feral,dps,84,31,191,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priestess Mar'li,2026-10-28 19:24:03.889+00,Feral,dps,84,31,191,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priest Venoxis,2026-10-28 19:27:01.252+00,Feral,hps,58,36,83,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priest Venoxis,2026-10-28 19:27:01.252+00,Feral,dps,68,69,210,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priest Venoxis,2026-10-28 19:27:01.286+00,Feral,hps,58,36,83,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priest Venoxis,2026-10-28 19:27:01.286+00,Feral,dps,68,69,210,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,High Priestess Jeklik,2026-10-28 19:34:13.345+00,Feral,dps,14,184,212,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,High Priestess Jeklik,2026-10-28 19:34:13.373+00,Feral,dps,14,184,212,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,Hakkar,2026-10-28 19:40:36.662+00,Feral,hps,80,29,139,ok
+Gralle,_Ipy4MV81ndZ-8LV,Zul'Gurub,Hakkar,2026-10-28 19:40:36.662+00,Feral,dps,63,80,213,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,Hakkar,2026-10-28 19:40:36.708+00,Feral,dps,63,80,213,ok
+Gralle,bcffC7-hdVZLXrfN,Zul'Gurub,Hakkar,2026-10-28 19:40:36.708+00,Feral,hps,80,29,139,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Incindis,2026-10-29 19:00:42.304+00,Balance,dps,83,37,208,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Incindis,2026-10-29 19:00:42.83+00,Balance,dps,83,36,208,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Garr,2026-10-29 19:11:45.558+00,Balance,dps,54,105,223,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Garr,2026-10-29 19:11:46.1+00,Balance,dps,54,105,223,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Baron Geddon,2026-10-29 19:17:39.357+00,Balance,dps,43,129,227,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Baron Geddon,2026-10-29 19:17:39.357+00,Balance,hps,63,27,71,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Baron Geddon,2026-10-29 19:17:39.914+00,Balance,dps,43,129,227,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Baron Geddon,2026-10-29 19:17:39.914+00,Balance,hps,63,27,71,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Shazzrah,2026-10-29 19:20:44.902+00,Balance,dps,65,80,225,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Shazzrah,2026-10-29 19:20:45.495+00,Balance,dps,65,80,225,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Sulfuron Harbinger,2026-10-29 19:25:56.408+00,Balance,dps,76,56,227,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Sulfuron Harbinger,2026-10-29 19:25:56.968+00,Balance,dps,76,56,227,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Golemagg the Incinerator,2026-10-29 19:32:22.655+00,Balance,dps,52,109,227,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Golemagg the Incinerator,2026-10-29 19:32:23.204+00,Balance,dps,52,109,227,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Basalthar & Smoldaris,2026-10-29 19:34:56.041+00,Balance,dps,85,34,222,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Basalthar & Smoldaris,2026-10-29 19:34:56.587+00,Balance,dps,85,34,222,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Sorcerer-Thane Thaurissan,2026-10-29 19:41:32.309+00,Balance,dps,78,49,224,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Sorcerer-Thane Thaurissan,2026-10-29 19:41:32.866+00,Balance,dps,78,49,224,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Lucifron,2026-10-29 19:45:36.506+00,Balance,dps,36,143,220,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Lucifron,2026-10-29 19:45:37.054+00,Balance,dps,73,60,220,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Majordomo Executus,2026-10-29 19:56:19.128+00,Balance,dps,47,119,222,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Majordomo Executus,2026-10-29 19:56:19.128+00,Balance,hps,90,13,124,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Majordomo Executus,2026-10-29 19:56:19.672+00,Balance,hps,90,13,124,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Majordomo Executus,2026-10-29 19:56:19.672+00,Balance,dps,47,119,222,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Ragnaros,2026-10-29 20:04:35.261+00,Balance,hps,20,114,141,ok
+Gralle,e-2-DkYNKwsXPy_k,Molten Core,Ragnaros,2026-10-29 20:04:35.261+00,Balance,dps,90,22,221,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Ragnaros,2026-10-29 20:04:35.843+00,Balance,hps,20,114,141,ok
+Gralle,mdFC7rbqpbfU9iyC,Molten Core,Ragnaros,2026-10-29 20:04:35.843+00,Balance,dps,90,22,221,ok
+Gralle,nKwdNq6eqL3efryf,Onyxia's Lair,Onyxia,2026-10-29 20:28:49.9+00,Balance,hps,17,129,155,ok
+Gralle,nKwdNq6eqL3efryf,Onyxia's Lair,Onyxia,2026-10-29 20:28:49.9+00,Balance,dps,69,76,241,ok
+Gralle,_4Wb2-WexOaST8Pi,Onyxia's Lair,Onyxia,2026-10-29 20:28:50.452+00,Balance,dps,69,76,241,ok
+Gralle,_4Wb2-WexOaST8Pi,Onyxia's Lair,Onyxia,2026-10-29 20:28:50.452+00,Balance,hps,17,129,155,ok
+Gralle,nKwdNq6eqL3efryf,Onyxia's Lair,Broodcommander Axelus,2026-10-29 20:35:38.068+00,Balance,dps,70,74,240,ok
+Gralle,_4Wb2-WexOaST8Pi,Onyxia's Lair,Broodcommander Axelus,2026-10-29 20:35:38.659+00,Balance,dps,70,74,240,ok
+Gralle,8Q-_0K6FwAsU7pJL,Lower Tower of Karazhan,Lord Blackwald II,2026-10-30 19:03:55.136+00,Balance,dps,78,17,75,ok
+Gralle,W5BVwbQlX6e5PEce,Lower Tower of Karazhan,Lord Blackwald II,2026-10-30 19:03:55.136+00,Balance,dps,78,17,75,ok
+Gralle,mG8O-oWN9Xdpq18b,Lower Tower of Karazhan,Lord Blackwald II,2026-10-30 19:03:55.581+00,Balance,dps,78,17,74,ok
+Gralle,8Q-_0K6FwAsU7pJL,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-30 19:10:12.454+00,Balance,dps,78,17,72,ok
+Gralle,W5BVwbQlX6e5PEce,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-30 19:10:12.454+00,Balance,dps,78,17,72,ok
+Gralle,mG8O-oWN9Xdpq18b,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-30 19:10:12.917+00,Balance,dps,78,17,71,ok
+Gralle,W5BVwbQlX6e5PEce,Lower Tower of Karazhan,Grizikil,2026-10-30 19:18:06.309+00,Balance,dps,77,18,73,ok
+Gralle,8Q-_0K6FwAsU7pJL,Lower Tower of Karazhan,Grizikil,2026-10-30 19:18:06.309+00,Balance,dps,77,18,73,ok
+Gralle,mG8O-oWN9Xdpq18b,Lower Tower of Karazhan,Grizikil,2026-10-30 19:18:06.716+00,Balance,dps,77,18,72,ok
+Gralle,W5BVwbQlX6e5PEce,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-30 19:26:00.228+00,Balance,dps,71,22,73,ok
+Gralle,8Q-_0K6FwAsU7pJL,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-30 19:26:00.228+00,Balance,dps,71,22,73,ok
+Gralle,mG8O-oWN9Xdpq18b,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-30 19:26:00.696+00,Balance,dps,71,22,72,ok
+Gralle,8Q-_0K6FwAsU7pJL,Lower Tower of Karazhan,Moroes,2026-10-30 19:34:52.39+00,Balance,dps,45,39,69,ok
+Gralle,W5BVwbQlX6e5PEce,Lower Tower of Karazhan,Moroes,2026-10-30 19:34:52.39+00,Balance,dps,45,39,69,ok
+Gralle,mG8O-oWN9Xdpq18b,Lower Tower of Karazhan,Moroes,2026-10-30 19:34:52.85+00,Balance,dps,44,39,68,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Jin'do the Hexxer,2026-10-30 20:11:56.875+00,Feral,hps,54,67,145,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Jin'do the Hexxer,2026-10-30 20:11:56.875+00,Feral,dps,39,119,193,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Jin'do the Hexxer,2026-10-30 20:11:56.875+00,Feral,dps,39,119,193,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Jin'do the Hexxer,2026-10-30 20:11:56.875+00,Feral,hps,54,67,145,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priestess Arlokk,2026-10-30 20:19:46.111+00,Feral,dps,21,146,183,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priestess Arlokk,2026-10-30 20:19:46.111+00,Feral,dps,21,146,183,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priestess Arlokk,2026-10-30 20:19:46.111+00,Feral,hps,47,57,107,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priestess Arlokk,2026-10-30 20:19:46.111+00,Feral,hps,47,57,107,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Gahz'ranka,2026-10-30 20:23:36.332+00,Feral,hps,49,59,113,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Gahz'ranka,2026-10-30 20:23:36.332+00,Feral,dps,43,85,146,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Gahz'ranka,2026-10-30 20:23:36.332+00,Feral,dps,43,85,146,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Gahz'ranka,2026-10-30 20:23:36.332+00,Feral,hps,49,59,113,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priest Thekal,2026-10-30 20:28:11.301+00,Feral,hps,61,72,180,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priest Thekal,2026-10-30 20:28:11.301+00,Feral,dps,28,144,200,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priest Thekal,2026-10-30 20:28:11.301+00,Feral,hps,61,72,180,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priest Thekal,2026-10-30 20:28:11.301+00,Feral,dps,28,144,200,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Bloodlord Mandokir,2026-10-30 20:37:20.333+00,Feral,dps,48,105,199,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Bloodlord Mandokir,2026-10-30 20:37:20.333+00,Feral,hps,52,86,176,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Bloodlord Mandokir,2026-10-30 20:37:20.333+00,Feral,hps,52,86,176,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Bloodlord Mandokir,2026-10-30 20:37:20.333+00,Feral,dps,48,105,199,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priest Venoxis,2026-10-30 20:41:00.102+00,Feral,dps,87,26,197,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priest Venoxis,2026-10-30 20:41:00.102+00,Feral,dps,87,26,197,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priest Venoxis,2026-10-30 20:41:00.102+00,Feral,hps,78,38,170,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priest Venoxis,2026-10-30 20:41:00.102+00,Feral,hps,78,38,170,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priestess Jeklik,2026-10-30 20:50:43.428+00,Feral,dps,23,148,190,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priestess Jeklik,2026-10-30 20:50:43.428+00,Feral,hps,61,57,142,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,High Priestess Jeklik,2026-10-30 20:50:43.428+00,Feral,dps,23,148,190,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,High Priestess Jeklik,2026-10-30 20:50:43.428+00,Feral,hps,61,57,142,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Hakkar,2026-10-30 21:01:19.762+00,Feral,hps,33,122,181,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Hakkar,2026-10-30 21:01:19.762+00,Feral,dps,5,195,203,ok
+Gralle,ZRA5vkWv1VjytYHj,Zul'Gurub,Hakkar,2026-10-30 21:01:19.762+00,Feral,hps,33,122,181,ok
+Gralle,DvPln8oj-oKHTnsI,Zul'Gurub,Hakkar,2026-10-30 21:01:19.762+00,Feral,dps,5,195,203,ok
+Gralle,OaLkOTI7FTRH9lEt,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-01 19:42:36.252+00,Restoration,hps,64,11,28,ok
+Gralle,S3pnUTkFTPMMQWIE,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-01 19:42:36.252+00,Restoration,hps,64,11,28,ok
+Gralle,OaLkOTI7FTRH9lEt,Blackwing Lair,Broodlord Lashlayer,2026-11-01 20:07:25.164+00,Restoration,hps,11,23,25,ok
+Gralle,S3pnUTkFTPMMQWIE,Blackwing Lair,Broodlord Lashlayer,2026-11-01 20:07:25.164+00,Restoration,hps,11,23,25,ok
+Gralle,OaLkOTI7FTRH9lEt,Blackwing Lair,Firemaw,2026-11-01 20:29:37.64+00,Restoration,hps,39,15,23,ok
+Gralle,S3pnUTkFTPMMQWIE,Blackwing Lair,Firemaw,2026-11-01 20:29:37.64+00,Restoration,hps,39,15,23,ok
+Gralle,In0zZk1-Ly2exvGj,Onyxia's Lair,Onyxia,2026-11-03 19:24:03.27+00,Balance,dps,40,149,246,ok
+Gralle,P8DvvtuldexKp5Cz,Onyxia's Lair,Onyxia,2026-11-03 19:24:03.902+00,Balance,dps,40,149,246,ok
+Gralle,In0zZk1-Ly2exvGj,Onyxia's Lair,Broodcommander Axelus,2026-11-03 19:34:19.278+00,Balance,dps,73,66,243,ok
+Gralle,P8DvvtuldexKp5Cz,Onyxia's Lair,Broodcommander Axelus,2026-11-03 19:34:19.86+00,Balance,dps,73,65,243,ok
+Gralle,Ph68tQCwu-OGuntQ,Lower Tower of Karazhan,Lord Blackwald II,2026-11-04 19:16:44.695+00,Balance,dps,59,33,78,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,Jin'do the Hexxer,2026-11-04 20:14:11.04+00,Feral,dps,33,179,267,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,Jin'do the Hexxer,2026-11-04 20:14:11.831+00,Feral,dps,34,183,274,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,Jin'do the Hexxer,2026-11-04 20:14:11.831+00,Feral,dps,33,179,267,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priestess Arlokk,2026-11-04 20:18:54.721+00,Feral,dps,92,22,271,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priestess Arlokk,2026-11-04 20:18:55.38+00,Feral,dps,92,22,271,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priestess Arlokk,2026-11-04 20:18:55.38+00,Feral,dps,92,22,276,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,Gahz'ranka,2026-11-04 20:21:47.347+00,Feral,hps,17,59,69,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,Gahz'ranka,2026-11-04 20:21:47.347+00,Feral,dps,86,28,199,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,Gahz'ranka,2026-11-04 20:21:47.999+00,Feral,dps,87,28,203,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,Gahz'ranka,2026-11-04 20:21:47.999+00,Feral,hps,17,59,69,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,Gahz'ranka,2026-11-04 20:21:47.999+00,Feral,dps,86,28,199,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,Gahz'ranka,2026-11-04 20:21:47.999+00,Feral,hps,16,62,72,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priest Thekal,2026-11-04 20:25:10.908+00,Feral,dps,64,92,257,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priest Thekal,2026-11-04 20:25:10.908+00,Feral,hps,20,91,112,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priest Thekal,2026-11-04 20:25:11.606+00,Feral,hps,20,91,112,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priest Thekal,2026-11-04 20:25:11.606+00,Feral,dps,65,93,262,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priest Thekal,2026-11-04 20:25:11.606+00,Feral,hps,20,92,113,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priest Thekal,2026-11-04 20:25:11.606+00,Feral,dps,64,92,257,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,Bloodlord Mandokir,2026-11-04 20:37:38.04+00,Feral,dps,85,40,254,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,Bloodlord Mandokir,2026-11-04 20:37:38.737+00,Feral,dps,85,40,254,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,Bloodlord Mandokir,2026-11-04 20:37:38.737+00,Feral,dps,84,41,260,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priestess Mar'li,2026-11-04 20:43:31.705+00,Feral,dps,58,98,233,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priestess Mar'li,2026-11-04 20:43:32.344+00,Feral,dps,59,97,233,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priestess Mar'li,2026-11-04 20:43:32.344+00,Feral,dps,59,100,240,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priest Venoxis,2026-11-04 20:50:05.564+00,Feral,dps,11,234,262,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priest Venoxis,2026-11-04 20:50:06.241+00,Feral,dps,11,240,269,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priest Venoxis,2026-11-04 20:50:06.241+00,Feral,dps,11,234,262,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priestess Jeklik,2026-11-04 21:00:45.674+00,Feral,hps,69,23,72,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,High Priestess Jeklik,2026-11-04 21:00:45.674+00,Feral,dps,58,116,271,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priestess Jeklik,2026-11-04 21:00:46.334+00,Feral,hps,67,25,75,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priestess Jeklik,2026-11-04 21:00:46.334+00,Feral,dps,57,116,271,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,High Priestess Jeklik,2026-11-04 21:00:46.334+00,Feral,hps,69,23,72,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,High Priestess Jeklik,2026-11-04 21:00:46.334+00,Feral,dps,57,120,279,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,Hakkar,2026-11-04 21:07:10.073+00,Feral,hps,97,5,166,ok
+Gralle,CfurTRHKsYuEpflG,Zul'Gurub,Hakkar,2026-11-04 21:07:10.073+00,Feral,dps,63,97,259,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,Hakkar,2026-11-04 21:07:10.694+00,Feral,dps,63,98,265,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,Hakkar,2026-11-04 21:07:10.694+00,Feral,dps,63,96,259,ok
+Gralle,80aSqKXFsmh0qK8Q,Zul'Gurub,Hakkar,2026-11-04 21:07:10.694+00,Feral,hps,98,5,170,ok
+Gralle,4F_yynOCm4wkqv3Q,Zul'Gurub,Hakkar,2026-11-04 21:07:10.694+00,Feral,hps,97,5,166,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Razorgore the Untamed,2026-11-05 19:08:56.491+00,Balance,dps,80,8,35,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Razorgore the Untamed,2026-11-05 19:08:57.377+00,Balance,dps,80,8,35,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-05 19:27:58.749+00,Restoration,hps,82,15,77,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-05 19:27:59.567+00,Restoration,hps,82,15,77,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Broodlord Lashlayer,2026-11-05 19:53:16.343+00,Restoration,hps,20,61,74,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Broodlord Lashlayer,2026-11-05 19:53:17.154+00,Restoration,hps,20,61,74,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Firemaw,2026-11-05 20:07:46.162+00,Restoration,hps,52,36,73,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Firemaw,2026-11-05 20:07:47+00,Restoration,hps,52,36,73,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Ezzel Darkbrewer,2026-11-05 20:40:36.955+00,Restoration,hps,66,25,71,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Ezzel Darkbrewer,2026-11-05 20:40:37.787+00,Restoration,hps,66,25,71,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Ebonroc,2026-11-05 20:49:03.932+00,Restoration,hps,50,35,68,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Ebonroc,2026-11-05 20:49:04.764+00,Restoration,hps,50,35,68,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Flamegor,2026-11-05 20:54:41.613+00,Restoration,hps,7,63,66,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Flamegor,2026-11-05 20:54:42.435+00,Restoration,hps,7,63,66,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Chromaggus,2026-11-05 21:07:30.086+00,Restoration,hps,69,21,65,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Chromaggus,2026-11-05 21:07:30.897+00,Restoration,hps,69,21,65,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Nefarian,2026-11-05 21:41:53.652+00,Restoration,hps,49,33,63,ok
+Gralle,PP58L4oOIxGq96P5,Blackwing Lair,Nefarian,2026-11-05 21:41:53.652+00,Restoration,dps,14,24,27,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Nefarian,2026-11-05 21:41:54.195+00,Restoration,dps,14,24,27,ok
+Gralle,QcSohAWsFRwP0ClM,Blackwing Lair,Nefarian,2026-11-05 21:41:54.195+00,Restoration,hps,49,33,63,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Jin'do the Hexxer,2026-11-06 19:06:22.574+00,Feral,dps,93,21,283,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Jin'do the Hexxer,2026-11-06 19:06:22.574+00,Feral,hps,74,22,80,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priestess Arlokk,2026-11-06 19:11:24.853+00,Feral,dps,70,86,285,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Gahz'ranka,2026-11-06 19:15:20.154+00,Feral,hps,63,29,76,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Gahz'ranka,2026-11-06 19:15:20.154+00,Feral,dps,85,33,210,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priest Thekal,2026-11-06 19:19:51.774+00,Feral,dps,81,52,272,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Bloodlord Mandokir,2026-11-06 19:28:52.127+00,Feral,hps,6,111,117,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Bloodlord Mandokir,2026-11-06 19:28:52.127+00,Feral,dps,74,70,270,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priestess Mar'li,2026-11-06 19:34:59.253+00,Feral,dps,94,15,246,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priestess Mar'li,2026-11-06 19:34:59.253+00,Feral,hps,79,20,88,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priest Venoxis,2026-11-06 19:38:00.901+00,Feral,hps,52,51,105,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priest Venoxis,2026-11-06 19:38:00.901+00,Feral,dps,97,10,277,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,High Priestess Jeklik,2026-11-06 19:44:00.829+00,Feral,dps,96,14,287,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Hakkar,2026-11-06 19:49:30.604+00,Feral,dps,97,9,272,ok
+Gralle,itc_PduZZFRtMho2,Zul'Gurub,Hakkar,2026-11-06 19:49:30.604+00,Feral,hps,96,9,175,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Incindis,2026-11-08 19:05:07.514+00,Feral,dps,72,143,510,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Incindis,2026-11-08 19:05:07.514+00,Feral,hps,11,235,262,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Garr,2026-11-08 19:16:51.347+00,Feral,dps,29,336,471,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Baron Geddon,2026-11-08 19:21:32.443+00,Feral,hps,19,276,338,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Baron Geddon,2026-11-08 19:21:32.443+00,Feral,dps,6,497,527,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Shazzrah,2026-11-08 19:24:24.552+00,Feral,hps,7,410,438,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Shazzrah,2026-11-08 19:24:24.552+00,Feral,dps,23,405,526,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Sulfuron Harbinger,2026-11-08 19:29:53.984+00,Feral,hps,99,3,202,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Sulfuron Harbinger,2026-11-08 19:29:53.984+00,Feral,dps,59,200,490,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Golemagg the Incinerator,2026-11-08 19:36:46.806+00,Feral,dps,85,73,477,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Golemagg the Incinerator,2026-11-08 19:36:46.806+00,Feral,hps,82,55,304,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Basalthar & Smoldaris,2026-11-08 19:39:16.15+00,Feral,dps,50,252,503,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Basalthar & Smoldaris,2026-11-08 19:39:16.15+00,Feral,hps,19,206,254,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Sorcerer-Thane Thaurissan,2026-11-08 19:46:24.924+00,Feral,hps,39,221,362,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Sorcerer-Thane Thaurissan,2026-11-08 19:46:24.924+00,Feral,dps,58,213,509,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Lucifron,2026-11-08 19:51:02.502+00,Feral,dps,25,366,486,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Magmadar,2026-11-08 19:54:03.108+00,Feral,hps,64,161,442,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Magmadar,2026-11-08 19:54:03.108+00,Feral,dps,72,148,532,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Majordomo Executus,2026-11-08 20:01:35.799+00,Feral,dps,62,168,437,ok
+Gralle,9RTcsK5HCMd-Lzi4,Molten Core,Ragnaros,2026-11-08 20:10:00.727+00,Feral,dps,82,88,495,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Onyxia,2026-11-08 20:34:37.606+00,Feral,hps,30,324,463,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Onyxia,2026-11-08 20:34:37.606+00,Feral,dps,50,258,513,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Onyxia,2026-11-08 20:34:37.606+00,Feral,dps,51,223,455,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Onyxia,2026-11-08 20:34:37.606+00,Feral,hps,28,302,418,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Broodcommander Axelus,2026-11-08 20:42:26.248+00,Feral,dps,30,330,468,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Broodcommander Axelus,2026-11-08 20:42:26.248+00,Feral,hps,98,9,367,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Broodcommander Axelus,2026-11-08 20:42:26.248+00,Feral,hps,98,9,411,ok
+Gralle,8Eb3Lcr51IoD1Hdy,Onyxia's Lair,Broodcommander Axelus,2026-11-08 20:42:26.248+00,Feral,dps,29,383,535,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Lord Blackwald II,2026-11-10 19:05:59.684+00,Feral,dps,71,38,130,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Lord Blackwald II,2026-11-10 19:05:59.684+00,Feral,hps,48,59,111,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Lord Blackwald II,2026-11-10 19:06:00.132+00,Feral,hps,48,59,112,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Lord Blackwald II,2026-11-10 19:06:00.132+00,Feral,dps,72,37,130,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Grizikil,2026-11-10 19:19:23.059+00,Feral,dps,46,68,124,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Grizikil,2026-11-10 19:19:23.059+00,Feral,hps,71,28,92,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Grizikil,2026-11-10 19:19:23.528+00,Feral,dps,47,67,123,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Grizikil,2026-11-10 19:19:23.528+00,Feral,hps,71,28,92,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-10 19:31:09.221+00,Feral,hps,72,23,80,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-10 19:31:09.221+00,Feral,dps,61,48,121,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-10 19:31:09.903+00,Feral,hps,72,23,80,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-10 19:31:09.903+00,Feral,dps,61,48,120,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-10 19:36:55.944+00,Feral,dps,84,25,151,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-10 19:36:55.944+00,Feral,hps,33,91,135,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-10 19:36:56.603+00,Feral,hps,33,93,137,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-10 19:36:56.603+00,Feral,dps,84,25,152,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Moroes,2026-11-10 19:47:28.016+00,Feral,hps,75,36,139,ok
+Gralle,KZ7alru5ncS22ISO,Lower Tower of Karazhan,Moroes,2026-11-10 19:47:28.016+00,Feral,dps,78,34,153,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Moroes,2026-11-10 19:47:28.649+00,Feral,dps,78,35,153,ok
+Gralle,DXKFTv5aMgapEn9r,Lower Tower of Karazhan,Moroes,2026-11-10 19:47:28.649+00,Feral,hps,75,36,139,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Jin'do the Hexxer,2026-11-10 20:07:35.583+00,Feral,dps,3,295,304,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Jin'do the Hexxer,2026-11-10 20:07:35.583+00,Feral,hps,12,75,84,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Jin'do the Hexxer,2026-11-10 20:07:36.046+00,Feral,hps,12,75,84,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Jin'do the Hexxer,2026-11-10 20:07:36.046+00,Feral,dps,8,284,307,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,High Priestess Arlokk,2026-11-10 20:12:45.713+00,Feral,dps,61,120,308,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,High Priestess Arlokk,2026-11-10 20:12:46.168+00,Feral,dps,61,121,309,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Gahz'ranka,2026-11-10 20:16:24.62+00,Feral,dps,83,39,228,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Gahz'ranka,2026-11-10 20:16:24.62+00,Feral,hps,19,68,82,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Gahz'ranka,2026-11-10 20:16:25.061+00,Feral,dps,84,39,230,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Gahz'ranka,2026-11-10 20:16:25.061+00,Feral,hps,18,71,85,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,High Priest Thekal,2026-11-10 20:21:04.029+00,Feral,dps,84,48,289,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,High Priest Thekal,2026-11-10 20:21:04.473+00,Feral,dps,83,49,291,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Bloodlord Mandokir,2026-11-10 20:28:17.307+00,Feral,dps,75,73,289,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Bloodlord Mandokir,2026-11-10 20:28:17.732+00,Feral,dps,75,74,291,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,High Priestess Mar'li,2026-11-10 20:34:29.158+00,Feral,dps,80,53,265,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,High Priestess Mar'li,2026-11-10 20:34:29.158+00,Feral,hps,40,55,89,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,High Priestess Mar'li,2026-11-10 20:34:29.533+00,Feral,hps,40,55,90,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,High Priestess Mar'li,2026-11-10 20:34:29.533+00,Feral,dps,80,53,267,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,High Priest Venoxis,2026-11-10 20:37:40.151+00,Feral,dps,85,47,299,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,High Priest Venoxis,2026-11-10 20:37:40.581+00,Feral,dps,85,47,302,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,High Priestess Jeklik,2026-11-10 20:44:30.392+00,Feral,dps,61,120,309,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,High Priestess Jeklik,2026-11-10 20:44:30.825+00,Feral,dps,61,123,312,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Hakkar,2026-11-10 20:50:35.055+00,Feral,hps,38,115,186,ok
+Gralle,Ai7qOEcOood2tVBh,Zul'Gurub,Hakkar,2026-11-10 20:50:35.055+00,Feral,dps,90,30,292,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Hakkar,2026-11-10 20:50:35.47+00,Feral,dps,90,31,294,ok
+Gralle,_IsnKL27nQ8iUpFf,Zul'Gurub,Hakkar,2026-11-10 20:50:35.47+00,Feral,hps,38,117,187,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Lord Blackwald II,2026-11-16 19:00:17.804+00,Feral,dps,42,76,129,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Lord Blackwald II,2026-11-16 19:00:17.804+00,Feral,hps,60,47,114,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Lord Blackwald II,2026-11-16 19:00:19.185+00,Feral,hps,60,47,114,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Lord Blackwald II,2026-11-16 19:00:19.185+00,Feral,dps,42,76,129,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-16 19:06:05.737+00,Feral,hps,73,39,141,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-16 19:06:05.737+00,Feral,dps,80,31,154,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-16 19:06:07.168+00,Feral,hps,73,39,141,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-16 19:06:07.168+00,Feral,dps,80,31,154,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Grizikil,2026-11-16 19:14:53.935+00,Feral,hps,65,32,90,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Grizikil,2026-11-16 19:14:53.935+00,Feral,dps,77,27,117,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Grizikil,2026-11-16 19:14:55.383+00,Feral,hps,65,32,90,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Grizikil,2026-11-16 19:14:55.383+00,Feral,dps,77,27,117,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-16 19:20:13.801+00,Feral,dps,66,41,117,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-16 19:20:13.801+00,Feral,hps,68,27,82,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-16 19:20:15.182+00,Feral,hps,68,27,82,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-16 19:20:15.182+00,Feral,dps,66,41,117,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Moroes,2026-11-16 19:28:26.781+00,Feral,dps,90,16,155,ok
+Gralle,1o16HvkoWC105VPJ,Lower Tower of Karazhan,Moroes,2026-11-16 19:28:26.781+00,Feral,hps,65,51,143,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Moroes,2026-11-16 19:28:28.214+00,Feral,hps,65,51,143,ok
+Gralle,MwQyspZgT5Vz6gD3,Lower Tower of Karazhan,Moroes,2026-11-16 19:28:28.214+00,Feral,dps,90,16,155,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Jin'do the Hexxer,2026-11-16 19:47:27.021+00,Feral,dps,82,43,237,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Jin'do the Hexxer,2026-11-16 19:47:27.021+00,Feral,hps,90,19,190,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Jin'do the Hexxer,2026-11-16 19:47:28.409+00,Feral,hps,91,18,190,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Jin'do the Hexxer,2026-11-16 19:47:28.409+00,Feral,dps,83,43,238,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priestess Arlokk,2026-11-16 19:52:12.564+00,Feral,hps,99,2,137,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priestess Arlokk,2026-11-16 19:52:12.564+00,Feral,dps,68,69,212,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priestess Arlokk,2026-11-16 19:52:13.988+00,Feral,dps,68,69,213,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priestess Arlokk,2026-11-16 19:52:13.988+00,Feral,hps,99,2,138,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Gahz'ranka,2026-11-16 19:56:03.017+00,Feral,dps,62,66,171,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Gahz'ranka,2026-11-16 19:56:03.017+00,Feral,hps,79,31,141,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Gahz'ranka,2026-11-16 19:56:04.405+00,Feral,dps,62,66,171,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Gahz'ranka,2026-11-16 19:56:04.405+00,Feral,hps,79,31,141,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priest Thekal,2026-11-16 20:00:33.487+00,Feral,dps,69,83,261,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priest Thekal,2026-11-16 20:00:33.487+00,Feral,hps,93,18,242,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priest Thekal,2026-11-16 20:00:34.883+00,Feral,dps,69,83,262,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priest Thekal,2026-11-16 20:00:34.883+00,Feral,hps,93,18,243,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Bloodlord Mandokir,2026-11-16 20:09:25.418+00,Feral,hps,63,86,232,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Bloodlord Mandokir,2026-11-16 20:09:25.418+00,Feral,dps,60,104,254,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Bloodlord Mandokir,2026-11-16 20:09:26.814+00,Feral,hps,63,86,233,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Bloodlord Mandokir,2026-11-16 20:09:26.814+00,Feral,dps,59,105,255,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priest Venoxis,2026-11-16 20:12:47.377+00,Feral,dps,94,16,247,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priest Venoxis,2026-11-16 20:12:47.377+00,Feral,hps,88,28,218,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priest Venoxis,2026-11-16 20:12:48.748+00,Feral,hps,88,28,219,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priest Venoxis,2026-11-16 20:12:48.748+00,Feral,dps,94,16,248,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priestess Jeklik,2026-11-16 20:20:03.114+00,Feral,hps,79,39,178,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,High Priestess Jeklik,2026-11-16 20:20:03.114+00,Feral,dps,55,102,226,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priestess Jeklik,2026-11-16 20:20:04.485+00,Feral,dps,56,102,227,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,High Priestess Jeklik,2026-11-16 20:20:04.485+00,Feral,hps,79,39,179,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Hakkar,2026-11-16 20:26:58.802+00,Feral,hps,58,100,236,ok
+Gralle,ubkSli00O2iWA_wW,Zul'Gurub,Hakkar,2026-11-16 20:26:58.802+00,Feral,dps,35,169,258,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Hakkar,2026-11-16 20:27:00.182+00,Feral,hps,58,100,237,ok
+Gralle,ujEw2q3fLkbN850Q,Zul'Gurub,Hakkar,2026-11-16 20:27:00.182+00,Feral,dps,35,170,259,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Jin'do the Hexxer,2026-11-17 19:17:45.396+00,Feral,dps,31,244,353,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Jin'do the Hexxer,2026-11-17 19:17:45.396+00,Feral,hps,58,41,95,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priestess Arlokk,2026-11-17 19:26:08.389+00,Feral,dps,33,237,354,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priestess Arlokk,2026-11-17 19:26:08.389+00,Feral,hps,22,49,61,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Gahz'ranka,2026-11-17 19:31:32.185+00,Feral,dps,56,116,262,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Gahz'ranka,2026-11-17 19:31:32.185+00,Feral,hps,34,66,99,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priest Thekal,2026-11-17 19:37:22.375+00,Feral,hps,16,118,139,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priest Thekal,2026-11-17 19:37:22.375+00,Feral,dps,97,10,332,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Bloodlord Mandokir,2026-11-17 19:50:51.708+00,Feral,dps,50,168,335,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Bloodlord Mandokir,2026-11-17 19:50:51.708+00,Feral,hps,10,128,141,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priest Venoxis,2026-11-17 19:57:22.172+00,Feral,hps,57,54,125,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priest Venoxis,2026-11-17 19:57:22.172+00,Feral,dps,97,13,345,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priestess Jeklik,2026-11-17 20:09:14.324+00,Feral,hps,53,47,97,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,High Priestess Jeklik,2026-11-17 20:09:14.324+00,Feral,dps,79,78,362,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Hakkar,2026-11-17 20:20:59.823+00,Feral,dps,46,183,338,ok
+Gralle,7WxY4PPme0tJmGbl,Zul'Gurub,Hakkar,2026-11-17 20:20:59.823+00,Feral,hps,51,108,217,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Razorgore the Untamed,2026-11-19 19:06:25.87+00,Balance,dps,53,44,91,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Razorgore the Untamed,2026-11-19 19:06:25.87+00,Balance,hps,22,24,30,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Razorgore the Untamed,2026-11-19 19:06:25.87+00,Balance,dps,53,44,91,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Razorgore the Untamed,2026-11-19 19:06:25.87+00,Balance,hps,22,24,30,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-19 19:33:39.784+00,Restoration,hps,56,89,203,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-19 19:33:39.784+00,Restoration,hps,56,89,203,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Broodlord Lashlayer,2026-11-19 19:51:56.816+00,Restoration,hps,18,163,196,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Broodlord Lashlayer,2026-11-19 19:51:56.816+00,Restoration,hps,18,163,196,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Firemaw,2026-11-19 20:05:42.027+00,Restoration,hps,33,132,196,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Firemaw,2026-11-19 20:05:42.027+00,Restoration,hps,33,132,196,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Ezzel Darkbrewer,2026-11-19 20:32:38.994+00,Balance,dps,67,30,86,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Ezzel Darkbrewer,2026-11-19 20:32:38.994+00,Balance,dps,67,30,86,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Ebonroc,2026-11-19 20:39:26.143+00,Balance,dps,49,45,86,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Ebonroc,2026-11-19 20:39:26.143+00,Balance,dps,49,45,86,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Flamegor,2026-11-19 20:42:37.461+00,Balance,dps,39,52,84,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Flamegor,2026-11-19 20:42:37.461+00,Balance,dps,39,52,84,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Chromaggus,2026-11-19 21:31:17.764+00,Restoration,hps,55,87,193,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Chromaggus,2026-11-19 21:31:17.764+00,Restoration,hps,55,87,193,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Nefarian,2026-11-19 21:47:19.723+00,Restoration,hps,61,73,186,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Nefarian,2026-11-19 21:47:19.723+00,Restoration,dps,12,76,85,ok
+Gralle,C7MhXboDGqD1z58U,Blackwing Lair,Nefarian,2026-11-19 21:47:19.723+00,Restoration,hps,61,73,186,ok
+Gralle,pz1XSa85xfapdTQg,Blackwing Lair,Nefarian,2026-11-19 21:47:19.723+00,Restoration,dps,12,76,85,ok
+Gralle,G87jAhmrKFPqQR_z,Lower Tower of Karazhan,Lord Blackwald II,2026-11-20 19:19:19.632+00,Feral,hps,17,41,48,ok
+Gralle,G87jAhmrKFPqQR_z,Lower Tower of Karazhan,Lord Blackwald II,2026-11-20 19:19:19.632+00,Feral,dps,89,16,137,ok
+Gralle,zvFIlnukJ8MJ7VtL,Lower Tower of Karazhan,Lord Blackwald II,2026-11-20 19:19:19.952+00,Feral,hps,17,41,48,ok
+Gralle,zvFIlnukJ8MJ7VtL,Lower Tower of Karazhan,Lord Blackwald II,2026-11-20 19:19:19.952+00,Feral,dps,89,16,138,ok
+Gralle,G87jAhmrKFPqQR_z,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-20 19:26:25.579+00,Feral,dps,98,3,108,ok
+Gralle,zvFIlnukJ8MJ7VtL,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-20 19:26:25.862+00,Feral,dps,98,3,109,ok
+Gralle,G87jAhmrKFPqQR_z,Lower Tower of Karazhan,Grizikil,2026-11-20 19:34:37.837+00,Feral,dps,92,14,150,ok
+Gralle,zvFIlnukJ8MJ7VtL,Lower Tower of Karazhan,Grizikil,2026-11-20 19:34:38.126+00,Feral,dps,92,14,151,ok
+Gralle,G87jAhmrKFPqQR_z,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-20 19:40:54.541+00,Feral,dps,98,5,150,ok
+Gralle,zvFIlnukJ8MJ7VtL,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-20 19:40:54.824+00,Feral,dps,98,5,151,ok
+Gralle,G87jAhmrKFPqQR_z,Lower Tower of Karazhan,Moroes,2026-11-20 19:49:18.421+00,Feral,dps,70,35,112,ok
+Gralle,zvFIlnukJ8MJ7VtL,Lower Tower of Karazhan,Moroes,2026-11-20 19:49:18.685+00,Feral,dps,70,35,113,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,Jin'do the Hexxer,2026-11-20 20:08:49.11+00,Feral,dps,96,16,376,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,Jin'do the Hexxer,2026-11-20 20:08:49.403+00,Feral,dps,96,16,378,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priestess Arlokk,2026-11-20 20:14:59.087+00,Feral,dps,98,7,380,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priestess Arlokk,2026-11-20 20:14:59.087+00,Feral,hps,57,29,65,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priestess Arlokk,2026-11-20 20:14:59.347+00,Feral,dps,98,7,381,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priestess Arlokk,2026-11-20 20:14:59.347+00,Feral,hps,57,29,65,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,Gahz'ranka,2026-11-20 20:18:19.402+00,Feral,dps,84,46,282,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,Gahz'ranka,2026-11-20 20:18:19.656+00,Feral,dps,84,46,284,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priest Thekal,2026-11-20 20:22:40.028+00,Feral,dps,85,55,351,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priest Thekal,2026-11-20 20:22:40.277+00,Feral,dps,84,56,352,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,Bloodlord Mandokir,2026-11-20 20:30:45.649+00,Feral,dps,98,6,353,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,Bloodlord Mandokir,2026-11-20 20:30:45.888+00,Feral,dps,98,6,354,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priestess Mar'li,2026-11-20 20:38:01.309+00,Feral,dps,81,61,318,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priestess Mar'li,2026-11-20 20:38:01.309+00,Feral,hps,35,71,108,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priestess Mar'li,2026-11-20 20:38:01.534+00,Feral,hps,35,71,108,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priestess Mar'li,2026-11-20 20:38:01.534+00,Feral,dps,81,61,318,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priest Venoxis,2026-11-20 20:41:03.09+00,Feral,dps,68,117,363,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priest Venoxis,2026-11-20 20:41:03.317+00,Feral,dps,68,117,364,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,High Priestess Jeklik,2026-11-20 20:49:22.302+00,Feral,dps,92,33,384,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,High Priestess Jeklik,2026-11-20 20:49:22.541+00,Feral,dps,92,33,385,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,Gri'lek,2026-11-20 20:57:45.849+00,Feral,dps,44,13,21,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,Gri'lek,2026-11-20 20:57:46.056+00,Feral,dps,42,14,22,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,Hakkar,2026-11-20 21:04:41.817+00,Feral,hps,39,139,226,ok
+Gralle,ZIzmRpmoRoSm85BA,Zul'Gurub,Hakkar,2026-11-20 21:04:41.817+00,Feral,dps,68,116,358,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,Hakkar,2026-11-20 21:04:42.027+00,Feral,dps,68,117,359,ok
+Gralle,CXq19oo7gn_o4ACD,Zul'Gurub,Hakkar,2026-11-20 21:04:42.027+00,Feral,hps,39,139,227,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Incindis,2026-11-22 19:04:27.477+00,Feral,dps,61,238,606,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Garr,2026-11-22 19:14:25.35+00,Feral,hps,19,185,226,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Garr,2026-11-22 19:14:25.35+00,Feral,dps,77,125,528,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Baron Geddon,2026-11-22 19:19:59.755+00,Feral,dps,16,528,630,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Shazzrah,2026-11-22 19:23:55.088+00,Feral,dps,0,611,613,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Sulfuron Harbinger,2026-11-22 19:32:42.611+00,Feral,dps,57,239,548,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Golemagg the Incinerator,2026-11-22 19:39:29.167+00,Feral,dps,74,138,532,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Basalthar & Smoldaris,2026-11-22 19:42:10.091+00,Feral,dps,18,478,579,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Basalthar & Smoldaris,2026-11-22 19:42:10.091+00,Feral,hps,10,250,276,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Sorcerer-Thane Thaurissan,2026-11-22 19:50:02.29+00,Feral,dps,46,326,598,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Sorcerer-Thane Thaurissan,2026-11-22 19:50:02.29+00,Feral,hps,29,290,408,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Magmadar,2026-11-22 19:57:38.949+00,Feral,hps,50,252,502,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Magmadar,2026-11-22 19:57:38.949+00,Feral,dps,65,219,631,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Majordomo Executus,2026-11-22 20:05:19.034+00,Feral,hps,9,315,346,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Majordomo Executus,2026-11-22 20:05:19.034+00,Feral,dps,58,199,470,ok
+Gralle,ofvCNCBetOBn1R9K,Molten Core,Ragnaros,2026-11-22 20:13:43.217+00,Feral,dps,79,121,578,ok
+Gralle,aKzE9-ilvXXcHyNN,Onyxia's Lair,Onyxia,2026-11-22 20:37:15.75+00,Feral,hps,83,77,451,ok
+Gralle,aKzE9-ilvXXcHyNN,Onyxia's Lair,Onyxia,2026-11-22 20:37:15.75+00,Feral,dps,16,413,491,ok
+Gralle,aKzE9-ilvXXcHyNN,Onyxia's Lair,Broodcommander Axelus,2026-11-22 20:46:11.328+00,Feral,dps,44,291,514,ok
+Gralle,OVGdk8yiqlYp0h99,Lower Tower of Karazhan,Lord Blackwald II,2026-11-24 19:06:57.292+00,Balance,dps,63,39,102,ok
+Gralle,OVGdk8yiqlYp0h99,Lower Tower of Karazhan,Grizikil,2026-11-24 19:17:00.31+00,Balance,dps,72,29,100,ok
+Gralle,OVGdk8yiqlYp0h99,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-24 19:23:21.63+00,Balance,dps,87,14,99,ok
+Gralle,OVGdk8yiqlYp0h99,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-24 19:28:06.105+00,Balance,dps,95,6,97,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,Jin'do the Hexxer,2026-11-24 20:00:01.303+00,Feral,dps,100,1,399,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,High Priestess Arlokk,2026-11-24 20:04:24.908+00,Feral,dps,79,86,407,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,Gahz'ranka,2026-11-24 20:07:22.292+00,Feral,dps,58,127,298,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,High Priest Thekal,2026-11-24 20:12:45.228+00,Feral,dps,86,54,372,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,Bloodlord Mandokir,2026-11-24 20:20:59.783+00,Feral,dps,92,32,375,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,High Priest Venoxis,2026-11-24 20:23:54.106+00,Feral,dps,69,121,384,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,High Priestess Jeklik,2026-11-24 20:32:14.35+00,Feral,dps,74,107,412,ok
+Gralle,OBPIMvoEQx1zTXsz,Zul'Gurub,Hakkar,2026-11-24 20:38:46.244+00,Feral,dps,80,78,383,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Razorgore the Untamed,2026-11-26 19:04:45.103+00,Restoration,hps,21,551,693,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Razorgore the Untamed,2026-11-26 19:04:45.103+00,Restoration,hps,20,207,257,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-26 19:09:52.036+00,Restoration,hps,61,103,263,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-26 19:09:52.036+00,Restoration,hps,67,234,709,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Broodlord Lashlayer,2026-11-26 19:27:34.768+00,Restoration,hps,43,145,255,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Broodlord Lashlayer,2026-11-26 19:27:34.768+00,Restoration,hps,62,272,707,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Firemaw,2026-11-26 19:37:43.56+00,Feral,hps,100,2,271,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Firemaw,2026-11-26 19:37:43.56+00,Feral,hps,99,2,131,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Ezzel Darkbrewer,2026-11-26 20:02:44.876+00,Restoration,hps,29,503,707,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Ezzel Darkbrewer,2026-11-26 20:02:44.876+00,Restoration,dps,11,28,30,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Ezzel Darkbrewer,2026-11-26 20:02:44.876+00,Restoration,dps,17,71,85,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Ezzel Darkbrewer,2026-11-26 20:02:44.876+00,Restoration,hps,16,211,251,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Ebonroc,2026-11-26 20:08:27.037+00,Restoration,hps,39,156,252,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Ebonroc,2026-11-26 20:08:27.037+00,Restoration,hps,48,371,710,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Flamegor,2026-11-26 20:11:15.79+00,Restoration,hps,31,175,250,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Flamegor,2026-11-26 20:11:15.79+00,Restoration,hps,42,411,705,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Chromaggus,2026-11-26 20:22:29.126+00,Restoration,hps,69,224,707,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Chromaggus,2026-11-26 20:22:29.126+00,Restoration,hps,50,128,252,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Nefarian,2026-11-26 20:33:40.339+00,Restoration,hps,40,429,707,ok
+Gralle,Rz9W-jd5no8x8Cus,Blackwing Lair,Nefarian,2026-11-26 20:33:40.339+00,Restoration,hps,22,193,246,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Garr,2026-11-29 19:11:50.61+00,Feral,hps,30,220,312,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Garr,2026-11-29 19:11:50.61+00,Feral,dps,13,299,344,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Baron Geddon,2026-11-29 19:16:56.557+00,Feral,hps,44,212,379,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Baron Geddon,2026-11-29 19:16:56.557+00,Feral,dps,71,196,673,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Shazzrah,2026-11-29 19:19:14.029+00,Feral,dps,71,192,647,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Shazzrah,2026-11-29 19:19:14.029+00,Feral,hps,21,397,502,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Sulfuron Harbinger,2026-11-29 19:24:33.924+00,Feral,dps,64,205,563,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Golemagg the Incinerator,2026-11-29 19:30:37.513+00,Feral,dps,50,277,547,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Golemagg the Incinerator,2026-11-29 19:30:37.513+00,Feral,hps,27,246,337,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Basalthar & Smoldaris,2026-11-29 19:33:02.305+00,Feral,hps,67,96,284,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Basalthar & Smoldaris,2026-11-29 19:33:02.305+00,Feral,dps,45,335,602,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Sorcerer-Thane Thaurissan,2026-11-29 19:39:40.485+00,Feral,dps,77,148,635,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Sorcerer-Thane Thaurissan,2026-11-29 19:39:40.485+00,Feral,hps,22,334,429,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Lucifron,2026-11-29 19:43:27.921+00,Feral,dps,25,421,563,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Magmadar,2026-11-29 19:46:38.415+00,Feral,hps,37,330,522,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Magmadar,2026-11-29 19:46:38.415+00,Feral,dps,74,171,667,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Majordomo Executus,2026-11-29 19:52:30.78+00,Feral,dps,64,173,477,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Ragnaros,2026-11-29 20:01:45.302+00,Feral,dps,75,153,610,ok
+Gralle,lc3hTBA-h3z-FO4t,Molten Core,Ragnaros,2026-11-29 20:01:45.302+00,Feral,hps,13,407,466,ok
+Gralle,1AHXk1hOQxCjkLxr,Onyxia's Lair,Onyxia,2026-11-29 20:21:38.392+00,Feral,hps,32,311,455,ok
+Gralle,1AHXk1hOQxCjkLxr,Onyxia's Lair,Onyxia,2026-11-29 20:21:38.392+00,Feral,dps,75,125,498,ok
+Gralle,1AHXk1hOQxCjkLxr,Onyxia's Lair,Broodcommander Axelus,2026-11-29 20:28:38.243+00,Feral,dps,59,216,521,ok
+Gralle,1AHXk1hOQxCjkLxr,Onyxia's Lair,Broodcommander Axelus,2026-11-29 20:28:38.243+00,Feral,hps,70,117,389,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Jin'do the Hexxer,2026-12-02 19:04:50.758+00,Feral,hps,83,38,214,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Jin'do the Hexxer,2026-12-02 19:04:50.758+00,Feral,dps,95,14,266,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Gahz'ranka,2026-12-02 19:14:18.803+00,Feral,dps,81,36,189,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Gahz'ranka,2026-12-02 19:14:18.803+00,Feral,hps,94,11,161,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,High Priest Thekal,2026-12-02 19:21:37.758+00,Feral,hps,47,159,298,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,High Priest Thekal,2026-12-02 19:21:37.758+00,Feral,dps,62,121,314,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Hazza'rah,2026-12-02 19:27:56.554+00,Feral,dps,75,7,25,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Bloodlord Mandokir,2026-12-02 19:34:59.666+00,Feral,dps,79,62,299,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Bloodlord Mandokir,2026-12-02 19:34:59.666+00,Feral,hps,79,58,278,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,High Priest Venoxis,2026-12-02 19:39:26.554+00,Feral,hps,49,136,265,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,High Priest Venoxis,2026-12-02 19:39:26.554+00,Feral,dps,83,51,292,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,High Priestess Jeklik,2026-12-02 19:46:42.82+00,Feral,dps,85,39,255,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,High Priestess Jeklik,2026-12-02 19:46:42.82+00,Feral,hps,70,63,210,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Hakkar,2026-12-02 19:53:55.29+00,Feral,hps,42,164,282,ok
+Gralle,e-UVmmCuc5aAh7oc,Zul'Gurub,Hakkar,2026-12-02 19:53:55.29+00,Feral,dps,86,42,302,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Razorgore the Untamed,2026-12-03 19:05:28.52+00,Feral,dps,89,23,194,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Razorgore the Untamed,2026-12-03 19:05:28.52+00,Feral,hps,5,173,181,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Razorgore the Untamed,2026-12-03 19:05:28.52+00,Feral,dps,89,23,194,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Razorgore the Untamed,2026-12-03 19:05:28.52+00,Feral,hps,5,173,181,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-03 19:11:04.679+00,Restoration,hps,72,93,333,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-03 19:11:04.679+00,Restoration,hps,72,93,333,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Broodlord Lashlayer,2026-12-03 19:28:22.616+00,Restoration,hps,4,313,326,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Broodlord Lashlayer,2026-12-03 19:28:22.616+00,Restoration,hps,4,313,326,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Firemaw,2026-12-03 19:46:37.066+00,Restoration,hps,39,201,327,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Firemaw,2026-12-03 19:46:37.066+00,Restoration,hps,39,201,327,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Ezzel Darkbrewer,2026-12-03 20:07:49.905+00,Feral,hps,4,255,265,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Ezzel Darkbrewer,2026-12-03 20:07:49.905+00,Feral,dps,65,152,426,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Ezzel Darkbrewer,2026-12-03 20:07:49.905+00,Feral,dps,65,152,426,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Ezzel Darkbrewer,2026-12-03 20:07:49.905+00,Feral,hps,4,255,265,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Ebonroc,2026-12-03 20:13:10.933+00,Feral,dps,27,227,307,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Ebonroc,2026-12-03 20:13:10.933+00,Feral,dps,27,227,307,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Flamegor,2026-12-03 20:16:47.843+00,Feral,hps,31,133,191,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Flamegor,2026-12-03 20:16:47.843+00,Feral,dps,22,259,331,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Flamegor,2026-12-03 20:16:47.843+00,Feral,hps,31,133,191,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Flamegor,2026-12-03 20:16:47.843+00,Feral,dps,22,259,331,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Chromaggus,2026-12-03 20:25:31.06+00,Restoration,hps,14,276,319,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Chromaggus,2026-12-03 20:25:31.06+00,Restoration,hps,14,276,319,ok
+Gralle,tJwtuQz45LVtBvgB,Blackwing Lair,Nefarian,2026-12-03 20:35:29.479+00,Restoration,hps,74,81,312,ok
+Gralle,pou0lSkNivuYskin,Blackwing Lair,Nefarian,2026-12-03 20:35:29.479+00,Restoration,hps,74,81,312,ok
+Gralle,l0fV3GzUaxdkW8o_,Onyxia's Lair,Onyxia,2026-12-06 19:06:37.099+00,Feral,dps,42,180,307,ok
+Gralle,l0fV3GzUaxdkW8o_,Onyxia's Lair,Onyxia,2026-12-06 19:06:37.099+00,Feral,hps,71,88,302,ok
+Gralle,l0fV3GzUaxdkW8o_,Onyxia's Lair,Broodcommander Axelus,2026-12-06 19:13:24.238+00,Feral,hps,48,139,267,ok
+Gralle,l0fV3GzUaxdkW8o_,Onyxia's Lair,Broodcommander Axelus,2026-12-06 19:13:24.238+00,Feral,dps,57,121,278,ok
+Gralle,8d3Uk9PELuSn0huA,Zul'Gurub,Jin'do the Hexxer,2026-12-07 19:02:49.218+00,Balance,dps,62,88,230,ok
+Gralle,8d3Uk9PELuSn0huA,Zul'Gurub,Jin'do the Hexxer,2026-12-07 19:02:49.218+00,Balance,dps,61,94,241,ok
+Gralle,8d3Uk9PELuSn0huA,Zul'Gurub,Gahz'ranka,2026-12-07 19:19:15.712+00,Balance,hps,1,33,32,ok
+Gralle,8d3Uk9PELuSn0huA,Zul'Gurub,Gahz'ranka,2026-12-07 19:19:15.712+00,Balance,dps,3,184,189,ok
+Gralle,8d3Uk9PELuSn0huA,Zul'Gurub,Gahz'ranka,2026-12-07 19:19:15.712+00,Balance,hps,1,32,31,ok
+Gralle,8d3Uk9PELuSn0huA,Zul'Gurub,Gahz'ranka,2026-12-07 19:19:15.712+00,Balance,dps,3,192,197,ok
+Gralle,If0tvGRxUDCr_raH,Zul'Gurub,Bloodlord Mandokir,2026-12-07 19:48:36.174+00,Balance,dps,49,122,240,ok
+Gralle,If0tvGRxUDCr_raH,Zul'Gurub,Bloodlord Mandokir,2026-12-07 19:48:36.174+00,Balance,dps,49,117,229,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Lord Blackwald II,2026-12-09 19:02:02.519+00,Feral,hps,100,1,120,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Lord Blackwald II,2026-12-09 19:02:02.519+00,Feral,dps,98,4,130,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Clawlord Howlfang,2026-12-09 19:08:24.329+00,Feral,hps,56,75,166,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Clawlord Howlfang,2026-12-09 19:08:24.329+00,Feral,dps,90,19,174,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Grizikil,2026-12-09 19:14:37.795+00,Feral,hps,79,21,95,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Grizikil,2026-12-09 19:14:37.795+00,Feral,dps,89,12,108,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-09 19:19:49.917+00,Feral,dps,90,12,106,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-09 19:19:49.917+00,Feral,hps,94,6,90,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Moroes,2026-12-09 19:27:22.245+00,Feral,hps,94,11,162,ok
+Gralle,ukucQ2UwbN1JC58l,Lower Tower of Karazhan,Moroes,2026-12-09 19:27:22.245+00,Feral,dps,96,8,171,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Jin'do the Hexxer,2026-12-09 19:52:05.053+00,Feral,hps,88,26,213,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Jin'do the Hexxer,2026-12-09 19:52:05.053+00,Feral,dps,95,14,254,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priestess Arlokk,2026-12-09 19:57:05.431+00,Feral,dps,66,76,218,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priestess Arlokk,2026-12-09 19:57:05.431+00,Feral,hps,98,4,164,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Gahz'ranka,2026-12-09 20:01:14.721+00,Feral,dps,76,44,174,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Gahz'ranka,2026-12-09 20:01:14.721+00,Feral,hps,92,13,156,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priest Thekal,2026-12-09 20:05:06.982+00,Feral,dps,59,127,305,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priest Thekal,2026-12-09 20:05:06.982+00,Feral,hps,29,213,297,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Bloodlord Mandokir,2026-12-09 20:12:44.073+00,Feral,dps,72,81,286,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Bloodlord Mandokir,2026-12-09 20:12:44.073+00,Feral,hps,80,56,274,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priest Venoxis,2026-12-09 20:15:55.543+00,Feral,hps,85,40,263,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priest Venoxis,2026-12-09 20:15:55.543+00,Feral,dps,97,10,284,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priestess Jeklik,2026-12-09 20:23:11.237+00,Feral,dps,70,73,239,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,High Priestess Jeklik,2026-12-09 20:23:11.237+00,Feral,hps,42,120,204,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Hakkar,2026-12-09 20:30:00.376+00,Feral,dps,38,183,296,ok
+Gralle,jxdeUPyClvckB0qF,Zul'Gurub,Hakkar,2026-12-09 20:30:00.376+00,Feral,hps,85,45,283,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Razorgore the Untamed,2026-12-10 19:04:58.838+00,Restoration,hps,35,258,398,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-10 19:09:13.855+00,Restoration,hps,72,115,405,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Broodlord Lashlayer,2026-12-10 19:23:44.688+00,Feral,dps,81,75,384,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Broodlord Lashlayer,2026-12-10 19:23:44.688+00,Feral,hps,90,20,191,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Firemaw,2026-12-10 19:42:46.201+00,Feral,dps,36,234,364,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Firemaw,2026-12-10 19:42:46.201+00,Feral,hps,82,53,289,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Ezzel Darkbrewer,2026-12-10 19:57:04.403+00,Feral,dps,47,263,498,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Ezzel Darkbrewer,2026-12-10 19:57:04.403+00,Feral,hps,10,272,303,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Ebonroc,2026-12-10 20:04:16.166+00,Feral,hps,24,52,67,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Ebonroc,2026-12-10 20:04:16.166+00,Feral,dps,74,94,364,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Flamegor,2026-12-10 20:07:41.636+00,Feral,dps,72,109,390,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Flamegor,2026-12-10 20:07:41.636+00,Feral,hps,89,25,220,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Chromaggus,2026-12-10 20:16:55.811+00,Feral,hps,53,88,185,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Chromaggus,2026-12-10 20:16:55.811+00,Feral,dps,20,341,424,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Nefarian,2026-12-10 20:28:24.738+00,Feral,hps,90,25,233,ok
+Gralle,avWpT4RcXT8vxchX,Blackwing Lair,Nefarian,2026-12-10 20:28:24.738+00,Feral,dps,51,192,393,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Incindis,2026-12-10 20:39:23.107+00,Feral,hps,2,343,350,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Incindis,2026-12-10 20:39:23.107+00,Feral,dps,30,493,706,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Garr,2026-12-10 20:48:50.519+00,Feral,dps,90,57,584,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Baron Geddon,2026-12-10 20:53:24.236+00,Feral,dps,28,536,745,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Baron Geddon,2026-12-10 20:53:24.236+00,Feral,hps,49,207,404,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Shazzrah,2026-12-10 20:55:55.788+00,Feral,dps,36,456,712,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Shazzrah,2026-12-10 20:55:55.788+00,Feral,hps,67,182,543,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Sulfuron Harbinger,2026-12-10 21:01:21.239+00,Feral,dps,51,294,594,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Golemagg the Incinerator,2026-12-10 21:06:54.117+00,Feral,hps,73,96,359,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Golemagg the Incinerator,2026-12-10 21:06:54.117+00,Feral,dps,85,89,579,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Basalthar & Smoldaris,2026-12-10 21:09:13.853+00,Feral,dps,45,358,644,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Basalthar & Smoldaris,2026-12-10 21:09:13.853+00,Feral,hps,78,71,309,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Sorcerer-Thane Thaurissan,2026-12-10 21:14:59.387+00,Feral,hps,68,149,459,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Sorcerer-Thane Thaurissan,2026-12-10 21:14:59.387+00,Feral,dps,81,132,689,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Lucifron,2026-12-10 21:19:55.168+00,Feral,dps,42,346,595,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Magmadar,2026-12-10 21:22:25.699+00,Feral,hps,75,139,557,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Magmadar,2026-12-10 21:22:25.699+00,Feral,dps,97,23,726,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Majordomo Executus,2026-12-10 21:34:10.989+00,Feral,dps,73,134,496,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Ragnaros,2026-12-10 21:44:47.122+00,Feral,hps,61,194,499,ok
+Gralle,PpQGD2scxXVrLE_m,Molten Core,Ragnaros,2026-12-10 21:44:47.122+00,Feral,dps,71,190,662,ok
+Gralle,jShYU3oKE-z49lxF,Onyxia's Lair,Onyxia,2026-12-13 19:07:28.772+00,Feral,hps,17,405,488,ok
+Gralle,jShYU3oKE-z49lxF,Onyxia's Lair,Onyxia,2026-12-13 19:07:28.772+00,Feral,dps,42,315,544,ok
+Gralle,jShYU3oKE-z49lxF,Onyxia's Lair,Broodcommander Axelus,2026-12-13 19:20:01.976+00,Feral,hps,6,406,433,ok
+Gralle,jShYU3oKE-z49lxF,Onyxia's Lair,Broodcommander Axelus,2026-12-13 19:20:01.976+00,Feral,dps,61,226,574,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Grizikil,2026-12-14 19:25:29.509+00,Feral,hps,54,39,83,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Grizikil,2026-12-14 19:25:29.509+00,Feral,dps,63,70,184,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Grizikil,2026-12-14 19:25:29.509+00,Feral,hps,56,33,72,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Grizikil,2026-12-14 19:25:29.509+00,Feral,dps,65,78,221,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-14 19:31:00.845+00,Feral,dps,88,23,187,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-14 19:31:00.845+00,Feral,hps,19,52,63,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-14 19:31:00.845+00,Feral,dps,88,27,222,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Brood Queen Araxxna,2026-12-14 19:31:00.845+00,Feral,hps,17,47,55,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Moroes,2026-12-14 19:37:40.38+00,Feral,hps,18,22,26,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Moroes,2026-12-14 19:37:40.38+00,Feral,hps,15,26,30,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Moroes,2026-12-14 19:37:40.38+00,Feral,dps,68,40,119,ok
+Gralle,wVr4x4mjqXPA0qcq,Lower Tower of Karazhan,Moroes,2026-12-14 19:37:40.38+00,Feral,dps,68,45,138,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Jin'do the Hexxer,2026-12-14 19:54:18.156+00,Feral,hps,47,58,107,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Jin'do the Hexxer,2026-12-14 19:54:18.156+00,Feral,hps,45,56,101,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Jin'do the Hexxer,2026-12-14 19:54:18.156+00,Feral,dps,32,301,444,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Jin'do the Hexxer,2026-12-14 19:54:18.156+00,Feral,dps,34,279,419,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priestess Arlokk,2026-12-14 19:58:50.938+00,Feral,dps,89,52,458,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priestess Arlokk,2026-12-14 19:58:50.938+00,Feral,dps,89,47,437,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Gahz'ranka,2026-12-14 20:01:38.401+00,Feral,hps,68,41,123,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Gahz'ranka,2026-12-14 20:01:38.401+00,Feral,hps,67,40,116,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Gahz'ranka,2026-12-14 20:01:38.401+00,Feral,dps,88,42,334,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Gahz'ranka,2026-12-14 20:01:38.401+00,Feral,dps,88,44,352,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priest Thekal,2026-12-14 20:06:35.118+00,Feral,dps,28,275,382,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priest Thekal,2026-12-14 20:06:35.118+00,Feral,dps,27,297,406,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Bloodlord Mandokir,2026-12-14 20:13:07.56+00,Feral,dps,90,41,417,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Bloodlord Mandokir,2026-12-14 20:13:07.56+00,Feral,dps,91,38,394,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Bloodlord Mandokir,2026-12-14 20:13:07.56+00,Feral,hps,41,88,147,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Bloodlord Mandokir,2026-12-14 20:13:07.56+00,Feral,hps,43,91,157,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priest Venoxis,2026-12-14 20:17:30.069+00,Feral,dps,41,250,424,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priest Venoxis,2026-12-14 20:17:30.069+00,Feral,hps,45,76,136,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priest Venoxis,2026-12-14 20:17:30.069+00,Feral,hps,42,75,128,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priest Venoxis,2026-12-14 20:17:30.069+00,Feral,dps,42,236,402,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priestess Jeklik,2026-12-14 20:23:19.204+00,Feral,hps,51,59,119,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priestess Jeklik,2026-12-14 20:23:19.204+00,Feral,hps,51,61,124,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priestess Jeklik,2026-12-14 20:23:19.204+00,Feral,dps,96,18,473,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,High Priestess Jeklik,2026-12-14 20:23:19.204+00,Feral,dps,96,18,452,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Hakkar,2026-12-14 20:29:34.197+00,Feral,hps,53,116,243,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Hakkar,2026-12-14 20:29:34.197+00,Feral,dps,65,150,419,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Hakkar,2026-12-14 20:29:34.197+00,Feral,dps,64,145,400,ok
+Gralle,NIPK38xjgAs4k3Rj,Zul'Gurub,Hakkar,2026-12-14 20:29:34.197+00,Feral,hps,53,111,233,ok
+Gralle,3a-uYoPFdJnk2JF-,Onyxia's Lair,Onyxia,2026-12-15 19:05:18.324+00,Feral,dps,71,159,549,ok
+Gralle,3a-uYoPFdJnk2JF-,Onyxia's Lair,Onyxia,2026-12-15 19:05:18.324+00,Feral,hps,17,412,494,ok
+Gralle,7R0c72lE8G8wViaZ,Onyxia's Lair,Onyxia,2026-12-15 19:05:18.933+00,Feral,hps,17,412,494,ok
+Gralle,7R0c72lE8G8wViaZ,Onyxia's Lair,Onyxia,2026-12-15 19:05:18.933+00,Feral,dps,71,159,549,ok
+Gralle,3a-uYoPFdJnk2JF-,Onyxia's Lair,Broodcommander Axelus,2026-12-15 19:13:08.614+00,Feral,dps,41,347,582,ok
+Gralle,3a-uYoPFdJnk2JF-,Onyxia's Lair,Broodcommander Axelus,2026-12-15 19:13:08.614+00,Feral,hps,14,376,434,ok
+Gralle,7R0c72lE8G8wViaZ,Onyxia's Lair,Broodcommander Axelus,2026-12-15 19:13:09.238+00,Feral,dps,41,347,582,ok
+Gralle,7R0c72lE8G8wViaZ,Onyxia's Lair,Broodcommander Axelus,2026-12-15 19:13:09.238+00,Feral,hps,14,376,434,ok

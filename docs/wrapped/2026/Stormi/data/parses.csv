@@ -1,0 +1,4 @@
+cid,run,report,boss,killed_at,player_spec,player_role,duration_secs,dps,hps,damage_done,healing_done,player_deaths,alive_percentage,avg_ilvl,difficulty_name,encounter_variant,first_copy
+1,58d07593-6174-409e-b7fb-76d62736019c,0m7WxzEmdB1kKZtu,Svala,2026-06-23 14:54:54.978+00,Unknown,tank,91.857,1730.8969376313182,0,158995,0,,,,5 Player (Heroic),,1
+1,58d07593-6174-409e-b7fb-76d62736019c,0m7WxzEmdB1kKZtu,Skadi the Ruthless,2026-06-23 14:59:12.437+00,Unknown,tank,53.225,1852.6068576796617,0,98605,0,,,,5 Player (Heroic),,1
+1,58d07593-6174-409e-b7fb-76d62736019c,0m7WxzEmdB1kKZtu,King Ymiron,2026-06-23 15:05:11.057+00,Unknown,tank,138.236,1015.1118377267861,0,140325,0,,,,5 Player (Heroic),,1

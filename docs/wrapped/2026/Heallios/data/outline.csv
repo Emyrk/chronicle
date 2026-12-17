@@ -1,0 +1,5 @@
+title,evidence
+The matching set,"guild.csv Heallios Zug Zug; story.csv, reports.csv oSyN7eSO9_gn6S_h 2026-09-08 Zul’Gurub run 4fa71a6c-21f3-483e-afcc-b4c77052c373; loot.csv 2O5CKCf-LZ4F2UXl same run first_copy=1 Seal then Band 1348.339 seconds apart; gear.csv selected report slots 10,11,12,13,15."
+Who heals Heallios?,"events/oSyN7eSO9_gn6S_h.json heal and Gri’lek kills Enlighten Pysanka. reports.csv and events/EaDP10gTobFTUpFe.json Oct 7 Blackwing Lair, events/HTfnUgKI_fCgtdX2.json Nov 18 Molten Core: Pysanka|Mending Light, Prixi|Flash Heal, Carbon|Renew."
+The second matching pair,"scores.csv and parses.csv, 2026-10-14: DOVbpNYfSnu9MtPn Holy Thekal HPS 100, 4ad270c1-11cb-4178-99cc-5ebc223bf4b8 Shadow Ebonroc DPS 100."
+About that healing job,"scores.csv Firemaw Shadow DPS 100 on Oct 21 JRkBJEzsG2VQIqKM and Oct 28 U-5R044w5Tt50nI7. healing.csv Oct 14 DOVbpNYfSnu9MtPn Pysanka; nF85awPu8wUKJICR Pysanka, Prixi and Carbon. reports.csv links both BWL uploads."

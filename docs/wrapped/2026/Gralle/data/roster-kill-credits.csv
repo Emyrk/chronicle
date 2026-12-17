@@ -1,0 +1,4 @@
+boss_or_encounter,report,date,zone,encounter,target,caster,damage_caster,spell,matching_stream_rows
+Hakkar,e7678ec1-676f-45e1-a569-a7c0d41b0ada,2026-10-18,Zul'Gurub,18211b19-56c1-4ede-833e-05e90a079aaa,Myrsnipa,0x000000003B9ACB73,0x000000003B9ACB73,Maul,1
+Hakkar,bcffC7-hdVZLXrfN,2026-10-28,Zul'Gurub,c5ea6c45-2e14-498e-9fd1-dab4801418ac,Peggys,0x000000003B9ACB73,0x000000003B9ACB73,Maul,1
+Hakkar,NIPK38xjgAs4k3Rj,2026-12-14,Zul'Gurub,df075e20-de09-42ab-b857-d9d5772d9e3d,Nuke,0x000000003B9ACB73,0x000000003B9ACB73,Midnight Comet,1

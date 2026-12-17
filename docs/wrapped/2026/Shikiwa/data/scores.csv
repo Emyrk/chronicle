@@ -1,0 +1,468 @@
+name,report,zone,boss,killed_at,player_spec,metric,display_score,rank,sample_size,status
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Baron Geddon,2026-08-09 19:30:09.218+00,Retribution,dps,78,52,230,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Basalthar & Smoldaris,2026-08-09 19:53:17.044+00,Retribution,dps,84,37,231,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Garr,2026-08-09 19:21:58.768+00,Retribution,dps,60,91,226,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Golemagg the Incinerator,2026-08-09 19:50:09.356+00,Retribution,dps,63,86,227,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Incindis,2026-08-09 19:00:04.031+00,Retribution,dps,92,19,223,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Lucifron,2026-08-09 19:07:05.088+00,Retribution,dps,89,26,228,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Magmadar,2026-08-09 19:10:52.156+00,Retribution,dps,79,49,231,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Majordomo Executus,2026-08-09 20:07:34.057+00,Retribution,dps,80,42,210,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Ragnaros,2026-08-09 20:16:42.71+00,Retribution,dps,72,64,228,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Shazzrah,2026-08-09 19:34:40.477+00,Retribution,dps,68,75,230,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Sorcerer-Thane Thaurissan,2026-08-09 20:00:50.123+00,Retribution,dps,85,36,232,ok
+Shikiwa,L2bu3VfSEAqS3thv,Molten Core,Sulfuron Harbinger,2026-08-09 19:44:15.544+00,Retribution,dps,54,106,229,ok
+Shikiwa,cvcmyuLdX5TO8BVj,Molten Core,Basalthar & Smoldaris,2026-07-26 18:50:36.813+00,Retribution,dps,53,65,134,ok
+Shikiwa,cvcmyuLdX5TO8BVj,Molten Core,Incindis,2026-07-26 18:35:44.438+00,Retribution,dps,72,38,132,ok
+Shikiwa,cvcmyuLdX5TO8BVj,Molten Core,Magmadar,2026-07-26 18:45:56.621+00,Retribution,dps,70,42,136,ok
+Shikiwa,cvcmyuLdX5TO8BVj,Molten Core,Sulfuron Harbinger,2026-07-26 19:18:06.278+00,Retribution,dps,53,64,134,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Baron Geddon,2026-07-26 19:28:44.863+00,Retribution,dps,86,20,137,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Garr,2026-07-26 19:47:38.247+00,Retribution,dps,84,22,133,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Golemagg the Incinerator,2026-07-26 19:11:08.546+00,Retribution,dps,64,49,133,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Lucifron,2026-07-26 18:42:46.299+00,Retribution,dps,71,40,134,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Majordomo Executus,2026-07-26 20:00:36.465+00,Retribution,dps,65,42,119,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Ragnaros,2026-07-26 20:11:11.311+00,Retribution,dps,61,53,133,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Shazzrah,2026-07-26 19:38:26.365+00,Retribution,dps,88,18,133,ok
+Shikiwa,xJrpoAp9gDGuZTMS,Molten Core,Sorcerer-Thane Thaurissan,2026-07-26 19:01:43.173+00,Retribution,dps,67,45,134,ok
+Shikiwa,0vGY2kYxtbTfymBV,Lower Tower of Karazhan,Lord Blackwald II,2026-07-28 18:46:20.868+00,Retribution,dps,64,10,26,ok
+Shikiwa,I1mJnN6JRVGAGg3l,Onyxia's Lair,Broodcommander Axelus,2026-07-29 19:16:42.889+00,Holy,hps,61,33,81,ok
+Shikiwa,I1mJnN6JRVGAGg3l,Onyxia's Lair,Onyxia,2026-07-29 19:06:16.953+00,Holy,hps,52,41,82,ok
+Shikiwa,IHIXNep2NRud2x_r,Onyxia's Lair,Broodcommander Axelus,2026-08-09 18:42:40.641+00,Retribution,dps,91,20,205,ok
+Shikiwa,IHIXNep2NRud2x_r,Onyxia's Lair,Onyxia,2026-08-09 18:35:40.855+00,Retribution,dps,88,24,190,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Baron Geddon,2026-08-02 19:21:02.111+00,Retribution,dps,83,33,187,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Basalthar & Smoldaris,2026-08-02 18:48:18.523+00,Retribution,dps,87,25,187,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Garr,2026-08-02 19:48:51.177+00,Retribution,dps,78,41,183,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Incindis,2026-08-02 18:33:45.224+00,Retribution,dps,82,33,173,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Majordomo Executus,2026-08-02 20:00:38.314+00,Retribution,dps,61,67,167,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Ragnaros,2026-08-02 20:11:00.062+00,Retribution,dps,91,18,183,ok
+Shikiwa,diARIeERYLZQ4JjT,Molten Core,Shazzrah,2026-08-02 19:34:07.234+00,Retribution,dps,93,14,187,ok
+Shikiwa,cnGLVNI5wqLabG8n,Molten Core,Lucifron,2026-08-02 18:39:45.56+00,Retribution,dps,64,68,185,ok
+Shikiwa,cnGLVNI5wqLabG8n,Molten Core,Magmadar,2026-08-02 18:44:39.118+00,Retribution,dps,62,72,188,ok
+Shikiwa,cnGLVNI5wqLabG8n,Molten Core,Sorcerer-Thane Thaurissan,2026-08-02 19:00:32.823+00,Retribution,dps,67,61,182,ok
+Shikiwa,cnGLVNI5wqLabG8n,Molten Core,Sulfuron Harbinger,2026-08-02 19:16:10.994+00,Retribution,dps,74,49,186,ok
+Shikiwa,8DeSHT8llwWKhY-w,Lower Tower of Karazhan,Brood Queen Araxxna,2026-08-04 19:00:10.624+00,Retribution,dps,76,9,35,ok
+Shikiwa,8DeSHT8llwWKhY-w,Lower Tower of Karazhan,Clawlord Howlfang,2026-08-04 19:06:18.775+00,Retribution,dps,76,9,32,ok
+Shikiwa,8DeSHT8llwWKhY-w,Lower Tower of Karazhan,Lord Blackwald II,2026-08-04 18:38:01.473+00,Retribution,dps,72,11,37,ok
+Shikiwa,8DeSHT8llwWKhY-w,Lower Tower of Karazhan,Brood Queen Araxxna,2026-08-04 19:00:10.624+00,Retribution,dps,76,9,35,ok
+Shikiwa,8DeSHT8llwWKhY-w,Lower Tower of Karazhan,Clawlord Howlfang,2026-08-04 19:06:18.775+00,Retribution,dps,76,9,32,ok
+Shikiwa,8DeSHT8llwWKhY-w,Lower Tower of Karazhan,Lord Blackwald II,2026-08-04 18:38:01.473+00,Retribution,dps,72,11,37,ok
+Shikiwa,aP3dHAe7C1_ZB6SS,Molten Core,Baron Geddon,2026-08-25 20:04:46.792+00,Retribution,dps,94,22,362,ok
+Shikiwa,aP3dHAe7C1_ZB6SS,Molten Core,Basalthar & Smoldaris,2026-08-25 20:32:24.558+00,Retribution,dps,83,61,363,ok
+Shikiwa,aP3dHAe7C1_ZB6SS,Molten Core,Incindis,2026-08-25 19:50:13.109+00,Retribution,dps,74,93,356,ok
+Shikiwa,aP3dHAe7C1_ZB6SS,Molten Core,Magmadar,2026-08-25 20:29:47.437+00,Retribution,dps,51,179,362,ok
+Shikiwa,aP3dHAe7C1_ZB6SS,Molten Core,Shazzrah,2026-08-25 20:08:14.833+00,Retribution,dps,31,251,362,ok
+Shikiwa,aP3dHAe7C1_ZB6SS,Molten Core,Sorcerer-Thane Thaurissan,2026-08-25 20:39:25.095+00,Retribution,dps,65,128,363,ok
+Shikiwa,E-_--qtFlC_YUycY,Molten Core,Golemagg the Incinerator,2026-08-02 19:08:05.321+00,Retribution,dps,98,4,185,ok
+Shikiwa,Zq_554iCWHC6FgTk,Lower Tower of Karazhan,Grizikil,2026-08-04 18:52:25.977+00,Retribution,dps,62,14,35,ok
+Shikiwa,Zq_554iCWHC6FgTk,Lower Tower of Karazhan,Moroes,2026-08-04 19:18:00.533+00,Retribution,dps,46,20,34,ok
+Shikiwa,Zq_554iCWHC6FgTk,Lower Tower of Karazhan,Grizikil,2026-08-04 18:52:25.977+00,Retribution,dps,62,14,35,ok
+Shikiwa,Zq_554iCWHC6FgTk,Lower Tower of Karazhan,Moroes,2026-08-04 19:18:00.533+00,Retribution,dps,46,20,34,ok
+Shikiwa,4DzmThRnh0zUDrXW,Onyxia's Lair,Broodcommander Axelus,2026-08-05 18:49:46.577+00,Retribution,dps,71,57,191,ok
+Shikiwa,4DzmThRnh0zUDrXW,Onyxia's Lair,Onyxia,2026-08-05 18:41:24.254+00,Retribution,dps,94,12,177,ok
+Shikiwa,4DzmThRnh0zUDrXW,Onyxia's Lair,Broodcommander Axelus,2026-08-05 18:49:46.577+00,Retribution,dps,70,64,207,ok
+Shikiwa,4DzmThRnh0zUDrXW,Onyxia's Lair,Onyxia,2026-08-05 18:41:24.254+00,Retribution,dps,94,12,192,ok
+Shikiwa,l0Hm7SoH2nNgEWlQ,Onyxia's Lair,Broodcommander Axelus,2026-08-12 19:17:42.618+00,Holy,hps,82,38,210,ok
+Shikiwa,l0Hm7SoH2nNgEWlQ,Onyxia's Lair,Onyxia,2026-08-12 19:10:44.623+00,Holy,hps,87,28,204,ok
+Shikiwa,XV7fDWhyLMzQjRtS,Zul'Gurub,Hakkar,2026-11-20 20:32:14.293+00,Holy,dps,100,1,582,ok
+Shikiwa,8mfYDwVuVzuBru8f,Lower Tower of Karazhan,Lord Blackwald II,2026-08-27 19:40:02.307+00,Retribution,dps,87,9,63,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Baron Geddon,2026-08-30 14:03:38.16+00,Holy,hps,73,100,367,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Garr,2026-08-30 13:57:01.874+00,Holy,hps,33,250,371,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Golemagg the Incinerator,2026-08-30 14:19:38.811+00,Holy,hps,51,184,372,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Incindis,2026-08-30 13:46:45.242+00,Holy,dps,98,7,367,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Magmadar,2026-08-30 14:27:43.968+00,Holy,hps,38,228,364,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Shazzrah,2026-08-30 14:06:07.152+00,Holy,hps,50,187,372,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Sorcerer-Thane Thaurissan,2026-08-30 14:37:16.981+00,Holy,hps,97,11,368,ok
+Shikiwa,7019d75a-0f44-4502-b0ca-0b084c447fb2,Molten Core,Sulfuron Harbinger,2026-08-30 14:14:42.71+00,Holy,hps,15,316,371,ok
+Shikiwa,c2H1XECh5Fi3hfiA,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-20 21:24:47.842+00,Holy,dps,100,1,193,ok
+Shikiwa,c2H1XECh5Fi3hfiA,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-20 21:14:42.383+00,Holy,dps,100,1,124,ok
+Shikiwa,c2H1XECh5Fi3hfiA,Lower Tower of Karazhan,Grizikil,2026-11-20 21:34:29.298+00,Holy,dps,100,1,184,ok
+Shikiwa,c2H1XECh5Fi3hfiA,Lower Tower of Karazhan,Lord Blackwald II,2026-11-20 21:06:23.999+00,Holy,dps,100,1,202,ok
+Shikiwa,c2H1XECh5Fi3hfiA,Lower Tower of Karazhan,Moroes,2026-11-20 21:46:01.071+00,Holy,dps,100,1,85,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Broodlord Lashlayer,2026-11-22 19:53:08.497+00,Holy,dps,100,1,241,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Chromaggus,2026-11-22 20:37:27.773+00,Holy,dps,100,2,210,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Ebonroc,2026-11-22 20:27:32.118+00,Holy,dps,100,1,100,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Ezzel Darkbrewer,2026-11-22 20:22:24.445+00,Holy,dps,100,1,336,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Firemaw,2026-11-22 20:03:28.44+00,Holy,dps,100,1,126,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Flamegor,2026-11-22 20:30:52.047+00,Holy,dps,100,1,216,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Nefarian,2026-11-22 20:55:47.793+00,Holy,dps,100,2,333,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Razorgore the Untamed,2026-11-22 19:34:35.404+00,Holy,dps,100,1,273,ok
+Shikiwa,fF5RPTqbb9thwfuT,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-22 19:37:41.881+00,Holy,dps,100,2,235,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Baron Geddon,2026-08-16 18:50:38.571+00,Retribution,dps,82,55,300,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Basalthar & Smoldaris,2026-08-16 19:18:59.642+00,Retribution,dps,93,23,302,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Garr,2026-08-16 18:45:52.085+00,Retribution,dps,100,1,296,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Golemagg the Incinerator,2026-08-16 19:08:10.43+00,Retribution,dps,95,15,296,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Incindis,2026-08-16 18:35:36.999+00,Retribution,dps,96,14,293,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Lucifron,2026-08-16 19:12:19.981+00,Retribution,dps,84,50,299,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Magmadar,2026-08-16 19:15:25.409+00,Retribution,dps,77,70,301,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Majordomo Executus,2026-08-16 19:33:29.173+00,Retribution,dps,80,58,282,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Ragnaros,2026-08-16 19:42:17.027+00,Retribution,dps,93,22,298,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Shazzrah,2026-08-16 18:53:56.806+00,Retribution,dps,55,137,301,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Sorcerer-Thane Thaurissan,2026-08-16 19:26:52.95+00,Retribution,dps,76,75,304,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Sulfuron Harbinger,2026-08-16 19:00:37.398+00,Retribution,dps,92,25,299,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Baron Geddon,2026-08-16 18:50:38.571+00,Retribution,dps,83,61,361,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Basalthar & Smoldaris,2026-08-16 19:18:59.642+00,Retribution,dps,93,25,358,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Garr,2026-08-16 18:45:52.085+00,Retribution,dps,100,1,358,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Golemagg the Incinerator,2026-08-16 19:08:10.43+00,Retribution,dps,95,17,354,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Incindis,2026-08-16 18:35:36.999+00,Retribution,dps,96,14,352,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Lucifron,2026-08-16 19:12:19.981+00,Retribution,dps,86,53,357,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Magmadar,2026-08-16 19:15:25.409+00,Retribution,dps,80,74,359,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Majordomo Executus,2026-08-16 19:33:29.173+00,Retribution,dps,81,65,333,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Ragnaros,2026-08-16 19:42:17.027+00,Retribution,dps,94,22,355,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Shazzrah,2026-08-16 18:53:56.806+00,Retribution,dps,56,161,362,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Sorcerer-Thane Thaurissan,2026-08-16 19:26:52.95+00,Retribution,dps,78,82,362,ok
+Shikiwa,3F2S7Ph3n-w1NiQO,Molten Core,Sulfuron Harbinger,2026-08-16 19:00:37.398+00,Retribution,dps,92,31,357,ok
+Shikiwa,_K03-QOHgyQQAguz,Molten Core,Golemagg the Incinerator,2026-08-25 20:20:31.325+00,Retribution,dps,73,100,362,ok
+Shikiwa,n7IZc3pFx7-vnxIl,Lower Tower of Karazhan,Brood Queen Araxxna,2026-08-25 09:08:37.005+00,Holy,hps,80,17,78,ok
+Shikiwa,n7IZc3pFx7-vnxIl,Lower Tower of Karazhan,Clawlord Howlfang,2026-08-25 08:52:05.117+00,Holy,hps,89,9,78,ok
+Shikiwa,n7IZc3pFx7-vnxIl,Lower Tower of Karazhan,Grizikil,2026-08-25 09:16:54.524+00,Holy,hps,79,18,78,ok
+Shikiwa,n7IZc3pFx7-vnxIl,Lower Tower of Karazhan,Lord Blackwald II,2026-08-25 08:59:43.175+00,Holy,hps,93,6,80,ok
+Shikiwa,n7IZc3pFx7-vnxIl,Lower Tower of Karazhan,Moroes,2026-08-25 09:25:53.503+00,Holy,hps,100,1,77,ok
+Shikiwa,D51XIRmgtaaEfWEc,Molten Core,Garr,2026-08-25 19:59:03.061+00,Retribution,dps,98,7,353,ok
+Shikiwa,D51XIRmgtaaEfWEc,Molten Core,Lucifron,2026-08-25 20:26:34.164+00,Retribution,dps,88,45,357,ok
+Shikiwa,D51XIRmgtaaEfWEc,Molten Core,Majordomo Executus,2026-08-25 20:48:42.805+00,Retribution,dps,74,88,342,ok
+Shikiwa,D51XIRmgtaaEfWEc,Molten Core,Ragnaros,2026-08-25 20:59:12.995+00,Retribution,dps,77,83,357,ok
+Shikiwa,D51XIRmgtaaEfWEc,Molten Core,Sulfuron Harbinger,2026-08-25 20:16:07.623+00,Retribution,dps,81,70,361,ok
+Shikiwa,Y2I1aYJ52gtq---H,Onyxia's Lair,Broodcommander Axelus,2026-09-27 18:47:05.049+00,Holy,hps,96,23,628,ok
+Shikiwa,Y2I1aYJ52gtq---H,Onyxia's Lair,Onyxia,2026-09-27 18:40:29.826+00,Holy,hps,68,195,612,ok
+Shikiwa,Y2I1aYJ52gtq---H,Onyxia's Lair,Broodcommander Axelus,2026-09-27 18:47:05.049+00,Holy,hps,97,30,904,ok
+Shikiwa,Y2I1aYJ52gtq---H,Onyxia's Lair,Onyxia,2026-09-27 18:40:29.826+00,Holy,hps,73,240,890,ok
+Shikiwa,lVJ7Vtwhk5Q0WgIN,Onyxia's Lair,Broodcommander Axelus,2026-08-30 13:31:29.716+00,Holy,hps,88,49,389,ok
+Shikiwa,lVJ7Vtwhk5Q0WgIN,Onyxia's Lair,Onyxia,2026-08-30 13:25:50.168+00,Holy,hps,92,33,377,ok
+Shikiwa,2ad8119c-64a7-4ea6-a457-6534cfa7a89b,Molten Core,Basalthar & Smoldaris,2026-08-30 14:30:38.364+00,Holy,hps,98,8,368,ok
+Shikiwa,2ad8119c-64a7-4ea6-a457-6534cfa7a89b,Molten Core,Lucifron,2026-08-30 14:24:39.233+00,Holy,hps,40,216,360,ok
+Shikiwa,2ad8119c-64a7-4ea6-a457-6534cfa7a89b,Molten Core,Majordomo Executus,2026-08-30 14:45:39.897+00,Holy,hps,69,115,365,ok
+Shikiwa,2ad8119c-64a7-4ea6-a457-6534cfa7a89b,Molten Core,Ragnaros,2026-08-30 14:54:10.143+00,Holy,hps,99,5,360,ok
+Shikiwa,476413fc-7d69-475d-9fbb-9bf99742509d,Onyxia's Lair,Onyxia,2026-09-01 18:48:29.623+00,Holy,hps,96,18,396,ok
+Shikiwa,476413fc-7d69-475d-9fbb-9bf99742509d,Onyxia's Lair,Broodcommander Axelus,2026-09-01 18:57:21.061+00,Holy,hps,80,82,409,ok
+Shikiwa,476413fc-7d69-475d-9fbb-9bf99742509d,Onyxia's Lair,Broodcommander Axelus,2026-09-01 18:57:21.061+00,Holy,hps,84,109,662,ok
+Shikiwa,476413fc-7d69-475d-9fbb-9bf99742509d,Onyxia's Lair,Onyxia,2026-09-01 18:48:29.623+00,Holy,hps,95,31,654,ok
+Shikiwa,doOZ1Kxvqs_U5F0S,Onyxia's Lair,Broodcommander Axelus,2026-08-25 19:31:11.978+00,Retribution,dps,96,13,280,ok
+Shikiwa,doOZ1Kxvqs_U5F0S,Onyxia's Lair,Onyxia,2026-08-25 19:25:38.317+00,Retribution,dps,81,49,257,ok
+Shikiwa,2sAscF0uaUEyv0Mr,Onyxia's Lair,Broodcommander Axelus,2026-08-19 18:42:57.233+00,Retribution,dps,56,115,258,ok
+Shikiwa,iH5aQvQNiLBNYckp,Onyxia's Lair,Onyxia,2026-08-19 18:36:03.799+00,Retribution,dps,85,37,236,ok
+Shikiwa,QjDXl1-iIulgpUdS,Onyxia's Lair,Broodcommander Axelus,2026-09-06 13:11:51.427+00,Holy,hps,95,25,453,ok
+Shikiwa,EgJJaiNdLgIfXEMD,Onyxia's Lair,Onyxia,2026-09-06 13:05:26.339+00,Holy,hps,85,68,440,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Baron Geddon,2026-09-06 13:43:36.059+00,Holy,hps,59,182,439,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Golemagg the Incinerator,2026-09-06 14:00:22.926+00,Holy,hps,45,246,448,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Incindis,2026-09-06 13:25:56.398+00,Holy,hps,53,204,430,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Lucifron,2026-09-06 14:03:21.99+00,Holy,hps,68,142,434,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Magmadar,2026-09-06 14:06:29.392+00,Holy,hps,21,347,441,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Shazzrah,2026-09-06 13:46:23.249+00,Holy,hps,85,67,444,ok
+Shikiwa,I7iE7YQeUsu2uDLw,Molten Core,Sulfuron Harbinger,2026-09-06 13:55:09.1+00,Holy,hps,90,47,443,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Baron Geddon,2026-09-13 19:45:15.475+00,Retribution,dps,87,64,482,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Basalthar & Smoldaris,2026-09-13 20:13:28.241+00,Retribution,dps,90,48,487,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Garr,2026-09-13 19:15:07.396+00,Retribution,dps,21,386,485,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Golemagg the Incinerator,2026-09-13 20:03:49.668+00,Retribution,dps,93,37,479,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Incindis,2026-09-13 19:02:18.743+00,Retribution,dps,30,328,468,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Lucifron,2026-09-13 20:06:21.343+00,Retribution,dps,90,51,480,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Magmadar,2026-09-13 20:10:02.168+00,Retribution,dps,94,30,485,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Majordomo Executus,2026-09-13 20:26:46.055+00,Retribution,dps,85,71,474,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Ragnaros,2026-09-13 20:34:48.223+00,Retribution,dps,89,56,488,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Shazzrah,2026-09-13 19:49:50.829+00,Retribution,dps,50,243,487,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Sorcerer-Thane Thaurissan,2026-09-13 20:20:12.011+00,Retribution,dps,90,48,484,ok
+Shikiwa,Tk5JXK-SK8qge6Au,Molten Core,Sulfuron Harbinger,2026-09-13 19:58:13.328+00,Retribution,dps,68,156,481,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Baron Geddon,2026-09-27 19:13:43.512+00,Holy,hps,77,142,619,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Garr,2026-09-27 19:08:02.715+00,Holy,hps,36,399,618,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Lucifron,2026-09-27 19:30:37.879+00,Holy,hps,71,173,601,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Shazzrah,2026-09-27 19:16:04.941+00,Holy,hps,55,278,618,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Baron Geddon,2026-09-27 19:13:43.512+00,Holy,hps,81,189,1011,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Garr,2026-09-27 19:08:02.715+00,Holy,hps,44,559,996,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Lucifron,2026-09-27 19:30:37.879+00,Holy,hps,72,271,973,ok
+Shikiwa,zwlmb46Mu4ZYry_5,Molten Core,Shazzrah,2026-09-27 19:16:04.941+00,Holy,hps,65,348,1000,ok
+Shikiwa,9263efd7-2eeb-492b-a0cc-71cdaf335874,Onyxia's Lair,Broodcommander Axelus,2026-09-13 18:47:14.58+00,Retribution,dps,78,92,425,ok
+Shikiwa,9263efd7-2eeb-492b-a0cc-71cdaf335874,Onyxia's Lair,Onyxia,2026-09-13 18:40:37.286+00,Retribution,dps,93,30,407,ok
+Shikiwa,nGu8DDyvKuv-IiaL,Onyxia's Lair,Broodcommander Axelus,2026-09-20 18:49:16.821+00,Retribution,dps,87,60,462,ok
+Shikiwa,nGu8DDyvKuv-IiaL,Onyxia's Lair,Onyxia,2026-09-20 18:40:48.564+00,Retribution,dps,42,258,444,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Baron Geddon,2026-09-20 19:24:56.474+00,Retribution,dps,56,230,522,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Basalthar & Smoldaris,2026-09-20 19:49:57.078+00,Retribution,dps,77,124,528,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Garr,2026-09-20 19:18:15.546+00,Retribution,dps,53,250,526,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Golemagg the Incinerator,2026-09-20 19:40:31.078+00,Retribution,dps,83,88,518,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Incindis,2026-09-20 19:04:52.627+00,Retribution,dps,68,161,507,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Lucifron,2026-09-20 19:43:41.88+00,Retribution,dps,90,55,521,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Magmadar,2026-09-20 19:46:43.574+00,Retribution,dps,78,117,524,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Majordomo Executus,2026-09-20 20:04:04.799+00,Retribution,dps,59,212,519,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Ragnaros,2026-09-20 20:11:56.6+00,Retribution,dps,80,109,529,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Shazzrah,2026-09-20 19:27:10.557+00,Retribution,dps,63,195,528,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Sorcerer-Thane Thaurissan,2026-09-20 19:56:39.356+00,Retribution,dps,1,521,527,ok
+Shikiwa,Fckx4eJOVKWw-TMD,Molten Core,Sulfuron Harbinger,2026-09-20 19:35:35.564+00,Retribution,dps,62,201,520,ok
+Shikiwa,dBEXeZLqRRZuwPC2,Onyxia's Lair,Broodcommander Axelus,2026-09-18 19:13:17.688+00,Retribution,dps,69,144,453,ok
+Shikiwa,dBEXeZLqRRZuwPC2,Onyxia's Lair,Onyxia,2026-09-18 18:59:24.034+00,Retribution,dps,90,43,437,ok
+Shikiwa,ey0hVN5tujSxVt5k,Zul'Gurub,Gahz'ranka,2026-10-06 19:50:30.952+00,Retribution,dps,64,13,32,ok
+Shikiwa,ey0hVN5tujSxVt5k,Zul'Gurub,High Priestess Mar'li,2026-10-06 19:20:43.721+00,Retribution,dps,39,32,50,ok
+Shikiwa,ey0hVN5tujSxVt5k,Zul'Gurub,High Priest Venoxis,2026-10-06 19:24:40.257+00,Retribution,dps,53,25,51,ok
+Shikiwa,ey0hVN5tujSxVt5k,Zul'Gurub,Jin'do the Hexxer,2026-10-06 18:37:41.778+00,Retribution,dps,44,32,55,ok
+Shikiwa,PggOWlRT1toA3e6x,Lower Tower of Karazhan,Clawlord Howlfang,2026-10-06 20:31:21.855+00,Retribution,dps,97,4,115,ok
+Shikiwa,PggOWlRT1toA3e6x,Lower Tower of Karazhan,Grizikil,2026-10-06 20:49:23.761+00,Retribution,dps,94,8,122,ok
+Shikiwa,PggOWlRT1toA3e6x,Lower Tower of Karazhan,Moroes,2026-10-06 20:59:30.741+00,Retribution,dps,18,91,110,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Basalthar & Smoldaris,2026-09-27 19:36:54.19+00,Holy,hps,98,23,1001,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Golemagg the Incinerator,2026-09-27 19:26:38.463+00,Holy,hps,93,69,997,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Incindis,2026-09-27 19:00:15.685+00,Holy,hps,98,24,966,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Magmadar,2026-09-27 19:33:37.945+00,Holy,hps,28,712,987,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Majordomo Executus,2026-09-27 19:49:30.832+00,Holy,hps,78,224,998,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Ragnaros,2026-09-27 19:57:36.83+00,Holy,hps,90,102,1011,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Sorcerer-Thane Thaurissan,2026-09-27 19:42:52.939+00,Holy,hps,97,26,1003,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Sulfuron Harbinger,2026-09-27 19:22:16.07+00,Holy,hps,100,5,999,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Basalthar & Smoldaris,2026-09-27 19:36:54.19+00,Holy,hps,97,20,617,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Golemagg the Incinerator,2026-09-27 19:26:38.463+00,Holy,hps,90,62,623,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Incindis,2026-09-27 19:00:15.685+00,Holy,hps,98,14,593,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Magmadar,2026-09-27 19:33:37.945+00,Holy,hps,20,494,616,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Majordomo Executus,2026-09-27 19:49:30.832+00,Holy,hps,70,194,637,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Ragnaros,2026-09-27 19:57:36.83+00,Holy,hps,87,82,635,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Sorcerer-Thane Thaurissan,2026-09-27 19:42:52.939+00,Holy,hps,98,16,619,ok
+Shikiwa,tbc83LF-K-X7Ajl2,Molten Core,Sulfuron Harbinger,2026-09-27 19:22:16.07+00,Holy,hps,99,5,622,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-29 19:06:07.737+00,Retribution,dps,69,40,126,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-29 18:57:51.082+00,Retribution,dps,36,77,119,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Grizikil,2026-09-29 19:15:04.218+00,Retribution,dps,78,28,126,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Lord Blackwald II,2026-09-30 18:47:13.244+00,Retribution,dps,94,9,129,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Moroes,2026-09-29 19:24:50.817+00,Retribution,dps,87,16,115,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Brood Queen Araxxna,2026-09-29 19:06:07.737+00,Retribution,dps,67,39,117,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Clawlord Howlfang,2026-09-29 18:57:51.082+00,Retribution,dps,36,72,111,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Grizikil,2026-09-29 19:15:04.218+00,Retribution,dps,77,27,117,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Lord Blackwald II,2026-09-30 18:47:13.244+00,Retribution,dps,95,8,120,ok
+Shikiwa,WBKwpaQaOaEXinzz,Lower Tower of Karazhan,Moroes,2026-09-29 19:24:50.817+00,Retribution,dps,86,15,106,ok
+Shikiwa,tJ5UymxyeOFGEATR,Zul'Gurub,Bloodlord Mandokir,2026-10-06 19:11:53.58+00,Retribution,dps,45,30,52,ok
+Shikiwa,tJ5UymxyeOFGEATR,Zul'Gurub,Hakkar,2026-10-06 19:45:50.846+00,Retribution,dps,61,21,52,ok
+Shikiwa,tJ5UymxyeOFGEATR,Zul'Gurub,High Priestess Arlokk,2026-10-06 18:45:03.611+00,Retribution,dps,85,9,53,ok
+Shikiwa,tJ5UymxyeOFGEATR,Zul'Gurub,High Priestess Jeklik,2026-10-06 19:36:06.988+00,Retribution,dps,32,36,51,ok
+Shikiwa,tJ5UymxyeOFGEATR,Zul'Gurub,High Priest Thekal,2026-10-06 18:51:47.476+00,Retribution,dps,92,5,51,ok
+Shikiwa,53DIz8crs4lGPjMG,Lower Tower of Karazhan,Brood Queen Araxxna,2026-10-06 20:39:07.032+00,Retribution,dps,79,27,122,ok
+Shikiwa,QK4APH9rVE6KV7m1,Lower Tower of Karazhan,Lord Blackwald II,2026-10-06 20:24:40.242+00,Retribution,dps,54,58,124,ok
+Shikiwa,tfhJfvh9sqFRKzpX,Onyxia's Lair,Broodcommander Axelus,2026-11-04 19:56:15.15+00,Holy,hps,76,204,848,ok
+Shikiwa,tfhJfvh9sqFRKzpX,Onyxia's Lair,Onyxia,2026-11-04 19:49:12.852+00,Holy,hps,85,125,841,ok
+Shikiwa,76ikEZRqpSgq9tEO,Onyxia's Lair,Broodcommander Axelus,2026-11-11 19:44:46.848+00,Protection,dps,97,19,635,ok
+Shikiwa,76ikEZRqpSgq9tEO,Onyxia's Lair,Onyxia,2026-11-11 19:37:34.487+00,Protection,dps,97,18,643,ok
+Shikiwa,293d9d9b-1d31-412e-be4d-999ed31cadc7,Onyxia's Lair,Broodcommander Axelus,2026-10-11 18:43:25.693+00,Retribution,dps,3,508,524,ok
+Shikiwa,293d9d9b-1d31-412e-be4d-999ed31cadc7,Onyxia's Lair,Onyxia,2026-10-11 18:37:15.838+00,Retribution,dps,81,99,508,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Baron Geddon,2026-10-11 19:14:23.401+00,Retribution,dps,43,341,599,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Basalthar & Smoldaris,2026-10-11 19:38:05.845+00,Retribution,dps,77,143,608,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Garr,2026-10-11 19:07:04.722+00,Retribution,dps,44,333,596,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Golemagg the Incinerator,2026-10-11 19:27:38.351+00,Retribution,dps,73,161,602,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Incindis,2026-10-11 18:57:02.584+00,Retribution,dps,85,89,573,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Lucifron,2026-10-11 19:32:20.856+00,Retribution,dps,68,191,599,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Magmadar,2026-10-11 19:34:42.462+00,Retribution,dps,66,208,608,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Majordomo Executus,2026-10-11 19:58:57.292+00,Retribution,dps,76,147,599,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Ragnaros,2026-10-11 20:06:44.286+00,Retribution,dps,56,267,607,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Shazzrah,2026-10-11 19:17:12.289+00,Retribution,dps,67,204,608,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Sorcerer-Thane Thaurissan,2026-10-11 19:52:11.977+00,Retribution,dps,84,96,603,ok
+Shikiwa,d0RQKq4_Lt_Hg_6N,Molten Core,Sulfuron Harbinger,2026-10-11 19:22:52.136+00,Retribution,dps,67,199,601,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Baron Geddon,2026-11-11 20:29:51.01+00,Holy,dps,100,1,325,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Basalthar & Smoldaris,2026-11-11 20:10:16.51+00,Holy,dps,100,1,659,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Garr,2026-11-11 20:24:45.534+00,Holy,dps,100,2,470,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Golemagg the Incinerator,2026-11-11 20:42:29.432+00,Holy,dps,100,1,643,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Incindis,2026-11-11 19:55:26.91+00,Holy,dps,100,2,759,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Lucifron,2026-11-11 20:04:24.863+00,Holy,dps,100,1,747,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Magmadar,2026-11-11 20:07:12.338+00,Holy,dps,100,1,627,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Majordomo Executus,2026-11-11 20:46:52.088+00,Holy,dps,100,1,658,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Ragnaros,2026-11-11 20:54:06.938+00,Holy,dps,100,1,582,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Shazzrah,2026-11-11 20:32:18.629+00,Holy,dps,100,1,460,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Sorcerer-Thane Thaurissan,2026-11-11 20:16:29.451+00,Holy,dps,100,2,800,ok
+Shikiwa,1v2eACmiPDHLJbbU,Molten Core,Sulfuron Harbinger,2026-11-11 20:39:24.374+00,Holy,dps,100,1,739,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Broodlord Lashlayer,2026-11-15 19:56:31.699+00,Holy,dps,100,1,182,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Chromaggus,2026-11-15 20:46:39.278+00,Holy,dps,100,1,158,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Ebonroc,2026-11-15 20:38:15.646+00,Holy,dps,100,1,78,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Ezzel Darkbrewer,2026-11-15 20:33:00.239+00,Holy,dps,100,2,247,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Firemaw,2026-11-15 20:06:45.271+00,Holy,dps,99,2,91,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Flamegor,2026-11-15 20:40:17.818+00,Holy,dps,100,1,158,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Nefarian,2026-11-15 20:55:11.103+00,Holy,dps,100,2,232,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Razorgore the Untamed,2026-11-15 19:36:12.045+00,Holy,dps,100,1,199,ok
+Shikiwa,rxxa-c1Sv3PJmZ4d,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-15 19:39:30.164+00,Holy,dps,100,2,171,ok
+Shikiwa,S_2qoCgYfKs1zmWw,Onyxia's Lair,Broodcommander Axelus,2026-10-18 18:45:41.097+00,Holy,hps,67,238,714,ok
+Shikiwa,S_2qoCgYfKs1zmWw,Onyxia's Lair,Onyxia,2026-10-18 18:39:06.319+00,Holy,hps,80,142,703,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Baron Geddon,2026-11-04 20:30:09.861+00,Holy,hps,43,460,799,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Basalthar & Smoldaris,2026-11-04 20:52:47.725+00,Holy,hps,86,109,792,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Garr,2026-11-04 20:19:45.15+00,Holy,hps,81,155,800,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Golemagg the Incinerator,2026-11-04 20:42:33.882+00,Holy,hps,72,222,792,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Incindis,2026-11-04 20:10:54.623+00,Holy,hps,77,178,759,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Lucifron,2026-11-04 20:47:21.556+00,Holy,hps,92,66,775,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Magmadar,2026-11-04 20:50:21.337+00,Holy,hps,67,264,792,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Majordomo Executus,2026-11-04 21:05:45.538+00,Holy,hps,45,440,799,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Ragnaros,2026-11-04 21:13:48.598+00,Holy,hps,50,404,809,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Shazzrah,2026-11-04 20:32:22.58+00,Holy,hps,71,231,798,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Sorcerer-Thane Thaurissan,2026-11-04 20:59:20.103+00,Holy,hps,75,195,788,ok
+Shikiwa,1-Bhp1ErUnTe-zIi,Molten Core,Sulfuron Harbinger,2026-11-04 20:37:28.542+00,Holy,hps,85,118,800,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Baron Geddon,2026-10-18 19:14:47.191+00,Holy,hps,50,353,705,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Basalthar & Smoldaris,2026-10-18 19:36:29.615+00,Holy,hps,71,202,704,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Garr,2026-10-18 19:10:09.012+00,Holy,dps,8,347,377,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Golemagg the Incinerator,2026-10-18 19:27:57.077+00,Holy,hps,41,416,699,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Incindis,2026-10-18 19:00:22.074+00,Holy,hps,58,282,673,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Lucifron,2026-10-18 19:32:05.957+00,Holy,hps,71,199,692,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Magmadar,2026-10-18 19:34:13.582+00,Holy,hps,15,599,703,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Majordomo Executus,2026-10-18 19:49:37.935+00,Holy,hps,33,481,713,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Ragnaros,2026-10-18 19:58:01.926+00,Holy,hps,88,88,723,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Shazzrah,2026-10-18 19:17:46.507+00,Holy,hps,55,316,700,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Sorcerer-Thane Thaurissan,2026-10-18 19:42:23.2+00,Holy,hps,88,82,702,ok
+Shikiwa,jjsJVvfL97O9YZTK,Molten Core,Sulfuron Harbinger,2026-10-18 19:23:17.146+00,Holy,hps,54,327,702,ok
+Shikiwa,hpio34eNMJvzk3xU,Zul'Gurub,Bloodlord Mandokir,2026-10-15 19:09:18.697+00,Retribution,dps,62,55,141,ok
+Shikiwa,hpio34eNMJvzk3xU,Zul'Gurub,Hakkar,2026-10-15 19:49:22.525+00,Retribution,dps,61,57,143,ok
+Shikiwa,hpio34eNMJvzk3xU,Zul'Gurub,High Priestess Jeklik,2026-10-15 19:35:30.433+00,Retribution,dps,32,96,140,ok
+Shikiwa,hpio34eNMJvzk3xU,Zul'Gurub,High Priestess Mar'li,2026-10-15 19:18:22.689+00,Retribution,dps,40,81,133,ok
+Shikiwa,hpio34eNMJvzk3xU,Zul'Gurub,High Priest Venoxis,2026-10-15 19:22:31.619+00,Retribution,dps,59,59,142,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Broodlord Lashlayer,2026-12-13 19:50:46.342+00,Holy,dps,100,1,454,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Chromaggus,2026-12-13 20:30:30.198+00,Holy,dps,100,1,392,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Ebonroc,2026-12-13 20:21:46.821+00,Holy,dps,100,1,166,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Ezzel Darkbrewer,2026-12-13 20:15:01.718+00,Holy,dps,100,1,636,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Firemaw,2026-12-13 19:57:32.428+00,Holy,dps,100,1,225,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Flamegor,2026-12-13 20:24:18.393+00,Holy,dps,100,2,416,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Nefarian,2026-12-13 20:37:28.889+00,Holy,dps,100,2,623,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Razorgore the Untamed,2026-12-13 19:29:09.985+00,Holy,dps,100,2,510,ok
+Shikiwa,WtNjqsubw4zQAL46,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-13 19:32:26.291+00,Holy,dps,100,1,449,ok
+Shikiwa,ifNf5cKMB9GBFGy1,Onyxia's Lair,Broodcommander Axelus,2026-10-24 19:02:35.629+00,Holy,hps,50,384,760,ok
+Shikiwa,ifNf5cKMB9GBFGy1,Onyxia's Lair,Onyxia,2026-10-24 18:42:29.095+00,Holy,hps,69,235,748,ok
+Shikiwa,kX9oBntRB5UV2oEq,Onyxia's Lair,Broodcommander Axelus,2026-10-25 19:46:44.783+00,Holy,hps,67,257,769,ok
+Shikiwa,kX9oBntRB5UV2oEq,Onyxia's Lair,Onyxia,2026-10-25 19:37:41.437+00,Holy,hps,84,124,756,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Baron Geddon,2026-10-25 20:20:07.429+00,Holy,hps,76,179,738,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Basalthar & Smoldaris,2026-10-25 20:44:58.126+00,Holy,hps,46,400,733,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Garr,2026-10-25 20:15:02.355+00,Holy,hps,82,132,738,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Golemagg the Incinerator,2026-10-25 20:35:14.501+00,Holy,hps,92,61,732,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Incindis,2026-10-25 20:03:34.096+00,Holy,hps,96,32,703,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Lucifron,2026-10-25 20:39:28.309+00,Holy,hps,27,527,720,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Magmadar,2026-10-25 20:42:32.941+00,Holy,hps,84,115,733,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Majordomo Executus,2026-10-25 20:58:05.883+00,Holy,hps,45,407,736,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Ragnaros,2026-10-25 21:06:33.825+00,Holy,hps,85,115,749,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Shazzrah,2026-10-25 20:23:20.57+00,Holy,hps,71,212,734,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Sorcerer-Thane Thaurissan,2026-10-25 20:51:07.689+00,Holy,hps,72,207,731,ok
+Shikiwa,l-eSqxfUuROT4-Mz,Molten Core,Sulfuron Harbinger,2026-10-25 20:31:11.243+00,Holy,hps,62,280,735,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,Bloodlord Mandokir,2026-10-26 15:30:41.937+00,Holy,hps,21,268,338,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,Gahz'ranka,2026-10-26 15:17:46.503+00,Holy,dps,100,1,182,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,Hakkar,2026-10-26 15:58:28.349+00,Holy,hps,58,148,349,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,High Priestess Arlokk,2026-10-26 15:14:30.983+00,Holy,dps,99,3,305,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,High Priestess Jeklik,2026-10-26 15:48:04.816+00,Holy,hps,25,256,341,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,High Priestess Mar'li,2026-10-26 15:37:09.726+00,Holy,hps,11,264,295,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,High Priest Thekal,2026-10-26 15:21:12.483+00,Holy,dps,99,4,300,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,High Priest Venoxis,2026-10-26 15:40:03.815+00,Holy,dps,22,190,241,ok
+Shikiwa,5sFgbayJRdwP2HrH,Zul'Gurub,Jin'do the Hexxer,2026-10-26 15:10:17.153+00,Holy,hps,54,152,331,ok
+Shikiwa,vH4dbOri6CtFNseR,Lower Tower of Karazhan,Lord Blackwald II,2026-11-17 21:14:38.241+00,Protection,dps,72,83,293,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Baron Geddon,2026-11-18 20:22:19.344+00,Holy,dps,100,1,340,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Basalthar & Smoldaris,2026-11-18 19:59:55.817+00,Holy,dps,100,2,682,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Garr,2026-11-18 20:18:28.156+00,Holy,dps,98,9,490,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Golemagg the Incinerator,2026-11-18 20:33:57.821+00,Holy,dps,100,2,672,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Incindis,2026-11-18 19:50:23.057+00,Holy,dps,100,1,784,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Lucifron,2026-11-18 19:55:25.756+00,Holy,dps,100,2,775,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Magmadar,2026-11-18 19:57:51.894+00,Holy,dps,100,1,634,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Majordomo Executus,2026-11-18 20:39:07.571+00,Holy,dps,100,2,669,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Ragnaros,2026-11-18 20:46:02.018+00,Holy,dps,100,2,598,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Shazzrah,2026-11-18 20:24:35.408+00,Holy,dps,99,4,490,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Sorcerer-Thane Thaurissan,2026-11-18 20:09:54.341+00,Holy,dps,100,1,833,ok
+Shikiwa,14t2KAMMe0O0DH1b,Molten Core,Sulfuron Harbinger,2026-11-18 20:31:00.57+00,Holy,dps,100,2,772,ok
+Shikiwa,j5MOwdNt-_A3Qobf,Lower Tower of Karazhan,Brood Queen Araxxna,2026-11-17 21:34:51.338+00,Protection,dps,80,59,294,ok
+Shikiwa,j5MOwdNt-_A3Qobf,Lower Tower of Karazhan,Clawlord Howlfang,2026-11-17 21:26:48.878+00,Protection,dps,51,149,300,ok
+Shikiwa,j5MOwdNt-_A3Qobf,Lower Tower of Karazhan,Grizikil,2026-11-17 21:43:51.667+00,Protection,dps,89,34,297,ok
+Shikiwa,j5MOwdNt-_A3Qobf,Lower Tower of Karazhan,Moroes,2026-11-17 21:55:45.53+00,Protection,dps,83,52,302,ok
+Shikiwa,3aP30UYb_DPAsRmO,Onyxia's Lair,Broodcommander Axelus,2026-11-18 19:40:53.247+00,Holy,dps,100,1,844,ok
+Shikiwa,3aP30UYb_DPAsRmO,Onyxia's Lair,Onyxia,2026-11-18 19:35:40.362+00,Holy,dps,100,1,878,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Baron Geddon,2026-10-28 19:45:48.238+00,Holy,dps,99,4,307,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Basalthar & Smoldaris,2026-10-28 20:12:33.633+00,Holy,dps,100,1,598,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Garr,2026-10-28 19:40:29.773+00,Holy,dps,100,2,408,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Golemagg the Incinerator,2026-10-28 20:01:45.113+00,Holy,dps,100,1,569,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Incindis,2026-10-28 19:31:27.843+00,Holy,dps,100,2,667,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Lucifron,2026-10-28 20:06:08.927+00,Holy,dps,100,1,666,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Magmadar,2026-10-28 20:09:24.489+00,Holy,dps,100,1,573,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Majordomo Executus,2026-10-28 20:24:52.018+00,Holy,dps,100,1,595,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Ragnaros,2026-10-28 20:34:25.831+00,Holy,dps,100,1,529,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Shazzrah,2026-10-28 19:49:34.542+00,Holy,dps,100,3,418,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Sorcerer-Thane Thaurissan,2026-10-28 20:19:05.912+00,Holy,dps,100,1,722,ok
+Shikiwa,oD8tibfXMdhubdo3,Molten Core,Sulfuron Harbinger,2026-10-28 19:57:23.53+00,Holy,dps,100,3,666,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,Bloodlord Mandokir,2026-10-30 20:05:31.072+00,Holy,dps,100,1,317,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,Gahz'ranka,2026-10-30 19:51:14.405+00,Holy,dps,100,1,210,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,Hakkar,2026-10-30 20:32:30.557+00,Holy,dps,100,1,385,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,High Priestess Arlokk,2026-10-30 19:48:01.359+00,Holy,dps,100,1,357,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,High Priestess Jeklik,2026-10-30 20:24:25.21+00,Holy,dps,100,1,215,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,High Priestess Mar'li,2026-10-30 20:13:27.054+00,Holy,dps,100,1,272,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,High Priest Thekal,2026-10-30 19:56:04.748+00,Holy,dps,71,101,346,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,High Priest Venoxis,2026-10-30 20:17:37.882+00,Holy,dps,100,1,281,ok
+Shikiwa,rCkH8ZmELpZ7Fcuj,Zul'Gurub,Jin'do the Hexxer,2026-10-30 19:41:55.09+00,Holy,dps,99,3,321,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Broodlord Lashlayer,2026-11-08 20:00:10.439+00,Holy,dps,100,1,115,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Chromaggus,2026-11-08 21:12:02.814+00,Holy,dps,100,1,99,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Ebonroc,2026-11-08 20:42:16.033+00,Holy,dps,100,1,52,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Firemaw,2026-11-08 20:11:16.631+00,Holy,dps,100,1,60,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Flamegor,2026-11-08 20:45:13.881+00,Holy,dps,100,1,97,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Nefarian,2026-11-08 21:23:30.54+00,Holy,dps,100,1,137,ok
+Shikiwa,y2CmQAWrFv2bG6a6,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-08 19:41:26.319+00,Holy,dps,100,1,104,ok
+Shikiwa,OkY9KJD6qZ94hYS6,Blackwing Lair,Ezzel Darkbrewer,2026-11-08 20:36:39.978+00,Holy,dps,100,1,146,ok
+Shikiwa,OkY9KJD6qZ94hYS6,Blackwing Lair,Razorgore the Untamed,2026-11-08 19:36:57.136+00,Holy,dps,100,1,140,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Broodlord Lashlayer,2026-11-29 19:50:29.165+00,Holy,dps,99,4,315,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Chromaggus,2026-11-29 20:32:11.978+00,Holy,dps,99,3,272,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Ebonroc,2026-11-29 20:23:57.772+00,Holy,dps,100,1,120,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Ezzel Darkbrewer,2026-11-29 20:19:51.066+00,Holy,dps,99,4,441,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Firemaw,2026-11-29 19:57:42.504+00,Holy,dps,100,2,163,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Flamegor,2026-11-29 20:25:56.225+00,Holy,dps,100,1,284,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Nefarian,2026-11-29 20:40:34.808+00,Holy,dps,99,4,430,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Razorgore the Untamed,2026-11-29 19:34:18.357+00,Holy,dps,100,2,350,ok
+Shikiwa,7NecBiyT9SACAtfT,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-29 19:36:55.481+00,Holy,dps,100,1,304,ok
+Shikiwa,m3MJM6tVt6e8296x,Blackwing Lair,Razorgore the Untamed,2026-11-01 18:05:22.041+00,Holy,hps,42,15,24,ok
+Shikiwa,m3MJM6tVt6e8296x,Blackwing Lair,Vaelastrasz the Corrupt,2026-11-01 18:13:56.251+00,Holy,hps,37,14,20,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,Bloodlord Mandokir,2026-11-24 20:05:52.659+00,Holy,dps,100,1,515,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,Gahz'ranka,2026-11-24 19:51:57.829+00,Holy,dps,100,1,347,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,Hakkar,2026-11-24 20:32:32.898+00,Holy,dps,100,1,623,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,High Priestess Arlokk,2026-11-24 19:48:02.96+00,Holy,dps,100,2,574,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,High Priestess Jeklik,2026-11-24 20:24:03.784+00,Holy,dps,99,4,340,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,High Priestess Mar'li,2026-11-24 20:12:57.444+00,Holy,dps,100,1,420,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,High Priest Thekal,2026-11-24 19:56:10.892+00,Holy,dps,100,1,563,ok
+Shikiwa,kiNXUSs-kS9SYwRO,Zul'Gurub,High Priest Venoxis,2026-11-24 20:16:09.567+00,Holy,dps,100,1,442,ok
+Shikiwa,J7ippVIky_A5eidI,Onyxia's Lair,Broodcommander Axelus,2026-11-25 19:45:23.473+00,Holy,dps,100,1,877,ok
+Shikiwa,J7ippVIky_A5eidI,Onyxia's Lair,Onyxia,2026-11-25 19:38:56.467+00,Holy,dps,100,1,920,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Baron Geddon,2026-11-25 20:23:42.343+00,Holy,dps,100,1,361,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Basalthar & Smoldaris,2026-11-25 20:07:21.375+00,Holy,dps,100,2,712,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Garr,2026-11-25 20:20:02.912+00,Holy,dps,100,2,512,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Golemagg the Incinerator,2026-11-25 20:34:10.858+00,Holy,dps,100,1,705,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Incindis,2026-11-25 19:57:43.269+00,Holy,dps,100,1,813,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Lucifron,2026-11-25 20:02:56.649+00,Holy,dps,100,2,805,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Magmadar,2026-11-25 20:05:07.388+00,Holy,dps,100,3,666,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Majordomo Executus,2026-11-25 20:38:48.991+00,Holy,dps,100,2,701,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Ragnaros,2026-11-25 20:45:44.761+00,Holy,dps,98,13,616,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Shazzrah,2026-11-25 20:26:27.805+00,Holy,dps,100,1,509,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Sorcerer-Thane Thaurissan,2026-11-25 20:12:31.095+00,Holy,dps,100,1,867,ok
+Shikiwa,zRgD8mC-hrt15LeD,Molten Core,Sulfuron Harbinger,2026-11-25 20:30:58.509+00,Holy,dps,100,2,793,ok
+Shikiwa,aH8uKoRVUn8Yqndh,Onyxia's Lair,Broodcommander Axelus,2026-12-02 19:44:16.633+00,Holy,dps,100,1,891,ok
+Shikiwa,aH8uKoRVUn8Yqndh,Onyxia's Lair,Onyxia,2026-12-02 19:37:48.406+00,Holy,dps,100,3,937,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Baron Geddon,2026-12-02 20:30:51.905+00,Holy,dps,100,1,369,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Basalthar & Smoldaris,2026-12-02 20:12:50.61+00,Holy,dps,100,2,730,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Garr,2026-12-02 20:26:37.781+00,Holy,dps,100,1,526,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Golemagg the Incinerator,2026-12-02 20:43:17.053+00,Holy,dps,100,3,722,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Incindis,2026-12-02 20:02:36.607+00,Holy,dps,100,1,846,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Lucifron,2026-12-02 20:07:25.153+00,Holy,dps,100,5,826,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Magmadar,2026-12-02 20:09:42.393+00,Holy,dps,100,4,671,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Majordomo Executus,2026-12-02 20:47:02.323+00,Holy,dps,100,3,713,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Ragnaros,2026-12-02 20:52:35.683+00,Holy,dps,100,2,621,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Shazzrah,2026-12-02 20:32:46.322+00,Holy,dps,100,1,525,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Sorcerer-Thane Thaurissan,2026-12-02 20:19:14.78+00,Holy,dps,100,3,882,ok
+Shikiwa,jHUCilPGUzoSfcjO,Molten Core,Sulfuron Harbinger,2026-12-02 20:39:04.167+00,Holy,dps,100,1,806,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Chromaggus,2026-12-06 20:45:49.537+00,Holy,hps,41,356,603,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Ezzel Darkbrewer,2026-12-06 20:31:28.546+00,Holy,hps,69,188,597,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Nefarian,2026-12-06 20:53:01.622+00,Holy,hps,99,5,587,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Razorgore the Untamed,2026-12-06 19:34:22.767+00,Holy,hps,68,198,613,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Chromaggus,2026-12-06 20:45:49.537+00,Holy,hps,55,573,1270,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Ezzel Darkbrewer,2026-12-06 20:31:28.546+00,Holy,hps,79,271,1269,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Nefarian,2026-12-06 20:53:01.622+00,Holy,hps,100,7,1255,ok
+Shikiwa,WYIWI5_cb59DEcU5,Blackwing Lair,Razorgore the Untamed,2026-12-06 19:34:22.767+00,Holy,hps,78,283,1261,ok
+Shikiwa,8ERaeI1KArTeeb79,Blackwing Lair,Ebonroc,2026-12-06 20:37:16.413+00,Holy,hps,81,111,590,ok
+Shikiwa,oUya8b1goZZqc6ct,Blackwing Lair,Flamegor,2026-12-06 20:39:57.833+00,Holy,hps,29,426,596,ok
+Shikiwa,oUya8b1goZZqc6ct,Blackwing Lair,Vaelastrasz the Corrupt,2026-12-06 19:36:55.914+00,Holy,hps,94,37,610,ok
+Shikiwa,l9u4rMrvxxgiBPMY,Onyxia's Lair,Broodcommander Axelus,2026-12-09 19:42:47.427+00,Holy,hps,85,153,983,ok
+Shikiwa,l9u4rMrvxxgiBPMY,Onyxia's Lair,Onyxia,2026-12-09 19:37:16.357+00,Holy,hps,95,47,971,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Basalthar & Smoldaris,2026-12-09 20:05:32.19+00,Holy,hps,60,389,975,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Garr,2026-12-09 20:20:14.136+00,Holy,hps,35,648,990,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Golemagg the Incinerator,2026-12-09 20:42:45.29+00,Holy,hps,76,242,997,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Incindis,2026-12-09 19:55:18.766+00,Holy,hps,57,411,958,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Lucifron,2026-12-09 20:01:04.39+00,Holy,hps,75,249,976,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Magmadar,2026-12-09 20:03:21.007+00,Holy,hps,80,197,987,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Majordomo Executus,2026-12-09 20:46:55.413+00,Holy,hps,21,779,985,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Ragnaros,2026-12-09 20:54:47.592+00,Holy,hps,91,93,996,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Shazzrah,2026-12-09 20:29:05.509+00,Holy,hps,68,320,989,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Sorcerer-Thane Thaurissan,2026-12-09 20:11:04.742+00,Holy,hps,75,240,968,ok
+Shikiwa,5tWkUIbHHNIWs1gD,Molten Core,Sulfuron Harbinger,2026-12-09 20:33:18.543+00,Holy,hps,89,112,1001,ok
+Shikiwa,3hmhxR2OMyCVk9l2,Blackwing Lair,Broodlord Lashlayer,2026-12-06 19:50:41.632+00,Holy,hps,99,10,608,ok
+Shikiwa,3hmhxR2OMyCVk9l2,Blackwing Lair,Firemaw,2026-12-06 20:11:50.005+00,Holy,hps,92,52,599,ok
+Shikiwa,TVEmL4w86k1PenqC,Onyxia's Lair,Broodcommander Axelus,2026-12-16 19:42:32.383+00,Holy,dps,100,2,929,ok
+Shikiwa,Lm3e85YxV3gOxVSr,Onyxia's Lair,Onyxia,2026-12-16 19:37:25.254+00,Holy,dps,100,4,987,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Baron Geddon,2026-12-16 20:25:24.024+00,Holy,hps,82,183,991,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Basalthar & Smoldaris,2026-12-16 20:08:41.701+00,Holy,hps,45,544,988,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Garr,2026-12-16 20:21:48.268+00,Holy,hps,70,297,1001,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Golemagg the Incinerator,2026-12-16 20:41:37.83+00,Holy,hps,76,249,1015,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Incindis,2026-12-16 19:57:06.941+00,Holy,hps,64,348,968,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Lucifron,2026-12-16 20:03:57.507+00,Holy,hps,86,143,986,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Magmadar,2026-12-16 20:06:18.443+00,Holy,hps,80,197,998,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Majordomo Executus,2026-12-16 20:46:37.963+00,Holy,hps,45,552,1003,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Ragnaros,2026-12-16 20:52:57.216+00,Holy,hps,92,80,1010,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Shazzrah,2026-12-16 20:28:43.034+00,Holy,hps,42,581,1004,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Sorcerer-Thane Thaurissan,2026-12-16 20:13:44.986+00,Holy,hps,86,139,975,ok
+Shikiwa,Hve9oJgbctlCgsTX,Molten Core,Sulfuron Harbinger,2026-12-16 20:33:21.143+00,Holy,hps,65,361,1015,ok
