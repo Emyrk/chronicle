@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ALGALON, HARD, algalon, algalonKill, characters, clock, day, firsts, groups, hardBosses, hardKills, mean, namesOf, pulls, pullsOf, runs, shortBoss, tuggin10, tuggin25, weeks, zeug10, zeug25, type Run } from "../data/ulduar";
+import { ALGALON, HARD, algalon, algalonKill, characters, day, firsts, groups, hardBosses, namesOf, pulls, pullsOf, runs, shortBoss, tuggin10, tuggin25, weeks, zeug10, zeug25, type Run } from "../data/ulduar";
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
 import { UlduarAlgalon, UlduarWipes } from "./UlduarAlgalon";
@@ -22,26 +22,12 @@ const contents = [
 // The raid a team ran on a given UTC date.
 const on = (items: Run[], date: string) => items.find((run) => run.start.startsWith(date))!;
 const algalonPulls = (run: Run) => pullsOf(run).filter((p) => p.boss === ALGALON);
-const most = (items: Run[], until: string) => Math.max(...items.filter((run) => run.start < until).map(hardKills));
 const hardTotal = pulls.filter((p) => p.win && p.mode === "hard").length;
 const killPull = tuggin10.flatMap(algalonPulls).filter((p) => p.start <= algalonKill.start).length;
 const bigNights = tuggin25.map(algalonPulls).filter((rows) => rows.length > 0);
-const average = (rows: { ms: number }[]) => mean(rows.map((p) => p.ms));
-const longest = (rows: { ms: number }[]) => Math.max(...rows.map((p) => p.ms));
-// Hard modes a raid had killed at least once before a date.
-const learned = (group: number, until: string) => [...firsts[group].values()].filter((pull) => pull.start < until).length;
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const zeugBig = words[firsts[2].size];
 const missing = hardBosses.filter((boss) => !firsts[2].has(boss)).map(shortBoss);
-
-// A before-and-after figure. The arrow is the direction, the colour is whether that is good.
-const tick = (label: string, from: number, to: number, better: "lower" | "higher", show: (n: number) => string | number = (n) => n) => ({
-  label,
-  from: show(from),
-  to: show(to),
-  up: to > from,
-  good: better === "lower" ? to < from : to > from,
-});
 
 // Each step shades its weeks of the team's chart.
 const journeys = [
@@ -58,13 +44,8 @@ const journeys = [
         when: "September 10 to October 17",
         from: "2026-09-07",
         to: "2026-10-21",
-        title: "Learning the raid",
-        text: "The 25 starts on normal, then adds one hard mode a week from September 24. The 10-player groups take hard modes from the first night.",
-        ticks: [
-          tick("25-player bosses", tuggin25[0].kills, on(tuggin25, "2026-10-08").kills, "higher"),
-          tick("10-player hard kills", hardKills(tuggin10[0]), most(tuggin10, "2026-10-15"), "higher"),
-          tick("10-player hard modes learned", learned(1, "2026-09-15"), learned(1, "2026-10-21"), "higher"),
-        ],
+        title: "The 10 starts on hard modes, the 25 on normal",
+        text: "The 10-player groups kill two hard modes on their first night and seven by October 10. The 25 clears on normal for two weeks, then adds one hard mode a week.",
       },
       {
         when: "October 22 to 29",
@@ -72,11 +53,6 @@ const journeys = [
         to: "2026-11-04",
         title: "The 25 switches to hard modes",
         text: `Seven hard kills on October 22 and all nine a week later, with ${on(tuggin25, "2026-10-29").wipes} wipes each night. The 10 finishes its own set on October 26.`,
-        ticks: [
-          tick("25-player hard kills", hardKills(on(tuggin25, "2026-10-01")), hardKills(on(tuggin25, "2026-10-29")), "higher"),
-          tick("25-player wipes", on(tuggin25, "2026-10-01").wipes, on(tuggin25, "2026-10-29").wipes, "lower"),
-          tick("10-player hard kills", most(tuggin10, "2026-10-15"), hardKills(on(tuggin10, "2026-10-26")), "higher"),
-        ],
       },
       {
         when: "November 19 to December 10",
@@ -84,10 +60,6 @@ const journeys = [
         to: "2026-12-31",
         title: "On to Algalon",
         text: `A 10-player group kills him on November 23, on pull ${killPull}. The 25 has ${bigNights.flat().length} wipes over three nights, and its pulls last about a minute longer than on the first.`,
-        ticks: [
-          tick("25-player average pull", average(bigNights[0]), average(bigNights[2]), "higher", clock),
-          tick("25-player longest pull", longest(bigNights[0]), longest(bigNights.slice(1).flat()), "higher", clock),
-        ],
       },
     ],
   },
@@ -104,12 +76,8 @@ const journeys = [
         when: "September 13 to October 8",
         from: "2026-09-07",
         to: "2026-10-14",
-        title: "Normal clears",
+        title: "Mostly normal",
         text: "The 10 has three hard kills on September 29 and the 25 takes XT-002 on hard on October 4. Four of these logs name no mode.",
-        ticks: [
-          tick("25-player bosses", zeug25[0].kills, on(zeug25, "2026-10-04").kills, "higher"),
-          tick("10-player hard modes learned", learned(3, "2026-09-23"), learned(3, "2026-10-14"), "higher"),
-        ],
       },
       {
         when: "October 15 to November 12",
@@ -117,10 +85,6 @@ const journeys = [
         to: "2026-11-18",
         title: "The 10 takes the hard modes",
         text: `Eight hard kills on October 15, every one but Yogg-Saron. He falls on November 12, with ${algalonPulls(on(zeug10, "2026-11-12")).length} pulls on Algalon the same night.`,
-        ticks: [
-          tick("10-player hard kills", hardKills(on(zeug10, "2026-09-29")), hardKills(on(zeug10, "2026-11-12")), "higher"),
-          tick("10-player hard modes learned", learned(3, "2026-10-14"), learned(3, "2026-11-18"), "higher"),
-        ],
       },
       {
         when: "November 29",
@@ -128,10 +92,6 @@ const journeys = [
         to: "2026-12-02",
         title: "The 25 follows",
         text: `Seven hard kills in one night. ${missing.join(" and ")} are the two left.`,
-        ticks: [
-          tick("25-player hard kills", hardKills(on(zeug25, "2026-11-08")), hardKills(on(zeug25, "2026-11-29")), "higher"),
-          tick("25-player hard modes learned", learned(2, "2026-11-25"), learned(2, "2026-12-02"), "higher"),
-        ],
       },
     ],
   },
@@ -170,20 +130,6 @@ function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
             <p className="text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">{item.when}</p>
             <p className="font-wow text-xl">{item.title}</p>
             <p className="mt-1 text-sm leading-6 text-stone-300">{item.text}</p>
-            <dl className="mt-2 grid grid-cols-1 gap-2 tabular-nums sm:grid-cols-3">
-              {item.ticks.map(({ label, from, to, up, good }) => (
-                <div key={label} className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
-                  <dt className="truncate text-xs text-muted-foreground">{label}</dt>
-                  <dd className="flex items-baseline gap-x-2 text-sm">
-                    <span>
-                      <span className="text-muted-foreground">{from} → </span>
-                      <span className="font-semibold">{to}</span>
-                    </span>
-                    <span className="font-semibold" style={{ color: good ? "#7bd88f" : "#e07a5f" }}>{up ? "▲" : "▼"}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </li>
         ))}
       </ol>
