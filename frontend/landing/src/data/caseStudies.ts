@@ -4,6 +4,14 @@
  */
 export const caseStudies = [
   {
+    href: "/case-studies/zug-zug-ulduar/",
+    logo: "/case-studies/zug-zug-logo.webp",
+    name: "Zug Zug", alt: "Zug Zug guild logo",
+    eyebrow: "ChromieCraft · Ulduar · 15 weeks",
+    title: "How Zug Zug’s two raid teams worked through Ulduar’s hard modes",
+    summary: "Two raid teams, four raids a week. Follow each team’s hard-mode progress, learned in 10-player first, and both Algalon kills.",
+  },
+  {
     href: "/case-studies/welf/",
     logo: "/case-studies/welf.svg",
     name: "Welf", alt: "",

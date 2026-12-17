@@ -42,6 +42,7 @@ export default defineConfig({
         ads: "ads/index.html",
         privacy: "privacy/index.html",
         caseStudies: "case-studies/index.html",
+        ulduar: "case-studies/zug-zug-ulduar/index.html",
         welf: "case-studies/welf/index.html",
         zugZug: "case-studies/zug-zug-blackwing-lair/index.html",
         skullEmoji: "case-studies/skull-emoji-molten-core/index.html",

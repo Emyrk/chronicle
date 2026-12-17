@@ -27,7 +27,7 @@ export function StudySection({
       id={id}
       aria-labelledby={`${id}-title`}
       // Alternate sections sit on a lighter band, so it is obvious where one ends and the next begins.
-      className="grid scroll-mt-5 items-start gap-5 rounded-lg px-4 py-8 even:bg-white/[0.045] sm:px-6 xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-10"
+      className={`grid scroll-mt-5 items-start gap-5 rounded-lg px-4 py-8 even:bg-white/[0.045] sm:px-6 ${insight ? "xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-10" : ""}`}
     >
       <div className="min-w-0">
         {title && (
