@@ -17,17 +17,25 @@ const contents = [
   ["conclusion", "Conclusion"],
 ];
 
-// The raid a team ran on a given UTC date.
-const on = (items: Run[], date: string) => items.find((run) => run.start.startsWith(date))!;
 const algalonPulls = (run: Run) => pullsOf(run).filter((p) => p.boss === ALGALON);
 const hardTotal = pulls.filter((p) => p.win && p.mode === "hard").length;
 const killPull = tuggin10.flatMap(algalonPulls).filter((p) => p.start <= algalonKill.start).length;
 const bigNights = tuggin25.map(algalonPulls).filter((rows) => rows.length > 0);
+const days = (from: string, to: string) => Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 86400e3);
+// How far a team's 25 trailed its 10 on each hard mode both have killed. Negative: the 25 was first.
+const lead = (team: number) => {
+  const gaps = hardBosses.flatMap((boss) => {
+    const [large, ten] = [firsts[team * 2].get(boss), firsts[team * 2 + 1].get(boss)];
+    return large && ten ? [{ boss: shortBoss(boss), gap: days(ten.start, large.start) }] : [];
+  });
+  const behind = gaps.filter(({ gap }) => gap > 0).map(({ gap }) => gap);
+  return { both: gaps.length, ahead: behind.length, min: Math.min(...behind), max: Math.max(...behind), early: gaps.filter(({ gap }) => gap < 0) };
+};
+const [tugginLead, zeugLead] = [lead(0), lead(1)];
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const zeugBig = words[firsts[2].size];
 const missing = hardBosses.filter((boss) => !firsts[2].has(boss)).map(shortBoss);
 
-// Each step shades its weeks of the team's chart.
 const journeys = [
   {
     id: "tuggin",
@@ -35,31 +43,8 @@ const journeys = [
     kind: "NA raid team · 25-player on Thursdays, about 01:00 UTC",
     big: tuggin25,
     small: tuggin10,
-    insight: "All nine hard modes in both sizes by October 29",
-    takeaway: `The 10-player groups had every hard mode by October 26. The 25 went from two hard kills a night to nine in four weeks, then moved on to Algalon.`,
-    steps: [
-      {
-        when: "September 10 to October 17",
-        from: "2026-09-07",
-        to: "2026-10-21",
-        title: "The 10 starts on hard modes, the 25 on normal",
-        text: "The 10-player groups kill two hard modes on their first night and seven by October 10. The 25 clears on normal for two weeks, then adds one hard mode a week.",
-      },
-      {
-        when: "October 22 to 29",
-        from: "2026-10-21",
-        to: "2026-11-04",
-        title: "The 25 switches to hard modes",
-        text: `Seven hard kills on October 22 and all nine a week later, with ${on(tuggin25, "2026-10-29").wipes} wipes each night. The 10 finishes its own set on October 26.`,
-      },
-      {
-        when: "November 19 to December 10",
-        from: "2026-11-18",
-        to: "2026-12-31",
-        title: "On to Algalon",
-        text: `A 10-player group kills him on November 23, on pull ${killPull}. The 25 has ${bigNights.flat().length} wipes over three nights, and its pulls last about a minute longer than on the first.`,
-      },
-    ],
+    insight: `The 10 was ahead on ${words[tugginLead.ahead]} of ${words[tugginLead.both]} hard modes`,
+    takeaway: `The 25 got each one ${tugginLead.min} to ${tugginLead.max} days after the 10. ${tugginLead.early.map(({ boss, gap }) => `${boss} is the exception: the 25 killed it ${words[-gap]} days earlier.`).join(" ")} Both had all nine by October 29.`,
   },
   {
     id: "zeug",
@@ -67,40 +52,14 @@ const journeys = [
     kind: "EU raid team · 25-player on Sundays, about 17:30 UTC",
     big: zeug25,
     small: zeug10,
-    insight: `Nine of nine in 10-player, ${zeugBig} of nine in 25`,
-    takeaway: `The 10 finished its hard modes on November 12. The 25 raided ${words[zeug25.length]} times in ${weeks} weeks and got ${zeugBig} on November 29. ${missing.join(" and ")} are left.`,
-    steps: [
-      {
-        when: "September 13 to October 8",
-        from: "2026-09-07",
-        to: "2026-10-14",
-        title: "Mostly normal",
-        text: "The 10 has three hard kills on September 29 and the 25 takes XT-002 on hard on October 4. Four of these logs name no mode.",
-      },
-      {
-        when: "October 15 to November 12",
-        from: "2026-10-14",
-        to: "2026-11-18",
-        title: "The 10 takes the hard modes",
-        text: `Eight hard kills on October 15, every one but Yogg-Saron. He falls on November 12, with ${algalonPulls(on(zeug10, "2026-11-12")).length} pulls on Algalon the same night.`,
-      },
-      {
-        when: "November 29",
-        from: "2026-11-25",
-        to: "2026-12-02",
-        title: "The 25 follows",
-        text: `Seven hard kills in one night. ${missing.join(" and ")} are the two left.`,
-      },
-    ],
+    insight: "The 10 was ahead on every hard mode the 25 has",
+    takeaway: `The 25 got its ${zeugBig} ${zeugLead.min} to ${zeugLead.max} days after the 10. ${missing.join(" and ")} are left: the 10 has had both since November 12.`,
   },
 ];
 type Journey = (typeof journeys)[number];
 const crossers = [...namesOf([...tuggin25, ...tuggin10])].filter((name) => namesOf([...zeug25, ...zeug10]).has(name)).length;
-const days = (from: string, to: string) => Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 86400e3);
 
 function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
-  // The step under the pointer. The chart shades its weeks.
-  const [step, setStep] = useState<Journey["steps"][number] | null>(null);
   const [big, small] = [groups[index * 2], groups[index * 2 + 1]];
   const [bigFirst, smallFirst] = [firsts[index * 2], firsts[index * 2 + 1]];
   return (
@@ -120,17 +79,7 @@ function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
         ))}
       </div>
       <h3 className="mt-6 font-semibold">Every raid, by week</h3>
-      <UlduarTimeline team={index} highlight={step} />
-      <ol className="ml-1.5 mt-5 space-y-2 border-l border-white/15 pl-5" onMouseLeave={() => setStep(null)}>
-        {journey.steps.map((item) => (
-          <li key={item.title} className={`relative -mr-2 cursor-default rounded py-1.5 pr-2 ${item === step ? "bg-[#e2b25a]/[0.06]" : ""}`} onMouseEnter={() => setStep(item)} onClick={() => setStep(item)}>
-            <span aria-hidden="true" className="absolute -left-[1.6rem] top-3 size-2.5 rounded-full bg-[#e2b25a]" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#e2b25a]">{item.when}</p>
-            <p className="font-wow text-xl">{item.title}</p>
-            <p className="mt-1 text-sm leading-6 text-stone-300">{item.text}</p>
-          </li>
-        ))}
-      </ol>
+      <UlduarTimeline team={index} />
       <h3 className="mt-7 font-semibold">First hard-mode kill of each boss</h3>
       <div className="styled-scrollbar mt-2 overflow-x-auto">
         <table className="w-full min-w-[26rem] text-left text-sm tabular-nums">

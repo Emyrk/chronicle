@@ -32,9 +32,8 @@ function Dot({ run, active }: { run: Run; active: boolean }) {
 }
 
 /** One team's raids by week: how many of the nine hard modes each one killed. */
-export function UlduarTimeline({ team: index, highlight }: { team: number; highlight?: { from: string; to: string } | null }) {
+export function UlduarTimeline({ team: index }: { team: number }) {
   const [active, setActive] = useState<{ run: Run; group: Group; week: number } | null>(null);
-  const lit = (start: string) => highlight && start >= highlight.from && start < highlight.to;
   return (
     <figure className="mt-3" onMouseLeave={() => setActive(null)}>
       {/* A scrolling box clips the hover card, so it only scrolls on screens too narrow for the grid. There it reaches
@@ -43,7 +42,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
         <div className="grid gap-y-1 max-md:pointer-events-auto max-md:min-w-[44rem]" style={{ gridTemplateColumns: `6rem repeat(${weeks.length}, minmax(0, 1fr))` }}>
           <div className="self-end pb-1 text-xs text-muted-foreground">Week of</div>
           {weeks.map(({ start }) => (
-            <div key={start} className={`rounded-t px-0.5 pb-1 pt-1.5 text-center text-xs tabular-nums ${lit(start) ? "bg-[#e2b25a]/10 text-foreground" : "text-muted-foreground"}`}>
+            <div key={start} className={`rounded-t px-0.5 pb-1 pt-1.5 text-center text-xs tabular-nums text-muted-foreground`}>
               {day(start)}
             </div>
           ))}
@@ -53,7 +52,7 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
                 {group.size}-player
               </div>,
               ...weeks.map(({ start, entries }, week) => (
-                <div key={`${group.key}-${start}`} className={`relative flex h-10 items-center justify-center gap-1 ${lit(start) ? "bg-[#e2b25a]/10" : week % 2 ? "" : "bg-white/[0.03]"}`}>
+                <div key={`${group.key}-${start}`} className={`relative flex h-10 items-center justify-center gap-1 ${week % 2 ? "" : "bg-white/[0.03]"}`}>
                   {entries
                     .filter((run) => groupOf(run) === group)
                     .map((run) => (
