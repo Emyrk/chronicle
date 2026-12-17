@@ -105,7 +105,7 @@ const journeys = [
         from: "2026-09-07",
         to: "2026-11-04",
         title: "Normal clears",
-        text: "Most of these logs do not name a mode. The two that do are normal clears: three hard kills for the 10 on September 29, XT-002 alone for the 25 on October 4.",
+        text: "Normal clears. The 10 has three hard kills on September 29 and the 25 takes XT-002 on hard on October 4.",
         ticks: [
           tick("25-player bosses", zeug25[0].kills, on(zeug25, "2026-10-04").kills, "higher"),
           tick("10-player hard modes learned", learned(3, "2026-09-23"), learned(3, "2026-11-04"), "higher"),

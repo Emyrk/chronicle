@@ -25,7 +25,7 @@ export interface Pull {
   start: string;
   ms: number;
   win: boolean;
-  /** hard, normal, intermediate (part of the hard mode), unknown (not in the log) or standalone (Algalon). */
+  /** A kill is hard, normal or intermediate (part of the hard mode); Algalon is standalone. A wipe is unknown unless an aura shows the hard mode. */
   mode: string;
   /** Milliseconds into the pull of every player death. */
   deaths: number[];
@@ -69,8 +69,6 @@ export const pullsOf = (run: Run) => pullsBySlug.get(run.slug) ?? [];
 
 /** Hard-mode kills in one raid, out of nine. */
 export const hardKills = (run: Run) => pullsOf(run).filter((p) => p.win && p.mode === "hard").length;
-/** Kills whose mode the log does not say. */
-export const unknownKills = (run: Run) => pullsOf(run).filter((p) => p.win && p.mode === "unknown").length;
 
 export const weeks = lockoutWeeks(runs).length;
 export const characters = new Set(runs.flatMap((run) => run.roster.map((m) => m.name)));
