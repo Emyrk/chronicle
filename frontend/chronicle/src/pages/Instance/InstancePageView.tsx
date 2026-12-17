@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useSearchParams, Link } from "react-router-dom";
 import { useSession, useCreateShare, fetchInstanceSpeedrun, fetchSharedView, toastError, type UserPanelLayout } from "@/api/queries";
 import { buildUIUsagePayload, createPanelChoiceBatcher, reportUIUsage, uiUsageSignature } from "@/api/uiUsage";
-import { Skull, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus } from "lucide-react";
+import { Skull, Check, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus, LayoutGrid, Swords, Shield, HeartPulse, Sparkles, Ban, ChartGantt, FlaskConical, Gem, ChartColumn, Map as MapIcon, type LucideIcon } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -24,6 +24,7 @@ import { Card } from "@/components/ui/Card/Card";
 import { PortalContainerProvider } from "@/components/ui/PortalContainerContext";
 import { Checkbox } from "@/components/ui/Checkbox/Checkbox";
 import { Button } from "@/components/ui/button";
+import { FloatingActionButton } from "@/components/ui/FloatingActionButton";
 import {
   Collapsible,
   CollapsibleContent,
@@ -411,6 +412,46 @@ function RankingWindowStrip({
 interface MergedEnemy extends Omit<EnemyUnit, 'periods'> {
   killed: boolean;
   periods: ActivityPeriod[];
+}
+
+const ENTITY_TAB_TRIGGER = "border-border bg-muted/40 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer";
+// Mobile selector row: three equal two-line buttons (what it is, then what is selected).
+const MOBILE_SELECTOR_BUTTON = "flex h-auto min-w-0 flex-col items-start justify-center gap-0.5 rounded-md border px-2.5 py-1.5 text-left shadow-sm transition-colors";
+const MOBILE_SELECTOR_LABEL = "flex items-center gap-1 text-[11px] font-normal leading-none text-muted-foreground";
+const MOBILE_SELECTOR_VALUE = "w-full truncate text-sm font-semibold leading-tight text-foreground";
+
+/** How many layout tabs sit beside the Layouts gallery button on a phone. */
+const MOBILE_INLINE_PRESETS = 3;
+
+/**
+ * The first few layouts. When the active one is not among them it takes the second slot,
+ * which stays visible on the narrowest phones (the last slot is dropped there).
+ */
+function mobileInlinePresets(presets: PresetLayout[], activeId: string | null | undefined): PresetLayout[] {
+  const inline = presets.slice(0, MOBILE_INLINE_PRESETS);
+  const active = presets.find((preset) => preset.id === activeId);
+  if (active && !inline.includes(active)) return [inline[0], active, ...inline.slice(1, -1)];
+  return inline;
+}
+
+const PRESET_ICONS: Record<string, LucideIcon> = {
+  summary: LayoutDashboard,
+  damage: Swords,
+  damage_taken: Shield,
+  healing: HeartPulse,
+  dispels: Sparkles,
+  interrupts: Ban,
+  deaths: Skull,
+  player_timeline: ChartGantt,
+  map: MapIcon,
+  consumes_cooldowns: FlaskConical,
+  loot: Gem,
+  meta: ChartColumn,
+};
+
+/** "All 43" when nothing narrows the list, otherwise "3 of 43". */
+function selectionSummary(selected: number, total: number): string {
+  return selected > 0 ? `${selected} of ${total}` : `All ${total}`;
 }
 
 function mergeEnemies(encounters: Encounter[]): MergedEnemy[] {
@@ -1578,6 +1619,8 @@ interface EncounterDetailProps {
   onOpenReplay?: () => void;
   /** Reopen the encounter sidebar without reserving a layout column. */
   onShowSidebar?: () => void;
+  /** Mobile: opens the encounter list from the selector bar, where people look first. */
+  onOpenEncounters?: () => void;
   /** Full-page content owned by the active layout, or null for a panel grid. */
   pageType: InstancePageType | null;
   /** Share-link and live-session state binding for the active page. */
@@ -1636,6 +1679,7 @@ function EncounterDetail({
   focusActions,
   onOpenReplay,
   onShowSidebar,
+  onOpenEncounters,
   pageType,
   pageState,
   onPresetChange,
@@ -1656,6 +1700,7 @@ function EncounterDetail({
   // Active tab and collapsible state
   const [activeTab, setActiveTab] = useState<'enemies' | 'players'>('enemies');
   const [isEntityPanelOpen, setIsEntityPanelOpenState] = useState(false);
+  const [layoutGalleryOpen, setLayoutGalleryOpen] = useState(false);
   const [unitQuery, setUnitQuery] = useState("");
   const entityAnchorRef = useRef<HTMLDivElement>(null);
   const setIsEntityPanelOpen = useCallback((open: boolean) => {
@@ -1858,6 +1903,15 @@ function EncounterDetail({
     }];
   };
 
+  const pickerDone = (
+    <PopoverPrimitive.Close asChild>
+      <Button size="sm" className="ml-auto h-7 shrink-0 gap-1 px-3">
+        <Check className="h-3.5 w-3.5" />
+        Done
+      </Button>
+    </PopoverPrimitive.Close>
+  );
+
   // Selected encounters are shown in the sidebar; only durations are surfaced here.
   const durations = (
     <div className={cn("flex items-center whitespace-nowrap text-muted-foreground", isMobile ? "gap-3 text-xs" : "gap-4 text-sm")}>
@@ -1923,15 +1977,27 @@ function EncounterDetail({
           <PopoverPrimitive.Anchor asChild>
           <Card ref={entityAnchorRef} className={cn("min-w-0 flex-1", isMobile ? "p-3 gap-2" : "p-4")} data-help-entity-panel>
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <TabsList className="h-auto gap-2 bg-transparent p-0">
+              <div className={cn("flex items-center gap-3", isMobile && "min-w-0 flex-1")}>
+                <TabsList className={cn("h-auto gap-2 bg-transparent p-0", isMobile && "grid w-full grid-cols-3 items-stretch")}>
+                  {isMobile && onOpenEncounters && (
+                    <button type="button" onClick={onOpenEncounters} className={cn(MOBILE_SELECTOR_BUTTON, "border-primary/50 bg-primary-darker hover:bg-primary-darker/90")}>
+                      <span className={cn(MOBILE_SELECTOR_LABEL, "text-primary-foreground/75")}><List className="h-4 w-4" />Encounters</span>
+                      <span className={MOBILE_SELECTOR_VALUE}>
+                        {encounters.length === 1 ? encounters[0].name : selectionSummary(encounters.length === instance.encounters.length ? 0 : encounters.length, instance.encounters.length)}
+                      </span>
+                    </button>
+                  )}
                   <TabsTrigger
                     value="enemies"
-                    className={"h-8 gap-1.5 border-border bg-muted/40 px-3 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer"}
+                    className={cn(ENTITY_TAB_TRIGGER, isMobile ? MOBILE_SELECTOR_BUTTON : "h-8 gap-1.5 px-3")}
                     data-picker-open={isEntityPanelOpen && activeTab === "enemies" ? "" : undefined}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleEntityTabClick("enemies")}
                   >
+                    {isMobile ? (<>
+                      <span className={MOBILE_SELECTOR_LABEL}><Skull className="h-4 w-4" />Enemies</span>
+                      <span className={cn(MOBILE_SELECTOR_VALUE, selectedEnemyCount > 0 && "text-primary")}>{selectionSummary(selectedEnemyCount, mergedEnemies.length)}</span>
+                    </>) : (<>
                     <Skull className="h-4 w-4" />
                     Enemies ({mergedEnemies.length})
                     {selectedEnemyCount > 0 && (
@@ -1940,14 +2006,19 @@ function EncounterDetail({
                       </span>
                     )}
                   <ChevronDown className={cn("ml-0.5 h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", isEntityPanelOpen && activeTab === "enemies" && "rotate-180 text-primary")} />
+                    </>)}
                   </TabsTrigger>
                   <TabsTrigger
                     value="players"
-                    className={"h-8 gap-1.5 border-border bg-muted/40 px-3 text-foreground shadow-sm hover:border-zinc-500 hover:bg-muted dark:text-foreground data-[state=active]:bg-muted/40 dark:data-[state=active]:border-border dark:data-[state=active]:bg-muted/40 data-[picker-open]:border-primary/70! data-[picker-open]:bg-primary/15! data-[picker-open]:text-primary-foreground cursor-pointer"}
+                    className={cn(ENTITY_TAB_TRIGGER, isMobile ? MOBILE_SELECTOR_BUTTON : "h-8 gap-1.5 px-3")}
                     data-picker-open={isEntityPanelOpen && activeTab === "players" ? "" : undefined}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleEntityTabClick("players")}
                   >
+                    {isMobile ? (<>
+                      <span className={MOBILE_SELECTOR_LABEL}><Users className="h-4 w-4" />Players</span>
+                      <span className={cn(MOBILE_SELECTOR_VALUE, selectedPlayerCount > 0 && "text-primary")}>{selectionSummary(selectedPlayerCount, playerList.length)}</span>
+                    </>) : (<>
                     <Users className="h-4 w-4" />
                     Players ({playerList.length})
                     {selectedPlayerCount > 0 && (
@@ -1956,6 +2027,7 @@ function EncounterDetail({
                       </span>
                     )}
                   <ChevronDown className={cn("ml-0.5 h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", isEntityPanelOpen && activeTab === "players" && "rotate-180 text-primary")} />
+                    </>)}
                   </TabsTrigger>
                 </TabsList>
                 {showHints && !isMobile && (
@@ -1971,7 +2043,7 @@ function EncounterDetail({
                     </TooltipContent>
                   </HintTooltip>
                 )}
-                {hasSelection && (
+                {hasSelection && !isMobile && (
                   <button
                     onClick={onClearSelection}
                     className="flex items-center gap-1 px-2 py-1 rounded text-xs font-medium text-destructive border border-destructive/40 bg-destructive/10 hover:text-destructive-foreground hover:bg-destructive/90 transition-colors"
@@ -1984,7 +2056,20 @@ function EncounterDetail({
                 {!isMobile && durations}
               </div>
             </div>
-            {isMobile && durations}
+            {/* Mobile: the header already shows the whole raid's durations, so only repeat them for a narrower selection. */}
+            {isMobile && (encounters.length < instance.encounters.length || hasSelection) && (
+              <div className="flex items-center justify-between gap-2">
+                {encounters.length < instance.encounters.length ? durations : <span />}
+                {hasSelection && (
+                  <button
+                    onClick={onClearSelection}
+                    className="rounded border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
+                  >
+                    Clear ({totalSelectionCount})
+                  </button>
+                )}
+              </div>
+            )}
           </Card>
           </PopoverPrimitive.Anchor>
 
@@ -2009,8 +2094,8 @@ function EncounterDetail({
               )}
             >
             <EntityActionScope actions={selectPlayerActions}>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-primary/25 bg-primary/10 px-3 py-2">
-                <label className="flex min-w-48 flex-1 items-center gap-2 rounded-md border border-border bg-background/60 px-2 py-1 focus-within:border-primary/60">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-black/15 px-3 py-2">
+                <label className={cn("flex flex-1 items-center gap-2 rounded-md border border-border bg-background/60 px-2 py-1 focus-within:border-primary/60", isMobile ? "min-w-0" : "min-w-48")}>
                   <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <input
                     value={unitQuery}
@@ -2027,6 +2112,9 @@ function EncounterDetail({
                     </button>
                   )}
                 </label>
+                {/* Mobile: Done sits beside the search so it never wraps onto a line of its own. */}
+                {isMobile && pickerDone}
+                {isMobile && <div className="basis-full" />}
                 {activeTab === "players" ? (
                   <PlayerRoleShortcuts context={panelContext} isSelected={isPlayerSelected} onTogglePlayers={onTogglePlayers} />
                 ) : (
@@ -2040,11 +2128,7 @@ function EncounterDetail({
                     </button>
                   )
                 )}
-                <PopoverPrimitive.Close asChild>
-                  <button className="ml-auto text-2xs text-muted-foreground hover:text-foreground transition-colors">
-                    Done
-                  </button>
-                </PopoverPrimitive.Close>
+                {!isMobile && pickerDone}
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto styled-scrollbar p-3">
                 <TabsContent value="enemies" className="mt-0">
@@ -2313,7 +2397,7 @@ function EncounterDetail({
 
       {/* Preset layout tabs */}
       <div className={cn("@container flex shrink-0 items-start gap-1 pb-1 pt-1", focused ? "mb-2" : "mb-3")}>
-        <div className={cn("flex min-w-0 flex-1 gap-1", isMobile ? "overflow-x-auto styled-scrollbar" : "flex-wrap")}>
+        <div className={cn("flex min-w-0 flex-1 gap-1", !isMobile && "flex-wrap")}>
         {focused && onShowSidebar && (
           <button
             type="button"
@@ -2325,7 +2409,8 @@ function EncounterDetail({
             <span className="sr-only">Show sidebar</span>
           </button>
         )}
-        {availablePresetLayouts.map((preset) => (
+        {/* Mobile: a few layouts as equal tabs and every layout in the Layouts gallery, so nothing scrolls off screen. */}
+        {(isMobile ? mobileInlinePresets(availablePresetLayouts, activePresetId) : availablePresetLayouts).map((preset, index) => (
           <button
             key={preset.id}
             type="button"
@@ -2333,7 +2418,9 @@ function EncounterDetail({
             disabled={Boolean(layoutEditor)}
             title={layoutEditor ? "Finish editing the layout to switch presets" : undefined}
             className={cn(
-              "px-3 py-1.5 text-sm font-medium rounded-md whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
+              "py-1.5 text-sm font-medium rounded-md whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
+              // Mobile: only the active tab may shrink (long names); the last one drops on very narrow phones.
+              isMobile ? cn("px-2.5", activePresetId === preset.id ? "min-w-0 truncate" : "shrink-0", index === MOBILE_INLINE_PRESETS - 1 && "@max-[21rem]:hidden") : "px-3",
               activePresetId === preset.id
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted",
@@ -2342,6 +2429,50 @@ function EncounterDetail({
             {preset.label}
           </button>
         ))}
+        {isMobile && availablePresetLayouts.length > MOBILE_INLINE_PRESETS && (
+          <PopoverPrimitive.Root open={layoutGalleryOpen} onOpenChange={setLayoutGalleryOpen}>
+            <PopoverPrimitive.Trigger asChild>
+              <Button size="sm" disabled={Boolean(layoutEditor)} title="All layouts" aria-label="All layouts" className="ml-auto h-auto shrink-0 gap-1 border border-primary/50 px-2.5 py-1.5">
+                <LayoutGrid className="h-4 w-4" />
+                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", layoutGalleryOpen && "rotate-180")} />
+              </Button>
+            </PopoverPrimitive.Trigger>
+            <PopoverPrimitive.Portal>
+              <PopoverPrimitive.Content
+                align="end"
+                sideOffset={6}
+                collisionPadding={16}
+                className="z-40 w-[calc(100vw-2rem)] max-w-md rounded-lg border border-primary/50 bg-[oklch(0.315_0_0)] p-2 text-card-foreground shadow-[0_18px_50px_-8px_rgba(0,0,0,0.75)]"
+              >
+                <div className="grid grid-cols-3 gap-2">
+                  {availablePresetLayouts.map((preset) => {
+                    const Icon = PRESET_ICONS[preset.id] ?? LayoutPanelTop;
+                    const active = preset.id === activePresetId;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          onPresetChange(preset.id);
+                          setLayoutGalleryOpen(false);
+                        }}
+                        className={cn(
+                          "flex h-20 flex-col items-center justify-center gap-1.5 rounded-md border px-1 text-center text-xs font-medium leading-tight transition-colors",
+                          active
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-muted/40 text-foreground active:bg-muted",
+                        )}
+                      >
+                        <Icon className={cn("h-6 w-6 shrink-0", !active && "text-muted-foreground")} />
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </PopoverPrimitive.Content>
+            </PopoverPrimitive.Portal>
+          </PopoverPrimitive.Root>
+        )}
         </div>
         {pageType && <PageModeIndicator presets={availablePresetLayouts} onPresetChange={onPresetChange} />}
         {!isMobile && (
@@ -4709,6 +4840,7 @@ function InstancePageViewContent({
             focusActions={focusActions}
             onOpenReplay={onOpenReplay}
             onShowSidebar={!sidebarOpen && !isMobile ? () => setSidebarOpen(true) : undefined}
+            onOpenEncounters={isMobile ? handleEncounterButtonClick : undefined}
             pageType={activePageType}
             pageState={pageStateBinding}
             layoutPopup={layoutPopup}
@@ -4737,37 +4869,33 @@ function InstancePageViewContent({
 
       {/* Mobile: FAB toggle button - portaled to body to avoid fixed positioning issues */}
       {isEncounterView && isMobile && createPortal(
-        <Button
-          variant="default"
-          size="icon"
+        <FloatingActionButton
           onClick={handleEncounterButtonClick}
-          className={cn(
-            // Above the compare tray and mobile ad when either is visible.
-            "fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] left-8 z-50 h-14 w-14 rounded-full",
-            !hasSeenSelector && !sidebarOpen ? "animate-pulse-ring" : "shadow-lg"
-          )}
+          // Above the compare tray and mobile ad when either is visible.
+          className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] left-8 z-50"
+          attention={!hasSeenSelector && !sidebarOpen}
           title={sidebarOpen ? "Close encounters" : "Show encounters"}
+          aria-label={sidebarOpen ? "Close encounters" : "Show encounters"}
         >
-          {sidebarOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
-        </Button>,
+          {sidebarOpen ? <X /> : <List />}
+        </FloatingActionButton>,
         document.body
       )}
 
       {/* Mobile: spellbook FAB to toggle action bar (logged-in users only) */}
       {isEncounterView && isMobile && isLoggedIn && createPortal(
-        <Button
-          variant="default"
-          size="icon"
+        <FloatingActionButton
           onClick={() => {
             setActionBarOpen((prev) => !prev);
             setSidebarOpen(false);
           }}
           data-floating-corner="bottom-right"
-          className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] right-8 z-50 h-14 w-14 rounded-full shadow-lg"
+          className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] right-8 z-50"
           title={actionBarOpen ? "Close action bar" : "Open action bar"}
+          aria-label={actionBarOpen ? "Close action bar" : "Open action bar"}
         >
-          {actionBarOpen ? <X className="h-5 w-5" /> : <BookOpen className="h-5 w-5" />}
-        </Button>,
+          {actionBarOpen ? <X /> : <BookOpen />}
+        </FloatingActionButton>,
         document.body
       )}
     </div>

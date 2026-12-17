@@ -217,6 +217,8 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     label: "Dmg Done",
     kind: "panels",
     layoutItems: withEventsGroup(LINE_CHART_WIDE_NARROW_GRID, "panel-4"),
+    // No Events group on a phone: it only adds clutter under a chart that is rarely usable there.
+    mobileVariant: { layoutItems: [...LINE_CHART_WIDE_NARROW_GRID] },
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_done",
@@ -240,6 +242,8 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     label: "Dmg Taken",
     kind: "panels",
     layoutItems: withEventsGroup(LINE_CHART_WIDE_NARROW_GRID.map((item) => (item.id === "panel-3" ? { ...item, title: "Enemy Damage" } : item)), "panel-4"),
+    // No Events group on a phone: it only adds clutter under a chart that is rarely usable there.
+    mobileVariant: { layoutItems: LINE_CHART_WIDE_NARROW_GRID.map((item) => (item.id === "panel-3" ? { ...item, title: "Enemy Damage" } : item)) },
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "damage_taken",
@@ -264,6 +268,8 @@ export const PRESET_LAYOUTS: PresetLayout[] = [
     label: "Healing",
     kind: "panels",
     layoutItems: withEventsGroup(FIVE_PANEL_TALL_GRID, "panel-6"),
+    // No Events group on a phone: it only adds clutter under a chart that is rarely usable there.
+    mobileVariant: { layoutItems: [...FIVE_PANEL_TALL_GRID] },
     panelTypes: {
       "panel-1": "timeline",
       "panel-2": "healing_done",

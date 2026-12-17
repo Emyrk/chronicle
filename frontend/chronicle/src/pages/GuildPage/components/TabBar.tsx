@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { GuildPageTab, DeviceVisibility } from "@/api/typesGenerated";
 import { isRequiredGuildPageTab } from "../guildPageTabs";
 import { Button } from "@/components/ui/button";
+import { FloatingActionButton } from "@/components/ui/FloatingActionButton";
 
 interface TabBarProps {
   tabs: readonly GuildPageTab[];
@@ -233,17 +234,14 @@ export function TabBar({
 
       {/* Mobile: FAB toggle button */}
       {isMobile && createPortal(
-        <Button
-          variant="default"
-          size="icon"
+        <FloatingActionButton
           onClick={onSidebarToggle}
-          className={cn(
-            "fixed bottom-8 left-8 z-50 h-14 w-14 rounded-full shadow-lg"
-          )}
+          className="fixed bottom-8 left-8 z-50"
           title={sidebarOpen ? "Close pages" : "Show pages"}
+          aria-label={sidebarOpen ? "Close pages" : "Show pages"}
         >
-          {sidebarOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
-        </Button>,
+          {sidebarOpen ? <X /> : <List />}
+        </FloatingActionButton>,
         document.body
       )}
     </>
