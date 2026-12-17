@@ -39,8 +39,9 @@ export function UlduarTimeline({ team: index, highlight }: { team: number; highl
   const lit = (start: string) => highlight && start >= highlight.from && start < highlight.to;
   return (
     <figure className="mt-3" onMouseLeave={() => setActive(null)}>
-      <div className="styled-scrollbar overflow-x-auto pb-2">
-        <div className="grid min-w-[44rem] gap-y-1" style={{ gridTemplateColumns: `6rem repeat(${weeks.length}, minmax(0, 1fr))` }}>
+      {/* A scrolling box clips the hover card, so it only scrolls on screens too narrow for the grid, and makes room for the card there. */}
+      <div className={`styled-scrollbar max-md:overflow-x-auto ${active ? "max-md:pb-36" : "pb-2"}`}>
+        <div className="grid gap-y-1 max-md:min-w-[44rem]" style={{ gridTemplateColumns: `6rem repeat(${weeks.length}, minmax(0, 1fr))` }}>
           <div className="self-end pb-1 text-xs text-muted-foreground">Week of</div>
           {weeks.map(({ start }) => (
             <div key={start} className={`rounded-t px-0.5 pb-1 pt-1.5 text-center text-xs tabular-nums ${lit(start) ? "bg-[#e2b25a]/10 text-foreground" : "text-muted-foreground"}`}>

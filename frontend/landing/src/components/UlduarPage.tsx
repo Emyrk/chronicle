@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ALGALON, HARD, algalon, algalonKill, characters, clock, day, firsts, groups, hardBosses, hardKills, mean, namesOf, pulls, pullsOf, runs, shortBoss, tuggin10, tuggin25, weeks, zeug10, zeug25, type Run } from "../data/ulduar";
-import { Tally } from "./BwlTally";
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
 import { UlduarAlgalon, UlduarWipes } from "./UlduarAlgalon";
@@ -12,8 +11,7 @@ import { UlduarTimeline } from "./UlduarTimeline";
 const href = "/case-studies/zug-zug-ulduar/";
 const contents = [
   ["overview", "Overview"],
-  ["tuggin", "Tuggin n Zuggin"],
-  ["zeug", "zEUg zEUg"],
+  ["teams", "The two teams"],
   ["modes", "Hard modes"],
   ["wipes", "Wipes"],
   ["algalon", "Algalon"],
@@ -139,7 +137,6 @@ const journeys = [
   },
 ];
 type Journey = (typeof journeys)[number];
-const players = (items: Run[]) => Math.round(mean(items.map((run) => run.roster.length)));
 const crossers = [...namesOf([...tuggin25, ...tuggin10])].filter((name) => namesOf([...zeug25, ...zeug10]).has(name)).length;
 const days = (from: string, to: string) => Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 86400e3);
 
@@ -149,8 +146,8 @@ function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
   const [big, small] = [groups[index * 2], groups[index * 2 + 1]];
   const [bigFirst, smallFirst] = [firsts[index * 2], firsts[index * 2 + 1]];
   return (
-    <StudySection id={journey.id} title={journey.name} insight={journey.insight} takeaway={journey.takeaway}>
-      <p className="-mt-3 text-sm text-muted-foreground">{journey.kind}</p>
+    <>
+      <p className="text-sm text-muted-foreground">{journey.kind}</p>
       <div className="mt-4 grid grid-cols-2 gap-4 border-y border-border py-4 sm:max-w-md">
         {[
           { group: big, items: journey.big },
@@ -161,9 +158,6 @@ function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
             <p className="text-xs text-muted-foreground">
               <span className="text-sm font-semibold tabular-nums" style={{ color: group.color }}>{items.length} raids</span> · {namesOf(items).size} characters
             </p>
-            <div className="mt-2">
-              <Tally unit="players a night" groups={[{ name: "", color: group.color, count: players(items) }]} />
-            </div>
           </div>
         ))}
       </div>
@@ -221,6 +215,52 @@ function TeamJourney({ journey, index }: { journey: Journey; index: number }) {
             })}
           </tbody>
         </table>
+      </div>
+    </>
+  );
+}
+
+/** Both teams' journeys in one section, one tab each. The takeaway beside it follows the open tab. */
+function Teams() {
+  const [open, setOpen] = useState(0);
+  // The conclusion links to #tuggin and #zeug: open that team's tab.
+  useEffect(() => {
+    const follow = () => {
+      const index = journeys.findIndex((journey) => `#${journey.id}` === window.location.hash);
+      if (index >= 0) setOpen(index);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
+  return (
+    <StudySection id="teams" title="The two teams" insight={journeys[open].insight} takeaway={journeys[open].takeaway}>
+      {journeys.map((journey) => (
+        <span key={journey.id} id={journey.id} className="block scroll-mt-24" />
+      ))}
+      <div className="rounded-lg border border-white/15 bg-background">
+        <div role="tablist" aria-label="Team" className="flex border-b border-white/15">
+          {journeys.map((journey, i) => (
+            <button
+              key={journey.id}
+              type="button"
+              role="tab"
+              aria-selected={i === open}
+              className={`cursor-pointer whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold ${i === open ? "bg-white/[0.04]" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+              style={i === open ? { borderColor: groups[i * 2].color, color: groups[i * 2].color } : undefined}
+              onClick={() => setOpen(i)}
+            >
+              {journey.name}
+            </button>
+          ))}
+        </div>
+        <div className="grid">
+          {journeys.map((journey, i) => (
+            <div key={journey.id} role="tabpanel" inert={i !== open} className={`col-start-1 row-start-1 min-w-0 p-3 sm:p-5 ${i === open ? "" : "invisible"}`}>
+              <TeamJourney journey={journey} index={i} />
+            </div>
+          ))}
+        </div>
       </div>
     </StudySection>
   );
@@ -301,9 +341,7 @@ export function UlduarPage() {
         </p>
         <UlduarProgress />
       </StudySection>
-      {journeys.map((journey, i) => (
-        <TeamJourney key={journey.id} journey={journey} index={i} />
-      ))}
+      <Teams />
       <UlduarModes />
       <UlduarWipes />
       <UlduarAlgalon />
