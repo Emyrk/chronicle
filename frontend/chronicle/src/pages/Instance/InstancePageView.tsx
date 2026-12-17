@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useSearchParams, Link } from "react-router-dom";
 import { useSession, useCreateShare, fetchInstanceSpeedrun, fetchSharedView, toastError, type UserPanelLayout } from "@/api/queries";
 import { buildUIUsagePayload, createPanelChoiceBatcher, reportUIUsage, uiUsageSignature } from "@/api/uiUsage";
-import { Skull, Check, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus } from "lucide-react";
+import { Skull, Check, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus, LayoutGrid, Swords, Shield, HeartPulse, Sparkles, Ban, ChartGantt, FlaskConical, Gem, ChartColumn, Map as MapIcon, type LucideIcon } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -419,6 +419,35 @@ const ENTITY_TAB_TRIGGER = "border-border bg-muted/40 text-foreground shadow-sm 
 const MOBILE_SELECTOR_BUTTON = "flex h-auto min-w-0 flex-col items-start justify-center gap-0.5 rounded-md border px-2.5 py-1.5 text-left shadow-sm transition-colors";
 const MOBILE_SELECTOR_LABEL = "flex items-center gap-1 text-[11px] font-normal leading-none text-muted-foreground";
 const MOBILE_SELECTOR_VALUE = "w-full truncate text-sm font-semibold leading-tight text-foreground";
+
+/** How many layout tabs sit beside the Layouts gallery button on a phone. */
+const MOBILE_INLINE_PRESETS = 3;
+
+/**
+ * The first few layouts. When the active one is not among them it takes the second slot,
+ * which stays visible on the narrowest phones (the last slot is dropped there).
+ */
+function mobileInlinePresets(presets: PresetLayout[], activeId: string | null | undefined): PresetLayout[] {
+  const inline = presets.slice(0, MOBILE_INLINE_PRESETS);
+  const active = presets.find((preset) => preset.id === activeId);
+  if (active && !inline.includes(active)) return [inline[0], active, ...inline.slice(1, -1)];
+  return inline;
+}
+
+const PRESET_ICONS: Record<string, LucideIcon> = {
+  summary: LayoutDashboard,
+  damage: Swords,
+  damage_taken: Shield,
+  healing: HeartPulse,
+  dispels: Sparkles,
+  interrupts: Ban,
+  deaths: Skull,
+  player_timeline: ChartGantt,
+  map: MapIcon,
+  consumes_cooldowns: FlaskConical,
+  loot: Gem,
+  meta: ChartColumn,
+};
 
 /** "All 43" when nothing narrows the list, otherwise "3 of 43". */
 function selectionSummary(selected: number, total: number): string {
@@ -1671,6 +1700,7 @@ function EncounterDetail({
   // Active tab and collapsible state
   const [activeTab, setActiveTab] = useState<'enemies' | 'players'>('enemies');
   const [isEntityPanelOpen, setIsEntityPanelOpenState] = useState(false);
+  const [layoutGalleryOpen, setLayoutGalleryOpen] = useState(false);
   const [unitQuery, setUnitQuery] = useState("");
   const entityAnchorRef = useRef<HTMLDivElement>(null);
   const setIsEntityPanelOpen = useCallback((open: boolean) => {
@@ -2367,7 +2397,7 @@ function EncounterDetail({
 
       {/* Preset layout tabs */}
       <div className={cn("@container flex shrink-0 items-start gap-1 pb-1 pt-1", focused ? "mb-2" : "mb-3")}>
-        <div className={cn("flex min-w-0 flex-1 gap-1", isMobile ? "overflow-x-auto styled-scrollbar" : "flex-wrap")}>
+        <div className={cn("flex min-w-0 flex-1 gap-1", !isMobile && "flex-wrap")}>
         {focused && onShowSidebar && (
           <button
             type="button"
@@ -2379,7 +2409,8 @@ function EncounterDetail({
             <span className="sr-only">Show sidebar</span>
           </button>
         )}
-        {availablePresetLayouts.map((preset) => (
+        {/* Mobile: a few layouts as equal tabs and every layout in the Layouts gallery, so nothing scrolls off screen. */}
+        {(isMobile ? mobileInlinePresets(availablePresetLayouts, activePresetId) : availablePresetLayouts).map((preset, index) => (
           <button
             key={preset.id}
             type="button"
@@ -2387,7 +2418,9 @@ function EncounterDetail({
             disabled={Boolean(layoutEditor)}
             title={layoutEditor ? "Finish editing the layout to switch presets" : undefined}
             className={cn(
-              "px-3 py-1.5 text-sm font-medium rounded-md whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
+              "py-1.5 text-sm font-medium rounded-md whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
+              // Mobile: only the active tab may shrink (long names); the last one drops on very narrow phones.
+              isMobile ? cn("px-2.5", activePresetId === preset.id ? "min-w-0 truncate" : "shrink-0", index === MOBILE_INLINE_PRESETS - 1 && "@max-[24rem]:hidden") : "px-3",
               activePresetId === preset.id
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted",
@@ -2396,6 +2429,51 @@ function EncounterDetail({
             {preset.label}
           </button>
         ))}
+        {isMobile && availablePresetLayouts.length > MOBILE_INLINE_PRESETS && (
+          <PopoverPrimitive.Root open={layoutGalleryOpen} onOpenChange={setLayoutGalleryOpen}>
+            <PopoverPrimitive.Trigger asChild>
+              <Button size="sm" disabled={Boolean(layoutEditor)} className="ml-auto h-auto shrink-0 gap-1.5 border border-primary/50 px-2.5 py-1.5">
+                <LayoutGrid className="h-4 w-4" />
+                Layouts
+                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", layoutGalleryOpen && "rotate-180")} />
+              </Button>
+            </PopoverPrimitive.Trigger>
+            <PopoverPrimitive.Portal>
+              <PopoverPrimitive.Content
+                align="end"
+                sideOffset={6}
+                collisionPadding={16}
+                className="z-40 w-[calc(100vw-2rem)] max-w-md rounded-lg border border-primary/50 bg-[oklch(0.315_0_0)] p-2 text-card-foreground shadow-[0_18px_50px_-8px_rgba(0,0,0,0.75)]"
+              >
+                <div className="grid grid-cols-3 gap-2">
+                  {availablePresetLayouts.map((preset) => {
+                    const Icon = PRESET_ICONS[preset.id] ?? LayoutPanelTop;
+                    const active = preset.id === activePresetId;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          onPresetChange(preset.id);
+                          setLayoutGalleryOpen(false);
+                        }}
+                        className={cn(
+                          "flex h-20 flex-col items-center justify-center gap-1.5 rounded-md border px-1 text-center text-xs font-medium leading-tight transition-colors",
+                          active
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-muted/40 text-foreground active:bg-muted",
+                        )}
+                      >
+                        <Icon className={cn("h-6 w-6 shrink-0", !active && "text-muted-foreground")} />
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </PopoverPrimitive.Content>
+            </PopoverPrimitive.Portal>
+          </PopoverPrimitive.Root>
+        )}
         </div>
         {pageType && <PageModeIndicator presets={availablePresetLayouts} onPresetChange={onPresetChange} />}
         {!isMobile && (
