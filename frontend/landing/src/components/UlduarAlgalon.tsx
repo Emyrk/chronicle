@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ALGALON, GOLD, algalon, algalonKill, bosses, clock, day, fill, groupOf, groups, hours, tuggin10, pulls, pullsOf, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, algalon, bosses, clock, day, fill, groupOf, groups, hours, pulls, pullsOf, runOf, runs, shortBoss, type Group, type Pull, type Run } from "../data/ulduar";
 import { Star } from "lucide-react";
 import { lockoutWeeks } from "../data/ulduarWeeks";
 import { StudySection } from "./StudySection";
-import { UlduarTeamTabs, useUlduarTeam } from "./UlduarTeamTabs";
+import { UlduarTeamTabs } from "./UlduarTeamTabs";
 
 // One column per weekly lockout, from the first week anyone pulled Algalon.
 const allWeeks = lockoutWeeks(runs);
@@ -14,27 +14,9 @@ const week = (group: Group, entries: Run[]) => {
   if (rows.length === 0) return null;
   return { wipes: rows.filter((p) => !p.win).length, left: Math.min(...rows.map((p) => p.left ?? 100)), kill: rows.some((p) => p.win) };
 };
-const teamCharts = [0, 1].map((team) => {
-  const rows = [groups[team * 2], groups[team * 2 + 1]].map((group) => ({ group, cells: algalonWeeks.map(({ entries }) => week(group, entries)) }));
-  const [big, small] = rows.map(({ cells }) => {
-    const seen = cells.flatMap((cell) => (cell ? [cell] : []));
-    return { wipes: seen.reduce((sum, cell) => sum + cell.wipes, 0), nights: seen.length, best: Math.min(100, ...seen.map((cell) => cell.left)), kill: seen.some((cell) => cell.kill) };
-  });
-  return { rows, big, small };
-});
+const teamCharts = [0, 1].map((team) => ({ rows: [groups[team * 2], groups[team * 2 + 1]].map((group) => ({ group, cells: algalonWeeks.map(({ entries }) => week(group, entries)) })) }));
 const most = Math.max(...teamCharts.flatMap(({ rows }) => rows.flatMap(({ cells }) => cells.map((cell) => cell?.wipes ?? 0))));
-const killPull = tuggin10.flatMap(pullsOf).filter((p) => p.boss === ALGALON && p.start <= algalonKill.start).length;
 const percent = (left: number) => `${Math.round(left)}%`;
-const texts = [
-  {
-    insight: `One kill in 10-player, ${percent(teamCharts[0].big.best)} left in 25`,
-    takeaway: `The 10-player groups killed Algalon on November 23, on pull ${killPull}. The 25 has ${teamCharts[0].big.wipes} wipes over ${teamCharts[0].big.nights} nights and its best pull left him at ${percent(teamCharts[0].big.best)}.`,
-  },
-  {
-    insight: `${teamCharts[1].small.wipes} pulls, ${percent(teamCharts[1].small.best)} left`,
-    takeaway: `The 10 pulled Algalon ${teamCharts[1].small.wipes} times on November 12 and got him to ${percent(teamCharts[1].small.best)}. The 25 has not pulled him.`,
-  },
-];
 const x = (i: number) => (100 * (i + 0.5)) / algalonWeeks.length;
 const dash = (group: Group) => (group.size === "25" ? undefined : "5 4");
 
@@ -118,9 +100,8 @@ function TeamChart({ team }: { team: number }) {
 
 /** Each team on Algalon, week by week: how low its best pull got him and how many times it wiped. */
 export function UlduarAlgalon() {
-  const open = useUlduarTeam();
   return (
-    <StudySection id="algalon" title="Algalon" insight={texts[open].insight} takeaway={texts[open].takeaway}>
+    <StudySection id="algalon" title="Algalon">
       <p className="mb-4 leading-7 text-foreground">
         {algalon.length} pulls, one kill. Health left is the damage Algalon took on a pull against his full health.
       </p>
