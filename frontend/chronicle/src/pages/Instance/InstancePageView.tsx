@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useSearchParams, Link } from "react-router-dom";
 import { useSession, useCreateShare, fetchInstanceSpeedrun, fetchSharedView, toastError, type UserPanelLayout } from "@/api/queries";
 import { buildUIUsagePayload, createPanelChoiceBatcher, reportUIUsage, uiUsageSignature } from "@/api/uiUsage";
-import { Skull, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus } from "lucide-react";
+import { Skull, Check, CheckCircle, AlertTriangle, ChevronDown, ChevronRight, Clock, PanelLeftClose, PanelLeft, Users, Crown, List, FolderTree, LayoutPanelTop, X, HelpCircle, Copy, Share2, BookOpen, ExternalLink, Hourglass, ClockArrowUp, ClockArrowDown, RotateCcw, Maximize2, Minimize2, LockKeyhole, Pencil, LayoutDashboard, Search, UserCheck, UserMinus } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -2087,9 +2087,10 @@ function EncounterDetail({
                   )
                 )}
                 <PopoverPrimitive.Close asChild>
-                  <button className="ml-auto text-2xs text-muted-foreground hover:text-foreground transition-colors">
+                  <Button size="sm" className="ml-auto h-7 gap-1 px-3">
+                    <Check className="h-3.5 w-3.5" />
                     Done
-                  </button>
+                  </Button>
                 </PopoverPrimitive.Close>
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto styled-scrollbar p-3">
