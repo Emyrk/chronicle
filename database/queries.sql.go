@@ -24963,14 +24963,14 @@ WITH scored AS (
         AVG(boss.server_precise_score)::float8 AS kill_time_parse
     FROM log_instances_resolved li
     JOIN time_parse_scores score ON score.instance_id = li.id
-      AND score.tenant_id = $2
-      AND score.lookback_days = $3
-      AND score.policy_version = $4
-      AND score.query_version = $5
+      AND score.tenant_id = $4
+      AND score.lookback_days = $5
+      AND score.policy_version = $6
+      AND score.query_version = $7
     JOIN time_parse_boss_scores boss ON boss.time_parse_score_id = score.id
       AND boss.server_status IN ('ok', 'low_confidence')
     LEFT JOIN server_upload_meta sm ON sm.log_group_id = li.log_group_id
-    WHERE li.start_time >= $6::timestamptz
+    WHERE li.start_time >= $8::timestamptz
       AND li.category = 'raid'
       AND li.invalidated_at IS NULL
       AND EXISTS (
@@ -24980,8 +24980,8 @@ WITH scored AS (
             AND speedrun.ranked_duration_ms > 0
       )
       AND (
-          COALESCE(cardinality($7::text[]), 0) = 0
-          OR COALESCE(NULLIF(btrim(li.name), ''), NULLIF(btrim(sm.instance_name), ''), li.name) = ANY($7::text[])
+          COALESCE(cardinality($9::text[]), 0) = 0
+          OR COALESCE(NULLIF(btrim(li.name), ''), NULLIF(btrim(sm.instance_name), ''), li.name) = ANY($9::text[])
       )
     GROUP BY score.run_id, score.instance_id
 ),
@@ -25052,11 +25052,20 @@ LEFT JOIN LATERAL (
     FROM log_instance_encounters lie
     WHERE lie.instance_id = li.id
 ) encounters ON true
-ORDER BY best.kill_time_parse DESC, li.id
-LIMIT $1
+WHERE (
+    $1::text = ''
+    OR strpos(lower(g.name), lower($1::text)) > 0
+)
+ORDER BY
+    CASE WHEN $2::boolean THEN li.start_time END DESC NULLS LAST,
+    best.kill_time_parse DESC,
+    li.id
+LIMIT $3
 `
 
 type ListTopRaidRunsParams struct {
+	GuildName     string             `db:"guild_name" json:"guild_name"`
+	NewestFirst   bool               `db:"newest_first" json:"newest_first"`
 	LimitCount    int32              `db:"limit_count" json:"limit_count"`
 	TenantID      uuid.UUID          `db:"tenant_id" json:"tenant_id"`
 	LookbackDays  int16              `db:"lookback_days" json:"lookback_days"`
@@ -25099,8 +25108,11 @@ type ListTopRaidRunsRow struct {
 // server-wide boss kill-time parse, the same score the instance page shows.
 // One row per logical run: its best-scoring upload. Starts from
 // idx_log_instances_start_time, then reads the stored time-parse rows.
+// An optional guild filter: a case-insensitive match anywhere in the run's guild name.
 func (q *sqlQuerier) ListTopRaidRuns(ctx context.Context, arg ListTopRaidRunsParams) ([]ListTopRaidRunsRow, error) {
 	rows, err := q.db.Query(ctx, listTopRaidRuns,
+		arg.GuildName,
+		arg.NewestFirst,
 		arg.LimitCount,
 		arg.TenantID,
 		arg.LookbackDays,

@@ -5,6 +5,7 @@ import (
 	"math"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
@@ -21,6 +22,8 @@ const (
 	topRaidsMaxDays      = 30
 	topRaidsDefaultLimit = 24
 	topRaidsMaxLimit     = 100
+	// topRaidsMaxGuildName bounds the free-text guild filter.
+	topRaidsMaxGuildName = 64
 )
 
 // TopRaids returns the best full raid clears of a recent window, ranked by
@@ -33,6 +36,8 @@ const (
 // @Param days query int false "Number of days to look back (default 7, max 30)"
 // @Param instance_name query []string false "Filter by instance names"
 // @Param limit query int false "Max runs (default 24, max 100)"
+// @Param sort query string false "Order: parse (default, best first) or date (newest first)"
+// @Param guild query string false "Only runs whose guild name contains this text"
 // @Success 200 {object} chroniclesdk.RecentInstancesResponse
 // @Router /api/v1/raidlogs/top [get]
 func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
@@ -46,6 +51,11 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 	limit := topRaidsDefaultLimit
 	if parsed, err := strconv.Atoi(q.Get("limit")); err == nil && parsed > 0 {
 		limit = min(parsed, topRaidsMaxLimit)
+	}
+
+	guildName := strings.TrimSpace(q.Get("guild"))
+	if runes := []rune(guildName); len(runes) > topRaidsMaxGuildName {
+		guildName = string(runes[:topRaidsMaxGuildName])
 	}
 
 	resp := chroniclesdk.RecentInstancesResponse{Instances: []chroniclesdk.RecentInstance{}}
@@ -66,6 +76,8 @@ func (api *API) TopRaids(w http.ResponseWriter, r *http.Request) {
 		QueryVersion:  timeparsepolicy.QueryVersion,
 		StartTime:     pgtype.Timestamptz{Time: time.Now().AddDate(0, 0, -days), Valid: true},
 		InstanceNames: q["instance_name"],
+		NewestFirst:   q.Get("sort") == "date",
+		GuildName:     guildName,
 		LimitCount:    int32(limit),
 	})
 	if err != nil {

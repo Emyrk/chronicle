@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Box, Castle, Loader2, Search, Medal, Users, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/Card/Card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useSupportedInstances } from "@/api/queries";
 import type { RecentInstance, RecentInstancesResponse } from "@/api/typesGenerated";
 import { entityAttributes } from "@/components/EntityMenu/entity";
@@ -22,6 +24,11 @@ import { expandInstanceOptions, expandInstanceQuery } from "./recentRaids.utils"
 const WINDOWS = [
   { days: "7", label: "This week" },
   { days: "30", label: "This month" },
+] as const;
+
+const SORTS = [
+  { key: "parse", label: "Parse", title: "Best average boss kill-time parse first" },
+  { key: "date", label: "Date", title: "Newest first" },
 ] as const;
 
 const HEADER_LINK =
@@ -164,8 +171,16 @@ function TopRaidRow({ raid }: { raid: RecentInstance }) {
   );
 }
 
-async function fetchTopRaids(days: string, instanceNames: string[]): Promise<RecentInstancesResponse> {
+async function fetchTopRaids(
+  days: string,
+  sort: string,
+  guild: string,
+  instanceNames: string[],
+): Promise<RecentInstancesResponse> {
+  // Defaults stay off the URL so the common request shares one cached response.
   const params = new URLSearchParams({ days });
+  if (sort !== "parse") params.set("sort", sort);
+  if (guild) params.set("guild", guild);
   for (const name of instanceNames) params.append("instance_name", name);
   const response = await fetch(`/api/v1/raidlogs/top?${params}`);
   if (!response.ok) throw new Error(`Failed to fetch: ${response.statusText}`);
@@ -178,7 +193,17 @@ export function TopRaids() {
 
   const [rawDays, setRawDays] = useUrlState("days", "7", serializers.string);
   const [selectedInstances, setSelectedInstances] = useUrlState("inst", [], serializers.stringArray);
+  const [rawSort, setRawSort] = useUrlState("sort", "parse", serializers.string);
+  const [guild, setGuild] = useUrlState("guild", "", serializers.string);
   const range = WINDOWS.find((option) => option.days === rawDays) ?? WINDOWS[0];
+  const sort = SORTS.find((option) => option.key === rawSort) ?? SORTS[0];
+
+  // The box is typed into freely; the URL (and so the request) follows once typing pauses.
+  const [guildInput, setGuildInput] = useState(guild);
+  const settledGuild = useDebouncedValue(guildInput, 300).trim();
+  useEffect(() => {
+    setGuild((previous) => (previous === settledGuild ? previous : settledGuild));
+  }, [settledGuild, setGuild]);
 
   const raidOptions = useMemo(() => {
     const names = Array.isArray(supportedInstances) ? supportedInstances.map((instance) => instance.name) : [];
@@ -190,8 +215,8 @@ export function TopRaids() {
   // useUrlState(stringArray) deserializes to a new array each render; key the query on a stable string.
   const selectedKey = [...selectedInstances].sort((a, b) => a.localeCompare(b)).join("\u0000");
   const { data, isPending, isFetching, error, refetch } = useQuery({
-    queryKey: ["raidlogs", "top", range.days, selectedKey],
-    queryFn: () => fetchTopRaids(range.days, expandInstanceQuery(selectedKey ? selectedKey.split("\u0000") : [])),
+    queryKey: ["raidlogs", "top", range.days, sort.key, guild, selectedKey],
+    queryFn: () => fetchTopRaids(range.days, sort.key, guild, expandInstanceQuery(selectedKey ? selectedKey.split("\u0000") : [])),
     placeholderData: (previous) => previous,
     staleTime: 60_000,
   });
@@ -210,7 +235,7 @@ export function TopRaids() {
               Top raids
             </h1>
             <p className="text-muted-foreground mt-1">
-              Full raid clears from the last {range.days} days, best average boss kill-time parse first.
+              Full raid clears from the last {range.days} days, {sort.key === "date" ? "newest first" : "best average boss kill-time parse first"}.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -241,6 +266,19 @@ export function TopRaids() {
               {option.label}
             </Button>
           ))}
+          <span className="ml-3 text-xs tracking-wider text-muted-foreground uppercase">Sort</span>
+          {SORTS.map((option) => (
+            <Button
+              key={option.key}
+              size="sm"
+              variant={sort.key === option.key ? "default" : "outline"}
+              title={option.title}
+              aria-pressed={sort.key === option.key}
+              onClick={() => setRawSort(option.key)}
+            >
+              {option.label}
+            </Button>
+          ))}
           <span className="ml-3" />
           <InstanceCombobox
             options={raidOptions}
@@ -248,8 +286,23 @@ export function TopRaids() {
             onToggle={toggleInstance}
             onClear={() => setSelectedInstances([])}
           />
-          {selectedInstances.length > 0 && (
-            <Button size="sm" variant="ghost" onClick={() => setSelectedInstances([])}>
+          <Input
+            value={guildInput}
+            onChange={(event) => setGuildInput(event.target.value)}
+            placeholder="Guild name…"
+            aria-label="Filter by guild name"
+            maxLength={64}
+            className="h-8 w-44"
+          />
+          {(selectedInstances.length > 0 || guildInput) && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setSelectedInstances([]);
+                setGuildInput("");
+              }}
+            >
               Clear
             </Button>
           )}
@@ -276,8 +329,8 @@ export function TopRaids() {
             <Medal className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <h3 className="text-lg font-medium mb-2">No ranked clears yet</h3>
             <p className="text-muted-foreground">
-              {selectedInstances.length > 0
-                ? "No full clears of the selected raids have a kill-time parse in this window."
+              {selectedInstances.length > 0 || guild
+                ? "No full clears match these filters in this window."
                 : "No full raid clears have a kill-time parse in this window."}
             </p>
           </Card>

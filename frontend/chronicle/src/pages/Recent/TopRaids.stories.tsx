@@ -87,7 +87,14 @@ const meta: Meta<typeof TopRaids> = {
         http.get("/api/v1/raidlogs/top", ({ request }) => {
           const url = new URL(request.url);
           const count = url.searchParams.get("days") === "30" ? 24 : 14;
-          return HttpResponse.json({ instances: topRaids(count, url.searchParams.getAll("instance_name")), has_more: false });
+          const guild = (url.searchParams.get("guild") ?? "").toLowerCase();
+          const instances = topRaids(count, url.searchParams.getAll("instance_name")).filter(
+            (raid) => !guild || raid.guild_name?.toLowerCase().includes(guild),
+          );
+          if (url.searchParams.get("sort") === "date") {
+            instances.sort((a, b) => b.first_encounter_time.localeCompare(a.first_encounter_time));
+          }
+          return HttpResponse.json({ instances, has_more: false });
         }),
       ],
     },
@@ -103,6 +110,11 @@ export const Default: Story = {};
 /** Narrowed to one raid through the URL. */
 export const OneRaid: Story = {
   parameters: { initialEntries: ["/top?inst=Molten%20Core"] },
+};
+
+/** The quick filters: one guild's clears, newest first. */
+export const GuildNewestFirst: Story = {
+  parameters: { initialEntries: ["/top?days=30&sort=date&guild=salty"] },
 };
 
 /** A quiet week: nothing has a kill-time parse yet. */

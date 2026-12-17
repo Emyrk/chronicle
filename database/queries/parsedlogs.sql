@@ -969,5 +969,13 @@ LEFT JOIN LATERAL (
     FROM log_instance_encounters lie
     WHERE lie.instance_id = li.id
 ) encounters ON true
-ORDER BY best.kill_time_parse DESC, li.id
+-- An optional guild filter: a case-insensitive match anywhere in the run's guild name.
+WHERE (
+    @guild_name::text = ''
+    OR strpos(lower(g.name), lower(@guild_name::text)) > 0
+)
+ORDER BY
+    CASE WHEN @newest_first::boolean THEN li.start_time END DESC NULLS LAST,
+    best.kill_time_parse DESC,
+    li.id
 LIMIT @limit_count;

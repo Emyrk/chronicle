@@ -284,6 +284,7 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 		bossParses  []float64
 		bossStatus  string
 		duplicateOf uuid.UUID
+		guildID     uuid.UUID
 	}
 	insertRun := func(r run) uuid.UUID {
 		t.Helper()
@@ -310,6 +311,7 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 			StartTime:    database.Timestamptz(r.startTime),
 			EndTime:      database.Timestamptz(r.startTime.Add(time.Hour)),
 			Category:     pgtype.Text{String: r.category, Valid: true},
+			GuildID:      uuid.NullUUID{UUID: r.guildID, Valid: r.guildID != uuid.Nil},
 		})
 		require.NoError(t, err)
 		store.InsertInstancePlayers(ctx, []database.InsertInstancePlayersParams{
@@ -389,8 +391,10 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 	}
 
 	recent := now.Add(-24 * time.Hour)
-	goodID := insertRun(run{name: "Molten Core", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{80, 90}})
-	bestID := insertRun(run{name: "Blackwing Lair", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{99, 95}})
+	guild, err := store.UpsertGuild(ctx, database.UpsertGuildParams{Name: "Salty Dogs", RealmID: realmID, CreatedAt: database.Timestamptz(now)})
+	require.NoError(t, err)
+	goodID := insertRun(run{name: "Molten Core", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{80, 90}, guildID: guild.ID})
+	bestID := insertRun(run{name: "Blackwing Lair", category: "raid", startTime: recent.Add(-time.Hour), fullClear: true, bossParses: []float64{99, 95}})
 	// A second upload of the best run scores lower; the run is listed once, by its best upload.
 	insertRun(run{name: "Blackwing Lair", category: "raid", startTime: recent, fullClear: true, bossParses: []float64{60}, duplicateOf: bestID})
 	// None of these belong on the board.
@@ -422,4 +426,25 @@ func TestListTopRaidRunsRanksFullRaidClearsByKillTimeParse(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, rows, 1)
 	require.Equal(t, goodID, rows[0].ID)
+	params.InstanceNames = nil
+
+	// Newest first puts the later, lower-scoring run on top.
+	params.NewestFirst = true
+	rows, err = store.ListTopRaidRuns(ctx, params)
+	require.NoError(t, err)
+	require.Len(t, rows, 2)
+	require.Equal(t, goodID, rows[0].ID)
+	require.Equal(t, bestID, rows[1].ID)
+	params.NewestFirst = false
+
+	// The guild filter matches any part of the name, ignoring case.
+	params.GuildName = "salty"
+	rows, err = store.ListTopRaidRuns(ctx, params)
+	require.NoError(t, err)
+	require.Len(t, rows, 1)
+	require.Equal(t, goodID, rows[0].ID)
+	params.GuildName = "nobody"
+	rows, err = store.ListTopRaidRuns(ctx, params)
+	require.NoError(t, err)
+	require.Empty(t, rows)
 }
