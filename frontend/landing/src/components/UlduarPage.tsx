@@ -299,7 +299,6 @@ export function UlduarPage() {
         <p className="mt-5 leading-7">
           From {day(runs[0].start)} through {day(runs[runs.length - 1].start)} we followed Zug Zug’s two raid teams through {runs.length} Ulduar raids on ChromieCraft. This is what the logs show.
         </p>
-        <h2 className="mt-8 font-wow text-xl">Hard modes killed so far, of nine</h2>
         <UlduarProgress />
       </StudySection>
       {journeys.map((journey, i) => (

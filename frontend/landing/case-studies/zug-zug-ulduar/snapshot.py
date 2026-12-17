@@ -80,20 +80,20 @@ for r in runs.values():
 # Kills and wipes count every boss in the raid, not only the ten with a hard mode. The three elders are part of
 # the Freya fight's setup, so they are left out.
 for r in runs.values():
-    r['bosses'], r['wipes'] = set(), 0
+    r['bosses'], r['wipes'] = {}, 0
 for x in rows('encounters'):
     r = runs[x['report_slug']]
     if x['boss'].startswith('Elder'):
         continue
     if x['outcome'] == 'clean':
-        r['bosses'].add(x['boss'])
+        r['bosses'][x['boss']] = min(x['started_utc'], r['bosses'].get(x['boss'], x['started_utc']))
     elif x['outcome'] == 'wipe':
         r['wipes'] += 1
 
 snapshot = dict(runs=[dict(slug=k, **v) for k,v in runs.items()], pulls=list(pulls.values()))
 # The page needs each character's class and role, not the prior-kill counts that experience.csv carries.
 page = dict(
-    runs=[dict(slug=r['slug'], start=r['start'], size=r['size'], team=r['team'], kills=len(r['bosses']), wipes=r['wipes'],
+    runs=[dict(slug=r['slug'], start=r['start'], size=r['size'], team=r['team'], kills=len(r['bosses']), killed=[dict(boss=b, start=t) for b, t in r['bosses'].items()], wipes=r['wipes'],
                roster=[dict(name=x['name'], job=x['job'], role=x['role']) for x in r['roster']]) for r in snapshot['runs']],
     pulls=snapshot['pulls'])
 (root/'snapshot.json').write_text(json.dumps(page, separators=(',',':'))+'\n')

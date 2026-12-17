@@ -14,6 +14,8 @@ export interface Run {
   team: string;
   /** Bosses killed, out of all 14 in the raid. */
   kills: number;
+  /** When each of those bosses died, in any mode. */
+  killed: { boss: string; start: string }[];
   wipes: number;
   roster: Member[];
 }
@@ -37,7 +39,7 @@ export const pulls: Pull[] = snapshot.pulls;
 /** The ten fights with a harder version, in raid order. Algalon has only the one. */
 export const bosses = ["Flame Leviathan", "XT-002 Deconstructor", "Assembly of Iron", "Hodir", "Thorim", "Freya", "Mimiron", "General Vezax", "Yogg-Saron", "Algalon the Observer"];
 export const ALGALON = bosses[9];
-export const shortBoss = (boss: string) => boss.replace(" Deconstructor", "").replace(" the Observer", "");
+export const shortBoss = (boss: string) => boss.replace(" Deconstructor", "").replace(" the Observer", "").replace(" the Furnace Master", "");
 
 /** Hard-mode kills are violet everywhere on the page, so they never read as a team colour. */
 export const HARD = "#b48cf2";
@@ -50,7 +52,7 @@ export const GOLD = "#ffd100";
  */
 export const groups = [
   { key: "tuggin25", team: "tuggin", size: "25", name: "Tuggin n Zuggin 25", short: "NA 25", color: "#94c9e3" },
-  { key: "tuggin10", team: "tuggin", size: "10", name: "Tuggin n Zuggin 10", short: "NA 10", color: "#4a86c5" },
+  { key: "tuggin10", team: "tuggin", size: "10", name: "Tuggin n Zuggin 10", short: "NA 10", color: "#94c9e3" },
   { key: "zeug25", team: "zeug", size: "25", name: "zEUg zEUg 25", short: "EU 25", color: "#e2b25a" },
   { key: "zeug10", team: "zeug", size: "10", name: "zEUg zEUg 10", short: "EU 10", color: "#e2b25a" },
 ] as const;
@@ -107,3 +109,12 @@ export const firstHard = (group: Group) => {
   return first;
 };
 export const firsts = groups.map(firstHard);
+/** Every boss in the raid, in the order the raid meets them. */
+export const allBosses = ["Flame Leviathan", "Ignis the Furnace Master", "Razorscale", "XT-002 Deconstructor", "Assembly of Iron", "Kologarn", "Auriaya", "Hodir", "Thorim", "Freya", "Mimiron", "General Vezax", "Yogg-Saron", ALGALON];
+/** A raid's first kill of each boss in any mode, in the order they came. */
+export const firstAny = (group: Group) => {
+  const kills = runsOf(group).flatMap((run) => run.killed.map((kill) => ({ slug: run.slug, ...kill })));
+  const first = new Map<string, (typeof kills)[number]>();
+  for (const kill of kills.sort((a, b) => a.start.localeCompare(b.start))) if (!first.has(kill.boss)) first.set(kill.boss, kill);
+  return first;
+};
