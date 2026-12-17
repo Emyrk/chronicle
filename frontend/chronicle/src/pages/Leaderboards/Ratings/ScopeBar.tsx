@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu/DropdownMenu"
-import { useIconBaseUrl } from "@/hooks/useDatasetId"
+import { ICON_CDN, iconUrl } from "@/config/iconUrl"
 import { getRaceIconUrl } from "@/pages/ArmoryPage/characterDisplay"
 import { ClassIcon } from "@/pages/RaidPlanner/ClassIcon"
 import { CLASS_CSS_VAR, CLASS_DISPLAY } from "@/pages/Rankings/classDisplay"
@@ -330,12 +330,18 @@ function Picker({
 /** How many chosen faces the race trigger shows before counting the rest. */
 const RACE_FACES_SHOWN = 3
 
+// The compiled server's icon set may not contain race_* portraits.
+function RaceFace({ race, className }: { race: string; className: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed || race === "Skyborne") return <UserRound aria-hidden className={className} />
+  const src = race === "Draenei"
+    ? iconUrl("achievement_character_draenei_male", `${ICON_CDN}/azerothcore`)
+    : getRaceIconUrl(race, "Male", `${ICON_CDN}/turtle`)
+  return <img src={src} alt="" className={cn("rounded-sm bg-black/30", className)} onError={() => setFailed(true)} />
+}
+
 /** A face that opens a checklist of race faces; any number can be checked. */
 function RacePicker({ races, value, onChange, disabled }: { races: RaceFilter; value: string[]; onChange: (value: string[]) => void; disabled?: boolean }) {
-  const iconBaseUrl = useIconBaseUrl()
-  const face = (race: string, className: string) => (
-    <img src={getRaceIconUrl(race, "Male", iconBaseUrl)} alt="" className={cn("rounded-sm bg-black/30", className)} />
-  )
   const chosen = races.options.filter((o) => value.includes(o.value))
   const label = chosen.length ? chosen.map((o) => o.label).join(", ") : "All races"
   return (
@@ -355,7 +361,7 @@ function RacePicker({ races, value, onChange, disabled }: { races: RaceFilter; v
           </span>
         )}
         {chosen.slice(0, RACE_FACES_SHOWN).map((o) => (
-          <Fragment key={o.value}>{face(o.value, "size-7")}</Fragment>
+          <RaceFace key={o.value} race={o.value} className="size-7" />
         ))}
         {chosen.length > RACE_FACES_SHOWN && <span className="px-0.5 text-muted-foreground">+{chosen.length - RACE_FACES_SHOWN}</span>}
         <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
@@ -372,7 +378,7 @@ function RacePicker({ races, value, onChange, disabled }: { races: RaceFilter; v
               onChange(races.options.map((option) => option.value).filter((race) => (race === o.value ? checked : value.includes(race))))
             }
           >
-            {face(o.value, "size-6")}
+            <RaceFace race={o.value} className="size-6" />
             {o.label}
           </DropdownMenuCheckboxItem>
         ))}

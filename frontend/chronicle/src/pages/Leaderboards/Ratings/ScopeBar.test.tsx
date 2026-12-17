@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import { DatasetProvider } from "@/hooks/useDatasetId"
+import { raceFilter } from "../raceFilter"
 import { ScopeBar } from "./ScopeBar"
 
 function subspecButtons(subSpec?: string) {
@@ -34,4 +36,15 @@ describe("subspec filter", () => {
     expect(buttons).toMatch(/aria-pressed="false"[^>]*>None<\/button>/)
     expect(buttons).toMatch(/aria-pressed="true"[^>]*>Fury Prot<\/button>/)
   })
+})
+
+it("uses published portraits when the active dataset lacks race icons", () => {
+  const races = raceFilter(new URLSearchParams("race=Goblin&race=Draenei"), ["wow-forever"])
+  const html = renderToStaticMarkup(
+    <DatasetProvider iconBaseUrl="https://icons.chronicleclassic.com/azerothcore">
+      <ScopeBar scope={{ races: races.values }} races={races} specs={[]} showBoss={false} onChange={() => {}} />
+    </DatasetProvider>,
+  )
+  expect(html).toContain("/turtle/race_goblin.webp")
+  expect(html).toContain("/azerothcore/achievement_character_draenei_male.webp")
 })
