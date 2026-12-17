@@ -1,3 +1,4 @@
+import type { RaceFilter } from "../raceFilter"
 import { Fragment, useMemo, useState, type ReactNode, type Ref } from "react"
 import { useActiveTabInView } from "@/hooks/useActiveTabInView"
 import { createPortal } from "react-dom"
@@ -138,6 +139,8 @@ export interface HubLiveTabContext {
 }
 
 export interface HubLiveData {
+  races?: RaceFilter
+  onRace?: (value?: string, reset?: boolean) => void
   /** Optional sidebar presentation, shared by desktop and mobile. */
   encounterSidebarExtras?: EncounterSidebarExtras
   bosses: readonly string[]
@@ -273,7 +276,7 @@ export function LeaderboardHub({
     }
   }
   // Guilds have no class or spec: Guilds mode sets the class filter aside (kept for switching back).
-  const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : classScope) }
+  const scope: RatingScope = { boss: chosen.length === 1 ? chosen[0] : undefined, ...(subject === "guilds" ? {} : { ...classScope, race: live?.races?.selected?.value }) }
   /** Boards and cards narrow by scope: a boss opens that boss, a class/spec narrows the class filter. */
   const setScope = (next: RatingScope) => {
     if (next.boss !== scope.boss) selectEncounter(next.boss ? { kind: "bosses", bosses: [next.boss] } : FULL_CLEAR)
@@ -340,6 +343,7 @@ export function LeaderboardHub({
   // banner, and a "Guilds" crumb. Characters is the default and stays neutral.
   const guildMode = subject === "guilds"
   const compactFilterSummary = [
+    live?.races?.selected?.label,
     scope.cls ? CLASS_DISPLAY[scope.cls] : undefined,
     scope.spec,
     scope.subSpec,
@@ -381,6 +385,7 @@ export function LeaderboardHub({
             tabBarRef={tabBarRef}
             filters={
                 <ScopeBar
+                  races={live?.races}
                   scope={scope}
                   classDisabled={subject === "guilds" ? "Guild ratings don't split by class. Switch to Characters to filter by class." : undefined}
                   showBoss={false}
@@ -388,7 +393,9 @@ export function LeaderboardHub({
                   subSpecs={scope.cls && scope.spec ? (live ? live.subSpecsFor : subSpecsFor)(scope.cls, scope.spec) : []}
                   onChange={(next) => {
                     // "Whole raid" clears everything, the encounter choice included.
-                    if (!next.boss && !next.cls && !next.spec) selectEncounter(FULL_CLEAR)
+                    const reset = Object.keys(next).length === 0
+                    if (next.race !== scope.race) live?.onRace?.(next.race, reset)
+                    else if (reset) selectEncounter(FULL_CLEAR)
                     setClassScope({ cls: next.cls, spec: next.spec, subSpec: next.subSpec })
                   }}
                   compact={isMobile}

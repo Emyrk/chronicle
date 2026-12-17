@@ -368,3 +368,13 @@ it.each(["peak", "mastery", "renown"] as const)("preserves Sartharion's four exa
     expect(v2RatingParams({ ...selected, encounterVariants: {} }, {}, metric).has("encounter_variants")).toBe(false);
   }
 });
+
+it("filters player raids and bosses by exact race, including renown, never guilds", () => {
+  for (const metric of ["peak", "mastery", "renown"] as const) {
+    for (const boss of [undefined, "A"]) {
+      const scope = { boss, race: "NightElf" };
+      expect(v2RatingParams(context, scope, metric).get("race")).toBe("NightElf");
+      expect(v2RatingParams({ ...context, subject: "guild" }, scope, metric).has("race")).toBe(false);
+    }
+  }
+});

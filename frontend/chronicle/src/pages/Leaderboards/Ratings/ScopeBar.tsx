@@ -1,3 +1,4 @@
+import type { RaceFilter } from "../raceFilter"
 import { Fragment, useState, type ReactNode } from "react"
 import { ChevronDown, ChevronRight, RotateCcw, SlidersHorizontal } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -18,6 +19,7 @@ import { BossPortrait, SpecIcon } from "./RatingParts"
 
 /** Boss, class, and spec pickers: where you are, and the way to go anywhere else. */
 export function ScopeBar({
+  races,
   scope,
   specs,
   subSpecs = [],
@@ -31,6 +33,7 @@ export function ScopeBar({
   compactSummary,
   compactIndicator,
 }: {
+  races?: RaceFilter
   scope: RatingScope
   specs: string[]
   /** Subspecs of the chosen spec, shown after it when there are any. */
@@ -75,6 +78,14 @@ export function ScopeBar({
           <ChevronRight className="size-3.5 text-muted-foreground/50" aria-hidden />
         </>
       )}
+      {races && !classDisabled && (
+        <Picker
+          label="Race"
+          value={scope.race ?? ALL}
+          options={[{ value: ALL, label: "All races" }, ...races.options]}
+          onChange={value => onChange({ ...scope, race: value === ALL ? undefined : value })}
+        />
+      )}
       {classDisabled ? (
         <div title={classDisabled} aria-disabled className="pointer-events-auto cursor-not-allowed opacity-30 grayscale">
           <div className="pointer-events-none flex flex-wrap items-center gap-2">
@@ -86,7 +97,7 @@ export function ScopeBar({
       )}
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {extra}
-        {scopeKind(scope) !== "raid" && (
+        {(scope.race || scopeKind(scope) !== "raid") && (
           <button
             type="button"
             onClick={() => onChange({})}
@@ -164,7 +175,7 @@ function ClassSpecPicker({
               aria-pressed={on}
               aria-label={CLASS_DISPLAY[c]}
               title={on ? `${CLASS_DISPLAY[c]}: click again for all classes` : CLASS_DISPLAY[c]}
-              onClick={() => onChange({ boss: scope.boss, cls: on ? undefined : c })}
+              onClick={() => onChange({ boss: scope.boss, race: scope.race, cls: on ? undefined : c })}
               className={cn(
                 "cursor-pointer rounded-md p-0.5 transition-all hover:opacity-100 hover:grayscale-0",
                 scope.cls && !on && "opacity-40 grayscale",
@@ -189,7 +200,7 @@ function ClassSpecPicker({
                   aria-pressed={on}
                   aria-label={sp}
                   title={on ? `${sp}: click again for all specs` : sp}
-                  onClick={() => onChange({ boss: scope.boss, cls: scope.cls, spec: on ? undefined : sp })}
+                  onClick={() => onChange({ boss: scope.boss, race: scope.race, cls: scope.cls, spec: on ? undefined : sp })}
                   className={cn(
                     "flex h-8 cursor-pointer items-center gap-1.5 rounded-md border pr-2.5 pl-1 text-xs transition-colors",
                     on ? "bg-white/5" : "border-transparent text-muted-foreground hover:bg-white/5 hover:text-foreground",

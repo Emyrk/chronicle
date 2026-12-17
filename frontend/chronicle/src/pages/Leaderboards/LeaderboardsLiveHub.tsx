@@ -1,3 +1,4 @@
+import { raceFilter } from "./raceFilter"
 import { EncounterVariantChips } from "@/components/EncounterDifficulty/EncounterVariant"
 import { EncounterVariantMark } from "@/components/EncounterDifficulty/EncounterVariant"
 import { activeEncounterVariants, encounterVariantsEnabled, supportsEncounterVariant, highestEncounterVariant, withHighestEncounterVariants, type EncounterVariant, type EncounterVariants } from "@/components/EncounterDifficulty/encounterVariant"
@@ -244,7 +245,11 @@ function LiveInstanceHub({ instanceName, names, summary, stale, realm, realmIDs,
   }
   const hardBosses = (chosen.length ? chosen : presetBosses).filter(boss => supportsEncounterVariant(instanceName, boss))
   const hardMode = hardBosses.length > 0 && hardBosses.every(boss => encounterVariants?.[boss] === highestEncounterVariant(instanceName, boss))
+  const { data: config } = useSiteConfig()
   const live = {
+    races: tab === "ratings" && subject === "characters" ? raceFilter(variantParams, config?.dataset_flavor) : undefined,
+    onRace: (value?: string, reset?: boolean) => setVariantParams(previous =>
+      hubParams(reset ? hubParams(previous, "encounters") : previous, "race", value)),
     encounterSidebarExtras: bosses.some(boss => supportsEncounterVariant(instanceName, boss)) ? {
       actions: <button type="button" aria-label="Hard mode" aria-pressed={hardMode} disabled={!variantsEnabled}
         title={disabledReason ?? "Use the highest supported tier for selected bosses. Unclassified bosses stay Combined."}

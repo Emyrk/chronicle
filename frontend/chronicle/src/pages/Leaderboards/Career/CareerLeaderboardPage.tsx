@@ -1,3 +1,4 @@
+import { raceFilter } from "../raceFilter"
 import { useSearchParams } from "react-router-dom"
 import { useCareerLeaderboard } from "@/api/career"
 import { useSiteConfig } from "@/api/queries"
@@ -24,10 +25,11 @@ export function CareerLeaderboardPage() {
   const guilds = params.get("subject") === "guilds"
   const requestedRole = params.get("role") as CareerRole | null
   const realm = realms.find((r) => r.id === params.get("realm"))
+  const races = raceFilter(params, config?.dataset_flavor)
   const filters: CareerFilters = {
     subject: guilds ? "guilds" : "characters",
     role: !guilds && requestedRole && ROLES.includes(requestedRole) ? requestedRole : "all",
-    scope: guilds ? {} : { cls: params.get("class") ?? undefined, spec: params.get("spec") ?? undefined, subSpec: params.get("sub_spec") ?? undefined },
+    scope: guilds ? {} : { race: races.selected?.value, cls: params.get("class") ?? undefined, spec: params.get("spec") ?? undefined, subSpec: params.get("sub_spec") ?? undefined },
     raids: params.getAll("raid"),
     realmID: realm?.id,
   }
@@ -58,12 +60,15 @@ export function CareerLeaderboardPage() {
       view={view}
       onView={(next) => update({ view: next === "overview" ? undefined : next })}
       filters={filters}
+      races={races}
       subSpecs={subSpecs}
       onFilters={(next) => {
         const updated = new URLSearchParams(params)
         const set = (key: string, value?: string) => (value ? updated.set(key, value) : updated.delete(key))
         set("subject", next.subject === "guilds" ? "guilds" : undefined)
         set("role", next.role === "all" ? undefined : next.role)
+        set("race", next.subject === "guilds" ? undefined : next.scope.race)
+        updated.delete("page")
         set("class", next.scope.cls)
         set("spec", next.scope.spec)
         set("sub_spec", next.scope.subSpec)

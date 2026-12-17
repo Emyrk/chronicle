@@ -1,3 +1,4 @@
+import type { RaceFilter } from "../raceFilter"
 import { useState } from "react"
 import { PanelLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -39,9 +40,10 @@ const STATUS_TEXT: Record<string, string> = {
  * breadcrumb and one tab per metric, and the hub's own rating boards and
  * tables fed with career data.
  */
-export function CareerLeaderboard({ view, onView, filters, subSpecs, onFilters, realm, realms, onRealm, state, request, allHref }: {
+export function CareerLeaderboard({ view, onView, filters, races, subSpecs, onFilters, realm, realms, onRealm, state, request, allHref }: {
   view: RatingView
   onView: (view: RatingView) => void
+  races?: RaceFilter
   filters: CareerFilters
   subSpecs: readonly string[]
   onFilters: (filters: CareerFilters) => void
@@ -111,14 +113,15 @@ export function CareerLeaderboard({ view, onView, filters, subSpecs, onFilters, 
           onTab={onView}
           filters={
             <ScopeBar
+              races={guildMode ? undefined : races}
               scope={scope}
               showBoss={false}
               classDisabled={guildMode ? "Guild ratings don't split by class. Switch to Characters to filter by class." : undefined}
               specs={scope.cls ? [...(SPEC_BY_CLASS[scope.cls] ?? [])] : []}
               subSpecs={[...subSpecs]}
-              onChange={(next) => onFilters({ ...filters, scope: { cls: next.cls, spec: next.spec, subSpec: next.subSpec } })}
+              onChange={(next) => onFilters({ ...filters, scope: next })}
               compact={isMobile}
-              compactSummary={[scope.cls ? CLASS_DISPLAY[scope.cls] : undefined, scope.spec, scope.subSpec, guildMode ? undefined : roleLabel, guildMode ? "Guilds" : "Characters"].filter(Boolean).join(" · ")}
+              compactSummary={[guildMode ? undefined : races?.selected?.label, scope.cls ? CLASS_DISPLAY[scope.cls] : undefined, scope.spec, scope.subSpec, guildMode ? undefined : roleLabel, guildMode ? "Guilds" : "Characters"].filter(Boolean).join(" · ")}
               extra={
                 <>
                   {!guildMode && (
@@ -200,7 +203,7 @@ export function CareerLeaderboard({ view, onView, filters, subSpecs, onFilters, 
                 // add empty per-raid side boards.
                 bosses={view === "peak" ? raids : []}
                 scope={scope}
-                onScope={(next) => onFilters({ ...filters, scope: { cls: next.cls, spec: next.spec, subSpec: next.subSpec } })}
+                onScope={(next) => onFilters({ ...filters, scope: { race: scope.race, cls: next.cls, spec: next.spec, subSpec: next.subSpec } })}
                 view={view}
                 onView={onView}
                 period="all"
