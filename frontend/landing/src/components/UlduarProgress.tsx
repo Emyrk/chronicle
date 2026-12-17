@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { useState, type PointerEvent } from "react";
-import { GOLD, algalonKill, day, firsts, groups, hardBosses, report, runsOf, shortBoss } from "../data/ulduar";
+import { GOLD, HARD, algalonKill, day, firsts, groups, hardBosses, report, runsOf, shortBoss } from "../data/ulduar";
 
 const START = Date.parse("2026-09-07");
 const END = Date.parse("2026-12-14");
@@ -17,10 +17,12 @@ const lines = groups.map((group, i) => {
 });
 // Every night a raid killed a hard mode for the first time: the points the pointer snaps to.
 const nights = groups.flatMap((group, i) => {
-  const bySlug = new Map<string, { group: typeof group; slug: string; start: string; count: number; bosses: string[] }>();
+  const bySlug = new Map<string, { group: typeof group; slug: string; start: string; count: number; bosses: string[]; killed: string[] }>();
+  const killed: string[] = [];
   [...firsts[i].values()].forEach((pull, n) => {
-    const night = bySlug.get(pull.slug) ?? { group, slug: pull.slug, start: pull.start, count: 0, bosses: [] };
-    bySlug.set(pull.slug, { ...night, start: pull.start, count: n + 1, bosses: [...night.bosses, shortBoss(pull.boss)] });
+    const night = bySlug.get(pull.slug) ?? { group, slug: pull.slug, start: pull.start, count: 0, bosses: [], killed: [] };
+    killed.push(shortBoss(pull.boss));
+    bySlug.set(pull.slug, { ...night, start: pull.start, count: n + 1, bosses: [...night.bosses, shortBoss(pull.boss)], killed: [...killed] });
   });
   return [...bySlug.values()];
 });
@@ -38,6 +40,7 @@ export function UlduarProgress() {
   };
   return (
     <figure className="mt-3">
+      <p className="mb-8 text-sm text-muted-foreground">{hardBosses.map(shortBoss).join(" · ")}</p>
       <div className="relative ml-6 h-56" onPointerMove={nearest} onPointerDown={nearest} onPointerLeave={() => setActive(undefined)}>
         {[0, 3, 6, 9].map((count) => (
           <div key={count} className="absolute inset-x-0 border-t border-white/10" style={{ top: `${y(count)}%` }}>
@@ -77,8 +80,20 @@ export function UlduarProgress() {
               <span className="font-semibold">{active.group.name}</span>
               <span className="shrink-0">{day(active.start)}</span>
             </p>
-            <p className="px-3 pt-2 text-xs text-muted-foreground">First hard-mode kill</p>
-            <p className="px-3 font-semibold text-foreground">{active.bosses.join(", ")}</p>
+            <ul className="grid grid-cols-2 gap-x-3 px-3 pt-2 text-xs">
+              {hardBosses.map(shortBoss).map((boss) => {
+                const state = active.bosses.includes(boss) ? "new" : active.killed.includes(boss) ? "killed" : "left";
+                return (
+                  <li key={boss} className={state === "new" ? "font-semibold" : state === "killed" ? "text-stone-300" : "text-muted-foreground/50"} style={{ color: state === "new" ? HARD : undefined }}>
+                    {boss}
+                    {state === "new" && <span className="sr-only"> (first kill this night)</span>}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="px-3 pt-1 text-xs text-muted-foreground">
+              <span style={{ color: HARD }}>Violet</span>: first hard-mode kill that night
+            </p>
             <ul className="mt-2 border-t border-white/10 px-3 py-2 text-xs tabular-nums">
               {lines.map(({ group, steps }) => (
                 <li key={group.key} className={`flex justify-between gap-3 ${group === active.group ? "text-foreground" : "text-muted-foreground"}`}>
