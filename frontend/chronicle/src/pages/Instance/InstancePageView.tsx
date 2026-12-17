@@ -24,6 +24,7 @@ import { Card } from "@/components/ui/Card/Card";
 import { PortalContainerProvider } from "@/components/ui/PortalContainerContext";
 import { Checkbox } from "@/components/ui/Checkbox/Checkbox";
 import { Button } from "@/components/ui/button";
+import { FloatingActionButton } from "@/components/ui/FloatingActionButton";
 import {
   Collapsible,
   CollapsibleContent,
@@ -1578,6 +1579,8 @@ interface EncounterDetailProps {
   onOpenReplay?: () => void;
   /** Reopen the encounter sidebar without reserving a layout column. */
   onShowSidebar?: () => void;
+  /** Mobile: opens the encounter list from the selector bar, where people look first. */
+  onOpenEncounters?: () => void;
   /** Full-page content owned by the active layout, or null for a panel grid. */
   pageType: InstancePageType | null;
   /** Share-link and live-session state binding for the active page. */
@@ -1636,6 +1639,7 @@ function EncounterDetail({
   focusActions,
   onOpenReplay,
   onShowSidebar,
+  onOpenEncounters,
   pageType,
   pageState,
   onPresetChange,
@@ -1922,6 +1926,20 @@ function EncounterDetail({
         <PopoverPrimitive.Root open={isEntityPanelOpen} onOpenChange={setIsEntityPanelOpen}>
           <PopoverPrimitive.Anchor asChild>
           <Card ref={entityAnchorRef} className={cn("min-w-0 flex-1", isMobile ? "p-3 gap-2" : "p-4")} data-help-entity-panel>
+            {onOpenEncounters && (
+              <button
+                type="button"
+                onClick={onOpenEncounters}
+                className="flex h-10 w-full items-center gap-2 rounded-md border border-primary/60 bg-primary/15 px-3 text-left text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-primary/25 active:bg-primary/30"
+              >
+                <List className="h-4 w-4 shrink-0 text-primary" />
+                <span className="shrink-0">Encounters</span>
+                <span className="min-w-0 flex-1 truncate text-right text-muted-foreground">
+                  {encounters.length === 1 ? encounters[0].name : `${encounters.length} of ${instance.encounters.length} selected`}
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+              </button>
+            )}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <TabsList className="h-auto gap-2 bg-transparent p-0">
@@ -4709,6 +4727,7 @@ function InstancePageViewContent({
             focusActions={focusActions}
             onOpenReplay={onOpenReplay}
             onShowSidebar={!sidebarOpen && !isMobile ? () => setSidebarOpen(true) : undefined}
+            onOpenEncounters={isMobile ? handleEncounterButtonClick : undefined}
             pageType={activePageType}
             pageState={pageStateBinding}
             layoutPopup={layoutPopup}
@@ -4737,37 +4756,33 @@ function InstancePageViewContent({
 
       {/* Mobile: FAB toggle button - portaled to body to avoid fixed positioning issues */}
       {isEncounterView && isMobile && createPortal(
-        <Button
-          variant="default"
-          size="icon"
+        <FloatingActionButton
           onClick={handleEncounterButtonClick}
-          className={cn(
-            // Above the compare tray and mobile ad when either is visible.
-            "fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] left-8 z-50 h-14 w-14 rounded-full",
-            !hasSeenSelector && !sidebarOpen ? "animate-pulse-ring" : "shadow-lg"
-          )}
+          // Above the compare tray and mobile ad when either is visible.
+          className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] left-8 z-50"
+          attention={!hasSeenSelector && !sidebarOpen}
           title={sidebarOpen ? "Close encounters" : "Show encounters"}
+          aria-label={sidebarOpen ? "Close encounters" : "Show encounters"}
         >
-          {sidebarOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
-        </Button>,
+          {sidebarOpen ? <X /> : <List />}
+        </FloatingActionButton>,
         document.body
       )}
 
       {/* Mobile: spellbook FAB to toggle action bar (logged-in users only) */}
       {isEncounterView && isMobile && isLoggedIn && createPortal(
-        <Button
-          variant="default"
-          size="icon"
+        <FloatingActionButton
           onClick={() => {
             setActionBarOpen((prev) => !prev);
             setSidebarOpen(false);
           }}
           data-floating-corner="bottom-right"
-          className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] right-8 z-50 h-14 w-14 rounded-full shadow-lg"
+          className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] right-8 z-50"
           title={actionBarOpen ? "Close action bar" : "Open action bar"}
+          aria-label={actionBarOpen ? "Close action bar" : "Open action bar"}
         >
-          {actionBarOpen ? <X className="h-5 w-5" /> : <BookOpen className="h-5 w-5" />}
-        </Button>,
+          {actionBarOpen ? <X /> : <BookOpen />}
+        </FloatingActionButton>,
         document.body
       )}
     </div>

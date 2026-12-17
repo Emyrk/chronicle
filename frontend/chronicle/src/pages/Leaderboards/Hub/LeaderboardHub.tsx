@@ -6,6 +6,7 @@ import { HubReportLink } from "./HubReportLink"
 import { ArrowRight, Check, ChevronDown, ChevronLeft, CircleHelp, HeartPulse, Swords, Timer, PanelLeft, Globe, List, X, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { FloatingActionButton } from "@/components/ui/FloatingActionButton"
 import { useIsMobile } from "@/hooks/useIsMobile"
 import type { SpeedrunLeaderboardEntry } from "@/api/typesGenerated"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/DropdownMenu/DropdownMenu"
@@ -590,17 +591,15 @@ export function LeaderboardHub({
               </div>
             </>
           )}
-          <Button
-            variant="default"
-            size="icon"
+          <FloatingActionButton
             onClick={() => setMobileEncountersOpen((open) => !open)}
             data-floating-corner="bottom-left"
-            className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] left-8 z-50 h-14 w-14 rounded-full shadow-lg"
+            className="fixed bottom-[calc(2rem+var(--compare-tray-offset,0px)+var(--mobile-ad-offset,0px))] left-8 z-50"
             title={mobileEncountersOpen ? "Close encounters" : "Show encounters"}
             aria-label={mobileEncountersOpen ? "Close encounters" : "Show encounters"}
           >
-            {mobileEncountersOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
-          </Button>
+            {mobileEncountersOpen ? <X /> : <List />}
+          </FloatingActionButton>
         </>,
         document.body,
       )}

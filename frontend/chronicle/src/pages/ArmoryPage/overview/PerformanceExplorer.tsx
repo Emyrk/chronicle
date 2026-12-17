@@ -11,6 +11,7 @@ import {
 import { useCharacterEncounters, useCharacterPerformances } from "@/api/rankingsQueries";
 import { entityAttributes, raidEntity } from "@/components/EntityMenu/entity";
 import { Button } from "@/components/ui/button";
+import { FloatingActionButton } from "@/components/ui/FloatingActionButton";
 import { Card, CardContent } from "@/components/ui/Card/Card";
 import {
   Dialog,
@@ -566,16 +567,10 @@ export function PerformanceExplorer({ players, state, onStateChange }: Performan
 
       <Sheet open={mobileEncounterOpen} onOpenChange={setMobileEncounterOpen}>
         <SheetTrigger asChild>
-          <Button
-            type="button"
-            variant="default"
-            size="icon"
-            className="fixed bottom-8 left-8 z-40 h-14 w-14 rounded-full shadow-lg lg:hidden"
-            title="Select encounters"
-          >
-            <List className="h-5 w-5" />
+          <FloatingActionButton className="fixed bottom-8 left-8 z-40 lg:hidden" title="Select encounters">
+            <List />
             <span className="sr-only">Select encounters</span>
-          </Button>
+          </FloatingActionButton>
         </SheetTrigger>
         <SheetContent side="left" className="w-[19rem] max-w-[85vw] gap-0 p-0 lg:hidden">
           <SheetHeader className="border-b border-border">
