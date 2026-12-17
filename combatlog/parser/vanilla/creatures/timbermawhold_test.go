@@ -204,3 +204,30 @@ func TestArchdruidKronnSummonsEncounter(t *testing.T) {
 		})
 	}
 }
+
+func TestUrsolHorrorIntermission(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol}
+	ctx := parsectx.With(context.Background(), parsectx.Context{Flavor: flavor})
+	h := instances.TimbermawHoldFactory.NewHookable(ctx, slog.Default(), unitdb.New(flavor), zone.Zone{Name: "Timbermaw Hold"}, flavor)
+	player, ursol := guid.GUID(1), creatureGUID(62947, 1)
+	start := time.UnixMilli(1794844804500)
+	require.NoError(t, h.Process(damage(start, player, ursol)))
+	// Ursol disappears for over two minutes while successive Horrors spawn.
+	for i, delay := range []time.Duration{33, 65, 97, 129} {
+		horror := creatureGUID(29481, uint32(i+2))
+		at := start.Add(delay * time.Second)
+		require.NoError(t, h.Process(damage(at, player, horror)))
+		require.NoError(t, h.Process(slain(at.Add(time.Second), player, horror)))
+	}
+	require.NoError(t, h.Process(damage(start.Add(132*time.Second), ursol, player)))
+	end := time.UnixMilli(1794844967226)
+	require.NoError(t, h.Process(slain(end, player, ursol)))
+	result, err := h.Finalize(ctx)
+	require.NoError(t, err)
+	require.Len(t, result.Encounters, 1)
+	e := result.Encounters[0]
+	require.Equal(t, "Ursol", e.Name)
+	require.Equal(t, encounter.KillTypeClean, e.KillType)
+	require.Equal(t, end, e.Combat.End)
+}

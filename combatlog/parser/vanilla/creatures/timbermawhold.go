@@ -113,10 +113,35 @@ func NewOrmanos(id guid.GUID, all *characters.Characters) (characters.Character,
 }
 
 func NewUrsol(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
-	return characters.NewAdsGoWithBoss(62947,
+	boss, ok := characters.NewAdsGoWithBoss(62947,
 		29481, // Ursan Horror
 		29482, // Nightmare Fiend
 	)(id, all)
+	if !ok {
+		return nil, false
+	}
+	return &ursol{boss}, true
+}
+
+type ursol struct{ *characters.AdsGoWithBoss }
+
+func (u *ursol) Process(m messages.Message) error {
+	if err := u.AdsGoWithBoss.Process(m); err != nil {
+		return err
+	}
+	// Ursol disappears for over two minutes during the add phase. Only
+	// refresh a live pull, after normal timeout and death handling.
+	damage, ok := m.(*messages.Damage)
+	if !ok || !u.IsActive() {
+		return nil
+	}
+	for _, id := range damage.Affects() {
+		if entry, ok := id.GetEntry(); ok && (entry == 29481 || entry == 29482) {
+			u.Bump("ursol_add_activity", m)
+			break
+		}
+	}
+	return nil
 }
 
 func NewNightmareFiend(id guid.GUID, all *characters.Characters) (characters.Character, bool) {
