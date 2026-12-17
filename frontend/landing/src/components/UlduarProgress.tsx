@@ -1,11 +1,12 @@
 import { Star } from "lucide-react";
 import { useState, type PointerEvent } from "react";
-import { GOLD, HARD, algalonKill, day, allBosses, firstAny, firsts, groups, hardBosses, report, runsOf, shortBoss } from "../data/ulduar";
+import { GOLD, HARD, algalonKill, day, allBosses, firstAny, firsts, groups, hardBosses, report, runsOf, shortBoss, unmarked } from "../data/ulduar";
 
 const START = Date.parse("2026-09-07");
 const END = Date.parse("2026-12-14");
 const x = (iso: string) => (100 * (Date.parse(iso) - START)) / (END - START);
 
+const standing = (steps: string[], at: string) => steps.filter((start) => start <= at).length;
 type Group = (typeof groups)[number];
 interface Night {
   group: Group;
@@ -16,7 +17,7 @@ interface Night {
   killed: string[];
 }
 // One view of the chart: which bosses count, and each raid's first kill of them in the order they came.
-const view = (tab: string, title: string, note: string, list: string[], kills: { slug: string; boss: string; start: string }[][], ticks: number[]) => {
+const view = (tab: string, title: string, note: string, list: string[], kills: { slug: string; boss: string; start: string }[][], ticks: number[], hard: boolean) => {
   const y = (count: number) => 100 - (100 * count) / list.length;
   // Each raid's line: flat from its first night, one step up at every boss it kills for the first time.
   const lines = groups.map((group, i) => {
@@ -37,20 +38,21 @@ const view = (tab: string, title: string, note: string, list: string[], kills: {
     });
     return [...bySlug.values()];
   });
-  return { tab, title, note, bosses: list.map(shortBoss), y, lines, nights, ticks };
+  // Raids whose report names no mode: a "?" on the line, since that night could hide a first hard-mode kill.
+  const gaps = hard ? lines.flatMap(({ group, steps }) => runsOf(group).filter(unmarked).map((run) => ({ group, run, count: standing(steps, run.start) }))) : [];
+  return { tab, title, note, bosses: list.map(shortBoss), y, lines, nights, ticks, gaps };
 };
 const views = [
-  view("Hard modes", "Hard modes killed so far, of nine", "first hard-mode kill that night", hardBosses, firsts.map((first) => [...first.values()]), [0, 3, 6, 9]),
-  view("Any mode", "Bosses killed so far in any mode, of fourteen", "first kill that night", allBosses, groups.map((group) => [...firstAny(group).values()]), [0, 7, 14]),
+  view("Hard modes", "Hard modes killed so far, of nine", "first hard-mode kill that night", hardBosses, firsts.map((first) => [...first.values()]), [0, 3, 6, 9], true),
+  view("Any mode", "Bosses killed so far in any mode, of fourteen", "first kill that night", allBosses, groups.map((group) => [...firstAny(group).values()]), [0, 7, 14], false),
 ];
-const standing = (steps: string[], at: string) => steps.filter((start) => start <= at).length;
 const months = [["Sep 15", "2026-09-15"], ["Oct 1", "2026-10-01"], ["Oct 15", "2026-10-15"], ["Nov 1", "2026-11-01"], ["Nov 15", "2026-11-15"], ["Dec 1", "2026-12-01"]];
 
 /** How many bosses each raid had killed, week by week: the nine hard modes, or all fourteen bosses in any mode. */
 export function UlduarProgress() {
   const [tab, setTab] = useState(0);
   const [active, setActive] = useState<Night>();
-  const { title, note, bosses, y, lines, nights, ticks } = views[tab];
+  const { title, note, bosses, y, lines, nights, ticks, gaps } = views[tab];
   const nearest = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     const distance = (night: Night) =>
@@ -97,6 +99,19 @@ export function UlduarProgress() {
             <span key={`${group.key}-${n}`} className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-background" style={{ left: `${x(start)}%`, top: `${y(n + 1)}%`, background: group.color }} />
           )),
         )}
+        {gaps.map(({ group, run, count }) => (
+          <a
+            key={run.slug}
+            href={report(run.slug)}
+            target="_blank"
+            rel="noreferrer"
+            title={`${group.name}, ${day(run.start)}: modes not in the log`}
+            className="absolute flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-dashed bg-background text-[10px] font-semibold leading-none"
+            style={{ left: `${x(run.start)}%`, top: `${y(count)}%`, borderColor: group.color, color: group.color }}
+          >
+            ?
+          </a>
+        ))}
         {nights.map((night) => (
           <a
             key={night.slug}
@@ -167,6 +182,12 @@ export function UlduarProgress() {
             </span>
           </span>
         ))}
+        {gaps.length > 0 && (
+          <span className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
+            <span className="flex size-4 items-center justify-center rounded-full border border-dashed border-current text-[10px] font-semibold leading-none">?</span>
+            A raid whose log names no mode
+          </span>
+        )}
         <span className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
           <Star aria-hidden="true" className="size-4" style={{ color: GOLD, fill: GOLD }} />
           {day(algalonKill.start)} · a Tuggin n Zuggin 10 kills Algalon
