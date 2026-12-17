@@ -134,38 +134,66 @@ export function UlduarAlgalon() {
   );
 }
 
-// Failed pulls per boss, split by team, longest total first.
-const wipeRows = bosses
-  .map((boss) => {
-    const rows = pulls.filter((p) => p.boss === boss && !p.win);
-    return {
-      boss,
-      count: rows.length,
-      ms: rows.reduce((sum, p) => sum + p.ms, 0),
-      parts: groups.map((group) => ({ group, ms: rows.filter((p) => groupOf(runOf(p)) === group).reduce((sum, p) => sum + p.ms, 0), count: rows.filter((p) => groupOf(runOf(p)) === group).length })),
-    };
-  })
-  .sort((a, b) => b.ms - a.ms);
-const longest = wipeRows[0];
-const mostPulled = [...wipeRows].sort((a, b) => b.count - a.count)[0];
-const totalWipes = wipeRows.reduce((sum, row) => sum + row.count, 0);
-const totalMs = wipeRows.reduce((sum, row) => sum + row.ms, 0);
+// A wipe costs its combat time, then the reset: from the end of the pull to the start of the next pull on that boss
+// that night, which is the run back and rebuffing. The last wipe of a night has no next pull and no reset.
+const reset = new Map<Pull, number>();
+for (const run of runs)
+  for (const boss of bosses) {
+    const rows = pullsOf(run).filter((p) => p.boss === boss).sort((a, b) => a.start.localeCompare(b.start));
+    rows.forEach((p, i) => reset.set(p, rows[i + 1] ? Math.max(0, Date.parse(rows[i + 1].start) - Date.parse(p.start) - p.ms) : 0));
+  }
+const timings = [
+  { tab: "Total", unit: "from pull to next pull", bar: "time from the start of each wipe to the start of the next pull on that boss", ms: (p: Pull) => p.ms + reset.get(p)! },
+  { tab: "Wipe combat time", unit: "in combat", bar: "time in combat on pulls that ended in a wipe", ms: (p: Pull) => p.ms },
+  { tab: "Wipe reset time", unit: "resetting", bar: "time from the end of each wipe to the start of the next pull on that boss", ms: (p: Pull) => reset.get(p)! },
+].map((timing) => {
+  // Wipes per boss, split by team, longest first.
+  const rows = bosses
+    .map((boss) => {
+      const wipes = pulls.filter((p) => p.boss === boss && !p.win).map((p) => ({ ms: timing.ms(p), group: groupOf(runOf(p)) }));
+      const sum = (items: typeof wipes) => items.reduce((total, p) => total + p.ms, 0);
+      return { boss, count: wipes.length, ms: sum(wipes), parts: groups.map((group) => ({ group, ms: sum(wipes.filter((p) => p.group === group)), count: wipes.filter((p) => p.group === group).length })) };
+    })
+    .sort((x, y) => y.ms - x.ms);
+  return { ...timing, rows, totalMs: rows.reduce((total, row) => total + row.ms, 0) };
+});
+const totalWipes = timings[0].rows.reduce((sum, row) => sum + row.count, 0);
+type Part = (typeof timings)[number]["rows"][number]["parts"][number];
 
-/** Where the failed pulls went, boss by boss. */
+/** Where the time lost to wipes went, boss by boss: in combat, resetting, or both. */
 export function UlduarWipes() {
-  const [hover, setHover] = useState<{ boss: string; part: (typeof wipeRows)[number]["parts"][number] } | null>(null);
+  const [mode, setMode] = useState(0);
+  const [hover, setHover] = useState<{ boss: string; part: Part } | null>(null);
+  const { rows: wipeRows, totalMs, unit, bar } = timings[mode];
+  const [longest, second] = wipeRows;
   return (
     <StudySection
       id="wipes"
       title="Where the wipes went"
-      insight={`${shortBoss(longest.boss)} cost more than ${shortBoss(mostPulled.boss)}`}
-      takeaway={`${longest.count} wipes on ${shortBoss(longest.boss)} took ${hours(longest.ms)}, ${mostPulled.count} on ${shortBoss(mostPulled.boss)} took ${hours(mostPulled.ms)}. A ${shortBoss(longest.boss)} wipe averages ${clock(longest.ms / longest.count)}, an ${shortBoss(mostPulled.boss)} wipe ${clock(mostPulled.ms / mostPulled.count)}.`}
+      insight={`${shortBoss(longest.boss)} cost the most`}
+      takeaway={`${longest.count} wipes on ${shortBoss(longest.boss)} took ${hours(longest.ms)} ${unit}, ${clock(longest.ms / longest.count)} each. ${shortBoss(second.boss)} is next: ${second.count} wipes, ${hours(second.ms)}, ${clock(second.ms / second.count)} each.`}
     >
-      <p className="leading-7 text-foreground">
-        {totalWipes} wipes and {hours(totalMs)} of failed pulls on the ten bosses with a hard mode.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p className="leading-7 text-foreground">
+          {totalWipes} wipes, {hours(totalMs)} {unit}, on the nine hard-mode bosses and Algalon.
+        </p>
+        <div role="tablist" aria-label="What to time" className="flex rounded-md border border-white/15 p-0.5 text-sm">
+          {timings.map((timing, i) => (
+            <button
+              key={timing.tab}
+              type="button"
+              role="tab"
+              aria-selected={i === mode}
+              onClick={() => setMode(i)}
+              className={`cursor-pointer rounded px-3 py-1 font-semibold ${i === mode ? "bg-white/10 text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              {timing.tab}
+            </button>
+          ))}
+        </div>
+      </div>
       <p aria-live="polite" className="mt-3 min-h-5 text-sm text-stone-300">
-        {hover ? `${hover.boss} · ${hover.part.group.name} · ${hover.part.count} wipes · ${hours(hover.part.ms)}` : "Bar length: time spent in pulls that ended in a wipe."}
+        {hover ? `${hover.boss} · ${hover.part.group.name} · ${hover.part.count} wipes · ${hours(hover.part.ms)}` : `Bar length: ${bar}.`}
       </p>
       <ul className="mt-2 space-y-1.5" onMouseLeave={() => setHover(null)}>
         {wipeRows.map(({ boss, count, ms, parts }) => (
