@@ -30,8 +30,6 @@ type Identity struct {
 	// BossDeathDoesNotEndEncounter opts this boss out of the default behavior
 	// where its death immediately ends the current encounter.
 	BossDeathDoesNotEndEncounter bool
-	// RequiredPartnerEntry requires a recorded death of this NPC in the same pull.
-	RequiredPartnerEntry uint32
 
 	EncounterNameFn func(f encounter.Fight) *EncounterFuncResult
 }

@@ -1447,12 +1447,26 @@ func TestKhalithEndsOnSecondDeath(t *testing.T) {
 	base := time.Date(2026, time.December, 13, 22, 7, 17, 0, time.UTC)
 	player := guid.GUID(1)
 	khalith, arrax := creatureGUID(259902, 1), creatureGUID(271308, 1)
-	for _, order := range [][2]guid.GUID{{khalith, arrax}, {arrax, khalith}} {
+	for _, tc := range []struct {
+		order        [2]guid.GUID
+		earlySuccess bool
+	}{
+		{order: [2]guid.GUID{khalith, arrax}},
+		{order: [2]guid.GUID{arrax, khalith}},
+		{order: [2]guid.GUID{khalith, arrax}, earlySuccess: true},
+		{order: [2]guid.GUID{arrax, khalith}, earlySuccess: true},
+	} {
 		h := newFinalizeTestHookableWithContext(t, ctx, BarrowDeepsHostiles(flavor))
 		require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(base), Active: true, EncounterID: 3489, Name: "Khalith the Dreadspinner"}))
-		for i, boss := range order {
+		for i, boss := range tc.order {
 			at := base.Add(time.Duration(i*2+1) * time.Second)
 			require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: boss, Amount: 1}))
+			if i == 1 && tc.earlySuccess {
+				success := true
+				require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(at), EncounterID: 3489, Success: &success}))
+				require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at.Add(900 * time.Millisecond)), Caster: &player, Target: boss, Amount: 1}))
+				require.Empty(t, h.completedFights)
+			}
 			require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(at.Add(time.Second)), Killer: &player, Victim: boss}))
 			require.Len(t, h.completedFights, i)
 		}

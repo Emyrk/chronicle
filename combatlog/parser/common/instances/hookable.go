@@ -759,26 +759,9 @@ func (h *Hookable) bossDeathEndsCurrentFight(m messages.Message) bool {
 	if !identity.Boss || identity.BossDeathDoesNotEndEncounter || h.activeBossExcept(slain.Victim) || h.hasPendingBossMarker() {
 		return false
 	}
-	if identity.RequiredPartnerEntry == 0 {
-		return true
-	}
-	// An inactive partner may have timed out or never engaged. Only a death counts.
-	for id := range h.currentFight.ActiveHostiles {
-		if entry, ok := id.GetEntry(); !ok || entry != identity.RequiredPartnerEntry {
-			continue
-		}
-		char, ok := h.Characters.Get(id)
-		if !ok {
-			continue
-		}
-		period, ok := char.CurrentPeriod()
-		if ok && period.End != nil {
-			if death, ok := period.End.Timestamp.(*messages.Slain); ok && death.Victim == id {
-				return true
-			}
-		}
-	}
-	return false
+	char, _ := h.Characters.Get(slain.Victim)
+	rule, custom := char.(characters.DeathCompletion)
+	return !custom || rule.ReadyForFinalDeath(h.currentFight.ActiveHostiles)
 }
 
 // WoW Forever can emit a successful ENCOUNTER_END a few milliseconds before
@@ -819,6 +802,16 @@ func (h *Hookable) flushDeferredEncounterEndBefore(m messages.Message) error {
 		return nil
 	}
 
+	// A character waiting for a final death can outlive the normal reorder
+	// window. Fall back to the marker on expiry, a new boundary, or EOF.
+	if !nextIsBoundary && !h.finalizing && delay > bossDeathEncounterEndGrace && h.currentFight != nil {
+		for id := range h.currentFight.ActiveHostiles {
+			char, _ := h.Characters.Get(id)
+			if rule, ok := char.(characters.DeathCompletion); ok && char.IsActive() && !char.ActivityTimeoutDue(m.Date()) && rule.ReadyForFinalDeath(h.currentFight.ActiveHostiles) {
+				return nil
+			}
+		}
+	}
 	h.deferredEncounterEnd = nil
 	h.flushingDeferredEnd = true
 	defer func() { h.flushingDeferredEnd = false }()
