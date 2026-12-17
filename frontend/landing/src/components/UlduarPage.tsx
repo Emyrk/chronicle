@@ -3,7 +3,6 @@ import { ALGALON, HARD, algalon, algalonKill, characters, day, firsts, groups, h
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
 import { UlduarAlgalon, UlduarWipes } from "./UlduarAlgalon";
-import { UlduarModes } from "./UlduarModes";
 import { UlduarProgress } from "./UlduarProgress";
 import { UlduarRoster } from "./UlduarRoster";
 import { UlduarTimeline } from "./UlduarTimeline";
@@ -12,7 +11,6 @@ const href = "/case-studies/zug-zug-ulduar/";
 const contents = [
   ["overview", "Overview"],
   ["teams", "The two teams"],
-  ["modes", "Hard modes"],
   ["wipes", "Wipes"],
   ["algalon", "Algalon"],
   ["roster", "Roster"],
@@ -216,7 +214,7 @@ function Teams() {
 const findings = [
   { href: "#tuggin", title: "Tuggin n Zuggin finished the set", text: "All nine hard modes in 10-player by October 26 and in 25-player by October 29." },
   { href: "#zeug", title: "zEUg zEUg is two bosses behind", text: `Nine of nine in 10-player, ${zeugBig} of nine in 25-player, on half as many 25-player raids.` },
-  { href: "#modes", title: "Small raids first", text: "On both teams, almost every hard mode fell in 10-player before 25-player." },
+  { href: "#teams", title: "Small raids first", text: "On both teams, almost every hard mode fell in 10-player before 25-player." },
   { href: "#wipes", title: "Mimiron was the wall", text: "More time went into failed Mimiron pulls than into Algalon." },
   { href: "#algalon", title: "One Algalon kill so far", text: `A Tuggin n Zuggin 10 got him on pull ${killPull}. Its 25 is ${bigNights.flat().length} pulls in.` },
 ];
@@ -288,7 +286,6 @@ export function UlduarPage() {
         <UlduarProgress />
       </StudySection>
       <Teams />
-      <UlduarModes />
       <UlduarWipes />
       <UlduarAlgalon />
       <UlduarRoster />
