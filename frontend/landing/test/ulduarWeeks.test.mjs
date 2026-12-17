@@ -26,10 +26,10 @@ test("Ulduar preserves all reports and orders same-day starts within lockouts", 
     ),
   );
   const weeks = lockoutWeeks(runs);
-  assert.equal(weeks.length, 14);
+  assert.equal(weeks.length, 15);
   assert.equal(
     new Set(weeks.flatMap((w) => w.entries.map((r) => r.slug))).size,
-    41,
+    42,
   );
   for (const [size, count] of [
     ["10", 8],

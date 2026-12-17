@@ -1,9 +1,9 @@
 import { Star } from "lucide-react";
 import { useState, type PointerEvent } from "react";
-import { GOLD, HARD, algalonKill, day, allBosses, firstAny, firsts, groups, hardBosses, report, runsOf, shortBoss, unmarked } from "../data/ulduar";
+import { GOLD, HARD, algalonKills, day, allBosses, firstAny, firsts, groupOf, groups, hardBosses, report, runOf, runsOf, shortBoss, unmarked } from "../data/ulduar";
 
 const START = Date.parse("2026-09-07");
-const END = Date.parse("2026-12-14");
+const END = Date.parse("2026-12-21");
 const x = (iso: string) => (100 * (Date.parse(iso) - START)) / (END - START);
 
 const standing = (steps: string[], at: string) => steps.filter((start) => start <= at).length;
@@ -46,7 +46,7 @@ const views = [
   view("Hard modes", "Hard modes killed so far, of nine", "first hard-mode kill that night", hardBosses, firsts.map((first) => [...first.values()]), [0, 3, 6, 9], true),
   view("Any mode", "Bosses killed so far in any mode, of fourteen", "first kill that night", allBosses, groups.map((group) => [...firstAny(group).values()]), [0, 7, 14], false),
 ];
-const months = [["Sep 15", "2026-09-15"], ["Oct 1", "2026-10-01"], ["Oct 15", "2026-10-15"], ["Nov 1", "2026-11-01"], ["Nov 15", "2026-11-15"], ["Dec 1", "2026-12-01"]];
+const months = [["Sep 15", "2026-09-15"], ["Oct 1", "2026-10-01"], ["Oct 15", "2026-10-15"], ["Nov 1", "2026-11-01"], ["Nov 15", "2026-11-15"], ["Dec 1", "2026-12-01"], ["Dec 15", "2026-12-15"]];
 
 /** How many bosses each raid had killed, week by week: the nine hard modes, or all fourteen bosses in any mode. */
 export function UlduarProgress() {
@@ -160,9 +160,11 @@ export function UlduarProgress() {
             </ul>
           </div>
         )}
-        <span className="absolute flex -translate-x-1/2 flex-col items-center whitespace-nowrap text-xs text-muted-foreground" style={{ left: `${x(algalonKill.start)}%`, top: -26 }}>
-          <Star aria-hidden="true" className="size-4" style={{ color: GOLD, fill: GOLD }} />
-        </span>
+        {algalonKills.map((kill) => (
+          <span key={kill.slug} className="absolute -translate-x-1/2" style={{ left: `${x(kill.start)}%`, top: -26 }} title={`${groupOf(runOf(kill)).name} kills Algalon, ${day(kill.start)}`}>
+            <Star aria-hidden="true" className="size-4" style={{ color: GOLD, fill: GOLD }} />
+          </span>
+        ))}
         {months.map(([label, date]) => (
           <span key={label} className="absolute top-full mt-1 -translate-x-1/2 whitespace-nowrap text-xs text-muted-foreground" style={{ left: `${x(date)}%` }}>
             {label}
@@ -190,7 +192,7 @@ export function UlduarProgress() {
         )}
         <span className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
           <Star aria-hidden="true" className="size-4" style={{ color: GOLD, fill: GOLD }} />
-          {day(algalonKill.start)} · a Tuggin n Zuggin 10 kills Algalon
+          Algalon kills: {algalonKills.map((kill) => `${groupOf(runOf(kill)).name} on ${day(kill.start)}`).join(", ")}
         </span>
       </figcaption>
     </figure>

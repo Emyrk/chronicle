@@ -80,7 +80,8 @@ export const characters = new Set(runs.flatMap((run) => run.roster.map((m) => m.
 export const namesOf = (items: Run[]) => new Set(items.flatMap((run) => run.roster.map((m) => m.name)));
 
 export const algalon = pulls.filter((p) => p.boss === ALGALON);
-export const algalonKill = algalon.find((p) => p.win)!;
+/** Every Algalon kill, oldest first. */
+export const algalonKills = algalon.filter((p) => p.win);
 
 export const report = (slug: string) => trackedTenantUrl(`https://chromie.chronicleclassic.com/instances/${slug}`, "featured_raid_report");
 

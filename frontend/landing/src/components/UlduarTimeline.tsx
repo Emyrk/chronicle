@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { useState } from "react";
-import { ALGALON, GOLD, HARD, algalonKill, day, groupOf, groups, hardKills, pullsOf, report, runs, unmarked, type Group, type Run } from "../data/ulduar";
+import { ALGALON, GOLD, HARD, algalonKills, day, groupOf, groups, hardKills, pullsOf, report, runs, unmarked, type Group, type Run } from "../data/ulduar";
 import { lockoutWeeks } from "../data/ulduarWeeks";
 
 // One column per weekly lockout, one row per raid. A week's raids sit side by side in its cell, so two raids in
@@ -26,7 +26,7 @@ function Dot({ run, active }: { run: Run; active: boolean }) {
       style={{ ...(unmarked(run) ? { border: "1px dashed #8a8580", color: "#a8a29e" } : fill(hardKills(run))), boxShadow: ring }}
     >
       {unmarked(run) ? "?" : hardKills(run)}
-      {run.slug === algalonKill.slug && <Star aria-hidden="true" className="absolute -right-2 -top-2 size-4" style={{ color: GOLD, fill: GOLD }} />}
+      {algalonKills.some((kill) => kill.slug === run.slug) && <Star aria-hidden="true" className="absolute -right-2 -top-2 size-4" style={{ color: GOLD, fill: GOLD }} />}
     </span>
   );
 }
@@ -87,7 +87,7 @@ export function UlduarTimeline({ team: index }: { team: number }) {
                         ))}
                       </dl>
                       <p className="flex justify-between gap-3 px-3 pb-2 pt-1.5 text-xs text-muted-foreground">
-                        <span>{active.run.slug === algalonKill.slug ? "Algalon killed" : pulledAlgalon(active.run) ? "Algalon pulled" : unmarked(active.run) ? "Modes not in this log" : `${active.run.roster.length} characters`}</span>
+                        <span>{algalonKills.some((kill) => kill.slug === active.run.slug) ? "Algalon killed" : pulledAlgalon(active.run) ? "Algalon pulled" : unmarked(active.run) ? "Modes not in this log" : `${active.run.roster.length} characters`}</span>
                         <a className="shrink-0 text-[#94c9e3] underline-offset-4 hover:underline" href={report(active.run.slug)}>
                           Open report ↗
                         </a>

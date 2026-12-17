@@ -103,7 +103,7 @@ export function UlduarAlgalon() {
   return (
     <StudySection id="algalon" title="Algalon">
       <p className="mb-4 leading-7 text-foreground">
-        {algalon.length} pulls, one kill. Health left is the damage Algalon took on a pull against his full health.
+        {algalon.length} pulls, {algalon.filter((p) => p.win).length} kills. Health left compares the damage Algalon took on a pull with the damage it took to kill him in that raid size.
       </p>
       <UlduarTeamTabs>{(i) => <TeamChart team={i} />}</UlduarTeamTabs>
     </StudySection>

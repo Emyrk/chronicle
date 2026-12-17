@@ -5,16 +5,18 @@ Zug Zug has two raid teams that share ten characters: Tuggin n Zuggin (NA,
 its own 10-player groups. Tuggin n Zuggin's 10-player groups killed Algalon on
 their 20th pull, the eighth of
 [November 23](https://chromie.chronicleclassic.com/instances/TLO38I0jtWffgxLC),
-after 19 wipes. The zEUg zEUg 10 has five Algalon wipes. The Tuggin n Zuggin 25 has 29 and
-no recorded kill.
+after 19 wipes. Its 25 killed him on its 36th pull, on
+[December 17](https://chromie.chronicleclassic.com/instances/74UTJDcPMTDdSt4d), after 35 wipes. The zEUg zEUg
+10 has five Algalon wipes.
 
 ## Snapshot
 
-41 listed Ulduar reports, September 10 through December 10, 2026 UTC. Source:
+42 listed Ulduar reports, September 10 through December 17, 2026 UTC. Source:
 [ChromieCraft guild history](https://chromie.chronicleclassic.com/api/v1/guilds/01311f37-91fd-4c16-837d-696c5fdf56ce/speedruns/history?instance_name=Ulduar&since_days=730),
 retrieved December 16. Encounter labels (`variant`) were refreshed later that day, after three reports were
 replaced by a duplicate upload of the same raid and others were reparsed: `encounter_id` values are those of the
-first retrieval. These are observed reports, not necessarily every attempt
+first retrieval. The December 17 report was added the same evening: it has no rows in `algalon.csv` or
+`survival.csv`, and its `guild_name` in `roster.csv` is blank. These are observed reports, not necessarily every attempt
 or a single team. Separate by raid_size (instance capacity, not headcount).
 Join by report_slug, then encounter_id where present. Names are public in-game
 character names, not account identifiers. Blank fields mean unavailable.
@@ -66,9 +68,9 @@ space-separated millisecond offsets from the pull start. Blank event lists
 mean no such events recorded. Counts do not assume a full raid. Observed
 activity is not proof of an assignment or of participation for the entire pull.
 
-`algalon_health.csv` gives the damage Algalon took on each pull, from the report's damage events, against his
-maximum health (8,367,000 in 10-player, 41,834,998 in 25-player). `health_left_pct` is what remained when the
-pull ended. The fight ends when he yields near 3%, so the kill is listed as 0.
+`algalon_health.csv` gives the damage Algalon took on each pull, from the report's damage events.
+`kill_damage` is the damage he took on the kill in that raid size, and `health_left_pct` is the share of it a
+pull fell short by. The reports do not record his maximum health.
 
 Run `python3 case-studies/zug-zug-ulduar/snapshot.py` from frontend/landing
 (Python 3.11+) after changing CSVs. This rebuilds the page snapshot. It excludes

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ALGALON, HARD, algalon, algalonKill, characters, day, firsts, groups, hardBosses, namesOf, pulls, pullsOf, runs, shortBoss, tuggin10, tuggin25, weeks, zeug10, zeug25, type Run } from "../data/ulduar";
+import { ALGALON, HARD, algalon, algalonKills, characters, day, firsts, groups, hardBosses, namesOf, pulls, pullsOf, runs, shortBoss, tuggin10, tuggin25, weeks, zeug10, zeug25, type Run } from "../data/ulduar";
 import { StudyShell } from "./SpeedrunStudy";
 import { StudySection } from "./StudySection";
 import { UlduarAlgalon, UlduarWipes } from "./UlduarAlgalon";
@@ -20,8 +20,11 @@ const contents = [
 
 const algalonPulls = (run: Run) => pullsOf(run).filter((p) => p.boss === ALGALON);
 const hardTotal = pulls.filter((p) => p.win && p.mode === "hard").length;
-const killPull = tuggin10.flatMap(algalonPulls).filter((p) => p.start <= algalonKill.start).length;
-const bigNights = tuggin25.map(algalonPulls).filter((rows) => rows.length > 0);
+// Which pull each Algalon kill was for the raid that got it, counting every group of that raid.
+const killPull = (items: Run[]) => {
+  const rows = items.flatMap(algalonPulls).sort((a, b) => a.start.localeCompare(b.start));
+  return rows.findIndex((p) => p.win) + 1;
+};
 const days = (from: string, to: string) => Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 86400e3);
 // How far a team's 25 trailed its 10 on each hard mode both have killed. Negative: the 25 was first.
 const lead = (team: number) => {
@@ -143,7 +146,7 @@ const findings = [
   { href: "#zeug", title: "zEUg zEUg is two bosses behind", text: `Nine of nine in 10-player, ${zeugBig} of nine in 25-player, on half as many 25-player raids.` },
   { href: "#teams", title: "Small raids first", text: "On both teams, almost every hard mode fell in 10-player before 25-player." },
   { href: "#wipes", title: "Mimiron was the wall", text: "More time went into failed Mimiron pulls than into Algalon." },
-  { href: "#algalon", title: "One Algalon kill so far", text: `A Tuggin n Zuggin 10 got him on pull ${killPull}. Its 25 is ${bigNights.flat().length} pulls in.` },
+  { href: "#algalon", title: "Algalon down in both sizes", text: `Tuggin n Zuggin killed him in 10-player on ${day(algalonKills[0].start)}, on pull ${killPull(tuggin10)}, and in 25-player on ${day(algalonKills[1].start)}, on pull ${killPull(tuggin25)}.` },
 ];
 
 function Conclusion() {
