@@ -31,6 +31,7 @@ func TestForeverBarrowKhalithLog(t *testing.T) {
 	for _, tc := range []struct{ name, zone string }{
 		{"valid", zoneLine},
 		{"stale", `ZONE_CHANGE,3052,"Winterspring",0`},
+		{"outdoor", `ZONE_CHANGE,0,"Ironforge",0`},
 		{"missing", ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -195,13 +196,23 @@ func TestForeverRaidZoneSignals(t *testing.T) {
 	const trash = `SPELL_AURA_APPLIED,Creature-0-7076-3052-48573-260154-00002484EA,"Frost Giant",0xa48,0x80000000,Player-6801-00000001,"Player1",0x514,0x80000000,1334683,"Frost Aura",0x1,DEBUFF`
 	const raid = `BLIZZARD_ZONE_CHANGE,3052,"The Barrow Deeps",243,`
 	require.NotContains(t, transform(trash), "ZONE_CHANGE")
-	r.raidZones = foreverRaidZones(reg)
+	var logs bytes.Buffer
+	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
+	r.zones.forever = &foreverZoneDetector{logger: logger, raids: foreverRaidZones(reg)}
 	require.NotContains(t, transform(strings.Replace(trash, "0xa48", "0xa18", 1)), "ZONE_CHANGE")
 	require.NotContains(t, transform(`ENCOUNTER_START,3491,"Chillhowl",1,10,3052`), "ZONE_CHANGE")
+	transform(`ZONE_CHANGE,0,"Ironforge",0`)
 	require.Contains(t, transform(trash), raid+"48573\n")
 	require.NotContains(t, transform(trash), "ZONE_CHANGE")
 	require.Contains(t, transform(`ZONE_CHANGE,3052,"Winterspring",0`), raid+"48573")
 	require.Contains(t, transform(strings.Replace(trash, "48573", "48574", 1)), raid+"48574")
+	require.Contains(t, logs.String(), "reason=hostile_creature")
+	require.Contains(t, logs.String(), "reason=raid_map")
+	require.Contains(t, logs.String(), "Ironforge")
+	require.Contains(t, logs.String(), "Winterspring")
+	require.Equal(t, 2, strings.Count(logs.String(), "recovered Forever raid zone"))
+	require.Contains(t, transform(`ENCOUNTER_START,1,"Boss",242,10,2981`), `BLIZZARD_ZONE_CHANGE,2981,`)
+	require.Contains(t, logs.String(), "reason=encounter_start")
 	require.Contains(t, transform(`ZONE_CHANGE,2981,"Localized",242`), `2981,"Localized",242`)
 	require.NotContains(t, transform(trash), "ZONE_CHANGE")
 	require.NotContains(t, transform(`ENCOUNTER_START,3491,"Chillhowl",243,10,3052`), "ZONE_CHANGE")

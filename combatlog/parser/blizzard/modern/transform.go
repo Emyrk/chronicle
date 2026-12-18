@@ -52,15 +52,9 @@ type transformReader struct {
 	advancedCombatFields        int
 	preserveAdvancedFieldLayout bool
 	ignoreOverhealing           bool
-	// raidZones contains unambiguous map IDs and their canonical zone arguments (Forever only).
-	raidZones map[string][]string
-	// zoneArgs holds the last ZONE_CHANGE arguments and copyID the per-copy
-	// identifier observed in creature GUIDs for that zone's map. Repeated runs
-	// of one dungeon share a map ID but use a new copy ID after each reset.
-	zoneArgs []string
-	copyID   string
-	buf      bytes.Buffer
-	err      error
+	zones                       zoneTracker
+	buf                         bytes.Buffer
+	err                         error
 }
 
 func newTransformReader(r io.Reader) *transformReader {
@@ -161,15 +155,7 @@ func (r *transformReader) transform(line string) (string, error) {
 		}
 		return prefix + "BLIZZARD_COMBAT_LOG_VERSION," + strings.Join(args, ","), nil
 	case "ZONE_CHANGE":
-		if len(args) > 0 && (len(r.zoneArgs) == 0 || r.zoneArgs[0] != args[0]) {
-			r.copyID = ""
-		}
-		// Forever can report a stale city name and outdoor difficulty on login.
-		if len(args) == 3 && args[2] == "0" && r.raidZones[args[0]] != nil {
-			args = r.raidZones[args[0]]
-		}
-		r.zoneArgs = args
-		return r.zoneChangeLine(prefix), nil
+		return r.zones.native(prefix, args), nil
 	case "COMBATANT_INFO":
 		if len(args) == 0 {
 			return "", fmt.Errorf("blizzard COMBATANT_INFO missing player GUID")
@@ -184,11 +170,8 @@ func (r *transformReader) transform(line string) (string, error) {
 		return r.transformAbsorbed(prefix, args)
 	case "ENCOUNTER_START":
 		line := prefix + "BLIZZARD_ENCOUNTER_START," + strings.Join(args, ",")
-		if len(r.zoneArgs) == 0 && len(args) >= 5 {
-			if raid := r.raidZones[args[4]]; raid != nil && raid[2] == args[2] {
-				r.zoneArgs = raid
-				line = r.zoneChangeLine(prefix) + "\n" + line
-			}
+		if change := r.zones.encounter(prefix, args); change != "" {
+			line = change + "\n" + line
 		}
 		return line, nil
 	case "ENCOUNTER_END":
@@ -223,7 +206,7 @@ func (r *transformReader) transform(line string) (string, error) {
 		r.names[args[4]] = strings.Trim(destName, "\"")
 	}
 	base = append(base, source, sourceName, args[2], dest, destName, args[6])
-	copyChange := r.observeCopy(prefix, args)
+	copyChange := r.zones.observeCopy(prefix, args)
 
 	body := args[8:]
 	spellPrefix := eventHasSpellPrefix(event)
@@ -274,52 +257,6 @@ func (r *transformReader) transform(line string) (string, error) {
 		lines = append(lines, snapshot.lines(prefix)...)
 	}
 	return strings.Join(lines, "\n"), nil
-}
-
-// zoneChangeLine renders the current zone, appending the observed copy ID.
-func (r *transformReader) zoneChangeLine(prefix string) string {
-	args := r.zoneArgs
-	if r.copyID != "" {
-		args = append(append([]string{}, args...), r.copyID)
-	}
-	return prefix + "BLIZZARD_ZONE_CHANGE," + strings.Join(args, ",")
-}
-
-// observeCopy returns a synthetic zone change when a creature GUID reveals a
-// new copy of the current zone's map. Creature GUIDs are
-// Creature-0-server-map-copy-entry-spawn; pets are ignored because they keep
-// the copy they were summoned in. Open-world maps also have copy IDs that
-// change with sharding, so only instanced zones are considered.
-func (r *transformReader) observeCopy(prefix string, args []string) string {
-	missing := len(r.zoneArgs) == 0 && len(r.raidZones) > 0
-	if !missing && (len(r.zoneArgs) < 3 || (r.zoneArgs[2] != "1" && r.raidZones[r.zoneArgs[0]] == nil)) {
-		return ""
-	}
-	for _, i := range []int{0, 4} {
-		raw := args[i]
-		if !strings.HasPrefix(raw, "Creature-") {
-			continue
-		}
-		parts := strings.Split(raw, "-")
-		if len(parts) != 7 || parts[4] == "" {
-			continue
-		}
-		if missing {
-			raid := r.raidZones[parts[3]]
-			const hostileReaction = 0x40
-			flags, err := strconv.ParseUint(args[i+2], 0, 32)
-			if raid == nil || err != nil || flags&hostileReaction == 0 {
-				continue
-			}
-			r.zoneArgs = raid
-		}
-		if parts[3] != r.zoneArgs[0] || parts[4] == r.copyID {
-			continue
-		}
-		r.copyID = parts[4]
-		return r.zoneChangeLine(prefix)
-	}
-	return ""
 }
 
 // parseAdvancedCombatSnapshot uses infoGUID as the authoritative subject. It is
