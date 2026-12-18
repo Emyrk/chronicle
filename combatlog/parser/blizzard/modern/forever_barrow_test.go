@@ -6,6 +6,7 @@ import (
 	"io"
 	"log/slog"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
@@ -24,7 +25,25 @@ func TestForeverBarrowKhalithLog(t *testing.T) {
 	t.Parallel()
 	// Anonymized boundaries, sampled damage, and both boss deaths from
 	// combatlog-8757fa8b-609e-415a-aaf5-0f6aa72546d4.txt.
-	checkForeverBarrowKhalithLog(t, "testdata/forever_barrow_khalith.log")
+	raw, err := os.ReadFile("testdata/forever_barrow_khalith.log")
+	require.NoError(t, err)
+	const zoneLine = `ZONE_CHANGE,3052,"The Barrow Deeps",243`
+	for _, tc := range []struct{ name, zone string }{
+		{"valid", zoneLine},
+		{"stale", `ZONE_CHANGE,3052,"Winterspring",0`},
+		{"outdoor", `ZONE_CHANGE,0,"Ironforge",0`},
+		{"missing", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			input := bytes.Replace(raw, []byte(zoneLine), []byte(tc.zone), 1)
+			if tc.zone == "" {
+				lines := bytes.SplitN(raw, []byte("\n"), 3)
+				input = bytes.Join([][]byte{lines[0], lines[2]}, []byte("\n"))
+			}
+			checkForeverBarrowKhalithLog(t, input)
+		})
+	}
 }
 
 func TestForeverBarrowKhalithFullLog(t *testing.T) {
@@ -33,13 +52,12 @@ func TestForeverBarrowKhalithFullLog(t *testing.T) {
 	if path == "" {
 		t.Skip("set CHRONICLE_BARROW_LOG to the original Barrow Deeps combat log")
 	}
-	checkForeverBarrowKhalithLog(t, path)
-}
-
-func checkForeverBarrowKhalithLog(t *testing.T, path string) {
-	t.Helper()
 	raw, err := os.ReadFile(path)
 	require.NoError(t, err)
+	checkForeverBarrowKhalithLog(t, raw)
+}
+func checkForeverBarrowKhalithLog(t *testing.T, raw []byte) {
+	t.Helper()
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
 	ctx := parsectx.With(t.Context(), parsectx.Context{Flavor: flavor, Format: database.LogFormatV22Cleu})
@@ -162,4 +180,51 @@ func TestForeverBarrowLogWipes(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestForeverRaidZoneSignals(t *testing.T) {
+	t.Parallel()
+	reg := registry.RegistryForFlavor(slog.Default(), database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever})
+	r := newTransformReader(bytes.NewReader(nil))
+	const prefix = "12/14/2026 00:25:09.50813  "
+	transform := func(event string) string {
+		t.Helper()
+		line, err := r.transform(prefix + event)
+		require.NoError(t, err)
+		return line
+	}
+	const trash = `SPELL_AURA_APPLIED,Creature-0-7076-3052-48573-260154-00002484EA,"Frost Giant",0xa48,0x80000000,Player-6801-00000001,"Player1",0x514,0x80000000,1334683,"Frost Aura",0x1,DEBUFF`
+	const raid = `BLIZZARD_ZONE_CHANGE,3052,"The Barrow Deeps",243,`
+	require.NotContains(t, transform(trash), "ZONE_CHANGE")
+	var logs bytes.Buffer
+	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
+	r.zones.forever = &foreverZoneDetector{logger: logger, raids: foreverRaidZones(reg)}
+	require.NotContains(t, transform(strings.Replace(trash, "0xa48", "0xa18", 1)), "ZONE_CHANGE")
+	require.NotContains(t, transform(`ENCOUNTER_START,3491,"Chillhowl",1,10,3052`), "ZONE_CHANGE")
+	transform(`ZONE_CHANGE,0,"Ironforge",0`)
+	require.Contains(t, transform(trash), raid+"48573\n")
+	require.NotContains(t, transform(trash), "ZONE_CHANGE")
+	require.Contains(t, transform(`ZONE_CHANGE,3052,"Winterspring",0`), raid+"48573")
+	require.Contains(t, transform(strings.Replace(trash, "48573", "48574", 1)), raid+"48574")
+	require.Contains(t, logs.String(), "reason=hostile_creature")
+	require.Contains(t, logs.String(), "reason=raid_map")
+	require.Contains(t, logs.String(), "Ironforge")
+	require.Contains(t, logs.String(), "Winterspring")
+	require.Equal(t, 2, strings.Count(logs.String(), "recovered Forever raid zone"))
+	require.Contains(t, transform(`ENCOUNTER_START,1,"Boss",242,10,2981`), `BLIZZARD_ZONE_CHANGE,2981,`)
+	require.Contains(t, logs.String(), "reason=encounter_start")
+	require.Contains(t, transform(`ZONE_CHANGE,2981,"Localized",242`), `2981,"Localized",242`)
+	require.NotContains(t, transform(trash), "ZONE_CHANGE")
+	require.NotContains(t, transform(`ENCOUNTER_START,3491,"Chillhowl",243,10,3052`), "ZONE_CHANGE")
+}
+
+func TestForeverRaidZoneAmbiguity(t *testing.T) {
+	t.Parallel()
+	reg := registry.RegistryForFlavor(slog.Default(), database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever})
+	require.NotNil(t, foreverRaidZones(reg)["2981"])
+	reg.RegisterEntry(registry.Entry{Name: "Shared", MapIDs: []uint32{2981}})
+	reg.EntryByName("The Barrow Deeps").InstanceTypes = []string{"raid", "243", "244"}
+	zones := foreverRaidZones(reg)
+	require.Nil(t, zones["2981"])
+	require.Nil(t, zones["3052"])
 }
