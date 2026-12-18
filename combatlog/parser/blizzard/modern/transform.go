@@ -52,6 +52,8 @@ type transformReader struct {
 	advancedCombatFields        int
 	preserveAdvancedFieldLayout bool
 	ignoreOverhealing           bool
+	// raidZones contains unambiguous map IDs and their canonical zone arguments (Forever only).
+	raidZones map[string][]string
 	// zoneArgs holds the last ZONE_CHANGE arguments and copyID the per-copy
 	// identifier observed in creature GUIDs for that zone's map. Repeated runs
 	// of one dungeon share a map ID but use a new copy ID after each reset.
@@ -162,6 +164,10 @@ func (r *transformReader) transform(line string) (string, error) {
 		if len(args) > 0 && (len(r.zoneArgs) == 0 || r.zoneArgs[0] != args[0]) {
 			r.copyID = ""
 		}
+		// Forever can report a stale city name and outdoor difficulty on login.
+		if len(args) == 3 && args[2] == "0" && r.raidZones[args[0]] != nil {
+			args = r.raidZones[args[0]]
+		}
 		r.zoneArgs = args
 		return r.zoneChangeLine(prefix), nil
 	case "COMBATANT_INFO":
@@ -177,7 +183,14 @@ func (r *transformReader) transform(line string) (string, error) {
 	case "SPELL_ABSORBED":
 		return r.transformAbsorbed(prefix, args)
 	case "ENCOUNTER_START":
-		return prefix + "BLIZZARD_ENCOUNTER_START," + strings.Join(args, ","), nil
+		line := prefix + "BLIZZARD_ENCOUNTER_START," + strings.Join(args, ",")
+		if len(r.zoneArgs) == 0 && len(args) >= 5 {
+			if raid := r.raidZones[args[4]]; raid != nil && raid[2] == args[2] {
+				r.zoneArgs = raid
+				line = r.zoneChangeLine(prefix) + "\n" + line
+			}
+		}
+		return line, nil
 	case "ENCOUNTER_END":
 		return prefix + "BLIZZARD_ENCOUNTER_END," + strings.Join(args, ","), nil
 	case "WORLD_MARKER_PLACED":
@@ -210,7 +223,7 @@ func (r *transformReader) transform(line string) (string, error) {
 		r.names[args[4]] = strings.Trim(destName, "\"")
 	}
 	base = append(base, source, sourceName, args[2], dest, destName, args[6])
-	copyChange := r.observeCopy(prefix, args[0], args[4])
+	copyChange := r.observeCopy(prefix, args)
 
 	body := args[8:]
 	spellPrefix := eventHasSpellPrefix(event)
@@ -277,16 +290,30 @@ func (r *transformReader) zoneChangeLine(prefix string) string {
 // Creature-0-server-map-copy-entry-spawn; pets are ignored because they keep
 // the copy they were summoned in. Open-world maps also have copy IDs that
 // change with sharding, so only instanced zones are considered.
-func (r *transformReader) observeCopy(prefix string, guids ...string) string {
-	if len(r.zoneArgs) < 3 || r.zoneArgs[2] != "1" {
+func (r *transformReader) observeCopy(prefix string, args []string) string {
+	missing := len(r.zoneArgs) == 0 && len(r.raidZones) > 0
+	if !missing && (len(r.zoneArgs) < 3 || (r.zoneArgs[2] != "1" && r.raidZones[r.zoneArgs[0]] == nil)) {
 		return ""
 	}
-	for _, raw := range guids {
+	for _, i := range []int{0, 4} {
+		raw := args[i]
 		if !strings.HasPrefix(raw, "Creature-") {
 			continue
 		}
 		parts := strings.Split(raw, "-")
-		if len(parts) != 7 || parts[3] != r.zoneArgs[0] || parts[4] == r.copyID {
+		if len(parts) != 7 || parts[4] == "" {
+			continue
+		}
+		if missing {
+			raid := r.raidZones[parts[3]]
+			const hostileReaction = 0x40
+			flags, err := strconv.ParseUint(args[i+2], 0, 32)
+			if raid == nil || err != nil || flags&hostileReaction == 0 {
+				continue
+			}
+			r.zoneArgs = raid
+		}
+		if parts[3] != r.zoneArgs[0] || parts[4] == r.copyID {
 			continue
 		}
 		r.copyID = parts[4]

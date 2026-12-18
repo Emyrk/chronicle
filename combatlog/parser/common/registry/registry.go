@@ -36,7 +36,9 @@ type Entry struct {
 	MultiZone bool
 
 	// ZoneNames are the lowercase zone name(s) this instance matches.
-	ZoneNames []string
+	ZoneNames     []string
+	MapIDs        []uint32
+	InstanceTypes []string
 	// HostileEntries are the creature entry IDs for this instance.
 	HostileEntries map[uint32]instances.Identity
 	// SpeedrunRules holds the speedrun rules captured at registration time.
@@ -104,6 +106,8 @@ func FromFlavoredFactory(flavor database.WoWFlavor, f *instances.CommonFactory) 
 		MultiZone:            f.MultiZone,
 		Factory:              wrap(f.New),
 		ZoneNames:            f.ZoneNames,
+		MapIDs:               f.MapIDs,
+		InstanceTypes:        f.InstanceTypes,
 		HostileEntries:       hostiles,
 		SpeedrunRules:        speedrun,
 		DamageByEncounter:    damageByEncounter,

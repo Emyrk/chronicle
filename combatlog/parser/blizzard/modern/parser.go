@@ -87,6 +87,9 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 	// Allocate before wiring the reader so parser and transformer share the same
 	// index even when the inner scanner buffers ahead. Other formats leave it nil.
 	if format == database.LogFormatV22Cleu {
+		if flavor, _ := parsectx.Flavor(ctx); flavor.Has(database.FlavorWoWForever) && reg != nil {
+			transformer.raidZones = foreverRaidZones(reg)
+		}
 		transformer.playerRealms = make(map[guid.GUID]map[string]PlayerRealmInfo)
 		transformer.playerNames = make(map[guid.GUID]map[string]struct{})
 	}
