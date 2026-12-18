@@ -999,3 +999,32 @@ func TestNefarianPhaseDefinitions_PhaseProvider(t *testing.T) {
 	require.Equal(t, phases.Definition{Key: creatures.NefarianPhaseKeyP1, Name: "Adds", Order: 0}, defs.Definitions[0])
 	require.Equal(t, phases.Definition{Key: creatures.NefarianPhaseKeyP2, Name: "Boss", Order: 1}, defs.Definitions[1])
 }
+
+func TestNefarianLastDrakonidLeavesCombatAfterDeath(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol, database.FlavorOctoWoW}
+	h := instances.BlackwingLairFactory.New(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{Name: "blackwing lair"}, flavor)
+	player := guid.GUID(1)
+	add := creatureGUID(14264, 1)
+	boss := creatureGUID(11583, 2)
+	start := time.UnixMilli(1795984263710)
+	death := time.UnixMilli(1795984275977)
+	p2 := time.UnixMilli(1795984282283)
+	require.NoError(t, h.Process(damage(start, player, add)))
+	require.NoError(t, h.Process(slain(death, player, add)))
+	require.NoError(t, h.Process(&messages.UnitCombatState{MessageBase: messages.Base(death.Add(3 * time.Millisecond)), Unit: add, InCombat: false}))
+	// The log continues past the five-second reset grace before Nefarian takes damage.
+	require.NoError(t, h.Process(&messages.UnitCombatState{MessageBase: messages.Base(death.Add(6 * time.Second)), Unit: player, InCombat: true}))
+	require.NoError(t, h.Process(damage(p2, player, boss)))
+	require.NoError(t, h.Process(slain(p2.Add(10*time.Second), player, boss)))
+	result, err := h.Finalize(t.Context())
+	require.NoError(t, err)
+	require.Len(t, result.Encounters, 1)
+	kill := result.Encounters[0]
+	require.Equal(t, "Nefarian", kill.Name)
+	require.Equal(t, encounter.KillTypeClean, kill.KillType)
+	require.Equal(t, start, kill.Combat.Start)
+	require.Len(t, kill.Phases, 2)
+	require.Equal(t, creatures.NefarianPhaseKeyP1, kill.Phases[0].Key)
+	require.Equal(t, creatures.NefarianPhaseKeyP2, kill.Phases[1].Key)
+}

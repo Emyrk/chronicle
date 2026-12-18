@@ -118,6 +118,13 @@ func (c *RoomMechanic) Process(m messages.Message) error {
 		cur.HandleTimeout(m.Date())
 	}
 
+	// A slain room anchor can leave combat before the next phase starts.
+	// Its pending death, not the shorter combat-exit reset, owns that gap.
+	if state, ok := m.(*messages.UnitCombatState); ok && state.Unit == c.ID() && !state.InCombat && c.pendingDeath != nil {
+		c.processPendingDeath(m, false)
+		return nil
+	}
+
 	if err := ProcessCommonActivity(c, m); err != nil {
 		return err
 	}
