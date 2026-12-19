@@ -2,6 +2,7 @@ package castv2
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/regexs"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
@@ -40,12 +41,16 @@ func ParseCast(content string) (CastV2, error) {
 		return CastV2{}, fmt.Errorf("not a CAST message")
 	}
 
-	matched, ok := types.FromRegex(regexs.ReV2CastsRankTarget).Match(trimmed)
-	if ok {
-		return parseCastWithTarget(matched)
+	// ReV2CastsRankTarget requires " on " between the spell and the target,
+	// so it can only match when the line contains one.
+	if strings.Contains(trimmed, " on ") {
+		matched, ok := types.FromRegex(regexs.ReV2CastsRankTarget).Match(trimmed)
+		if ok {
+			return parseCastWithTarget(matched)
+		}
 	}
 
-	matched, ok = types.FromRegex(regexs.ReV2Cast).Match(trimmed)
+	matched, ok := types.FromRegex(regexs.ReV2Cast).Match(trimmed)
 	if ok {
 		return parseCastSimple(matched)
 	}

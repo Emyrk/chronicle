@@ -250,9 +250,32 @@ func (p *Parser) ParseContent(lctx *logfile.Context, ts time.Time, content strin
 		for _, f := range p.matchers {
 			p.matcherNames = append(p.matcherNames, runtime.FuncForPC(reflect.ValueOf(f).Pointer()).Name())
 		}
+
+		if len(gateTable) != len(p.matchers) {
+			panic("vanilla: gateTable out of sync with matchers")
+		}
 	})
 
+	// rawOK reports whether OnlyRaw-wrapped matchers would invoke their
+	// matcher for this context (raw or unknown context). A non-raw context
+	// short-circuits inside the OnlyRaw wrapper itself.
+	rawOK := lctx == nil || lctx.IsRaw == nil || *lctx.IsRaw
+
 	for i, parser := range p.matchers {
+		gate := gateTable[i]
+
+		// A gate failure means the matcher's regex cannot match this line, so
+		// the matcher is skipped entirely: no regex run, no time measurement,
+		// no metrics bookkeeping. OnlyRaw wrappers must still run for a
+		// non-raw context (their skip message is the line's result), so an
+		// OnlyRaw matcher's gate is only consulted when the wrapper would
+		// invoke the matcher.
+		if rawOK || !gate.onlyRaw {
+			if gate.gate != nil && !gate.gate(content) {
+				continue
+			}
+		}
+
 		matcherName := p.matcherNames[i]
 		startMatch := time.Now()
 		m, err := parser(lctx, ts, content)
