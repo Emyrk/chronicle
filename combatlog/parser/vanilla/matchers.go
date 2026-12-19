@@ -190,6 +190,9 @@ func (p *Parser) fClockInfo(ts time.Time, content string) ([]messages.Message, e
 }
 
 func (p *Parser) fBugDamageSpellHitOrCrit(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, "'s ", "its ", " for ") {
+		return messages.NotHandled()
+	}
 	if !compiled.CompiledReBugDamageSpellHitOrCrit.MatchString(content) {
 		return messages.NotHandled()
 	}
@@ -204,6 +207,9 @@ func (p *Parser) fBugDamageSpellHitOrCrit(ts time.Time, content string) ([]messa
 // 10/29 22:09:42.175  Randgriz casts Flash Heal on Katrix.
 // 10/29 22:09:42.175  Randgriz 's Flash Heal critically heals Katrix for 2534.
 func (p *Parser) fSpellCastAttempt(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " begins to ") {
+		return messages.NotHandled()
+	}
 	//matched := regexs.CompiledCompiledReSpellCastAttempt.MatchString(content)
 	matched := compiled.CompiledReSpellCastAttempt.MatchString(content)
 	if !matched {
@@ -214,6 +220,9 @@ func (p *Parser) fSpellCastAttempt(ts time.Time, content string) ([]messages.Mes
 }
 
 func (p *Parser) fGain(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " from ", "'s ") || !containsAny(content, " gains ", " loses ") {
+		return messages.NotHandled()
+	}
 	matched, ok := matchers.ReGain().Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -246,6 +255,9 @@ func (p *Parser) fGain(ts time.Time, content string) ([]messages.Message, error)
 }
 
 func (p *Parser) fGainNoSource(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " from ") || !containsAny(content, " gains ", " loses ") {
+		return messages.NotHandled()
+	}
 	matched, ok := types.FromRegex(regexs.ReGainNoSource).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -288,6 +300,12 @@ func (p *Parser) fDamageSpellHitOrCritNoSchool(ts time.Time, content string) ([]
  */
 // 11/18 07:21:45.192  0xF1400844930090A2's Firebolt hits 0xF130000950003FB5 for 38 Fire damage.
 func (p *Parser) fDamageSpellHitOrCrit(hasSchool bool, ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, "'s ", "its ", " for ") {
+		return messages.NotHandled()
+	}
+	if hasSchool && !strings.Contains(content, " damage.") {
+		return messages.NotHandled()
+	}
 	re := regexs.ReDamageSpellHitOrCrit
 	if hasSchool {
 		re = regexs.ReDamageSpellHitOrCritSchool
@@ -337,6 +355,9 @@ func (p *Parser) fDamageSpellHitOrCrit(hasSchool bool, ts time.Time, content str
 }
 
 func (p *Parser) fDamagePeriodic(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " suffers ", " damage from ", "'s ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamagePeriodic).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -370,6 +391,9 @@ func (p *Parser) fDamagePeriodic(ts time.Time, content string) ([]messages.Messa
 }
 
 func (p *Parser) fDamageShield(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " reflects ", " damage to ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageShield).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -414,6 +438,12 @@ func (p *Parser) fDamageHitOrCritSchool(ts time.Time, content string) ([]message
 }
 
 func (p *Parser) fDamageHitOrCrit(hasScool bool, ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, "its ", " for ") {
+		return messages.NotHandled()
+	}
+	if hasScool && !strings.Contains(content, " damage.") {
+		return messages.NotHandled()
+	}
 	re := regexs.ReDamageHitOrCrit
 	if hasScool {
 		re = regexs.ReDamageHitOrCritSchool
@@ -461,6 +491,9 @@ func (p *Parser) fDamageHitOrCrit(hasScool bool, ts time.Time, content string) (
  */
 
 func (p *Parser) fHeal(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " heals ", " for ", "'s ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReHeal).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -500,6 +533,9 @@ func (p *Parser) fHeal(ts time.Time, content string) ([]messages.Message, error)
  */
 
 func (p *Parser) fAuraGainHarmfulHelpful(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, ").") || !containsAny(content, " gains ", " is afflicted by ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReAuraGainHarmfulHelpful).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -527,6 +563,9 @@ func (p *Parser) fAuraGainHarmfulHelpful(ts time.Time, content string) ([]messag
 }
 
 func (p *Parser) fAuraFade(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, "fades from ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReAuraFade).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -556,6 +595,9 @@ func (p *Parser) fAuraFade(ts time.Time, content string) ([]messages.Message, er
  */
 func (p *Parser) fDamageSpellSplit(ts time.Time, content string) ([]messages.Message, error) {
 	// 0x00000000000D8985's Soul Link causes 0xF1400A5C5100000F 62 damage.
+	if !containsAll(content, "'s ", " causes ", " damage.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageSpellSplit).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -590,6 +632,9 @@ func (p *Parser) fDamageSpellSplit(ts time.Time, content string) ([]messages.Mes
 }
 
 func (p *Parser) fDamageSpellMiss(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, "'s ", " misse") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageSpellMiss).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -622,6 +667,9 @@ func (p *Parser) fDamageSpellMiss(ts time.Time, content string) ([]messages.Mess
 }
 
 func (p *Parser) fDamageSpellBlockParryEvadeDodgeResistDeflect(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, "'s ", " was ", " by ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageSpellBlockParryEvadeDodgeResistDeflect).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -658,6 +706,9 @@ func (p *Parser) fDamageSpellBlockParryEvadeDodgeResistDeflect(ts time.Time, con
 
 // fDamageSpellAbsorb is a full absorb
 func (p *Parser) fDamageSpellAbsorb(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " is absorbed by ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageSpellAbsorb).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -688,6 +739,9 @@ func (p *Parser) fDamageSpellAbsorb(ts time.Time, content string) ([]messages.Me
 }
 
 func (p *Parser) fDamageSpellAbsorbSelf(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " absorbs ", "'s ") {
+		return messages.NotHandled()
+	}
 	matches := regexs.ReDamageSpellAbsorbSelf.FindStringSubmatch(content)
 	if matches == nil {
 		return messages.NotHandled()
@@ -698,6 +752,9 @@ func (p *Parser) fDamageSpellAbsorbSelf(ts time.Time, content string) ([]message
 }
 
 func (p *Parser) fDamageReflect(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " is reflected back by ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageReflect).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -728,6 +785,9 @@ func (p *Parser) fDamageReflect(ts time.Time, content string) ([]messages.Messag
 }
 
 func (p *Parser) fDamageProcResist(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " resists ", "'s ") {
+		return messages.NotHandled()
+	}
 	matches := regexs.ReDamageProcResist.FindStringSubmatch(content)
 	if matches == nil {
 		return messages.NotHandled()
@@ -738,6 +798,9 @@ func (p *Parser) fDamageProcResist(ts time.Time, content string) ([]messages.Mes
 }
 
 func (p *Parser) fDamageSpellImmune(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " fails. ", " is immune.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageSpellImmune).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -770,6 +833,9 @@ func (p *Parser) fDamageSpellImmune(ts time.Time, content string) ([]messages.Me
  */
 
 func (p *Parser) fDamageMiss(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " misses ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageMiss).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -797,6 +863,9 @@ func (p *Parser) fDamageMiss(ts time.Time, content string) ([]messages.Message, 
 }
 
 func (p *Parser) fDamageBlockParryEvadeDodgeDeflect(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " attacks. ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageBlockParryEvadeDodgeDeflect).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -829,6 +898,9 @@ func (p *Parser) fDamageBlockParryEvadeDodgeDeflect(ts time.Time, content string
 
 // TODO: No examples found yet
 func (p *Parser) fDamageAbsorbResist(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " attacks. ", " all the damage.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageAbsorbResist).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -854,6 +926,9 @@ func (p *Parser) fDamageAbsorbResist(ts time.Time, content string) ([]messages.M
 }
 
 func (p *Parser) fDamageImmune(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " attacks but ", " is immune.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDamageImmune).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -886,6 +961,9 @@ func (p *Parser) fDamageImmune(ts time.Time, content string) ([]messages.Message
 // fSpellCastPerformDurability is when items are damaged from spell casts.
 // Maybe try resurrecting at a spirit healer to get this log?
 func (p *Parser) fSpellCastPerformDurability(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " on ", ": ") || !containsAny(content, " casts ", " performs ") {
+		return messages.NotHandled()
+	}
 	matches := regexs.ReSpellCastPerformDurability.FindStringSubmatch(content)
 	if matches == nil {
 		return messages.NotHandled()
@@ -896,6 +974,9 @@ func (p *Parser) fSpellCastPerformDurability(ts time.Time, content string) ([]me
 }
 
 func (p *Parser) fSpellCastPerform(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " on ") || !containsAny(content, " casts ", " performs ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReSpellCastPerform).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -923,6 +1004,9 @@ func (p *Parser) fSpellCastPerform(ts time.Time, content string) ([]messages.Mes
 }
 
 func (p *Parser) fSpellCastPerformUnknown(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAny(content, " casts ", " performs ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReSpellCastPerformUnknown).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -953,6 +1037,9 @@ func (p *Parser) fSpellCastPerformUnknown(ts time.Time, content string) ([]messa
  */
 
 func (p *Parser) fHonorableKill(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " dies, honorable kill Rank: ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReHonorableKill).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -981,6 +1068,9 @@ func (p *Parser) fHonorableKill(ts time.Time, content string) ([]messages.Messag
 }
 
 func (p *Parser) fUnitDieDestroyedExperience(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " experience.") || !containsAny(content, " dies, ", " is destroyed, ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReUnitDieDestroyedExp).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1005,6 +1095,9 @@ func (p *Parser) fUnitDieDestroyedExperience(ts time.Time, content string) ([]me
 }
 
 func (p *Parser) fUnitDieDestroyed(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAny(content, " dies.", " is destroyed.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReUnitDieDestroyed).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1029,6 +1122,9 @@ func (p *Parser) fUnitDieDestroyed(ts time.Time, content string) ([]messages.Mes
 
 // What about 'You have slain 0xF130002AE6024CA7!'?
 func (p *Parser) fUnitSlay(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " is slain by ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReUnitSlay).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1053,6 +1149,9 @@ func (p *Parser) fUnitSlay(ts time.Time, content string) ([]messages.Message, er
 }
 
 func (p *Parser) fPetDismissed(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " is dismissed.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.RePetDismissed).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1089,6 +1188,9 @@ func (p *Parser) fPetDismissed(ts time.Time, content string) ([]messages.Message
  */
 
 func (p *Parser) fAuraDispel(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " is removed.", "'s ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReAuraDispel).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1114,6 +1216,9 @@ func (p *Parser) fAuraDispel(ts time.Time, content string) ([]messages.Message, 
 }
 
 func (p *Parser) fAuraInterrupt(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " interrupts ", "'s ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReAuraInterrupt).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1143,6 +1248,9 @@ func (p *Parser) fAuraInterrupt(ts time.Time, content string) ([]messages.Messag
  */
 
 func (p *Parser) fCreates(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " creates ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReCreates).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1166,6 +1274,9 @@ func (p *Parser) fCreates(ts time.Time, content string) ([]messages.Message, err
 }
 
 func (p *Parser) fGainsAttack(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " gains ", " extra attack", " through ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReGainsAttack).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1191,6 +1302,9 @@ func (p *Parser) fGainsAttack(ts time.Time, content string) ([]messages.Message,
 }
 
 func (p *Parser) fFallDamage(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " falls and loses ", " health.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReFallDamage).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1217,6 +1331,9 @@ func (p *Parser) fFallDamage(ts time.Time, content string) ([]messages.Message, 
 }
 
 func (p *Parser) fLavaSwimming(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " health for swimming in lava.") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReLavaSwimming).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1245,6 +1362,9 @@ func (p *Parser) fLavaSwimming(ts time.Time, content string) ([]messages.Message
 }
 
 func (p *Parser) fDurabilityLoss(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, "'s equipped items suffer a ", "% durability loss") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReDurabilityLoss).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1266,6 +1386,9 @@ func (p *Parser) fDurabilityLoss(ts time.Time, content string) ([]messages.Messa
 }
 
 func (p *Parser) fUsesConsumable(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " uses ") {
+		return messages.NotHandled()
+	}
 	_, ok := types.FromRegex(regexs.ReUsesConsumable).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1275,6 +1398,9 @@ func (p *Parser) fUsesConsumable(ts time.Time, content string) ([]messages.Messa
 }
 
 func (p *Parser) fResourceDrain(ts time.Time, content string) ([]messages.Message, error) {
+	if !containsAll(content, " drains ", " Mana from ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReResourceDrain).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1306,6 +1432,9 @@ func (p *Parser) fResourceDrain(ts time.Time, content string) ([]messages.Messag
 }
 
 func (p *Parser) fReputationChange(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " reputation has ") {
+		return messages.NotHandled()
+	}
 	_, ok := types.FromRegex(regexs.ReReputationChange).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1315,6 +1444,9 @@ func (p *Parser) fReputationChange(ts time.Time, content string) ([]messages.Mes
 }
 
 func (p *Parser) fPetEats(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, "'s pet begins eating a ") {
+		return messages.NotHandled()
+	}
 	_, ok := types.FromRegex(regexs.RePetEats).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1324,6 +1456,9 @@ func (p *Parser) fPetEats(ts time.Time, content string) ([]messages.Message, err
 }
 
 func (p *Parser) fKilledBy(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " is killed by ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReKilledBy).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1349,6 +1484,9 @@ func (p *Parser) fKilledBy(ts time.Time, content string) ([]messages.Message, er
 }
 
 func (p *Parser) fFullResist(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " was resisted.") {
+		return messages.NotHandled()
+	}
 	_, ok := types.FromRegex(regexs.ReFullResist).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1358,6 +1496,9 @@ func (p *Parser) fFullResist(ts time.Time, content string) ([]messages.Message, 
 }
 
 func (p *Parser) fPetHappiness(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " happiness.") {
+		return messages.NotHandled()
+	}
 	_, ok := types.FromRegex(regexs.ReHappiness).Match(content)
 	if !ok {
 		return messages.NotHandled()
@@ -1367,6 +1508,9 @@ func (p *Parser) fPetHappiness(ts time.Time, content string) ([]messages.Message
 }
 
 func (p *Parser) fFullImmune(ts time.Time, content string) ([]messages.Message, error) {
+	if !strings.Contains(content, " is immune to ") {
+		return messages.NotHandled()
+	}
 	matches, ok := types.FromRegex(regexs.ReFullImmune).Match(content)
 	if !ok {
 		return messages.NotHandled()
