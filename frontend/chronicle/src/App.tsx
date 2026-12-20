@@ -128,6 +128,7 @@ const ImportSQLTab = lazy(() => import("./pages/GameData/ImportSQLTab").then(({ 
 const DBCTab = lazy(() => import("./pages/GameData/DBCTab").then(({ DBCTab }) => ({ default: DBCTab })))
 const DatasetsTab = lazy(() => import("./pages/GameData/DatasetsTab").then(({ DatasetsTab }) => ({ default: DatasetsTab })))
 const LeaderboardConfigurationPage = lazy(() => import("./pages/Leaderboards/Configuration").then(({ ConfigurationPage }) => ({ default: ConfigurationPage })))
+const CritterBoardPage = lazy(() => import("./pages/Leaderboards/CritterBoardPage"))
 const CareerLeaderboardPage = lazy(() => import("./pages/Leaderboards/Career/CareerLeaderboardPage").then(({ CareerLeaderboardPage }) => ({ default: CareerLeaderboardPage })))
 const LeaderboardsV2 = lazy(() => import("./pages/Leaderboards/LeaderboardsLiveHub").then(({ LeaderboardsLiveHub }) => ({ default: LeaderboardsLiveHub })))
 const LeaderboardsPage = lazy(() => import("./pages/Leaderboards/LeaderboardsPage").then(({ LeaderboardsPage }) => ({ default: LeaderboardsPage })))
@@ -242,6 +243,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
         <Route path="/armory/:realmName/:playerIdentifier" element={<ArmoryPage />} />
         <Route path="/sim" element={<SimPage />} />
         <Route path="/raidplanner" element={<RaidPlannerPage />} />
+        <Route path="/critter-board" element={<CritterBoardPage />} />
         <Route path="/leaderboards" element={<LeaderboardsV2 />} />
         <Route path="/leaderboards/configuration" element={<Navigate to="/leaderboards-v1/configuration" replace />} />
         <Route path="/leaderboards/career" element={<CareerLeaderboardPage />} />

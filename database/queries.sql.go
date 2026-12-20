@@ -27738,6 +27738,93 @@ func (q *sqlQuerier) ListParseVariantResultsForInstance(ctx context.Context, arg
 	return items, nil
 }
 
+const insertInstancePlayerCounters = `-- name: InsertInstancePlayerCounters :exec
+INSERT INTO instance_player_counters (instance_id, player_guid, stat_key, value)
+SELECT $1::uuid, unnest($2::text[]), unnest($3::text[]), unnest($4::integer[])
+`
+
+type InsertInstancePlayerCountersParams struct {
+	InstanceID uuid.UUID `db:"instance_id" json:"instance_id"`
+	PlayerIds  []string  `db:"player_ids" json:"player_ids"`
+	StatKeys   []string  `db:"stat_keys" json:"stat_keys"`
+	Counts     []int32   `db:"counts" json:"counts"`
+}
+
+func (q *sqlQuerier) InsertInstancePlayerCounters(ctx context.Context, arg InsertInstancePlayerCountersParams) error {
+	_, err := q.db.Exec(ctx, insertInstancePlayerCounters,
+		arg.InstanceID,
+		arg.PlayerIds,
+		arg.StatKeys,
+		arg.Counts,
+	)
+	return err
+}
+
+const listPlayerCounterLeaders = `-- name: ListPlayerCounterLeaders :many
+WITH leaders AS (
+    SELECT li.realm_id, s.player_guid, sum(s.value)::bigint AS value
+    FROM instance_player_counters s
+    JOIN ranking_runs rr ON rr.representative_instance_id = s.instance_id
+    JOIN log_instances li ON li.id = s.instance_id AND li.realm_id = rr.realm_id
+        AND COALESCE(li.duplicate_group_id, li.id) = rr.run_id
+    JOIN wow_log_groups lg ON lg.id = li.log_group_id AND NOT lg.unlisted
+    JOIN wow_server_realms realm ON realm.id = li.realm_id
+    JOIN wow_servers server ON server.id = realm.server_id AND server.tenant_id = $1::uuid
+    WHERE s.stat_key = $2 AND li.invalidated_at IS NULL
+      AND ($3::uuid IS NULL OR li.realm_id = $3)
+    GROUP BY li.realm_id, s.player_guid
+    ORDER BY value DESC, li.realm_id, s.player_guid
+    LIMIT 100
+)
+SELECT l.realm_id, l.player_guid, l.value, realm.name AS realm_name, COALESCE(NULLIF(p.name, ''), l.player_guid)::text AS player_name
+FROM leaders l
+JOIN wow_server_realms realm ON realm.id = l.realm_id
+LEFT JOIN game_players p ON p.realm_id = l.realm_id AND p.id = l.player_guid
+ORDER BY l.value DESC, l.realm_id, l.player_guid
+`
+
+type ListPlayerCounterLeadersParams struct {
+	TenantID uuid.UUID     `db:"tenant_id" json:"tenant_id"`
+	StatKey  string        `db:"stat_key" json:"stat_key"`
+	RealmID  uuid.NullUUID `db:"realm_id" json:"realm_id"`
+}
+
+type ListPlayerCounterLeadersRow struct {
+	RealmID    uuid.UUID `db:"realm_id" json:"realm_id"`
+	PlayerGuid string    `db:"player_guid" json:"player_guid"`
+	Value      int64     `db:"value" json:"value"`
+	RealmName  string    `db:"realm_name" json:"realm_name"`
+	PlayerName string    `db:"player_name" json:"player_name"`
+}
+
+// Keep observations on each upload. Only the current listed representative
+// contributes, even if a duplicate has a higher count or the winner has none.
+func (q *sqlQuerier) ListPlayerCounterLeaders(ctx context.Context, arg ListPlayerCounterLeadersParams) ([]ListPlayerCounterLeadersRow, error) {
+	rows, err := q.db.Query(ctx, listPlayerCounterLeaders, arg.TenantID, arg.StatKey, arg.RealmID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListPlayerCounterLeadersRow
+	for rows.Next() {
+		var i ListPlayerCounterLeadersRow
+		if err := rows.Scan(
+			&i.RealmID,
+			&i.PlayerGuid,
+			&i.Value,
+			&i.RealmName,
+			&i.PlayerName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const completeProofEvidenceCleanup = `-- name: CompleteProofEvidenceCleanup :exec
 UPDATE proof_requests SET evidence_delete_pending = false, evidence_key = ''
 WHERE id = $1 AND tenant_id = $2 AND evidence_delete_pending

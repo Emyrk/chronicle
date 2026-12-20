@@ -16,8 +16,8 @@ import (
 	"time"
 
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
-	"github.com/Emyrk/chronicle/api/httpmw"
 	"github.com/Emyrk/chronicle/api/httpapi"
+	"github.com/Emyrk/chronicle/api/httpmw"
 	"github.com/Emyrk/chronicle/database"
 	"github.com/Emyrk/chronicle/frontend"
 	"github.com/Emyrk/chronicle/internal/pageload"
@@ -46,6 +46,7 @@ var indexablePrefixes = []string{
 }
 
 var noIndexPrefixes = []string{
+	"/critter-board",
 	"/admin", "/account", "/settings", "/debug", "/upload", "/servers", "/login", "/apply",
 	// Embed pages only exist to be framed by the landing site.
 	"/embed",

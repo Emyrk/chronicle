@@ -762,6 +762,20 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 				}
 			}
 
+			batch := database.InsertInstancePlayerCountersParams{InstanceID: dbinstance.ID}
+			for player, counters := range finalized.PlayerCounters {
+				for key, value := range counters {
+					batch.PlayerIds = append(batch.PlayerIds, player.String())
+					batch.StatKeys = append(batch.StatKeys, key)
+					batch.Counts = append(batch.Counts, value)
+				}
+			}
+			if len(batch.Counts) > 0 {
+				if err := tx.InsertInstancePlayerCounters(ctx, batch); err != nil {
+					return fmt.Errorf("insert instance player counters: %w", err)
+				}
+			}
+
 			topIncomingDamageAbilities := make([]database.OverviewIncomingDamageAbility, 0, len(finalized.Overview.TopIncomingDamageAbilities))
 			for _, ability := range finalized.Overview.TopIncomingDamageAbilities {
 				topIncomingDamageAbilities = append(topIncomingDamageAbilities, database.OverviewIncomingDamageAbility{

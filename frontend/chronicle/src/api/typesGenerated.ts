@@ -5298,6 +5298,15 @@ export interface PeriodMoment {
     readonly message?: Record<string, string>;
 }
 
+// From chroniclesdk/player_counters.go
+export interface PlayerCounterEntry {
+    readonly player_guid: string;
+    readonly player_name: string;
+    readonly realm_id: string;
+    readonly realm_name: string;
+    readonly value: number;
+}
+
 // From chroniclesdk/armory.go
 export interface PlayerGear {
     readonly item_id: number;

@@ -14,6 +14,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounterevents"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/instancehook"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/playercounters"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
@@ -1474,4 +1475,22 @@ func TestKhalithEndsOnSecondDeath(t *testing.T) {
 		require.NotNil(t, h.completedFights[0].AuthoritativeSuccess)
 		require.True(t, *h.completedFights[0].AuthoritativeSuccess)
 	}
+}
+
+func TestFinalizePlayerCountersDuringDowntime(t *testing.T) {
+	t.Parallel()
+	db := unitdb.New(database.WoWFlavor{})
+	h := NewHookable(t.Context(), slog.New(slog.NewTextHandler(io.Discard, nil)), db, zone.Zone{}, InstanceParams{Idf: identifier.NewIdentifier(nil)})
+	player, other := guid.GUID(1), guid.GUID(2)
+	pet, npc := creatureGUID(5000, 1), creatureGUID(5000, 2)
+	db.Update(unitinfo.Info{Guid: pet, Owner: &player})
+	base := time.Unix(1000, 0)
+	for i, killer := range []*guid.GUID{&player, &pet, &other, nil, &npc} {
+		require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(time.Duration(i) * time.Second)), Victim: creatureGUID(2914, uint32(i+1)), Killer: killer}))
+		require.False(t, h.FightActive())
+	}
+	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(time.Minute)), Victim: npc, Killer: &player}))
+	result, err := h.Finalize(t.Context())
+	require.NoError(t, err)
+	require.Equal(t, map[guid.GUID]map[string]int32{player: {playercounters.CrittersKilled: 2}, other: {playercounters.CrittersKilled: 1}}, result.PlayerCounters)
 }

@@ -78,6 +78,7 @@ func TestBrandingResolverNoIndex(t *testing.T) {
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/admin/users", true)).Robots)
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/g/guild-id/edit", true)).Robots)
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/made-up-route", true)).Robots)
+	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/critter-board", true)).Robots)
 	require.Equal(t, "noindex, nofollow", api.brandingResolver(tenantSEORequest(t, "/embed/replay", true)).Robots)
 	require.Empty(t, api.brandingResolver(tenantSEORequest(t, "/blog", true)).Robots)
 	require.Empty(t, api.brandingResolver(tenantSEORequest(t, "/blog/instance-search", true)).Robots)
@@ -213,6 +214,7 @@ func TestTenantRobotsAndSitemap(t *testing.T) {
 	require.Contains(t, sitemap.Body.String(), "https://everlook.chronicleclassic.com/talents/warrior")
 	require.Contains(t, sitemap.Body.String(), "https://everlook.chronicleclassic.com/blog")
 	require.NotContains(t, sitemap.Body.String(), "/wowdb/item")
+	require.NotContains(t, sitemap.Body.String(), "/critter-board")
 	require.NotContains(t, sitemap.Body.String(), "/wowdb/spell")
 
 	hidden := httptest.NewRecorder()

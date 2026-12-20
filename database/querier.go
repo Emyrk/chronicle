@@ -758,6 +758,7 @@ type sqlcQuerier interface {
 	InsertInstance(ctx context.Context, arg InsertInstanceParams) (LogInstance, error)
 	InsertInstanceDifficulty(ctx context.Context, arg InsertInstanceDifficultyParams) error
 	InsertInstanceLoot(ctx context.Context, arg []InsertInstanceLootParams) *InsertInstanceLootBatchResults
+	InsertInstancePlayerCounters(ctx context.Context, arg InsertInstancePlayerCountersParams) error
 	InsertInstancePlayers(ctx context.Context, arg []InsertInstancePlayersParams) *InsertInstancePlayersBatchResults
 	InsertInstanceRaidGroupSnapshot(ctx context.Context, arg InsertInstanceRaidGroupSnapshotParams) error
 	InsertInstanceSpeedrun(ctx context.Context, arg InsertInstanceSpeedrunParams) error
@@ -1060,6 +1061,9 @@ type sqlcQuerier interface {
 	// Receipt-less results are authoritative historical data. Read them without
 	// joining snapshot tables or score memberships so they can never be recomputed.
 	ListPersistedParseScoreResultsForInstance(ctx context.Context, arg ListPersistedParseScoreResultsForInstanceParams) ([]ParseScoreResultsResolved, error)
+	// Keep observations on each upload. Only the current listed representative
+	// contributes, even if a duplicate has a higher count or the winner has none.
+	ListPlayerCounterLeaders(ctx context.Context, arg ListPlayerCounterLeadersParams) ([]ListPlayerCounterLeadersRow, error)
 	ListProofEvidenceCleanup(ctx context.Context, tenantID uuid.UUID) ([]ProofRequest, error)
 	// Resolve current armory classes and guilds in one query per request; old
 	// requests and characters removed from the armory still render without them.

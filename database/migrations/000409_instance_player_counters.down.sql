@@ -1,0 +1,4 @@
+ALTER TABLE instance_player_counters RENAME TO instance_fun_stats;
+ALTER TABLE instance_fun_stats RENAME CONSTRAINT instance_player_counters_pkey TO instance_fun_stats_pkey;
+ALTER TABLE instance_fun_stats RENAME CONSTRAINT instance_player_counters_instance_id_fkey TO instance_fun_stats_instance_id_fkey;
+ALTER TABLE instance_fun_stats RENAME CONSTRAINT instance_player_counters_value_check TO instance_fun_stats_value_check;

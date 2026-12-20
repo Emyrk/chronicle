@@ -1704,6 +1704,14 @@ CREATE TABLE instance_overview_metrics (
     CONSTRAINT instance_overview_metrics_wipe_count_nonnegative CHECK ((wipe_count >= 0))
 );
 
+CREATE TABLE instance_player_counters (
+    instance_id uuid NOT NULL,
+    player_guid text NOT NULL,
+    stat_key text NOT NULL,
+    value integer NOT NULL,
+    CONSTRAINT instance_player_counters_value_check CHECK ((value > 0))
+);
+
 CREATE TABLE item_daily_prices (
     realm_id uuid NOT NULL,
     auction_house_faction text NOT NULL,
@@ -4479,6 +4487,9 @@ ALTER TABLE ONLY instance_loot
 ALTER TABLE ONLY instance_overview_metrics
     ADD CONSTRAINT instance_overview_metrics_pkey PRIMARY KEY (instance_id);
 
+ALTER TABLE ONLY instance_player_counters
+    ADD CONSTRAINT instance_player_counters_pkey PRIMARY KEY (instance_id, player_guid, stat_key);
+
 ALTER TABLE ONLY instance_speedruns
     ADD CONSTRAINT instance_speedruns_pkey PRIMARY KEY (instance_id);
 
@@ -5859,6 +5870,9 @@ ALTER TABLE ONLY instance_loot
 
 ALTER TABLE ONLY instance_overview_metrics
     ADD CONSTRAINT instance_overview_metrics_instance_id_fkey FOREIGN KEY (instance_id) REFERENCES log_instances(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY instance_player_counters
+    ADD CONSTRAINT instance_player_counters_instance_id_fkey FOREIGN KEY (instance_id) REFERENCES log_instances(id) ON DELETE CASCADE;
 
 ALTER TABLE ONLY instance_speedruns
     ADD CONSTRAINT instance_speedruns_guild_id_fkey FOREIGN KEY (guild_id) REFERENCES guilds(id);
