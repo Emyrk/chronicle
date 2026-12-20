@@ -1649,7 +1649,7 @@ func (c *Chronicle) DownloadLogicalLogFile(ctx context.Context, file database.Lo
 	}
 	isGzip := file.ContentEncoding.Valid && file.ContentEncoding.String == "gzip"
 	if !isGzip {
-		reader, err := loadRawLogFileWithParts(ctx, c.Storage, file, parts)
+		reader, err := loadRawLogFileWithParts(ctx, c.Storage, file, parts, false)
 		if err != nil {
 			return nil, false, err
 		}

@@ -53,20 +53,24 @@ func listReadyLogFileParts(ctx context.Context, db database.StoreQueries, object
 	return parts, nil
 }
 
-func loadRawLogFileWithParts(ctx context.Context, objectStorage storage.ObjectStorage, file database.LogFile, parts []database.LogFilePart) (io.Reader, error) {
+func loadRawLogFileWithParts(ctx context.Context, objectStorage storage.ObjectStorage, file database.LogFile, parts []database.LogFilePart, forParsing bool) (io.Reader, error) {
 	combined := &bytes.Buffer{}
-	if err := appendRawLogObject(ctx, objectStorage, filepath.Join("logs", file.ID.String()), file.ContentEncoding, combined); err != nil {
+	if err := appendRawLogObject(ctx, objectStorage, filepath.Join("logs", file.ID.String()), file.ContentEncoding, combined, nil); err != nil {
 		return nil, fmt.Errorf("load base log file %s: %w", file.ID, err)
 	}
 	for _, part := range parts {
-		if err := appendRawLogObject(ctx, objectStorage, part.ObjectKey, part.ContentEncoding, combined); err != nil {
+		var previous []byte
+		if forParsing {
+			previous = combined.Bytes()
+		}
+		if err := appendRawLogObject(ctx, objectStorage, part.ObjectKey, part.ContentEncoding, combined, previous); err != nil {
 			return nil, fmt.Errorf("load log file part %s: %w", part.ID, err)
 		}
 	}
 	return bytes.NewReader(combined.Bytes()), nil
 }
 
-func appendRawLogObject(ctx context.Context, objectStorage storage.ObjectStorage, objectKey string, contentEncoding pgtype.Text, dst io.Writer) error {
+func appendRawLogObject(ctx context.Context, objectStorage storage.ObjectStorage, objectKey string, contentEncoding pgtype.Text, dst io.Writer, previous []byte) error {
 	fileData, err := objectStorage.DownloadFile(ctx, BucketRaidLogs, objectKey)
 	if err != nil {
 		if errors.Is(err, io.ErrUnexpectedEOF) {
@@ -83,8 +87,31 @@ func appendRawLogObject(ctx context.Context, objectStorage storage.ObjectStorage
 		defer func() { _ = gzReader.Close() }()
 		reader = gzReader
 	}
-	if _, err := io.Copy(dst, reader); err != nil {
+	if err := copyLogPart(dst, reader, previous); err != nil {
 		return fmt.Errorf("read object %s: %w", objectKey, err)
 	}
 	return nil
+}
+
+// Some clients append a fresh snapshot of the entire growing file. Compare
+// through the last byte (including events with identical timestamps) without
+// buffering another snapshot. Only suppress a complete replay of the prefix.
+func copyLogPart(dst io.Writer, src io.Reader, previous []byte) error {
+	buf := make([]byte, min(len(previous), 32*1024))
+	for offset := 0; offset < len(previous); {
+		n, err := src.Read(buf[:min(len(buf), len(previous)-offset)])
+		if err != nil && err != io.EOF {
+			return err
+		}
+		end := offset + n
+		if !bytes.Equal(buf[:n], previous[offset:end]) || (err == io.EOF && end < len(previous)) {
+			// A normal delta or shorter part: replay matching chunks from the
+			// existing buffer before passing through the rest of the part.
+			src = io.MultiReader(bytes.NewReader(previous[:offset]), bytes.NewReader(buf[:n]), src)
+			break
+		}
+		offset = end
+	}
+	_, err := io.Copy(dst, src)
+	return err
 }

@@ -469,5 +469,5 @@ func (w *WorkerLogParse) loadFile(ctx context.Context, file database.LogFile) (i
 	if err != nil {
 		return nil, err
 	}
-	return loadRawLogFileWithParts(ctx, w.parent.Storage, file, parts)
+	return loadRawLogFileWithParts(ctx, w.parent.Storage, file, parts, true)
 }
