@@ -31,7 +31,7 @@ export default function CritterBoardPage() {
         </div>
         <h1 className="mt-4 font-wow text-4xl sm:text-5xl">Critter Board</h1>
         <p className="mt-2 font-serif text-sm italic text-muted-foreground">
-          The rats count runs starting January 1, 2027 (UTC) or later.
+          The rats have been keeping count.
         </p>
       </header>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
