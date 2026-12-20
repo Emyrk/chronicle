@@ -762,12 +762,12 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 				}
 			}
 
-			for player, stats := range finalized.FunStats {
+			for player, stats := range finalized.PlayerCounters {
 				for key, value := range stats {
-					if err := tx.InsertInstanceFunStat(ctx, database.InsertInstanceFunStatParams{
+					if err := tx.InsertInstancePlayerCounter(ctx, database.InsertInstancePlayerCounterParams{
 						InstanceID: dbinstance.ID, PlayerGuid: player.String(), StatKey: key, Value: value,
 					}); err != nil {
-						return fmt.Errorf("insert instance fun stat %q: %w", key, err)
+						return fmt.Errorf("insert instance player counter %q: %w", key, err)
 					}
 				}
 			}

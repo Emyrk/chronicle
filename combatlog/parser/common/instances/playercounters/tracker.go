@@ -1,5 +1,5 @@
-// Package funstats counts per-player events across the entire instance, including downtime.
-package funstats
+// Package playercounters counts per-player events across the entire instance, including downtime.
+package playercounters
 
 import (
 	"context"

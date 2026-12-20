@@ -2034,13 +2034,6 @@ type InferenceUserConfig struct {
 	UpdatedAt pgtype.Timestamptz `db:"updated_at" json:"updated_at"`
 }
 
-type InstanceFunStat struct {
-	InstanceID uuid.UUID `db:"instance_id" json:"instance_id"`
-	PlayerGuid string    `db:"player_guid" json:"player_guid"`
-	StatKey    string    `db:"stat_key" json:"stat_key"`
-	Value      int32     `db:"value" json:"value"`
-}
-
 type InstanceLoot struct {
 	ID           uuid.UUID          `db:"id" json:"id"`
 	InstanceID   uuid.UUID          `db:"instance_id" json:"instance_id"`
@@ -2067,6 +2060,13 @@ type InstanceOverviewMetric struct {
 	MetricsVersion             int32                           `db:"metrics_version" json:"metrics_version"`
 	CreatedAt                  pgtype.Timestamptz              `db:"created_at" json:"created_at"`
 	UpdatedAt                  pgtype.Timestamptz              `db:"updated_at" json:"updated_at"`
+}
+
+type InstancePlayerCounter struct {
+	InstanceID uuid.UUID `db:"instance_id" json:"instance_id"`
+	PlayerGuid string    `db:"player_guid" json:"player_guid"`
+	StatKey    string    `db:"stat_key" json:"stat_key"`
+	Value      int32     `db:"value" json:"value"`
 }
 
 type InstanceSpeedrun struct {

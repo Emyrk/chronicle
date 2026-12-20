@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router-dom"
 import { expect, it, vi } from "vitest"
-import type { FunStatEntry } from "@/api/typesGenerated"
+import type { PlayerCounterEntry } from "@/api/typesGenerated"
 import CritterBoardPage from "./CritterBoardPage"
 
 vi.mock("@/api/queries", () => ({
@@ -10,7 +10,7 @@ vi.mock("@/api/queries", () => ({
   useRealms: () => ({ data: [{ id: "realm", name: "Test Realm" }] }),
 }))
 
-function renderBoard(entries: FunStatEntry[]) {
+function renderBoard(entries: PlayerCounterEntry[]) {
   const client = new QueryClient()
   client.setQueryData(["critter-board", "tenant", ""], entries)
   return renderToStaticMarkup(

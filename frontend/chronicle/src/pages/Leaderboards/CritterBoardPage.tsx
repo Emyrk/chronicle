@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { Rat } from "lucide-react"
 import { useRealms, useSiteConfig } from "@/api/queries"
-import type { FunStatEntry } from "@/api/typesGenerated"
+import type { PlayerCounterEntry } from "@/api/typesGenerated"
 
 export default function CritterBoardPage() {
   const [realm, setRealm] = useState("")
@@ -11,7 +11,7 @@ export default function CritterBoardPage() {
   const realms = useRealms()
   const board = useQuery({
     queryKey: ["critter-board", config?.tenant?.id, realm],
-    queryFn: async ({ signal }): Promise<FunStatEntry[]> => {
+    queryFn: async ({ signal }): Promise<PlayerCounterEntry[]> => {
       const search = realm ? `?${new URLSearchParams({ realm_id: realm })}` : ""
       const response = await fetch(`/api/v1/critter-board${search}`, { signal })
       if (!response.ok) throw new Error(`Failed to load standings (${response.status})`)

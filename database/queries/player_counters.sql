@@ -1,13 +1,13 @@
--- name: InsertInstanceFunStat :exec
-INSERT INTO instance_fun_stats (instance_id, player_guid, stat_key, value)
+-- name: InsertInstancePlayerCounter :exec
+INSERT INTO instance_player_counters (instance_id, player_guid, stat_key, value)
 VALUES (@instance_id, @player_guid, @stat_key, @value);
 
--- name: ListFunStatLeaders :many
+-- name: ListPlayerCounterLeaders :many
 -- Keep observations on each upload. Only the current listed representative
 -- contributes, even if a duplicate has a higher count or the winner has none.
 WITH leaders AS (
     SELECT li.realm_id, s.player_guid, sum(s.value)::bigint AS value
-    FROM instance_fun_stats s
+    FROM instance_player_counters s
     JOIN ranking_runs rr ON rr.representative_instance_id = s.instance_id
     JOIN log_instances li ON li.id = s.instance_id AND li.realm_id = rr.realm_id
         AND COALESCE(li.duplicate_group_id, li.id) = rr.run_id

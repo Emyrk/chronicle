@@ -2,7 +2,7 @@ package chroniclesdk
 
 import "github.com/google/uuid"
 
-type FunStatEntry struct {
+type PlayerCounterEntry struct {
 	PlayerGUID string    `json:"player_guid"`
 	PlayerName string    `json:"player_name"`
 	RealmID    uuid.UUID `json:"realm_id"`

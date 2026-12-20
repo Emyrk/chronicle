@@ -2019,15 +2019,6 @@ export interface FavoritePlayer {
     readonly guild_name?: string;
 }
 
-// From chroniclesdk/fun_stats.go
-export interface FunStatEntry {
-    readonly player_guid: string;
-    readonly player_name: string;
-    readonly realm_id: string;
-    readonly realm_name: string;
-    readonly value: number;
-}
-
 // From chroniclesdk/log.go
 export type GUIDString = string;
 
@@ -5305,6 +5296,15 @@ export interface PeriodMoment {
     readonly reason: string;
     readonly message_type?: string;
     readonly message?: Record<string, string>;
+}
+
+// From chroniclesdk/player_counters.go
+export interface PlayerCounterEntry {
+    readonly player_guid: string;
+    readonly player_name: string;
+    readonly realm_id: string;
+    readonly realm_name: string;
+    readonly value: number;
 }
 
 // From chroniclesdk/armory.go

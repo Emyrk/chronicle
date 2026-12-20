@@ -30,16 +30,16 @@ type UnknownUnit struct {
 }
 
 type FinalizedInstance struct {
-	Realm        *realm.Info
-	Versions     map[string]string
-	RecorderGUID *guid.GUID
-	Encounters   []encounter.Encounter
-	Guilds       *armory.Tracker
-	Loot         *loot.LootTracker
-	Participants *participants.Tracker
-	Rankings     *rankings.RankingsResult
-	Overview     overviewmetrics.Summary
-	FunStats     map[guid.GUID]map[string]int32
+	Realm          *realm.Info
+	Versions       map[string]string
+	RecorderGUID   *guid.GUID
+	Encounters     []encounter.Encounter
+	Guilds         *armory.Tracker
+	Loot           *loot.LootTracker
+	Participants   *participants.Tracker
+	Rankings       *rankings.RankingsResult
+	Overview       overviewmetrics.Summary
+	PlayerCounters map[guid.GUID]map[string]int32
 	// RankingRules carries the eligibility rules (level range, etc.) for this instance.
 	// Nil if this instance has no ranking configuration.
 	RankingRules *rankings.Rankings

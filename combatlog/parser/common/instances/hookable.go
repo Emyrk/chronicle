@@ -17,9 +17,9 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounterevents"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/identifier"
-	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/funstats"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/instancehook"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/overviewmetrics"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/playercounters"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/loot"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
@@ -78,7 +78,7 @@ type Hookable struct {
 	hooks                []instancehook.Hook // TODO: unroll?
 	engagementTracker    *rankings.EngagementTracker
 	overviewTracker      *overviewmetrics.Tracker
-	funStatsTracker      *funstats.Tracker
+	playerCounterTracker *playercounters.Tracker
 	speedrunTracker      *rankings.SpeedrunTracker
 	survivabilityTracker *rankings.SurvivabilityTracker
 	dpsTracker           *rankings.DPSTracker
@@ -231,7 +231,7 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 
 	engagementTracker := rankings.NewEngagementTracker(db)
 	overviewTracker := overviewmetrics.NewTracker(db)
-	funStatsTracker := funstats.NewTracker(db, ip.Idf)
+	playerCounterTracker := playercounters.NewTracker(db, ip.Idf)
 
 	var dpsTracker *rankings.DPSTracker
 	var survivabilityTracker *rankings.SurvivabilityTracker
@@ -255,7 +255,7 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 		lootTracking,
 		engagementTracker,
 		overviewTracker,
-		funStatsTracker,
+		playerCounterTracker,
 	}...)
 	if unitTelemetryEmitter != nil {
 		hooks = append(hooks, unitTelemetryEmitter)
@@ -306,7 +306,7 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 		hooks:                      hooks,
 		engagementTracker:          engagementTracker,
 		overviewTracker:            overviewTracker,
-		funStatsTracker:            funStatsTracker,
+		playerCounterTracker:       playerCounterTracker,
 		speedrunTracker:            speedrunTracker,
 		survivabilityTracker:       survivabilityTracker,
 		dpsTracker:                 dpsTracker,
@@ -1700,7 +1700,7 @@ func (h *Hookable) Finalize(ctx context.Context) (*FinalizedInstance, error) {
 		Participants:       h.p,
 		Rankings:           rankingsResult,
 		Overview:           overview,
-		FunStats:           h.funStatsTracker.Result(),
+		PlayerCounters:     h.playerCounterTracker.Result(),
 		RankingRules:       activeRankingRules,
 		UnknownUnits:       h.resolveUnknownUnits(),
 		PersistedUnits:     persistedUnits,
