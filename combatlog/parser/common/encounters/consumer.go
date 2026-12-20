@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"maps"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/Emyrk/chronicle/combatlog/parseoptions"
@@ -59,6 +60,7 @@ type State struct {
 	// CurrentZone is the zone the player is currently in.
 	CurrentZone     *zoner.Location
 	CurrentRealm    *realm.Info
+	realmNames      map[string]string
 	CurrentVersions *messages.Versions
 	CurrentInstance *instances.Hookable
 	Instances       []*instances.Hookable
@@ -127,6 +129,17 @@ func New(ctx context.Context, logger *slog.Logger, reg *registry.Registry) *Stat
 	})
 }
 
+// SeedRealm gives early instances and subsequent headers the same canonical name.
+func (s *State) SeedRealm(name string, aliases []string) {
+	s.CurrentRealm = &realm.Info{RealmName: name}
+	s.realmNames = map[string]string{strings.ToLower(name): name}
+	for _, alias := range aliases {
+		if alias != "" {
+			s.realmNames[strings.ToLower(alias)] = name
+		}
+	}
+}
+
 // SetSpellFetcher configures dataset-scoped spell resolution for UNIT_INFO aura
 // snapshot reconciliation.
 func (s *State) SetSpellFetcher(spells gamedb.SpellFetcher) {
@@ -160,6 +173,12 @@ func (s *State) Process(m messages.Message) error {
 	var snapshotAuras []*messages.Aura
 	switch typed := m.(type) {
 	case *messages.Realm:
+		if name, ok := s.realmNames[strings.ToLower(typed.RealmName)]; ok {
+			normalized := *typed
+			normalized.RealmName = name
+			typed = &normalized
+			m = typed
+		}
 		s.CurrentRealm = &typed.Info
 	case *messages.Versions:
 		s.CurrentVersions = typed

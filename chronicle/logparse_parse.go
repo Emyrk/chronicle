@@ -22,7 +22,6 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/messagesource"
 	"github.com/Emyrk/chronicle/combatlog/parser/reorder"
-	"github.com/Emyrk/chronicle/combatlog/parser/types/realm"
 	"github.com/Emyrk/chronicle/combatlog/parser/vanilla/parserv2"
 	"github.com/Emyrk/chronicle/combatlog/parser/wotlk"
 	"github.com/Emyrk/chronicle/database"
@@ -102,6 +101,7 @@ func (w *WorkerLogParse) parseCombatLog(
 	identityMode bool,
 	preloadedFirst []byte,
 	preRealmName string,
+	preRealmAliases []string,
 	uploadRealmID, tenantID uuid.UUID,
 ) (*parseResult, error) {
 	logLogger := w.parent.logger
@@ -157,7 +157,7 @@ func (w *WorkerLogParse) parseCombatLog(
 	// Seed the realm from the pre-scan so instances created before the
 	// parser hits a REALM_INFO message already have realm context.
 	if preRealmName != "" {
-		encountersState.CurrentRealm = &realm.Info{RealmName: preRealmName}
+		encountersState.SeedRealm(preRealmName, preRealmAliases)
 	}
 
 	var creaturesState *creatures.Creatures
