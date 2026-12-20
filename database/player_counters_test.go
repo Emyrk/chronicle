@@ -14,10 +14,11 @@ func TestPlayerCounterLeadersFollowListedRepresentative(t *testing.T) {
 	t.Parallel()
 	pool, store, realm := setupParsesTest(t)
 	ctx := testutil.Context(t, testutil.WaitMedium)
-	tenant, err := store.InsertTenant(ctx, database.InsertTenantParams{ID: uuid.New(), Name: "Player counters", AvailableFormats: []string{}})
+	tenant, err := store.InsertTenant(ctx, database.InsertTenantParams{ID: uuid.New(), Name: "Player counters", IncludeInAll: true, AvailableFormats: []string{}})
 	require.NoError(t, err)
-	_, err = pool.Exec(ctx, `UPDATE wow_servers SET tenant_id=$1 WHERE id=(SELECT server_id FROM wow_server_realms WHERE id=$2)`, tenant.ID, realm)
+	tag, err := pool.Exec(ctx, `UPDATE wow_servers SET tenant_id=$1 WHERE id=(SELECT server_id FROM wow_server_realms WHERE id=$2)`, tenant.ID, realm)
 	require.NoError(t, err)
+	require.EqualValues(t, 1, tag.RowsAffected())
 	anchor, duplicate := uuid.New(), uuid.New()
 	start := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
 	insertRankingRunSource(t, pool, store, realm, anchor, start)
@@ -43,6 +44,8 @@ func TestPlayerCounterLeadersFollowListedRepresentative(t *testing.T) {
 		return rows
 	}
 	refresh()
+	// Read on fresh connections without the fixture helpers' session-local tenant bypass.
+	pool.Reset()
 	rows := leaders(tenant.ID, uuid.NullUUID{})
 	require.Len(t, rows, 1)
 	require.Equal(t, int64(3), rows[0].Value)
