@@ -152,7 +152,21 @@ func TestParserRejectsTimestampRegressionBeyondReorderWindow(t *testing.T) {
 		require.NoError(t, err)
 	}
 	_, err = p.Advance(t.Context())
-	require.ErrorContains(t, err, "log dates went backwards")
+	require.ErrorContains(t, err, "log dates went backwards by 4s")
+	require.ErrorContains(t, err, "line 4")
+	require.ErrorContains(t, err, "duplicate or out-of-order")
+
+	damaged := strings.Replace(input, "10/7/2026 22:00:43", "0,434,434,0\n10/7/2026 22:00:43", 1)
+	p, err = New(t.Context(), slog.Default(), strings.NewReader(damaged), hermesProxyTestDB{}, hermesProxyTestDB{}, nil, database.LogFormatV22Cleu)
+	require.NoError(t, err)
+	for range 3 {
+		_, err = p.Advance(t.Context())
+		require.NoError(t, err)
+	}
+	_, err = p.Advance(t.Context())
+	require.ErrorContains(t, err, "line 5")
+	require.ErrorContains(t, err, "Line 4 is damaged")
+	require.ErrorContains(t, err, "multiple game clients")
 }
 
 func TestReadBaseYearPreservesInput(t *testing.T) {

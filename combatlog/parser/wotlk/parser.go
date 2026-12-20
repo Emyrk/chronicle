@@ -3,6 +3,7 @@ package wotlk
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -22,6 +23,8 @@ import (
 	"github.com/Emyrk/chronicle/database/gamedb"
 	"github.com/Emyrk/chronicle/database/gamedb/chrondbc"
 )
+
+var ErrTimestampRegression = errors.New("log dates went backwards")
 
 type Parser struct {
 	normalizeGUID func(guid.GUID) guid.GUID
@@ -266,8 +269,8 @@ func (p *Parser) advance(_ context.Context) (_ []messages.Message, final error) 
 
 	if _, excluded := p.timestampOrderingExcludedEvents[event]; !excluded {
 		if !p.lastDate.IsZero() && ts.Before(p.lastDate.Add(-p.maxTimestampRegression)) {
-			diff := ts.Sub(p.lastDate)
-			return nil, parseerrors.AsFatalError(fmt.Errorf("log dates went backwards by %s: latest %v, current %v", diff.String(), p.lastDate, ts))
+			diff := p.lastDate.Sub(ts)
+			return nil, parseerrors.AsFatalError(fmt.Errorf("%w by %s: latest %v, current %v", ErrTimestampRegression, diff, p.lastDate, ts))
 		}
 		if ts.After(p.lastDate) {
 			p.lastDate = ts
