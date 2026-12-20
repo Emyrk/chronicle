@@ -1484,7 +1484,7 @@ func TestFinalizePlayerCountersDuringDowntime(t *testing.T) {
 	player, other := guid.GUID(1), guid.GUID(2)
 	pet, npc := creatureGUID(5000, 1), creatureGUID(5000, 2)
 	db.Update(unitinfo.Info{Guid: pet, Owner: &player})
-	base := time.Date(2027, 1, 2, 0, 0, 0, 0, time.UTC)
+	base := time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC)
 	for i, killer := range []*guid.GUID{&player, &pet, &other, nil, &npc} {
 		require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(time.Duration(i) * time.Second)), Victim: creatureGUID(2914, uint32(i+1)), Killer: killer}))
 		require.False(t, h.FightActive())
@@ -1499,7 +1499,7 @@ func TestPlayerCountersSkipLogCrossingCutoff(t *testing.T) {
 	t.Parallel()
 	db := unitdb.New(database.WoWFlavor{})
 	h := NewHookable(t.Context(), slog.New(slog.NewTextHandler(io.Discard, nil)), db, zone.Zone{}, InstanceParams{Idf: identifier.NewIdentifier(nil)})
-	cutoff := time.Date(2027, 1, 2, 0, 0, 0, 0, time.UTC)
+	cutoff := time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC)
 	player := guid.GUID(1)
 	require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(cutoff.Add(-time.Second)), Target: creatureGUID(2914, 1), Caster: &player}))
 	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(cutoff), Victim: creatureGUID(2914, 1), Killer: &player}))

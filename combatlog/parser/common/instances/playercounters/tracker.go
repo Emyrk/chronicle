@@ -31,7 +31,7 @@ func (t *Tracker) ProcessMessage(_ bool, _ uuid.UUID, m messages.Message) error 
 	// crossing midnight must not start collecting counters halfway through.
 	if !t.checked {
 		t.checked = true
-		t.disabled = m.Date().Before(time.Date(2027, time.January, 2, 0, 0, 0, 0, time.UTC))
+		t.disabled = m.Date().Before(time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC))
 	}
 	if t.disabled {
 		return nil
