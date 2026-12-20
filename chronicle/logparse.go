@@ -338,6 +338,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 	preRealmID := job.Args.RealmID
 	var preloadedFirst []byte
 	var preRealmName string
+	var preRealmAliases []string
 	if preRealmID == uuid.Nil {
 		// Load and decompress the first file for the realm pre-scan.
 		// The bytes are kept and passed to parseCombatLog to avoid a
@@ -375,6 +376,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 			preRealmID = r.ID
 			realmName = r.Name
 			preRealmName = r.Name
+			preRealmAliases = r.Aliases
 		} else {
 			// Realm not yet in DB — use the well-known "Unknown" realm so
 			// dataset/flavor resolution can still look up the default dataset.
@@ -437,7 +439,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 	// ── Parse ────────────────────────────────────────────────────────────
 	reg := w.parent.RegistryForFlavor(flavor)
 	parsed, profileCaptured, err := w.parseCombatLogWithOptionalCPUProfile(ctx, job.Args.LogID, job.Args.Profile, func() (*parseResult, error) {
-		return w.parseCombatLog(ctx, logFormat, files, artifacts, gameDB, reg, job.Args.IdentityMode, preloadedFirst, preRealmName, preRealmID, job.Args.TenantID)
+		return w.parseCombatLog(ctx, logFormat, files, artifacts, gameDB, reg, job.Args.IdentityMode, preloadedFirst, preRealmName, preRealmAliases, preRealmID, job.Args.TenantID)
 	})
 	if err != nil {
 		jobResult = "failure"

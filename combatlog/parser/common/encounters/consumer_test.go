@@ -18,6 +18,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
+	"github.com/Emyrk/chronicle/combatlog/parser/types/realm"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/zone"
 	"github.com/Emyrk/chronicle/database"
 )
@@ -707,4 +708,31 @@ func TestScarletMonasteryWingSplit(t *testing.T) {
 			require.Equal(t, "Scarlet Monastery "+tc.wantNextWing, state.Instances[wantCount-1].Name())
 		})
 	}
+}
+
+func TestRealmAliasDuringInstance(t *testing.T) {
+	t.Parallel()
+	ctx := t.Context()
+	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+	state := NewWithInstanceResolver(ctx, logger, database.WoWFlavor{}, func(_ bool, z zone.Zone, db *unitdb.Units) *instances.Hookable {
+		return instances.NewHookable(ctx, logger, db, z, instances.InstanceParams{
+			Name: z.Name, MatchesZone: func(other zone.Zone) bool { return other.Name == z.Name },
+			Idf: identifier.NewIdentifier(map[uint32]instances.Identity{}),
+		})
+	})
+	const primary = "Moonwell x5"
+	const alias = "Moonwell x5 VPN-EST"
+	state.SeedRealm(primary, []string{alias})
+	seen := time.Unix(1000, 0)
+	state.Zone(messages.Zone{Zone: zone.Zone{Seen: seen, Name: "Ulduar", IsInstance: true, InstanceType: "raid"}})
+	require.NotNil(t, state.CurrentInstance)
+	header := func(name string) error {
+		return state.Process(&messages.Realm{MessageBase: messages.Base(seen), Info: realm.Info{RealmName: name, Seen: seen, Build: 12340}})
+	}
+	for _, name := range []string{alias, primary, "moonwell x5 vpn-est"} {
+		require.NoError(t, header(name))
+		require.Equal(t, primary, state.CurrentRealm.RealmName)
+		require.Equal(t, 12340, state.CurrentRealm.Build)
+	}
+	require.ErrorContains(t, header("Moonwell x10"), "realm name changed")
 }
