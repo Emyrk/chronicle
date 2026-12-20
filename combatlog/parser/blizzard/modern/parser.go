@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -65,6 +66,7 @@ const ReorderWindow = 3 * time.Second
 // Parser adapts modern Blizzard combat-log records to Chronicle's CLEU parser
 // while retaining version-specific metadata such as gear and talent summaries.
 type Parser struct {
+	source *transformReader
 	// playerRealms accumulates raw name/realm evidence in input order. It is not
 	// yet used for event attribution or exposed to consumers.
 	playerRealms map[guid.GUID]map[string]PlayerRealmInfo
@@ -97,6 +99,7 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 	if err != nil {
 		return nil, err
 	}
+	p.source = transformer
 	p.guids = transformer.guids
 	p.playerRealms = transformer.playerRealms
 	p.playerNames = transformer.playerNames
@@ -151,6 +154,7 @@ func newLegacyV9Parser(ctx context.Context, logger *slog.Logger, r io.Reader, wo
 	if err != nil {
 		return nil, err
 	}
+	p.source = transformer
 	p.guids = transformer.guids
 	p.version = 9
 	// Both servers accept legacy clients whose character IDs omit the modern
@@ -212,7 +216,16 @@ func (p *Parser) GUIDMappings() []GUIDMapping {
 }
 
 func (p *Parser) Advance(ctx context.Context) ([]messages.Message, error) {
-	return p.inner.Advance(ctx)
+	msgs, err := p.inner.Advance(ctx)
+	if err == nil || p.source == nil || !errors.Is(err, wotlk.ErrTimestampRegression) {
+		return msgs, err
+	}
+	// Each transformer Read returns data from at most one physical line.
+	line := p.source.sourceLine
+	if line > 1 && p.source.lastMalformedLine == line-1 {
+		return nil, fmt.Errorf("line %d: %w. Line %d is damaged. Check whether multiple game clients are writing to the same log", line, err, line-1)
+	}
+	return nil, fmt.Errorf("line %d: %w. Check for duplicate or out-of-order log sections", line, err)
 }
 
 func (p *Parser) Metrics() vanilla.Metrics {

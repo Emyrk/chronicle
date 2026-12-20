@@ -41,6 +41,8 @@ type advancedCombatSnapshot struct {
 }
 
 type transformReader struct {
+	sourceLine                  int
+	lastMalformedLine           int
 	playerRealms                map[guid.GUID]map[string]PlayerRealmInfo
 	playerNames                 map[guid.GUID]map[string]struct{}
 	scanner                     *bufio.Scanner
@@ -88,8 +90,13 @@ func (r *transformReader) Read(p []byte) (int, error) {
 			}
 			break
 		}
+		r.sourceLine++
 		line := strings.TrimSpace(r.scanner.Text())
-		if line == "" || malformedPhysicalLine(line) {
+		if line == "" {
+			continue
+		}
+		if malformedPhysicalLine(line) {
+			r.lastMalformedLine = r.sourceLine
 			continue
 		}
 		converted, err := r.transform(line)
