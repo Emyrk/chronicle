@@ -27,7 +27,7 @@ import (
 
 func TestLeaderboardSourceActionsRetainRepairObligation(t *testing.T) {
 	t.Parallel()
-	for _, action := range []string{"delete_instance", "invalidate", "clear_invalidation", "invalidate_instance", "clear_instance_invalidation", "invalidate_encounter", "clear_encounter_invalidation", "invalidate_performance", "reparse", "unlist_reparse_lock_order", "enqueue_failure"} {
+	for _, action := range []string{"delete_instance", "invalidate", "clear_invalidation", "invalidate_instance", "clear_instance_invalidation", "invalidate_encounter", "clear_encounter_invalidation", "invalidate_performance", "reparse", "root_parse", "unlist_reparse_lock_order", "enqueue_failure"} {
 		t.Run(action, func(t *testing.T) {
 			t.Parallel()
 			ctx := testutil.Context(t, testutil.WaitLong)
@@ -46,10 +46,27 @@ func TestLeaderboardSourceActionsRetainRepairObligation(t *testing.T) {
 			group := insertVisibilityTestLogGroup(t, admin, store, owner)
 			instance := insertVisibilityTestInstance(t, admin, store, group, realm, "Molten Core", time.Now())
 			tenant := uuid.New()
-			_, err = pool.Exec(admin, `INSERT INTO tenants(id,name) VALUES($1,'Action tenant')`, tenant)
+			_, err = pool.Exec(admin, `INSERT INTO tenants(id,name,include_in_all) VALUES($1,'Action tenant',$2)`, tenant, action == "root_parse")
 			require.NoError(t, err)
 			_, err = pool.Exec(admin, `UPDATE wow_servers SET tenant_id=$1 WHERE id=(SELECT server_id FROM wow_server_realms WHERE id=$2)`, tenant, realm)
 			require.NoError(t, err)
+			if action == "root_parse" {
+				args := ArgsLogParse{LogID: group}
+				parseCtx, err := scopeRootParseToRealm(ctx, store, &args, realm)
+				require.NoError(t, err)
+				require.NoError(t, store.InTx(parseCtx, func(tx database.Store) error {
+					return tx.BumpLeaderboardHighlightGeneration(parseCtx, tenant)
+				}, nil))
+				require.Equal(t, tenant, args.TenantID)
+				require.Equal(t, tenant, servicetenant.TenantIDFromContext(parseCtx))
+				require.False(t, servicetenant.IsBypass(parseCtx))
+				other := uuid.New()
+				require.ErrorContains(t, store.BumpLeaderboardHighlightGeneration(parseCtx, other), "42501")
+				scoped, err := scopeRootParseToRealm(servicetenant.WithTenantID(ctx, other), store, &ArgsLogParse{TenantID: other}, realm)
+				require.NoError(t, err)
+				require.Equal(t, other, servicetenant.TenantIDFromContext(scoped))
+				return
+			}
 			encounter := uuid.New()
 			_, err = store.InsertEncounter(admin, database.InsertEncounterParams{ID: encounter, InstanceID: instance, Name: "Boss", Boss: true, KillType: database.KillTypeClean, Remaining: guid.GUIDs{}, StartTime: database.Timestamptz(time.Now().Add(-time.Minute)), EndTime: database.Timestamptz(time.Now())})
 			require.NoError(t, err)
