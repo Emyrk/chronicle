@@ -27738,24 +27738,24 @@ func (q *sqlQuerier) ListParseVariantResultsForInstance(ctx context.Context, arg
 	return items, nil
 }
 
-const insertInstancePlayerCounter = `-- name: InsertInstancePlayerCounter :exec
+const insertInstancePlayerCounters = `-- name: InsertInstancePlayerCounters :exec
 INSERT INTO instance_player_counters (instance_id, player_guid, stat_key, value)
-VALUES ($1, $2, $3, $4)
+SELECT $1::uuid, unnest($2::text[]), unnest($3::text[]), unnest($4::integer[])
 `
 
-type InsertInstancePlayerCounterParams struct {
+type InsertInstancePlayerCountersParams struct {
 	InstanceID uuid.UUID `db:"instance_id" json:"instance_id"`
-	PlayerGuid string    `db:"player_guid" json:"player_guid"`
-	StatKey    string    `db:"stat_key" json:"stat_key"`
-	Value      int32     `db:"value" json:"value"`
+	PlayerIds  []string  `db:"player_ids" json:"player_ids"`
+	StatKeys   []string  `db:"stat_keys" json:"stat_keys"`
+	Counts     []int32   `db:"counts" json:"counts"`
 }
 
-func (q *sqlQuerier) InsertInstancePlayerCounter(ctx context.Context, arg InsertInstancePlayerCounterParams) error {
-	_, err := q.db.Exec(ctx, insertInstancePlayerCounter,
+func (q *sqlQuerier) InsertInstancePlayerCounters(ctx context.Context, arg InsertInstancePlayerCountersParams) error {
+	_, err := q.db.Exec(ctx, insertInstancePlayerCounters,
 		arg.InstanceID,
-		arg.PlayerGuid,
-		arg.StatKey,
-		arg.Value,
+		arg.PlayerIds,
+		arg.StatKeys,
+		arg.Counts,
 	)
 	return err
 }
@@ -27771,7 +27771,6 @@ WITH leaders AS (
     JOIN wow_server_realms realm ON realm.id = li.realm_id
     JOIN wow_servers server ON server.id = realm.server_id AND server.tenant_id = $1::uuid
     WHERE s.stat_key = $2 AND li.invalidated_at IS NULL
-      AND rr.start_time >= TIMESTAMPTZ '2027-01-02 00:00:00+00'
       AND ($3::uuid IS NULL OR li.realm_id = $3)
     GROUP BY li.realm_id, s.player_guid
     ORDER BY value DESC, li.realm_id, s.player_guid

@@ -19,20 +19,15 @@ func TestPlayerCounterLeadersFollowListedRepresentative(t *testing.T) {
 	_, err = pool.Exec(ctx, `UPDATE wow_servers SET tenant_id=$1 WHERE id=(SELECT server_id FROM wow_server_realms WHERE id=$2)`, tenant.ID, realm)
 	require.NoError(t, err)
 	anchor, duplicate := uuid.New(), uuid.New()
-	start := time.Date(2027, 1, 2, 0, 0, 0, 0, time.UTC)
-	insertRankingRunSource(t, pool, store, realm, anchor, start, "Lucifron")
-	insertRankingRunSource(t, pool, store, realm, duplicate, start.Add(time.Second), "Lucifron", "Magmadar")
+	start := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
+	insertRankingRunSource(t, pool, store, realm, anchor, start)
+	insertRankingRunSource(t, pool, store, realm, duplicate, start.Add(time.Second))
 	ids := []uuid.UUID{anchor, duplicate}
 	require.NoError(t, store.SetDuplicateGroupIDs(ctx, database.SetDuplicateGroupIDsParams{DuplicateGroupID: uuid.NullUUID{UUID: anchor, Valid: true}, Ids: ids}))
-	// A run crossing midnight still started on January 1 and must not count.
-	old := uuid.New()
-	insertRankingRunSource(t, pool, store, realm, old, start.Add(-time.Second), "Lucifron")
-	oldSources, err := store.RankingRunSources(ctx, []uuid.UUID{old})
-	require.NoError(t, err)
-	require.Len(t, oldSources, 1)
-	upsertRankingRunSource(t, store, oldSources[0])
-	for id, count := range map[uuid.UUID]int32{anchor: 20, duplicate: 3, old: 50} {
-		require.NoError(t, store.InsertInstancePlayerCounter(ctx, database.InsertInstancePlayerCounterParams{InstanceID: id, PlayerGuid: "P", StatKey: "critters_killed", Value: count}))
+	for id, count := range map[uuid.UUID]int32{anchor: 3, duplicate: 20} {
+		require.NoError(t, store.InsertInstancePlayerCounters(ctx, database.InsertInstancePlayerCountersParams{
+			InstanceID: id, PlayerIds: []string{"P", "Q"}, StatKeys: []string{"critters_killed", "other"}, Counts: []int32{count, 100},
+		}))
 	}
 	refresh := func() {
 		t.Helper()
@@ -53,7 +48,7 @@ func TestPlayerCounterLeadersFollowListedRepresentative(t *testing.T) {
 	require.Equal(t, int64(3), rows[0].Value)
 	require.Empty(t, leaders(uuid.New(), uuid.NullUUID{}))
 	require.Empty(t, leaders(tenant.ID, uuid.NullUUID{UUID: uuid.New(), Valid: true}))
-	_, err = pool.Exec(ctx, `UPDATE wow_log_groups SET unlisted=true WHERE id=(SELECT log_group_id FROM log_instances WHERE id=$1)`, duplicate)
+	_, err = pool.Exec(ctx, `UPDATE wow_log_groups SET unlisted=true WHERE id=(SELECT log_group_id FROM log_instances WHERE id=$1)`, anchor)
 	require.NoError(t, err)
 	require.Empty(t, leaders(tenant.ID, uuid.NullUUID{}))
 	refresh()

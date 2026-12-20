@@ -1,6 +1,6 @@
--- name: InsertInstancePlayerCounter :exec
+-- name: InsertInstancePlayerCounters :exec
 INSERT INTO instance_player_counters (instance_id, player_guid, stat_key, value)
-VALUES (@instance_id, @player_guid, @stat_key, @value);
+SELECT @instance_id::uuid, unnest(@player_ids::text[]), unnest(@stat_keys::text[]), unnest(@counts::integer[]);
 
 -- name: ListPlayerCounterLeaders :many
 -- Keep observations on each upload. Only the current listed representative
@@ -15,7 +15,6 @@ WITH leaders AS (
     JOIN wow_server_realms realm ON realm.id = li.realm_id
     JOIN wow_servers server ON server.id = realm.server_id AND server.tenant_id = @tenant_id::uuid
     WHERE s.stat_key = @stat_key AND li.invalidated_at IS NULL
-      AND rr.start_time >= TIMESTAMPTZ '2027-01-02 00:00:00+00'
       AND (sqlc.narg(realm_id)::uuid IS NULL OR li.realm_id = sqlc.narg(realm_id))
     GROUP BY li.realm_id, s.player_guid
     ORDER BY value DESC, li.realm_id, s.player_guid

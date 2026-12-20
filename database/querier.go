@@ -758,7 +758,7 @@ type sqlcQuerier interface {
 	InsertInstance(ctx context.Context, arg InsertInstanceParams) (LogInstance, error)
 	InsertInstanceDifficulty(ctx context.Context, arg InsertInstanceDifficultyParams) error
 	InsertInstanceLoot(ctx context.Context, arg []InsertInstanceLootParams) *InsertInstanceLootBatchResults
-	InsertInstancePlayerCounter(ctx context.Context, arg InsertInstancePlayerCounterParams) error
+	InsertInstancePlayerCounters(ctx context.Context, arg InsertInstancePlayerCountersParams) error
 	InsertInstancePlayers(ctx context.Context, arg []InsertInstancePlayersParams) *InsertInstancePlayersBatchResults
 	InsertInstanceRaidGroupSnapshot(ctx context.Context, arg InsertInstanceRaidGroupSnapshotParams) error
 	InsertInstanceSpeedrun(ctx context.Context, arg InsertInstanceSpeedrunParams) error
