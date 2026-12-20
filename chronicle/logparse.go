@@ -225,6 +225,28 @@ func restoreReplacementParseTenantContext(ctx context.Context, db database.Store
 	return resolved, nil
 }
 
+// Root can see opted-in realms, but leaderboard writes require the owning
+// tenant on the connection before the first instance transaction starts.
+func scopeRootParseToRealm(ctx context.Context, db database.StoreQueries, args *ArgsLogParse, realmID uuid.UUID) (context.Context, error) {
+	if args.TenantID != uuid.Nil || realmID == uuid.Nil || realmID == dbstatic.RealmUnknown() {
+		return ctx, nil
+	}
+	// Keep root visibility rules for both lookups. Never bypass RLS here.
+	realm, err := db.GetWoWServerRealm(ctx, realmID)
+	if err != nil {
+		return nil, fmt.Errorf("resolve parse realm: %w", err)
+	}
+	server, err := db.GetWoWServer(ctx, realm.ServerID)
+	if err != nil {
+		return nil, fmt.Errorf("resolve parse server: %w", err)
+	}
+	if !server.TenantID.Valid || server.TenantID.UUID == uuid.Nil {
+		return ctx, nil
+	}
+	args.TenantID = server.TenantID.UUID
+	return servicetenant.WithTenantID(ctx, args.TenantID), nil
+}
+
 func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse], rankingRunRefresh *rankingRunRefreshPlan) error {
 	db := w.parent.Zed
 	var err error
@@ -393,6 +415,10 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 		}
 	}
 
+	ctx, err = scopeRootParseToRealm(ctx, db, &job.Args, preRealmID)
+	if err != nil {
+		return err
+	}
 	resolved := w.parent.resolveForRealm(ctx, preRealmID)
 	gameDB := w.parent.WoWDB.ForDataset(resolved.DatasetID)
 
