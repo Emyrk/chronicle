@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { navGroups } from "./navItems"
 import { matchPages } from "./GlobalSearch/globalSearch"
 
-const capabilities = vi.hoisted(() => ({ armory: true }))
+const capabilities = vi.hoisted(() => ({ armory: true, defaultFlavor: ["wrath"] }))
 vi.mock("@/config/serverCapabilities", () => ({ serverCapabilities: capabilities }))
 
 afterEach(() => { capabilities.armory = true })
