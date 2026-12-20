@@ -2019,6 +2019,15 @@ export interface FavoritePlayer {
     readonly guild_name?: string;
 }
 
+// From chroniclesdk/fun_stats.go
+export interface FunStatEntry {
+    readonly player_guid: string;
+    readonly player_name: string;
+    readonly realm_id: string;
+    readonly realm_name: string;
+    readonly value: number;
+}
+
 // From chroniclesdk/log.go
 export type GUIDString = string;
 

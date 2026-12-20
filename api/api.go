@@ -869,6 +869,7 @@ func (api *API) Routes() chi.Router {
 				})
 			})
 
+			r.With(api.Auth.Authenticated(true)).Get("/critter-board", api.CritterBoard)
 			r.With(api.Auth.Authenticated(true)).Get("/leaderboard-configuration", api.LeaderboardConfiguration)
 			r.With(api.Auth.Authenticated(true)).Get("/leaderboards-v2", api.LeaderboardV2)
 			r.With(api.Auth.Authenticated(true)).Get("/leaderboards-v2/highlights", api.LeaderboardHighlights)

@@ -39,6 +39,7 @@ type FinalizedInstance struct {
 	Participants *participants.Tracker
 	Rankings     *rankings.RankingsResult
 	Overview     overviewmetrics.Summary
+	FunStats     map[guid.GUID]map[string]int32
 	// RankingRules carries the eligibility rules (level range, etc.) for this instance.
 	// Nil if this instance has no ranking configuration.
 	RankingRules *rankings.Rankings

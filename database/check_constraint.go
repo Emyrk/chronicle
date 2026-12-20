@@ -10,6 +10,7 @@ const (
 	CheckAddonAuthorsNameCheck                                   CheckConstraint = "addon_authors_name_check"                                      // addon_authors
 	CheckCacheGenerationsGenerationCheck                         CheckConstraint = "cache_generations_generation_check"                            // cache_generations
 	CheckCacheGenerationsScopeCheck                              CheckConstraint = "cache_generations_scope_check"                                 // cache_generations
+	CheckInstanceFunStatsValueCheck                              CheckConstraint = "instance_fun_stats_value_check"                                // instance_fun_stats
 	CheckLogFilePartsSequenceCheck                               CheckConstraint = "log_file_parts_sequence_check"                                 // log_file_parts
 	CheckLogFilePartsStatusCheck                                 CheckConstraint = "log_file_parts_status_check"                                   // log_file_parts
 	CheckLogGroupArtifactsSizeBytesCheck                         CheckConstraint = "log_group_artifacts_size_bytes_check"                          // log_group_artifacts

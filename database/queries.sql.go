@@ -9772,6 +9772,94 @@ func (q *sqlQuerier) UpdateWoWLogGroupRawFilesPinned(ctx context.Context, arg Up
 	return i, err
 }
 
+const insertInstanceFunStat = `-- name: InsertInstanceFunStat :exec
+INSERT INTO instance_fun_stats (instance_id, player_guid, stat_key, value)
+VALUES ($1, $2, $3, $4)
+`
+
+type InsertInstanceFunStatParams struct {
+	InstanceID uuid.UUID `db:"instance_id" json:"instance_id"`
+	PlayerGuid string    `db:"player_guid" json:"player_guid"`
+	StatKey    string    `db:"stat_key" json:"stat_key"`
+	Value      int32     `db:"value" json:"value"`
+}
+
+func (q *sqlQuerier) InsertInstanceFunStat(ctx context.Context, arg InsertInstanceFunStatParams) error {
+	_, err := q.db.Exec(ctx, insertInstanceFunStat,
+		arg.InstanceID,
+		arg.PlayerGuid,
+		arg.StatKey,
+		arg.Value,
+	)
+	return err
+}
+
+const listFunStatLeaders = `-- name: ListFunStatLeaders :many
+WITH leaders AS (
+    SELECT li.realm_id, s.player_guid, sum(s.value)::bigint AS value
+    FROM instance_fun_stats s
+    JOIN ranking_runs rr ON rr.representative_instance_id = s.instance_id
+    JOIN log_instances li ON li.id = s.instance_id AND li.realm_id = rr.realm_id
+        AND COALESCE(li.duplicate_group_id, li.id) = rr.run_id
+    JOIN wow_log_groups lg ON lg.id = li.log_group_id AND NOT lg.unlisted
+    JOIN wow_server_realms realm ON realm.id = li.realm_id
+    JOIN wow_servers server ON server.id = realm.server_id AND server.tenant_id = $1::uuid
+    WHERE s.stat_key = $2 AND li.invalidated_at IS NULL
+      AND rr.start_time >= TIMESTAMPTZ '2027-01-02 00:00:00+00'
+      AND ($3::uuid IS NULL OR li.realm_id = $3)
+    GROUP BY li.realm_id, s.player_guid
+    ORDER BY value DESC, li.realm_id, s.player_guid
+    LIMIT 100
+)
+SELECT l.realm_id, l.player_guid, l.value, realm.name AS realm_name, COALESCE(NULLIF(p.name, ''), l.player_guid)::text AS player_name
+FROM leaders l
+JOIN wow_server_realms realm ON realm.id = l.realm_id
+LEFT JOIN game_players p ON p.realm_id = l.realm_id AND p.id = l.player_guid
+ORDER BY l.value DESC, l.realm_id, l.player_guid
+`
+
+type ListFunStatLeadersParams struct {
+	TenantID uuid.UUID     `db:"tenant_id" json:"tenant_id"`
+	StatKey  string        `db:"stat_key" json:"stat_key"`
+	RealmID  uuid.NullUUID `db:"realm_id" json:"realm_id"`
+}
+
+type ListFunStatLeadersRow struct {
+	RealmID    uuid.UUID `db:"realm_id" json:"realm_id"`
+	PlayerGuid string    `db:"player_guid" json:"player_guid"`
+	Value      int64     `db:"value" json:"value"`
+	RealmName  string    `db:"realm_name" json:"realm_name"`
+	PlayerName string    `db:"player_name" json:"player_name"`
+}
+
+// Keep observations on each upload. Only the current listed representative
+// contributes, even if a duplicate has a higher count or the winner has none.
+func (q *sqlQuerier) ListFunStatLeaders(ctx context.Context, arg ListFunStatLeadersParams) ([]ListFunStatLeadersRow, error) {
+	rows, err := q.db.Query(ctx, listFunStatLeaders, arg.TenantID, arg.StatKey, arg.RealmID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListFunStatLeadersRow
+	for rows.Next() {
+		var i ListFunStatLeadersRow
+		if err := rows.Scan(
+			&i.RealmID,
+			&i.PlayerGuid,
+			&i.Value,
+			&i.RealmName,
+			&i.PlayerName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const countUserGearLists = `-- name: CountUserGearLists :one
 SELECT COUNT(*) FROM gear_lists WHERE user_id = $1 AND tenant_id = $2
 `

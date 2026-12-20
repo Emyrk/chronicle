@@ -757,6 +757,7 @@ type sqlcQuerier interface {
 	InsertInferenceUsage(ctx context.Context, arg InsertInferenceUsageParams) error
 	InsertInstance(ctx context.Context, arg InsertInstanceParams) (LogInstance, error)
 	InsertInstanceDifficulty(ctx context.Context, arg InsertInstanceDifficultyParams) error
+	InsertInstanceFunStat(ctx context.Context, arg InsertInstanceFunStatParams) error
 	InsertInstanceLoot(ctx context.Context, arg []InsertInstanceLootParams) *InsertInstanceLootBatchResults
 	InsertInstancePlayers(ctx context.Context, arg []InsertInstancePlayersParams) *InsertInstancePlayersBatchResults
 	InsertInstanceRaidGroupSnapshot(ctx context.Context, arg InsertInstanceRaidGroupSnapshotParams) error
@@ -952,6 +953,9 @@ type sqlcQuerier interface {
 	ListExternalAPIRecentInstances(ctx context.Context, arg ListExternalAPIRecentInstancesParams) ([]ListExternalAPIRecentInstancesRow, error)
 	ListExternalAPIServers(ctx context.Context) ([]ListExternalAPIServersRow, error)
 	ListFinalizedLogFileParts(ctx context.Context, logFileID uuid.UUID) ([]LogFilePart, error)
+	// Keep observations on each upload. Only the current listed representative
+	// contributes, even if a duplicate has a higher count or the winner has none.
+	ListFunStatLeaders(ctx context.Context, arg ListFunStatLeadersParams) ([]ListFunStatLeadersRow, error)
 	ListGearListsByUser(ctx context.Context, arg ListGearListsByUserParams) ([]GearList, error)
 	ListGearProgressionsByUser(ctx context.Context, arg ListGearProgressionsByUserParams) ([]GearProgression, error)
 	ListGearStatWeightsByUser(ctx context.Context, arg ListGearStatWeightsByUserParams) ([]GearStatWeight, error)

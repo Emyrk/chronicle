@@ -762,6 +762,16 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 				}
 			}
 
+			for player, stats := range finalized.FunStats {
+				for key, value := range stats {
+					if err := tx.InsertInstanceFunStat(ctx, database.InsertInstanceFunStatParams{
+						InstanceID: dbinstance.ID, PlayerGuid: player.String(), StatKey: key, Value: value,
+					}); err != nil {
+						return fmt.Errorf("insert instance fun stat %q: %w", key, err)
+					}
+				}
+			}
+
 			topIncomingDamageAbilities := make([]database.OverviewIncomingDamageAbility, 0, len(finalized.Overview.TopIncomingDamageAbilities))
 			for _, ability := range finalized.Overview.TopIncomingDamageAbilities {
 				topIncomingDamageAbilities = append(topIncomingDamageAbilities, database.OverviewIncomingDamageAbility{

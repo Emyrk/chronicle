@@ -1669,6 +1669,14 @@ CREATE TABLE inference_user_config (
     CONSTRAINT inference_user_config_object CHECK ((jsonb_typeof(config) = 'object'::text))
 );
 
+CREATE TABLE instance_fun_stats (
+    instance_id uuid NOT NULL,
+    player_guid text NOT NULL,
+    stat_key text NOT NULL,
+    value integer NOT NULL,
+    CONSTRAINT instance_fun_stats_value_check CHECK ((value > 0))
+);
+
 CREATE TABLE instance_loot (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     instance_id uuid NOT NULL,
@@ -4473,6 +4481,9 @@ ALTER TABLE ONLY inference_usage
 ALTER TABLE ONLY inference_user_config
     ADD CONSTRAINT inference_user_config_pkey PRIMARY KEY (user_id);
 
+ALTER TABLE ONLY instance_fun_stats
+    ADD CONSTRAINT instance_fun_stats_pkey PRIMARY KEY (instance_id, player_guid, stat_key);
+
 ALTER TABLE ONLY instance_loot
     ADD CONSTRAINT instance_loot_pkey PRIMARY KEY (id);
 
@@ -5853,6 +5864,9 @@ ALTER TABLE ONLY inference_usage
 
 ALTER TABLE ONLY inference_user_config
     ADD CONSTRAINT inference_user_config_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY instance_fun_stats
+    ADD CONSTRAINT instance_fun_stats_instance_id_fkey FOREIGN KEY (instance_id) REFERENCES log_instances(id) ON DELETE CASCADE;
 
 ALTER TABLE ONLY instance_loot
     ADD CONSTRAINT instance_loot_instance_id_fkey FOREIGN KEY (instance_id) REFERENCES log_instances(id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED;
