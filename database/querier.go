@@ -1299,15 +1299,15 @@ type sqlcQuerier interface {
 	// The table has no RLS; filtering is done explicitly by tenant_id.
 	RankingsInstanceSummaries(ctx context.Context, tenantID uuid.UUID) ([]RankingsInstanceSummariesRow, error)
 	// Paginated leaderboard of fastest encounter kills, ordered by duration.
-	// Deduplicates encounters across duplicate log groups (keeps fastest per group)
-	// and excludes invalidated instances and encounters. With guild_best, each guild
+	// Only the persisted canonical representative contributes encounters; invalidated
+	// instances and encounters are excluded. With guild_best, each guild
 	// ranks once per boss with its fastest kill and kills without a guild are excluded.
 	RankingsKillTimeLeaderboard(ctx context.Context, arg RankingsKillTimeLeaderboardParams) ([]RankingsKillTimeLeaderboardRow, error)
 	// Box plot stats on encounter duration (seconds) per encounter name.
 	// Deduplicates encounters across duplicate log groups and excludes invalidated data.
 	RankingsKillTimeStats(ctx context.Context, arg RankingsKillTimeStatsParams) ([]RankingsKillTimeStatsRow, error)
-	// The fastest clean guild kills of each chosen boss in one round trip, deduplicated
-	// across duplicate log groups like RankingsKillTimeLeaderboard. Each guild ranks once
+	// The fastest clean guild kills of each chosen boss in one round trip, using only
+	// canonical representatives like RankingsKillTimeLeaderboard. Each guild ranks once
 	// per boss with its fastest kill, as on the full-clear speedrun board; invalidated data
 	// and kills without a guild are excluded.
 	RankingsKillTimeTopPerEncounter(ctx context.Context, arg RankingsKillTimeTopPerEncounterParams) ([]RankingsKillTimeTopPerEncounterRow, error)

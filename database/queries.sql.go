@@ -30446,6 +30446,8 @@ WITH deduped AS (
         lie.end_time AS killed_at
     FROM log_instance_encounters lie
     JOIN log_instances_resolved li ON li.id = lie.instance_id
+    JOIN ranking_runs rr ON rr.representative_instance_id = li.id
+        AND rr.run_id = COALESCE(li.duplicate_group_id, li.id)
 JOIN wow_log_groups li_group ON li_group.id = li.log_group_id AND NOT li_group.unlisted
     JOIN wow_server_realms wsr ON wsr.id = li.realm_id
     LEFT JOIN guilds g ON g.id = li.guild_id
@@ -30524,8 +30526,8 @@ type RankingsKillTimeLeaderboardRow struct {
 }
 
 // Paginated leaderboard of fastest encounter kills, ordered by duration.
-// Deduplicates encounters across duplicate log groups (keeps fastest per group)
-// and excludes invalidated instances and encounters. With guild_best, each guild
+// Only the persisted canonical representative contributes encounters; invalidated
+// instances and encounters are excluded. With guild_best, each guild
 // ranks once per boss with its fastest kill and kills without a guild are excluded.
 func (q *sqlQuerier) RankingsKillTimeLeaderboard(ctx context.Context, arg RankingsKillTimeLeaderboardParams) ([]RankingsKillTimeLeaderboardRow, error) {
 	rows, err := q.db.Query(ctx, rankingsKillTimeLeaderboard,
@@ -30714,6 +30716,8 @@ WITH deduped AS (
         lie.end_time AS killed_at
     FROM log_instance_encounters lie
     JOIN log_instances_resolved li ON li.id = lie.instance_id
+    JOIN ranking_runs rr ON rr.representative_instance_id = li.id
+        AND rr.run_id = COALESCE(li.duplicate_group_id, li.id)
     JOIN wow_log_groups li_group ON li_group.id = li.log_group_id AND NOT li_group.unlisted
     JOIN wow_server_realms wsr ON wsr.id = li.realm_id
     LEFT JOIN guilds g ON g.id = li.guild_id
@@ -30769,8 +30773,8 @@ type RankingsKillTimeTopPerEncounterRow struct {
 	KilledAt      pgtype.Timestamptz `db:"killed_at" json:"killed_at"`
 }
 
-// The fastest clean guild kills of each chosen boss in one round trip, deduplicated
-// across duplicate log groups like RankingsKillTimeLeaderboard. Each guild ranks once
+// The fastest clean guild kills of each chosen boss in one round trip, using only
+// canonical representatives like RankingsKillTimeLeaderboard. Each guild ranks once
 // per boss with its fastest kill, as on the full-clear speedrun board; invalidated data
 // and kills without a guild are excluded.
 func (q *sqlQuerier) RankingsKillTimeTopPerEncounter(ctx context.Context, arg RankingsKillTimeTopPerEncounterParams) ([]RankingsKillTimeTopPerEncounterRow, error) {
