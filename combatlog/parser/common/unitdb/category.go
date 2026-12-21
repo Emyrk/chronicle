@@ -66,7 +66,6 @@ var knownForeverCreatures = map[uint32]Category{
 	10718: CategoryGuardian,       // Shahram, spell 16602; casts Fist of Shahram
 	11199: CategoryGuardian,       // Crimson Cannon, spell 6251; casts Cannon Fire
 	12257: CategoryGuardian,       // Mechanical Yeti, spell 19363; recorded melee attacks
-	5926:  CategoryTotem,          // Frost Resistance Totem, player SPELL_SUMMON
 	8376:  CategoryPet,            // Mechanical Chicken, player-controlled pet flags (0x1112)
 	8506:  CategoryScriptedObject, // Eranikus the Chained, Cloud of Chained Essence (12766)
 	8836:  CategoryGuardian,       // Battle Chicken, player guardian flags and melee swings

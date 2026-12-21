@@ -113,6 +113,7 @@ func init() {
 	// Totemic Mastery (16189) changes radius, not duration, in both datasets.
 	// Do not inherit the existing duration modifier from other totem families.
 	register("Frost Resistance Totem", 0,
+		variant{id: 5926, duration: 120 * time.Second}, // Summoned by spell 8181 in Hyjal
 		variant{id: 7413, duration: 120 * time.Second})
 	register("Nature Resistance Totem", 0,
 		variant{id: 7469, duration: 120 * time.Second})

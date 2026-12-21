@@ -22,6 +22,7 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 		zoneOnly  bool
 	}{
 		{"0xF1300002D12B0C0D", "Rabbit", unitdb.CategoryCritter, false},
+		{"0xF130001726021963", "Frost Resistance Totem", unitdb.CategoryTotem, false},
 		{"0xF130001CF50B6DE2", "Frost Resistance Totem III", unitdb.CategoryTotem, false},
 		{"0xF130001D2D26353F", "Nature Resistance Totem III", unitdb.CategoryTotem, false},
 		{"0xF1300029DE003D96", "Shahram", unitdb.CategoryGuardian, false},

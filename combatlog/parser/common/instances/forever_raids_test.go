@@ -293,7 +293,6 @@ func TestForeverReportedUnitCategories(t *testing.T) {
 		{HyjalSummitFactory, unitdb.CategoryOrdinary, []uint32{250073, 254160, 254161, 256470, 256477, 256479, 256481, 256490, 256500, 256502, 256506, 256819, 260786, 260787, 263294, 263298, 270731, 270764, 270765}, true},
 		{OnyxiaFactory, unitdb.CategoryGuardian, []uint32{8836}, false},
 		{HyjalSummitFactory, unitdb.CategoryPet, []uint32{8376}, false},
-		{HyjalSummitFactory, unitdb.CategoryTotem, []uint32{5926}, false},
 		{HyjalSummitFactory, unitdb.CategoryScriptedObject, []uint32{8506}, false},
 		{HyjalSummitFactory, unitdb.CategoryScriptedObject, []uint32{14337}, true},
 		{OnyxiaFactory, unitdb.CategoryOrdinary, []uint32{5144, 5145, 14394, 173754, 257597, 258785, 263470, 269863, 275173}, false},
