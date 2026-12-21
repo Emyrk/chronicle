@@ -95,6 +95,9 @@ func (r *transformReader) Read(p []byte) (int, error) {
 		if line == "" {
 			continue
 		}
+		if !r.preserveTimestamp {
+			line = recoverJoinedRecord(line)
+		}
 		if malformedPhysicalLine(line) {
 			r.lastMalformedLine = r.sourceLine
 			continue
@@ -113,6 +116,34 @@ func (r *transformReader) Read(p []byte) (int, error) {
 		return r.buf.Read(p)
 	}
 	return 0, r.err
+}
+
+// A write can end mid-field without a newline. Recover the next record
+// before checking quotes or parsing the truncated event's numeric fields.
+func recoverJoinedRecord(line string) string {
+	first := strings.Index(line, "  ")
+	if first < 0 {
+		return line
+	}
+	end := strings.LastIndex(line, "  ")
+	if end == first && !strings.HasPrefix(line[end+2:], "COMBAT_LOG_VERSION,") {
+		return line
+	}
+	// Find the month before the final /day/year, even when it touches a digit.
+	year := strings.LastIndexByte(line[:end], '/')
+	if year < 0 {
+		return line
+	}
+	day := strings.LastIndexByte(line[:year], '/')
+	if day <= 2 {
+		return line
+	}
+	for start := day - 2; start < day; start++ {
+		if _, err := parseTimestamp(line[start:end]); err == nil {
+			return line[start:]
+		}
+	}
+	return line
 }
 
 // malformedPhysicalLine identifies byte-corrupted or truncated records that
