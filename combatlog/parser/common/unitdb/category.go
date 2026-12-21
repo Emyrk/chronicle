@@ -51,6 +51,7 @@ var knownForeverObjects = map[uint32]Category{
 // knownForeverCreatures provides semantic categories only, not affiliation,
 // ownership, boss roles, or activity/lifetime rules.
 var knownForeverCreatures = map[uint32]Category{
+	14337: CategoryScriptedObject, // Field Repair Bot 74A, player summon (22700)
 	// Totemic Call (437009) summons this helper across all Forever instances.
 	15214:  CategoryScriptedObject, // Invisible Stalker
 	14362:  CategoryGuardian,       // Thornling, Plant Thornling (22792)
@@ -63,13 +64,23 @@ var knownForeverCreatures = map[uint32]Category{
 	268744: CategoryGuardian, // Frog Familiar
 	// Hyjal log 3ik82vQvIpLyk_RL confirms these player summons. Keep these
 	// category-only, without guessing lifetimes.
-	10718: CategoryGuardian, // Shahram, spell 16602; casts Fist of Shahram
-	11199: CategoryGuardian, // Crimson Cannon, spell 6251; casts Cannon Fire
-	12257: CategoryGuardian, // Mechanical Yeti, spell 19363; recorded melee attacks
-	// Rabbit matches Classic template 721 (Level 1 Critter, Wowhead tooltip).
-	// The log's Beetle has max health 8 and dies to player Arcane Explosion.
-	721:   CategoryCritter, // Rabbit
-	15475: CategoryCritter, // Beetle
+	10718: CategoryGuardian,       // Shahram, spell 16602; casts Fist of Shahram
+	11199: CategoryGuardian,       // Crimson Cannon, spell 6251; casts Cannon Fire
+	12257: CategoryGuardian,       // Mechanical Yeti, spell 19363; recorded melee attacks
+	8376:  CategoryPet,            // Mechanical Chicken, player-controlled pet flags (0x1112)
+	8506:  CategoryScriptedObject, // Eranikus the Chained, Cloud of Chained Essence (12766)
+	8836:  CategoryGuardian,       // Battle Chicken, player guardian flags and melee swings
+
+	// World NPCs can surface in instance reports through buffs and debuffs.
+	5144:   CategoryOrdinary, // Bink
+	5145:   CategoryOrdinary, // Juli Stormkettle
+	14394:  CategoryOrdinary, // Major Mattingly
+	173754: CategoryOrdinary, // Major Mattingly
+	257597: CategoryOrdinary, // Bruegs Kindleborn
+	258785: CategoryOrdinary, // High Priestess Mims
+	263470: CategoryOrdinary, // Bloodhound Runt, Infected Wound (3427)
+	269863: CategoryOrdinary, // Stormwind Crier
+	275173: CategoryOrdinary, // Blackthorne Outrunner, Blackthorne's Ward on map 1
 }
 
 // CategoryIdentifier supplies zone definitions without coupling the shared unit

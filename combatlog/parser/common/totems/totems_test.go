@@ -129,11 +129,12 @@ func TestZulFarrakWards(t *testing.T) {
 	}
 }
 
-// Summons are confirmed by Hyjal report 3ik82vQvIpLyk_RL. Spell tooltips for
-// 10479, 10601 and 17354 provide the Classic baseline durations.
+// Hyjal logs confirm these summons. The shared registry uses
+// Classic baseline durations.
 func TestHyjalTotemDefinitions(t *testing.T) {
 	t.Parallel()
 	for _, want := range []Totem{
+		{ID: 5926, Name: "Frost Resistance Totem", NormalDuration: 120 * time.Second},
 		{ID: 7413, Name: "Frost Resistance Totem", NormalDuration: 120 * time.Second},
 		{ID: 7469, Name: "Nature Resistance Totem", NormalDuration: 120 * time.Second},
 		{ID: 11100, Name: "Mana Tide Totem", NormalDuration: 12 * time.Second},

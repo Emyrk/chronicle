@@ -146,7 +146,7 @@ var (
 			"黑石塔上层", // "upper"
 		},
 		MapIDs:   []uint32{229},
-		Hostiles: FromMap(BlackrockSpireHostiles()),
+		Hostiles: FromMapFunc(blackrockSpireHostilesForFlavor),
 		// Forever can report a Pyroguard Emberseer wipe during the Incarcerator pull.
 		IgnoredEncounterBoundaries: map[int32]struct{}{3062: {}},
 	}
