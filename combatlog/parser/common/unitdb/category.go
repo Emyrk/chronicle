@@ -68,8 +68,24 @@ var knownForeverCreatures = map[uint32]Category{
 	12257: CategoryGuardian, // Mechanical Yeti, spell 19363; recorded melee attacks
 	// Rabbit matches Classic template 721 (Level 1 Critter, Wowhead tooltip).
 	// The log's Beetle has max health 8 and dies to player Arcane Explosion.
-	721:   CategoryCritter, // Rabbit
-	15475: CategoryCritter, // Beetle
+	721:   CategoryCritter,        // Rabbit
+	15475: CategoryCritter,        // Beetle
+	2110:  CategoryCritter,        // Black Rat, 1 max health in Spire
+	5926:  CategoryTotem,          // Frost Resistance Totem, player SPELL_SUMMON
+	8376:  CategoryPet,            // Mechanical Chicken, player-controlled pet flags (0x1112)
+	8506:  CategoryScriptedObject, // Eranikus the Chained, Cloud of Chained Essence (12766)
+	8836:  CategoryGuardian,       // Battle Chicken, player guardian flags and melee swings
+
+	// World NPCs can surface in instance reports through buffs and debuffs.
+	5144:   CategoryOrdinary, // Bink
+	5145:   CategoryOrdinary, // Juli Stormkettle
+	14394:  CategoryOrdinary, // Major Mattingly
+	173754: CategoryOrdinary, // Major Mattingly
+	257597: CategoryOrdinary, // Bruegs Kindleborn
+	258785: CategoryOrdinary, // High Priestess Mims
+	263470: CategoryOrdinary, // Bloodhound Runt, Infected Wound (3427)
+	269863: CategoryOrdinary, // Stormwind Crier
+	275173: CategoryOrdinary, // Blackthorne Outrunner, Blackthorne's Ward on map 1
 }
 
 // CategoryIdentifier supplies zone definitions without coupling the shared unit

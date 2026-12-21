@@ -278,3 +278,53 @@ func TestHyjalSummitSpeedrunRequiresEveryBoss(t *testing.T) {
 		})
 	}
 }
+
+func TestForeverReportedUnitCategories(t *testing.T) {
+	t.Parallel()
+	forever := database.WoWFlavor{database.FlavorWoWForever}
+	vanilla := database.WoWFlavor{database.FlavorVanilla}
+	for _, tc := range []struct {
+		factory  *CommonFactory
+		category unitdb.Category
+		entries  []uint32
+		scoped   bool
+	}{
+		{BlackrockSpireFactory, unitdb.CategoryOrdinary, []uint32{10162, 10799}, true},
+		{HyjalSummitFactory, unitdb.CategoryOrdinary, []uint32{250073, 254160, 254161, 256470, 256477, 256479, 256481, 256490, 256500, 256502, 256506, 256819, 260786, 260787, 263294, 263298, 270731, 270764, 270765}, true},
+		{BlackrockSpireFactory, unitdb.CategoryCritter, []uint32{2110}, false},
+		{OnyxiaFactory, unitdb.CategoryGuardian, []uint32{8836}, false},
+		{HyjalSummitFactory, unitdb.CategoryPet, []uint32{8376}, false},
+		{HyjalSummitFactory, unitdb.CategoryTotem, []uint32{5926}, false},
+		{HyjalSummitFactory, unitdb.CategoryScriptedObject, []uint32{8506}, false},
+		{HyjalSummitFactory, unitdb.CategoryScriptedObject, []uint32{14337}, true},
+		{OnyxiaFactory, unitdb.CategoryOrdinary, []uint32{5144, 5145, 14394, 173754, 257597, 258785, 263470, 269863, 275173}, false},
+	} {
+		units := unitdb.New(forever)
+		idf := tc.factory.Hostiles(forever)
+		h := &Hookable{units: units, Identifier: idf}
+		for _, entry := range tc.entries {
+			id := creatureGUID(entry, 1)
+			for _, g := range []guid.GUID{id, id.AsVehicle()} {
+				require.Equal(t, tc.category, units.Category(g, idf), "entry %d", entry)
+				identity := idf.IdentifyUnit(g)
+				require.Equal(t, types.AffiliationUnknown, identity.Affiliation)
+				require.False(t, identity.Boss || identity.CanBattle())
+				require.Equal(t, unitdb.CategoryUnknown, unitdb.New(vanilla).Category(g, tc.factory.Hostiles(vanilla)))
+				if tc.scoped {
+					require.Equal(t, unitdb.CategoryUnknown, units.Category(g, OnyxiaFactory.Hostiles(forever)))
+				}
+			}
+			require.Equal(t, unitdb.CategoryUnknown, units.Category(guid.GUID(0xF110000000000001|uint64(entry)<<24), idf))
+			require.Equal(t, unitdb.CategoryPet, units.Category(id.AsPet(), idf))
+			info := unitinfo.Info{Guid: id}
+			units.Update(info)
+			h.ObserveUnits(&messages.Unit{Info: info})
+		}
+		result, err := h.Finalize(t.Context())
+		require.NoError(t, err)
+		for _, entry := range tc.entries {
+			require.Equal(t, tc.category, result.UnitCategories[creatureGUID(entry, 1)])
+			require.NotContains(t, result.UnknownUnits, entry)
+		}
+	}
+}

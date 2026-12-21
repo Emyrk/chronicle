@@ -173,5 +173,27 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		265113: {Name: "Foglurker", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		274411: {Name: "Fungus", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Ancient of Decay's Putrefaction (1315449); Spore Explosion (1315458)
 		276781: {Name: "Abomination", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+
+		// Category only. Do not start encounters from these observations.
+		14337:  {Name: "Field Repair Bot 74A", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown},
+		250073: {Name: "Ala'ro", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		254160: {Name: "Huntress Aelandra", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		254161: {Name: "Huntress Sylandris", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256470: {Name: "Ancient Protector", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256477: {Name: "Druid of the Talon", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256479: {Name: "Snow Giant", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256481: {Name: "Blackthorne Sentinel", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256490: {Name: "Blackthorne Huntress", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256500: {Name: "Elder Shardtooth", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256502: {Name: "Frostsaber", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256506: {Name: "Blackthorne Ranger", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		256819: {Name: "Fragmented Soul", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		260786: {Name: "Stone Giant", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		260787: {Name: "Elder Frostsaber", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		263294: {Name: "Priestess of the Moon", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		263298: {Name: "Dryad", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		270731: {Name: "Blackthorne Sentinel", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		270764: {Name: "Druid of the Talon", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
+		270765: {Name: "Druid of the Claw", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
 	}
 }

@@ -56,14 +56,16 @@ func TestBarrowDeepsLogIdentities(t *testing.T) {
 			units := unitdb.New(flavor)
 			idf := factory.Hostiles(flavor)
 			h := &Hookable{units: units, Identifier: idf}
-			matched := flavor.Has(database.FlavorWoWForever) && factory == BarrowDeepsFactory
+			matched := func(entry uint32) bool {
+				return flavor.Has(database.FlavorWoWForever) && (factory == BarrowDeepsFactory || (entry == 14337 && factory == HyjalSummitFactory))
+			}
 			owners := map[uint32]guid.GUID{14337: creatureGUID(259867, 2), 257480: creatureGUID(259867, 2), 264341: creatureGUID(259867, 2), 264891: creatureGUID(259866, 1), 271410: creatureGUID(271408, 1), 271414: creatureGUID(271408, 1)}
 			for entry, registered := range entries {
 				for _, high := range []uint64{0xF130000000000000, 0xF150000000000000, 0xF110000000000000, 0xF140000000000000} {
 					id := guid.GUID(high | uint64(entry)<<24 | 1)
 					want := Identity{Affiliation: types.AffiliationUnknown}
 					category := unitdb.CategoryUnknown
-					if matched && (id.IsCreature() || id.IsVehicle()) {
+					if matched(entry) && (id.IsCreature() || id.IsVehicle()) {
 						want = registered
 						category = registered.Category
 						if category == "" {
@@ -94,7 +96,7 @@ func TestBarrowDeepsLogIdentities(t *testing.T) {
 			for entry, registered := range entries {
 				id := creatureGUID(entry, 1)
 				category := unitdb.CategoryUnknown
-				if matched {
+				if matched(entry) {
 					category = registered.Category
 					if category == "" {
 						category = unitdb.CategoryOrdinary
@@ -102,7 +104,7 @@ func TestBarrowDeepsLogIdentities(t *testing.T) {
 				}
 				require.Contains(t, result.PersistedUnits, id)
 				require.Equal(t, category, result.UnitCategories[id])
-				if matched {
+				if matched(entry) {
 					require.NotContains(t, result.UnknownUnits, entry)
 				} else {
 					require.Equal(t, 1, result.UnknownUnits[entry].Count)
