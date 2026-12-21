@@ -220,9 +220,14 @@ function KillTimes({
                   {list.map((r, i) => (
                     <li key={r.key} className="flex items-center gap-3 border-b border-white/5 px-4 py-2 text-sm last:border-b-0">
                       <span className="w-8 font-mono text-xs text-muted-foreground">{rankOffset + i + 1}</span>
-                      <span className="min-w-0 flex-1 truncate text-amber-500" {...guildAttributes(r.guildId, r.guild)}>
-                        {r.guild ? <>&lt;{r.guild}&gt;</> : <NoGuild />}
-                      </span>
+                      <div className="min-w-0 flex-1">
+                        <span className="block truncate text-amber-500" {...guildAttributes(r.guildId, r.guild)}>
+                          {r.guild ? <>&lt;{r.guild}&gt;</> : <NoGuild />}
+                        </span>
+                        <time dateTime={r.date} className="block text-xs text-muted-foreground">
+                          {new Date(r.date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                        </time>
+                      </div>
                       <span className="hidden truncate text-xs text-muted-foreground sm:inline">{r.realm}</span>
                       {r.entry ? (
                         <a
