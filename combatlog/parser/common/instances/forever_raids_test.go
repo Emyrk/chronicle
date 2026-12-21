@@ -294,7 +294,7 @@ func TestForeverReportedUnitCategories(t *testing.T) {
 		{OnyxiaFactory, unitdb.CategoryGuardian, []uint32{8836}, false},
 		{HyjalSummitFactory, unitdb.CategoryPet, []uint32{8376}, false},
 		{HyjalSummitFactory, unitdb.CategoryScriptedObject, []uint32{8506}, false},
-		{HyjalSummitFactory, unitdb.CategoryScriptedObject, []uint32{14337}, true},
+		{OnyxiaFactory, unitdb.CategoryScriptedObject, []uint32{14337}, false},
 		{OnyxiaFactory, unitdb.CategoryOrdinary, []uint32{5144, 5145, 14394, 173754, 257597, 258785, 263470, 269863, 275173}, false},
 	} {
 		units := unitdb.New(forever)

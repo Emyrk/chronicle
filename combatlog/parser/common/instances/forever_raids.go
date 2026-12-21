@@ -114,7 +114,6 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		267834: "Crystal Revenant",
 	})
 	// Summon-only utility objects, with no observed combat behavior.
-	hostile[14337] = Identity{Name: "Field Repair Bot 74A", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
 	hostile[257480] = Identity{Name: "Traveler's Sign", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
 	// Only self-casts/auras at 42 max health, no combat or deaths.
 	hostile[273463] = Identity{Name: "Amethyst Wall", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown}
@@ -175,7 +174,6 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		276781: {Name: "Abomination", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 
 		// Category only. Do not start encounters from these observations.
-		14337:  {Name: "Field Repair Bot 74A", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown},
 		250073: {Name: "Ala'ro", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
 		254160: {Name: "Huntress Aelandra", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
 		254161: {Name: "Huntress Sylandris", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},

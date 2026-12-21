@@ -24,8 +24,8 @@ func TestForeverReleaseRaidZones(t *testing.T) {
 		bosses  int
 		entries int
 	}{
-		{"The Barrow Deeps", "Barrow Deeps", 3052, 8, 44},
-		{"Hyjal Summit", "Hyjal Summit", 2981, 13, 51},
+		{"The Barrow Deeps", "Barrow Deeps", 3052, 8, 43},
+		{"Hyjal Summit", "Hyjal Summit", 2981, 13, 50},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()

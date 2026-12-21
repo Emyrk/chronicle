@@ -22,6 +22,7 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 		zoneOnly  bool
 	}{
 		{"0xF1300002D12B0C0D", "Rabbit", unitdb.CategoryCritter, false},
+		{"0xF130003801B50BE4", "Field Repair Bot 74A", unitdb.CategoryScriptedObject, false},
 		{"0xF130001726021963", "Frost Resistance Totem", unitdb.CategoryTotem, false},
 		{"0xF130001CF50B6DE2", "Frost Resistance Totem III", unitdb.CategoryTotem, false},
 		{"0xF130001D2D26353F", "Nature Resistance Totem III", unitdb.CategoryTotem, false},
@@ -109,7 +110,7 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 					require.Equal(t, direct, idf.UnitCategory(probe))
 				}
 				info := unitinfo.Info{Guid: id}
-				if sample.category == unitdb.CategoryGuardian || sample.category == unitdb.CategoryTotem {
+				if sample.category == unitdb.CategoryGuardian || sample.category == unitdb.CategoryTotem || entry == 14337 {
 					info.Owner = &owner
 				}
 				units.Update(info)
@@ -137,7 +138,7 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 				} else {
 					require.NotContains(t, result.UnknownUnits, entry)
 				}
-				if sample.category == unitdb.CategoryGuardian || sample.category == unitdb.CategoryTotem {
+				if sample.category == unitdb.CategoryGuardian || sample.category == unitdb.CategoryTotem || entry == 14337 {
 					info, ok := units.Get(id)
 					require.True(t, ok)
 					require.Equal(t, &owner, info.Owner)

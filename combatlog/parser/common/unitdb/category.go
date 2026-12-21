@@ -51,6 +51,7 @@ var knownForeverObjects = map[uint32]Category{
 // knownForeverCreatures provides semantic categories only, not affiliation,
 // ownership, boss roles, or activity/lifetime rules.
 var knownForeverCreatures = map[uint32]Category{
+	14337: CategoryScriptedObject, // Field Repair Bot 74A, player summon (22700)
 	// Totemic Call (437009) summons this helper across all Forever instances.
 	15214:  CategoryScriptedObject, // Invisible Stalker
 	14362:  CategoryGuardian,       // Thornling, Plant Thornling (22792)
