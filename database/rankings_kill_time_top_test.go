@@ -49,6 +49,7 @@ func TestRankingsKillTimeTopPerEncounter(t *testing.T) {
 			playerGUID: "p", playerClass: "MAGE", playerSpec: "Fire", difficultyName: "Normal", maxPlayers: 40,
 			damageDone: 1000, durationSecs: kill.duration, dps: 100, killedAt: killedAt.Add(time.Duration(i) * time.Hour), isBoss: true,
 		})
+		persistKillTimeRuns(t, store, instanceID)
 		if kill.guild != "" {
 			_, err := pool.Exec(ctx, `UPDATE log_instances SET guild_id = $1 WHERE id = $2`, guilds[kill.guild], instanceID)
 			require.NoError(t, err)
@@ -89,6 +90,80 @@ func TestRankingsKillTimeTopPerEncounter(t *testing.T) {
 	}
 }
 
+// Boss kill boards must use the persisted representative, not the upload with
+// the shortest recording or a noncanonical upload with a different guild.
+func TestRankingsKillTimesUseCanonicalRuns(t *testing.T) {
+	t.Parallel()
+	for _, duplicateGuild := range []string{"", "Other Guild"} {
+		t.Run("duplicate guild "+duplicateGuild, func(t *testing.T) {
+			t.Parallel()
+			pool, store, realmID := setupParsesTest(t)
+			ctx := testutil.Context(t, testutil.WaitMedium)
+			killedAt := time.Date(2026, 10, 5, 12, 0, 0, 0, time.UTC)
+			canonicalID, duplicateID, pendingID := uuid.New(), uuid.New(), uuid.New()
+			for _, upload := range []struct {
+				id       uuid.UUID
+				guild    string
+				duration float64
+			}{
+				{canonicalID, "Canonical Guild", 111},
+				{duplicateID, duplicateGuild, 110},
+				{pendingID, "Canonical Guild", 120},
+			} {
+				var guildID uuid.NullUUID
+				if upload.guild != "" {
+					guild, err := store.UpsertGuild(ctx, database.UpsertGuildParams{
+						RealmID: realmID, Name: upload.guild, CreatedAt: database.Timestamptz(killedAt),
+					})
+					require.NoError(t, err)
+					guildID = uuid.NullUUID{UUID: guild.ID, Valid: true}
+				}
+				insertRankingRow(t, pool, store, realmID, rankingOpts{
+					instanceID: upload.id, instanceName: "Molten Core", encounterName: "Lucifron",
+					playerGUID: "p", playerClass: "MAGE", playerSpec: "Fire",
+					durationSecs: upload.duration, killedAt: killedAt, isBoss: true, guildID: guildID,
+				})
+			}
+			require.NoError(t, store.SetDuplicateGroupIDs(ctx, database.SetDuplicateGroupIDsParams{
+				DuplicateGroupID: uuid.NullUUID{UUID: canonicalID, Valid: true},
+				Ids:              []uuid.UUID{canonicalID, duplicateID},
+			}))
+			persistKillTimeRuns(t, store, canonicalID)
+
+			for _, guildBest := range []bool{false, true} {
+				rows, err := store.RankingsKillTimeLeaderboard(ctx, database.RankingsKillTimeLeaderboardParams{
+					InstanceName: "Molten Core", EncounterName: "Lucifron", GuildBest: guildBest, QueryLimit: 10,
+				})
+				require.NoError(t, err)
+				require.Len(t, rows, 1, "guild best %v", guildBest)
+				require.Equal(t, canonicalID, rows[0].InstanceID)
+				require.Equal(t, "Canonical Guild", rows[0].GuildName)
+				require.Equal(t, float64(111), rows[0].DurationSecs)
+				require.EqualValues(t, 1, rows[0].TotalCount)
+			}
+			top, err := store.RankingsKillTimeTopPerEncounter(ctx, database.RankingsKillTimeTopPerEncounterParams{
+				InstanceName: "Molten Core", EncounterNames: []string{"Lucifron"}, PerEncounter: 3,
+			})
+			require.NoError(t, err)
+			require.Len(t, top, 1)
+			require.Equal(t, canonicalID, top[0].InstanceID)
+			require.Equal(t, float64(111), top[0].DurationSecs)
+		})
+	}
+}
+
+func persistKillTimeRuns(t *testing.T, store database.Store, instanceIDs ...uuid.UUID) {
+	t.Helper()
+	ctx := testutil.Context(t, testutil.WaitShort)
+	sources, err := store.RankingRunSources(ctx, instanceIDs)
+	require.NoError(t, err)
+	require.NotEmpty(t, sources)
+	for _, source := range sources {
+		_, err := store.UpsertRankingRun(ctx, database.UpsertRankingRunParams(source))
+		require.NoError(t, err)
+	}
+}
+
 func TestRankingsKillTimesExcludeInvalidatedData(t *testing.T) {
 	t.Parallel()
 	ctx := testutil.Context(t, testutil.WaitMedium)
@@ -118,6 +193,7 @@ func TestRankingsKillTimesExcludeInvalidatedData(t *testing.T) {
 			damageDone: 1000, durationSecs: kill.duration, dps: 100,
 			killedAt: time.Date(2026, 10, 5, 12+i, 0, 0, 0, time.UTC), isBoss: true,
 		})
+		persistKillTimeRuns(t, store, kill.instanceID)
 		_, err = pool.Exec(ctx, `UPDATE log_instances SET guild_id = $1 WHERE id = $2`, guild.ID, kill.instanceID)
 		require.NoError(t, err)
 	}
@@ -180,6 +256,7 @@ func TestRazorgoreRankedKillTimes(t *testing.T) {
 				playerGUID: "p", playerClass: "MAGE", playerSpec: "Fire",
 				durationSecs: 360, killedAt: killedAt, isBoss: true,
 			})
+			persistKillTimeRuns(t, store, instanceID)
 			guild, err := store.UpsertGuild(ctx, database.UpsertGuildParams{RealmID: realmID, Name: "Timing Guild", CreatedAt: database.Timestamptz(startedAt)})
 			require.NoError(t, err)
 			_, err = pool.Exec(ctx, `UPDATE log_instances SET guild_id = $1, start_time = $2, end_time = $3 WHERE id = $4`, guild.ID, startedAt, killedAt, instanceID)

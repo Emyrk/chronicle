@@ -58,6 +58,7 @@ type rankingOpts struct {
 	isBoss          bool
 	instanceID      uuid.UUID
 	dupGroupID      *uuid.UUID
+	guildID         uuid.NullUUID
 }
 
 // insertRankingRow creates an encounter_dps_rankings row and supporting log data.
@@ -87,7 +88,7 @@ func insertRankingRow(t *testing.T, pool *pgxpool.Pool, store database.Store, re
 	}
 	_, err = store.InsertInstance(ctx, database.InsertInstanceParams{
 		ID: instanceID, RealmID: realmID, LogGroupID: logGroupID,
-		Name: opts.instanceName, Capabilities: []string{},
+		Name: opts.instanceName, Capabilities: []string{}, GuildID: opts.guildID,
 	})
 	require.NoError(t, err)
 
