@@ -63,14 +63,9 @@ var knownForeverCreatures = map[uint32]Category{
 	268744: CategoryGuardian, // Frog Familiar
 	// Hyjal log 3ik82vQvIpLyk_RL confirms these player summons. Keep these
 	// category-only, without guessing lifetimes.
-	10718: CategoryGuardian, // Shahram, spell 16602; casts Fist of Shahram
-	11199: CategoryGuardian, // Crimson Cannon, spell 6251; casts Cannon Fire
-	12257: CategoryGuardian, // Mechanical Yeti, spell 19363; recorded melee attacks
-	// Rabbit matches Classic template 721 (Level 1 Critter, Wowhead tooltip).
-	// The log's Beetle has max health 8 and dies to player Arcane Explosion.
-	721:   CategoryCritter,        // Rabbit
-	15475: CategoryCritter,        // Beetle
-	2110:  CategoryCritter,        // Black Rat, 1 max health in Spire
+	10718: CategoryGuardian,       // Shahram, spell 16602; casts Fist of Shahram
+	11199: CategoryGuardian,       // Crimson Cannon, spell 6251; casts Cannon Fire
+	12257: CategoryGuardian,       // Mechanical Yeti, spell 19363; recorded melee attacks
 	5926:  CategoryTotem,          // Frost Resistance Totem, player SPELL_SUMMON
 	8376:  CategoryPet,            // Mechanical Chicken, player-controlled pet flags (0x1112)
 	8506:  CategoryScriptedObject, // Eranikus the Chained, Cloud of Chained Essence (12766)

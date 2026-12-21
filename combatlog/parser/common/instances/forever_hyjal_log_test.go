@@ -86,12 +86,12 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 							}
 						}
 					}
-					// Shared totem templates are recognized in every flavor, but only
+					// Shared totem and critter templates are recognized in every flavor, but only
 					// for creature GUIDs, not vehicles, objects, or pets.
-					if sample.category == unitdb.CategoryTotem {
+					if sample.category == unitdb.CategoryTotem || sample.category == unitdb.CategoryCritter {
 						category = unitdb.CategoryUnknown
 						if probe.IsCreature() {
-							category = unitdb.CategoryTotem
+							category = sample.category
 						}
 						if probe.IsPet() {
 							category = unitdb.CategoryPet
@@ -126,8 +126,8 @@ func TestForeverHyjalLogIdentities(t *testing.T) {
 				if flavor.Has(database.FlavorWoWForever) && (!sample.zoneOnly || factory == HyjalSummitFactory) {
 					category = sample.category
 				}
-				if sample.category == unitdb.CategoryTotem {
-					category = unitdb.CategoryTotem
+				if sample.category == unitdb.CategoryTotem || sample.category == unitdb.CategoryCritter {
+					category = sample.category
 				}
 				require.Contains(t, result.PersistedUnits, id)
 				require.Equal(t, category, result.UnitCategories[id])

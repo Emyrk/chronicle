@@ -291,7 +291,6 @@ func TestForeverReportedUnitCategories(t *testing.T) {
 	}{
 		{BlackrockSpireFactory, unitdb.CategoryOrdinary, []uint32{10162, 10799}, true},
 		{HyjalSummitFactory, unitdb.CategoryOrdinary, []uint32{250073, 254160, 254161, 256470, 256477, 256479, 256481, 256490, 256500, 256502, 256506, 256819, 260786, 260787, 263294, 263298, 270731, 270764, 270765}, true},
-		{BlackrockSpireFactory, unitdb.CategoryCritter, []uint32{2110}, false},
 		{OnyxiaFactory, unitdb.CategoryGuardian, []uint32{8836}, false},
 		{HyjalSummitFactory, unitdb.CategoryPet, []uint32{8376}, false},
 		{HyjalSummitFactory, unitdb.CategoryTotem, []uint32{5926}, false},
@@ -307,7 +306,11 @@ func TestForeverReportedUnitCategories(t *testing.T) {
 			for _, g := range []guid.GUID{id, id.AsVehicle()} {
 				require.Equal(t, tc.category, units.Category(g, idf), "entry %d", entry)
 				identity := idf.IdentifyUnit(g)
-				require.Equal(t, types.AffiliationUnknown, identity.Affiliation)
+				wantAffiliation := types.AffiliationUnknown
+				if entry == 10799 { // Warosh
+					wantAffiliation = types.AffiliationFriendly
+				}
+				require.Equal(t, wantAffiliation, identity.Affiliation)
 				require.False(t, identity.Boss || identity.CanBattle())
 				require.Equal(t, unitdb.CategoryUnknown, unitdb.New(vanilla).Category(g, tc.factory.Hostiles(vanilla)))
 				if tc.scoped {

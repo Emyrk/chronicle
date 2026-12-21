@@ -3,6 +3,9 @@ package critters
 import "github.com/Emyrk/chronicle/combatlog/parser/guid"
 
 var critters = map[uint32]string{
+	721:   "Rabbit",
+	15475: "Beetle",
+	2110:  "Black Rat",
 	4075:  "Rat",
 	7395:  "Cockroach",
 	4076:  "Roach",

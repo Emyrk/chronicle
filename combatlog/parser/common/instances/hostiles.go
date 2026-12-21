@@ -214,7 +214,7 @@ func blackrockSpireHostilesForFlavor(fl database.WoWFlavor) map[uint32]Identity 
 	entries := BlackrockSpireHostiles()
 	if fl.Has(database.FlavorWoWForever) {
 		entries[10162] = Identity{Name: "Lord Victor Nefarius", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown}
-		entries[10799] = Identity{Name: "Warosh", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown}
+		entries[10799] = Identity{Name: "Warosh", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationFriendly}
 	}
 	return entries
 }
