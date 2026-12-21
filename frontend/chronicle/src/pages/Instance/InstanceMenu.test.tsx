@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router-dom";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { InstanceMenu } from "./InstanceMenu";
@@ -54,7 +55,7 @@ function renderMenu({ canInvalidateLogs = true, logGroupId = "group-id", confirm
     .mockReturnValueOnce(["group", vi.fn()])
     .mockReturnValueOnce([reason, vi.fn()])
     .mockReturnValueOnce([false, vi.fn()]);
-  return renderToStaticMarkup(<InstanceMenu instanceId="instance-id" instanceName="Molten Core" logGroupId={logGroupId} canInvalidateLogs={canInvalidateLogs} invalidated={invalidated} />);
+  return renderToStaticMarkup(<MemoryRouter><InstanceMenu instanceId="instance-id" instanceName="Molten Core" logGroupId={logGroupId} canInvalidateLogs={canInvalidateLogs} invalidated={invalidated} /></MemoryRouter>);
 }
 
 beforeEach(() => {
@@ -64,6 +65,11 @@ beforeEach(() => {
 });
 
 describe("log group invalidation from the instance menu", () => {
+  it("offers the independent report without requiring administrative permissions", () => {
+    expect(renderMenu({ canInvalidateLogs: false })).toContain('href="/instances/instance-id/wcl"');
+    expect(renderMenu({ canInvalidateLogs: false })).toContain("Open report view");
+  });
+
   it("requires the invalidation permission and a log group ID", () => {
     expect(renderMenu()).toContain("Invalidate Log Group");
     expect(renderMenu({ canInvalidateLogs: false })).not.toContain("Invalidate Log Group");
