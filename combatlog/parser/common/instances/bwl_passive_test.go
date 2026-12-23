@@ -55,18 +55,20 @@ func TestBWLPassiveIdentities(t *testing.T) {
 	}
 }
 
-func TestOctoBWLShadowflameJet(t *testing.T) {
+func TestUrsolBWLShadowflameJet(t *testing.T) {
 	t.Parallel()
-	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorOctoWoW}
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol}
 	idf := BlackwingLairFactory.Hostiles(flavor)
 	jet, err := guid.FromString("0xF130007324895953")
 	require.NoError(t, err)
-	require.Equal(t, unitdb.CategoryEnvironment, idf.UnitCategory(jet))
-	require.Equal(t, Identity{Name: "Shadowflame Jet", Category: unitdb.CategoryEnvironment, Affiliation: types.AffiliationUnknown}, idf.IdentifyUnit(jet))
+	require.Equal(t, unitdb.CategoryOrdinary, idf.UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryOrdinary, BlackwingLairHostiles(database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol, database.FlavorOctoWoW}).UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryUnknown, BlackwingLairHostiles(database.WoWFlavor{database.FlavorOctoWoW}).UnitCategory(jet))
+	require.Equal(t, Identity{Name: "Shadowflame Jet", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown}, idf.IdentifyUnit(jet))
 	require.False(t, idf.IdentifyUnit(jet).CanBattle())
 	require.Equal(t, unitdb.CategoryUnknown, BlackwingLairHostiles(database.WoWFlavor{database.FlavorVanilla}).UnitCategory(jet))
 	require.Equal(t, unitdb.CategoryUnknown, MoltenCoreIdentifier(flavor).UnitCategory(jet))
-	require.Equal(t, unitdb.CategoryEnvironment, idf.UnitCategory(0xF150007324895953))
+	require.Equal(t, unitdb.CategoryOrdinary, idf.UnitCategory(0xF150007324895953))
 	require.Equal(t, unitdb.CategoryUnknown, idf.UnitCategory(0xF110007324895953))
 	require.Equal(t, unitdb.CategoryUnknown, idf.UnitCategory(0xF140007324895953))
 
@@ -77,5 +79,5 @@ func TestOctoBWLShadowflameJet(t *testing.T) {
 	result, err := h.Finalize(t.Context())
 	require.NoError(t, err)
 	require.Empty(t, result.UnknownUnits)
-	require.Equal(t, unitdb.CategoryEnvironment, result.UnitCategories[jet])
+	require.Equal(t, unitdb.CategoryOrdinary, result.UnitCategories[jet])
 }
