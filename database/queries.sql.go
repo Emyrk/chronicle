@@ -42593,18 +42593,20 @@ WHERE wit.dataset_id = $1
   AND (array_length($3::int[], 1) IS NULL OR wit.quality = ANY($3))
   AND (array_length($4::int[], 1) IS NULL OR wit.inventory_type = ANY($4))
   AND (array_length($5::int[], 1) IS NULL OR wit.class = ANY($5))
+  AND (array_length($6::int[], 1) IS NULL OR wit.subclass = ANY($6))
+  AND ($7::int = 0 OR wit.item_level <= $7)
   -- 0 disables the filter. With a cap selected, exclude level-0 items:
   -- those render as having no level requirement ("-") rather than usable gear.
   AND (
-    $6::int = 0
-    OR (wit.required_level > 0 AND wit.required_level <= $6)
+    $8::int = 0
+    OR (wit.required_level > 0 AND wit.required_level <= $8)
   )
 ORDER BY
-  CASE WHEN $7::bool THEN wit.quality END DESC,
-  CASE WHEN $8::bool THEN wit.item_level END DESC,
-  CASE WHEN $9::bool THEN wit.item_level END ASC,
-  CASE WHEN $10::bool THEN wit.required_level END DESC,
-  CASE WHEN $11::bool THEN wit.required_level END ASC,
+  CASE WHEN $9::bool THEN wit.quality END DESC,
+  CASE WHEN $10::bool THEN wit.item_level END DESC,
+  CASE WHEN $11::bool THEN wit.item_level END ASC,
+  CASE WHEN $12::bool THEN wit.required_level END DESC,
+  CASE WHEN $13::bool THEN wit.required_level END ASC,
   wit.name ASC
 LIMIT 25
 `
@@ -42615,6 +42617,8 @@ type SearchItemTemplatesParams struct {
 	Qualities         []int32   `db:"qualities" json:"qualities"`
 	InventoryTypes    []int32   `db:"inventory_types" json:"inventory_types"`
 	ItemClasses       []int32   `db:"item_classes" json:"item_classes"`
+	ItemSubclasses    []int32   `db:"item_subclasses" json:"item_subclasses"`
+	MaxItemLevel      int32     `db:"max_item_level" json:"max_item_level"`
 	MaxRequiredLevel  int32     `db:"max_required_level" json:"max_required_level"`
 	QualityDesc       bool      `db:"quality_desc" json:"quality_desc"`
 	ItemLevelDesc     bool      `db:"item_level_desc" json:"item_level_desc"`
@@ -42650,6 +42654,8 @@ func (q *sqlQuerier) SearchItemTemplates(ctx context.Context, arg SearchItemTemp
 		arg.Qualities,
 		arg.InventoryTypes,
 		arg.ItemClasses,
+		arg.ItemSubclasses,
+		arg.MaxItemLevel,
 		arg.MaxRequiredLevel,
 		arg.QualityDesc,
 		arg.ItemLevelDesc,

@@ -18,7 +18,7 @@ import { ItemIcon } from "@/components/ui/ItemIcon/ItemIcon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { SLOT_INVENTORY_TYPES } from "./gearListModel";
+import { SLOT, SLOT_INVENTORY_TYPES } from "./gearListModel";
 import {
   itemPickerLevelOptions,
   parseItemPickerLevel,
@@ -34,6 +34,11 @@ import {
   type StatWeights,
   type TargetEvaluation,
 } from "./gearScoring";
+
+const ARMOR_SLOTS = new Set<number>([
+  SLOT.head, SLOT.shoulder, SLOT.chest, SLOT.wrist,
+  SLOT.hands, SLOT.waist, SLOT.legs, SLOT.feet,
+]);
 
 const QUALITY_CHIPS = [
   { value: "", label: "All" },
@@ -101,6 +106,9 @@ export function ItemPickerPanel({
   const [quality, setQuality] = useState("");
   const [sort, setSort] = useState<string>("item_level_desc");
   const [levelFilter, setLevelFilter] = useState("any");
+  const [maxItemLevel, setMaxItemLevel] = useState("");
+  const [armorType, setArmorType] = useState("");
+  const armorSlot = ARMOR_SLOTS.has(slotIndex);
   const rawQuery = query.trim();
   const debouncedQuery = useDebouncedValue(rawQuery, 175);
   // Clearing the input and the one-character guard react immediately. Only
@@ -132,6 +140,9 @@ export function ItemPickerPanel({
           quality: quality || undefined,
           slot: slotFilter,
           sort: serverSort,
+          class: armorSlot && armorType ? "4" : undefined,
+          subclass: armorSlot && armorType ? armorType : undefined,
+          maxItemLevel: Number(maxItemLevel) || undefined,
           maxRequiredLevel: levelCeiling,
           allowEmpty: true,
         }
@@ -218,7 +229,7 @@ export function ItemPickerPanel({
           <label className="inline-flex h-7 items-center gap-1.5 rounded-full border border-blue-500 bg-blue-500/10 px-2.5 text-xs text-white">
             <span>Level</span>
             <select
-              aria-label="Maximum required item level"
+              aria-label="Maximum character level"
               title="Only show items usable at or below this character level"
               value={levelFilter}
               onChange={(event) => setLevelFilter(event.target.value)}
@@ -234,6 +245,33 @@ export function ItemPickerPanel({
               ))}
             </select>
           </label>
+        )}
+        <label className="inline-flex h-7 items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2 text-xs text-zinc-300 focus-within:border-blue-500">
+          Max ilvl
+          <input
+            inputMode="numeric"
+            placeholder="Any"
+            value={maxItemLevel}
+            onChange={(event) => {
+              const value = event.target.value;
+              if (value === "" || /^[1-9]\d{0,3}$/.test(value)) setMaxItemLevel(value);
+            }}
+            className="w-9 bg-transparent font-mono text-white outline-none"
+          />
+        </label>
+        {armorSlot && (
+          <select
+            aria-label="Armor type"
+            className="h-7 rounded border border-zinc-700 bg-zinc-900 px-1.5 text-xs text-zinc-300"
+            value={armorType}
+            onChange={(event) => setArmorType(event.target.value)}
+          >
+            <option value="">All armor</option>
+            <option value="1">Cloth</option>
+            <option value="2">Leather</option>
+            <option value="3">Mail</option>
+            <option value="4">Plate</option>
+          </select>
         )}
         <div className="flex-1" />
         <select
