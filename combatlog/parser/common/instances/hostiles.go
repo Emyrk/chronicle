@@ -1433,6 +1433,10 @@ func BlackwingLairHostiles(fl database.WoWFlavor) *identifier.Identifier {
 	id := identifier.NewIdentifier(hostile)
 	id.AddEntryId(10162, Identity{Name: "Lord Victor Nefarius", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown})
 	id.AddEntryId(14453, Identity{Name: "Orb of Domination", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown})
+	if fl.Has(database.FlavorOctoWoW) {
+		// Firemaw hazard: casts 46855 or 46856 but is not a combatant for encounter detection.
+		id.AddEntryId(29476, Identity{Name: "Shadowflame Jet", Category: unitdb.CategoryEnvironment, Affiliation: types.AffiliationUnknown})
+	}
 	return id
 }
 

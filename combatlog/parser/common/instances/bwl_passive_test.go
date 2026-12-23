@@ -54,3 +54,28 @@ func TestBWLPassiveIdentities(t *testing.T) {
 		require.Equal(t, unitdb.CategoryScriptedObject, result.UnitCategories[creatureGUID(14453, 1)])
 	}
 }
+
+func TestOctoBWLShadowflameJet(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorOctoWoW}
+	idf := BlackwingLairFactory.Hostiles(flavor)
+	jet, err := guid.FromString("0xF130007324895953")
+	require.NoError(t, err)
+	require.Equal(t, unitdb.CategoryEnvironment, idf.UnitCategory(jet))
+	require.Equal(t, Identity{Name: "Shadowflame Jet", Category: unitdb.CategoryEnvironment, Affiliation: types.AffiliationUnknown}, idf.IdentifyUnit(jet))
+	require.False(t, idf.IdentifyUnit(jet).CanBattle())
+	require.Equal(t, unitdb.CategoryUnknown, BlackwingLairHostiles(database.WoWFlavor{database.FlavorVanilla}).UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryUnknown, MoltenCoreIdentifier(flavor).UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryEnvironment, idf.UnitCategory(0xF150007324895953))
+	require.Equal(t, unitdb.CategoryUnknown, idf.UnitCategory(0xF110007324895953))
+	require.Equal(t, unitdb.CategoryUnknown, idf.UnitCategory(0xF140007324895953))
+
+	h := &Hookable{units: unitdb.New(flavor), Identifier: idf}
+	msg := &messages.Unit{Info: unitinfo.Info{Guid: jet}}
+	h.units.Update(msg.Info)
+	h.ObserveUnits(msg)
+	result, err := h.Finalize(t.Context())
+	require.NoError(t, err)
+	require.Empty(t, result.UnknownUnits)
+	require.Equal(t, unitdb.CategoryEnvironment, result.UnitCategories[jet])
+}
