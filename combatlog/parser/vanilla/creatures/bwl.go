@@ -401,3 +401,12 @@ func NewBWLPassiveController(id guid.GUID, _ *characters.Characters) (characters
 	}
 	return characters.NewNeverActive(id), true
 }
+
+// NewShadowflameJet keeps these hostile elementals from starting or extending fights.
+func NewShadowflameJet(id guid.GUID, _ *characters.Characters) (characters.Character, bool) {
+	entry, ok := id.GetEntry()
+	if !ok || entry != 29476 || !id.IsCreature() {
+		return nil, false
+	}
+	return characters.NewNeverActive(id), true
+}
