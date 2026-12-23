@@ -473,6 +473,7 @@ function EditorView({
                 onTabChange={setEditorTab}
                 entry={selectedEntry}
                 items={items}
+                classId={list.class_id}
                 onEquip={equip}
                 onAddAlternate={(item) =>
                   editor.update((p) => addAlternate(p, safeStageIndex, selectedSlot, item.entry))

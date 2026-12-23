@@ -87,6 +87,8 @@ interface SlotEditorPanelProps {
   beforePicker?: React.ReactNode;
   /** Passed through to the picker's level filter. */
   characterLevel?: number;
+  /** Class of the list, for the picker's armor filter. */
+  classId?: number;
   /** Label for the picker's primary action; "Equip" unless overridden. */
   equipLabel?: string;
 }
@@ -120,6 +122,7 @@ export function SlotEditorPanel({
   tabs,
   beforePicker,
   characterLevel,
+  classId,
   equipLabel,
 }: SlotEditorPanelProps) {
   const current = entry
@@ -227,6 +230,7 @@ export function SlotEditorPanel({
             stageStats={stageStats}
             targets={targets}
             characterLevel={characterLevel}
+            classId={classId}
           />
         </div>
       )}
