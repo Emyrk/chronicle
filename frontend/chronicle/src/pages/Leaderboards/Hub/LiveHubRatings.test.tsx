@@ -52,12 +52,15 @@ describe("existing Hub ratings on current-policy data",()=>{
    states.centerPending = true
    states.bosses = { A: "pending", B: "pending" }
    const loading = renderToStaticMarkup(<LiveHubRatings {...props} subject={subject} />)
+   expect(states.enabled).toEqual([true, true, true, false, false, false, false, false, false])
+   states.enabled = []
    expect(loading).toContain('Loading A Peak')
    expect(loading).toContain('Loading B Peak')
    expect(loading).toContain('motion-reduce:animate-none')
    states.centerPending = false
    delete states.bosses.A
    const partial = renderToStaticMarkup(<LiveHubRatings {...props} subject={subject} />)
+   expect(states.enabled).toEqual(Array(9).fill(true))
    expect(partial).not.toContain('Loading A Peak')
    expect(partial).toContain('Loading B Peak')
    expect(partial).toContain('Actual player')

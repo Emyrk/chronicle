@@ -130,28 +130,35 @@ export function LiveHubRatings(props: LiveHubRatingsProps) {
       }
     }),
   );
-  const allQueries = useQueries({
-    queries: requests.map((request) => ({
-      queryKey: [
-        "hub-v2-rating",
-        request.params?.toString() ??
-          `${key}|${request.target.boss}|${request.metric}`,
-      ],
-      queryFn: async () => {
-        if (request.error) throw request.error;
-        return {
-          params: request.params!,
-          response: await hubJSON<LeaderboardV2Response>(
-            v2BoardURL(request.params!),
-          ),
-        };
-      },
-      enabled: !!context && !request.error,
-      retry: false,
-      staleTime: 30_000,
+  const options = requests.map((request) => ({
+    queryKey: [
+      "hub-v2-rating",
+      request.params?.toString() ??
+        `${key}|${request.target.boss}|${request.metric}`,
+    ],
+    queryFn: async () => {
+      if (request.error) throw request.error;
+      return {
+        params: request.params!,
+        response: await hubJSON<LeaderboardV2Response>(
+          v2BoardURL(request.params!),
+        ),
+      };
+    },
+    enabled: !!context && !request.error,
+    retry: false,
+    staleTime: 30_000,
+  }));
+  // Give the main table priority over the three requests per boss.
+  const queries = useQueries({ queries: options.slice(0, RATING_METRICS.length) });
+  const pending = queries.some((q, i) => options[i].enabled && q.isPending);
+  const bossQueries = useQueries({
+    queries: options.slice(RATING_METRICS.length).map((option) => ({
+      ...option,
+      enabled: option.enabled && !pending,
     })),
   });
-  const queries = allQueries.slice(0, 3);
+  const allQueries = [...queries, ...bossQueries];
 
   const pager = useMemo(
     () => (context ? createV2Pager(context) : undefined),
@@ -285,7 +292,7 @@ export function LiveHubRatings(props: LiveHubRatingsProps) {
           return [metric, query.isError ? { error: query.error.message } : !query.data ? { pending: true } : {}];
         }));
       },
-      pending: !!context && queries.some((q, index) => !requests[index].error && q.isPending),
+      pending,
       error: !context
         ? "No enabled instance variant."
         : current?.isError
