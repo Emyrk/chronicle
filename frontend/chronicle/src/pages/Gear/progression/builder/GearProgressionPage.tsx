@@ -790,6 +790,7 @@ function ProgressionView({
                   onEquip={equip}
                   equipLabel="Set"
                   characterLevel={levelCap}
+                  classId={editor.classId}
                   weights={analysis.selection?.weights ?? null}
                   equippedScore={analysis.scores?.get(selectedSlot)}
                   equippedItemId={
