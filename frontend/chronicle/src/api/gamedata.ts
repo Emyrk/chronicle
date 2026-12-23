@@ -90,6 +90,8 @@ export interface SearchItemsParams {
    * Applied server-side, before the result cap.
    */
   maxRequiredLevel?: number;
+  maxItemLevel?: number;
+  subclass?: string;
   /**
    * Allow an empty query (server requires a slot filter then) — returns
    * the top items for the slot by the chosen sort.
@@ -107,6 +109,8 @@ async function fetchSearchItems(
   if (params.slot) qs.set("slot", params.slot);
   if (params.class) qs.set("class", params.class);
   if (params.sort) qs.set("sort", params.sort);
+  if (params.subclass) qs.set("subclass", params.subclass);
+  if (params.maxItemLevel) qs.set("max_item_level", String(params.maxItemLevel));
   if (params.maxRequiredLevel) qs.set("max_required_level", String(params.maxRequiredLevel));
   const response = await fetch(
     `/api/v1/internal/gamedata/search/items?${qs.toString()}`,
