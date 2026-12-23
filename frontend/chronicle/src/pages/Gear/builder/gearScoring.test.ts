@@ -256,3 +256,16 @@ describe("formatScore", () => {
     expect(formatScore(42.25)).toBe("42.3");
   });
 });
+
+describe("school damage weights", () => {
+  it("scores generic power once and ignores unweighted schools", () => {
+    const item = simItem({ stats: [
+      { type: 42, value: 15 },
+      { type: 1004, value: 30 },
+      { type: 1005, value: 10 },
+    ] });
+    expect(scoreItem(item, { spell_power: 1 })).toBe(15);
+    expect(scoreItem(item, { spell_power: 1, shadow_damage: 1 })).toBe(25);
+    expect(scoreItem(item, { frost_damage: 0.5 })).toBe(15);
+  });
+});

@@ -155,6 +155,9 @@ const (
 	// Internal SimItem stat for percentage-based attack and casting speed.
 	// It is not a Mangos ItemModType value.
 	itemModAttackCastingSpeed int32 = 1000
+	// Internal SimItem IDs 1001..1006 follow school bits 1..6 (Holy to Arcane).
+	// Keep in sync with STAT_KEYS in gearScoring.ts.
+	itemModHolyDamage int32 = 1001
 )
 
 // applyEquipSpellStats decodes permanent item equip auras into the same
@@ -236,10 +239,16 @@ func applyEquipSpellRowStats(spell *spelldb.SpellRow, sim *chroniclesdk.SimItem)
 		case chrondbc.AuraEffectModHealing, chrondbc.AuraEffectModHealingDone:
 			appendSimItemStat(sim, itemModHealing, value)
 		case chrondbc.AuraEffectModDamageDone:
-			// EffectMiscValue is a school mask. Physical-only bonuses are not
-			// spell power; any magical school bit represents spell damage.
-			if misc&0x7e != 0 {
+			const magicSchools = 0x7e
+			if misc&magicSchools == magicSchools {
+				// Universal spell power counts once, not once per school.
 				appendSimItemStat(sim, itemModSpellDamage, value)
+				continue
+			}
+			for school := int32(1); school <= 6; school++ {
+				if misc&(1<<school) != 0 {
+					appendSimItemStat(sim, itemModHolyDamage+school-1, value)
+				}
 			}
 		case chrondbc.AuraEffectModPowerRegen:
 			if misc == 0 { // POWER_MANA
