@@ -590,6 +590,7 @@ func (api *API) Routes() chi.Router {
 					)
 					r.Get("/", api.AdminListLogs)
 					r.Get("/tenants", api.AdminListLogTenants)
+					r.Post("/pin", api.AdminSetLogPin)
 					r.Post("/delete", api.AdminBulkDeleteLogs)
 					r.Post("/reparse", api.AdminBulkReparseLogs)
 					r.With(

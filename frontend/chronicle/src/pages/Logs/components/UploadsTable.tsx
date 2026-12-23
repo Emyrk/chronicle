@@ -1,3 +1,4 @@
+import { PinnedBadge } from "@/pages/Logs/components/PinnedBadge";
 import { Link } from "react-router-dom";
 import { ArrowUpDown, Eye, Castle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -107,6 +108,7 @@ export function UploadsTable({
                   <span className="text-sm font-medium">
                     {uploadDate ? format(uploadDate, "MMM d, yyyy") : "Unknown"}
                   </span>
+                  {log.pinned && <PinnedBadge />}
                   {log.unlisted && <UnlistedBadge />}
                 </div>
                 <span className="text-xs text-muted-foreground">{realmName}</span>
@@ -210,6 +212,7 @@ export function UploadsTable({
                   <td className="px-4 py-3 text-sm">
                     <div className="flex flex-wrap items-center gap-2">
                       <span>{uploadDate ? format(uploadDate, "MMM d, yyyy") : "Unknown"}</span>
+                      {log.pinned && <PinnedBadge />}
                       {log.unlisted && <UnlistedBadge />}
                     </div>
                   </td>

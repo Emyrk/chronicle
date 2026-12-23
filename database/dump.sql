@@ -494,7 +494,9 @@ CREATE TABLE wow_log_groups (
     parse_generation bigint DEFAULT 1 NOT NULL,
     unlisted boolean DEFAULT false NOT NULL,
     upload_source upload_source DEFAULT 'unknown'::upload_source NOT NULL,
-    raw_files_pinned boolean DEFAULT false NOT NULL
+    raw_files_pinned boolean DEFAULT false NOT NULL,
+    admin_pinned boolean DEFAULT false NOT NULL,
+    raw_deletion_started boolean DEFAULT false NOT NULL
 );
 
 CREATE VIEW chronicle_users AS
@@ -517,7 +519,8 @@ CREATE VIEW chronicle_users AS
             sum(stored.size_bytes) AS total_size_bytes
            FROM ( SELECT files.owner,
                     (((COALESCE(files.compressed_size_bytes, files.size_bytes))::numeric - COALESCE(parts.rolled_up_size_bytes, (0)::numeric)) + COALESCE(parts.stored_size_bytes, (0)::numeric)) AS size_bytes
-                   FROM (public.log_file files
+                   FROM ((public.log_file files
+                     JOIN wow_log_groups groups ON ((groups.id = files.wow_log_id)))
                      LEFT JOIN LATERAL ( SELECT sum(
                                 CASE
                                     WHEN (files.compressed_size_bytes IS NULL) THEN part.size_bytes
@@ -526,13 +529,13 @@ CREATE VIEW chronicle_users AS
                             sum(COALESCE(part.compressed_size_bytes, part.size_bytes)) AS stored_size_bytes
                            FROM log_file_parts part
                           WHERE ((part.log_file_id = files.id) AND (part.status = 'ready'::text))) parts ON (true))
-                  WHERE (files.storage_deleted_at IS NULL)
+                  WHERE ((files.storage_deleted_at IS NULL) AND (NOT groups.admin_pinned))
                 UNION ALL
                  SELECT groups.owner,
                     artifacts.size_bytes
                    FROM (public.log_group_artifacts artifacts
                      JOIN wow_log_groups groups ON ((groups.id = artifacts.log_group_id)))
-                  WHERE (artifacts.storage_deleted_at IS NULL)) stored
+                  WHERE ((artifacts.storage_deleted_at IS NULL) AND (NOT groups.admin_pinned))) stored
           GROUP BY stored.owner) storage ON ((storage.owner = u.id)));
 
 CREATE TABLE class_buff_ignores (

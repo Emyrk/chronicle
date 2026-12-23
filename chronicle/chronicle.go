@@ -268,6 +268,9 @@ func (c *Chronicle) freeStorageForUpload(ctx context.Context, user database.Chro
 	}
 	for _, groupID := range groups {
 		if err := c.DeleteWoWLogGroupFiles(ctx, groupID); err != nil {
+			if errors.Is(err, ErrAdminPinned) {
+				continue
+			}
 			return user, report, fmt.Errorf("delete raw files for log group %s: %w", groupID, err)
 		}
 		if report == nil {
@@ -875,7 +878,7 @@ func (c *Chronicle) appendLog(ctx context.Context, group database.WoWLogGroup, n
 	}
 	incomingStorageBytes := compressedSize + artifactSize
 
-	if opts.enforceOwnerStorageQuota {
+	if opts.enforceOwnerStorageQuota && !group.AdminPinned {
 		owner, err := c.Zed.GetUserByID(ctx, group.Owner)
 		if err != nil {
 			return report, fmt.Errorf("fetch log owner for storage quota: %w", err)
@@ -908,12 +911,18 @@ func (c *Chronicle) appendLog(ctx context.Context, group database.WoWLogGroup, n
 			if _, err := tx.LockUserStorageQuota(ctx, group.Owner); err != nil {
 				return fmt.Errorf("lock log owner storage quota: %w", err)
 			}
-			owner, err := tx.GetUserByID(ctx, group.Owner)
+			pinned, err := tx.LockAdminLogPin(ctx, group.ID)
 			if err != nil {
-				return fmt.Errorf("fetch locked log owner storage quota: %w", err)
-			}
-			if err := userLogAppendQuotaError(owner, incomingStorageBytes); err != nil {
 				return err
+			}
+			if !pinned {
+				owner, err := tx.GetUserByID(ctx, group.Owner)
+				if err != nil {
+					return fmt.Errorf("fetch locked log owner storage quota: %w", err)
+				}
+				if err := userLogAppendQuotaError(owner, incomingStorageBytes); err != nil {
+					return err
+				}
 			}
 		}
 		_, finalizeErr := tx.FinalizeLogFilePart(ctx, database.FinalizeLogFilePartParams{
@@ -1447,6 +1456,16 @@ func (c *Chronicle) ClearWoWLogEncounterInvalidation(ctx context.Context, logID,
 	return nil
 }
 
+var ErrAdminPinned = errors.New("admin-pinned logs must be unpinned before deletion")
+
+func beginRawLogDeletion(ctx context.Context, tx *authz.AuthzTX, logID uuid.UUID) error {
+	_, err := tx.BeginRawLogDeletion(ctx, logID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return ErrAdminPinned
+	}
+	return err
+}
+
 func (c *Chronicle) DeleteWoWLogGroup(ctx context.Context, logID uuid.UUID) error {
 	sourceCtx, resolveErr := serviceratings.GroupSourceContext(ctx, c.Zed, logID)
 	if resolveErr != nil {
@@ -1470,6 +1489,9 @@ func (c *Chronicle) DeleteWoWLogGroup(ctx context.Context, logID uuid.UUID) erro
 	}
 
 	if err := c.Zed.InTx(ctx, func(tx *authz.AuthzTX) error {
+		if err := beginRawLogDeletion(ctx, tx, logID); err != nil {
+			return err
+		}
 		_, err := advanceParseGeneration(ctx, tx, logID, false)
 		return err
 	}, nil); err != nil {
@@ -1526,6 +1548,9 @@ func (c *Chronicle) DeleteWoWLogGroup(ctx context.Context, logID uuid.UUID) erro
 
 func (c *Chronicle) DeleteWoWLogGroupFiles(ctx context.Context, logID uuid.UUID) error {
 	err := c.Zed.InTx(ctx, func(tx *authz.AuthzTX) error {
+		if err := beginRawLogDeletion(ctx, tx, logID); err != nil {
+			return err
+		}
 		_, err := fenceParseGenerationPreservingFinalized(ctx, tx, logID)
 		return err
 	}, nil)
@@ -1583,6 +1608,13 @@ func (c *Chronicle) DeleteWoWLogInstance(ctx context.Context, logID, instanceID 
 	err = c.Zed.InTx(ctx, func(tx *authz.AuthzTX) error {
 		if err := tx.AcquireRankingRunRefreshLock(ctx); err != nil {
 			return err
+		}
+		pinned, err := tx.LockAdminLogPin(ctx, logID)
+		if err != nil {
+			return err
+		}
+		if pinned {
+			return ErrAdminPinned
 		}
 		current, err := tx.RankingRunIdentitiesByInstanceIDs(ctx, []uuid.UUID{instanceID})
 		if err != nil {

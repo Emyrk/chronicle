@@ -1,3 +1,4 @@
+import { deriveLogStatus } from "@/lib/logStatus";
 import type { WoWLogFile, WoWLogGroup } from "@/api/queries";
 
 function quotaBytes(file: WoWLogFile): number {
@@ -16,4 +17,8 @@ export function allTimeBytes(group: WoWLogGroup): { originalBytes: number; quota
     originalBytes: files.reduce((sum, f) => sum + f.size_bytes, 0),
     quotaBytesAll: files.reduce((sum, f) => sum + quotaBytes(f), 0),
   };
+}
+
+export function canDeleteRawFiles(group: WoWLogGroup): boolean {
+  return !group.pinned && activeQuotaBytes(group) > 0 && deriveLogStatus(group).status !== "processing";
 }

@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { cn } from "@/lib/utils";
 import { formatBytes } from "@/lib/format";
 import { deriveLogStatus, getParsedInstances, getRawFileCounts } from "@/lib/logStatus";
-import { activeQuotaBytes, allTimeBytes } from "./logMetrics";
+import { activeQuotaBytes, allTimeBytes, canDeleteRawFiles } from "./logMetrics";
 import { LogRow } from "./LogRow";
 import type { LogRowViewModel, PendingAction, PinFilter, SortDirection, SortField } from "./types";
 
@@ -122,8 +122,8 @@ function buildBaseRow(
     deletedFileCount: deletedCount,
     encounterCount,
     note: buildNote(status, activeCount, deletedCount),
-    rawDeleteDisabled: !(storedBytes > 0 && status.status !== "processing"),
-    parsedDeleteDisabled: !(group.parsed_bytes > 0),
+    rawDeleteDisabled: !canDeleteRawFiles(group),
+    parsedDeleteDisabled: !!group.pinned || !(group.parsed_bytes > 0),
   };
 }
 
@@ -289,7 +289,8 @@ export function LogsTable({ logs, currentTenantName, onRequestDelete }: LogsTabl
   }
 
   const selectedGroups = logs.filter((g) => selected.has(g.id));
-  const selectedRawBytes = selectedGroups.reduce((sum, g) => sum + activeQuotaBytes(g), 0);
+  const eligible = selectedGroups.filter(canDeleteRawFiles);
+  const selectedRawBytes = eligible.reduce((sum, g) => sum + activeQuotaBytes(g), 0);
 
   // Pinning only protects active raw files, so skip logs whose raw files are gone.
   const pinnableIds = selectedGroups.filter((g) => !g.raw_files_pinned && activeQuotaBytes(g) > 0).map((g) => g.id);
@@ -314,10 +315,7 @@ export function LogsTable({ logs, currentTenantName, onRequestDelete }: LogsTabl
   }
 
   function requestBulkDeleteRaw() {
-    const eligible = selectedGroups.filter((g) => {
-      const status = deriveLogStatus(g);
-      return activeQuotaBytes(g) > 0 && status.status !== "processing";
-    });
+    if (!eligible.length) return;
     onRequestDelete({
       kind: "delete-raw",
       groups: eligible,
@@ -380,7 +378,7 @@ export function LogsTable({ logs, currentTenantName, onRequestDelete }: LogsTabl
                   <Pin className="size-3.5" />
                   Pin{pinnableIds.length > 0 && ` ${pinnableIds.length}`}
                 </Button>
-                <Button size="sm" variant="destructive" onClick={requestBulkDeleteRaw}>
+                <Button size="sm" variant="destructive" onClick={requestBulkDeleteRaw} disabled={!eligible.length}>
                   Delete raw files
                 </Button>
               </div>

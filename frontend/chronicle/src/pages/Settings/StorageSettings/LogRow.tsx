@@ -1,3 +1,4 @@
+import { PinnedBadge } from "@/pages/Logs/components/PinnedBadge";
 import { ExternalLink, Pin } from "lucide-react";
 import { toast } from "sonner";
 import { useUpdateRawFilesPinned } from "@/api/rawLogPinning";
@@ -53,6 +54,7 @@ export function LogRow({
             <span className="truncate text-sm font-medium" title={row.instancesFullLabel}>
               {row.instancesLabel}
             </span>
+            {row.group.pinned && <PinnedBadge />}
             {row.tenantMismatch ? (
               <TooltipProvider>
                 <Tooltip>
@@ -127,7 +129,7 @@ export function LogRow({
                   Delete parsed data
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" disabled={!row.canDelete} onClick={onRequestDeleteEntire}>
+                <DropdownMenuItem variant="destructive" disabled={row.group.pinned || !row.canDelete} onClick={onRequestDeleteEntire}>
                   Delete entire log
                 </DropdownMenuItem>
               </DropdownMenuContent>

@@ -47,6 +47,7 @@ type WoWLogGroup struct {
 	UploadSource string             `json:"upload_source"`
 	Unlisted     bool               `json:"unlisted"`
 
+	Pinned         bool `json:"pinned,omitempty"`
 	RawFilesPinned bool `json:"raw_files_pinned"`
 
 	InvalidatedAt *time.Time `json:"invalidated_at,omitempty"`
