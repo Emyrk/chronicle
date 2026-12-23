@@ -45,3 +45,24 @@ func TestApplyItemImportDeletesSyntheticTransmog(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, base.Name, storedBase.Name)
 }
+
+func TestUpsertItemSpellTriggers(t *testing.T) {
+	t.Parallel()
+	pool, _ := dbtestutil.NewPGXPool(t)
+	store := database.New(pool)
+	ctx := testutil.Context(t, testutil.WaitShort)
+	dataset, err := store.InsertDataset(ctx, database.InsertDatasetParams{
+		Name: "Item triggers", Slug: "item-triggers", WowVersion: "1.12.1", BuildVersion: 5875,
+		DefaultFlavor: []string{string(database.FlavorNightmareOfUrsol)},
+	})
+	require.NoError(t, err)
+	item := database.WorldItemTemplate{Entry: 19367, Name: "Dragon's Touch", Spellid1: 9396, Spelltrigger1: 1, Spellid2: 13679, Spelltrigger2: 2}
+	require.NoError(t, upsertItems(ctx, store, dataset.ID, []database.WorldItemTemplate{item}))
+	item.Spelltrigger1 = 0 // Missing in the cache. Keep the stored trigger.
+	item.Spelltrigger2 = 1 // Equip, not chance on hit.
+	require.NoError(t, upsertItems(ctx, store, dataset.ID, []database.WorldItemTemplate{item}))
+	stored, err := store.GetItemTemplateByEntry(ctx, database.GetItemTemplateByEntryParams{DatasetID: dataset.ID, Entry: item.Entry})
+	require.NoError(t, err)
+	require.Equal(t, int32(1), stored.Spelltrigger1)
+	require.Equal(t, int32(1), stored.Spelltrigger2)
+}

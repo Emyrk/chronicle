@@ -1,6 +1,10 @@
 package wdb
 
-import "github.com/Emyrk/chronicle/database"
+import (
+	"strings"
+
+	"github.com/Emyrk/chronicle/database"
+)
 
 // maskEquivalent returns true if the difference is just a "select all"
 // representation mismatch. WoW servers use -1 as a shorthand for "all
@@ -30,18 +34,18 @@ type FieldDiff struct {
 }
 
 // unreliableFields are WDB fields that the client cache does not reliably
-// populate (e.g. spell cooldowns/triggers may be zeroed out). These are
+// populate (e.g. spell cooldowns may be zeroed out). These are
 // still shown in diffs but excluded from upserts.
 var unreliableFields = map[string]bool{
-	"spelltrigger_1": true, "spellcharges_1": true,
+	"spellcharges_1":  true,
 	"spellcooldown_1": true, "spellcategory_1": true, "spellcategorycooldown_1": true,
-	"spelltrigger_2": true, "spellcharges_2": true,
+	"spellcharges_2":  true,
 	"spellcooldown_2": true, "spellcategory_2": true, "spellcategorycooldown_2": true,
-	"spelltrigger_3": true, "spellcharges_3": true,
+	"spellcharges_3":  true,
 	"spellcooldown_3": true, "spellcategory_3": true, "spellcategorycooldown_3": true,
-	"spelltrigger_4": true, "spellcharges_4": true,
+	"spellcharges_4":  true,
 	"spellcooldown_4": true, "spellcategory_4": true, "spellcategorycooldown_4": true,
-	"spelltrigger_5": true, "spellcharges_5": true,
+	"spellcharges_5":  true,
 	"spellcooldown_5": true, "spellcategory_5": true, "spellcategorycooldown_5": true,
 }
 
@@ -190,7 +194,7 @@ func CompareItems(wdbRow, dbRow database.WorldItemTemplate) []FieldDiff {
 				Field:      c.name,
 				Old:        c.db,
 				New:        c.wdb,
-				Unreliable: unreliableFields[c.name],
+				Unreliable: unreliableFields[c.name] || (strings.HasPrefix(c.name, "spelltrigger_") && c.wdb == int32(0)),
 			})
 		}
 	}

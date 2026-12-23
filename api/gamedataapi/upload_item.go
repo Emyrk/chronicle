@@ -244,6 +244,7 @@ var wdbUpsertColumns = []string{
 	"block", "armor", "holy_res", "fire_res", "nature_res",
 	"frost_res", "shadow_res", "arcane_res",
 	"spellid_1", "spellid_2", "spellid_3", "spellid_4", "spellid_5",
+	"spelltrigger_1", "spelltrigger_2", "spelltrigger_3", "spelltrigger_4", "spelltrigger_5",
 	"bonding", "page_text", "page_language", "page_material",
 	"start_quest", "lock_id", "material", "sheath", "random_property",
 	"set_id", "max_durability", "area_bound", "map_bound", "duration",
@@ -257,7 +258,20 @@ var wdbUpsertColumns = []string{
 	"item_limit_category", "holiday_id", "random_suffix",
 }
 
-var upsertItemSQL string
+// A zero trigger can mean the client omitted it. Only update slots with
+// explicit triggers, even when other fields on the same item changed.
+// Prebuild the 32 possible update lists to keep SQL generation out of the row loop.
+var upsertItemSQL [1 << 5]string
+
+func triggerMask(r database.WorldItemTemplate) int {
+	mask := 0
+	for i, trigger := range [...]int32{r.Spelltrigger1, r.Spelltrigger2, r.Spelltrigger3, r.Spelltrigger4, r.Spelltrigger5} {
+		if trigger != 0 {
+			mask |= 1 << i
+		}
+	}
+	return mask
+}
 
 func init() {
 	placeholders := make([]string, len(wdbUpsertColumns))
@@ -265,20 +279,31 @@ func init() {
 		placeholders[i] = fmt.Sprintf("$%d", i+1)
 	}
 
-	var setClauses []string
-	for _, col := range wdbUpsertColumns[2:] { // skip "dataset_id" and "entry" (composite PK)
-		setClauses = append(setClauses, fmt.Sprintf("%s = EXCLUDED.%s", col, col))
+	for mask := range upsertItemSQL {
+		var setClauses []string
+		triggerBit := 1
+		for _, col := range wdbUpsertColumns[2:] { // skip "dataset_id" and "entry" (composite PK)
+			if strings.HasPrefix(col, "spelltrigger_") {
+				update := mask&triggerBit != 0
+				triggerBit <<= 1
+				if !update {
+					continue
+				}
+			}
+			setClauses = append(setClauses, fmt.Sprintf("%s = EXCLUDED.%s", col, col))
+		}
+
+		upsertItemSQL[mask] = fmt.Sprintf(
+			"INSERT INTO world_item_template (%s) VALUES (%s) ON CONFLICT (dataset_id, entry) DO UPDATE SET %s",
+			strings.Join(wdbUpsertColumns, ", "),
+			strings.Join(placeholders, ", "),
+			strings.Join(setClauses, ", "),
+		)
 	}
 
-	upsertItemSQL = fmt.Sprintf(
-		"INSERT INTO world_item_template (%s) VALUES (%s) ON CONFLICT (dataset_id, entry) DO UPDATE SET %s",
-		strings.Join(wdbUpsertColumns, ", "),
-		strings.Join(placeholders, ", "),
-		strings.Join(setClauses, ", "),
-	)
 }
 
-// rowArgs returns the parameter values for a WorldItemTemplate in the same
+// itemRowArgs returns the parameter values for a WorldItemTemplate in the same
 // order as wdbUpsertColumns.
 func itemRowArgs(datasetID uuid.UUID, r database.WorldItemTemplate) []any {
 	return []any{
@@ -301,6 +326,7 @@ func itemRowArgs(datasetID uuid.UUID, r database.WorldItemTemplate) []any {
 		r.Block, r.Armor, r.HolyRes, r.FireRes, r.NatureRes,
 		r.FrostRes, r.ShadowRes, r.ArcaneRes,
 		r.Spellid1, r.Spellid2, r.Spellid3, r.Spellid4, r.Spellid5,
+		r.Spelltrigger1, r.Spelltrigger2, r.Spelltrigger3, r.Spelltrigger4, r.Spelltrigger5,
 		r.Bonding, r.PageText, r.PageLanguage, r.PageMaterial,
 		r.StartQuest, r.LockID, r.Material, r.Sheath, r.RandomProperty,
 		r.SetID, r.MaxDurability, r.AreaBound, r.MapBound, r.Duration,
@@ -334,7 +360,7 @@ func upsertItems(ctx context.Context, pool database.DBTX, datasetID uuid.UUID, r
 		end := min(i+batchSize, len(rows))
 		batch := &pgx.Batch{}
 		for _, r := range rows[i:end] {
-			batch.Queue(upsertItemSQL, itemRowArgs(datasetID, r)...)
+			batch.Queue(upsertItemSQL[triggerMask(r)], itemRowArgs(datasetID, r)...)
 		}
 		br := pool.SendBatch(ctx, batch)
 		for range rows[i:end] {
