@@ -69,7 +69,7 @@ export function ItemFilterBar({ ctx, overrides, onChange }: ItemFilterBarProps) 
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="inline-flex h-7 items-center gap-1 rounded-full border border-dashed border-zinc-600 px-2.5 text-xs text-zinc-400 transition-colors hover:border-zinc-400 hover:text-zinc-200"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-dashed border-zinc-600 px-2.5 text-xs text-zinc-400 transition-colors hover:border-zinc-400 hover:text-zinc-200"
             >
               <Plus className="h-3 w-3" />
               Filter
@@ -138,7 +138,7 @@ function FilterChip({
           <button
             type="button"
             title={`Edit ${def.label.toLowerCase()} filter`}
-            className="h-full rounded-l-full pl-2.5 pr-1 outline-none hover:text-white focus-visible:underline"
+            className="h-full cursor-pointer rounded-l-full pl-2.5 pr-1 outline-none hover:text-white focus-visible:underline"
           >
             {itemFilterChipLabel(filter, ctx)}
           </button>
@@ -172,7 +172,7 @@ function FilterChip({
         type="button"
         aria-label={`Remove ${def.label.toLowerCase()} filter`}
         onClick={onRemove}
-        className="flex h-full items-center rounded-r-full pl-0.5 pr-2 text-zinc-400 outline-none hover:text-white focus-visible:text-white"
+        className="flex h-full cursor-pointer items-center rounded-r-full pl-0.5 pr-2 text-zinc-400 outline-none hover:text-white focus-visible:text-white"
       >
         <X className="h-3 w-3" />
       </button>

@@ -5,7 +5,6 @@ import {
   addableItemFilters,
   itemFilterChipLabel,
   itemFilterSearchParams,
-  wearableArmorTypes,
   type ItemFilterContext,
 } from "./itemFilters";
 
@@ -21,19 +20,6 @@ const chest = (classId?: number): ItemFilterContext => ({
 
 const labels = (ctx: ItemFilterContext, overrides = {}) =>
   activeItemFilters(ctx, overrides).map((f) => itemFilterChipLabel(f, ctx));
-
-describe("wearableArmorTypes", () => {
-  it("lists what a class can wear, heaviest first", () => {
-    expect(wearableArmorTypes(WARRIOR)).toEqual(["4", "3", "2", "1"]);
-    expect(wearableArmorTypes(SHAMAN)).toEqual(["3", "2", "1"]);
-    expect(wearableArmorTypes(MAGE)).toEqual(["1"]);
-  });
-
-  it("offers every type when the class is unknown", () => {
-    expect(wearableArmorTypes()).toEqual(["4", "3", "2", "1"]);
-    expect(wearableArmorTypes(0)).toEqual(["4", "3", "2", "1"]);
-  });
-});
 
 describe("item filters", () => {
   it("pre-selects the class's heaviest armor on armor slots", () => {
@@ -67,9 +53,9 @@ describe("item filters", () => {
     ]);
   });
 
-  it("drops armor selections the class cannot wear", () => {
+  it("offers every armor type regardless of class", () => {
     const active = activeItemFilters(chest(MAGE), { armor: ["4", "1"] });
-    expect(itemFilterSearchParams(active).subclass).toBe("1");
+    expect(itemFilterSearchParams(active).subclass).toBe("4,1");
   });
 
   it("treats freshly added, unset filters as no filter", () => {

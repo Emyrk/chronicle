@@ -79,7 +79,7 @@ const ARMOR_LABELS: Record<string, string> = {
 };
 const ALL_ARMOR = ["4", "3", "2", "1"] as const;
 
-/** Heaviest armor subclass each class can wear; everything lighter is wearable too. */
+/** Heaviest armor subclass each class can wear: the picker's default. */
 const HEAVIEST_ARMOR: Record<number, number> = {
   [CLASS_NAME_TO_ID.WARRIOR]: 4,
   [CLASS_NAME_TO_ID.PALADIN]: 4,
@@ -93,16 +93,6 @@ const HEAVIEST_ARMOR: Record<number, number> = {
   [CLASS_NAME_TO_ID.WARLOCK]: 1,
 };
 
-/**
- * Armor subclasses a class can wear, heaviest first. An unknown class gets
- * every type.
- */
-export function wearableArmorTypes(classId?: number): string[] {
-  const heaviest = classId != null ? HEAVIEST_ARMOR[classId] : undefined;
-  if (heaviest == null) return [...ALL_ARMOR];
-  return ALL_ARMOR.filter((type) => Number(type) <= heaviest);
-}
-
 // ─── Registry ────────────────────────────────────────────────
 
 export const ITEM_FILTERS: readonly ItemFilterDef[] = [
@@ -111,11 +101,8 @@ export const ITEM_FILTERS: readonly ItemFilterDef[] = [
     kind: "choice",
     label: "Armor type",
     available: (ctx) => ARMOR_SLOTS.has(ctx.slotIndex),
-    options: (ctx) =>
-      wearableArmorTypes(ctx.classId).map((value) => ({
-        value,
-        label: ARMOR_LABELS[value],
-      })),
+    options: () =>
+      ALL_ARMOR.map((value) => ({ value, label: ARMOR_LABELS[value] })),
   },
   {
     id: "quality",
@@ -146,8 +133,8 @@ export const ITEM_FILTERS: readonly ItemFilterDef[] = [
 
 /**
  * Filters applied before the user touches anything. A known class starts
- * on its heaviest armor type — the lighter wearable types stay one click
- * away in the chip, and unwearable ones are not offered at all.
+ * on its heaviest armor type; every other type stays one click away in
+ * the chip.
  */
 export function defaultItemFilters(
   ctx: ItemFilterContext,
@@ -165,7 +152,7 @@ function normalize(
     const n = typeof value === "number" && Number.isInteger(value) ? value : 0;
     return Math.max(0, Math.min(n, def.max(ctx)));
   }
-  // Drop selections the context no longer offers (the class changed).
+  // Drop values the filter does not offer.
   const allowed = new Set(def.options(ctx).map((option) => option.value));
   return (Array.isArray(value) ? value : []).filter((v: string) =>
     allowed.has(v),

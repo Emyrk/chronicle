@@ -71,8 +71,8 @@ interface ItemPickerPanelProps {
    */
   characterLevel?: number;
   /**
-   * WoW numeric class ID of the list. Narrows the armor filter to what the
-   * class can wear and pre-selects its heaviest type.
+   * WoW numeric class ID of the list. Pre-selects the armor filter to the
+   * class's heaviest type.
    */
   classId?: number;
 }
