@@ -110,6 +110,8 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 	// ── Nightmare of Ursol content (Turtle, OctoWoW) ───────────────
 	if flavor.Has(database.FlavorNightmareOfUrsol) {
 		cres = append(cres, characters.CreatureFactories(
+			// Blackwing Lair
+			NewShadowflameJet,
 			// Zul'Gurub
 			NewPortalOfMadness,
 			// Timbermaw Hold

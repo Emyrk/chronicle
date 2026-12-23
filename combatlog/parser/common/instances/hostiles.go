@@ -1433,6 +1433,10 @@ func BlackwingLairHostiles(fl database.WoWFlavor) *identifier.Identifier {
 	id := identifier.NewIdentifier(hostile)
 	id.AddEntryId(10162, Identity{Name: "Lord Victor Nefarius", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown})
 	id.AddEntryId(14453, Identity{Name: "Orb of Domination", Category: unitdb.CategoryScriptedObject, Affiliation: types.AffiliationUnknown})
+	if fl.Has(database.FlavorNightmareOfUrsol) {
+		// These fire elementals run toward players but do not drive fight detection.
+		id.AddEntryId(29476, Identity{Name: "Shadowflame Jet", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile})
+	}
 	return id
 }
 

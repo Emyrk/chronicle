@@ -2,6 +2,10 @@ package instances
 
 import (
 	"testing"
+	"time"
+
+	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
+	"github.com/Emyrk/chronicle/combatlog/parser/vanilla/creatures"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
@@ -52,5 +56,51 @@ func TestBWLPassiveIdentities(t *testing.T) {
 		require.Empty(t, result.UnknownUnits)
 		require.Equal(t, unitdb.CategoryOrdinary, result.UnitCategories[creatureGUID(10162, 1)])
 		require.Equal(t, unitdb.CategoryScriptedObject, result.UnitCategories[creatureGUID(14453, 1)])
+	}
+}
+
+func TestUrsolBWLShadowflameJet(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol}
+	idf := BlackwingLairFactory.Hostiles(flavor)
+	jet, err := guid.FromString("0xF130007324895953")
+	require.NoError(t, err)
+	require.Equal(t, unitdb.CategoryOrdinary, idf.UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryOrdinary, BlackwingLairHostiles(database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol, database.FlavorOctoWoW}).UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryUnknown, BlackwingLairHostiles(database.WoWFlavor{database.FlavorOctoWoW}).UnitCategory(jet))
+	require.Equal(t, Identity{Name: "Shadowflame Jet", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, idf.IdentifyUnit(jet))
+	require.True(t, idf.IdentifyUnit(jet).CanBattle())
+	require.Equal(t, unitdb.CategoryUnknown, BlackwingLairHostiles(database.WoWFlavor{database.FlavorVanilla}).UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryUnknown, MoltenCoreIdentifier(flavor).UnitCategory(jet))
+	require.Equal(t, unitdb.CategoryOrdinary, idf.UnitCategory(0xF150007324895953))
+	require.Equal(t, unitdb.CategoryUnknown, idf.UnitCategory(0xF110007324895953))
+	require.Equal(t, unitdb.CategoryUnknown, idf.UnitCategory(0xF140007324895953))
+
+	h := &Hookable{units: unitdb.New(flavor), Identifier: idf}
+	msg := &messages.Unit{Info: unitinfo.Info{Guid: jet}}
+	h.units.Update(msg.Info)
+	h.ObserveUnits(msg)
+	result, err := h.Finalize(t.Context())
+	require.NoError(t, err)
+	require.Empty(t, result.UnknownUnits)
+	require.Equal(t, unitdb.CategoryOrdinary, result.UnitCategories[jet])
+}
+
+func TestUrsolShadowflameJetNeverActive(t *testing.T) {
+	t.Parallel()
+	now := time.Unix(1, 0)
+	jet := guid.GUID(0xF130007324895953)
+	player := guid.GUID(1)
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorNightmareOfUrsol, database.FlavorOctoWoW}
+	all := characters.NewCharacters(unitdb.New(flavor), creatures.VanillaCharacterFactories(flavor), BlackwingLairHostiles(flavor))
+	char, _ := all.Add(jet, now)
+	require.IsType(t, characters.NeverActive{}, char)
+	for _, msg := range []messages.Message{
+		&messages.SpellGo{MessageBase: messages.Base(now), Caster: jet, Target: &jet},
+		&messages.Damage{MessageBase: messages.Base(now), Caster: &jet, Target: player, Amount: 525},
+	} {
+		require.NoError(t, char.Process(msg))
+		require.False(t, char.IsActive())
+		require.Empty(t, char.Periods())
 	}
 }
