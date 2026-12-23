@@ -26,10 +26,7 @@ func NewTracker(units *unitdb.Units, identifier unitdb.CategoryIdentifier) *Trac
 
 func (t *Tracker) ProcessMessage(_ bool, _ uuid.UUID, m messages.Message) error {
 	slain, ok := m.(*messages.Slain)
-	if !ok || slain.Killer == nil {
-		return nil
-	}
-	if !isVanillaCritter(slain.Victim) && t.units.Category(slain.Victim, t.identifier) != unitdb.CategoryCritter {
+	if !ok || slain.Killer == nil || t.units.Category(slain.Victim, t.identifier) != unitdb.CategoryCritter {
 		return nil
 	}
 	t.increment(*slain.Killer, CrittersKilled)

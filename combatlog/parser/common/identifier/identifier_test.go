@@ -14,7 +14,7 @@ import (
 func TestUnitCategories(t *testing.T) {
 	t.Parallel()
 	units := unitdb.New(database.WoWFlavor{})
-	zone := NewIdentifier(map[uint32]Identity{1: {Boss: true}, 2: {Name: "Ordinary"}, 3: {Boss: true, Category: unitdb.CategoryGuardian}, 4: {Category: unitdb.CategoryScriptedObject}})
+	zone := NewIdentifier(map[uint32]Identity{5: {Boss: true}, 2: {Name: "Ordinary"}, 3: {Boss: true, Category: unitdb.CategoryGuardian}, 4: {Category: unitdb.CategoryScriptedObject}})
 	otherZone := NewIdentifier(map[uint32]Identity{})
 	for _, test := range []struct {
 		id       guid.GUID
@@ -25,7 +25,7 @@ func TestUnitCategories(t *testing.T) {
 		{creatureGUID(176296), unitdb.CategoryUnknown},
 		{guid.GUID(0xF110000000000001 | uint64(176297)<<24), unitdb.CategoryUnknown},
 		{0, unitdb.CategoryUnknown}, {1, unitdb.CategoryPlayer},
-		{creatureGUID(1), unitdb.CategoryOrdinary}, {creatureGUID(2), unitdb.CategoryOrdinary},
+		{creatureGUID(5), unitdb.CategoryOrdinary}, {creatureGUID(2), unitdb.CategoryOrdinary},
 		{creatureGUID(2914), unitdb.CategoryCritter}, {creatureGUID(5925), unitdb.CategoryTotem},
 		{creatureGUID(11859), unitdb.CategoryDemon}, {creatureGUID(12345), unitdb.CategoryUnknown},
 		{guid.GUID(0xF110000000000001 | uint64(164839)<<24), unitdb.CategoryTrap},
@@ -35,15 +35,15 @@ func TestUnitCategories(t *testing.T) {
 	}
 	require.Equal(t, unitdb.CategoryObject, units.Category(guid.GUID(0xF11002B0A84D39A5)))
 	require.False(t, zone.IdentifyUnit(guid.GUID(0xF11002B0A84D39A5)).CanBattle())
-	require.True(t, zone.IdentifyUnit(creatureGUID(1)).Boss)
+	require.True(t, zone.IdentifyUnit(creatureGUID(5)).Boss)
 	require.True(t, zone.IdentifyUnit(creatureGUID(3)).Boss)
 	require.Equal(t, unitdb.CategoryUnknown, units.Category(creatureGUID(3), otherZone))
 	owner := guid.GUID(1)
 	unknown := creatureGUID(12345)
 	units.Update(unitinfo.Info{Guid: unknown, Name: "Named summon", Owner: &owner, Affiliation: types.AffiliationFriendly})
 	require.Equal(t, unitdb.CategoryUnknown, units.Category(unknown, zone))
-	require.Equal(t, unitdb.CategoryUnknown, units.Category(creatureGUID(1), otherZone))
-	require.Equal(t, unitdb.CategoryOrdinary, units.Category(creatureGUID(1), zone))
+	require.Equal(t, unitdb.CategoryUnknown, units.Category(creatureGUID(5), otherZone))
+	require.Equal(t, unitdb.CategoryOrdinary, units.Category(creatureGUID(5), zone))
 }
 func creatureGUID(entryID uint32) guid.GUID {
 	return guid.GUID(0xF130000000000001 | uint64(entryID&0xFFFFFF)<<24)

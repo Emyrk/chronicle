@@ -65,7 +65,9 @@ func TestPlaguelandsStockIdentities(t *testing.T) {
 					require.Equal(t, want, got, "entry %d GUID %s flavor %v", entry, id, flavor)
 					require.Equal(t, want.Affiliation == types.AffiliationHostile || want.Affiliation == types.AffiliationNeutral, idf.IdentifyUnit(id).CanBattle())
 					require.Equal(t, category, idf.UnitCategory(id))
-					if id.IsPet() {
+					if id.IsCreature() && identity.Category == unitdb.CategoryCritter {
+						outside = unitdb.CategoryCritter
+					} else if id.IsPet() {
 						category, outside = unitdb.CategoryPet, unitdb.CategoryPet
 					}
 					require.Equal(t, category, units.Category(id, idf))

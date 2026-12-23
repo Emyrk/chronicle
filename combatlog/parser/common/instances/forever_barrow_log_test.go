@@ -75,7 +75,9 @@ func TestBarrowDeepsLogIdentities(t *testing.T) {
 					require.False(t, idf.IdentifyUnit(id).Boss)
 					require.Empty(t, idf.IdentifyUnit(id).EncounterName)
 					outside := unitdb.CategoryUnknown
-					if id.IsPet() {
+					if entry == 16068 && id.IsCreature() {
+						outside = unitdb.CategoryCritter // Larva is a shared Vanilla critter.
+					} else if id.IsPet() {
 						outside = unitdb.CategoryPet
 					}
 					require.Equal(t, outside, units.Category(id), "must not leak into global categories")
@@ -99,9 +101,12 @@ func TestBarrowDeepsLogIdentities(t *testing.T) {
 						category = unitdb.CategoryOrdinary
 					}
 				}
+				if entry == 16068 {
+					category = unitdb.CategoryCritter
+				}
 				require.Contains(t, result.PersistedUnits, id)
 				require.Equal(t, category, result.UnitCategories[id])
-				if matched {
+				if matched || entry == 16068 {
 					require.NotContains(t, result.UnknownUnits, entry)
 				} else {
 					require.Equal(t, 1, result.UnknownUnits[entry].Count)
