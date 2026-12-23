@@ -2,9 +2,8 @@ package critters
 
 import "github.com/Emyrk/chronicle/combatlog/parser/guid"
 
-// ClassicDB 1.12.1 z2815: creature_template entries with CreatureType = 8.
+// ClassicDB 1.12.1 z2815: creature_template entries with CreatureType = 8, excluding the GM waypoint and wisps.
 var critters = map[uint32]string{
-	1:     "Waypoint (Only GM can see it)",
 	385:   "Horse",
 	582:   "Old Blanchy",
 	620:   "Chicken",
@@ -25,7 +24,6 @@ var critters = map[uint32]string{
 	2914:  "Snake",
 	3300:  "Adder",
 	3444:  "Dig Rat",
-	3681:  "Wisp",
 	3835:  "Biletoad",
 	4075:  "Rat",
 	4076:  "Roach",
@@ -75,12 +73,10 @@ var critters = map[uint32]string{
 	12298: "Sickly Deer",
 	12299: "Cured Deer",
 	12383: "Nibbles",
-	12861: "Wisp (Ghost Visual Only)",
 	13016: "Deeprun Rat",
 	13017: "Enthralled Deeprun Rat",
 	13321: "Frog",
 	13338: "Core Rat",
-	14361: "Shen'dralar Wisp",
 	14681: "Transporter Malfunction",
 	14801: "Wild Polymorph Target",
 	14881: "Spider",

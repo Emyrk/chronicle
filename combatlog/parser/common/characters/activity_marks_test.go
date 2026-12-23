@@ -18,7 +18,7 @@ func TestIgnoreActivityMarkPreventsDamageBump(t *testing.T) {
 	t.Parallel()
 
 	chars := NewCharacters(unitdb.New(database.WoWFlavor{}), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
-	boss := guid.GUID(0xF130000005000001)
+	boss := guid.GUID(0xF130000001000001)
 	player := guid.GUID(1)
 	start := time.Date(2026, time.August, 9, 12, 0, 0, 0, time.UTC)
 
@@ -52,7 +52,7 @@ func TestExplicitEncounterSuppressesNonBossTimeoutAndEndsActiveCharacters(t *tes
 	t.Parallel()
 
 	chars := NewCharacters(unitdb.New(database.WoWFlavor{}), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
-	boss := guid.GUID(0xF130000005000001)
+	boss := guid.GUID(0xF130000001000001)
 	player := guid.GUID(1)
 	start := time.Date(2026, time.September, 8, 12, 0, 0, 0, time.UTC)
 
@@ -97,7 +97,7 @@ func TestExplicitEncounterSuppressesNonBossTimeoutAndEndsActiveCharacters(t *tes
 func TestIgnoreActivityOverridesExplicitMarks(t *testing.T) {
 	t.Parallel()
 	chars := NewCharacters(unitdb.New(database.WoWFlavor{}), nil, identifier.NewIdentifier(map[uint32]identifier.Identity{}))
-	boss := guid.GUID(0xF130000005000001)
+	boss := guid.GUID(0xF130000001000001)
 	player := guid.GUID(1)
 	start := time.Date(2026, time.August, 9, 12, 0, 0, 0, time.UTC)
 	damage := &messages.Damage{MessageBase: messages.Base(start), Caster: &boss, Target: player, Amount: 1}
