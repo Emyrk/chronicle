@@ -136,3 +136,24 @@ func TestApplyEquipSpellRowStatsCombatBonuses(t *testing.T) {
 		})
 	}
 }
+
+func TestEquipDamageSchools(t *testing.T) {
+	t.Parallel()
+
+	var sim chroniclesdk.SimItem
+	applyEquipSpellRowStats(spellRow(
+		equipAura(chrondbc.AuraEffectModDamageDone, 9, 0x10), // Frost
+		equipAura(chrondbc.AuraEffectModDamageDone, 6, 0x24), // Fire and Shadow
+		equipAura(chrondbc.AuraEffectModDamageDone, 3, 0x7f), // All schools
+		equipAura(chrondbc.AuraEffectModDamageDone, 5, 1),    // Physical only
+	), &sim)
+	want := []chroniclesdk.ItemStat{
+		{Type: 1004, Value: 10},
+		{Type: 1002, Value: 7},
+		{Type: 1005, Value: 7},
+		{Type: itemModSpellDamage, Value: 4},
+	}
+	if !slices.Equal(sim.Stats, want) {
+		t.Fatalf("stats = %+v, want %+v", sim.Stats, want)
+	}
+}

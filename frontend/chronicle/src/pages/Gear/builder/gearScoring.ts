@@ -80,6 +80,13 @@ export const STAT_KEYS: readonly StatKeyDef[] = [
 
   // Spell damage (42) is the pre-Wrath equivalent of spell power (45).
   { key: "spell_power", label: "Spell power", group: "Spell", itemMods: [42, 45] },
+  // Internal SimItem IDs in school-mask order (see item_sim.go).
+  { key: "holy_damage", label: "Holy damage", group: "Spell", itemMods: [1001] },
+  { key: "fire_damage", label: "Fire damage", group: "Spell", itemMods: [1002] },
+  { key: "nature_damage", label: "Nature damage", group: "Spell", itemMods: [1003] },
+  { key: "frost_damage", label: "Frost damage", group: "Spell", itemMods: [1004] },
+  { key: "shadow_damage", label: "Shadow damage", group: "Spell", itemMods: [1005] },
+  { key: "arcane_damage", label: "Arcane damage", group: "Spell", itemMods: [1006] },
   { key: "healing", label: "Healing power", group: "Spell", itemMods: [41] },
   { key: "mp5", label: "Mana per 5", group: "Spell", itemMods: [43] },
   {
