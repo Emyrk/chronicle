@@ -68,9 +68,38 @@ func TestTransformV22IgnoresOpenWorldCopies(t *testing.T) {
 func TestV22CreatureCopySplitsInstances(t *testing.T) {
 	t.Parallel()
 
+	state := parseDalaranCopies(t, dalaranTwoCopiesLog)
+	require.Len(t, state.Instances, 2)
+	require.EqualValues(t, 20131, state.Instances[0].CurrentZone.CopyID)
+	require.EqualValues(t, 86097, state.Instances[1].CurrentZone.CopyID)
+	// The boss pull in the second reset must stay with the second copy.
+	require.Same(t, state.Instances[1], state.CurrentInstance)
+}
+
+func TestV22CopyAfterLeavingDungeon(t *testing.T) {
+	t.Parallel()
+	lines := append([]string{}, dalaranTwoCopiesLog[:4]...)
+	lines = append(lines, `11/16/2026 00:00:00.0000  ZONE_CHANGE,0,"Eastern Kingdoms",0`)
+	lines = append(lines, dalaranTwoCopiesLog[4:]...)
+	state := parseDalaranCopies(t, lines)
+	require.Len(t, state.Instances, 2)
+	require.EqualValues(t, 20131, state.Instances[0].CurrentZone.CopyID)
+	require.EqualValues(t, 86097, state.CurrentInstance.CurrentZone.CopyID)
+
+	// Leaving without resetting must still resume the original run.
+	for i, line := range lines {
+		lines[i] = strings.ReplaceAll(line, "-86097-", "-20131-")
+	}
+	state = parseDalaranCopies(t, lines)
+	require.Len(t, state.Instances, 1)
+	require.Same(t, state.Instances[0], state.CurrentInstance)
+}
+
+func parseDalaranCopies(t *testing.T, lines []string) *encounters.State {
+	t.Helper()
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	reg := registry.RegistryForFlavor(logger, database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever})
-	p, err := New(t.Context(), logger, strings.NewReader(strings.Join(dalaranTwoCopiesLog, "\n")), hermesProxyTestDB{}, hermesProxyTestDB{}, reg, database.LogFormatV22Cleu)
+	p, err := New(t.Context(), logger, strings.NewReader(strings.Join(lines, "\n")), hermesProxyTestDB{}, hermesProxyTestDB{}, reg, database.LogFormatV22Cleu)
 	require.NoError(t, err)
 
 	state := encounters.New(t.Context(), logger, reg)
@@ -86,9 +115,5 @@ func TestV22CreatureCopySplitsInstances(t *testing.T) {
 		}
 	}
 
-	require.Len(t, state.Instances, 2)
-	require.EqualValues(t, 20131, state.Instances[0].CurrentZone.CopyID)
-	require.EqualValues(t, 86097, state.Instances[1].CurrentZone.CopyID)
-	// The boss pull in the second reset must stay with the second copy.
-	require.Same(t, state.Instances[1], state.CurrentInstance)
+	return state
 }

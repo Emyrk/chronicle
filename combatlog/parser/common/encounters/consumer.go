@@ -333,9 +333,13 @@ func (s *State) Zone(z messages.Zone) {
 			return
 		}
 	case zone.InfoUpdated:
-		// Late-arriving difficulty info: propagate to current instance without
-		// creating a new hookable.
 		if s.CurrentInstance != nil {
+			// Re-entry can provisionally select an old run before the first
+			// creature reveals which copy we actually entered.
+			if s.CurrentInstance.CurrentZone.CopyDiffers(s.CurrentZone.Zone) {
+				s.matchOrCreateInstance(z)
+				return
+			}
 			s.CurrentInstance.UpdateZoneDifficulty(s.CurrentZone.Zone)
 			s.logger.Info("Updated zone difficulty info",
 				slog.String("zone_name", z.Name),
