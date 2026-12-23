@@ -1485,8 +1485,10 @@ func TestFinalizePlayerCountersDuringDowntime(t *testing.T) {
 	pet, npc := creatureGUID(5000, 1), creatureGUID(5000, 2)
 	db.Update(unitinfo.Info{Guid: pet, Owner: &player})
 	base := time.Unix(1000, 0)
+	// AQ40 Beetle, Naxxramas Larva and Mr. Bigglesworth, then two uncredited snakes.
+	entries := []uint32{15475, 16068, 16998, 2914, 2914}
 	for i, killer := range []*guid.GUID{&player, &pet, &other, nil, &npc} {
-		require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(time.Duration(i) * time.Second)), Victim: creatureGUID(2914, uint32(i+1)), Killer: killer}))
+		require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(time.Duration(i) * time.Second)), Victim: creatureGUID(entries[i], uint32(i+1)), Killer: killer}))
 		require.False(t, h.FightActive())
 	}
 	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(base.Add(time.Minute)), Victim: npc, Killer: &player}))
