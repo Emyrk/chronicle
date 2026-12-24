@@ -86,23 +86,24 @@ type ItemSetPieceInfo struct {
 
 // ItemSearchResult is a lightweight item summary for search results.
 type ItemSearchResult struct {
-	Entry             int32   `json:"entry"`
-	Name              string  `json:"name"`
-	Quality           int32   `json:"quality"`
-	InventoryType     int32   `json:"inventory_type"`
-	Class             int32   `json:"class"`
-	SubClass          int32   `json:"subclass"`
-	ItemLevel         int32   `json:"item_level"`
-	RequiredLevel     int32   `json:"required_level"`
-	Delay             int32   `json:"delay"`
-	DmgMin1           float64 `json:"dmg_min1"`
-	DmgMax1           float64 `json:"dmg_max1"`
-	ContainerSlots    int32   `json:"container_slots"`
-	RequiredSkill     int32   `json:"required_skill"`
-	RequiredSkillRank int32   `json:"required_skill_rank"`
-	Armor             int32   `json:"armor"`
-	GemEnchantID      int32   `json:"gem_enchant_id,omitempty"`
-	Icon              string  `json:"icon"`
+	Sim               *SimItem `json:"sim,omitempty"`
+	Entry             int32    `json:"entry"`
+	Name              string   `json:"name"`
+	Quality           int32    `json:"quality"`
+	InventoryType     int32    `json:"inventory_type"`
+	Class             int32    `json:"class"`
+	SubClass          int32    `json:"subclass"`
+	ItemLevel         int32    `json:"item_level"`
+	RequiredLevel     int32    `json:"required_level"`
+	Delay             int32    `json:"delay"`
+	DmgMin1           float64  `json:"dmg_min1"`
+	DmgMax1           float64  `json:"dmg_max1"`
+	ContainerSlots    int32    `json:"container_slots"`
+	RequiredSkill     int32    `json:"required_skill"`
+	RequiredSkillRank int32    `json:"required_skill_rank"`
+	Armor             int32    `json:"armor"`
+	GemEnchantID      int32    `json:"gem_enchant_id,omitempty"`
+	Icon              string   `json:"icon"`
 }
 
 // DBCUploadResponse is the response from uploading a DBC file.

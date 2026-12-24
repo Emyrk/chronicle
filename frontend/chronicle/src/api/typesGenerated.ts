@@ -4115,6 +4115,7 @@ export interface ItemResistance {
  * ItemSearchResult is a lightweight item summary for search results.
  */
 export interface ItemSearchResult {
+    readonly sim?: SimItem;
     readonly entry: number;
     readonly name: string;
     readonly quality: number;

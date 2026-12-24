@@ -10,6 +10,7 @@ import {
   parseWeights,
   scoreItem,
   scoreItems,
+  topPointItems,
   STAT_KEYS,
   unknownWeightKeys,
   weaponDps,
@@ -268,4 +269,16 @@ describe("school damage weights", () => {
     expect(scoreItem(item, { spell_power: 1, shadow_damage: 1 })).toBe(25);
     expect(scoreItem(item, { frost_damage: 0.5 })).toBe(15);
   });
+});
+
+it.each([20, 25])("ranks the full slot before limiting to %i items", (limit) => {
+  const candidates = Array.from({ length: 26 }, (_, i) => ({
+    sim: simItem({ name: `Trinket ${i}`, armor: i === 0 ? 42 : 29 }),
+  }));
+  const whip = { sim: simItem({ name: "Whip of Encouragement", item_level: 65, armor: 30 }) };
+  candidates.push(whip);
+  const results = topPointItems(candidates, { armor: 0.1 }, limit);
+  expect(results).toHaveLength(limit);
+  expect(results[1]).toBe(whip);
+  expect(candidates.at(-1)).toBe(whip);
 });

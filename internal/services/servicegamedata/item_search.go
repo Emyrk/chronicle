@@ -2,6 +2,7 @@ package servicegamedata
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"strconv"
 	"strings"
@@ -9,6 +10,7 @@ import (
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
 	"github.com/Emyrk/chronicle/api/httpapi"
 	"github.com/Emyrk/chronicle/database"
+	"github.com/Emyrk/chronicle/database/spelldb"
 	"github.com/Emyrk/chronicle/internal/services/servicedbstore"
 )
 
@@ -81,6 +83,20 @@ func (s *Service) handleSearchItems(w http.ResponseWriter, r *http.Request) {
 		ItemSubclasses:   parseIntList(r.URL.Query().Get("subclass")),
 	}
 	switch sortParam {
+	case "score":
+		// Only equipment pickers may request the full candidate set.
+		if len(slots) == 0 || len(slots) > 4 {
+			badRequest(ctx, w, "Points sorting requires one equipment slot.")
+			return
+		}
+		for _, slot := range slots {
+			if slot <= 0 || slot > 28 {
+				badRequest(ctx, w, "Invalid equipment slot.")
+				return
+			}
+		}
+		params.ScoreCandidates = true
+		params.ItemLevelDesc = true // tie breaker
 	case "item_level_desc":
 		params.ItemLevelDesc = true
 	case "item_level_asc":
@@ -122,6 +138,60 @@ func (s *Service) handleSearchItems(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
+	if params.ScoreCandidates && len(results) > 0 {
+		if err := attachScoreCandidates(ctx, db, results); err != nil {
+			httpapi.InternalServerError(w, err)
+			return
+		}
+	}
 	w.Header().Set("Cache-Control", "public, max-age=3600")
 	httpapi.Write(ctx, w, http.StatusOK, results)
+}
+
+// Load the same stats as /sim/item in batches, not one request per candidate.
+func attachScoreCandidates(ctx context.Context, db database.Store, results []chroniclesdk.ItemSearchResult) error {
+	datasetID := datasetIDFromContext(ctx)
+	entries := make([]int32, len(results))
+	byID := make(map[int32]*chroniclesdk.ItemSearchResult, len(results))
+	for i, result := range results {
+		entries[i] = result.Entry
+		byID[result.Entry] = &results[i]
+	}
+	items, err := db.GetItemTemplatesByEntries(ctx, database.GetItemTemplatesByEntriesParams{DatasetID: datasetID, Entries: entries})
+	if err != nil {
+		return err
+	}
+	var ids []int32
+	recipients := make(map[int32][]*chroniclesdk.SimItem)
+	for _, item := range items {
+		sim := buildSimItem(item)
+		byID[item.Entry].Sim = &sim
+		for _, spell := range sim.Spells {
+			if spell.Trigger != itemSpellTriggerEquip {
+				continue
+			}
+			if recipients[spell.SpellID] == nil {
+				ids = append(ids, spell.SpellID)
+			}
+			recipients[spell.SpellID] = append(recipients[spell.SpellID], &sim)
+		}
+		sim.Spells = nil // proc details are not needed for scoring
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	rows, err := db.ListItemEquipEffects(ctx, database.ListItemEquipEffectsParams{DatasetID: datasetID, SpellIds: ids})
+	if err != nil {
+		return err
+	}
+	for _, row := range rows {
+		var spell spelldb.SpellRow
+		if err := json.Unmarshal([]byte(row.EffectsJson), &spell.Effects); err != nil {
+			return err
+		}
+		for _, sim := range recipients[row.SpellID] {
+			applyEquipSpellRowStats(&spell, sim)
+		}
+	}
+	return nil
 }
