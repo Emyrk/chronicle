@@ -38,8 +38,8 @@ func parseIntList(s string) []int32 {
 	return out
 }
 
-// Invalid or non-positive ceilings disable the corresponding SQL filter.
-func parseLevelCeiling(value string) int32 {
+// Invalid or non-positive values disable the corresponding SQL filter.
+func parsePositiveInt32(value string) int32 {
 	level, err := strconv.ParseInt(value, 10, 32)
 	if err != nil || level < 1 {
 		return 0
@@ -74,8 +74,10 @@ func (s *Service) handleSearchItems(w http.ResponseWriter, r *http.Request) {
 		Qualities:        qualities,
 		InventoryTypes:   slots,
 		ItemClasses:      classes,
-		MaxRequiredLevel: parseLevelCeiling(r.URL.Query().Get("max_required_level")),
-		MaxItemLevel:     parseLevelCeiling(r.URL.Query().Get("max_item_level")),
+		MaxRequiredLevel: parsePositiveInt32(r.URL.Query().Get("max_required_level")),
+		MaxItemLevel:     parsePositiveInt32(r.URL.Query().Get("max_item_level")),
+		EquipClassMask:   parsePositiveInt32(r.URL.Query().Get("equip_class_mask")),
+		WeaponSubclasses: parseIntList(r.URL.Query().Get("weapon_subclasses")),
 		ItemSubclasses:   parseIntList(r.URL.Query().Get("subclass")),
 	}
 	switch sortParam {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { AlertTriangle, LoaderCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -18,10 +18,10 @@ import { ItemIcon } from "@/components/ui/ItemIcon/ItemIcon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { SLOT_INVENTORY_TYPES } from "./gearListModel";
 import { ItemFilterBar } from "./ItemFilterBar";
 import {
   activeItemFilters,
+  equipmentSearchParams,
   itemFilterSearchParams,
   type ItemFilterContext,
   type ItemFilterOverrides,
@@ -71,8 +71,7 @@ interface ItemPickerPanelProps {
    */
   characterLevel?: number;
   /**
-   * WoW numeric class ID of the list. Pre-selects the armor filter to the
-   * class's heaviest type.
+   * WoW numeric class ID of the list. Determines weapon eligibility and armor defaults.
    */
   classId?: number;
 }
@@ -119,11 +118,6 @@ export function ItemPickerPanel({
     activeItemFilters(filterCtx, filterOverrides),
   );
 
-  const slotFilter = useMemo(
-    () => (SLOT_INVENTORY_TYPES[slotIndex] ?? []).join(","),
-    [slotIndex],
-  );
-
   // "Points" is a client-side sort over the fetched page (the server
   // doesn't know the weights); fetch the page by item level and reorder.
   const scoreSort = sort === "score" && !!weights;
@@ -136,7 +130,7 @@ export function ItemPickerPanel({
     emptyBrowse || searchQuery.length >= 2
       ? {
           q: emptyBrowse ? "" : searchQuery,
-          slot: slotFilter,
+          ...equipmentSearchParams(filterCtx, filterOverrides),
           sort: serverSort,
           ...filterParams,
           allowEmpty: true,

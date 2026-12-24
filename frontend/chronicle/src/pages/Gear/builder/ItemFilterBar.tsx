@@ -193,7 +193,7 @@ function ChoiceEditor({
 }) {
   const options = def.options(ctx);
   return (
-    <div className="space-y-0.5">
+    <div className="space-y-0.5 max-h-64 overflow-y-auto styled-scrollbar">
       <p className="px-1.5 pb-1 text-3xs uppercase tracking-wide text-zinc-500">
         {def.label}
       </p>
