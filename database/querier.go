@@ -986,6 +986,7 @@ type sqlcQuerier interface {
 	// selected merely because windowed scoring uses a newer query version.
 	ListInstancesMissingParseReceiptWindowed(ctx context.Context, arg ListInstancesMissingParseReceiptWindowedParams) ([]ListInstancesMissingParseReceiptWindowedRow, error)
 	ListInstancesMissingTimeParseScores(ctx context.Context, arg ListInstancesMissingTimeParseScoresParams) ([]ListInstancesMissingTimeParseScoresRow, error)
+	ListItemEquipEffects(ctx context.Context, arg ListItemEquipEffectsParams) ([]ListItemEquipEffectsRow, error)
 	ListItemPricingRealms(ctx context.Context) ([]ListItemPricingRealmsRow, error)
 	// Display metadata for one page of guilds, looked up after ranking.
 	ListLeaderboardCareerGuildNames(ctx context.Context, guildIds []uuid.UUID) ([]ListLeaderboardCareerGuildNamesRow, error)

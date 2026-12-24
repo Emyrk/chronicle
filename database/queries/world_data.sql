@@ -150,7 +150,14 @@ ORDER BY
   CASE WHEN @required_level_desc::bool THEN wit.required_level END DESC,
   CASE WHEN @required_level_asc::bool THEN wit.required_level END ASC,
   wit.name ASC
-LIMIT 25;
+LIMIT CASE WHEN @score_candidates::bool THEN NULL ELSE 25 END;
+
+-- name: ListItemEquipEffects :many
+SELECT se.spell_id, json_agg(se ORDER BY se.effect_index, se.source_id)::text AS effects_json
+FROM dbc_spell_effects se
+WHERE se.dataset_id = @dataset_id AND se.spell_id = ANY(@spell_ids::int[])
+  AND se.difficulty_id = 0
+GROUP BY se.spell_id;
 
 -- name: SearchCreatureTemplates :many
 SELECT entry, name, subname, level_min, level_max,

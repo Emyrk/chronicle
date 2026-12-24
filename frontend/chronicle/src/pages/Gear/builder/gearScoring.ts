@@ -298,3 +298,13 @@ export function formatScore(score: number): string {
   const rounded = Math.round(score * 10) / 10;
   return String(rounded);
 }
+
+export function topPointItems<T extends { sim?: SimItem }>(
+  candidates: readonly T[], weights: StatWeights, limit: number,
+): T[] {
+  return candidates
+    .map(item => ({ item, score: item.sim ? scoreItem(item.sim, weights) : -Infinity }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ item }) => item);
+}

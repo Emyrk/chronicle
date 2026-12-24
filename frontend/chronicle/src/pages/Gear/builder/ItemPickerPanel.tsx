@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AlertTriangle, LoaderCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -33,6 +33,7 @@ import {
   evaluateTargets,
   formatScore,
   scoreItem,
+  topPointItems,
   type StatTarget,
   type StatWeights,
   type TargetEvaluation,
@@ -79,7 +80,7 @@ interface ItemPickerPanelProps {
 /**
  * Item search for one equipment slot: debounced name search pre-filtered
  * to the slot's inventory types, a filter builder (ItemFilterBar), and a
- * sort select. The backend caps results at 25.
+ * sort select. Points requires ranking the entire filtered slot.
  */
 export function ItemPickerPanel({
   slotIndex,
@@ -118,10 +119,8 @@ export function ItemPickerPanel({
     activeItemFilters(filterCtx, filterOverrides),
   );
 
-  // "Points" is a client-side sort over the fetched page (the server
-  // doesn't know the weights); fetch the page by item level and reorder.
   const scoreSort = sort === "score" && !!weights;
-  const serverSort = sort === "score" ? "item_level_desc" : sort;
+  const serverSort = sort === "score" && !weights ? "item_level_desc" : sort;
 
   // An empty query returns the slot's top items by the chosen sort — the
   // default picker view. One-character queries stay disabled.
@@ -138,9 +137,13 @@ export function ItemPickerPanel({
       : null,
   );
 
-  let results = emptyBrowse
-    ? (search.data ?? []).slice(0, 20)
-    : (search.data ?? []);
+  const limit = emptyBrowse ? 20 : 25;
+  const results = useMemo(() => {
+    const candidates = search.data ?? [];
+    return scoreSort && weights
+      ? topPointItems(candidates, weights, limit)
+      : candidates.slice(0, limit);
+  }, [search.data, scoreSort, weights, limit]);
   const observedPct = new Map(
     (trendsSlot?.items ?? []).map((i) => [i.item_id, i.percent]),
   );
@@ -151,11 +154,14 @@ export function ItemPickerPanel({
   const simItems = useSimItems(
     needsSimItems
       ? [
-          ...results.map((r) => r.entry),
+          ...results.filter((r) => !r.sim).map((r) => r.entry),
           ...(equippedItemId ? [equippedItemId] : []),
         ]
       : [],
   );
+  for (const item of results) {
+    if (item.sim) simItems.set(item.entry, item.sim);
+  }
   const scoreFor = (itemId: number): number | undefined => {
     if (!weights) return undefined;
     const sim = simItems.get(itemId);
@@ -175,12 +181,6 @@ export function ItemPickerPanel({
       targets,
     );
   };
-  if (scoreSort) {
-    results = [...results].sort(
-      (a, b) => (scoreFor(b.entry) ?? -1) - (scoreFor(a.entry) ?? -1),
-    );
-  }
-
   return (
     <div className="space-y-2">
       <div className="relative">

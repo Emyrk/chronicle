@@ -42420,6 +42420,44 @@ func (q *sqlQuerier) GetSpellItemEnchantmentByID(ctx context.Context, arg GetSpe
 	return i, err
 }
 
+const listItemEquipEffects = `-- name: ListItemEquipEffects :many
+SELECT se.spell_id, json_agg(se ORDER BY se.effect_index, se.source_id)::text AS effects_json
+FROM dbc_spell_effects se
+WHERE se.dataset_id = $1 AND se.spell_id = ANY($2::int[])
+  AND se.difficulty_id = 0
+GROUP BY se.spell_id
+`
+
+type ListItemEquipEffectsParams struct {
+	DatasetID uuid.UUID `db:"dataset_id" json:"dataset_id"`
+	SpellIds  []int32   `db:"spell_ids" json:"spell_ids"`
+}
+
+type ListItemEquipEffectsRow struct {
+	SpellID     int32  `db:"spell_id" json:"spell_id"`
+	EffectsJson string `db:"effects_json" json:"effects_json"`
+}
+
+func (q *sqlQuerier) ListItemEquipEffects(ctx context.Context, arg ListItemEquipEffectsParams) ([]ListItemEquipEffectsRow, error) {
+	rows, err := q.db.Query(ctx, listItemEquipEffects, arg.DatasetID, arg.SpellIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListItemEquipEffectsRow
+	for rows.Next() {
+		var i ListItemEquipEffectsRow
+		if err := rows.Scan(&i.SpellID, &i.EffectsJson); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const searchCreatureTemplates = `-- name: SearchCreatureTemplates :many
 SELECT entry, name, subname, level_min, level_max,
   health_min, health_max, mana_min, mana_max,
@@ -42611,7 +42649,7 @@ ORDER BY
   CASE WHEN $14::bool THEN wit.required_level END DESC,
   CASE WHEN $15::bool THEN wit.required_level END ASC,
   wit.name ASC
-LIMIT 25
+LIMIT CASE WHEN $16::bool THEN NULL ELSE 25 END
 `
 
 type SearchItemTemplatesParams struct {
@@ -42630,6 +42668,7 @@ type SearchItemTemplatesParams struct {
 	ItemLevelAsc      bool      `db:"item_level_asc" json:"item_level_asc"`
 	RequiredLevelDesc bool      `db:"required_level_desc" json:"required_level_desc"`
 	RequiredLevelAsc  bool      `db:"required_level_asc" json:"required_level_asc"`
+	ScoreCandidates   bool      `db:"score_candidates" json:"score_candidates"`
 }
 
 type SearchItemTemplatesRow struct {
@@ -42669,6 +42708,7 @@ func (q *sqlQuerier) SearchItemTemplates(ctx context.Context, arg SearchItemTemp
 		arg.ItemLevelAsc,
 		arg.RequiredLevelDesc,
 		arg.RequiredLevelAsc,
+		arg.ScoreCandidates,
 	)
 	if err != nil {
 		return nil, err
