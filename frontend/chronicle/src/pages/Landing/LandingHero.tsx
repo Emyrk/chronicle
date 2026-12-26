@@ -51,7 +51,7 @@ interface LandingHeroProps {
   currentMs?: number;
   /** The 3D replay's controls once it plays: the scrubber's play button and boss chips drive it. */
   playback?: HeroReplay | null;
-  /** Where the hero's install CTA points (the download band on desktop, the send-link form on phones). */
+  /** App route or page anchor for the hero's install CTA. */
   getSidekickHref: string;
   /** The Get Sidekick button's style (the site's default, or the landing's bright one). */
   ctaVariant?: "default" | "button-bright";

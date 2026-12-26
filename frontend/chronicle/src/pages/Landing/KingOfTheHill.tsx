@@ -267,7 +267,7 @@ function TimeToBeat({ throne, onExplore }: { throne: Throne; onExplore?: (target
         </button>
       )}
       <a
-        href={isMobile ? "#send-link" : "#get"}
+        href={isMobile ? "/download" : "#get"}
         onClick={() => trackFunnel("cta_sidekick", { placement: "koth" })}
         className="mt-auto inline-flex min-h-11 items-center justify-center rounded-[calc(var(--radius)-2px)] bg-[#e0b45c] px-4 text-sm font-semibold text-[#0c1322] no-underline hover:brightness-110 lg:min-h-9"
       >

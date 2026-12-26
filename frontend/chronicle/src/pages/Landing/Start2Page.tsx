@@ -1,6 +1,7 @@
 import { useHydrated } from "@/hooks/useHydrated";
 import { useHomeBootstrap, useHomeConfig } from "@/home/bootstrap";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useLandingFeatured } from "@/api/landingFeatured";
 import type { LandingFeaturedRun } from "@/api/typesGenerated";
 import { useSiteConfig } from "@/api/siteConfigQuery";
@@ -22,8 +23,6 @@ import { whenIdle } from "./whenIdle";
 const StartBelowFold = lazy(() => import("./StartBelowFold"));
 // The Explore modal: requested only when it opens.
 const Explore3DModal = lazy(() => import("./Explore3DModal"));
-
-const DISCORD_URL = "https://discord.gg/gz97ABFVAj";
 
 /** Bars in the meter strip under the replay below 900 px. */
 const PHONE_METER_ROWS = 3;
@@ -64,55 +63,6 @@ const STEPS = [
     body: "Minutes after you exit the game. Replay it, share it, argue about it.",
   },
 ];
-
-/** Phone install CTA: Sidekick runs on the gaming PC, so offer to send the link there. */
-function SendLinkSection() {
-  const [copied, setCopied] = useState(false);
-
-  // Not wired to a backend yet; a later car decides where the address goes.
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-  };
-
-  const copyLink = () => {
-    void navigator.clipboard?.writeText(`${window.location.origin}/`).then(() => setCopied(true));
-  };
-
-  return (
-    <section id="send-link" className="flex flex-col gap-3 border-b bg-card px-4 py-5 lg:hidden">
-      <h2 className="m-0 text-[22px] font-bold leading-tight">
-        Sidekick runs on the PC you play on. Send it there.
-      </h2>
-      <p className="m-0 text-[13px] leading-normal text-muted-foreground">
-        A tray app for Mac and Windows. We will send one link, nothing else.
-      </p>
-      <form className="flex flex-col gap-2" onSubmit={onSubmit}>
-        <label htmlFor="landing-send-link" className="text-xs text-muted-foreground">
-          Email or Discord handle
-        </label>
-        <input
-          id="landing-send-link"
-          type="text"
-          placeholder="you@example.com"
-          className="h-[46px] rounded-md border border-input bg-background px-3 text-[15px] text-foreground placeholder:text-muted-foreground"
-        />
-        <Button type="submit" variant="default" className="h-12 text-[15px] font-semibold">
-          Send me the download link
-        </Button>
-      </form>
-      <div className="flex gap-2">
-        <Button type="button" variant="outline" onClick={copyLink} className="h-11 flex-1 text-[13px]">
-          {copied ? "Link copied" : "Copy link"}
-        </Button>
-        <Button asChild variant="outline" className="h-11 flex-1 text-[13px]">
-          <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="no-underline">
-            Join the Discord
-          </a>
-        </Button>
-      </div>
-    </section>
-  );
-}
 
 function HowItWorks() {
   return (
@@ -365,7 +315,11 @@ export function Start2Page() {
           </div>
         )}
       </div>
-      <SendLinkSection />
+      <div className="border-b bg-card px-4 py-5 lg:hidden">
+        <Button asChild className="h-12 w-full text-[15px] font-semibold">
+          <Link to={getSidekickHref} className="no-underline">Download Sidekick</Link>
+        </Button>
+      </div>
       <HowItWorks />
       <BelowFold onExplore={openExplore} />
       {explore && !explore.hosted && exploreModal}
