@@ -98,6 +98,8 @@ import {
   validateSharedViewPayload,
 } from "./sharedViewImport";
 import { samePageState } from "./pageStateSync";
+import { partialRankingWindow } from "./EventsPanels/panelDuration";
+import { EXCLUDE_UNRANKED_DAMAGE_OPTION } from "./EventsPanels/DamageDone/damageDone.processor";
 import { updatePanelOptionState } from "./panelOptionState";
 import { InstanceHeader } from "./InstanceHeader";
 import { InstanceViewModeSwitch } from "./InstanceViewMode";
@@ -537,6 +539,7 @@ export function EncounterSidebar({
   selectedIds,
   activePhaseId,
   rankingWindowActive,
+  rankedDamage,
   onSelect,
   onSelectMany,
   onSelectPhase,
@@ -558,6 +561,7 @@ export function EncounterSidebar({
   selectedIds: string[];
   activePhaseId: string | null;
   rankingWindowActive: boolean;
+  rankedDamage?: boolean;
   onSelect: (id: string, mode: 'single' | 'toggle') => void;
   onSelectMany: (ids: string[]) => void;
   onSelectPhase: (range: EncounterOffsetRange, encounterId: string) => void;
@@ -875,6 +879,8 @@ export function EncounterSidebar({
           const isWipeOrReset = encounter.kill_type === "wipe" || encounter.kill_type === "reset";
           const killParse = encounter.kill_type === "clean" ? killParses?.get(encounter.id) : undefined;
           const phases = [...(encounter.phases ?? [])].sort((a, b) => a.order - b.order);
+          const partial = rankedDamage && isSelected && multipleEncountersSelected ? partialRankingWindow(encounter) : undefined;
+          const rankedPhase = partial && phases.find(p => p.start_offset_ms === partial.start_offset_ms && p.end_offset_ms === partial.end_offset_ms);
           const showExpandedPhases = isSelected && phases.length > 0 && !multipleEncountersSelected;
           const rankingWindow = isSelected && !multipleEncountersSelected ? encounter.ranking_window : undefined;
 
@@ -935,6 +941,12 @@ export function EncounterSidebar({
               </div>
               </KillParseTooltip>
 
+              {partial && (
+                <div className="flex items-center justify-between gap-1 pl-9 pr-3 pb-2 text-xs font-medium text-[color:var(--tertiary)]">
+                  <span>Ranked: {rankedPhase ? `P${rankedPhase.order + 1} only` : "Partial"}</span>
+                  <span className="font-mono">{formatDurationMs(partial.end_offset_ms - partial.start_offset_ms)}</span>
+                </div>
+              )}
               {showExpandedPhases && (
                 <EncounterPhaseStrip
                   encounter={encounter}
@@ -4785,6 +4797,9 @@ function InstancePageViewContent({
             selectedIds={selectedIds}
             activePhaseId={activePhaseId}
             rankingWindowActive={rankingWindowActive}
+            rankedDamage={!activePageType && activeLayoutItems.some(({ id }) =>
+              panelTypesByID[id] === "damage_done" && panelOptionsByID[id]?.split(",").includes(EXCLUDE_UNRANKED_DAMAGE_OPTION)
+            )}
             onSelect={handleSelect}
             onSelectMany={(ids) => {
               setInternalSelectedIds(ids);

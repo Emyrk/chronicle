@@ -1,3 +1,4 @@
+import type { EncounterRankingWindow } from "../../InstancePage";
 /**
  * Damage Done processor - aggregates damage by caster (pure TS, worker-safe)
  */
@@ -270,6 +271,9 @@ export function createDamageDoneProcessor(
       // Only damage events reach here
       if (event.type !== "damage") return;
       if (!event.caster) return;
+      const windows = context.panelContext?.rankingWindows as Record<string, EncounterRankingWindow> | undefined;
+      const window = windows?.[encounterID];
+      if (window && (event.offsetMilli < window.start_offset_ms || event.offsetMilli > window.end_offset_ms)) return;
 
       // Example of inline aura-aware logic hook (behavior unchanged for displayed metrics)
       // if (hasAura(state.AuraState, encounterID, event.target, { spellName: "Sunder Armor" })) {
