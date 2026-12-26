@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PanelFilter } from "./processors/filters";
-import { getTimeRangeDurationMs, type PanelTimeRange } from "./panelDuration";
+import { getTimeRangeDurationMs, rankedSelection, type PanelTimeRange } from "./panelDuration";
 
 const fullDurationMs = 60_000;
 
@@ -83,4 +83,20 @@ describe("getTimeRangeDurationMs", () => {
       fullDurationMs,
     )).toBe(1);
   });
+});
+
+it("sums ranked combat time and intersects manual ranges without counting gaps", () => {
+  const boss = {
+    name: "Razorgore", boss: true, mapId: 469, kill_type: "clean" as const, difficulty: "",
+    id: "razor", start_time: new Date(0).toISOString(), end_time: new Date(30_000).toISOString(),
+  };
+  const selection = rankedSelection([
+    { ...boss, ranking_window: { start_offset_ms: 20_000, end_offset_ms: 30_000 } },
+    { ...boss, id: "vael", start_time: new Date(50_000).toISOString(), end_time: new Date(80_000).toISOString() },
+    { ...boss, id: "unselected" },
+  ], ["vael", "razor"]);
+  expect(selection?.windows).toEqual({ razor: { start_offset_ms: 20_000, end_offset_ms: 30_000 } });
+  const intervals = selection?.intervals;
+  expect(getTimeRangeDurationMs([], null, fullDurationMs, intervals)).toBe(40_000);
+  expect(getTimeRangeDurationMs([{ type: "time_range", value: "25000,70000" }], null, fullDurationMs, intervals)).toBe(25_000);
 });

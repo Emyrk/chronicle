@@ -1,3 +1,4 @@
+import { formatDurationMs } from "../../phaseTimeRange";
 import { useCallback, useEffect, useMemo } from "react";
 import { PlayerMetricChart, type PlayerMetricChartData } from "@/components/ui/PlayerMetricChart/PlayerMetricChart";
 import { focusPlayerActions, instanceEntityAttributes, instanceRowEntity } from "@/components/ui/PlayerMetricChart/instanceEntity";
@@ -305,11 +306,12 @@ export const DamageDoneContent = (props: DamageDoneContentProps) => {
                     )}
                   >
                     <Trophy className="h-3 w-3" />
-                    Ranked
+                    Ranked{excludeUnrankedDamage && ` · ${formatDurationMs(props.durationMs)}`}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="max-w-[280px] space-y-1 text-xs">
                   <p className="font-medium">Damage that counts toward encounter rankings</p>
+                  <p>Damage and DPS use only the ranked portion of each selected encounter.</p>
                   <p>When on, damage to non-ranking targets and overkill move to Excluded. Absorbed damage still counts.</p>
                   <p>Turn off to show all damage together. Hit counts and crit stats always reflect the original hits.</p>
                 </TooltipContent>

@@ -237,6 +237,21 @@ describe('damageDoneProcessor', () => {
 
     expect(state.EncounterDamage.size).toBe(0);
   });
+  it('limits only the windowed encounter to ranked hits, including both boundaries', () => {
+    const state = processor.createState();
+    const context = createContext({
+      selectedEncounterIds: new Set(['enc1', 'enc2']),
+      panelOption: 'exclude-unranked',
+      panelContext: { rankingWindows: { enc1: { start_offset_ms: 100, end_offset_ms: 200 } } },
+    });
+    for (const id of ['enc1', 'enc2']) {
+      for (const offsetMilli of [99, 100, 200, 201]) {
+        processor.processEvent(state, createDamageEvent({ offsetMilli, amount: 100 }), id, new Date(0), 'damage', context);
+      }
+    }
+    expect(state.ByAbility.get('0x0000000000001234')?.get('Mortal Strike')?.Total).toBe(600);
+  });
+
   it('separates per-event unranked and overkill without changing raw hit statistics', () => {
     const state = processor.createState();
     const bossID = '0xF130000CE0000001';

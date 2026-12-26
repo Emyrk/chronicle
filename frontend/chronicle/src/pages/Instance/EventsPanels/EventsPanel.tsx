@@ -30,7 +30,8 @@ import { usePanelAggregation } from "./usePanelAggregation";
 import { usePanelTiming } from "./PanelTimingContext";
 import { useSyncModeContextOptional } from "../SyncModeContext";
 import { useTimeRangeContextOptional } from "../TimeRangeContext";
-import { getTimeRangeDurationMs } from "./panelDuration";
+import { EXCLUDE_UNRANKED_DAMAGE_OPTION } from "./DamageDone/damageDone.processor";
+import { getTimeRangeDurationMs, rankedSelection } from "./panelDuration";
 import type { PanelDefinition, PanelContext } from "./types";
 import { PanelSelector } from "./PanelSelector";
 import { hasExplainer } from "./explainers";
@@ -896,15 +897,19 @@ function BuiltinEventsPanel({
     [panel.id, lineChartLink],
   );
   const eventLogLinesKey = eventLogLines ? JSON.stringify(eventLogLines.map(({ id, stream, filters }) => [id, stream, filters])) : "";
+  const ranked = useMemo(() => panelType === "damage_done" && customToggleTokens.includes(EXCLUDE_UNRANKED_DAMAGE_OPTION)
+    ? rankedSelection(context.instance.encounters, context.selectedEncounterIds)
+    : null, [panelType, customToggleTokens, context.instance.encounters, context.selectedEncounterIds]);
   const aggregationPanelContext = useMemo(() => {
     if (eventLogLines) return { ...(panelContext ?? {}), lineSeries: eventLogLines };
-    if (panel.id !== assemblyDamageDoneProcessor.id) return panelContext;
+    const damageContext = ranked ? { ...panelContext, rankingWindows: ranked.windows } : panelContext;
+    if (panel.id !== assemblyDamageDoneProcessor.id) return damageContext;
     return {
-      ...(panelContext ?? {}),
+      ...(damageContext ?? {}),
       assemblyEncounterIds,
       assemblyStaticMode: !isSyncActive,
     };
-  }, [assemblyEncounterIds, isSyncActive, panel.id, panelContext, eventLogLines]);
+  }, [assemblyEncounterIds, isSyncActive, panel.id, panelContext, eventLogLines, ranked]);
   const aggregationPanelContextKey = panel.id === assemblyDamageDoneProcessor.id
     ? `${panelContextVersion}:${isSyncActive ? "replay" : "static"}`
     : eventLogLines ? `${panelContextVersion}:${eventLogLinesKey}` : panelContextVersion;
@@ -965,31 +970,20 @@ function BuiltinEventsPanel({
   }, [lineChartLink, lineChartRow, units, panelType, panel.label, appliedFilters]);
 
   const effectiveDurationMs = useMemo(() => {
-    const filteredDurationMs = getTimeRangeDurationMs(
+    // Full-data panels aggregate the whole encounter even during Sync.
+    const elapsedMs = syncMode?.enabled && panel.syncDataMode !== "full" && syncMode.currentTimestamp && syncMode.encounterBounds
+      ? syncMode.currentTimestamp.getTime() - syncMode.encounterBounds.start.getTime()
+      : undefined;
+    return getTimeRangeDurationMs(
       [...fixedFilters, ...userFilters],
       timeRange,
       durationMs,
-    );
-    if (filteredDurationMs !== null) {
-      return filteredDurationMs;
-    }
-
-    // Full-data panels aggregate the whole encounter even during Sync, so they
-    // keep the full duration; elapsed time would skew their per-second values.
-    if (
-      syncMode?.enabled &&
-      panel.syncDataMode !== "full" &&
-      syncMode.currentTimestamp &&
-      syncMode.encounterBounds
-    ) {
-      const elapsedMs =
-        syncMode.currentTimestamp.getTime() - syncMode.encounterBounds.start.getTime();
-      return Math.max(elapsedMs, 1);
-    }
-
-    return durationMs;
+      ranked?.intervals,
+      elapsedMs,
+    ) ?? (elapsedMs == null ? durationMs : Math.max(elapsedMs, 1));
   }, [
     durationMs,
+    ranked,
     fixedFilters,
     panel.syncDataMode,
     syncMode?.enabled,
