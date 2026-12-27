@@ -2,6 +2,7 @@ import { ExternalLink, ArrowRight } from "lucide-react";
 import { useSiteConfig } from "@/api/queries";
 import { Card } from "@/components/ui/Card/Card";
 import type { Instance } from "./InstancePage";
+import { instanceTenantUrl, type InstanceRouteView } from "./instanceRoute";
 
 /** Chronicle square icon served from /public — rendered inside a circle clip. */
 const CHRONICLE_LOGO = "/c/chronicle/ChronicleIconSquare.webp";
@@ -23,7 +24,12 @@ const CHRONICLE_LOGO = "/c/chronicle/ChronicleIconSquare.webp";
  * | "A"         | null         | —              | 🚫 Block → link to primary domain  |
  * | "B"         | null         | —              | 🚫 Block → link to primary domain  |
  */
-export function useTenantGate(instance: Instance | null): {
+// This hook intentionally returns the colocated tenant gate components.
+// eslint-disable-next-line react-refresh/only-export-components
+export function useTenantGate(
+  instance: Instance | null,
+  destination: { view?: InstanceRouteView; search?: string } = {},
+): {
   /** Non-null when the page should be blocked entirely. */
   blocked: React.ReactNode | null;
   /** Non-null when the page should show a dismissible banner at the top. */
@@ -45,7 +51,10 @@ export function useTenantGate(instance: Instance | null): {
     return { blocked: null, banner: null };
   }
 
-  const targetUrl = buildTargetUrl(instance, instanceSlug, primaryDomain);
+  const targetUrl = instanceTenantUrl(
+    instance.slug || instance.id, instanceSlug, primaryDomain,
+    destination.view, destination.search,
+  );
   const instanceTenantName = instance.tenantName || instance.serverName || "another server";
 
   // Current tenant info
@@ -105,23 +114,6 @@ export function useTenantGate(instance: Instance | null): {
     ),
     banner: null,
   };
-}
-
-function buildTargetUrl(
-  instance: Instance,
-  instanceSlug: string | null,
-  primaryDomain: string | undefined,
-): string | null {
-  if (!primaryDomain) return null;
-
-  const path = instance.slug
-    ? `/instances/${instance.slug}`
-    : `/instances/${instance.id}`;
-
-  if (instanceSlug) {
-    return `https://${instanceSlug}.${primaryDomain}${path}`;
-  }
-  return `https://${primaryDomain}${path}`;
 }
 
 /** Extract the hostname from a full URL for display (e.g. "legacy.chronicleclassic.com"). */

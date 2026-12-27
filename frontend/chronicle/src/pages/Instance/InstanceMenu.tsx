@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { InstanceViewMode } from "./instanceViewModeState";
+import { instancePath } from "./instanceRoute";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -277,6 +278,14 @@ export function InstanceMenu({
             Time Range
           </DropdownMenuItem>
         )}
+
+        <DropdownMenuItem asChild>
+          <Link to={instancePath(instanceId, "report")}>
+            <BarChart3 className="h-4 w-4 mr-2" />
+            Open report view
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
 
         {/* Layout section */}
         <DropdownMenuLabel className="text-xs text-muted-foreground">Actions</DropdownMenuLabel>

@@ -21,9 +21,14 @@ import type { PanelFilter } from "./processors/filters";
 import { isPlayerGuidFast } from "./processors/guidCache";
 import { useTimeRangeContextOptional } from "../TimeRangeContext";
 
+/** Only aggregation metadata is needed here; consumers need not supply panel UI. */
+export type AggregationDefinition<TResult> = Pick<
+  PanelDefinition<TResult>,
+  "id" | "label" | "streams" | "createState" | "fixedFilters" | "syncDataMode"
+>;
+
 export interface UsePanelAggregationOptions<TResult> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  panel: PanelDefinition<TResult, any>;
+  panel: AggregationDefinition<TResult>;
   context: PanelContext;
   panelOption?: string | null;
   panelContext?: Record<string, unknown> | null;
@@ -31,6 +36,28 @@ export interface UsePanelAggregationOptions<TResult> {
   /** Optional panel slot index for diagnostics (0-based). */
   panelIndex?: number;
   enabled?: boolean;
+}
+
+export interface UseProcessorAggregationOptions<TResult> {
+  processor: AggregationDefinition<TResult>;
+  context: PanelContext;
+  /** Worker-owned analysis inputs, independent of layout slots and panel options. */
+  inputs?: Record<string, unknown>;
+  filters?: PanelFilter[];
+  enabled?: boolean;
+}
+
+/** Reuse stream caching, workers, and stale-request handling without rendering a panel. */
+export function useProcessorAggregation<TResult>({
+  processor, context, inputs, filters, enabled,
+}: UseProcessorAggregationOptions<TResult>): UsePanelAggregationResult<TResult> {
+  const analysisContext = useMemo(() => ({ ...inputs, filters }), [inputs, filters]);
+  return usePanelAggregation({
+    panel: processor,
+    context,
+    panelContext: analysisContext,
+    enabled,
+  });
 }
 
 export interface UsePanelAggregationResult<TResult> {
