@@ -12,6 +12,7 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/overviewmetrics"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/loot"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/participants"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/raidgroups"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
@@ -115,6 +116,9 @@ type CommonFactory struct {
 	MapIDs           []uint32
 	Hostiles         func(flavor database.WoWFlavor) *identifier.Identifier
 	FlavoredRankings func(flavor database.WoWFlavor) *rankings.Rankings
+	// UseEncounterWindow selects messages that open or close a fight at its
+	// explicit boundaries independently of hostile activity.
+	UseEncounterWindow func(database.WoWFlavor, int32, messages.Message) bool
 	// IgnoredEncounterBoundaries bypasses explicit start/end signals for encounters
 	// whose server boundaries are unreliable. Normal hostile activity controls them.
 	IgnoredEncounterBoundaries map[int32]struct{}

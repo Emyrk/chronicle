@@ -417,3 +417,15 @@ func TestForeverEmptyBattalionDoesNotClaimFollowingTrash(t *testing.T) {
 		require.False(t, identity.Boss)
 	}
 }
+
+func TestBattalionWindowRequiresInstanceOptIn(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorWoWForever}
+	// A matching zone name and encounter ID alone must not change fight detection.
+	factory := CommonFactory{Name: HyjalSummitFactory.Name, Hostiles: HyjalSummitFactory.Hostiles}
+	h := factory.NewHookable(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{}, flavor)
+	start := time.Date(2026, 12, 27, 21, 19, 56, 0, time.UTC)
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 3339, Name: "Time-Lost Battalion"}))
+	require.NoError(t, h.Process(&messages.Heal{MessageBase: messages.Base(start.Add(time.Second)), Caster: 1, Target: 1, Amount: 10}))
+	require.False(t, h.FightActive())
+}

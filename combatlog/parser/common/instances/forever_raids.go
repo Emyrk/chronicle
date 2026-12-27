@@ -43,6 +43,18 @@ var (
 		InstanceTypes: []string{"raid", "242"},
 		MapIDs:        []uint32{2981},
 		Hostiles:      FromMapFunc(HyjalSummitHostiles),
+		// Time-Lost Battalion opens with healing before Vaelorian engages.
+		// Astraea can still deal damage after her death until ENCOUNTER_END.
+		UseEncounterWindow: func(flavor database.WoWFlavor, id int32, m messages.Message) bool {
+			if id != 3339 || !flavor.Has(database.FlavorWoWForever) {
+				return false
+			}
+			switch m.(type) {
+			case *messages.Damage, *messages.Heal, *messages.EncounterBoundary:
+				return true
+			}
+			return false
+		},
 		FlavoredRankings: func(flavor database.WoWFlavor) *rankings.Rankings {
 			if !flavor.Has(database.FlavorWoWForever) {
 				return nil
@@ -127,23 +139,6 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	// Level 1, max health 8, killed by a player; keep this critter scoped to this raid.
 	hostile[266345] = Identity{Name: "Spider", Category: unitdb.CategoryCritter, Affiliation: types.AffiliationUnknown}
 	return hostile
-}
-
-func (h *Hookable) isBattalion(marker *messages.EncounterBoundary) bool {
-	return marker != nil && marker.EncounterID == 3339 && h.name == HyjalSummitFactory.Name && h.units.Flavor().Has(database.FlavorWoWForever)
-}
-
-// An opening heal or damage event can precede every recognized hostile.
-// Wait for combat evidence so empty marker pairs do not create fights.
-func (h *Hookable) startsBattalion(m messages.Message) bool {
-	if h.FightActive() || !h.isBattalion(h.explicitEncounter) {
-		return false
-	}
-	switch m.(type) {
-	case *messages.Damage, *messages.Heal:
-		return true
-	}
-	return false
 }
 
 func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
