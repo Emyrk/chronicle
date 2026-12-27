@@ -159,7 +159,7 @@ and Sonya Darkhallow as behind the Brooch of the Wardens gate.
 - Nythus the Dreambound
 
 The guide suspects The Wild King is the final encounter but does not confirm it.
-Council and battalion membership and completion conditions still need evidence.
+Council membership and full-clear requirements still need evidence.
 
 ### Hyjal completion research, 2026-12-11
 
@@ -238,7 +238,14 @@ confirms two identities, but does not establish successful completion mechanics.
 | [250074](https://nether.wowhead.com/forever/tooltip/npc/250074) | Tracker Stillwind | Tracker Stillwind | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/250074) |
 | [250078](https://nether.wowhead.com/forever/tooltip/npc/250078) | Nythus the Dreambound | Nythus the Dreambound | [Criteria](https://kfcguild.online/tools/forever/encyclopedia/bosses/250078) |
 
-Time-Lost Battalion now provisionally uses controller 263564. Council of Thorns
+Report UC76-EKPZ3hLPk7z (2026-12-27) records Time-Lost Battalion as encounter
+3339. Vaelorian (250081), Basaltus (250080), and Astraea (261790) died in that
+order. The successful END arrived 4.806 seconds after Astraea died. Keep the
+three bosses in one encounter through END. Controller 263564 appears as an
+owner in advanced combat data and has no death event. The provisional speedrun
+requirement still needs separate review.
+
+Council of Thorns
 provisionally includes entries 250082, 250083, 250084, and 250085. These additions
 are trial rules, not newly verified encounter membership or completion evidence.
 Ravus and Darlissa retain distinct NPC names but share one encounter name.
@@ -345,7 +352,7 @@ supersede the earlier search gap, but do not replace log evidence.
    plus the instance's **Copy unknowns** export with sample GUIDs.
 2. Validate the remaining provisional entries against Forever GUIDs and raid membership.
    Do not substitute encounter IDs, item IDs, display IDs, or map IDs.
-3. Identify Time-Lost Battalion and every Council actor, and establish paired,
+3. Identify every Council actor and establish paired,
    council, phase, kill, wipe, and completion behavior from logs.
 4. Collect kills and add full combat fixtures before claiming validated completion.
    Establish progression order and ranking/speedrun rules separately with evidence.

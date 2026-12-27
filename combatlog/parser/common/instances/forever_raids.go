@@ -4,7 +4,6 @@ import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
-	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/database"
 )
@@ -130,14 +129,14 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	return hostile
 }
 
-func (h *Hookable) isBattalion(name string) bool {
-	return name == "Time-Lost Battalion" && h.name == HyjalSummitFactory.Name && h.units.Flavor().Has(database.FlavorWoWForever)
+func (h *Hookable) isBattalion(marker *messages.EncounterBoundary) bool {
+	return marker != nil && marker.EncounterID == 3339 && h.name == HyjalSummitFactory.Name && h.units.Flavor().Has(database.FlavorWoWForever)
 }
 
 // An opening heal or damage event can precede every recognized hostile.
 // Wait for combat evidence so empty marker pairs do not create fights.
 func (h *Hookable) startsBattalion(m messages.Message) bool {
-	if h.explicitEncounter == nil || h.FightActive() || !h.isBattalion(h.explicitEncounter.Name) {
+	if h.FightActive() || !h.isBattalion(h.explicitEncounter) {
 		return false
 	}
 	switch m.(type) {
@@ -145,23 +144,6 @@ func (h *Hookable) startsBattalion(m messages.Message) bool {
 		return true
 	}
 	return false
-}
-
-// The Battalion controller need not participate in combat. Accept unregistered
-// wave creatures that trade direct damage with players inside this marker only.
-// This does not make them bosses or credit a controller death for speedruns.
-func (h *Hookable) battalionEnemy(id guid.GUID, start messages.Message) bool {
-	damage, ok := start.(*messages.Damage)
-	if !ok || damage.Caster == nil || (!id.IsCreature() && !id.IsVehicle()) {
-		return false
-	}
-	fromPlayer := damage.Target == id && damage.Caster.IsPlayer()
-	toPlayer := *damage.Caster == id && damage.Target.IsPlayer()
-	if !fromPlayer && !toPlayer {
-		return false
-	}
-	unit := h.units.Classify(id)
-	return unit.Affiliation != types.AffiliationFriendly && !unit.Relation.HasOwner()
 }
 
 func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
@@ -179,6 +161,16 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		250083: {Name: "Lady Starsong", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
 		250084: {Name: "Baelin Ashleaf", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
 		250085: {Name: "Mave Whisperwind", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		// Encounter 3339 in UC76-EKPZ3hLPk7z ends after all three deaths.
+		// The controller appears as an owner in advanced combat data.
+		250081: {Name: "Vaelorian", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		250080: {Name: "Basaltus", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		261790: {Name: "Astraea", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		264133: {Name: "Huntress", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264134: {Name: "Dryad", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264135: {Name: "Druid of the Claw", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264137: {Name: "Archer", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264138: {Name: "Treant Sapling", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		// This controller is a provisional completion proxy, not a confirmed
 		// killable boss. If it never dies, speedruns intentionally stay incomplete.
 		263564: {Name: "Time-Lost Battalion Controller", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true},

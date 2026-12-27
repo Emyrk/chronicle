@@ -50,6 +50,9 @@ func TestForeverRaidProvisionalIdentities(t *testing.T) {
 			deferDeath      bool
 		}{
 			{249790, "Bandalar, Summit Guardian", "Bandalar", false},
+			{250081, "Vaelorian", "Time-Lost Battalion", true},
+			{250080, "Basaltus", "Time-Lost Battalion", true},
+			{261790, "Astraea", "Time-Lost Battalion", true},
 			{263564, "Time-Lost Battalion Controller", "Time-Lost Battalion", false},
 			{250070, "Old Gloomlurker", "Old Gloomlurker", false},
 			{250077, "Kathris", "Kathris the Haunted", false},
@@ -332,48 +335,58 @@ func TestForeverReportedUnitCategories(t *testing.T) {
 }
 
 // Report UC76-EKPZ3hLPk7z first recognized a Druid 309s after START.
-// Model an unregistered wave before it, without assuming a specific boss NPC.
+// The actual kill ended at 236s, before that trash pull.
 func TestForeverTimeLostBattalionWaves(t *testing.T) {
 	t.Parallel()
 	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
 	h := HyjalSummitFactory.NewHookable(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{}, flavor)
 	start := time.Date(2026, 12, 27, 21, 19, 56, 0, time.UTC)
 	player := guid.GUID(1)
-	wave := creatureGUID(999999, 1)
-	druid := creatureGUID(256478, 1)
+	vaelorian := creatureGUID(250081, 1)
+	basaltus := creatureGUID(250080, 1)
+	astraea := creatureGUID(261790, 1)
+	druid := creatureGUID(264135, 1)
 	hit := func(at time.Time, target guid.GUID) {
 		require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: target, Amount: 100}))
 	}
 	hit(start.Add(-time.Minute), creatureGUID(999999, 2))
 	require.False(t, h.FightActive())
-	const name = "Time-Lost Battalion"
-	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 1, Name: name}))
+	const name = "Localized Battalion"
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 3339, Name: name}))
 	require.NoError(t, h.Process(&messages.Heal{MessageBase: messages.Base(start.Add(time.Millisecond)), Caster: player, Target: player, Amount: 10}))
 	// A repeated START during opening healing must not split an empty roster.
-	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start.Add(time.Second / 2)), Active: true, EncounterID: 1, Name: name}))
-	hit(start.Add(time.Second), wave)
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start.Add(time.Second / 2)), Active: true, EncounterID: 3339, Name: name}))
+	hit(start.Add(time.Second), vaelorian)
 	require.NoError(t, h.Process(&messages.Heal{MessageBase: messages.Base(start.Add(2 * time.Second)), Caster: player, Target: player, Amount: 50}))
-	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(start.Add(10 * time.Second)), Victim: wave}))
-	hit(start.Add(309*time.Second), druid)
+	// Compress the intervals while preserving the observed death order.
+	hit(start.Add(3*time.Second), basaltus)
+	hit(start.Add(4*time.Second), druid)
+	hit(start.Add(5*time.Second), astraea)
+	for i, victim := range []guid.GUID{druid, vaelorian, basaltus, astraea} {
+		at := start.Add(time.Duration(6+i) * time.Second)
+		require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(at), Victim: victim}))
+		require.True(t, h.FightActive())
+	}
 	events := h.currentFight.Events
-	require.EqualValues(t, 2, events.Damage.Count)
+	require.EqualValues(t, 4, events.Damage.Count)
 	require.EqualValues(t, 2, events.Heal.Count)
-	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(start.Add(349 * time.Second)), Victim: druid}))
-	end := start.Add(355 * time.Second)
+	end := start.Add(14 * time.Second)
 	success := true
-	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(end), EncounterID: 1, Name: name, Success: &success}))
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(end), EncounterID: 3339, Name: name, Success: &success}))
 	require.Len(t, h.Fights(), 1)
 	fight := h.Fights()[0]
 	require.Equal(t, start, fight.Start)
 	require.Equal(t, end, fight.End)
-	require.Contains(t, fight.Hostiles, wave)
+	require.Contains(t, fight.Hostiles, vaelorian)
+	require.Contains(t, fight.Hostiles, basaltus)
+	require.Contains(t, fight.Hostiles, astraea)
 	require.Contains(t, fight.Hostiles, druid)
-	require.Len(t, fight.Hostiles, 2)
+	require.Len(t, fight.Hostiles, 4)
 	require.False(t, h.FightActive())
 	result, err := h.Finalize(t.Context())
 	require.NoError(t, err)
 	require.Len(t, result.Encounters, 1)
-	require.Equal(t, name, result.Encounters[0].Name)
+	require.Equal(t, "Time-Lost Battalion", result.Encounters[0].Name)
 	require.True(t, result.Encounters[0].Boss)
 	for _, proof := range result.Rankings.Speedrun.Proof {
 		require.False(t, proof.Satisfied)
@@ -388,9 +401,9 @@ func TestForeverEmptyBattalionDoesNotClaimFollowingTrash(t *testing.T) {
 	player := guid.GUID(1)
 	require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(start.Add(-time.Minute)), Caster: &player, Target: creatureGUID(999999, 1), Amount: 100}))
 	const name = "Time-Lost Battalion"
-	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 1, Name: name}))
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 3339, Name: name}))
 	success := false
-	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start.Add(time.Second)), EncounterID: 1, Name: name, Success: &success}))
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start.Add(time.Second)), EncounterID: 3339, Name: name, Success: &success}))
 	require.Empty(t, h.Fights())
 	require.False(t, h.FightActive())
 	trash := start.Add(time.Minute)

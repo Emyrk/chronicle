@@ -940,7 +940,7 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 			h.retireExplicitEncounter(msg.EncounterID)
 			msg.PreserveActivity = h.explicitEncounter != nil
 			if !msg.PreserveActivity && h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
-				if !h.currentFight.active() && h.isBattalion(h.currentFight.AuthoritativeName) {
+				if !h.currentFight.active() && h.isBattalion(h.currentFight.AuthoritativeStart) {
 					// An empty marker must not label the next trash pull as a boss.
 					h.currentFight = nil
 				} else {
@@ -1128,7 +1128,7 @@ func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, erro
 		}
 	}
 
-	battalion := h.isBattalion(h.currentFight.AuthoritativeName)
+	battalion := h.isBattalion(h.currentFight.AuthoritativeStart)
 	wasActive := h.currentFight.active()
 	if h.startsBattalion(m) {
 		h.currentFight.Begin(&period.Moment{Timestamp: h.explicitEncounter, Reason: "encounter start"})
@@ -1136,16 +1136,13 @@ func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, erro
 	activeTotal := 0
 	var latestEnd *period.Moment
 	err := h.Characters.All.ForEach(func(char characters.Character) error {
-		info := h.IdentifyUnit(char.ID())
-		if !info.CanBattle() && (!battalion || info.Affiliation != types.AffiliationUnknown) {
+		if info := h.IdentifyUnit(char.ID()); !info.CanBattle() {
+			// Only consider hostile & neutral characters for fights
 			return nil
 		}
 
 		pd, ok := char.CurrentPeriod()
 		if !ok {
-			return nil
-		}
-		if !info.CanBattle() && (pd.Start == nil || !h.battalionEnemy(char.ID(), pd.Start.Timestamp)) {
 			return nil
 		}
 
