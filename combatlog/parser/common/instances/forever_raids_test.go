@@ -330,3 +330,77 @@ func TestForeverReportedUnitCategories(t *testing.T) {
 		}
 	}
 }
+
+// Report UC76-EKPZ3hLPk7z first recognized a Druid 309s after START.
+// Model an unregistered wave before it, without assuming a specific boss NPC.
+func TestForeverTimeLostBattalionWaves(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorVanilla, database.FlavorWoWForever}
+	h := HyjalSummitFactory.NewHookable(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{}, flavor)
+	start := time.Date(2026, 12, 27, 21, 19, 56, 0, time.UTC)
+	player := guid.GUID(1)
+	wave := creatureGUID(999999, 1)
+	druid := creatureGUID(256478, 1)
+	hit := func(at time.Time, target guid.GUID) {
+		require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(at), Caster: &player, Target: target, Amount: 100}))
+	}
+	hit(start.Add(-time.Minute), creatureGUID(999999, 2))
+	require.False(t, h.FightActive())
+	const name = "Time-Lost Battalion"
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 1, Name: name}))
+	require.NoError(t, h.Process(&messages.Heal{MessageBase: messages.Base(start.Add(time.Millisecond)), Caster: player, Target: player, Amount: 10}))
+	// A repeated START during opening healing must not split an empty roster.
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start.Add(time.Second / 2)), Active: true, EncounterID: 1, Name: name}))
+	hit(start.Add(time.Second), wave)
+	require.NoError(t, h.Process(&messages.Heal{MessageBase: messages.Base(start.Add(2 * time.Second)), Caster: player, Target: player, Amount: 50}))
+	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(start.Add(10 * time.Second)), Victim: wave}))
+	hit(start.Add(309*time.Second), druid)
+	events := h.currentFight.Events
+	require.EqualValues(t, 2, events.Damage.Count)
+	require.EqualValues(t, 2, events.Heal.Count)
+	require.NoError(t, h.Process(&messages.Slain{MessageBase: messages.Base(start.Add(349 * time.Second)), Victim: druid}))
+	end := start.Add(355 * time.Second)
+	success := true
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(end), EncounterID: 1, Name: name, Success: &success}))
+	require.Len(t, h.Fights(), 1)
+	fight := h.Fights()[0]
+	require.Equal(t, start, fight.Start)
+	require.Equal(t, end, fight.End)
+	require.Contains(t, fight.Hostiles, wave)
+	require.Contains(t, fight.Hostiles, druid)
+	require.Len(t, fight.Hostiles, 2)
+	require.False(t, h.FightActive())
+	result, err := h.Finalize(t.Context())
+	require.NoError(t, err)
+	require.Len(t, result.Encounters, 1)
+	require.Equal(t, name, result.Encounters[0].Name)
+	require.True(t, result.Encounters[0].Boss)
+	for _, proof := range result.Rankings.Speedrun.Proof {
+		require.False(t, proof.Satisfied)
+	}
+}
+
+func TestForeverEmptyBattalionDoesNotClaimFollowingTrash(t *testing.T) {
+	t.Parallel()
+	flavor := database.WoWFlavor{database.FlavorWoWForever}
+	h := HyjalSummitFactory.NewHookable(t.Context(), slog.Default(), unitdb.New(flavor), zone.Zone{}, flavor)
+	start := time.Date(2026, 12, 27, 21, 19, 56, 0, time.UTC)
+	player := guid.GUID(1)
+	require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(start.Add(-time.Minute)), Caster: &player, Target: creatureGUID(999999, 1), Amount: 100}))
+	const name = "Time-Lost Battalion"
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start), Active: true, EncounterID: 1, Name: name}))
+	success := false
+	require.NoError(t, h.Process(&messages.EncounterBoundary{MessageBase: messages.Base(start.Add(time.Second)), EncounterID: 1, Name: name, Success: &success}))
+	require.Empty(t, h.Fights())
+	require.False(t, h.FightActive())
+	trash := start.Add(time.Minute)
+	require.NoError(t, h.Process(&messages.Damage{MessageBase: messages.Base(trash), Caster: &player, Target: creatureGUID(256478, 1), Amount: 100}))
+	require.True(t, h.FightActive())
+	require.Empty(t, h.currentFight.AuthoritativeName)
+	require.Equal(t, trash, h.currentFight.Start.Timestamp.Date())
+	for _, entry := range []uint32{265271, 265272} {
+		identity := h.IdentifyUnit(creatureGUID(entry, 1))
+		require.True(t, identity.CanBattle())
+		require.False(t, identity.Boss)
+	}
+}

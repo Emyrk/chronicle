@@ -940,7 +940,12 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 			h.retireExplicitEncounter(msg.EncounterID)
 			msg.PreserveActivity = h.explicitEncounter != nil
 			if !msg.PreserveActivity && h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
-				h.currentFight.AuthoritativeSuccess = msg.Success
+				if !h.currentFight.active() && h.isBattalion(h.currentFight.AuthoritativeName) {
+					// An empty marker must not label the next trash pull as a boss.
+					h.currentFight = nil
+				} else {
+					h.currentFight.AuthoritativeSuccess = msg.Success
+				}
 			}
 		}
 	case *messages.Versions:
@@ -1006,8 +1011,7 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 
 	h.lastProcessedAt = m.Date()
 
-	if actChange {
-		// Only need to update the fight detection if there is a change in character activity.
+	if actChange || h.startsBattalion(m) {
 		callback, err := timings.Do2(h.timings, timingsProcessFightDetection, func() (func() error, error) {
 			return h.FightDetectionHandler(m)
 		})
@@ -1124,17 +1128,24 @@ func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, erro
 		}
 	}
 
+	battalion := h.isBattalion(h.currentFight.AuthoritativeName)
 	wasActive := h.currentFight.active()
+	if h.startsBattalion(m) {
+		h.currentFight.Begin(&period.Moment{Timestamp: h.explicitEncounter, Reason: "encounter start"})
+	}
 	activeTotal := 0
 	var latestEnd *period.Moment
 	err := h.Characters.All.ForEach(func(char characters.Character) error {
-		if info := h.IdentifyUnit(char.ID()); !info.CanBattle() {
-			// Only consider hostile & neutral characters for fights
+		info := h.IdentifyUnit(char.ID())
+		if !info.CanBattle() && (!battalion || info.Affiliation != types.AffiliationUnknown) {
 			return nil
 		}
 
 		pd, ok := char.CurrentPeriod()
 		if !ok {
+			return nil
+		}
+		if !info.CanBattle() && (pd.Start == nil || !h.battalionEnemy(char.ID(), pd.Start.Timestamp)) {
 			return nil
 		}
 
@@ -1224,6 +1235,14 @@ func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, erro
 	boundaryStart := false
 	if boundary, ok := m.(*messages.EncounterBoundary); ok {
 		boundaryStart = boundary.Active
+		if battalion {
+			// Waves can leave the roster empty between pulls. Only a closing
+			// or superseding marker ends the window, even after the last death.
+			if boundary.PreserveActivity {
+				return nil, nil
+			}
+			latestEnd = &period.Moment{Timestamp: boundary, Reason: "encounter end"}
+		}
 	}
 	if activeTotal == 0 && h.currentFight.active() && (!h.Characters.ExplicitEncounterActive() || boundaryStart) {
 		return func() error {

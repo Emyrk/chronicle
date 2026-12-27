@@ -2,7 +2,9 @@ package instances
 
 import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
+	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/database"
 )
@@ -128,6 +130,40 @@ func BarrowDeepsHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	return hostile
 }
 
+func (h *Hookable) isBattalion(name string) bool {
+	return name == "Time-Lost Battalion" && h.name == HyjalSummitFactory.Name && h.units.Flavor().Has(database.FlavorWoWForever)
+}
+
+// An opening heal or damage event can precede every recognized hostile.
+// Wait for combat evidence so empty marker pairs do not create fights.
+func (h *Hookable) startsBattalion(m messages.Message) bool {
+	if h.explicitEncounter == nil || h.FightActive() || !h.isBattalion(h.explicitEncounter.Name) {
+		return false
+	}
+	switch m.(type) {
+	case *messages.Damage, *messages.Heal:
+		return true
+	}
+	return false
+}
+
+// The Battalion controller need not participate in combat. Accept unregistered
+// wave creatures that trade direct damage with players inside this marker only.
+// This does not make them bosses or credit a controller death for speedruns.
+func (h *Hookable) battalionEnemy(id guid.GUID, start messages.Message) bool {
+	damage, ok := start.(*messages.Damage)
+	if !ok || damage.Caster == nil || (!id.IsCreature() && !id.IsVehicle()) {
+		return false
+	}
+	fromPlayer := damage.Target == id && damage.Caster.IsPlayer()
+	toPlayer := *damage.Caster == id && damage.Target.IsPlayer()
+	if !fromPlayer && !toPlayer {
+		return false
+	}
+	unit := h.units.Classify(id)
+	return unit.Affiliation != types.AffiliationFriendly && !unit.Relation.HasOwner()
+}
+
 func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 	if !flavor.Has(database.FlavorWoWForever) {
 		return map[uint32]Identity{}
@@ -172,6 +208,10 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		265113: {Name: "Foglurker", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		274411: {Name: "Fungus", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Ancient of Decay's Putrefaction (1315449); Spore Explosion (1315458)
 		276781: {Name: "Abomination", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+
+		// Both dealt and received damage in UC76-EKPZ3hLPk7z.
+		265271: {Name: "Blackthorne Sentinel", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		265272: {Name: "Blackthorne Ranger", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 
 		// Category only. Do not start encounters from these observations.
 		250073: {Name: "Ala'ro", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},
