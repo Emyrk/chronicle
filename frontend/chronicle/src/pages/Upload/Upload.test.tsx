@@ -89,6 +89,19 @@ describe("UploadView cleanup", () => {
 });
 
 describe("UploadView Forever events", () => {
+  it("offers the shared client log without Forever attachments on Octo", () => {
+    const markup = render({
+      effectiveFormat: "v22-cleu",
+      octo: true,
+      availableFormats: [
+        { value: "v22-cleu", label: "WoW Forever" },
+        { value: "1.12a-cc-addon", label: "Legacy" },
+      ],
+    });
+    expect(markup).toContain("OctoWoW · Forever client");
+    expect(markup).not.toContain("Attach Forever events");
+  });
+
   it("collapses the optional attachment for Forever uploads", () => {
     const markup = render({ effectiveFormat: "v22-cleu" });
     expect(markup).toContain("Attach Forever events");

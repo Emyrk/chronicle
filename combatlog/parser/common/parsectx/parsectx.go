@@ -12,11 +12,13 @@ type logTypeKey struct{}
 
 // Context carries the resolved parse metadata and dataset talent data for a log group.
 type Context struct {
-	Type        database.LogType
-	Format      database.LogFormat
-	Flavor      database.WoWFlavor
-	DatasetID   uuid.UUID
-	TalentTrees *talents.TalentTreeData
+	// V22RealmName is set only after validating a single configured Octo realm.
+	V22RealmName string
+	Type         database.LogType
+	Format       database.LogFormat
+	Flavor       database.WoWFlavor
+	DatasetID    uuid.UUID
+	TalentTrees  *talents.TalentTreeData
 }
 
 // With stamps the full resolved metadata onto ctx, replacing any existing

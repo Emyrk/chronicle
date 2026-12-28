@@ -4251,6 +4251,7 @@ type WowServerRealm struct {
 	PricingRouteName    pgtype.Text   `db:"pricing_route_name" json:"pricing_route_name"`
 	PricingAuctionHouse pgtype.Text   `db:"pricing_auction_house" json:"pricing_auction_house"`
 	Aliases             []string      `db:"aliases" json:"aliases"`
+	V22RealmID          pgtype.Int4   `db:"v22_realm_id" json:"v22_realm_id"`
 }
 
 type WowServerUploadKey struct {

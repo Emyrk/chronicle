@@ -31,6 +31,7 @@ function RealmPricingEditor({ realm }: { realm: WoWServerRealm }) {
       aliases: realm.aliases ?? [],
       description: realm.description,
       url: realm.url,
+      v22_realm_id: realm.v22_realm_id,
       pricing_route_name: enabled ? routeName.trim() : undefined,
       pricing_auction_house: enabled ? auctionHouse : undefined,
     });
@@ -61,8 +62,10 @@ function RealmPricingEditor({ realm }: { realm: WoWServerRealm }) {
   );
 }
 
-function RealmAliasesEditor({ realm }: { realm: WoWServerRealm }) {
+function RealmAliasesEditor({ realm, octo }: { realm: WoWServerRealm; octo: boolean }) {
   const updateRealm = useUpdateAzerothcoreRealm();
+  const [v22, setV22] = useState(realm.v22_realm_id?.toString() ?? "");
+  const invalid = v22 !== "" && (!Number.isInteger(Number(v22)) || Number(v22) < 1 || Number(v22) > 65535);
   const [aliases, setAliases] = useState((realm.aliases ?? []).join("\n"));
 
   const save = () => {
@@ -72,6 +75,7 @@ function RealmAliasesEditor({ realm }: { realm: WoWServerRealm }) {
       aliases: aliases.split("\n"),
       description: realm.description,
       url: realm.url,
+      v22_realm_id: v22 ? Number(v22) : undefined,
       pricing_route_name: realm.pricing_route_name,
       pricing_auction_house: realm.pricing_auction_house,
     });
@@ -87,8 +91,17 @@ function RealmAliasesEditor({ realm }: { realm: WoWServerRealm }) {
           onChange={(event) => setAliases(event.target.value)}
         />
       </label>
-      <Button type="button" variant="outline" size="sm" onClick={save} disabled={updateRealm.isPending}>
-        {updateRealm.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Save aliases"}
+      {octo && (
+        <label className="text-xs text-muted-foreground">
+          V22 realm ID
+          <input type="number" min={1} max={65535} placeholder="Disabled" value={v22}
+            className="mt-1 block h-8 w-28 rounded-md border bg-background px-2 text-foreground"
+            onChange={(event) => setV22(event.target.value)} />
+          {invalid && <span className="text-destructive">Enter 1 to 65535</span>}
+        </label>
+      )}
+      <Button type="button" variant="outline" size="sm" onClick={save} disabled={updateRealm.isPending || invalid}>
+        {updateRealm.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : octo ? "Save realm" : "Save aliases"}
       </Button>
       {updateRealm.isError && <span className="text-xs text-destructive">{updateRealm.error.message}</span>}
     </div>
@@ -116,7 +129,7 @@ function ServerPricingProvider({ server }: { server: WoWServer }) {
   );
 }
 
-function RealmsList({ server }: { server: WoWServer }) {
+function RealmsList({ server, octo }: { server: WoWServer; octo: boolean }) {
   const { data: realms, isLoading } = useAzerothcoreRealms(server.id);
   const createRealm = useCreateAzerothcoreRealm();
   const deleteRealm = useDeleteAzerothcoreRealm();
@@ -173,7 +186,7 @@ function RealmsList({ server }: { server: WoWServer }) {
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
           </div>
-          <RealmAliasesEditor realm={realm} />
+          <RealmAliasesEditor realm={realm} octo={octo} />
           {server.pricing_provider && <RealmPricingEditor realm={realm} />}
         </div>
       ))}
@@ -328,7 +341,7 @@ function ServerCard({ server, tenants }: { server: WoWServer; tenants: Tenant[] 
         Realms
       </button>
 
-      {expanded && <RealmsList server={server} />}
+      {expanded && <RealmsList server={server} octo={tenants.some((t) => t.id === server.tenant_id && t.slug === "octo")} />}
     </Card>
   );
 }

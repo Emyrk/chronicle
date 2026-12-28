@@ -2946,8 +2946,10 @@ CREATE TABLE wow_server_realms (
     pricing_route_name text,
     pricing_auction_house text,
     aliases text[] DEFAULT '{}'::text[] NOT NULL,
+    v22_realm_id integer,
     CONSTRAINT wow_server_realms_pricing_auction_house_check CHECK (((pricing_auction_house IS NULL) OR (pricing_auction_house = ANY (ARRAY['merged'::text, 'split'::text])))),
-    CONSTRAINT wow_server_realms_pricing_config_complete CHECK ((((pricing_route_name IS NULL) AND (pricing_auction_house IS NULL)) OR ((pricing_route_name <> ''::text) AND (pricing_auction_house IS NOT NULL))))
+    CONSTRAINT wow_server_realms_pricing_config_complete CHECK ((((pricing_route_name IS NULL) AND (pricing_auction_house IS NULL)) OR ((pricing_route_name <> ''::text) AND (pricing_auction_house IS NOT NULL)))),
+    CONSTRAINT wow_server_realms_v22_realm_id_check CHECK (((v22_realm_id >= 1) AND (v22_realm_id <= 65535)))
 );
 
 ALTER TABLE ONLY wow_server_realms FORCE ROW LEVEL SECURITY;
@@ -5077,6 +5079,9 @@ ALTER TABLE ONLY wow_server_realms
 
 ALTER TABLE ONLY wow_server_realms
     ADD CONSTRAINT wow_server_realms_pkey PRIMARY KEY (id);
+
+ALTER TABLE ONLY wow_server_realms
+    ADD CONSTRAINT wow_server_realms_server_id_v22_realm_id_key UNIQUE (server_id, v22_realm_id);
 
 ALTER TABLE ONLY wow_server_upload_keys
     ADD CONSTRAINT wow_server_upload_keys_pkey PRIMARY KEY (id);

@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/guid"
 	"github.com/Emyrk/chronicle/combatlog/parser/types/combatant"
@@ -19,6 +20,7 @@ func TestPlayerRealmName(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct{ name, realm, display string }{
 		{"Mostly-Harmless-Normal-EU", "Normal-EU", "Mostly Harmless"},
+		{"Tester--Normal-US", "Normal-US", "Tester"},
 		{"First-Last-Roleplay-US", "Roleplay-US", "First Last"},
 		{"Tester-ClassicBetaPvE-", "ClassicBetaPvE", "Tester"},
 		{"Player-CAMWOWUS1Realm1PvE", "CAMWOWUS1Realm1PvE", "Player"},
@@ -164,4 +166,24 @@ func TestParserRealmLookupEnrichesUnitDB(t *testing.T) {
 	require.False(t, ok)
 	units.UpdatePlayer(combatant.Combatant{Guid: id, Name: "Missing Name"})
 	require.Empty(t, units.Players[id].RawRealm)
+}
+
+func TestOctoV22ArmoryIdentity(t *testing.T) {
+	t.Parallel()
+	const input = `12/1/2026 12:00:00.000-8  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,1.60.1,PROJECT_ID,18
+12/1/2026 12:00:01.000-8  SPELL_CAST_SUCCESS,Player-57-000000AB,"Tester--Normal-US",0x518,0,0000000000000000,nil,0,0,686,"Shadow Bolt",0x20`
+	ctx := parsectx.With(t.Context(), parsectx.Context{Flavor: database.WoWFlavor{database.FlavorOctoWoW}, V22RealmName: "N'Zoth"})
+	p, err := New(ctx, slog.Default(), strings.NewReader(input), hermesProxyTestDB{}, hermesProxyTestDB{}, nil, database.LogFormatV22Cleu)
+	require.NoError(t, err)
+	for {
+		_, err = p.Advance(ctx)
+		if err == io.EOF {
+			break
+		}
+		require.NoError(t, err)
+	}
+	require.Equal(t, []string{"Tester"}, p.ObservedPlayerNames(0xAB))
+	name, ok := p.LookupPlayerRealm(0xAB, "Tester")
+	require.True(t, ok)
+	require.Equal(t, "N'Zoth", name)
 }

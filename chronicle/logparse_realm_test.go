@@ -304,3 +304,22 @@ continuation line that doesn't have framing`,
 		})
 	}
 }
+
+func TestV22SharedClientRealm(t *testing.T) {
+	t.Parallel()
+
+	const header = "12/1/2026 12:00:00.000-8  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,1.60.1,PROJECT_ID,18\n"
+	const cast = `12/1/2026 12:00:01.000-8  SPELL_CAST_SUCCESS,Player-4618-00000001,"First-Last-Normal-US",0x518,0,0000000000000000,nil,0,0,686,"Shadow Bolt",0x20`
+	const heal = `12/1/2026 12:00:02.000-8  SPELL_HEAL,0000000000000000,nil,0,0,Player-57-00000002,"Tester--Normal-US",0x518,0,2050,"Lesser Heal",0x2,40,52,12,0,nil`
+	const yshaarjSolo = `12/1/2026 12:00:01.000-8  SWING_DAMAGE,Player-58-00000001,"Tester--Normal-US",0x511,0,Creature-0-58-0-0-705-0000000001,"Ragged Young Wolf",0x10a28,0,10,10,-1,1,0,0,0,nil,nil,nil`
+	forever := database.WoWFlavor{database.FlavorWoWForever}
+	require.Equal(t, "Normal-US", scanRealmName(database.LogFormatV22Cleu, forever, []byte(header+cast)))
+	require.Empty(t, scanRealmName(database.LogFormatV22Cleu, database.WoWFlavor{database.FlavorOctoWoW}, []byte(header+cast)))
+	const emote = `12/1/2026 12:00:03.000-8  EMOTE,"text,Player-57-00000002",nil`
+	require.Equal(t, "Normal-US", scanRealmName(database.LogFormatV22Cleu, forever, []byte(header+cast+"\n"+emote)))
+	for _, flavor := range []database.WoWFlavor{nil, forever, {database.FlavorOctoWoW}} {
+		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+yshaarjSolo)))
+		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+heal)))
+		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+cast+"\n"+heal)))
+	}
+}

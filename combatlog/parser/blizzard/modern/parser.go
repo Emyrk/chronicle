@@ -107,6 +107,11 @@ func New(ctx context.Context, logger *slog.Logger, r io.Reader, wowDB gamedb.Gam
 	switch format {
 	case database.LogFormatV22Cleu:
 		p.version = 22
+		if meta, ok := parsectx.FromContext(ctx); ok && meta.Flavor.Has(database.FlavorOctoWoW) && meta.V22RealmName != "" {
+			// Legacy Octo Armory IDs are the low 32 bits of the modern GUID.
+			transformer.guids.stripPlayerRealm = true
+			transformer.mappedRealm = meta.V22RealmName
+		}
 		p.inner.SetMaxTimestampRegression(ReorderWindow)
 		p.inner.ExcludeEventFromTimestampOrdering("BLIZZARD_COMBAT_LOG_VERSION")
 	case database.LogFormatV9Cleu:
@@ -975,7 +980,8 @@ func stripRealm(name string) string {
 	if len(parts) <= realmParts {
 		return name
 	}
-	return strings.Join(parts[:len(parts)-realmParts], " ")
+	// OctoWoW leaves an empty surname before the regional realm.
+	return strings.TrimRight(strings.Join(parts[:len(parts)-realmParts], " "), " ")
 }
 
 var _ interface {

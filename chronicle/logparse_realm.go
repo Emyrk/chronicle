@@ -100,6 +100,10 @@ func resolveRealmByName(
 // found. Scans the entire file — realm info can appear at any point depending
 // on format.
 func scanRealmName(logFormat database.LogFormat, flavor database.WoWFlavor, data []byte) string {
+	// The shared client cannot identify the canonical OctoWoW realm by name.
+	if logFormat == database.LogFormatV22Cleu && flavor.Has(database.FlavorOctoWoW) {
+		return ""
+	}
 	return normalizeRealmNameForFlavor(flavor, scanRawRealmName(logFormat, data))
 }
 
@@ -115,7 +119,10 @@ func normalizeRealmNameForFlavor(flavor database.WoWFlavor, name string) string 
 }
 
 func scanRawRealmName(logFormat database.LogFormat, data []byte) string {
-	if logFormat == database.LogFormatV9Cleu || logFormat == database.LogFormatV22Cleu {
+	if logFormat == database.LogFormatV22Cleu {
+		return blizzardmodern.V22UploadRealm(data)
+	}
+	if logFormat == database.LogFormatV9Cleu {
 		return blizzardmodern.DominantEngagedRealm(data)
 	}
 

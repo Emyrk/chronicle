@@ -228,6 +228,7 @@ const (
 	CheckTenantsSlugReserved                                     CheckConstraint = "tenants_slug_reserved"                                         // tenants
 	CheckWowServerRealmsPricingAuctionHouseCheck                 CheckConstraint = "wow_server_realms_pricing_auction_house_check"                 // wow_server_realms
 	CheckWowServerRealmsPricingConfigComplete                    CheckConstraint = "wow_server_realms_pricing_config_complete"                     // wow_server_realms
+	CheckWowServerRealmsV22RealmIDCheck                          CheckConstraint = "wow_server_realms_v22_realm_id_check"                          // wow_server_realms
 	CheckWowServersPricingProviderCheck                          CheckConstraint = "wow_servers_pricing_provider_check"                            // wow_servers
 	CheckLuaProjectArtifactsHashCheck                            CheckConstraint = "lua_project_artifacts_hash_check"                              // lua_project_artifacts
 	CheckLuaProjectArtifactsStoredSizeBytesCheck                 CheckConstraint = "lua_project_artifacts_stored_size_bytes_check"                 // lua_project_artifacts
