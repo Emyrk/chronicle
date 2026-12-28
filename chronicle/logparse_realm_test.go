@@ -315,11 +315,11 @@ func TestV22SharedClientRealm(t *testing.T) {
 	forever := database.WoWFlavor{database.FlavorWoWForever}
 	require.Equal(t, "Normal-US", scanRealmName(database.LogFormatV22Cleu, forever, []byte(header+cast)))
 	require.Empty(t, scanRealmName(database.LogFormatV22Cleu, database.WoWFlavor{database.FlavorOctoWoW}, []byte(header+cast)))
-	const emote = `12/1/2026 12:00:03.000-8  EMOTE,"text,Player-57-00000002",nil`
-	require.Equal(t, "Normal-US", scanRealmName(database.LogFormatV22Cleu, forever, []byte(header+cast+"\n"+emote)))
-	for _, flavor := range []database.WoWFlavor{nil, forever, {database.FlavorOctoWoW}} {
-		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+yshaarjSolo)))
-		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+heal)))
-		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+cast+"\n"+heal)))
+	// A numeric ID can also appear on Forever. Only Octo uses the numeric mapping.
+	for _, log := range []string{yshaarjSolo, heal, cast + "\n" + heal} {
+		for _, flavor := range []database.WoWFlavor{nil, forever} {
+			require.Equal(t, "Normal-US", scanRealmName(database.LogFormatV22Cleu, flavor, []byte(header+log)))
+		}
+		require.Empty(t, scanRealmName(database.LogFormatV22Cleu, database.WoWFlavor{database.FlavorOctoWoW}, []byte(header+log)))
 	}
 }

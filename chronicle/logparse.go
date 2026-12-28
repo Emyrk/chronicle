@@ -405,7 +405,7 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 			msg := fmt.Sprintf("no realm info found in log (format %s)", logFormat)
 			switch logFormat {
 			case database.LogFormatV22Cleu:
-				msg = "Cannot identify a unique server realm from this v22 log. OctoWoW and WoW Forever share a client and realm labels."
+				msg = "Could not identify a realm for this V22 log. Upload OctoWoW logs on the Octo site."
 			case database.LogFormat243CcAddon:
 				msg += "; the ChronicleCompanionTBC addon is required for 2.4.3 client-side logs (https://github.com/Emyrk/ChronicleCompanionTBC)"
 			case database.LogFormat335aCcAddon:

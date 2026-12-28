@@ -14,21 +14,6 @@ import (
 // DominantEngagedRealm returns the realm shared by the largest number of unique
 // players who appear in combat records while an encounter is active.
 func DominantEngagedRealm(data []byte) string {
-	return dominantEngagedRealm(data, false)
-}
-
-// V22UploadRealm excludes ambiguous shared-client logs before realm lookup.
-func V22UploadRealm(data []byte) string {
-	return dominantEngagedRealm(data, true)
-}
-
-// Both observed OctoWoW realms report Forever's Normal-US label.
-// Reject these on the name-only path, never use them to select a realm.
-func ambiguousV22Player(guid string) bool {
-	return strings.HasPrefix(guid, "Player-57-") || strings.HasPrefix(guid, "Player-58-")
-}
-
-func dominantEngagedRealm(data []byte, v22Upload bool) string {
 	engaged := make(map[string]string)
 	fallback := make(map[string]string)
 	inEncounter := false
@@ -55,10 +40,6 @@ func dominantEngagedRealm(data []byte, v22Upload bool) string {
 		}
 		if len(fields) < 9 {
 			continue
-		}
-		// Check both sides before voting so mixed logs cannot route by majority.
-		if v22Upload && (ambiguousV22Player(fields[1]) || ambiguousV22Player(fields[5])) {
-			return ""
 		}
 		recordPlayerRealm(fallback, fields[1], fields[2])
 		recordPlayerRealm(fallback, fields[5], fields[6])

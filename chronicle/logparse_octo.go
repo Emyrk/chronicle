@@ -16,8 +16,8 @@ type octoRealmStore interface {
 	ListWoWServerRealms(context.Context, uuid.UUID) ([]database.WowServerRealm, error)
 }
 
-// Only the original upload tenant can opt into numeric routing. Neither the
-// shared Normal-US label nor a caller-supplied flavor identifies the tenant.
+// Use the parse job tenant, which can be restored from prior rankings on reparse.
+// Neither the shared Normal-US label nor a flavor override identifies the tenant.
 func octoUploadRealm(ctx context.Context, db octoRealmStore, tenantID uuid.UUID, data []byte) (*database.WowServerRealm, error) {
 	if tenantID == uuid.Nil {
 		return nil, nil

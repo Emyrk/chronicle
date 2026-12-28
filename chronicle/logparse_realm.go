@@ -119,10 +119,7 @@ func normalizeRealmNameForFlavor(flavor database.WoWFlavor, name string) string 
 }
 
 func scanRawRealmName(logFormat database.LogFormat, data []byte) string {
-	if logFormat == database.LogFormatV22Cleu {
-		return blizzardmodern.V22UploadRealm(data)
-	}
-	if logFormat == database.LogFormatV9Cleu {
+	if logFormat == database.LogFormatV9Cleu || logFormat == database.LogFormatV22Cleu {
 		return blizzardmodern.DominantEngagedRealm(data)
 	}
 
