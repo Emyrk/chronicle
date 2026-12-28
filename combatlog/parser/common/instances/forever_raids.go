@@ -2,6 +2,7 @@ package instances
 
 import (
 	"github.com/Emyrk/chronicle/combatlog/parser/common/instances/rankings"
+	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
 	"github.com/Emyrk/chronicle/combatlog/parser/types"
 	"github.com/Emyrk/chronicle/database"
@@ -42,6 +43,18 @@ var (
 		InstanceTypes: []string{"raid", "242"},
 		MapIDs:        []uint32{2981},
 		Hostiles:      FromMapFunc(HyjalSummitHostiles),
+		// Time-Lost Battalion opens with healing before Vaelorian engages.
+		// Astraea can still deal damage after her death until ENCOUNTER_END.
+		UseEncounterWindow: func(flavor database.WoWFlavor, id int32, m messages.Message) bool {
+			if id != 3339 || !flavor.Has(database.FlavorWoWForever) {
+				return false
+			}
+			switch m.(type) {
+			case *messages.Damage, *messages.Heal, *messages.EncounterBoundary:
+				return true
+			}
+			return false
+		},
 		FlavoredRankings: func(flavor database.WoWFlavor) *rankings.Rankings {
 			if !flavor.Has(database.FlavorWoWForever) {
 				return nil
@@ -143,6 +156,16 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		250083: {Name: "Lady Starsong", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
 		250084: {Name: "Baelin Ashleaf", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
 		250085: {Name: "Mave Whisperwind", EncounterName: "Council of Thorns", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		// Encounter 3339 in UC76-EKPZ3hLPk7z ends after all three deaths.
+		// The controller appears as an owner in advanced combat data.
+		250081: {Name: "Vaelorian", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		250080: {Name: "Basaltus", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		261790: {Name: "Astraea", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true, BossDeathDoesNotEndEncounter: true},
+		264133: {Name: "Huntress", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264134: {Name: "Dryad", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264135: {Name: "Druid of the Claw", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264137: {Name: "Archer", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		264138: {Name: "Treant Sapling", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		// This controller is a provisional completion proxy, not a confirmed
 		// killable boss. If it never dies, speedruns intentionally stay incomplete.
 		263564: {Name: "Time-Lost Battalion Controller", EncounterName: "Time-Lost Battalion", Affiliation: types.AffiliationHostile, Boss: true},
@@ -172,6 +195,10 @@ func HyjalSummitHostiles(flavor database.WoWFlavor) map[uint32]Identity {
 		265113: {Name: "Foglurker", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 		274411: {Name: "Fungus", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile}, // Ancient of Decay's Putrefaction (1315449); Spore Explosion (1315458)
 		276781: {Name: "Abomination", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+
+		// Both dealt and received damage in UC76-EKPZ3hLPk7z.
+		265271: {Name: "Blackthorne Sentinel", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
+		265272: {Name: "Blackthorne Ranger", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationHostile},
 
 		// Category only. Do not start encounters from these observations.
 		250073: {Name: "Ala'ro", Category: unitdb.CategoryOrdinary, Affiliation: types.AffiliationUnknown},

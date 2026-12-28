@@ -106,6 +106,7 @@ type Hookable struct {
 	explicitEncounters         map[int32]*messages.EncounterBoundary
 	deferredEncounterEnd       *messages.EncounterBoundary
 	flushingDeferredEnd        bool
+	useEncounterWindow         func(database.WoWFlavor, int32, messages.Message) bool
 	ignoredEncounterBoundaries map[int32]struct{}
 	ignoredEncounterEnds       map[int32]struct{}
 	bossDeathEndsExplicitFight bool
@@ -133,6 +134,7 @@ type InstanceParams struct {
 	ExtraHooks            []instancehook.Hook
 	EncounterVariant      func(*encounter.Encounter) string
 
+	UseEncounterWindow         func(database.WoWFlavor, int32, messages.Message) bool
 	IgnoredEncounterBoundaries map[int32]struct{}
 }
 
@@ -168,6 +170,7 @@ func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db
 		Rankings:              r,
 		Preprocessors:         preprocessors,
 
+		UseEncounterWindow:         f.UseEncounterWindow,
 		IgnoredEncounterBoundaries: f.IgnoredEncounterBoundaries,
 	})
 }
@@ -314,6 +317,7 @@ func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z z
 		verbose:                    parseoptions.IsVerbose(ctx),
 		timings:                    timings.New(),
 		completedFights:            make([]encounter.Fight, 0),
+		useEncounterWindow:         ip.UseEncounterWindow,
 		ignoredEncounterBoundaries: maps.Clone(ip.IgnoredEncounterBoundaries),
 		ignoredEncounterEnds:       make(map[int32]struct{}),
 		bossDeathEndsExplicitFight: bossDeathEndsExplicitFight,
@@ -848,6 +852,15 @@ func (h *Hookable) Process(m messages.Message) error {
 	return h.process(m)
 }
 
+func (h *Hookable) usesEncounterWindow(marker *messages.EncounterBoundary, m messages.Message) bool {
+	return marker != nil && h.useEncounterWindow != nil && h.useEncounterWindow(h.units.Flavor(), marker.EncounterID, m)
+}
+
+func (h *Hookable) startsEncounterWindow(m messages.Message) bool {
+	_, boundary := m.(*messages.EncounterBoundary)
+	return !boundary && !h.FightActive() && h.usesEncounterWindow(h.explicitEncounter, m)
+}
+
 func (h *Hookable) process(m messages.Message) (finalError error) {
 	if boundary, ok := m.(*messages.EncounterBoundary); ok {
 		if _, ignored := h.ignoredEncounterBoundaries[boundary.EncounterID]; ignored {
@@ -940,7 +953,12 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 			h.retireExplicitEncounter(msg.EncounterID)
 			msg.PreserveActivity = h.explicitEncounter != nil
 			if !msg.PreserveActivity && h.currentFight != nil && h.currentFight.AuthoritativeName != "" {
-				h.currentFight.AuthoritativeSuccess = msg.Success
+				if !h.currentFight.active() && h.usesEncounterWindow(h.currentFight.AuthoritativeStart, m) {
+					// An empty marker must not label the next trash pull as a boss.
+					h.currentFight = nil
+				} else {
+					h.currentFight.AuthoritativeSuccess = msg.Success
+				}
 			}
 		}
 	case *messages.Versions:
@@ -1006,8 +1024,7 @@ func (h *Hookable) process(m messages.Message) (finalError error) {
 
 	h.lastProcessedAt = m.Date()
 
-	if actChange {
-		// Only need to update the fight detection if there is a change in character activity.
+	if actChange || h.startsEncounterWindow(m) {
 		callback, err := timings.Do2(h.timings, timingsProcessFightDetection, func() (func() error, error) {
 			return h.FightDetectionHandler(m)
 		})
@@ -1100,7 +1117,7 @@ func (h *Hookable) splitFightOnCharacterStart(m messages.Message) error {
 
 // FightDetectionHandler manages the life of "currentFight".
 // Updates live fight state based on character activity changes.
-// Call this after Characters.Process returns true (activity changed).
+// Run on activity changes or when an instance opts into an explicit window.
 func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, error) {
 	if err := h.splitFightOnCharacterStart(m); err != nil {
 		return nil, fmt.Errorf("splitting fight on character start: %w", err)
@@ -1125,6 +1142,9 @@ func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, erro
 	}
 
 	wasActive := h.currentFight.active()
+	if h.startsEncounterWindow(m) {
+		h.currentFight.Begin(&period.Moment{Timestamp: h.explicitEncounter, Reason: "encounter start"})
+	}
 	activeTotal := 0
 	var latestEnd *period.Moment
 	err := h.Characters.All.ForEach(func(char characters.Character) error {
@@ -1224,6 +1244,14 @@ func (h *Hookable) FightDetectionHandler(m messages.Message) (func() error, erro
 	boundaryStart := false
 	if boundary, ok := m.(*messages.EncounterBoundary); ok {
 		boundaryStart = boundary.Active
+		if h.usesEncounterWindow(h.currentFight.AuthoritativeStart, m) {
+			// Waves can leave the roster empty between pulls. Only a closing
+			// or superseding marker ends the window, even after the last death.
+			if boundary.PreserveActivity {
+				return nil, nil
+			}
+			latestEnd = &period.Moment{Timestamp: boundary, Reason: "encounter end"}
+		}
 	}
 	if activeTotal == 0 && h.currentFight.active() && (!h.Characters.ExplicitEncounterActive() || boundaryStart) {
 		return func() error {
