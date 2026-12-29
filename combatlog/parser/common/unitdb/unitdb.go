@@ -118,7 +118,8 @@ func (us *Units) ProcessMessage(m messages.Message) error {
 		// OctoWoW can report Enslave Demon well past its nominal five minutes.
 		// Renew only a matching live charm, never infer one from ownership alone.
 		if ps, ok := us.Possessed[msg.Guid]; ok && ps.Spell != nil && ps.Spell.ID == 11726 &&
-			us.flavor.Has(database.FlavorOctoWoW) && msg.Guid.IsCreature() && guid.MustEntry(msg.Guid) == 15146 &&
+			us.flavor.Has(database.FlavorOctoWoW) && msg.Guid.IsCreature() &&
+			slices.Contains([]uint32{15111, 15146}, guid.MustEntry(msg.Guid)) &&
 			msg.Owner != nil && *msg.Owner == ps.Controller && ps.Controller.IsPlayer() &&
 			slices.ContainsFunc(msg.Buffs, func(b unitinfo.Buff) bool { return b.ID == 11726 && b.Applications > 0 }) {
 			ps.ExpiresAt = msg.Date().Add(5 * time.Minute)

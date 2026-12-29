@@ -19,11 +19,17 @@ import (
 
 func TestZulGurubEnslave(t *testing.T) {
 	t.Parallel()
+	t.Run("Mad Servant", func(t *testing.T) { testZulGurubEnslave(t, 15111) })
+	t.Run("Mad Voidwalker", func(t *testing.T) { testZulGurubEnslave(t, 15146) })
+}
+
+func testZulGurubEnslave(t *testing.T, entry uint32) {
+	t.Parallel()
 	fl := database.WoWFlavor{database.FlavorVanilla, database.FlavorOctoWoW, database.FlavorNightmareOfUrsol}
 	ctx := parsectx.With(t.Context(), parsectx.Context{Flavor: fl, Format: database.LogFormat112aCcAddon})
 	db := unitdb.New(fl)
 	h := ZulGurubFactory.NewHookable(ctx, slog.Default(), db, zone.Zone{}, fl)
-	id, other, player := creatureGUID(15146, 1), creatureGUID(15146, 2), guid.GUID(1)
+	id, other, player := creatureGUID(entry, 1), creatureGUID(entry, 2), guid.GUID(1)
 	spell := &chrondbc.Spell{ID: 11726}
 	base := func(sec int64) messages.MessageBase { return messages.Base(time.Unix(sec, 0)) }
 	hit := func(sec int64, g guid.GUID) {
@@ -63,8 +69,9 @@ func TestZulGurubEnslaveSnapshot(t *testing.T) {
 	db := unitdb.New(database.WoWFlavor{database.FlavorOctoWoW})
 	id, player := creatureGUID(15146, 1), guid.GUID(1)
 	now := time.Unix(100, 0)
-	other := creatureGUID(15111, 2)
-	for _, target := range []guid.GUID{id, other} {
+	imp := creatureGUID(15111, 2)
+	other := creatureGUID(14668, 3) // Corrupted Infernal
+	for _, target := range []guid.GUID{id, imp, other} {
 		db.Update(unitinfo.Info{Guid: target, Name: "Demon"})
 		db.SetPossessed(target, player, &chrondbc.Spell{ID: 11726}, now, 5*time.Minute)
 		require.NoError(t, db.ProcessMessage(&messages.Unit{
@@ -78,13 +85,14 @@ func TestZulGurubEnslaveSnapshot(t *testing.T) {
 	start := &messages.Damage{MessageBase: messages.Base(now.Add(6 * time.Minute))}
 	require.NoError(t, db.ProcessMessage(start))
 	require.NotNil(t, db.Classify(id).Possession)
+	require.NotNil(t, db.Classify(imp).Possession)
 	require.Nil(t, db.Classify(other).Possession)
 	require.False(t, db.Classify(id).Relation.HasOwner())
 	require.NoError(t, db.ProcessMessage(&messages.Slain{MessageBase: start.MessageBase, Victim: id}))
 	require.Nil(t, db.Classify(id).Possession)
 }
 
-func TestMadVoidwalkerFactoryScope(t *testing.T) {
+func TestZulGurubEnslaveFactoryScope(t *testing.T) {
 	t.Parallel()
 	octo := database.WoWFlavor{database.FlavorVanilla, database.FlavorOctoWoW, database.FlavorNightmareOfUrsol}
 	voidwalker := creatureGUID(15146, 1)
@@ -96,7 +104,10 @@ func TestMadVoidwalkerFactoryScope(t *testing.T) {
 	}{
 		{ZulGurubFactory, octo, voidwalker, true},
 		{ZulGurubFactory, database.WoWFlavor{database.FlavorVanillaPlus}, voidwalker, false},
-		{ZulGurubFactory, octo, creatureGUID(15111, 1), false},
+		{ZulGurubFactory, octo, creatureGUID(15111, 1), true},
+		{ZulGurubFactory, octo, creatureGUID(14668, 1), false},
+		{MoltenCoreFactory, octo, creatureGUID(15111, 1), false},
+		{ZulGurubFactory, database.WoWFlavor{database.FlavorVanillaPlus}, creatureGUID(15111, 1), false},
 		{MoltenCoreFactory, octo, voidwalker, false},
 		{ZulGurubFactory, octo, guid.GUID(0xF150003B2A000001), false},
 	} {
