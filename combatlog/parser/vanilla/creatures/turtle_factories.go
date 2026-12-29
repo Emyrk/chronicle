@@ -107,6 +107,11 @@ func VanillaCharacterFactories(flavor database.WoWFlavor) []characters.Character
 		)...)
 	}
 
+	if flavor.Has(database.FlavorOctoWoW) {
+		// Zul'Gurub: Mad Voidwalker under Enslave Demon.
+		cres = append(cres, characters.NewIgnoreWhilePossessed(15146, 11726))
+	}
+
 	// ── Nightmare of Ursol content (Turtle, OctoWoW) ───────────────
 	if flavor.Has(database.FlavorNightmareOfUrsol) {
 		cres = append(cres, characters.CreatureFactories(

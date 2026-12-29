@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Emyrk/chronicle/combatlog/parser/common/characters"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/messages"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/parsectx"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/unitdb"
@@ -81,4 +82,31 @@ func TestZulGurubEnslaveSnapshot(t *testing.T) {
 	require.False(t, db.Classify(id).Relation.HasOwner())
 	require.NoError(t, db.ProcessMessage(&messages.Slain{MessageBase: start.MessageBase, Victim: id}))
 	require.Nil(t, db.Classify(id).Possession)
+}
+
+func TestMadVoidwalkerFactoryScope(t *testing.T) {
+	t.Parallel()
+	octo := database.WoWFlavor{database.FlavorVanilla, database.FlavorOctoWoW, database.FlavorNightmareOfUrsol}
+	voidwalker := creatureGUID(15146, 1)
+	for _, tc := range []struct {
+		factory *CommonFactory
+		flavor  database.WoWFlavor
+		id      guid.GUID
+		wrapped bool
+	}{
+		{ZulGurubFactory, octo, voidwalker, true},
+		{ZulGurubFactory, database.WoWFlavor{database.FlavorVanillaPlus}, voidwalker, false},
+		{ZulGurubFactory, octo, creatureGUID(15111, 1), false},
+		{MoltenCoreFactory, octo, voidwalker, false},
+		{ZulGurubFactory, octo, guid.GUID(0xF150003B2A000001), false},
+	} {
+		ctx := parsectx.With(t.Context(), parsectx.Context{Flavor: tc.flavor, Format: database.LogFormat112aCcAddon})
+		h := tc.factory.NewHookable(ctx, slog.Default(), unitdb.New(tc.flavor), zone.Zone{}, tc.flavor)
+		char, _ := h.Characters.Add(tc.id, time.Unix(1, 0))
+		if tc.wrapped {
+			require.IsType(t, &characters.IgnoreWhilePossessed{}, char)
+		} else {
+			require.IsType(t, &characters.Common{}, char, "%s %v %s", tc.factory.Name, tc.flavor, tc.id)
+		}
+	}
 }
