@@ -119,10 +119,9 @@ function PossessionTimeline(props: PanelRenderProps<PossessionResult>) {
     );
   }
 
-  // Build encounter start lookup: encounterID → ms timestamp
-  const encounterStarts = new Map<string, number>();
+  const encounterTimes = new Map<string, { start: number; end: number }>();
   for (const enc of context.instance.encounters) {
-    encounterStarts.set(enc.id, new Date(enc.start_time).getTime());
+    encounterTimes.set(enc.id, { start: Date.parse(enc.start_time), end: Date.parse(enc.end_time) });
   }
 
   // Resolve controller name helper
@@ -159,11 +158,13 @@ function PossessionTimeline(props: PanelRenderProps<PossessionResult>) {
             )}
           >
             {row.intervals.map((iv, idx) => {
-              const encStart = encounterStarts.get(iv.encounterID) ?? minTime;
+              const encounter = encounterTimes.get(iv.encounterID);
+              if (!encounter) return null;
+              const encStart = encounter.start;
               const absStart = encStart + iv.startOffsetMilli;
               const absEnd = iv.endOffsetMilli != null
                 ? encStart + iv.endOffsetMilli
-                : maxTime;
+                : encounter.end;
               const cName = controllerName(iv.controllerGuid);
               const duration = iv.endOffsetMilli != null
                 ? iv.endOffsetMilli - iv.startOffsetMilli

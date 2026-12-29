@@ -204,3 +204,18 @@ func TestClassificationEmitter_NewOwner(t *testing.T) {
 	require.NotNil(t, emitted[0].Owner)
 	assert.Equal(t, ownerGUID, *emitted[0].Owner)
 }
+
+func TestClassificationEmitter_InactivePossessionAtPull(t *testing.T) {
+	t.Parallel()
+	db := unitdb.New(nil)
+	chars := characters.NewCharacters(db, nil, identifier.NewIdentifier(nil))
+	id, player := creatureGUID(15146, 1), guid.GUID(1)
+	now := time.Unix(100, 0)
+	chars.Add(id, now)
+	db.SetPossessed(id, player, nil, now, time.Minute)
+	var events []*messages.UnitClassificationEvent
+	ce := ClassificationEmitter{units: db, characters: chars, emit: func(e *messages.UnitClassificationEvent) { events = append(events, e) }}
+	ce.FightStarted(uuid.Nil, &messages.Damage{MessageBase: messages.Base(now.Add(time.Second))})
+	require.Len(t, events, 1)
+	require.Equal(t, &player, events[0].Controller)
+}
