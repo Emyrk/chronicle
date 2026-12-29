@@ -11,6 +11,14 @@ import (
 // The corresponding function variables (e.g. Deadmines = DeadminesFactory.New)
 // are preserved for backward compatibility.
 var (
+	OldIronforgeFactory = &CommonFactory{
+		Name:          "Old Ironforge",
+		Category:      InstanceCategoryDungeon,
+		ZoneNames:     []string{"old ironforge"},
+		InstanceTypes: []string{"party"},
+		Hostiles:      FromMap(map[uint32]Identity{}),
+	}
+
 	WindhornCanyonFactory = &CommonFactory{
 		Name:      "Windhorn Canyon",
 		Category:  InstanceCategoryDungeon,

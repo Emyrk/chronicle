@@ -154,6 +154,10 @@ func RegistryForFlavor(logger *slog.Logger, flavor database.WoWFlavor) *Registry
 	r := NewRegistry(logger, flavor)
 	RegisterClassicEncounters(r)
 
+	if flavor.Has(database.FlavorLunatic) {
+		r.RegisterEntry(FromCommonFactory(instances.OldIronforgeFactory).WithComment("Boss encounters are unverified."))
+	}
+
 	if flavor.Has(database.FlavorNightmareOfUrsol) {
 		RegisterNightmareOfUrsol(r)
 	}
