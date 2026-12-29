@@ -177,6 +177,9 @@ func (c *Characters) Add(id guid.GUID, now time.Time) (_ Character, newChar bool
 			// Just assume they are a normal character then
 			cc := NewCommonCharacter(id, c)
 			dent := c.idf.IdentifyUnit(id)
+			if id.IsCreature() {
+				cc.ignoreActivityWhileControlledBy = dent.IgnoreActivityWhileControlledBy
+			}
 			if dent.Affiliation == types.AffiliationHostile && dent.Boss {
 				// Bosses tend to have lingering effects.
 				cc.SetRecentlySlainDuration(time.Second * 45)

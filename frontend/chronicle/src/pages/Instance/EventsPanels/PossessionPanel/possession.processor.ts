@@ -26,7 +26,10 @@ export const possessionProcessor: PanelProcessor<PossessionResult, UnitClassific
   streams: ["unit_classification"],
   createState: (): PossessionResult => ({ intervals: [], openByTarget: new Map() }),
   processEvent: (state, event, encounterID) => {
-    const open = state.openByTarget.get(event.target);
+    // Offsets restart at every pull. A later release cannot close an
+    // interval from a previous encounter.
+    const previous = state.openByTarget.get(event.target);
+    const open = previous?.encounterID === encounterID ? previous : undefined;
     if (event.controller && !open) {
       // Possession started
       const interval: PossessionInterval = {

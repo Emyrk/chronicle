@@ -729,6 +729,11 @@ func ZulGurubHostiles(fl database.WoWFlavor) *identifier.Identifier {
 
 	if fl.Has(database.FlavorVanillaPlus, database.FlavorNightmareOfUrsol) {
 		LoadAdds(hostile, map[uint32]string{15111: "Mad Servant", 15146: "Mad Voidwalker"})
+		if fl.Has(database.FlavorOctoWoW) {
+			voidwalker := hostile[15146]
+			voidwalker.IgnoreActivityWhileControlledBy = 11726 // Enslave Demon
+			hostile[15146] = voidwalker
+		}
 	}
 	if fl.Has(database.FlavorVanillaPlus) {
 		LoadAdds(hostile, map[uint32]string{25040: "Caverngloom Crocolisk"})

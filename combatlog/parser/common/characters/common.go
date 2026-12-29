@@ -33,8 +33,9 @@ func IfEntryAlive(entry uint32) TimeoutAsDeathCondition {
 
 type Common struct {
 	*Base[*period.InactivityPeriod]
-	timeout          time.Duration
-	timeoutAsDeathIf TimeoutAsDeathCondition
+	timeout                         time.Duration
+	timeoutAsDeathIf                TimeoutAsDeathCondition
+	ignoreActivityWhileControlledBy int32
 }
 
 func NewCommonCharacter(id guid.GUID, all *Characters) *Common {
@@ -59,6 +60,16 @@ func (c *Common) WithTimeoutAsDeathIf(condition TimeoutAsDeathCondition) *Common
 }
 
 func (c *Common) Process(m messages.Message) error {
+	// A controlled add can keep dealing damage across multiple pulls. End
+	// only its hostile period, leaving the events available for attribution.
+	if c.ignoreActivityWhileControlledBy != 0 {
+		ps, ok := c.Lookup().DB().GetPossession(c.ID())
+		if ok && ps.Controller != 0 && ps.Controller.IsPlayer() && ps.Spell != nil && int32(ps.Spell.ID) == c.ignoreActivityWhileControlledBy {
+			c.End("player control", m, period.EndStateReset)
+			return nil
+		}
+	}
+
 	// Timeouts should be checked on every timestamp
 	cur, ok := c.Activity.Current()
 	if ok && (!c.Lookup().ExplicitEncounterActive() || c.isBoss()) {

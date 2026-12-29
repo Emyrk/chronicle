@@ -1,6 +1,6 @@
 import { create, toBinary } from "@bufbuild/protobuf";
 import { describe, expect, it } from "vitest";
-import { EventMetaSchema, UnitPositionSchema } from "@/api/proto/chronicle_pb";
+import { EventMetaSchema, UnitClassificationSchema, UnitPositionSchema } from "@/api/proto/chronicle_pb";
 import { processWorkerRequest, serializeResult } from "./panelRequestProcessor";
 
 function varint(value: number): number[] {
@@ -75,4 +75,29 @@ describe("serializeResult", () => {
     expect(serialized.samples).toBe(samples);
     expect("_cache" in result.list[0]).toBe(true);
   });
+});
+
+it("keeps possession offsets local to each encounter through a break and re-enslavement", () => {
+  function segment(id: string, offsets: number[]) {
+    const events = offsets.flatMap((offsetMilli, index) => {
+      const controlled = offsetMilli !== 200;
+      const data = toBinary(UnitClassificationSchema, create(UnitClassificationSchema, {
+        meta: create(EventMetaSchema, { index, offsetMilli: BigInt(offsetMilli) }),
+        target: "demon", controller: controlled ? "warlock" : undefined, spellId: controlled ? 11726 : 0,
+      }));
+      return [...varint(data.length), ...data];
+    });
+    return [1, id.charCodeAt(0), ...varint(id === "a" ? 1000 : 2000), offsets.length, ...varint(events.length), ...events];
+  }
+  const data = new Uint8Array([...segment("a", [400]), ...segment("b", [0, 100, 200, 300])]);
+  const response = processWorkerRequest({
+    requestId: 1, panelId: "possession", streams: [{ type: "unit_classification", data }],
+    context: { players: {}, selectedEncounterIds: ["b"], entitySelection: { enemyIds: [], playerIds: [] } },
+  });
+  expect(response.error).toBeUndefined();
+  expect(response.result).toMatchObject({ intervals: [
+    { encounterID: "a", startOffsetMilli: 400, endOffsetMilli: null },
+    { encounterID: "b", startOffsetMilli: 0, endOffsetMilli: 200, controllerGuid: "warlock", spellId: 11726 },
+    { encounterID: "b", startOffsetMilli: 300, endOffsetMilli: null },
+  ] });
 });

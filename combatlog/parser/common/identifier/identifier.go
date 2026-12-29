@@ -31,6 +31,9 @@ type Identity struct {
 	// where its death immediately ends the current encounter.
 	BossDeathDoesNotEndEncounter bool
 
+	// IgnoreActivityWhileControlledBy ends hostile activity during this player control spell.
+	IgnoreActivityWhileControlledBy int32
+
 	EncounterNameFn func(f encounter.Fight) *EncounterFuncResult
 }
 

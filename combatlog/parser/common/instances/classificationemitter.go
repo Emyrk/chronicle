@@ -69,12 +69,13 @@ func (ce *ClassificationEmitter) Finalize(_ context.Context) error { return nil 
 
 // instancehook.Hook — classify all active characters when a fight starts.
 func (ce *ClassificationEmitter) FightStarted(_ uuid.UUID, m messages.Message) {
-	ce.emitAllActive(m)
+	// Control may have started between fights, without hostile activity.
+	ce.emitAllActive(m, true)
 }
 
 // instancehook.Hook — classify all active characters when a fight ends.
 func (ce *ClassificationEmitter) FightEnded(_ uuid.UUID, m messages.Message) {
-	ce.emitAllActive(m)
+	ce.emitAllActive(m, false)
 }
 
 func (ce *ClassificationEmitter) emitClassification(target guid.GUID, m messages.Message) {
@@ -95,9 +96,9 @@ func (ce *ClassificationEmitter) emitClassification(target guid.GUID, m messages
 	ce.emit(evt)
 }
 
-func (ce *ClassificationEmitter) emitAllActive(m messages.Message) {
+func (ce *ClassificationEmitter) emitAllActive(m messages.Message, includeControlled bool) {
 	_ = ce.characters.All.ForEach(func(char characters.Character) error {
-		if char.IsActive() {
+		if _, controlled := ce.units.Possessed[char.ID()]; char.IsActive() || (includeControlled && controlled) {
 			ce.emitClassification(char.ID(), m)
 		}
 		return nil
