@@ -41,6 +41,9 @@ func NewCharacterFactories(flavor database.WoWFlavor) []characters.CharacterFact
 	}
 	if flavor.Has(database.FlavorWrath) {
 		wrath := characters.CreatureFactories(
+			// Naxxramas
+			NewGothik,
+
 			// Violet Hold
 			NewVoidSentry,
 
