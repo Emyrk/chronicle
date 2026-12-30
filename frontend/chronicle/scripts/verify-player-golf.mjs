@@ -5,6 +5,28 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 const page = await browser.newPage({ hasTouch: true });
+// Tap the actual output graph, keeping the browser's audio rendering intact.
+await page.addInitScript(() => {
+  window.outputs = [];
+  const connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (destination, ...args) {
+    if (destination === this.context.destination) {
+      const meter = this.context.createAnalyser();
+      meter.fftSize = 32768;
+      connect.call(this, meter);
+      window.outputs.push(meter);
+    }
+    return connect.call(this, destination, ...args);
+  };
+});
+const signal = () =>
+  page.waitForFunction(() =>
+    window.outputs.some((meter) => {
+      const data = new Float32Array(meter.fftSize);
+      meter.getFloatTimeDomainData(data);
+      return data.some((sample) => Math.abs(sample) > 0.01);
+    }),
+  );
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const round = {
@@ -196,12 +218,20 @@ try {
     .locator(".swing-track b")
     .filter({ hasText: /^[1-9][0-9]%$/ })
     .waitFor();
+  assert.equal(await page.evaluate(() => window.outputs.length), 0);
   await page.getByRole("button", { name: "Hit", exact: true }).tap();
+  await signal();
   await page
     .getByText(/Putter · .*% power/)
     .first()
     .waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Course tools" }).tap();
+  const sound = page.getByRole("button", { name: "Sound effects" });
+  await sound.tap();
+  await page.waitForFunction(() =>
+    window.outputs.every((meter) => meter.context.state === "closed"),
+  );
   await page.getByRole("button", { name: "Clubhouse" }).tap();
   await checkLayout("main h1");
   await click("Practice · Unlimited");
@@ -214,8 +244,23 @@ try {
   );
   assert.equal(await page.getByTitle("Course editor").count(), 0);
   assert.equal(attempts, 0);
+  assert.equal(await sound.getAttribute("aria-pressed"), "false");
+  await sound.press("Space");
+  assert.equal(await sound.getAttribute("aria-pressed"), "true");
+  await page.locator("canvas").evaluate(() => document.activeElement.blur());
+  await page.keyboard.press("Space");
+  await page
+    .locator(".swing-track b")
+    .filter({ hasText: /^[1-9][0-9]%$/ })
+    .waitFor();
+  await page.evaluate(() => (window.outputs = []));
+  await page.keyboard.press("Space");
+  await signal();
   guest = false;
   await click("Clubhouse");
+  await page.waitForFunction(() =>
+    window.outputs.every((meter) => meter.context.state === "closed"),
+  );
   await click("Play ranked");
   await click("Putter");
   await click("Swing");
@@ -268,6 +313,7 @@ try {
   assert.equal(await page.locator(".swing").count(), 0);
   await page.getByLabel("Replay hole").selectOption("1");
   await page.getByText(/Replay differs/).waitFor();
+  assert.equal(await page.evaluate(() => window.outputs.length), 0);
   await click("Exit replay");
   await click("Play ranked");
   await click("Save & leave");

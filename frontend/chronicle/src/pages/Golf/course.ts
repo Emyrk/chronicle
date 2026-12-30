@@ -208,11 +208,16 @@ export function simulate(
   let spin = spec.spin;
   let carry = 0;
   const frames = [p.clone()];
+  const impacts: { frame: number; speed: number }[] = [];
+  function contact(speed: number) {
+    if (speed >= 1) impacts.push({ frame: frames.length, speed });
+  }
   const bottom = cup ? ground(cup.x, cup.y).height - cupDepth : 0;
   function finish(result: "ready" | "sunk" | "lava" | "lost") {
     frames.push(p.clone());
     return {
       frames,
+      impacts,
       result,
       carry,
       distance: Math.hypot(p.x - start.x, p.z - start.y),
@@ -247,6 +252,7 @@ export function simulate(
     // Test the leading edge before the floor probe can classify a wall as a void.
     const normal = ground.wallNormal?.(p, next);
     if (normal) {
+      contact(Math.abs(v.dot(normal)));
       v.reflect(normal).multiplyScalar(0.45);
       frames.push(p.clone());
       continue;
@@ -319,6 +325,7 @@ export function simulate(
       // A vertical ledge has no top-facing triangle at its side.
       const wall = hit.normal.clone().setY(0).normalize();
       if (v.dot(wall) >= 0) wall.set(-v.x, 0, -v.z).normalize();
+      contact(Math.abs(v.dot(wall)));
       v.reflect(wall).multiplyScalar(0.45);
       continue;
     }
@@ -332,6 +339,7 @@ export function simulate(
       if (hit.lava) return finish("lava");
       const impact = -v.dot(hit.normal);
       if (airborne && impact > 0.65) {
+        contact(impact);
         v.projectOnPlane(hit.normal).multiplyScalar(0.68 - 0.24 * spin);
         v.addScaledVector(hit.normal, impact * (0.36 - 0.12 * spin));
         spin *= 0.25;
