@@ -55,6 +55,7 @@ func NewCharacterFactories(flavor database.WoWFlavor) []characters.CharacterFact
 
 			// Gundrak
 			NewDrakkariFrenzy,
+			NewLivingMojo,
 
 			// Underbog
 			NewClaw,
