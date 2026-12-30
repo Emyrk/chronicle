@@ -248,6 +248,7 @@ try {
   assert.deepEqual(replay.holes, holes);
   await click("Leaderboard");
   await page.getByText("Birdie", { exact: true }).waitFor();
+  assert.equal(await page.getByTitle("Report suspicious round").count(), 0);
   await page.getByRole("tab", { name: "My results" }).click();
   await page.getByText("2026-12-29").waitFor();
   assert.equal(await page.getByTitle("Report suspicious round").count(), 0);

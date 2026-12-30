@@ -18,6 +18,11 @@ export const OG_THEMES = [
     description: 'Chronicle\'s wordmark, a tagline and up to two site counts. The fallback for every Chronicle card.',
   },
   {
+    key: 'golf',
+    label: 'Azeroth Golf Club',
+    description: 'Golf with the course illustration and play URL.',
+  },
+  {
     key: 'guild',
     label: 'Guild',
     description: 'A guild\'s logo or monogram, raid progression bars, best clear and average parse.',
