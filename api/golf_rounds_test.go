@@ -28,7 +28,6 @@ func TestGolfRoutes(t *testing.T) {
 	zed := serviceauthz.Authz(testservices.Authz(t))
 	api := &API{Opts: &Options{Pool: pool}, Auth: &chronauth.Service{}, Zed: zed}
 	r := chi.NewRouter()
-	r.Use(api.Auth.Authenticated(false))
 	r.Route("/golf", api.golfRoutes)
 	ctx := testutil.Context(t, testutil.WaitLong)
 	id := uuid.New()
@@ -44,6 +43,11 @@ func TestGolfRoutes(t *testing.T) {
 		return rec.Body.String()
 	}
 	request("POST", "/rounds", "", 401)
+	guest := ctx
+	require.JSONEq(t, "[]", request("GET", "/leaderboard", "", 200))
+	for _, private := range []string{"/status", "/results", "/admin/reports"} {
+		request("GET", private, "", 401)
+	}
 	ctx = chronauth.WithClaims(ctx, &claims.Claims{Subject: id})
 	req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/golf/rounds", nil)
 	req.Header.Set("Sec-Fetch-Site", "same-site")
@@ -85,6 +89,11 @@ func TestGolfRoutes(t *testing.T) {
 	require.JSONEq(t, `{"score":80}`, request("POST", path+"/finish", replay, 200))
 	require.Contains(t, request("GET", "/results", "", 200), round.ID.String())
 	require.Contains(t, request("GET", "/leaderboard", "", 200), `"mine": true`)
+	signedIn := ctx
+	ctx = guest
+	require.JSONEq(t, `[{"username":"player","score":80}]`, request("GET", "/leaderboard", "", 200))
+	request("GET", path, "", 401)
+	ctx = signedIn
 	var recording struct {
 		Replay json.RawMessage `json:"replay"`
 	}

@@ -19,6 +19,8 @@ let replay;
 let guest = true;
 await page.route("**/api/v1/golf/**", (route) => {
   const path = route.request().url().split("/golf/")[1];
+  if (guest && path === "leaderboard")
+    return route.fulfill({ json: [{ username: "Eagle", score: 24 }] });
   if (guest) return route.fulfill({ status: 401 });
   if (path.endsWith("/abort")) {
     active = false;
@@ -98,6 +100,9 @@ try {
     { waitUntil: "commit" },
   );
   await page.getByText("Sign in to play ranked").waitFor();
+  await page.getByText("Eagle", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "Watch" }).count(), 0);
+  assert.equal(await page.getByRole("tab", { name: "My results" }).count(), 0);
   await checkLayout("main h1");
   await page.setViewportSize({ width: 390, height: 844 });
   await checkLayout("main h1");

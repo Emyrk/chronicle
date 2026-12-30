@@ -409,11 +409,11 @@ func (api *API) Routes() chi.Router {
 				r.Get("/account-purges/{purgeID}", api.GetAccountPurgeStatus)
 			})
 
+			r.Route("/golf", api.golfRoutes)
 			r.Group(func(r chi.Router) {
 				r.Use(
 					api.Auth.Authenticated(false),
 				)
-				r.Route("/golf", api.golfRoutes)
 				r.Put("/blog/{slug}/vote", api.PutBlogVote)
 				r.Put("/blog/{slug}/feedback", api.PutBlogFeedback)
 				r.Delete("/blog/{slug}/feedback", api.DeleteBlogFeedback)
