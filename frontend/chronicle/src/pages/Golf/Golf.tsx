@@ -403,8 +403,9 @@ export function Golf({
           </p>
           <p>
             <b>Swing.</b> Click, tap or press Space to start. Repeat to hit. The
-            meter takes two seconds. Half power travels roughly a quarter of the
-            full distance.
+            meter rises and falls continuously, two seconds each way. Hit on
+            either pass. Shots have a minimum of 5% power. Half power travels
+            roughly a quarter of the full distance.
           </p>
           <p>
             <b>Score.</b> Lowest score wins. Lava and out of bounds cost the

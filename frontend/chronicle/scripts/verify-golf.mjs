@@ -16,7 +16,8 @@ try {
   });
   await page.clock.install();
   await page.goto(
-    (process.argv[2] ?? "http://localhost:5173/golf-experiment") + "?course=original",
+    (process.argv[2] ?? "http://localhost:5173/golf-experiment") +
+      "?course=original",
     {
       waitUntil: "commit",
     },
@@ -108,7 +109,7 @@ try {
 
         await press(page.getByTitle("Ball view"));
         await press(swing);
-        await page.getByText(/Swing timed out/).waitFor();
+        await page.getByRole("button", { name: "Cancel", exact: true }).click();
         assert.equal(
           await page.locator(".fill").evaluate((el) => el.style.width),
           "0%",
@@ -159,7 +160,14 @@ try {
         await click();
         await click();
         assert.equal(await swing.innerText(), "Hit");
-        await page.clock.fastForward(power * 20);
+        // Exercise the descending pass and the next cycle on the first hole.
+        const elapsed =
+          i === 0
+            ? index === 0
+              ? 4000 - power * 20
+              : 4000 + power * 20
+            : power * 20;
+        await page.clock.fastForward(elapsed);
         await click();
         assert.equal(await swing.count(), 0);
         assert.equal(

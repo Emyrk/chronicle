@@ -731,3 +731,12 @@ html:has(.golf:not(.golf-player)) {
   text-transform: uppercase;
   margin: 4px 0 8px;
 }
+.golf footer p button.cancel-swing {
+  display: inline;
+  padding: 2px 4px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+  box-shadow: none;
+}

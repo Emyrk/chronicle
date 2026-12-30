@@ -191,6 +191,7 @@ export function simulate(
   tee = start,
   launchAngle = clubs[club].loft,
   lieHeight?: number,
+  recordedLoss?: readonly number[],
 ) {
   const boundary = cup ? playRadius(tee, cup) : Infinity;
   const spec = clubs[club];
@@ -251,11 +252,23 @@ export function simulate(
       continue;
     }
     const hit = ground(next.x, next.z, surface.height, Math.max(p.y, next.y));
-    if (
-      !Number.isFinite(hit.height) ||
-      (cup && Math.hypot(next.x - cup.x, next.z - cup.y) > boundary)
-    )
+    if (cup && Math.hypot(next.x - cup.x, next.z - cup.y) > boundary)
       return finish("lost");
+    if (!Number.isFinite(hit.height)) {
+      // Older replays ended at the first gap. Preserve that outcome only
+      // when we independently reach the exact recorded loss position.
+      if (
+        recordedLoss &&
+        p.distanceToSquared(new Vector3().fromArray(recordedLoss)) < 1e-8
+      )
+        return finish("lost");
+      // A hole in the floor mesh isn't a wall in midair. Keep the last
+      // valid floor for height probes until we cross the gap or fall in.
+      if (!airborne || next.y <= surface.height) return finish("lost");
+      p.copy(next);
+      frames.push(p.clone());
+      continue;
+    }
     if (cup) {
       const dx = next.x - cup.x,
         dz = next.z - cup.y;

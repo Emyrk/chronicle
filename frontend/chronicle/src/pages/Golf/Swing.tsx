@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { lockPower, powerMs, timeoutMs } from "./swing";
+import { lockPower, meterPower } from "./swing";
 
 type Props = {
   recap: string;
@@ -9,13 +9,12 @@ type Props = {
 export function Swing({ recap, onLock, onShot }: Props) {
   const [busy, setBusy] = useState(false);
   const [value, setValue] = useState(0);
-  const [message, setMessage] = useState("");
   const started = useRef(-Infinity);
   const button = useRef<HTMLButtonElement>(null);
-  function reset(text: string) {
+  function cancel() {
     onLock(false);
     setBusy(false);
-    setMessage(text);
+    setValue(0);
   }
   function click() {
     const now = performance.now();
@@ -24,11 +23,8 @@ export function Swing({ recap, onLock, onShot }: Props) {
     started.current = now;
     setValue(0);
     if (!busy) {
-      setMessage("");
       onLock(true);
       setBusy(true);
-    } else if (elapsed > timeoutMs) {
-      reset("Swing timed out · Try again");
     } else {
       onShot(lockPower(elapsed));
     }
@@ -55,25 +51,26 @@ export function Swing({ recap, onLock, onShot }: Props) {
     let id: number;
     function tick() {
       const elapsed = performance.now() - started.current;
-      if (elapsed > timeoutMs) {
-        setBusy(false);
-        onLock(false);
-        setMessage("Swing timed out · Try again");
-        return;
-      }
       setValue(elapsed);
       id = requestAnimationFrame(tick);
     }
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [busy, onLock]);
-  const percent = busy ? Math.min(100, (value * 100) / powerMs) : 0;
+  }, [busy]);
+  const percent = busy ? meterPower(value) : 0;
   return (
     <>
       <p aria-live="polite">
-        {busy
-          ? "Click or press Space to hit"
-          : message || recap || "Drag to aim · Tap terrain to measure"}
+        {busy ? (
+          <>
+            Tap or press Space to hit ·{" "}
+            <button className="cancel-swing" onClick={cancel}>
+              Cancel
+            </button>
+          </>
+        ) : (
+          recap || "Drag to aim · Tap terrain to measure"
+        )}
       </p>
       <div className="controls">
         <div className="swing-track">
