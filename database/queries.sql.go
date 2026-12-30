@@ -10617,6 +10617,314 @@ func (q *sqlQuerier) GearTrendsSlotItems(ctx context.Context, arg GearTrendsSlot
 	return items, nil
 }
 
+const abortGolfRound = `-- name: AbortGolfRound :execrows
+UPDATE golf_rounds SET state = 'aborted'
+WHERE id = $1 AND user_id = $2 AND play_day = $3 AND state = 'active'
+`
+
+type AbortGolfRoundParams struct {
+	ID      uuid.UUID   `db:"id" json:"id"`
+	UserID  uuid.UUID   `db:"user_id" json:"user_id"`
+	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
+}
+
+func (q *sqlQuerier) AbortGolfRound(ctx context.Context, arg AbortGolfRoundParams) (int64, error) {
+	result, err := q.db.Exec(ctx, abortGolfRound, arg.ID, arg.UserID, arg.PlayDay)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const banGolfPlayer = `-- name: BanGolfPlayer :exec
+INSERT INTO golf_bans (user_id, banned_by) VALUES ($1, $2) ON CONFLICT DO NOTHING
+`
+
+type BanGolfPlayerParams struct {
+	UserID   uuid.UUID     `db:"user_id" json:"user_id"`
+	BannedBy uuid.NullUUID `db:"banned_by" json:"banned_by"`
+}
+
+func (q *sqlQuerier) BanGolfPlayer(ctx context.Context, arg BanGolfPlayerParams) error {
+	_, err := q.db.Exec(ctx, banGolfPlayer, arg.UserID, arg.BannedBy)
+	return err
+}
+
+const finishGolfRound = `-- name: FinishGolfRound :execrows
+UPDATE golf_rounds SET state = 'finished', score = $1, replay = $2
+WHERE id = $3 AND user_id = $4 AND play_day = $5 AND course = $6 AND state = 'active'
+`
+
+type FinishGolfRoundParams struct {
+	Score   pgtype.Int4 `db:"score" json:"score"`
+	Replay  []byte      `db:"replay" json:"replay"`
+	ID      uuid.UUID   `db:"id" json:"id"`
+	UserID  uuid.UUID   `db:"user_id" json:"user_id"`
+	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
+	Course  string      `db:"course" json:"course"`
+}
+
+func (q *sqlQuerier) FinishGolfRound(ctx context.Context, arg FinishGolfRoundParams) (int64, error) {
+	result, err := q.db.Exec(ctx, finishGolfRound,
+		arg.Score,
+		arg.Replay,
+		arg.ID,
+		arg.UserID,
+		arg.PlayDay,
+		arg.Course,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const golfAttempts = `-- name: GolfAttempts :many
+SELECT id, attempt, state, course FROM golf_rounds
+WHERE user_id = $1 AND play_day = $2 ORDER BY attempt
+`
+
+type GolfAttemptsParams struct {
+	UserID  uuid.UUID   `db:"user_id" json:"user_id"`
+	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
+}
+
+type GolfAttemptsRow struct {
+	ID      uuid.UUID `db:"id" json:"id"`
+	Attempt int32     `db:"attempt" json:"attempt"`
+	State   string    `db:"state" json:"state"`
+	Course  string    `db:"course" json:"course"`
+}
+
+func (q *sqlQuerier) GolfAttempts(ctx context.Context, arg GolfAttemptsParams) ([]GolfAttemptsRow, error) {
+	rows, err := q.db.Query(ctx, golfAttempts, arg.UserID, arg.PlayDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GolfAttemptsRow
+	for rows.Next() {
+		var i GolfAttemptsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Attempt,
+			&i.State,
+			&i.Course,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const golfBanned = `-- name: GolfBanned :one
+SELECT EXISTS (SELECT 1 FROM golf_bans WHERE user_id = $1)
+`
+
+func (q *sqlQuerier) GolfBanned(ctx context.Context, userID uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, golfBanned, userID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
+const golfLeaderboard = `-- name: GolfLeaderboard :many
+SELECT g.id, u.username, g.score, g.attempt
+FROM golf_rounds g JOIN users u ON u.id = g.user_id
+WHERE g.play_day = $1 AND g.course = $2 AND g.state = 'finished'
+AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
+ORDER BY g.score, g.started_at, g.id LIMIT 100
+`
+
+type GolfLeaderboardParams struct {
+	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
+	Course  string      `db:"course" json:"course"`
+}
+
+type GolfLeaderboardRow struct {
+	ID       uuid.UUID   `db:"id" json:"id"`
+	Username string      `db:"username" json:"username"`
+	Score    pgtype.Int4 `db:"score" json:"score"`
+	Attempt  int32       `db:"attempt" json:"attempt"`
+}
+
+func (q *sqlQuerier) GolfLeaderboard(ctx context.Context, arg GolfLeaderboardParams) ([]GolfLeaderboardRow, error) {
+	rows, err := q.db.Query(ctx, golfLeaderboard, arg.PlayDay, arg.Course)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GolfLeaderboardRow
+	for rows.Next() {
+		var i GolfLeaderboardRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.Score,
+			&i.Attempt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const golfReplay = `-- name: GolfReplay :one
+SELECT g.id, u.username, g.play_day, g.course, g.score, g.replay
+FROM golf_rounds g JOIN users u ON u.id = g.user_id
+WHERE g.id = $1 AND g.state = 'finished'
+AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
+`
+
+type GolfReplayRow struct {
+	ID       uuid.UUID   `db:"id" json:"id"`
+	Username string      `db:"username" json:"username"`
+	PlayDay  pgtype.Date `db:"play_day" json:"play_day"`
+	Course   string      `db:"course" json:"course"`
+	Score    pgtype.Int4 `db:"score" json:"score"`
+	Replay   []byte      `db:"replay" json:"replay"`
+}
+
+func (q *sqlQuerier) GolfReplay(ctx context.Context, id uuid.UUID) (GolfReplayRow, error) {
+	row := q.db.QueryRow(ctx, golfReplay, id)
+	var i GolfReplayRow
+	err := row.Scan(
+		&i.ID,
+		&i.Username,
+		&i.PlayDay,
+		&i.Course,
+		&i.Score,
+		&i.Replay,
+	)
+	return i, err
+}
+
+const golfReports = `-- name: GolfReports :many
+SELECT g.id, g.user_id, u.username, g.score, count(*) AS reports
+FROM golf_reports r JOIN golf_rounds g ON g.id = r.round_id JOIN users u ON u.id = g.user_id
+WHERE g.state = 'finished' AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
+GROUP BY g.id, u.username ORDER BY reports DESC, g.id LIMIT 100
+`
+
+type GolfReportsRow struct {
+	ID       uuid.UUID   `db:"id" json:"id"`
+	UserID   uuid.UUID   `db:"user_id" json:"user_id"`
+	Username string      `db:"username" json:"username"`
+	Score    pgtype.Int4 `db:"score" json:"score"`
+	Reports  int64       `db:"reports" json:"reports"`
+}
+
+func (q *sqlQuerier) GolfReports(ctx context.Context) ([]GolfReportsRow, error) {
+	rows, err := q.db.Query(ctx, golfReports)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GolfReportsRow
+	for rows.Next() {
+		var i GolfReportsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.UserID,
+			&i.Username,
+			&i.Score,
+			&i.Reports,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const invalidateGolfRound = `-- name: InvalidateGolfRound :execrows
+UPDATE golf_rounds SET state = 'invalid' WHERE id = $1 AND state = 'finished'
+`
+
+func (q *sqlQuerier) InvalidateGolfRound(ctx context.Context, id uuid.UUID) (int64, error) {
+	result, err := q.db.Exec(ctx, invalidateGolfRound, id)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const lockGolfPlayer = `-- name: LockGolfPlayer :one
+SELECT id FROM users WHERE id = $1 FOR UPDATE
+`
+
+func (q *sqlQuerier) LockGolfPlayer(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lockGolfPlayer, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
+}
+
+const reportGolfRound = `-- name: ReportGolfRound :execrows
+INSERT INTO golf_reports (round_id, reporter)
+SELECT id, $2::uuid FROM golf_rounds
+WHERE id = $1 AND state = 'finished' AND user_id <> $2::uuid
+AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id IN (golf_rounds.user_id, $2::uuid))
+ON CONFLICT DO NOTHING
+`
+
+type ReportGolfRoundParams struct {
+	ID       uuid.UUID `db:"id" json:"id"`
+	Reporter uuid.UUID `db:"reporter" json:"reporter"`
+}
+
+func (q *sqlQuerier) ReportGolfRound(ctx context.Context, arg ReportGolfRoundParams) (int64, error) {
+	result, err := q.db.Exec(ctx, reportGolfRound, arg.ID, arg.Reporter)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const startGolfRound = `-- name: StartGolfRound :one
+INSERT INTO golf_rounds (user_id, play_day, attempt, course)
+VALUES ($1,$2,$3,$4) RETURNING id
+`
+
+type StartGolfRoundParams struct {
+	UserID  uuid.UUID   `db:"user_id" json:"user_id"`
+	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
+	Attempt int32       `db:"attempt" json:"attempt"`
+	Course  string      `db:"course" json:"course"`
+}
+
+func (q *sqlQuerier) StartGolfRound(ctx context.Context, arg StartGolfRoundParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, startGolfRound,
+		arg.UserID,
+		arg.PlayDay,
+		arg.Attempt,
+		arg.Course,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const unbanGolfPlayer = `-- name: UnbanGolfPlayer :exec
+DELETE FROM golf_bans WHERE user_id = $1
+`
+
+func (q *sqlQuerier) UnbanGolfPlayer(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, unbanGolfPlayer, userID)
+	return err
+}
+
 const bulkUpsertGuildPagePanels = `-- name: BulkUpsertGuildPagePanels :exec
 INSERT INTO guild_page_panels (id, tab_id, panel_type, config, position)
 SELECT

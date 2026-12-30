@@ -1785,6 +1785,29 @@ type GearStatWeight struct {
 	UpdatedAt   pgtype.Timestamptz `db:"updated_at" json:"updated_at"`
 }
 
+type GolfBan struct {
+	UserID   uuid.UUID          `db:"user_id" json:"user_id"`
+	BannedBy uuid.NullUUID      `db:"banned_by" json:"banned_by"`
+	BannedAt pgtype.Timestamptz `db:"banned_at" json:"banned_at"`
+}
+
+type GolfReport struct {
+	RoundID  uuid.UUID `db:"round_id" json:"round_id"`
+	Reporter uuid.UUID `db:"reporter" json:"reporter"`
+}
+
+type GolfRound struct {
+	ID        uuid.UUID          `db:"id" json:"id"`
+	UserID    uuid.UUID          `db:"user_id" json:"user_id"`
+	PlayDay   pgtype.Date        `db:"play_day" json:"play_day"`
+	Attempt   int32              `db:"attempt" json:"attempt"`
+	Course    string             `db:"course" json:"course"`
+	State     string             `db:"state" json:"state"`
+	StartedAt pgtype.Timestamptz `db:"started_at" json:"started_at"`
+	Score     pgtype.Int4        `db:"score" json:"score"`
+	Replay    []byte             `db:"replay" json:"replay"`
+}
+
 type Guild struct {
 	ID        uuid.UUID          `db:"id" json:"id"`
 	RealmID   uuid.UUID          `db:"realm_id" json:"realm_id"`

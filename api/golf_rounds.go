@@ -1,0 +1,135 @@
+package api
+
+import (
+	"context"
+	"errors"
+	"net/http"
+	"time"
+
+	"github.com/Emyrk/chronicle/api/chronauth"
+	"github.com/Emyrk/chronicle/api/chroniclesdk"
+	"github.com/Emyrk/chronicle/api/httpapi"
+	"github.com/Emyrk/chronicle/api/httpmw"
+	"github.com/Emyrk/chronicle/database"
+	"github.com/Emyrk/chronicle/database/authz/policy"
+	"github.com/Emyrk/chronicle/internal/services/servicegolf"
+	"github.com/go-chi/chi/v5"
+	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
+)
+
+func (api *API) golfRoutes(r chi.Router) {
+	golf := servicegolf.New(database.New(api.Opts.Pool))
+	r.Use(http.NewCrossOriginProtection().Handler)
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Cache-Control", "private, no-store")
+			next.ServeHTTP(w, r)
+		})
+	})
+	r.Get("/status", func(w http.ResponseWriter, r *http.Request) {
+		status, err := golf.Status(r.Context(), golfUser(r))
+		golfResponse(w, r, status, err)
+	})
+	r.Post("/rounds", func(w http.ResponseWriter, r *http.Request) {
+		round, err := golf.Start(r.Context(), golfUser(r))
+		golfResponse(w, r, round, err)
+	})
+	r.Get("/leaderboard", func(w http.ResponseWriter, r *http.Request) {
+		var date time.Time
+		if day := r.URL.Query().Get("day"); day != "" {
+			var err error
+			date, err = time.Parse(time.DateOnly, day)
+			if err != nil || date.Year() < 1 {
+				httpapi.Write(r.Context(), w, 400, chroniclesdk.Response{Message: "Use YYYY-MM-DD for day."})
+				return
+			}
+		}
+		rows, err := golf.Leaderboard(r.Context(), date)
+		if rows == nil {
+			rows = []database.GolfLeaderboardRow{}
+		}
+		golfResponse(w, r, rows, err)
+	})
+	r.Get("/rounds/{id}", golfID(func(w http.ResponseWriter, r *http.Request, id uuid.UUID) {
+		recording, err := golf.Recording(r.Context(), id)
+		golfResponse(w, r, recording, err)
+	}))
+	r.Post("/rounds/{id}/abort", golfAction(golf.Abort))
+	r.Post("/rounds/{id}/report", golfAction(golf.Report))
+	r.Post("/rounds/{id}/finish", golfID(func(w http.ResponseWriter, r *http.Request, id uuid.UUID) {
+		r.Body = http.MaxBytesReader(w, r.Body, 32<<10)
+		var replay servicegolf.Replay
+		if !httpapi.ReadStrict(r.Context(), w, r, &replay) {
+			return
+		}
+		score, err := golf.Finish(r.Context(), golfUser(r), id, replay)
+		golfResponse(w, r, map[string]int32{"score": score}, err)
+	}))
+	r.Route("/admin", func(r chi.Router) {
+		r.Use(httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanAdmin_users_User))
+		r.Get("/reports", func(w http.ResponseWriter, r *http.Request) {
+			rows, err := golf.Reports(r.Context())
+			if rows == nil {
+				rows = []database.GolfReportsRow{}
+			}
+			golfResponse(w, r, rows, err)
+		})
+		r.Post("/rounds/{id}/invalidate", golfAction(func(ctx context.Context, _, id uuid.UUID) error { return golf.Invalidate(ctx, id) }))
+		ban := golfID(func(w http.ResponseWriter, r *http.Request, id uuid.UUID) {
+			golfResponse(w, r, nil, golf.SetBan(r.Context(), golfUser(r), id, r.Method == http.MethodPut))
+		})
+		r.Put("/bans/{id}", ban)
+		r.Delete("/bans/{id}", ban)
+	})
+}
+
+func golfUser(r *http.Request) uuid.UUID {
+	return chronauth.MustAuthenticatedClaims(r.Context()).Subject
+}
+
+func golfID(next func(http.ResponseWriter, *http.Request, uuid.UUID)) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id, err := uuid.Parse(chi.URLParam(r, "id"))
+		if err != nil {
+			httpapi.Write(r.Context(), w, 400, chroniclesdk.Response{Message: "Invalid ID."})
+			return
+		}
+		next(w, r, id)
+	}
+}
+
+func golfAction(fn func(context.Context, uuid.UUID, uuid.UUID) error) http.HandlerFunc {
+	return golfID(func(w http.ResponseWriter, r *http.Request, id uuid.UUID) {
+		golfResponse(w, r, nil, fn(r.Context(), golfUser(r), id))
+	})
+}
+
+func golfResponse(w http.ResponseWriter, r *http.Request, value any, err error) {
+	var status int
+	switch {
+	case err == nil:
+		if value == nil {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		httpapi.Write(r.Context(), w, http.StatusOK, value)
+		return
+	case errors.Is(err, servicegolf.ErrReplay):
+		status = http.StatusBadRequest
+		err = servicegolf.ErrReplay
+	case errors.Is(err, servicegolf.ErrBanned):
+		status = http.StatusForbidden
+		err = servicegolf.ErrBanned
+	case errors.Is(err, servicegolf.ErrLimit):
+		status = http.StatusTooManyRequests
+		err = servicegolf.ErrLimit
+	case errors.Is(err, servicegolf.ErrClosed), errors.Is(err, pgx.ErrNoRows):
+		status = http.StatusNotFound
+		err = servicegolf.ErrClosed
+	default:
+		httpapi.InternalServerError(w, nil)
+		return
+	}
+	httpapi.Write(r.Context(), w, status, chroniclesdk.Response{Message: err.Error()})
+}

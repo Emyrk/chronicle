@@ -14,6 +14,7 @@ import (
 
 type sqlcQuerier interface {
 	AbandonAwaitingInferenceRun(ctx context.Context, arg AbandonAwaitingInferenceRunParams) (InferenceRun, error)
+	AbortGolfRound(ctx context.Context, arg AbortGolfRoundParams) (int64, error)
 	AcknowledgeLeaderboardRun(ctx context.Context, arg AcknowledgeLeaderboardRunParams) error
 	AcquireParseScoreLock(ctx context.Context, lockKey string) error
 	// Serialize refresh snapshots and commits across logical-run identity changes.
@@ -39,6 +40,7 @@ type sqlcQuerier interface {
 	// most batch_size primary-key entries, rather than searching an unbounded
 	// suffix for NULLs. Existing explicit Normal (empty string) is never overwritten.
 	BackfillEncounterDifficultyBatch(ctx context.Context, arg BackfillEncounterDifficultyBatchParams) (BackfillEncounterDifficultyBatchRow, error)
+	BanGolfPlayer(ctx context.Context, arg BanGolfPlayerParams) error
 	BaselineBossMemberships(ctx context.Context, logGroupID uuid.UUID) ([]TimeParseBossKillMembership, error)
 	BaselineClearMemberships(ctx context.Context, logGroupID uuid.UUID) ([]TimeParseClearTimeMembership, error)
 	// Read-only scoped queries for temporary parser baseline tooling. Membership
@@ -337,6 +339,7 @@ type sqlcQuerier interface {
 	// instance_id, instance_name, and realm_id.
 	FindMatchingServerUpload(ctx context.Context, arg FindMatchingServerUploadParams) (WoWLogGroup, error)
 	FinishAccountPurge(ctx context.Context, arg FinishAccountPurgeParams) error
+	FinishGolfRound(ctx context.Context, arg FinishGolfRoundParams) (int64, error)
 	// Atomically refills a leaky bucket and always takes cost tokens, even when
 	// that makes the balance negative. This is for work whose final cost is only
 	// known after it has completed. The row lock taken by the upsert serializes
@@ -644,6 +647,11 @@ type sqlcQuerier interface {
 	GetWorld(ctx context.Context, id uuid.UUID) (World, error)
 	GetWorldByName(ctx context.Context, name string) (World, error)
 	GetWorldsByServer(ctx context.Context, serverID uuid.UUID) ([]World, error)
+	GolfAttempts(ctx context.Context, arg GolfAttemptsParams) ([]GolfAttemptsRow, error)
+	GolfBanned(ctx context.Context, userID uuid.UUID) (bool, error)
+	GolfLeaderboard(ctx context.Context, arg GolfLeaderboardParams) ([]GolfLeaderboardRow, error)
+	GolfReplay(ctx context.Context, id uuid.UUID) (GolfReplayRow, error)
+	GolfReports(ctx context.Context) ([]GolfReportsRow, error)
 	// Returns the guild's single best full clear of each instance within the
 	// window, for the guild page "Best Performance" panel. @by_parse picks the
 	// winner by highest historical clear-time parse instead of fastest clear.
@@ -838,6 +846,7 @@ type sqlcQuerier interface {
 	InstanceSpeedrunCohort(ctx context.Context, arg InstanceSpeedrunCohortParams) ([]InstanceSpeedrunCohortRow, error)
 	InstanceUnitsByInstanceID(ctx context.Context, instanceID uuid.UUID) ([]LogInstanceUnit, error)
 	InstanceWithUnlisted(ctx context.Context, id uuid.UUID) (InstanceWithUnlistedRow, error)
+	InvalidateGolfRound(ctx context.Context, id uuid.UUID) (int64, error)
 	InvalidateLogEncounter(ctx context.Context, arg InvalidateLogEncounterParams) (int64, error)
 	InvalidateLogEncounterPlayerPerformance(ctx context.Context, arg InvalidateLogEncounterPlayerPerformanceParams) (int64, error)
 	InvalidateLogInstance(ctx context.Context, arg InvalidateLogInstanceParams) (int64, error)
@@ -1194,6 +1203,7 @@ type sqlcQuerier interface {
 	LockDatasetSpellRankSnapshot(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockEventRepairItem(ctx context.Context, arg LockEventRepairItemParams) (EventRepairItem, error)
 	LockEventRepairOperation(ctx context.Context, arg LockEventRepairOperationParams) (EventRepairOperation, error)
+	LockGolfPlayer(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockLeaderboardCareerPublication(ctx context.Context, arg LockLeaderboardCareerPublicationParams) (uuid.UUID, error)
 	// Future direct writers call BEFORE source mutation in the same transaction.
 	// An overlap increments revision without invalidating the active owner's token.
@@ -1409,6 +1419,7 @@ type sqlcQuerier interface {
 	ReplaceLeaderboardPlayerRenownFact(ctx context.Context, arg []ReplaceLeaderboardPlayerRenownFactParams) *ReplaceLeaderboardPlayerRenownFactBatchResults
 	ReplaceLeaderboardVariantGuildBossObservation(ctx context.Context, arg []ReplaceLeaderboardVariantGuildBossObservationParams) *ReplaceLeaderboardVariantGuildBossObservationBatchResults
 	ReplaceLeaderboardVariantPlayerObservation(ctx context.Context, arg []ReplaceLeaderboardVariantPlayerObservationParams) *ReplaceLeaderboardVariantPlayerObservationBatchResults
+	ReportGolfRound(ctx context.Context, arg ReportGolfRoundParams) (int64, error)
 	RequestEventRepairApply(ctx context.Context, arg RequestEventRepairApplyParams) (EventRepairOperation, error)
 	RequireCareerGuild(ctx context.Context, arg RequireCareerGuildParams) (uuid.UUID, error)
 	RequireCareerRealm(ctx context.Context, arg RequireCareerRealmParams) (uuid.UUID, error)
@@ -1530,6 +1541,7 @@ type sqlcQuerier interface {
 	// Returns distinct realm names that have at least one qualified speedrun.
 	SpeedrunRealmNames(ctx context.Context) ([]string, error)
 	StarLuaProject(ctx context.Context, arg StarLuaProjectParams) error
+	StartGolfRound(ctx context.Context, arg StartGolfRoundParams) (uuid.UUID, error)
 	// Per-realm index walks bound candidates before the cross-realm merge.
 	// C ordering puts an exact folded name before every longer prefix match.
 	SuggestGuilds(ctx context.Context, arg SuggestGuildsParams) ([]SuggestGuildsRow, error)
@@ -1560,6 +1572,7 @@ type sqlcQuerier interface {
 	TrimLuaProjectReleaseFiles(ctx context.Context, arg TrimLuaProjectReleaseFilesParams) error
 	TryAcquireAdvisoryLock(ctx context.Context, lockKey int64) (bool, error)
 	UnassignWorldFromServer(ctx context.Context, arg UnassignWorldFromServerParams) error
+	UnbanGolfPlayer(ctx context.Context, userID uuid.UUID) error
 	UnlinkDuplicateGroup(ctx context.Context, id uuid.UUID) (UnlinkDuplicateGroupRow, error)
 	UnsetPrimaryUserCharacter(ctx context.Context, userID uuid.UUID) error
 	UnstarLuaProject(ctx context.Context, arg UnstarLuaProjectParams) error

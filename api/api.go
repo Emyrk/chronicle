@@ -413,6 +413,7 @@ func (api *API) Routes() chi.Router {
 				r.Use(
 					api.Auth.Authenticated(false),
 				)
+				r.Route("/golf", api.golfRoutes)
 				r.Put("/blog/{slug}/vote", api.PutBlogVote)
 				r.Put("/blog/{slug}/feedback", api.PutBlogFeedback)
 				r.Delete("/blog/{slug}/feedback", api.DeleteBlogFeedback)
