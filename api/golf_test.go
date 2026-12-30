@@ -33,6 +33,9 @@ func TestGolfExperimentAccess(t *testing.T) {
 		{"anonymous", http.StatusUnauthorized},
 		{"player", http.StatusForbidden},
 		{"admin", http.StatusNoContent},
+		{"is_admin_users", http.StatusNoContent},
+		{"moderate_logs", http.StatusNoContent},
+		{"moderate_guilds", http.StatusForbidden},
 	} {
 		t.Run(tc.role, func(t *testing.T) {
 			t.Parallel()
@@ -40,9 +43,18 @@ func TestGolfExperimentAccess(t *testing.T) {
 			if tc.role != "anonymous" {
 				id := uuid.New()
 				ctx = chronauth.WithClaims(ctx, &claims.Claims{Subject: id})
-				if tc.role == "admin" {
+				if tc.role != "player" {
 					p := policy.New()
-					p.GlobalChronicle().Admin(p.User(id))
+					switch tc.role {
+					case "admin":
+						p.GlobalChronicle().Admin(p.User(id))
+					case "is_admin_users":
+						p.GlobalChronicle().Is_admin_users(p.User(id))
+					case "moderate_logs":
+						p.GlobalChronicle().Moderate_logs(p.User(id))
+					case "moderate_guilds":
+						p.GlobalChronicle().Moderate_guilds(p.User(id))
+					}
 					_, err := zed.Write(ctx, *p.Txn())
 					require.NoError(t, err)
 				}

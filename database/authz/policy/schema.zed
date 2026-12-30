@@ -67,6 +67,7 @@ definition chronicle {
   permission admin_layouts = administer
   permission admin_guilds = administer + moderate_guilds
   permission admin_users  = administer + is_admin_users
+  permission edit_golf = admin_users + moderate_logs
   permission admin_tenants = technical_admin
   permission admin_queues = technical_admin + is_admin_queues
   permission set_user_data_limit = technical_admin

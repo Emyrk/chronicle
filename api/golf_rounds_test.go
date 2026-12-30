@@ -69,6 +69,13 @@ func TestGolfRoutes(t *testing.T) {
 	require.JSONEq(t, `{"rounds":[],"more":false}`, request("GET", "/results", "", 200))
 	request("PUT", "/admin/bans/"+id.String(), "", 403)
 	request("GET", "/admin/reports", "", 403)
+	moderator := policy.New()
+	moderator.GlobalChronicle().Moderate_logs(moderator.User(id))
+	_, err = zed.Write(ctx, *moderator.Txn())
+	require.NoError(t, err)
+	request("PUT", "/admin/bans/"+id.String(), "", 403)
+	request("GET", "/admin/reports", "", 403)
+
 	p := policy.New()
 	p.GlobalChronicle().Admin(p.User(id))
 	_, err = zed.Write(ctx, *p.Txn())

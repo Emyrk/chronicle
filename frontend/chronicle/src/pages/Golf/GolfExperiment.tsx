@@ -7,10 +7,10 @@ const Golf = lazy(() => import("./Golf").then(({ Golf }) => ({ default: Golf }))
 
 export default function GolfExperiment() {
   const { data, isPending } = useAuthorizationCheck(
-    { admin: "chronicle:chronicle#admin_users" },
+    { editGolf: "chronicle:chronicle#edit_golf" },
     { enabled: !import.meta.env.DEV },
   );
   if (import.meta.env.DEV) return <Golf />;
   if (isPending) return <RouteLoadingFallback />;
-  return data?.admin === true ? <Golf /> : <Navigate to="/" replace />;
+  return data?.editGolf === true ? <Golf /> : <Navigate to="/" replace />;
 }

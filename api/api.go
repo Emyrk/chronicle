@@ -963,13 +963,12 @@ func (api *API) Routes() chi.Router {
 }
 
 func (api *API) mountGolfExperiment(r chi.Router, servePage http.HandlerFunc) {
-	// Local Vite serves the experiment directly. Deployed pages require the
-	// same global permission as the admin console, including editor links.
+	// Local Vite serves the experiment directly. Deployed pages check editor access.
 	golf := r.With(
 		middleware.NoCache,
 		api.Auth.AuthenticationMiddleware,
 		api.Auth.Authenticated(false),
-		httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanAdmin_users_User),
+		httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanEdit_golf_User),
 	)
 	golf.Get("/golf-experiment", servePage)
 	golf.Get("/golf-experiment/", servePage)
