@@ -230,6 +230,7 @@ export function game(
       tee,
       launchAngle(),
       lieHeight,
+      recorded?.result === "lost" ? recorded.end : undefined,
     );
     last.copy(position);
     frame = 0;
@@ -450,7 +451,10 @@ export function game(
     );
     const nearCup = position.distanceTo(cup) < cupRadius;
     const ballFloor =
-      (phase === "rolling" || phase === "sunk") && shot
+      (phase === "rolling" ||
+        phase === "sunk" ||
+        !Number.isFinite(surface.height)) &&
+      shot
         ? shot.frames[frame].y
         : surface.height;
     floor = nearCup ? Math.max(ballFloor, surface.height) : ballFloor;
@@ -461,8 +465,9 @@ export function game(
     const loft = launchAngle();
     dots.rotation.set(T.MathUtils.degToRad(loft), -angle, 0, "YXZ");
     dots.scale.setScalar(club === "Putter" ? 0.7 : 1);
-    shadow.position.set(x, surface.height + 0.03, z);
-    shadow.visible = !nearCup && !fall && !surface.lava;
+    shadow.visible =
+      Number.isFinite(surface.height) && !nearCup && !fall && !surface.lava;
+    if (shadow.visible) shadow.position.set(x, surface.height + 0.03, z);
     zoom = T.MathUtils.damp(zoom, targetZoom, 15, dt);
     if (Math.abs(zoom - targetZoom) < 0.001) zoom = targetZoom;
     // A small lens adjustment keeps zoom responsive even against a cave wall.

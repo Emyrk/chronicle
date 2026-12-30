@@ -15,6 +15,35 @@ describe("golf shots", () => {
     expect(shot.carry).toBe(0);
     expect(shot.distance).toBeCloseTo(7.25 ** 2 / (2 * 4.5), 1);
   });
+  it("flies over a missing floor strip but still loses balls over a void", () => {
+    const gap: Ground = (x, z) => ({
+      ...flat(x, z),
+      height: z < -2 && z > -3 ? -Infinity : 0,
+    });
+    const clear = simulate(tee, 0, 75, "Wedge", flat);
+    const shot = simulate(tee, 0, 75, "Wedge", gap);
+    expect(shot.result).toBe("ready");
+    expect(shot.frames).toEqual(clear.frames);
+    const abyss: Ground = (x, z) =>
+      z < -2 ? { ...flat(x, z), height: -Infinity } : flat(x, z);
+    expect(simulate(tee, 0, 75, "Wedge", abyss).result).toBe("lost");
+    const beforeGap = clear.frames[clear.frames.findIndex((p) => p.z < -2) - 1];
+    const legacy = simulate(
+      tee,
+      0,
+      75,
+      "Wedge",
+      gap,
+      null,
+      undefined,
+      tee,
+      49,
+      0,
+      beforeGap.toArray(),
+    );
+    expect(legacy.result).toBe("lost");
+    expect(legacy.frames.at(-1)).toEqual(beforeGap);
+  });
   it("rebounds at a wall before testing for missing floor beyond it", () => {
     const edge: Ground = (x, z) => ({
       ...flat(x, z),
