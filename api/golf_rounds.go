@@ -27,6 +27,29 @@ func (api *API) golfRoutes(r chi.Router) {
 			next.ServeHTTP(w, r)
 		})
 	})
+	r.With(api.Auth.Authenticated(true)).Get("/leaderboard", func(w http.ResponseWriter, r *http.Request) {
+		state := chronauth.AuthenticationState(r)
+		if state == nil || state.Error != nil || state.Claims == nil {
+			rows, err := golf.Leaderboard(r.Context(), uuid.Nil)
+			type standing struct {
+				Username string `json:"username"`
+				Score    int32  `json:"score"`
+			}
+			public := make([]standing, 0, len(rows))
+			for _, row := range rows {
+				public = append(public, standing{Username: row.Username, Score: row.Score.Int32})
+			}
+			golfResponse(w, r, public, err)
+			return
+		}
+		rows, err := golf.Leaderboard(r.Context(), golfUser(r))
+		if rows == nil {
+			rows = []database.GolfLeaderboardRow{}
+		}
+		golfResponse(w, r, rows, err)
+	})
+
+	r = r.With(api.Auth.Authenticated(false))
 	r.Get("/status", func(w http.ResponseWriter, r *http.Request) {
 		status, err := golf.Status(r.Context(), golfUser(r))
 		golfResponse(w, r, status, err)
@@ -34,13 +57,6 @@ func (api *API) golfRoutes(r chi.Router) {
 	r.Post("/rounds", func(w http.ResponseWriter, r *http.Request) {
 		round, err := golf.Start(r.Context(), golfUser(r))
 		golfResponse(w, r, round, err)
-	})
-	r.Get("/leaderboard", func(w http.ResponseWriter, r *http.Request) {
-		rows, err := golf.Leaderboard(r.Context(), golfUser(r))
-		if rows == nil {
-			rows = []database.GolfLeaderboardRow{}
-		}
-		golfResponse(w, r, rows, err)
 	})
 	r.Get("/results", func(w http.ResponseWriter, r *http.Request) {
 		page := 1

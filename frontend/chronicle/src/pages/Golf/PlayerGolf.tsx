@@ -25,6 +25,8 @@ import {
 } from "./rounds";
 import "./player.css";
 
+type Standing = Entry | Pick<Entry, "username" | "score">;
+
 type Status = {
   remaining: number;
   reset_at: string;
@@ -44,7 +46,7 @@ export default function PlayerGolf() {
   const personal = view === "mine";
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(false);
-  const [board, setBoard] = useState<Entry[]>();
+  const [board, setBoard] = useState<Standing[]>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [resultsError, setResultsError] = useState("");
@@ -64,8 +66,10 @@ export default function PlayerGolf() {
       })
       .catch((e) => {
         if (!live) return;
-        if (e.status === 401) setGuest(true);
-        else
+        if (e.status === 401) {
+          setGuest(true);
+          setView("all");
+        } else
           setMessage(
             e.status === 403
               ? "Ranked play is suspended. Practice is available."
@@ -83,7 +87,7 @@ export default function PlayerGolf() {
     setResultsError("");
     const results = personal
       ? request<{ rounds: Entry[]; more: boolean }>("results?page=" + page)
-      : request<Entry[]>("leaderboard").then((rounds) => ({
+      : request<Standing[]>("leaderboard").then((rounds) => ({
           rounds,
           more: false,
         }));
@@ -95,7 +99,7 @@ export default function PlayerGolf() {
         }
       })
       .catch((e) => {
-        if (live && e.status !== 401)
+        if (live && (!personal || e.status !== 401))
           setResultsError(
             personal
               ? "Could not load your results."
@@ -294,7 +298,7 @@ export default function PlayerGolf() {
               </CardDescription>
               <TabsList aria-label="Golf standings">
                 <TabsTrigger value="all">All time</TabsTrigger>
-                <TabsTrigger value="mine">My results</TabsTrigger>
+                {status && <TabsTrigger value="mine">My results</TabsTrigger>}
               </TabsList>
             </CardHeader>
             <TabsContent value={view}>
@@ -310,7 +314,7 @@ export default function PlayerGolf() {
                   </Button>
                 </p>
               )}
-              {!board?.length && (guest || !(message || resultsError)) && (
+              {!board?.length && !(message || resultsError) && (
                 <div className="golf-empty border-t px-6 py-10 text-center">
                   <Flag
                     size={32}
@@ -319,21 +323,17 @@ export default function PlayerGolf() {
                     aria-hidden="true"
                   />
                   <p className="mt-3 font-wow text-xl">
-                    {guest
-                      ? "Sign in to view results"
-                      : board
-                        ? personal
-                          ? "No completed rounds yet"
-                          : "The top spot is open"
-                        : "Loading scores…"}
+                    {board
+                      ? personal
+                        ? "No completed rounds yet"
+                        : "The top spot is open"
+                      : "Loading scores…"}
                   </p>
-                  {(guest || board) && (
+                  {board && (
                     <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                      {guest
-                        ? "Sign in to view scores and watch ranked rounds."
-                        : personal
-                          ? "Finish a ranked round to see your score and replay here."
-                          : `No scores yet. Finish all ${defaults.length} holes to set the score to beat.`}
+                      {personal
+                        ? "Finish a ranked round to see your score and replay here."
+                        : `No scores yet. Finish all ${defaults.length} holes to set the score to beat.`}
                     </p>
                   )}
                 </div>
@@ -350,24 +350,27 @@ export default function PlayerGolf() {
                       <th className="hidden w-16 text-right sm:table-cell">
                         Par
                       </th>
-                      <th
-                        className={cn(
-                          "pr-4 text-right",
-                          personal ? "w-24" : "w-32 sm:w-40",
-                        )}
-                      >
-                        Replay
-                      </th>
+                      {"id" in board[0] && (
+                        <th
+                          className={cn(
+                            "pr-4 text-right",
+                            personal ? "w-24" : "w-32 sm:w-40",
+                          )}
+                        >
+                          Replay
+                        </th>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
                     {board.map((entry) => {
                       const rank =
                         board.findIndex((row) => row.score === entry.score) + 1;
-                      const mine = personal || entry.mine;
+                      const round = "id" in entry ? entry : undefined;
+                      const mine = personal || round?.mine;
                       return (
                         <tr
-                          key={entry.id}
+                          key={round?.id ?? entry.username}
                           className={cn(
                             "border-t hover:bg-muted/50",
                             !personal && mine && "bg-primary/10",
@@ -381,18 +384,18 @@ export default function PlayerGolf() {
                                 : "text-muted-foreground",
                             )}
                           >
-                            {personal ? entry.attempt : rank}
+                            {personal ? round?.attempt : rank}
                           </td>
                           <td
                             className="truncate font-medium"
-                            title={personal ? entry.play_day : entry.username}
+                            title={personal ? round?.play_day : entry.username}
                           >
                             {personal ? (
                               <time
                                 className="text-xs sm:text-sm"
-                                dateTime={entry.play_day}
+                                dateTime={round?.play_day}
                               >
-                                {entry.play_day}
+                                {round?.play_day}
                               </time>
                             ) : (
                               entry.username
@@ -407,35 +410,37 @@ export default function PlayerGolf() {
                           <td className="hidden text-right text-muted-foreground sm:table-cell">
                             {toPar(entry.score)}
                           </td>
-                          <td>
-                            <div className="flex items-center justify-end gap-1 py-1 pr-2">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                title={"Watch " + entry.username}
-                                disabled={busy}
-                                onClick={() =>
-                                  run(async () => {
-                                    const { replay } = await request<{
-                                      replay: Replay;
-                                    }>("rounds/" + entry.id);
-                                    if (replay.course !== version)
-                                      throw new GolfError(
-                                        400,
-                                        "This replay uses another course version.",
-                                      );
-                                    setSession({
-                                      mode: "watch",
-                                      log: replay,
-                                      entry,
-                                    });
-                                  })
-                                }
-                              >
-                                <CirclePlay size={18} /> Watch
-                              </Button>
-                            </div>
-                          </td>
+                          {round && (
+                            <td>
+                              <div className="flex items-center justify-end gap-1 py-1 pr-2">
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  title={"Watch " + entry.username}
+                                  disabled={busy}
+                                  onClick={() =>
+                                    run(async () => {
+                                      const { replay } = await request<{
+                                        replay: Replay;
+                                      }>("rounds/" + round.id);
+                                      if (replay.course !== version)
+                                        throw new GolfError(
+                                          400,
+                                          "This replay uses another course version.",
+                                        );
+                                      setSession({
+                                        mode: "watch",
+                                        log: replay,
+                                        entry: round,
+                                      });
+                                    })
+                                  }
+                                >
+                                  <CirclePlay size={18} /> Watch
+                                </Button>
+                              </div>
+                            </td>
+                          )}
                         </tr>
                       );
                     })}
