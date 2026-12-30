@@ -50,7 +50,6 @@ export default function PlayerGolf() {
   const [resultsError, setResultsError] = useState("");
   const [guest, setGuest] = useState(false);
   const [refresh, setRefresh] = useState(0);
-  const [reported, setReported] = useState<string[]>([]);
   const active = status?.attempts.find((a) => a.state === "active");
   useEffect(() => {
     if (session) return;
@@ -362,7 +361,7 @@ export default function PlayerGolf() {
                     </tr>
                   </thead>
                   <tbody>
-                    {board.map((entry, i) => {
+                    {board.map((entry) => {
                       const rank =
                         board.findIndex((row) => row.score === entry.score) + 1;
                       const mine = personal || entry.mine;
@@ -435,39 +434,6 @@ export default function PlayerGolf() {
                               >
                                 <CirclePlay size={18} /> Watch
                               </Button>
-                              {!mine && (
-                                <Button
-                                  variant="ghost"
-                                  size="icon-sm"
-                                  className="text-muted-foreground"
-                                  title="Report suspicious round"
-                                  aria-label={"Report round " + (i + 1)}
-                                  disabled={busy || reported.includes(entry.id)}
-                                  onClick={() => {
-                                    if (
-                                      confirm(
-                                        "Flag this round for admin review?",
-                                      )
-                                    )
-                                      void run(async () => {
-                                        await request(
-                                          "rounds/" + entry.id + "/report",
-                                          true,
-                                        );
-                                        setReported((ids) => [
-                                          ...ids,
-                                          entry.id,
-                                        ]);
-                                      });
-                                  }}
-                                >
-                                  {reported.includes(entry.id) ? (
-                                    "Sent"
-                                  ) : (
-                                    <Flag size={14} />
-                                  )}
-                                </Button>
-                              )}
                             </div>
                           </td>
                         </tr>
