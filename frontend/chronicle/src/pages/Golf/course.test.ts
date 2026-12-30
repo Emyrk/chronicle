@@ -13,6 +13,7 @@ describe("golf shots", () => {
     const shot = simulate(tee, 0, 50, "Putter", flat);
     expect(shot.result).toBe("ready");
     expect(shot.carry).toBe(0);
+    expect(shot.impacts).toEqual([]);
     expect(shot.distance).toBeCloseTo(7.25 ** 2 / (2 * 4.5), 1);
   });
   it("flies over a missing floor strip but still loses balls over a void", () => {
@@ -54,6 +55,8 @@ describe("golf shots", () => {
     const shot = simulate(tee, 0, 60, "Putter", edge);
     expect(shot.result).toBe("ready");
     const closest = Math.min(...shot.frames.map((p) => p.z));
+    expect(shot.impacts).toHaveLength(1);
+    expect(shot.frames[shot.impacts[0].frame].z).toBe(closest);
     expect(closest).toBeGreaterThanOrEqual(-2);
     expect(shot.frames.at(-1)!.z).toBeGreaterThan(closest + 0.5);
     expect(scoreShot(0, shot.result).strokes).toBe(1);
@@ -72,6 +75,10 @@ describe("golf shots", () => {
     const shot = simulate(tee, 0, 75, "Wedge", strip);
     expect(shot.result).toBe("ready");
     expect(shot.carry).toBeGreaterThan(6);
+    expect(shot.impacts.length).toBeGreaterThan(1);
+    expect(shot.impacts[0].speed).toBeGreaterThan(shot.impacts[1].speed);
+    expect(-shot.frames[shot.impacts[0].frame].z).toBeCloseTo(shot.carry);
+    expect(shot.impacts.every(({ speed }) => speed >= 1)).toBe(true);
     expect(shot.frames.some((p) => -p.z > shot.carry && p.y > 0.05)).toBe(true);
     expect(shot.distance).toBeGreaterThan(shot.carry);
   });

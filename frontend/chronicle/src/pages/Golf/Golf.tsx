@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Volume2,
+  VolumeX,
   ArrowLeft,
   Menu,
   X,
@@ -17,6 +19,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { game, type Score } from "./game";
+import { GolfSound } from "./sound";
 import { Swing } from "./Swing";
 import { CarryDial } from "./CarryDial";
 import { bag, carryChart } from "./rangefinder";
@@ -84,6 +87,8 @@ export function Golf({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [art, setArt] = useState<CourseArt>();
+  const [sound] = useState(() => new GolfSound());
+  const [muted, setMuted] = useState(sound.muted);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [raid, setRaid] = useState(false);
   const [map, setMap] = useState(false);
@@ -121,6 +126,7 @@ export function Golf({
       label.current!,
       angleLabel.current!,
       report,
+      sound,
     );
     api.current = instance;
     instance
@@ -149,7 +155,7 @@ export function Golf({
         ),
       );
     return () => instance.dispose();
-  }, [ranked, initial, finished]);
+  }, [ranked, initial, finished, sound]);
   useEffect(() => {
     api.current?.pause(editor || raid);
   }, [editor, raid]);
@@ -591,6 +597,15 @@ export function Golf({
             </button>
           )}
           <div className="tool-list" onClick={() => setToolsOpen(false)}>
+            <button
+              title={muted ? "Unmute sound" : "Mute sound"}
+              aria-label="Sound effects"
+              aria-pressed={!muted}
+              className="sound-toggle"
+              onClick={() => setMuted(sound.toggle())}
+            >
+              {muted ? <VolumeX /> : <Volume2 />}
+            </button>
             {!session && art && (
               <button
                 disabled={!ready || locked}
@@ -844,12 +859,14 @@ export function Golf({
                 recap={recap ? feedback + " · " + recap : ""}
                 key={round + ":" + club}
                 onLock={(value) => {
+                  if (value) sound.unlock();
                   api.current?.lock(value);
                   setLocked(value);
                 }}
                 onShot={(power) => {
                   setFeedback(club + " · " + power + "% power");
                   setLocked(false);
+                  sound.unlock();
                   const shot = api.current?.shoot(power);
                   if (shot && ranked) {
                     const shots = (ranked.log.holes[scores.length] ??= []);

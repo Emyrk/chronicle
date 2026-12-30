@@ -1,3 +1,4 @@
+import type { GolfSound } from "./sound";
 import type { Shot } from "./rounds";
 import { overheadMap } from "./overheadMap";
 import { course, defaults } from "./venue";
@@ -35,6 +36,7 @@ export function game(
   label: HTMLSpanElement,
   angleLabel: HTMLSpanElement,
   report: (score: Score) => void,
+  sound: GolfSound,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   let resolution = Math.min(1.5, devicePixelRatio);
@@ -99,6 +101,8 @@ export function game(
   }
   let shot: ReturnType<typeof simulate> | undefined;
   let frame = 0;
+  let impactIndex = 0;
+  let liveShot = false;
   let floor = 0;
   let lieHeight = 0;
   let world: T.Group | undefined;
@@ -233,6 +237,9 @@ export function game(
       lieHeight,
       recorded?.result === "lost" ? recorded.end : undefined,
     );
+    liveShot = !recorded;
+    impactIndex = 0;
+    if (liveShot) sound.strike(club, strength);
     last.copy(position);
     frame = 0;
     recap = "";
@@ -444,6 +451,16 @@ export function game(
     if (phase === "rolling" && shot) {
       const { frames, result } = shot;
       frame = Math.min(frames.length - 1, Math.floor(elapsed / step));
+      if (liveShot) {
+        // A slow render can advance across several physics frames.
+        while (
+          impactIndex < shot.impacts.length &&
+          shot.impacts[impactIndex].frame <= frame
+        ) {
+          sound.bounce(shot.impacts[impactIndex++].speed);
+        }
+        if (frame === frames.length - 1) sound.finish(result);
+      }
       const p = frames[frame];
       const delta = new T.Vector3(p.x - position.x, 0, p.z - position.y);
       ball.rotateOnWorldAxis(
@@ -687,6 +704,7 @@ export function game(
       return overview;
     },
     dispose() {
+      sound.dispose();
       window.removeEventListener("blur", releaseKeys);
       window.removeEventListener("keyup", releaseKey);
       canvas.removeEventListener("wheel", zoomBall);
