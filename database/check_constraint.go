@@ -6,6 +6,9 @@ type CheckConstraint string
 
 // CheckConstraint enums.
 const (
+	CheckGolfRoundsAttemptCheck                                  CheckConstraint = "golf_rounds_attempt_check"                                     // golf_rounds
+	CheckGolfRoundsCheck                                         CheckConstraint = "golf_rounds_check"                                             // golf_rounds
+	CheckGolfRoundsStateCheck                                    CheckConstraint = "golf_rounds_state_check"                                       // golf_rounds
 	CheckAccountPurgesStatusCheck                                CheckConstraint = "account_purges_status_check"                                   // account_purges
 	CheckAddonAuthorsNameCheck                                   CheckConstraint = "addon_authors_name_check"                                      // addon_authors
 	CheckCacheGenerationsGenerationCheck                         CheckConstraint = "cache_generations_generation_check"                            // cache_generations

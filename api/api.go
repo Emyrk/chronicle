@@ -413,6 +413,7 @@ func (api *API) Routes() chi.Router {
 				r.Use(
 					api.Auth.Authenticated(false),
 				)
+				r.Route("/golf", api.golfRoutes)
 				r.Put("/blog/{slug}/vote", api.PutBlogVote)
 				r.Put("/blog/{slug}/feedback", api.PutBlogFeedback)
 				r.Delete("/blog/{slug}/feedback", api.DeleteBlogFeedback)
@@ -952,11 +953,26 @@ func (api *API) Routes() chi.Router {
 	// One page lookup cache per HTML request, shared by the indexing check,
 	// the page summary and the Open Graph metadata.
 	pages := frontend.Handler(frontend.FS(), api.OGRoutes(), api.brandingResolver, api.blogFlavorResolver)
-	r.NotFound(func(w http.ResponseWriter, r *http.Request) {
+	servePage := func(w http.ResponseWriter, r *http.Request) {
 		pages.ServeHTTP(w, r.WithContext(pageload.WithCache(r.Context())))
-	})
+	}
+	api.mountGolfExperiment(r, servePage)
+	r.NotFound(servePage)
 
 	return r
+}
+
+func (api *API) mountGolfExperiment(r chi.Router, servePage http.HandlerFunc) {
+	// Local Vite serves the experiment directly. Deployed pages require the
+	// same global permission as the admin console, including editor links.
+	golf := r.With(
+		middleware.NoCache,
+		api.Auth.AuthenticationMiddleware,
+		api.Auth.Authenticated(false),
+		httpmw.Can(api.Zed, policy.New().GlobalChronicle().CanAdmin_users_User),
+	)
+	golf.Get("/golf-experiment", servePage)
+	golf.Get("/golf-experiment/", servePage)
 }
 
 var hexColorRe = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)

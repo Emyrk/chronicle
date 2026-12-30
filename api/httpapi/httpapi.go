@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"flag"
+	"io"
 	"net/http"
 
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
@@ -71,6 +72,18 @@ func Read(ctx context.Context, rw http.ResponseWriter, r *http.Request, value in
 			Message: "Request body must be valid JSON.",
 			Detail:  err.Error(),
 		})
+		return false
+	}
+	return true
+}
+
+// ReadStrict reads one JSON document and rejects unknown fields and trailing
+// data. Callers can bound the whole document with http.MaxBytesReader.
+func ReadStrict(ctx context.Context, w http.ResponseWriter, r *http.Request, v any) bool {
+	d := json.NewDecoder(r.Body)
+	d.DisallowUnknownFields()
+	if err := d.Decode(v); err != nil || d.Decode(new(json.RawMessage)) != io.EOF {
+		Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "Invalid JSON request."})
 		return false
 	}
 	return true
