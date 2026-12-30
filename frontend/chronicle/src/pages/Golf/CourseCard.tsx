@@ -1,3 +1,12 @@
+import { useQuery } from "@tanstack/react-query";
+import { Maximize2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { courseMapData } from "./courseMapData";
 import {
   Card,
   CardDescription,
@@ -13,7 +22,7 @@ const ys = points.map((p) => p.y);
 const margin = 28;
 const left = Math.min(...xs) - margin;
 const top = Math.min(...ys) - margin;
-const viewBox = [
+const fallbackBox = [
   left,
   top,
   Math.max(...xs) + margin - left,
@@ -22,85 +31,123 @@ const viewBox = [
 
 /** The playable tees and cups, drawn to scale from the course layout. */
 export function CourseRoute() {
-  return (
-    <div className="flex items-center justify-center px-6 pb-6 md:p-6">
-      <svg
-        viewBox={viewBox}
-        className="h-72 w-full sm:h-80 md:h-[27rem]"
-        role="img"
-        aria-label={`Course route with ${defaults.length} numbered tees and their flags`}
-      >
-        {defaults.map((h, i) => (
+  const { data } = useQuery({
+    queryKey: ["golf", "course-map", "rfc"],
+    queryFn: courseMapData,
+    staleTime: Infinity,
+    retry: 1,
+  });
+  const map = data?.map;
+  // Draw the picture in course coordinates, so markers and art zoom together.
+  const start = map?.location(0, 0);
+  const end = map?.location(1, 1);
+  const image =
+    map && start && end
+      ? {
+          x: start.x,
+          y: start.y,
+          width: end.x - start.x,
+          height: end.y - start.y,
+          href: map.url,
+        }
+      : undefined;
+  const viewBox = image
+    ? [image.x, image.y, image.width, image.height].join(" ")
+    : fallbackBox;
+  const diagram = (
+    <svg
+      viewBox={viewBox}
+      className="h-full w-full"
+      role="img"
+      aria-label={`Course route with ${defaults.length} numbered tees and their flags`}
+    >
+      {image && <image {...image} preserveAspectRatio="none" opacity={0.86} />}
+      {defaults.map((h, i) => (
+        <line
+          key={i}
+          x1={h.tee.x}
+          y1={h.tee.y}
+          x2={h.cup.x}
+          y2={h.cup.y}
+          strokeWidth={image ? 6 : 24}
+          strokeLinecap="round"
+          className={image ? "stroke-black/65" : "stroke-orange-500/20"}
+        />
+      ))}
+      {defaults.slice(1).map((h, i) => (
+        <line
+          key={i}
+          x1={defaults[i].cup.x}
+          y1={defaults[i].cup.y}
+          x2={h.tee.x}
+          y2={h.tee.y}
+          strokeWidth={1.5}
+          strokeDasharray="1 5"
+          strokeLinecap="round"
+          className="stroke-foreground/40"
+        />
+      ))}
+      {defaults.map((h, i) => (
+        <g key={i}>
           <line
-            key={i}
             x1={h.tee.x}
             y1={h.tee.y}
             x2={h.cup.x}
             y2={h.cup.y}
-            strokeWidth={24}
-            strokeLinecap="round"
-            className="stroke-orange-500/20"
+            strokeWidth={2}
+            strokeDasharray="5 5"
+            className="stroke-amber-400"
           />
-        ))}
-        {defaults.slice(1).map((h, i) => (
-          <line
-            key={i}
-            x1={defaults[i].cup.x}
-            y1={defaults[i].cup.y}
-            x2={h.tee.x}
-            y2={h.tee.y}
+          <circle cx={h.cup.x} cy={h.cup.y} r={3} className="fill-foreground" />
+          <path
+            d={`M${h.cup.x} ${h.cup.y}v-20l12 5-12 5`}
             strokeWidth={1.5}
-            strokeDasharray="1 5"
-            strokeLinecap="round"
-            className="stroke-foreground/40"
+            strokeLinejoin="round"
+            className="fill-orange-500 stroke-foreground"
           />
-        ))}
-        {defaults.map((h, i) => (
-          <g key={i}>
-            <line
-              x1={h.tee.x}
-              y1={h.tee.y}
-              x2={h.cup.x}
-              y2={h.cup.y}
-              strokeWidth={2}
-              strokeDasharray="5 5"
-              className="stroke-amber-400/70"
-            />
-            <circle
-              cx={h.cup.x}
-              cy={h.cup.y}
-              r={3}
-              className="fill-foreground"
-            />
-            <path
-              d={`M${h.cup.x} ${h.cup.y}v-20l12 5-12 5`}
-              strokeWidth={1.5}
-              strokeLinejoin="round"
-              className="fill-orange-500 stroke-foreground"
-            />
-          </g>
-        ))}
-        {defaults.map((h, i) => (
-          <g key={i}>
-            <circle
-              cx={h.tee.x}
-              cy={h.tee.y}
-              r={11}
-              strokeWidth={1.5}
-              className="fill-card stroke-amber-400"
-            />
-            <text
-              x={h.tee.x}
-              y={h.tee.y + 4.5}
-              textAnchor="middle"
-              className="fill-foreground text-[13px] font-semibold"
-            >
-              {i + 1}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
+        </g>
+      ))}
+      {defaults.map((h, i) => (
+        <g key={i}>
+          <circle
+            cx={h.tee.x}
+            cy={h.tee.y}
+            r={11}
+            strokeWidth={1.5}
+            className="fill-card stroke-amber-400"
+          />
+          <text
+            x={h.tee.x}
+            y={h.tee.y + 4.5}
+            textAnchor="middle"
+            className="fill-foreground text-[13px] font-semibold"
+          >
+            {i + 1}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+  return (
+    <Dialog>
+      <DialogTrigger
+        className="relative mx-4 mb-4 h-80 cursor-zoom-in rounded-md focus-visible:ring-2 focus-visible:ring-ring md:my-4 md:h-[27rem]"
+        aria-label="Expand course map"
+      >
+        {diagram}
+        <Maximize2
+          className="absolute right-2 top-2 size-4 text-muted-foreground"
+          aria-hidden="true"
+        />
+      </DialogTrigger>
+      <DialogContent
+        className="max-w-[min(96vw,70dvh)] p-4"
+        aria-describedby={undefined}
+      >
+        <DialogTitle className="font-wow text-xl">Ragefire Chasm</DialogTitle>
+        <div className="h-[min(80dvh,118vw)]">{diagram}</div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

@@ -2,38 +2,21 @@ import { radius } from "./course";
 import * as T from "three";
 import { parsedDungeonMesh } from "../Instance/EventsPanels/Map/MapScene3D";
 import {
-  mapAssetUrl,
-  mapManifestUrl,
-  type WowMapManifest,
-} from "../Technical/mapGallery";
-import {
-  replayDungeonMesh,
   dungeonMeshUrl,
   dungeonMeshLiquid,
 } from "../Instance/EventsPanels/Map/dungeonMeshes";
+import { courseMapData } from "./courseMapData";
+import { molten } from "./venue";
 
-import { molten, venue } from "./venue";
-const icons =
-  "https://icons.chronicleclassic.com/" + (molten ? "turtle" : "vanillaplus");
 export async function terrain() {
-  const response = await fetch(mapManifestUrl(icons));
-  if (!response.ok) throw new Error("Could not load the replay map manifest.");
-  const manifest: WowMapManifest = await response.json();
-  const instance = manifest.instances?.find(
-    (entry) => entry.mapID === (molten ? 409 : 389),
-  );
-  const mesh = instance && replayDungeonMesh(instance, undefined);
-  if (!mesh) throw new Error(venue + " is missing from the replay manifest.");
+  const { mesh, icons, tee, yards, map } = await courseMapData();
   const parsed = await parsedDungeonMesh({
     url: dungeonMeshUrl(mesh, icons),
     bounds: mesh.bounds,
     liquid: dungeonMeshLiquid(mesh),
   });
   if (!parsed) throw new Error("Could not open that replay mesh.");
-  // Keep saved Molten Core positions relative to the original tee near Ragnaros.
   const { caves, liquids, scale, floorProbeHeight } = parsed;
-  const tee = molten ? new T.Vector3(10, -230, 138) : new T.Vector3();
-  const yards = 1;
   const world = new T.Group();
   world.add(parsed.template.clone());
   world.scale.setScalar(1 / (yards * scale));
@@ -160,41 +143,10 @@ export async function terrain() {
     }
     return Math.max(Math.min(0.16, 1.4 / distance), clear / distance);
   }
-  const art = instance?.renders;
-  const bounds = art?.bounds;
-  const map =
-    art && bounds
-      ? {
-          url: mapAssetUrl(icons, art.path),
-          width: art.width,
-          height: art.height,
-          ground,
-          location(left: number, top: number) {
-            const wy = bounds.maxY - left * (bounds.maxY - bounds.minY);
-            const wx = bounds.maxX - top * (bounds.maxX - bounds.minX);
-            return new T.Vector2(
-              ((mesh.bounds.maxY + mesh.bounds.minY) / 2 - tee.x - wy) / yards,
-              ((mesh.bounds.maxX + mesh.bounds.minX) / 2 - tee.z - wx) / yards,
-            );
-          },
-          point(p: T.Vector2) {
-            // Both world axes descend from the top left of the calibrated render.
-            const wx =
-              (mesh.bounds.maxX + mesh.bounds.minX) / 2 - tee.z - yards * p.y;
-            const wy =
-              (mesh.bounds.maxY + mesh.bounds.minY) / 2 - tee.x - yards * p.x;
-            return {
-              x: ((bounds.maxY - wy) / (bounds.maxY - bounds.minY)) * art.width,
-              y:
-                ((bounds.maxX - wx) / (bounds.maxX - bounds.minX)) * art.height,
-            };
-          },
-        }
-      : undefined;
   return {
     world,
     ground: Object.assign(ground, { wallNormal }),
-    map,
+    map: map ? { ...map, ground } : undefined,
     cameraFraction,
   };
 }

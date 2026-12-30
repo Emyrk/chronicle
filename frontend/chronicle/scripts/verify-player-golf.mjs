@@ -86,8 +86,25 @@ try {
   await checkLayout("main h1");
   await page.setViewportSize({ width: 390, height: 844 });
   await checkLayout("main h1");
+  const map = page.getByRole("button", { name: "Expand course map" });
+  const render = map.locator("svg image");
+  await render.waitFor();
+  const url = await render.getAttribute("href");
+  assert.match(url, /renders\/389-/);
+  await render.evaluate(async (el) => {
+    const image = new Image();
+    image.src = el.href.baseVal;
+    await image.decode();
+  });
+  await map.click();
+  const enlarged = page.getByRole("dialog", { name: "Ragefire Chasm" });
+  await enlarged.waitFor();
+  assert.equal(await enlarged.locator("svg text").count(), 8);
+  await page.keyboard.press("Escape");
+  await enlarged.waitFor({ state: "hidden" });
   await click("Practice · Unlimited");
   await page.getByLabel("Practice hole").waitFor({ timeout: 60000 });
+  assert.equal(await page.locator(".plot img").getAttribute("src"), url);
   await checkLayout(".golf-player");
   await page.setViewportSize({ width: 1280, height: 800 });
   await checkLayout(".golf-player");
