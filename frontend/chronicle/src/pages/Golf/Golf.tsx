@@ -1,0 +1,655 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  RotateCcw,
+  Map,
+  Pencil,
+  Binoculars,
+  Flag,
+  Crosshair,
+  Flame,
+  View,
+  CircleHelp,
+  ArrowUp,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { game, type Score } from "./game";
+import { Swing } from "./Swing";
+import { CarryDial } from "./CarryDial";
+import { bag, carryChart } from "./rangefinder";
+import { Editor } from "./Editor";
+import { defaults, venue, courseId, practiceMode, molten } from "./venue";
+import { clubs, strokeLimit } from "./course";
+import { CourseMap, type CourseArt } from "./CourseMap";
+import "./golf.css";
+import courseFile from "./molten-core-course.json?raw";
+import { parseLayout } from "./layout";
+const initialCourse =
+  molten && practiceMode ? parseLayout(courseFile) : defaults;
+
+export function Golf() {
+  const angleLabel = useRef<HTMLSpanElement>(null);
+  const label = useRef<HTMLSpanElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const api = useRef<ReturnType<typeof game> | null>(null);
+
+  const [holes, setHoles] = useState(initialCourse);
+  const [editor, setEditor] = useState(
+    new URLSearchParams(location.search).has("edit"),
+  );
+  const coursePar = holes.reduce((sum, h) => sum + h.par, 0);
+  const [rules, setRules] = useState(false);
+  const [fullCourse, setFullCourse] = useState<typeof defaults | null>(
+    initialCourse,
+  );
+  const [practice, setPractice] = useState(practiceMode);
+  const [round, setRound] = useState(0);
+  const [scores, setScores] = useState<number[]>([]);
+  const [locked, setLocked] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [best, setBest] = useState(() => {
+    try {
+      return (
+        Number(localStorage.getItem("golf.best." + courseId + ".v3")) || null
+      );
+    } catch {
+      return null;
+    }
+  });
+  const hole = holes[scores.length];
+  const last = scores.length === holes.length - 1;
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [art, setArt] = useState<CourseArt>();
+  const [raid, setRaid] = useState(false);
+  const [map, setMap] = useState(false);
+  const [
+    {
+      phase,
+      strokes,
+      distance,
+      reading,
+      custom,
+      remaining,
+      club,
+      loft,
+      tilting,
+      walking,
+      windAngle,
+      recap,
+    },
+    report,
+  ] = useState<Score>({
+    phase: "ready",
+    strokes: 0,
+    distance: 0,
+    windAngle: 0,
+    loft: 0,
+    tilting: false,
+    walking: false,
+    recap: "",
+    club: "Putter",
+  });
+  useEffect(() => {
+    document.title = venue + " • Chronicle Golf";
+    const instance = game(
+      canvas.current!,
+      label.current!,
+      angleLabel.current!,
+      report,
+    );
+    api.current = instance;
+    instance
+      .load()
+      .then((art) => {
+        if (initialCourse !== defaults) instance.startHole(0, initialCourse);
+        setArt(art);
+        setLoading(false);
+      })
+      .catch((err) =>
+        setError(
+          err instanceof Error ? err.message : "Could not load " + venue + ".",
+        ),
+      );
+    return () => instance.dispose();
+  }, []);
+  useEffect(() => {
+    api.current?.pause(editor || raid);
+  }, [editor, raid]);
+  const adjusted =
+    loft === clubs[club].loft
+      ? bag
+      : bag.map((item) =>
+          item.name === club ? carryChart(club).byAngle[loft] : item,
+        );
+  const complete = phase === "sunk" || phase === "limit";
+  const card = complete ? [...scores, strokes] : scores;
+  const total = card.reduce((a, b) => a + b, 0);
+  const par = holes.slice(0, card.length).reduce((sum, h) => sum + h.par, 0);
+  useEffect(() => {
+    if (!practice && complete && last && (!best || total < best)) {
+      try {
+        localStorage.setItem("golf.best." + courseId + ".v3", String(total));
+      } catch {
+        /* Storage may be unavailable. */
+      }
+    }
+  }, [practice, complete, last, total, best]);
+  function start(next: number[], retry = false, layout = holes) {
+    if (!practice && complete && last)
+      setBest(Math.min(best ?? Infinity, total));
+
+    setHoles(layout);
+    setEditor(false);
+    if (practiceMode || retry || layout !== defaults) setPractice(true);
+    else if (!next.length) setPractice(false);
+    setRound((n) => n + 1);
+    setScores(next);
+    api.current?.startHole(next.length, layout);
+
+    setFeedback("");
+    setLocked(false);
+    setMap(false);
+    setRaid(false);
+  }
+  function resetCourse() {
+    if (fullCourse) start([], false, fullCourse);
+  }
+  const options = fullCourse ?? holes;
+  const selected = options.indexOf(hole);
+  const picker = !loading && practice && options.length > 1 && (
+    <select
+      className="practice-picker"
+      aria-label="Practice hole"
+      value={selected}
+      disabled={locked || (!complete && phase !== "ready")}
+      onChange={(e) => {
+        start([], true, [options[Number(e.target.value)]]);
+        e.target.blur();
+      }}
+    >
+      {options.map((item, i) => (
+        <option key={i} value={i}>
+          {i + 1} · {item.name}
+        </option>
+      ))}
+    </select>
+  );
+  function toggleWalk() {
+    setMap(false);
+    api.current?.toggleWalk();
+  }
+  const ready = !loading && phase === "ready";
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return;
+      if (!editor && !rules && !raid && ready && !locked) {
+        if (e.code === "KeyG" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          if (!e.repeat) toggleWalk();
+          return;
+        }
+        if (walking) {
+          if (e.key === "Escape") toggleWalk();
+          else api.current?.walkKey(e.code);
+          return;
+        }
+      }
+      if (e.key === "Escape") {
+        setEditor(false);
+        setRules(false);
+        setRaid(false);
+      }
+      if (
+        !editor &&
+        !rules &&
+        !raid &&
+        ready &&
+        !locked &&
+        (e.key === "ArrowLeft" || e.key === "ArrowRight")
+      ) {
+        e.preventDefault();
+        api.current?.nudge(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [editor, rules, raid, ready, locked, walking]);
+  return (
+    <main className="golf">
+      <canvas
+        style={{ pointerEvents: rules ? "none" : "auto" }}
+        ref={canvas}
+        aria-label="Drag sideways to aim, up to raise the shot and down to lower it"
+      />
+      <header>
+        <div className="course-name">
+          <Flame size={32} />
+          <div>
+            <small>
+              {practice ? "PRACTICE" : venue.toUpperCase()} · {selected + 1} /{" "}
+              {options.length}
+            </small>
+            {picker && !walking && !editor && !raid && !rules && !complete ? (
+              picker
+            ) : (
+              <h1>{hole.name}</h1>
+            )}
+          </div>
+        </div>
+        <div className="score">
+          <div>
+            <small>PIN</small>
+            {distance.toFixed(1)}m
+          </div>
+          <div>
+            <small>PAR</small>
+            {hole.par}
+          </div>
+          <div>
+            <small>STROKES</small>
+            {strokes}
+          </div>
+        </div>
+      </header>
+      <span className="launch-label" ref={angleLabel} hidden>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path d="M2 20H21" stroke="white" opacity=".7" />
+          <path
+            d="M2 20H21"
+            stroke="currentColor"
+            strokeWidth="2"
+            transform={`rotate(${-loft} 2 20)`}
+          />
+        </svg>
+        {loft}°
+      </span>
+      <span className="pin-label" ref={label} hidden />
+      {rules && (
+        <section
+          className="rules styled-scrollbar"
+          role="dialog"
+          aria-label="Round rules"
+        >
+          <small>
+            {venue.toUpperCase()} · {holes.length} HOLES · PAR {coursePar}
+          </small>
+          <h1>How to play</h1>
+          <p>
+            <b>Explore.</b> Scroll up to zoom in on the ball or down to zoom
+            out. Press G to walk with WASD, drag to look around and press G
+            again to return to the ball.
+          </p>
+          <p>
+            <b>Aim.</b> Drag left or right, or use the arrows for fine
+            adjustments. Tap terrain to measure from the ball. The cyan ring
+            marks your measurement only. Open the map icon to scout all the
+            holes on the course map.
+          </p>
+          <p>
+            <b>Pick a club.</b> After each shot a club is selected for the
+            remaining distance. Drag up in ball view to raise the launch angle,
+            or down to lower it. Raise it to clear obstacles or hit a soft chip.
+            The angle resets after each shot or club change. Distances are full
+            swings on level ground in calm air. Carry ends at first contact. The
+            putter rolls. The wedge lands softly. The iron and driver run
+            farther after landing.
+          </p>
+          <p>
+            <b>Read the wind.</b> The arrow shows where the wind blows relative
+            to your aim. It stays the same each round. Aim into it on lofted
+            shots. Putts follow the slope. Aim for a soft finish. Fast putts can
+            skip across the cup or kick off the rim.
+          </p>
+          <p>
+            <b>Swing.</b> Click, tap or press Space to start. Repeat to hit. The
+            meter takes two seconds. Half power travels roughly a quarter of the
+            full distance.
+          </p>
+          <p>
+            <b>Score.</b> Lowest score wins. Lava and out of bounds cost the
+            shot plus one penalty. Replay from your last spot. The mercy rule
+            caps each hole at {strokeLimit} strokes, including penalties.
+            Retrying a hole makes the round practice only.
+          </p>
+          <button onClick={() => setRules(false)}>Back to golf</button>
+        </section>
+      )}
+      {ready && tilting && !locked && !walking && !map && !raid && !rules && (
+        <CarryDial club={club} loft={loft} />
+      )}
+      {ready && !tilting && !walking && reading && !raid && !rules && (
+        <div className="finder">
+          <small>{custom ? "MARKED SPOT" : "RANGEFINDER · PIN"}</small>
+          <div>
+            <strong>{reading.distance.toFixed(1)} m</strong> ·{" "}
+            {Math.abs(reading.elevation) < 0.05
+              ? "Level"
+              : (reading.elevation > 0 ? "↑ " : "↓ ") +
+                Math.abs(reading.elevation).toFixed(1) +
+                " m"}
+          </div>
+          {!reading.lava && reading.crossing > 0 && (
+            <div>Clear lava · {reading.crossing.toFixed(1)} m</div>
+          )}
+          {remaining !== undefined && !reading.lava && (
+            <div>Then {remaining.toFixed(1)} m to pin</div>
+          )}
+          <div className="pick">
+            {reading.lava
+              ? "Lava · No landing"
+              : reading.pick
+                ? "Try " + reading.pick
+                : "Lay up"}
+          </div>
+          <div className="wind">
+            {hole.wind.length() ? (
+              <>
+                <ArrowUp
+                  size={16}
+                  style={{ transform: "rotate(" + windAngle + "rad)" }}
+                />{" "}
+                {hole.wind.length().toFixed(1)} m/s
+              </>
+            ) : (
+              "Calm"
+            )}
+          </div>
+          {club !== "Putter" && (
+            <div className="loft">
+              <span>
+                Launch angle <strong>{loft}°</strong>
+              </span>
+              <small>{map ? "Tilt in ball view" : "Drag up / down"}</small>
+              <div>
+                Flat carry ·{" "}
+                {adjusted.find((item) => item.name === club)!.carry.toFixed(1)}{" "}
+                m
+              </div>
+            </div>
+          )}
+          {custom && (
+            <button disabled={locked} onClick={() => api.current?.range()}>
+              Back to pin
+            </button>
+          )}
+        </div>
+      )}
+      {loading && (
+        <section role="status">
+          {error || "Loading " + venue + "…"}
+          {error && (
+            <button onClick={() => window.location.reload()}>Retry</button>
+          )}
+        </section>
+      )}
+      {art && (
+        <Editor
+          initialCourse={initialCourse}
+          art={art}
+          open={editor}
+          close={() => setEditor(false)}
+          play={(layout, course = layout) => {
+            setFullCourse(course);
+            start([], false, layout);
+          }}
+        />
+      )}
+      {art && (
+        <CourseMap
+          holes={options}
+          edit={() => {
+            setRaid(false);
+            setEditor(true);
+          }}
+          key={selected}
+          art={art}
+          current={selected}
+          open={raid}
+          close={() => setRaid(false)}
+        />
+      )}
+      {!walking && !complete && !rules && !raid && !editor && (
+        <aside>
+          {art && (
+            <button
+              disabled={!ready || locked}
+              title="Course editor"
+              onClick={() => setEditor(true)}
+            >
+              <Pencil />
+            </button>
+          )}
+          {art && (
+            <button
+              disabled={!ready || locked}
+              title="Course map"
+              onClick={() => setRaid(true)}
+            >
+              <Map />
+            </button>
+          )}
+          <button
+            disabled={locked || loading}
+            title={map ? "Ball view" : "Course view"}
+            onClick={() => {
+              setRaid(false);
+              setMap(api.current!.toggle());
+            }}
+          >
+            {map ? <View /> : <Binoculars />}
+          </button>
+          <button
+            title="Reset aim"
+            disabled={!ready || locked}
+            onClick={() => api.current?.aim()}
+          >
+            <Crosshair />
+          </button>
+          {practice && (
+            <button
+              className="restart"
+              title="Reset hole"
+              onClick={() => start(scores, true)}
+            >
+              <RotateCcw size={16} />
+              Reset hole
+            </button>
+          )}
+          <button
+            className="restart"
+            title="Restart round"
+            disabled={loading || !fullCourse}
+            onClick={resetCourse}
+          >
+            <RotateCcw size={16} />
+            Reset course
+          </button>
+          <button
+            disabled={!ready || locked}
+            title="Round rules"
+            onClick={() => setRules(true)}
+          >
+            <CircleHelp />
+          </button>
+        </aside>
+      )}
+      {walking ? (
+        <footer>
+          <button className="return-ball" onClick={toggleWalk}>
+            WASD · Shift to run · Drag to look · G to return
+          </button>
+        </footer>
+      ) : loading || rules || raid || editor ? null : complete ? (
+        <section role="status" className="styled-scrollbar">
+          <Flag />
+          {picker}
+          <small>
+            {last
+              ? "ROUND COMPLETE"
+              : phase === "limit"
+                ? "MERCY RULE"
+                : "HOLE COMPLETE"}
+          </small>
+          <h1>
+            {last
+              ? total + " strokes"
+              : phase === "limit"
+                ? strokes + " strokes"
+                : strokes === 1
+                  ? "Ace!"
+                  : strokes === hole.par
+                    ? "Par!"
+                    : strokes === hole.par - 2
+                      ? "Eagle!"
+                      : strokes < hole.par
+                        ? "Birdie!"
+                        : "Holed out!"}
+          </h1>
+          {last && phase === "limit" && (
+            <p>Mercy rule · {strokeLimit} strokes on this hole</p>
+          )}
+          <p>{feedback}</p>
+          <p>{recap}</p>
+          <table aria-label="Scorecard">
+            <tbody>
+              <tr>
+                <th>Hole</th>
+                {holes.map((h, i) => (
+                  <th key={i} title={h.name}>
+                    {options.indexOf(h) + 1}
+                  </th>
+                ))}
+              </tr>
+              <tr>
+                <td>Par</td>
+                {holes.map((h, i) => (
+                  <td key={i}>{h.par}</td>
+                ))}
+              </tr>
+              <tr>
+                <td>Shots</td>
+                {holes.map((_, i) => (
+                  <td
+                    key={i}
+                    aria-current={i === scores.length ? "step" : undefined}
+                  >
+                    {card[i] ?? "·"}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colSpan={6}>
+                  {total === par
+                    ? "Even par"
+                    : Math.abs(total - par) +
+                      (total < par ? " under" : " over")}
+                </td>
+                <td colSpan={2}>Par {par}</td>
+                <td colSpan={2}>{total}</td>
+              </tr>
+            </tfoot>
+          </table>
+          {last && (
+            <small>
+              {practice
+                ? "PRACTICE · UNRANKED"
+                : best === null || total < best
+                  ? "NEW PERSONAL BEST"
+                  : "BEST · " + best + " STROKES"}
+            </small>
+          )}
+          <button onClick={() => start(last ? [] : card)}>
+            {last ? "Play again" : "Next hole"}
+          </button>
+          {(!last || fullCourse !== holes) && fullCourse && (
+            <button className="retry" onClick={resetCourse}>
+              Reset course
+            </button>
+          )}
+          {fullCourse !== defaults && (
+            <button onClick={() => setEditor(true)}>Back to editor</button>
+          )}
+          <button className="retry" onClick={() => start(scores, true)}>
+            Retry hole · Practice
+          </button>
+        </section>
+      ) : phase === "lost" || phase === "lava" ? (
+        <div className="penalty" role="status">
+          <strong>{phase === "lava" ? "Lava!" : "Out of bounds"}</strong>
+          <small>+1 penalty</small>
+          Returning to your last spot
+        </div>
+      ) : (
+        <footer>
+          {!ready ? (
+            <p aria-live="polite">{feedback}</p>
+          ) : (
+            <>
+              <div className="bag" role="group" aria-label="Choose club">
+                {adjusted.map(({ name, carry, distance: total }) => (
+                  <button
+                    key={name}
+                    aria-label={name}
+                    title={
+                      name +
+                      " · " +
+                      carry.toFixed(1) +
+                      " m carry · " +
+                      total.toFixed(1) +
+                      " m total on flat ground"
+                    }
+                    aria-pressed={club === name}
+                    disabled={locked}
+                    onClick={() => {
+                      api.current?.setClub(name);
+                    }}
+                  >
+                    {name}
+                    <span>
+                      {(carry || total).toFixed(1)} m {carry ? "carry" : "roll"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              {!locked && (
+                <div className="fine-aim">
+                  <button
+                    aria-label="Aim left"
+                    onClick={() => api.current?.nudge(-1)}
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    aria-label="Aim right"
+                    onClick={() => api.current?.nudge(1)}
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+              )}
+              <Swing
+                recap={recap ? feedback + " · " + recap : ""}
+                key={round + ":" + club}
+                onLock={(value) => {
+                  api.current?.lock(value);
+                  setLocked(value);
+                }}
+                onShot={(power) => {
+                  setFeedback(club + " · " + power + "% power");
+                  setLocked(false);
+                  api.current?.shoot(power);
+                }}
+              />
+            </>
+          )}
+        </footer>
+      )}
+    </main>
+  );
+}
