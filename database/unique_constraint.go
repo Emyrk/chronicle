@@ -6,6 +6,11 @@ type UniqueConstraint string
 
 // UniqueConstraint enums.
 const (
+	UniqueGolfBansPkey                                           UniqueConstraint = "golf_bans_pkey"                                                  // ALTER TABLE ONLY golf_bans ADD CONSTRAINT golf_bans_pkey PRIMARY KEY (user_id);
+	UniqueGolfReportsPkey                                        UniqueConstraint = "golf_reports_pkey"                                               // ALTER TABLE ONLY golf_reports ADD CONSTRAINT golf_reports_pkey PRIMARY KEY (round_id, reporter);
+	UniqueGolfRoundsPkey                                         UniqueConstraint = "golf_rounds_pkey"                                                // ALTER TABLE ONLY golf_rounds ADD CONSTRAINT golf_rounds_pkey PRIMARY KEY (id);
+	UniqueGolfRoundsUserIDPlayDayAttemptKey                      UniqueConstraint = "golf_rounds_user_id_play_day_attempt_key"                        // ALTER TABLE ONLY golf_rounds ADD CONSTRAINT golf_rounds_user_id_play_day_attempt_key UNIQUE (user_id, play_day, attempt);
+	UniqueGolfActive                                             UniqueConstraint = "golf_active"                                                     // CREATE UNIQUE INDEX golf_active ON golf_rounds USING btree (user_id, play_day) WHERE (state = 'active'::text);
 	UniqueAccountPurgesPkey                                      UniqueConstraint = "account_purges_pkey"                                             // ALTER TABLE ONLY account_purges ADD CONSTRAINT account_purges_pkey PRIMARY KEY (id);
 	UniqueAddonAuthorsNameKey                                    UniqueConstraint = "addon_authors_name_key"                                          // ALTER TABLE ONLY addon_authors ADD CONSTRAINT addon_authors_name_key UNIQUE (name);
 	UniqueAddonAuthorsPkey                                       UniqueConstraint = "addon_authors_pkey"                                              // ALTER TABLE ONLY addon_authors ADD CONSTRAINT addon_authors_pkey PRIMARY KEY (user_id);

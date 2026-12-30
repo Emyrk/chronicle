@@ -1381,6 +1381,32 @@ CREATE TABLE gear_stat_weights (
     CONSTRAINT gear_stat_weights_weights_size_chk CHECK ((octet_length((weights)::text) <= 8192))
 );
 
+CREATE TABLE golf_bans (
+    user_id uuid NOT NULL,
+    banned_by uuid,
+    banned_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+CREATE TABLE golf_reports (
+    round_id uuid NOT NULL,
+    reporter uuid NOT NULL
+);
+
+CREATE TABLE golf_rounds (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid NOT NULL,
+    play_day date NOT NULL,
+    attempt integer NOT NULL,
+    course text NOT NULL,
+    state text DEFAULT 'active'::text NOT NULL,
+    started_at timestamp with time zone DEFAULT now() NOT NULL,
+    score integer,
+    replay jsonb,
+    CONSTRAINT golf_rounds_attempt_check CHECK (((attempt >= 1) AND (attempt <= 3))),
+    CONSTRAINT golf_rounds_check CHECK ((((state = ANY (ARRAY['finished'::text, 'invalid'::text])) AND (score IS NOT NULL) AND ((score >= 8) AND (score <= 80)) AND (replay IS NOT NULL)) OR ((state = ANY (ARRAY['active'::text, 'aborted'::text])) AND (score IS NULL) AND (replay IS NULL)))),
+    CONSTRAINT golf_rounds_state_check CHECK ((state = ANY (ARRAY['active'::text, 'aborted'::text, 'finished'::text, 'invalid'::text])))
+);
+
 CREATE TABLE guild_discord_install_states (
     state text NOT NULL,
     guild_id uuid NOT NULL,
@@ -4391,6 +4417,18 @@ ALTER TABLE ONLY gear_progressions
 ALTER TABLE ONLY gear_stat_weights
     ADD CONSTRAINT gear_stat_weights_pkey PRIMARY KEY (id);
 
+ALTER TABLE ONLY golf_bans
+    ADD CONSTRAINT golf_bans_pkey PRIMARY KEY (user_id);
+
+ALTER TABLE ONLY golf_reports
+    ADD CONSTRAINT golf_reports_pkey PRIMARY KEY (round_id, reporter);
+
+ALTER TABLE ONLY golf_rounds
+    ADD CONSTRAINT golf_rounds_pkey PRIMARY KEY (id);
+
+ALTER TABLE ONLY golf_rounds
+    ADD CONSTRAINT golf_rounds_user_id_play_day_attempt_key UNIQUE (user_id, play_day, attempt);
+
 ALTER TABLE ONLY guild_discord_install_states
     ADD CONSTRAINT guild_discord_install_states_pkey PRIMARY KEY (state);
 
@@ -5118,6 +5156,10 @@ CREATE INDEX gear_progressions_user_tenant_idx ON gear_progressions USING btree 
 
 CREATE INDEX gear_stat_weights_user_tenant_idx ON gear_stat_weights USING btree (user_id, tenant_id);
 
+CREATE UNIQUE INDEX golf_active ON golf_rounds USING btree (user_id, play_day) WHERE (state = 'active'::text);
+
+CREATE INDEX golf_scores ON golf_rounds USING btree (play_day, course, score, started_at, id) WHERE (state = 'finished'::text);
+
 CREATE INDEX guild_discord_install_states_expires_at_idx ON guild_discord_install_states USING btree (expires_at);
 
 CREATE INDEX guild_discord_installations_discord_guild_id_idx ON guild_discord_installations USING btree (discord_guild_id);
@@ -5771,6 +5813,21 @@ ALTER TABLE ONLY gear_progressions
 
 ALTER TABLE ONLY gear_stat_weights
     ADD CONSTRAINT gear_stat_weights_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY golf_bans
+    ADD CONSTRAINT golf_bans_banned_by_fkey FOREIGN KEY (banned_by) REFERENCES users(id) ON DELETE SET NULL;
+
+ALTER TABLE ONLY golf_bans
+    ADD CONSTRAINT golf_bans_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY golf_reports
+    ADD CONSTRAINT golf_reports_reporter_fkey FOREIGN KEY (reporter) REFERENCES users(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY golf_reports
+    ADD CONSTRAINT golf_reports_round_id_fkey FOREIGN KEY (round_id) REFERENCES golf_rounds(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY golf_rounds
+    ADD CONSTRAINT golf_rounds_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
 
 ALTER TABLE ONLY guild_discord_install_states
     ADD CONSTRAINT guild_discord_install_states_guild_id_fkey FOREIGN KEY (guild_id) REFERENCES guilds(id) ON DELETE CASCADE;

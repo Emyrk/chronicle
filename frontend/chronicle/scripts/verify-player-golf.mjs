@@ -1,0 +1,200 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ["--enable-unsafe-swiftshader"],
+});
+const page = await browser.newPage();
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+const round = {
+  id: "test-round",
+  course: "rfc-v1",
+  attempt: 1,
+  state: "active",
+};
+let active = false,
+  attempts = 0;
+let replay;
+let guest = true;
+await page.route("**/api/v1/golf/**", (route) => {
+  const path = route.request().url().split("/golf/")[1];
+  if (guest) return route.fulfill({ status: 401 });
+  if (path.endsWith("/abort")) {
+    active = false;
+    return route.fulfill({ status: 204 });
+  }
+  if (path === "status")
+    return route.fulfill({
+      json: {
+        remaining: 3 - attempts,
+        reset_at: new Date(Date.now() + 3600000).toISOString(),
+        attempts: active ? [round] : [],
+        course: round.course,
+      },
+    });
+  if (path === "results?page=1" || path === "results?page=2")
+    return route.fulfill({
+      json: {
+        rounds: [
+          {
+            id: round.id,
+            score: 80,
+            username: "Birdie",
+            play_day: path.endsWith("1") ? "2026-12-29" : "2026-12-18",
+            attempt: 2,
+          },
+        ],
+        more: path.endsWith("1"),
+      },
+    });
+  if (path === "leaderboard")
+    return route.fulfill({
+      json: replay ? [{ id: round.id, score: 80, username: "Birdie" }] : [],
+    });
+  if (path === "rounds") {
+    if (!active) attempts++;
+    active = true;
+    return route.fulfill({ json: round });
+  }
+  if (path.endsWith("/finish")) {
+    replay = route.request().postDataJSON();
+    active = false;
+    return route.fulfill({ json: { score: 80 } });
+  }
+  if (path === "rounds/" + round.id) return route.fulfill({ json: { replay } });
+  return route.abort();
+});
+const click = (name) => page.getByRole("button", { name, exact: true }).click();
+async function checkLayout(selector) {
+  const header = page.locator("nav.h-16").first();
+  const footer = page
+    .locator("footer")
+    .filter({ hasText: "Navigation" })
+    .first();
+  await header.waitFor();
+  await footer.waitFor();
+  const [top, content, bottom] = await Promise.all(
+    [header, page.locator(selector), footer].map((element) =>
+      element.boundingBox(),
+    ),
+  );
+  assert.ok(top.y + top.height <= content.y + 1, "game covers site navigation");
+  assert.ok(
+    content.y + content.height <= bottom.y + 1,
+    "game covers site footer",
+  );
+  assert.ok(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    ),
+  );
+}
+try {
+  await page.goto(
+    (process.argv[2] ?? "http://localhost:5173/golf") + "?edit=1&course=mc",
+    { waitUntil: "commit" },
+  );
+  await page.getByText("Sign in to play ranked").waitFor();
+  await checkLayout("main h1");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await checkLayout("main h1");
+  const map = page.getByRole("button", { name: "Expand course map" });
+  const render = map.locator("svg image");
+  await render.waitFor();
+  const url = await render.getAttribute("href");
+  assert.match(url, /renders\/389-/);
+  await render.evaluate(async (el) => {
+    const image = new Image();
+    image.src = el.href.baseVal;
+    await image.decode();
+  });
+  await map.click();
+  const enlarged = page.getByRole("dialog", { name: "Ragefire Chasm" });
+  await enlarged.waitFor();
+  assert.equal(await enlarged.locator("svg text").count(), 8);
+  await page.keyboard.press("Escape");
+  await enlarged.waitFor({ state: "hidden" });
+  await click("Practice · Unlimited");
+  await page.getByLabel("Practice hole").waitFor({ timeout: 60000 });
+  assert.equal(await page.locator(".plot img").getAttribute("src"), url);
+  await checkLayout(".golf-player");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await checkLayout(".golf-player");
+  assert.equal(
+    await page.getByLabel("Practice hole").locator("option").count(),
+    8,
+  );
+  assert.equal(await page.getByTitle("Course editor").count(), 0);
+  assert.equal(attempts, 0);
+  guest = false;
+  await click("Clubhouse");
+  await click("Play ranked");
+  await click("Putter");
+  await click("Swing");
+  await page
+    .getByText(/^[1-9][0-9]%$/)
+    .first()
+    .waitFor();
+  await click("Hit");
+  await page.waitForFunction(() =>
+    localStorage.getItem("golf.ranked.test-round"),
+  );
+  const shots = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("golf.ranked.test-round")).holes[0],
+  );
+  assert.equal(shots[0].club, "Putter");
+  await page.reload({ waitUntil: "commit" });
+  await click("Resume round 1");
+  await page.locator(".swing").waitFor();
+  assert.equal(attempts, 1);
+  assert.match(await page.locator(".score").innerText(), /STROKES\s*1/);
+  await click("Save & leave");
+  const penalty = { ...shots[0], result: "lost" };
+  const holes = Array.from({ length: 8 }, () => Array(5).fill(penalty));
+  holes[0] = [...shots, ...holes[0]];
+  await page.evaluate(
+    (holes) =>
+      localStorage.setItem(
+        "golf.ranked.test-round",
+        JSON.stringify({ course: "rfc-v1", holes }),
+      ),
+    holes,
+  );
+  await click("Resume round 1");
+  await page.getByText("Ranked · 80 strokes recorded").waitFor();
+  assert.deepEqual(replay.holes, holes);
+  await click("Leaderboard");
+  await page.getByText("Birdie", { exact: true }).waitFor();
+  await page.getByRole("tab", { name: "My results" }).click();
+  await page.getByText("2026-12-29").waitFor();
+  assert.equal(await page.getByTitle("Report suspicious round").count(), 0);
+  await click("Older");
+  await page.getByText("2026-12-18").waitFor();
+  await click("Newer");
+  await page.getByText("2026-12-29").waitFor();
+  await page.getByRole("tab", { name: "All time" }).click();
+  await page.getByText("Birdie", { exact: true }).waitFor();
+  await click("Watch");
+  await page.getByText(/Putter · .*% · 0°/).waitFor();
+  assert.equal(await page.locator(".swing").count(), 0);
+  await page.getByLabel("Replay hole").selectOption("1");
+  await page.getByText(/Replay differs/).waitFor();
+  await click("Exit replay");
+  await click("Play ranked");
+  await click("Save & leave");
+  page.once("dialog", (d) => d.accept());
+  await click("Abort round");
+  await page.getByRole("button", { name: "Play ranked" }).waitFor();
+  assert.equal(active, false);
+  assert.equal(attempts, 2);
+  assert.deepEqual(errors, []);
+  console.log("Practice, ranked shot, resume, finish and replay passed");
+} catch (e) {
+  console.error((await page.locator("body").innerText()).slice(0, 500), errors);
+  throw e;
+} finally {
+  await browser.close();
+}

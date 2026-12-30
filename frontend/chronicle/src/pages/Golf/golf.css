@@ -1,0 +1,733 @@
+html:has(.golf:not(.golf-player)) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+.golf {
+  position: fixed;
+  inset: 0;
+  background: #20141c;
+  color: #fff6de;
+  font: 600 15px/1.3 system-ui;
+  user-select: none;
+}
+.golf canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.golf canvas:active {
+  cursor: grabbing;
+}
+.golf header,
+.golf .course-name,
+.golf .score,
+.golf .controls,
+.golf button,
+.golf .yardage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.golf header {
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: space-between;
+  padding: 26px 3vw 60px;
+  background: linear-gradient(#120c19e6, transparent);
+  pointer-events: none;
+}
+.golf h1 {
+  font:
+    bold 32px Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 0;
+}
+.golf small {
+  display: block;
+  font: bold 10px/1.7 system-ui;
+  letter-spacing: 2px;
+  color: #ffc889;
+}
+.golf .course-name svg,
+.golf .yardage svg,
+.golf section svg {
+  color: #ffaf4f;
+  fill: #f5652555;
+}
+.golf .score {
+  text-align: center;
+  font: bold 24px Georgia;
+  gap: 24px;
+}
+.golf aside {
+  position: absolute;
+  right: 3vw;
+  top: 122px;
+  display: grid;
+  gap: 9px;
+}
+.golf button,
+.golf .controls,
+.golf section {
+  border: 1px solid #ffc78755;
+  background: #16101cef;
+  box-shadow: 0 6px 24px #12071555;
+  border-radius: 16px;
+}
+.golf button {
+  cursor: pointer;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 12px;
+  gap: 6px;
+}
+.golf button:hover {
+  filter: brightness(1.18);
+  border-color: #ffbd69;
+}
+.golf button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.golf footer,
+.golf section {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.golf footer {
+  bottom: max(4%, env(safe-area-inset-bottom));
+  width: min(94%, 500px);
+}
+.golf footer p {
+  display: inline-block;
+  font-size: 13px;
+  margin: 0 auto 10px;
+  padding: 6px 14px;
+  background: #140d19bf;
+  border-radius: 25px;
+}
+.golf .controls {
+  padding: 13px 16px;
+  gap: 20px;
+}
+.golf .yardage {
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.golf b {
+  float: right;
+  color: white;
+}
+.golf footer button,
+.golf section button {
+  background: linear-gradient(#ffd183, #ff993b);
+  color: #381909;
+  font-weight: 800;
+  padding: 12px 25px;
+}
+.golf section {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 32px;
+  width: min(350px, 90%);
+}
+.golf section svg,
+.golf section button {
+  margin: 14px auto;
+}
+.golf section h1 {
+  font-size: 48px;
+  margin: 12px auto;
+}
+@media (max-width: 580px) {
+  .golf h1 {
+    font-size: 22px;
+  }
+  .golf small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .golf .course-name svg {
+    display: none;
+  }
+  .golf .score {
+    gap: 10px;
+    font-size: 19px;
+  }
+  .golf .controls {
+    padding: 10px;
+    gap: 10px;
+  }
+  .golf footer button {
+    padding: 12px;
+  }
+  .golf aside {
+    top: 95px;
+  }
+  .golf aside button {
+    padding: 9px;
+  }
+}
+.golf .bag {
+  display: flex;
+  gap: 4px;
+  background: #16101cef;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 5px;
+}
+.golf .bag button {
+  flex: 1;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  color: #ffe8cc;
+  font-size: 13px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.golf .bag button[aria-pressed="true"] {
+  background: #ffba64;
+  color: #2e1206;
+}
+.golf .bag button:hover {
+  background: #884421;
+  color: white;
+}
+.golf footer {
+  bottom: max(1.5%, env(safe-area-inset-bottom));
+}
+.golf footer p {
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+@media (max-height: 700px) {
+  .golf .controls {
+    padding: 5px 12px;
+  }
+  .golf footer p {
+    padding: 3px 9px;
+  }
+}
+.golf footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.golf footer p {
+  order: -1;
+  align-self: center;
+  color: #ffedcc;
+}
+.golf .swing-track {
+  flex: 1;
+  text-align: left;
+}
+.golf .swing {
+  width: 130px;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.golf .rail {
+  position: relative;
+  background:
+    repeating-linear-gradient(90deg, #ffffff22 0 1px, transparent 1px 10%),
+    #493546;
+  height: 15px;
+  border-radius: 4px;
+  margin: 6px 0;
+}
+.golf .rail span,
+.golf .rail strong {
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+}
+.golf .fill {
+  background: linear-gradient(90deg, #c55124, #ffa945);
+}
+.golf .rail strong {
+  top: -5px;
+  height: 25px;
+  width: 5px;
+  background: #ffda84;
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px #140b16;
+}
+.golf .rail strong {
+  background: white;
+}
+.golf section {
+  max-height: 94dvh;
+  overflow: auto;
+}
+.golf table {
+  width: 100%;
+  margin: 18px auto;
+  text-align: right;
+  font-size: 14px;
+}
+.golf tr > * {
+  padding: 7px 3px;
+  border-bottom: 1px solid #ffc78733;
+}
+.golf tr > *:first-child {
+  text-align: left;
+}
+.golf thead,
+.golf tfoot {
+  color: #ffc889;
+}
+.golf section h1 {
+  font-size: 38px;
+}
+@media (max-width: 580px) {
+  .golf .swing {
+    width: 103px;
+  }
+  .golf .score {
+    font-size: 16px;
+  }
+  .golf h1 {
+    font-size: 19px;
+  }
+  .golf .controls {
+    gap: 12px;
+  }
+}
+.golf .finder {
+  position: absolute;
+  top: 100px;
+  left: 3vw;
+  background: #130f1de6;
+  border: 1px solid #ffc78755;
+  padding: 11px 14px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.golf .finder strong {
+  font-size: 18px;
+}
+.golf .finder .pick {
+  color: #ffca87;
+}
+.golf .finder button {
+  padding: 5px 9px;
+  font-size: 12px;
+  margin-top: 5px;
+  color: #91f5ff;
+}
+.golf .bag button {
+  flex-direction: column;
+  gap: 2px;
+}
+.golf .bag span {
+  font-size: 11px;
+  opacity: 0.85;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 580px) {
+  .golf .finder {
+    top: 82px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .golf .finder strong {
+    font-size: 15px;
+  }
+  .golf .bag span {
+    font-size: 10px;
+  }
+}
+.golf .wind {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #bcf6ff;
+}
+.golf section.rules {
+  width: min(94%, 490px);
+  z-index: 5;
+  text-align: left;
+  font-weight: 400;
+}
+.golf .rules p {
+  margin: 12px 0;
+}
+.golf .rules b {
+  float: none;
+  color: #ffbd69;
+}
+.golf button.retry {
+  color: #ffdfad;
+  background: transparent;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.golf .fine-aim {
+  position: absolute;
+  top: -4px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.golf .fine-aim button {
+  padding: 8px;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.golf footer p {
+  max-width: calc(100% - 80px);
+  min-height: 32px;
+  align-content: center;
+}
+.golf .swing {
+  touch-action: manipulation;
+}
+.golf .pin-label {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+  padding: 4px 9px;
+  border: 1px solid #ffcc88aa;
+  border-radius: 8px;
+  background: #180f1de8;
+  color: #fff4d7;
+  font: bold 13px/1.2 system-ui;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px #15091188;
+}
+.golf .pin-label::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  top: 100%;
+  border: 4px solid transparent;
+  border-top-color: #ffcc88;
+}
+.golf table th {
+  color: #ffc889;
+  text-align: right;
+}
+.golf table td[aria-current] {
+  color: #20141c;
+  background: #ffbe70;
+  font-weight: bold;
+}
+.golf section[role="status"] {
+  width: min(400px, 94%);
+  padding: 18px;
+}
+.golf table tr > * {
+  padding: 5px 3px;
+}
+@media (max-width: 580px) {
+  .golf .finder small {
+    letter-spacing: 0.4px;
+  }
+  .golf .pin-label {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+}
+.golf .course-map:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: #0e0a13f5;
+}
+.golf .atlas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+  max-height: 98dvh;
+  overflow: auto;
+  width: 100%;
+  padding: 12px;
+}
+.golf .plot {
+  position: relative;
+  width: min(69vw, 106dvh);
+  flex-shrink: 0;
+}
+.golf .plot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.golf .plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 3px #000);
+}
+.golf .plot button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffcb84;
+  border-radius: 50%;
+  padding: 0;
+  width: clamp(22px, 3vw, 36px);
+  aspect-ratio: 1;
+  font-size: 14px;
+  background: #21121e;
+}
+.golf .atlas button[aria-pressed="true"],
+.golf .back {
+  background: #ffba64;
+  color: #22131c;
+}
+.golf .itinerary {
+  width: 260px;
+  flex-shrink: 0;
+}
+.golf .itinerary button {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 8px 12px;
+  margin: 3px 0;
+}
+.golf .itinerary .back {
+  justify-content: center;
+  font-weight: bold;
+  padding: 12px;
+}
+.golf .itinerary p {
+  font-size: 13px;
+  color: #ffddad;
+  margin: 9px 0;
+}
+@media (max-width: 900px) {
+  .golf .atlas {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .golf .plot {
+    width: min(94vw, 58dvh);
+  }
+  .golf .itinerary {
+    width: min(94vw, 480px);
+  }
+  .golf .itinerary button:not(.back) {
+    display: none;
+  }
+  .golf .itinerary h1 {
+    font-size: 25px;
+  }
+}
+.golf .designer {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #100c15;
+  z-index: 10;
+  padding: 16px;
+}
+.golf .workbench {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100%;
+}
+.golf .drawing {
+  width: min(calc(100vw - 406px), 104dvh);
+}
+.golf .drawing svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  background: #1a141f;
+  border-radius: 14px;
+}
+.golf .tools,
+.golf .inspector > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 9px 0;
+}
+.golf .tools strong {
+  margin-right: auto;
+  font: bold 23px Georgia;
+}
+.golf .designer button,
+.golf .designer input:not([hidden]),
+.golf .designer select {
+  background: #251c2d;
+  border: 1px solid #745643;
+  padding: 10px 9px;
+  min-width: 0;
+  border-radius: 9px;
+  font-size: 13px;
+  color: #fff2dc;
+}
+.golf .designer button[aria-pressed="true"],
+.golf .designer .primary {
+  background: #ffba64;
+  color: #21111c;
+}
+.golf .inspector {
+  width: 338px;
+  max-width: 100%;
+}
+.golf .inspector > div > * {
+  flex: auto;
+}
+.golf .inspector strong,
+.golf .hint {
+  font-size: 13px;
+  color: #ffdaaa;
+}
+.golf .hint {
+  margin-top: 10px;
+}
+.golf .inspector > div:nth-of-type(4) {
+  margin: 20px 0;
+}
+@media (max-width: 800px) {
+  .golf .designer {
+    padding: 10px;
+  }
+  .golf .workbench {
+    flex-direction: column;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+  .golf .drawing,
+  .golf .inspector {
+    width: min(100%, 550px);
+  }
+  .golf .tools strong {
+    font-size: 17px;
+  }
+  .golf .tools button {
+    padding: 8px 6px;
+  }
+}
+.golf .loft {
+  margin-top: 8px;
+  border-top: 1px solid #ffbe7044;
+  padding-top: 6px;
+}
+.golf .loft span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.golf .loft div {
+  color: #ffcf93;
+}
+.golf aside {
+  justify-items: end;
+}
+.golf aside .restart {
+  font-size: 12px;
+  padding: 9px 10px;
+}
+.golf .practice-picker {
+  pointer-events: auto;
+  cursor: pointer;
+  color: #fff1d6;
+  background: #231929;
+  font: bold 18px Georgia;
+  border: 1px solid #ffbe7088;
+  border-radius: 8px;
+  padding: 5px;
+  max-width: min(42vw, 320px);
+}
+.golf section .practice-picker {
+  margin-bottom: 10px;
+}
+.golf footer .return-ball {
+  background: #1a1221ed;
+  color: #ffdcac;
+}
+@media (max-width: 580px) {
+  .golf .practice-picker {
+    font-size: 14px;
+  }
+}
+.golf .launch-label:not([hidden]) {
+  position: absolute;
+  transform: translate(42px, -50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 4px 5px;
+  background: #150e1bee;
+  border: 1px solid #ffbc6688;
+  border-radius: 8px;
+  color: #ffc06a;
+  font: bold 14px system-ui;
+  pointer-events: none;
+}
+.golf .carry-dial {
+  position: absolute;
+  top: max(82px, 13%);
+  left: 3vw;
+  width: min(256px, 45vw, 48dvh);
+  background: #160e1bf2;
+  border: 1px solid #ffd18a55;
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow: 0 8px 30px #0004;
+  font-family: system-ui;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 580px) {
+  .golf .carry-dial {
+    top: 80px;
+    left: 2vw;
+    width: min(56vw, 224px);
+  }
+}
+@media (max-width: 580px) {
+  .golf:has(.carry-dial) .pin-label {
+    visibility: hidden;
+  }
+}
+.golf .penalty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 28px;
+  border: 1px solid #ff995b;
+  border-radius: 14px;
+  background: #210f13f2;
+  box-shadow: 0 8px 30px #10050abb;
+  pointer-events: none;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 13px;
+}
+.golf .penalty strong {
+  font:
+    bold 28px Georgia,
+    serif;
+}
+.golf .penalty small {
+  color: #ffab6b;
+  font-size: 15px;
+  text-transform: uppercase;
+  margin: 4px 0 8px;
+}

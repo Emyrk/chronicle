@@ -5868,7 +5868,7 @@ interface ParsedDungeonMesh {
 const parsedDungeonMeshes = new Map<string, Promise<ParsedDungeonMesh | null>>();
 const MAX_PARSED_DUNGEON_MESHES = 2;
 
-function parsedDungeonMesh(request: DungeonMeshRequest): Promise<ParsedDungeonMesh | null> {
+export function parsedDungeonMesh(request: DungeonMeshRequest): Promise<ParsedDungeonMesh | null> {
   const key = JSON.stringify(request);
   let parsed = parsedDungeonMeshes.get(key);
   if (!parsed) {

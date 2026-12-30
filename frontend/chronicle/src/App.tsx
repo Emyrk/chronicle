@@ -9,6 +9,8 @@ import { Layout } from "./components/Layout/Layout"
 import { RouteLoadingFallback } from "./components/Layout/RouteLoadingFallback"
 import { useSiteConfig } from "./api/siteConfigQuery"
 
+const PlayerGolf = lazy(() => import("./pages/Golf/PlayerGolf"))
+const GolfExperiment = lazy(() => import("./pages/Golf/GolfExperiment"))
 const Login = lazy(() => import("./pages/Login/Login").then(({ Login }) => ({ default: Login })))
 const Contact = lazy(() => import("./pages/Contact").then(({ Contact }) => ({ default: Contact })))
 const BecomeSupporter = lazy(() => import("./pages/BecomeSupporter").then(({ BecomeSupporter }) => ({ default: BecomeSupporter })))
@@ -206,6 +208,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <NitroPayRuntime />
       <HomepageSuspense fallback={<RouteLoadingFallback />}>
         <Routes>
+      <Route path="/golf-experiment" element={<GolfExperiment />} />
       <Route path="/login" element={<Login />} />
       {/* The old ad landing: its links now land on the home page (the replay landing on WoW Forever). */}
       <Route path="/start" element={<Navigate to="/" replace />} />
@@ -217,6 +220,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       {/* Pop-out window opened from a chat's Prompt inspector; no site chrome. */}
       <Route path="/debug/assistant" element={<AssistantDebugPage />} />
       <Route element={<Layout />}>
+        <Route path="/golf" element={<PlayerGolf />} />
         <Route path="/" element={<HomeRoute landing={homeLanding} />} />
         <Route path="/community-workshop" element={<CommunityWorkshopRoute fallback={<CatchAllRoute />} />} />
         <Route path="/start2" element={<Start2Route />} />
