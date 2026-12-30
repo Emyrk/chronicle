@@ -208,7 +208,6 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <NitroPayRuntime />
       <HomepageSuspense fallback={<RouteLoadingFallback />}>
         <Routes>
-      <Route path="/golf" element={<PlayerGolf />} />
       <Route path="/golf-experiment" element={<GolfExperiment />} />
       <Route path="/login" element={<Login />} />
       {/* The old ad landing: its links now land on the home page (the replay landing on WoW Forever). */}
@@ -221,6 +220,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       {/* Pop-out window opened from a chat's Prompt inspector; no site chrome. */}
       <Route path="/debug/assistant" element={<AssistantDebugPage />} />
       <Route element={<Layout />}>
+        <Route path="/golf" element={<PlayerGolf />} />
         <Route path="/" element={<HomeRoute landing={homeLanding} />} />
         <Route path="/community-workshop" element={<CommunityWorkshopRoute fallback={<CatchAllRoute />} />} />
         <Route path="/start2" element={<Start2Route />} />

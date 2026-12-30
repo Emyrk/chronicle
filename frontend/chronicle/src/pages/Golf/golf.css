@@ -1,4 +1,4 @@
-html:has(.golf) {
+html:has(.golf:not(.golf-player)) {
   overflow: hidden;
   scrollbar-gutter: auto;
 }

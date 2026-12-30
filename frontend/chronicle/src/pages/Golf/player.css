@@ -1,122 +1,3 @@
-.golf-lobby {
-  position: fixed;
-  inset: 0;
-  overflow: auto;
-  background:
-    radial-gradient(ellipse at 5% 110%, #9a3617, transparent 46%),
-    radial-gradient(circle at 80% 10%, #432027, transparent 55%), #160f19;
-  color: #fff2da;
-  font: 600 15px/1.6 system-ui;
-}
-.golf-grid {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(360px, 1.2fr);
-  gap: 7vw;
-  max-width: 1170px;
-  padding: 8vh 4vw;
-  margin: auto;
-  align-items: start;
-}
-.golf-grid h1 {
-  font: bold clamp(52px, 7vw, 92px)/0.96 Georgia;
-  letter-spacing: -0.05em;
-  margin: 24px 0;
-}
-.golf-grid h2 {
-  font: bold 30px Georgia;
-  margin: 0 0 12px;
-}
-.golf-grid .ember,
-.golf-grid h2,
-.golf-grid .tickets,
-.golf-grid .tickets span,
-.golf-grid button,
-.golf-grid a,
-.golf-grid .standing {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.golf-grid .ember {
-  color: #ffb770;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font: bold 11px system-ui;
-}
-.golf-grid .tickets {
-  margin: 32px 0 16px;
-  justify-content: space-between;
-  font-size: 13px;
-  text-transform: capitalize;
-}
-.golf-grid .tickets span[data-state] {
-  color: #ffc081;
-}
-.golf-grid button,
-.golf-grid a {
-  cursor: pointer;
-  justify-content: center;
-  padding: 14px;
-  border-radius: 12px;
-  color: #251218;
-  background: #ffba75;
-  margin: 8px 0;
-  width: 100%;
-  font-weight: 750;
-}
-.golf-grid .secondary,
-.golf-grid .plain,
-.golf-board button {
-  background: #241722;
-  color: #ffe3c1;
-  border: 1px solid #ffca8644;
-}
-.golf-grid .plain {
-  background: transparent;
-  border: 0;
-}
-.golf-grid button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-.golf-grid button:enabled:hover,
-.golf-grid a:hover {
-  filter: brightness(1.2);
-}
-.golf-grid .note,
-.golf-board p {
-  color: #edcdb9;
-  font-size: 14px;
-  margin-top: 22px;
-}
-.golf-board {
-  background: #140f19cd;
-  border: 1px solid #ffbc733b;
-  border-radius: 22px;
-  padding: clamp(16px, 3vw, 36px);
-  box-shadow: 0 20px 60px #10041055;
-}
-.golf-grid .standing {
-  border-top: 1px solid #ffffff1f;
-  margin-top: 14px;
-  padding-top: 6px;
-}
-.golf-grid .standing span {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.golf-grid .standing b,
-.golf-grid .standing strong {
-  color: #ffbd77;
-}
-.golf-grid .standing button {
-  width: auto;
-  font-size: 12px;
-  padding: 9px;
-}
 .golf-exit {
   position: absolute;
   left: 3vw;
@@ -128,15 +9,9 @@
   font-size: 12px;
 }
 .golf-exit span {
-  background: #291720;
+  background: var(--card);
   padding: 10px;
   border-radius: 10px;
-}
-@media (max-width: 760px) {
-  .golf-grid {
-    grid-template-columns: 1fr;
-    padding: 32px 6vw;
-  }
 }
 .golf-exit .practice-picker {
   font: 600 12px system-ui;
@@ -165,4 +40,83 @@
   .golf:has(.golf-exit) .finder {
     top: 119px;
   }
+}
+
+/* Keep the playfield in the normal Chronicle page flow. */
+.golf.golf-player {
+  position: relative;
+  inset: auto;
+  isolation: isolate;
+  overflow: hidden;
+  height: max(620px, calc(100dvh - 4rem));
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+.golf-player.golf :is(section, .atlas) {
+  max-height: 96%;
+}
+.golf-player.golf :is(h1, .score, .practice-picker, .penalty strong) {
+  font-family: var(--font-wow);
+  font-weight: normal;
+  letter-spacing: normal;
+}
+.golf-player.golf
+  :is(
+    button,
+    section,
+    .controls,
+    .finder,
+    .bag,
+    .practice-picker,
+    .carry-dial,
+    .launch-label,
+    .pin-label,
+    .penalty,
+    footer p
+  ) {
+  background: color-mix(in srgb, var(--card) 96%, transparent);
+  color: var(--card-foreground);
+  border-color: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px #0004;
+}
+.golf-player.golf :is(button, small, .bag button, .bag span) {
+  font-family: var(--font-sans);
+}
+.golf-player.golf small {
+  color: var(--muted-foreground);
+  letter-spacing: 0.08em;
+}
+.golf-player.golf :is(.loft, tr > *) {
+  border-color: var(--border);
+}
+.golf-player.golf
+  :is(.loft div, .pick, .itinerary p, .rules b, .course-name svg, section svg) {
+  color: var(--color-amber-400);
+}
+.golf-player.golf
+  :is(
+    .swing,
+    section button:not(.retry),
+    button[aria-pressed="true"],
+    .back,
+    .fill
+  ) {
+  background: var(--primary-darker);
+  color: var(--primary-foreground);
+}
+.golf-player.golf button:enabled:hover {
+  color: var(--foreground);
+  background: var(--primary-darker);
+  border-color: var(--primary);
+}
+.golf-player.golf .course-map:not([hidden]) {
+  background: var(--background);
+}
+.golf-player.golf .rail {
+  background-color: var(--secondary);
+}
+.golf-player.golf .rail .fill {
+  background: var(--primary);
 }

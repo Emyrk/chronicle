@@ -51,15 +51,50 @@ await page.route("**/api/v1/golf/**", (route) => {
   return route.abort();
 });
 const click = (name) => page.getByRole("button", { name, exact: true }).click();
+async function checkLayout(selector) {
+  const header = page.locator("nav.h-16").first();
+  const footer = page
+    .locator("footer")
+    .filter({ hasText: "Navigation" })
+    .first();
+  await header.waitFor();
+  await footer.waitFor();
+  const [top, content, bottom] = await Promise.all(
+    [header, page.locator(selector), footer].map((element) =>
+      element.boundingBox(),
+    ),
+  );
+  assert.ok(top.y + top.height <= content.y + 1, "game covers site navigation");
+  assert.ok(
+    content.y + content.height <= bottom.y + 1,
+    "game covers site footer",
+  );
+  assert.ok(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    ),
+  );
+}
 try {
   await page.goto(
     (process.argv[2] ?? "http://localhost:5173/golf") + "?edit=1&course=mc",
     { waitUntil: "commit" },
   );
   await page.getByText("Sign in to play ranked").waitFor();
+  await checkLayout("main h1");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await checkLayout("main h1");
   await click("Practice · Unlimited");
   await page.getByLabel("Practice hole").waitFor({ timeout: 60000 });
-  assert.equal(await page.locator("option").count(), 8);
+  await checkLayout(".golf-player");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await checkLayout(".golf-player");
+  assert.equal(
+    await page.getByLabel("Practice hole").locator("option").count(),
+    8,
+  );
   assert.equal(await page.getByTitle("Course editor").count(), 0);
   assert.equal(attempts, 0);
   guest = false;

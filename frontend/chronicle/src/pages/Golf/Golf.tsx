@@ -266,6 +266,13 @@ export function Golf({
   useEffect(() => {
     if (watch) return;
     function key(e: KeyboardEvent) {
+      // Leave Chronicle navigation, search and chat shortcuts alone.
+      if (
+        e.target instanceof Element &&
+        e.target !== document.body &&
+        !e.target.closest(".golf")
+      )
+        return;
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLSelectElement
@@ -303,7 +310,7 @@ export function Golf({
     return () => window.removeEventListener("keydown", key);
   }, [editor, rules, raid, ready, locked, walking, watch]);
   return (
-    <main className="golf">
+    <div className={session ? "golf golf-player" : "golf"}>
       <canvas
         style={{ pointerEvents: rules || watch ? "none" : "auto" }}
         ref={canvas}
@@ -832,6 +839,6 @@ export function Golf({
           )}
         </footer>
       )}
-    </main>
+    </div>
   );
 }

@@ -35,6 +35,13 @@ export function Swing({ recap, onLock, onShot }: Props) {
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      // Leave Chronicle navigation, search and chat shortcuts alone.
+      if (
+        e.target instanceof Element &&
+        e.target !== document.body &&
+        !e.target.closest(".golf")
+      )
+        return;
       if (e.code === "Space" && !(e.target instanceof HTMLSelectElement)) {
         e.preventDefault();
         if (!e.repeat) button.current?.click();
