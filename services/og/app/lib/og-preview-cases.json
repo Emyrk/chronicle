@@ -1,5 +1,13 @@
 [
   {
+    "id": "golf",
+    "group": "Golf",
+    "label": "Dungeon Golf",
+    "description": "Chronicle golf.",
+    "pageExample": "/golf",
+    "params": { "template": "golf", "host": "octo.chronicleclassic.com" }
+  },
+  {
     "id": "brand-default",
     "group": "Brand",
     "label": "Brand fallback",

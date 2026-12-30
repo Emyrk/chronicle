@@ -24,6 +24,15 @@ import (
 	"github.com/Emyrk/chronicle/internal/wowspec"
 )
 
+func (s *Service) golfOG(r *http.Request) *frontend.OGData {
+	return &frontend.OGData{
+		Title:       "Dungeon Golf",
+		Description: "Play golf in World of Warcraft dungeons. Practice as much as you like or play up to three ranked rounds a day.",
+		URL:         s.canonical.URL(r),
+		ImageURL:    s.ogImageURL(r, "golf", nil),
+	}
+}
+
 // Routes returns the Open Graph route definitions for the frontend handler.
 func (s *Service) Routes() []frontend.OGRoute {
 	routes := make([]frontend.OGRoute, 0, len(staticOGRoutes)+5)
@@ -65,6 +74,8 @@ func (s *Service) Routes() []frontend.OGRoute {
 				return s.armoryOG(r, chi.URLParam(r, "realm"), chi.URLParam(r, "player"))
 			},
 		},
+		{Pattern: "/golf", Resolve: s.golfOG},
+		{Pattern: "/golf/*", Resolve: s.golfOG},
 		{
 			Pattern: "/census",
 			Resolve: s.censusOG,

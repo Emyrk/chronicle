@@ -3,6 +3,7 @@ import { brandTheme } from './brand';
 import { censusTheme } from './census';
 import { characterTheme } from './character';
 import { clearTheme } from './clear';
+import { golfTheme } from './golf';
 import { guildTheme } from './guild';
 import { leaderboardTheme } from './leaderboard';
 import { parseTheme } from './parse';
@@ -14,6 +15,7 @@ export const themes: Record<OgThemeKey, ThemeDefinition> = {
   talents: talentsTheme,
   brand: brandTheme,
   character: characterTheme,
+  golf: golfTheme,
   guild: guildTheme,
   raid: raidTheme,
   parse: parseTheme,

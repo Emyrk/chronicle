@@ -128,13 +128,29 @@ func TestBrandOGCatchAll(t *testing.T) {
 	}
 
 	api := testOGImageAPI(t, "https://og.example.com")
-	for _, page := range []string{"/blog/armory-refresh", "/blog", "/tools/some/deep/page", "/missing-page"} {
+	for _, page := range []string{"/blog/armory-refresh", "/blog", "/tools/some/deep/page", "/missing-page", "/golf-experiment"} {
 		og := resolve(api, "https://chronicleclassic.com"+page)
 		require.NotNil(t, og, page)
 		require.Contains(t, og.ImageURL, "template=brand", page)
 		require.Empty(t, og.Title, "%s keeps its own rendered title", page)
 		require.Empty(t, og.URL, "%s keeps its own canonical URL", page)
 	}
+	t.Run("Golf", func(t *testing.T) {
+		t.Parallel()
+		const target = "https://octo.chronicleclassic.com/golf"
+		og := resolve(testOGImageAPI(t, "https://og.example.com"), target)
+		require.Equal(t, "Dungeon Golf", og.Title)
+		require.Equal(t, target, og.URL)
+		image, err := url.Parse(og.ImageURL)
+		require.NoError(t, err)
+		require.Equal(t, "golf", image.Query().Get("template"))
+		require.Equal(t, "octo.chronicleclassic.com", image.Query().Get("host"))
+		require.NotEmpty(t, image.Query().Get("sig"))
+		nested := resolve(testOGImageAPI(t, "https://og.example.com"), target+"/courses/example")
+		require.Equal(t, target+"/courses/example", nested.URL)
+		require.Equal(t, og.ImageURL, nested.ImageURL)
+		require.Empty(t, resolve(testOGImageAPI(t, ""), target).ImageURL)
+	})
 	require.Nil(t, resolve(api, "https://chronicleclassic.com/c/assets/index-abc.js"), "static assets get no OG")
 	require.Equal(t, "Leaderboards", resolve(api, "https://chronicleclassic.com/leaderboards").Title, "specific routes still win")
 	require.Empty(t, resolve(testOGImageAPI(t, ""), "https://chronicleclassic.com/blog/armory-refresh").ImageURL,
