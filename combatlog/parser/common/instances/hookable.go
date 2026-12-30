@@ -1441,6 +1441,16 @@ func (h *Hookable) fightEncounter(fight encounter.Fight) (encounter.Encounter, e
 
 	rr := fight.EndStates()
 	aBossRemains := encName.BossRemains()
+	// Living Mojo can disappear when activating Drakkari Colossus without
+	// a death event. Keep its activity history, but don't count its timeout
+	// as a surviving add once the Colossus is slain.
+	if fight.MapID == 604 && encName.killed[29307] > 0 && !aBossRemains {
+		rr.Timeouts = slices.DeleteFunc(rr.Timeouts, func(id guid.GUID) bool {
+			entry, _ := id.GetEntry()
+			activity := fight.Hostiles[id].Activity
+			return entry == 29830 && activity[len(activity)-1].EndState == period.EndStateTimeout
+		})
+	}
 
 	// Determine kill type based on remaining enemies and boss status
 	var killType encounter.KillType
