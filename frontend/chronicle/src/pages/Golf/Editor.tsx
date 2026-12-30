@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Vector2 } from "three";
-import { defaults as holes, venue, courseId, molten, original } from "./venue";
+import { defaults as holes, venue, courseId, course, courses } from "./venue";
 import { clubs, type Club } from "./course";
 import type { CourseArt } from "./CourseMap";
 import {
@@ -27,11 +27,8 @@ export function Editor({
   play: (layout: Layout, fullCourse?: Layout | null) => void;
 }) {
   // Keep the imported practice layout separate from the regular editor draft.
-  const storageKey = !molten
-    ? draftKey + (original ? ".rfc" : ".rfc8")
-    : initialCourse === holes
-      ? draftKey
-      : draftKey + ".practice";
+  const storageKey =
+    draftKey + (initialCourse === holes ? course.draft : ".practice");
   const [draft, setDraft] = useState(() => {
     try {
       return parseLayout(localStorage.getItem(storageKey) ?? "");
@@ -39,6 +36,7 @@ export function Editor({
       return initialCourse;
     }
   });
+  const [parchment, setParchment] = useState(false);
   const [index, select] = useState(0);
   const [mode, setMode] = useState<"tee" | "cup">("tee");
   const [message, say] = useState("");
@@ -142,6 +140,31 @@ export function Editor({
         >
           <div className="tools">
             <strong>Course editor</strong>
+            <select
+              aria-label="Course map"
+              value={course.key}
+              disabled={!saved}
+              onChange={(event) => {
+                window.location.assign("?edit&course=" + event.target.value);
+              }}
+            >
+              {courses.map(({ key, name }) => (
+                <option key={key} value={key}>
+                  {name}
+                  {key === "original" && " (original)"}
+                </option>
+              ))}
+            </select>
+            {art.terrainUrl && (
+              <select
+                aria-label="Map layer"
+                value={parchment ? "parchment" : "terrain"}
+                onChange={(e) => setParchment(e.target.value === "parchment")}
+              >
+                <option value="terrain">Terrain</option>
+                <option value="parchment">Parchment</option>
+              </select>
+            )}
             {[1, 2, 4, 8, 16].map((z) => (
               <button
                 key={z}
@@ -198,7 +221,11 @@ export function Editor({
               if (mode === "tee") setMode("cup");
             }}
           >
-            <image href={art.url} width={w} height={h} />
+            <image
+              href={parchment ? art.url : (art.terrainUrl ?? art.url)}
+              width={w}
+              height={h}
+            />
             {[...draft.keys()]
               .sort((a, b) => Number(a === index) - Number(b === index))
               .map((i) => {

@@ -563,6 +563,9 @@ html:has(.golf:not(.golf-player)) {
   align-items: center;
   margin: 9px 0;
 }
+.golf .tools {
+  flex-wrap: wrap;
+}
 .golf .tools strong {
   margin-right: auto;
   font: bold 23px Georgia;

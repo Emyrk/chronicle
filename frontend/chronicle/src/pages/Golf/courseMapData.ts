@@ -6,30 +6,71 @@ import {
 } from "../Technical/mapGallery";
 import { replayDungeonMesh } from "../Instance/EventsPanels/Map/dungeonMeshes";
 
-import { molten, venue } from "./venue";
-const icons =
-  "https://icons.chronicleclassic.com/" + (molten ? "turtle" : "vanillaplus");
+import { course, molten, venue } from "./venue";
+const icons = "https://icons.chronicleclassic.com/" + course.namespace;
+
+async function loadManifest(icons: string): Promise<WowMapManifest> {
+  const response = await fetch(mapManifestUrl(icons));
+  if (!response.ok) throw new Error("Could not load the replay map manifest.");
+  return response.json();
+}
+
+// Turtle publishes the dungeon as UI map tiles. Its other Deadmines map
+// covers the outdoor entrance on map 0, outside the playable mesh.
+async function deadminesArt() {
+  const base = "https://icons.chronicleclassic.com/turtle";
+  const manifest = await loadManifest(base);
+  const dungeon = manifest.maps.find((map) => map.id === 637);
+  const region = dungeon?.assignments?.find((a) => a.mapID === 36)?.region;
+  const layer = dungeon?.art?.[0]?.layers[0];
+  if (!region || !layer?.tiles.length)
+    throw Error("Deadmines map tiles are unavailable.");
+  const [minX, minY, , maxX, maxY] = region;
+  const { width, height, tileWidth, tileHeight } = layer;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw Error("Could not draw the Deadmines map.");
+  await Promise.all(
+    layer.tiles.map(async (tile) => {
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.src = mapAssetUrl(base, tile.path);
+      await image.decode();
+      ctx.drawImage(image, tile.column * tileWidth, tile.row * tileHeight);
+    }),
+  );
+  return {
+    url: canvas.toDataURL(),
+    width,
+    height,
+    bounds: { minX, minY, maxX, maxY },
+  };
+}
 
 // Share the calibration between the lobby, the editor and the 3D scene.
 // Only the scene needs to load the mesh itself.
 export async function courseMapData() {
-  const response = await fetch(mapManifestUrl(icons));
-  if (!response.ok) throw new Error("Could not load the replay map manifest.");
-  const manifest: WowMapManifest = await response.json();
+  const manifest = await loadManifest(icons);
   const instance = manifest.instances?.find(
-    (entry) => entry.mapID === (molten ? 409 : 389),
+    (entry) => entry.mapID === course.mapId,
   );
   const mesh = instance && replayDungeonMesh(instance, undefined);
   if (!mesh) throw new Error(venue + " is missing from the replay manifest.");
   // Keep saved Molten Core positions relative to the original tee near Ragnaros.
   const tee = molten ? new T.Vector3(10, -230, 138) : new T.Vector3();
   const yards = 1;
-  const art = instance?.renders;
+  const render = instance?.renders;
+  const art =
+    course.key === "deadmines"
+      ? await deadminesArt()
+      : render && { ...render, url: mapAssetUrl(icons, render.path) };
   const bounds = art?.bounds;
   const map =
     art && bounds
       ? {
-          url: mapAssetUrl(icons, art.path),
+          url: art.url,
           width: art.width,
           height: art.height,
           location(left: number, top: number) {

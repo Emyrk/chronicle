@@ -1,3 +1,4 @@
+import { Vector2 } from "three";
 import rfc from "./ragefire-chasm-course.json?raw";
 import { parseLayout } from "./layout";
 import { holes, moltenHoles } from "./course";
@@ -5,17 +6,67 @@ import { holes, moltenHoles } from "./course";
 const params = new URLSearchParams(
   location.pathname.startsWith("/golf-experiment") ? location.search : "",
 );
-export const molten = params.get("course") === "mc";
-export const venue = molten ? "Molten Core" : "Ragefire Chasm";
-export const original = params.get("course") === "original";
-export const courseId = molten
-  ? "molten-core"
-  : original
-    ? "ragefire-chasm"
-    : "ragefire-chasm-8";
+export const courses = [
+  {
+    key: "rfc",
+    name: "Ragefire Chasm",
+    id: "ragefire-chasm-8",
+    draft: ".rfc8",
+    namespace: "vanillaplus",
+    mapId: 389,
+  },
+  {
+    key: "deadmines",
+    name: "Deadmines",
+    id: "deadmines",
+    draft: ".deadmines",
+    namespace: "forever",
+    mapId: 36,
+  },
+  {
+    key: "mc",
+    name: "Molten Core",
+    id: "molten-core",
+    draft: "",
+    namespace: "turtle",
+    mapId: 409,
+  },
+  {
+    key: "original",
+    name: "Ragefire Chasm",
+    id: "ragefire-chasm",
+    draft: ".rfc",
+    namespace: "vanillaplus",
+    mapId: 389,
+  },
+] as const;
+export const course =
+  courses.find((c) => c.key === params.get("course")) ?? courses[0];
+export const molten = course.key === "mc";
+export const venue = course.name;
+export const courseId = course.id;
 export const practiceMode = params.has("practice");
-export const defaults = molten
-  ? moltenHoles
-  : original
-    ? holes
-    : parseLayout(rfc);
+
+function initialHoles(): typeof holes {
+  switch (course.key) {
+    case "deadmines":
+      // One editable hole on the mine floor near Rhahk'Zor.
+      return [
+        {
+          name: "Hole 1",
+          tee: new Vector2(-266, 53),
+          cup: new Vector2(-246, 53),
+          par: 3,
+          club: "Wedge",
+          wind: new Vector2(),
+        },
+      ];
+    case "mc":
+      return moltenHoles;
+    case "original":
+      return holes;
+    case "rfc":
+      return parseLayout(rfc);
+  }
+}
+export const defaults = initialHoles();

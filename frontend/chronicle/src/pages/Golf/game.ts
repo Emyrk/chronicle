@@ -1,5 +1,6 @@
 import type { Shot } from "./rounds";
-import { defaults } from "./venue";
+import { overheadMap } from "./overheadMap";
+import { course, defaults } from "./venue";
 import * as T from "three";
 import { measure } from "./rangefinder";
 import { markers } from "./markers";
@@ -589,6 +590,10 @@ export function game(
       const { terrain } = await import("./terrain");
       const site = await terrain();
       world = site.world;
+      const terrainUrl =
+        course.key === "deadmines" && site.map
+          ? overheadMap(renderer, world, site.map)
+          : undefined;
       ground = site.ground;
       cameraFraction = site.cameraFraction;
       // Cut the opening only in this view. Replay geometry and textures are shared.
@@ -626,7 +631,7 @@ export function game(
       scene.add(world);
       camera.far = 2500;
       camera.updateProjectionMatrix();
-      return site.map;
+      return site.map && { ...site.map, terrainUrl };
     },
     toggleWalk() {
       if (locked || phase !== "ready" || !ground) return;
