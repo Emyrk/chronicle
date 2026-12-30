@@ -1,0 +1,168 @@
+.golf-lobby {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 5% 110%, #9a3617, transparent 46%),
+    radial-gradient(circle at 80% 10%, #432027, transparent 55%), #160f19;
+  color: #fff2da;
+  font: 600 15px/1.6 system-ui;
+}
+.golf-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(360px, 1.2fr);
+  gap: 7vw;
+  max-width: 1170px;
+  padding: 8vh 4vw;
+  margin: auto;
+  align-items: start;
+}
+.golf-grid h1 {
+  font: bold clamp(52px, 7vw, 92px)/0.96 Georgia;
+  letter-spacing: -0.05em;
+  margin: 24px 0;
+}
+.golf-grid h2 {
+  font: bold 30px Georgia;
+  margin: 0 0 12px;
+}
+.golf-grid .ember,
+.golf-grid h2,
+.golf-grid .tickets,
+.golf-grid .tickets span,
+.golf-grid button,
+.golf-grid a,
+.golf-grid .standing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.golf-grid .ember {
+  color: #ffb770;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font: bold 11px system-ui;
+}
+.golf-grid .tickets {
+  margin: 32px 0 16px;
+  justify-content: space-between;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.golf-grid .tickets span[data-state] {
+  color: #ffc081;
+}
+.golf-grid button,
+.golf-grid a {
+  cursor: pointer;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 12px;
+  color: #251218;
+  background: #ffba75;
+  margin: 8px 0;
+  width: 100%;
+  font-weight: 750;
+}
+.golf-grid .secondary,
+.golf-grid .plain,
+.golf-board button {
+  background: #241722;
+  color: #ffe3c1;
+  border: 1px solid #ffca8644;
+}
+.golf-grid .plain {
+  background: transparent;
+  border: 0;
+}
+.golf-grid button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.golf-grid button:enabled:hover,
+.golf-grid a:hover {
+  filter: brightness(1.2);
+}
+.golf-grid .note,
+.golf-board p {
+  color: #edcdb9;
+  font-size: 14px;
+  margin-top: 22px;
+}
+.golf-board {
+  background: #140f19cd;
+  border: 1px solid #ffbc733b;
+  border-radius: 22px;
+  padding: clamp(16px, 3vw, 36px);
+  box-shadow: 0 20px 60px #10041055;
+}
+.golf-grid .standing {
+  border-top: 1px solid #ffffff1f;
+  margin-top: 14px;
+  padding-top: 6px;
+}
+.golf-grid .standing span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.golf-grid .standing b,
+.golf-grid .standing strong {
+  color: #ffbd77;
+}
+.golf-grid .standing button {
+  width: auto;
+  font-size: 12px;
+  padding: 9px;
+}
+.golf-exit {
+  position: absolute;
+  left: 3vw;
+  top: 90px;
+  z-index: 5;
+  display: grid;
+  gap: 6px;
+  max-width: 200px;
+  font-size: 12px;
+}
+.golf-exit span {
+  background: #291720;
+  padding: 10px;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .golf-grid {
+    grid-template-columns: 1fr;
+    padding: 32px 6vw;
+  }
+}
+.golf-exit .practice-picker {
+  font: 600 12px system-ui;
+  padding: 9px;
+}
+.golf:has(.golf-exit) section:not(.rules) {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.golf .golf-exit button {
+  padding: 8px 12px;
+}
+.golf:has(.golf-exit) .finder {
+  top: 135px;
+}
+.golf:has(.golf-exit) .course-name small {
+  max-width: 42vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-width: 580px) {
+  .golf .golf-exit {
+    top: 76px;
+  }
+  .golf:has(.golf-exit) .finder {
+    top: 119px;
+  }
+}

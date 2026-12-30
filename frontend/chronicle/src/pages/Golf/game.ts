@@ -1,3 +1,4 @@
+import type { Shot } from "./rounds";
 import { defaults } from "./venue";
 import * as T from "three";
 import { measure } from "./rangefinder";
@@ -208,9 +209,16 @@ export function game(
   function aim() {
     angle = Math.atan2(cup.x - position.x, position.y - cup.y);
   }
-  function shoot(strength: number) {
+  function shoot(strength: number, recorded?: Shot): Shot | undefined {
     if (phase !== "ready" || !ground) return;
     locked = false;
+    if (recorded) {
+      club = recorded.club;
+      pitch =
+        restingPitch + (clubs[club].loft - recorded.loft) * pitchPerDegree;
+      angle = recorded.aim;
+    }
+    angle %= Math.PI * 2;
     shot = simulate(
       position,
       angle,
@@ -229,8 +237,16 @@ export function game(
     phase = "rolling";
 
     update();
+    return {
+      club,
+      power: strength,
+      aim: angle,
+      loft: launchAngle(),
+      result: shot.result,
+      end: shot.frames.at(-1)!.toArray(),
+    };
   }
-  function startHole(index: number, layout = holes) {
+  function startHole(index: number, layout = holes, history: Shot[] = []) {
     walking = false;
     releaseKeys();
     tilting = false;
@@ -248,10 +264,18 @@ export function game(
     position.copy(tee);
     lieHeight = ground(tee.x, tee.y).height;
     locked = false;
-    aim();
     pitch = restingPitch;
     overview = false;
     strokes = 0;
+    for (const entry of history) {
+      strokes = scoreShot(strokes, entry.result).strokes;
+      if (entry.result === "ready") {
+        const [x, y, z] = entry.end;
+        position.set(x, z);
+        lieHeight = y;
+      }
+    }
+    aim();
     phase = "ready";
     update();
   }

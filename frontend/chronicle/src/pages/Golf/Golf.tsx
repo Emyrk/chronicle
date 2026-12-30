@@ -24,10 +24,28 @@ import { CourseMap, type CourseArt } from "./CourseMap";
 import "./golf.css";
 import courseFile from "./molten-core-course.json?raw";
 import { parseLayout } from "./layout";
+import { progress, request, storageKey, type Session } from "./rounds";
 const initialCourse =
   molten && practiceMode ? parseLayout(courseFile) : defaults;
 
-export function Golf() {
+export function Golf({
+  session,
+  leave,
+}: {
+  session?: Session;
+  leave?: () => void;
+}) {
+  const ranked = session?.mode === "ranked" ? session : undefined;
+  const watch = session?.mode === "watch" ? session : undefined;
+  const casual = session?.mode === "practice";
+  const [initial] = useState(() => (ranked ? progress(ranked.log) : []));
+  const [save, setSave] = useState("");
+  const [retry, setRetry] = useState(0);
+  const [cursor, setCursor] = useState(0);
+  const [diverged, setDiverged] = useState(false);
+  const [storageError, setStorageError] = useState(false);
+  const finished = initial.length === defaults.length;
+
   const angleLabel = useRef<HTMLSpanElement>(null);
   const label = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -35,16 +53,18 @@ export function Golf() {
 
   const [holes, setHoles] = useState(initialCourse);
   const [editor, setEditor] = useState(
-    new URLSearchParams(location.search).has("edit"),
+    !session && new URLSearchParams(location.search).has("edit"),
   );
   const coursePar = holes.reduce((sum, h) => sum + h.par, 0);
   const [rules, setRules] = useState(false);
   const [fullCourse, setFullCourse] = useState<typeof defaults | null>(
     initialCourse,
   );
-  const [practice, setPractice] = useState(practiceMode);
+  const [practice, setPractice] = useState(casual || practiceMode);
   const [round, setRound] = useState(0);
-  const [scores, setScores] = useState<number[]>([]);
+  const [scores, setScores] = useState<number[]>(
+    finished ? initial.slice(0, -1) : initial,
+  );
   const [locked, setLocked] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [best, setBest] = useState(() => {
@@ -103,6 +123,19 @@ export function Golf() {
       .load()
       .then((art) => {
         if (initialCourse !== defaults) instance.startHole(0, initialCourse);
+        if (ranked) {
+          const i = Math.min(initial.length, defaults.length - 1);
+          instance.startHole(i, defaults, ranked.log.holes[i]);
+          if (finished)
+            report((prev) => ({
+              ...prev,
+              strokes: initial[i],
+              phase:
+                ranked.log.holes[i].at(-1)?.result === "sunk"
+                  ? "sunk"
+                  : "limit",
+            }));
+        }
         setArt(art);
         setLoading(false);
       })
@@ -112,7 +145,7 @@ export function Golf() {
         ),
       );
     return () => instance.dispose();
-  }, []);
+  }, [ranked, initial, finished]);
   useEffect(() => {
     api.current?.pause(editor || raid);
   }, [editor, raid]);
@@ -127,23 +160,27 @@ export function Golf() {
   const total = card.reduce((a, b) => a + b, 0);
   const par = holes.slice(0, card.length).reduce((sum, h) => sum + h.par, 0);
   useEffect(() => {
-    if (!practice && complete && last && (!best || total < best)) {
+    if (!session && !practice && complete && last && (!best || total < best)) {
       try {
         localStorage.setItem("golf.best." + courseId + ".v3", String(total));
       } catch {
         /* Storage may be unavailable. */
       }
     }
-  }, [practice, complete, last, total, best]);
+  }, [practice, complete, last, total, best, session]);
   function start(next: number[], retry = false, layout = holes) {
-    if (!practice && complete && last)
+    if (!session && !practice && complete && last)
       setBest(Math.min(best ?? Infinity, total));
 
     setHoles(layout);
     setEditor(false);
-    if (practiceMode || retry || layout !== defaults) setPractice(true);
+    if (casual || practiceMode || retry || layout !== defaults)
+      setPractice(true);
     else if (!next.length) setPractice(false);
     setRound((n) => n + 1);
+    if (watch) setFeedback("");
+    setCursor(0);
+    setDiverged(false);
     setScores(next);
     api.current?.startHole(next.length, layout);
 
@@ -181,6 +218,53 @@ export function Golf() {
   }
   const ready = !loading && phase === "ready";
   useEffect(() => {
+    if (!ranked || !last || !complete || loading) return;
+    let live = true;
+    const key = storageKey(ranked.round.id);
+    const path = "rounds/" + ranked.round.id;
+    request<{ score: number }>(path + "/finish", true, ranked.log)
+      .catch(() => request<{ score: number }>(path))
+      .then(({ score }) => {
+        if (live) setSave("Ranked · " + score + " strokes recorded");
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          /*Storage disabled*/
+        }
+      })
+      .catch(() => {
+        if (live)
+          setSave(
+            "Could not post score. Check your connection or the daily reset.",
+          );
+      });
+    return () => {
+      live = false;
+    };
+  }, [ranked, last, complete, loading, retry]);
+  useEffect(() => {
+    if (!watch || !ready || diverged) return;
+    const timer = setTimeout(() => {
+      const shot = watch.log.holes[scores.length]?.[cursor];
+      if (!shot) {
+        setDiverged(true);
+        return;
+      }
+      setFeedback(shot.club + " · " + shot.power + "% · " + shot.loft + "°");
+      const actual = api.current?.shoot(shot.power, shot);
+      if (
+        !actual ||
+        actual.result !== shot.result ||
+        actual.end.some((v, i) => Math.abs(v - shot.end[i]) > 0.05)
+      )
+        setDiverged(true);
+      setCursor((c) => c + 1);
+    }, 850);
+    return () => clearTimeout(timer);
+  }, [watch, ready, diverged, cursor, scores.length]);
+
+  useEffect(() => {
+    if (watch) return;
     function key(e: KeyboardEvent) {
       if (
         e.target instanceof HTMLInputElement ||
@@ -217,11 +301,11 @@ export function Golf() {
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [editor, rules, raid, ready, locked, walking]);
+  }, [editor, rules, raid, ready, locked, walking, watch]);
   return (
     <main className="golf">
       <canvas
-        style={{ pointerEvents: rules ? "none" : "auto" }}
+        style={{ pointerEvents: rules || watch ? "none" : "auto" }}
         ref={canvas}
         aria-label="Drag sideways to aim, up to raise the shot and down to lower it"
       />
@@ -230,8 +314,14 @@ export function Golf() {
           <Flame size={32} />
           <div>
             <small>
-              {practice ? "PRACTICE" : venue.toUpperCase()} · {selected + 1} /{" "}
-              {options.length}
+              {watch
+                ? "REPLAY · " + watch.entry.username
+                : ranked
+                  ? "RANKED · " + ranked.round.attempt
+                  : practice
+                    ? "PRACTICE"
+                    : venue.toUpperCase()}{" "}
+              · {selected + 1} / {options.length}
             </small>
             {picker && !walking && !editor && !raid && !rules && !complete ? (
               picker
@@ -313,7 +403,9 @@ export function Golf() {
             <b>Score.</b> Lowest score wins. Lava and out of bounds cost the
             shot plus one penalty. Replay from your last spot. The mercy rule
             caps each hole at {strokeLimit} strokes, including penalties.
-            Retrying a hole makes the round practice only.
+            {ranked
+              ? "You can save and leave, then resume here before midnight UTC."
+              : "Retrying a hole makes the round practice only."}
           </p>
           <button onClick={() => setRules(false)}>Back to golf</button>
         </section>
@@ -321,63 +413,71 @@ export function Golf() {
       {ready && tilting && !locked && !walking && !map && !raid && !rules && (
         <CarryDial club={club} loft={loft} />
       )}
-      {ready && !tilting && !walking && reading && !raid && !rules && (
-        <div className="finder">
-          <small>{custom ? "MARKED SPOT" : "RANGEFINDER · PIN"}</small>
-          <div>
-            <strong>{reading.distance.toFixed(1)} m</strong> ·{" "}
-            {Math.abs(reading.elevation) < 0.05
-              ? "Level"
-              : (reading.elevation > 0 ? "↑ " : "↓ ") +
-                Math.abs(reading.elevation).toFixed(1) +
-                " m"}
-          </div>
-          {!reading.lava && reading.crossing > 0 && (
-            <div>Clear lava · {reading.crossing.toFixed(1)} m</div>
-          )}
-          {remaining !== undefined && !reading.lava && (
-            <div>Then {remaining.toFixed(1)} m to pin</div>
-          )}
-          <div className="pick">
-            {reading.lava
-              ? "Lava · No landing"
-              : reading.pick
-                ? "Try " + reading.pick
-                : "Lay up"}
-          </div>
-          <div className="wind">
-            {hole.wind.length() ? (
-              <>
-                <ArrowUp
-                  size={16}
-                  style={{ transform: "rotate(" + windAngle + "rad)" }}
-                />{" "}
-                {hole.wind.length().toFixed(1)} m/s
-              </>
-            ) : (
-              "Calm"
+      {!watch &&
+        ready &&
+        !tilting &&
+        !walking &&
+        reading &&
+        !raid &&
+        !rules && (
+          <div className="finder">
+            <small>{custom ? "MARKED SPOT" : "RANGEFINDER · PIN"}</small>
+            <div>
+              <strong>{reading.distance.toFixed(1)} m</strong> ·{" "}
+              {Math.abs(reading.elevation) < 0.05
+                ? "Level"
+                : (reading.elevation > 0 ? "↑ " : "↓ ") +
+                  Math.abs(reading.elevation).toFixed(1) +
+                  " m"}
+            </div>
+            {!reading.lava && reading.crossing > 0 && (
+              <div>Clear lava · {reading.crossing.toFixed(1)} m</div>
+            )}
+            {remaining !== undefined && !reading.lava && (
+              <div>Then {remaining.toFixed(1)} m to pin</div>
+            )}
+            <div className="pick">
+              {reading.lava
+                ? "Lava · No landing"
+                : reading.pick
+                  ? "Try " + reading.pick
+                  : "Lay up"}
+            </div>
+            <div className="wind">
+              {hole.wind.length() ? (
+                <>
+                  <ArrowUp
+                    size={16}
+                    style={{ transform: "rotate(" + windAngle + "rad)" }}
+                  />{" "}
+                  {hole.wind.length().toFixed(1)} m/s
+                </>
+              ) : (
+                "Calm"
+              )}
+            </div>
+            {club !== "Putter" && (
+              <div className="loft">
+                <span>
+                  Launch angle <strong>{loft}°</strong>
+                </span>
+                <small>{map ? "Tilt in ball view" : "Drag up / down"}</small>
+                <div>
+                  Flat carry ·{" "}
+                  {adjusted
+                    .find((item) => item.name === club)!
+                    .carry.toFixed(1)}{" "}
+                  m
+                </div>
+              </div>
+            )}
+            {custom && (
+              <button disabled={locked} onClick={() => api.current?.range()}>
+                Back to pin
+              </button>
             )}
           </div>
-          {club !== "Putter" && (
-            <div className="loft">
-              <span>
-                Launch angle <strong>{loft}°</strong>
-              </span>
-              <small>{map ? "Tilt in ball view" : "Drag up / down"}</small>
-              <div>
-                Flat carry ·{" "}
-                {adjusted.find((item) => item.name === club)!.carry.toFixed(1)}{" "}
-                m
-              </div>
-            </div>
-          )}
-          {custom && (
-            <button disabled={locked} onClick={() => api.current?.range()}>
-              Back to pin
-            </button>
-          )}
-        </div>
-      )}
+        )}
       {loading && (
         <section role="status">
           {error || "Loading " + venue + "…"}
@@ -386,7 +486,7 @@ export function Golf() {
           )}
         </section>
       )}
-      {art && (
+      {!session && art && (
         <Editor
           initialCourse={initialCourse}
           art={art}
@@ -401,10 +501,14 @@ export function Golf() {
       {art && (
         <CourseMap
           holes={options}
-          edit={() => {
-            setRaid(false);
-            setEditor(true);
-          }}
+          edit={
+            session
+              ? undefined
+              : () => {
+                  setRaid(false);
+                  setEditor(true);
+                }
+          }
           key={selected}
           art={art}
           current={selected}
@@ -412,9 +516,47 @@ export function Golf() {
           close={() => setRaid(false)}
         />
       )}
-      {!walking && !complete && !rules && !raid && !editor && (
+      {session && !rules && !raid && !walking && (
+        <div className="golf-exit">
+          <button
+            disabled={!!ranked && last && complete && !save}
+            onClick={leave}
+          >
+            {watch
+              ? "Exit replay"
+              : ranked && !(last && complete)
+                ? "Save & leave"
+                : "Clubhouse"}
+          </button>
+          {watch && !loading && (
+            <select
+              aria-label="Replay hole"
+              className="practice-picker"
+              value={scores.length}
+              onChange={(e) =>
+                start(progress(watch.log).slice(0, Number(e.target.value)))
+              }
+            >
+              {holes.map((h, i) => (
+                <option key={i} value={i}>
+                  Replay hole {i + 1} · Par {h.par}
+                </option>
+              ))}
+            </select>
+          )}
+          {storageError && (
+            <span>Storage unavailable. Leaving loses progress.</span>
+          )}
+          {diverged && (
+            <span role="alert">
+              Replay differs from the recorded shot. Playback stopped.
+            </span>
+          )}
+        </div>
+      )}
+      {!watch && !walking && !complete && !rules && !raid && !editor && (
         <aside>
-          {art && (
+          {!session && art && (
             <button
               disabled={!ready || locked}
               title="Course editor"
@@ -459,15 +601,17 @@ export function Golf() {
               Reset hole
             </button>
           )}
-          <button
-            className="restart"
-            title="Restart round"
-            disabled={loading || !fullCourse}
-            onClick={resetCourse}
-          >
-            <RotateCcw size={16} />
-            Reset course
-          </button>
+          {!ranked && (
+            <button
+              className="restart"
+              title="Restart round"
+              disabled={loading || !fullCourse}
+              onClick={resetCourse}
+            >
+              <RotateCcw size={16} />
+              Reset course
+            </button>
+          )}
           <button
             disabled={!ready || locked}
             title="Round rules"
@@ -555,7 +699,7 @@ export function Golf() {
               </tr>
             </tfoot>
           </table>
-          {last && (
+          {last && !watch && !ranked && (
             <small>
               {practice
                 ? "PRACTICE · UNRANKED"
@@ -564,20 +708,46 @@ export function Golf() {
                   : "BEST · " + best + " STROKES"}
             </small>
           )}
-          <button onClick={() => start(last ? [] : card)}>
-            {last ? "Play again" : "Next hole"}
-          </button>
-          {(!last || fullCourse !== holes) && fullCourse && (
-            <button className="retry" onClick={resetCourse}>
-              Reset course
+          {ranked && last && (
+            <>
+              <p role="status">{save || "Posting score…"}</p>
+              {save.startsWith("Could") && (
+                <button
+                  onClick={() => {
+                    setSave("");
+                    setRetry((n) => n + 1);
+                  }}
+                >
+                  Retry submission
+                </button>
+              )}
+            </>
+          )}
+          {last && session ? (
+            <button disabled={!!ranked && !save} onClick={leave}>
+              Daily leaderboard
+            </button>
+          ) : (
+            <button disabled={diverged} onClick={() => start(last ? [] : card)}>
+              {last ? "Play again" : "Next hole"}
             </button>
           )}
+          {!ranked &&
+            !watch &&
+            (!last || fullCourse !== holes) &&
+            fullCourse && (
+              <button className="retry" onClick={resetCourse}>
+                Reset course
+              </button>
+            )}
           {fullCourse !== defaults && (
             <button onClick={() => setEditor(true)}>Back to editor</button>
           )}
-          <button className="retry" onClick={() => start(scores, true)}>
-            Retry hole · Practice
-          </button>
+          {!ranked && !watch && (
+            <button className="retry" onClick={() => start(scores, true)}>
+              Retry hole · Practice
+            </button>
+          )}
         </section>
       ) : phase === "lost" || phase === "lava" ? (
         <div className="penalty" role="status">
@@ -587,7 +757,7 @@ export function Golf() {
         </div>
       ) : (
         <footer>
-          {!ready ? (
+          {!ready || watch ? (
             <p aria-live="polite">{feedback}</p>
           ) : (
             <>
@@ -643,7 +813,19 @@ export function Golf() {
                 onShot={(power) => {
                   setFeedback(club + " · " + power + "% power");
                   setLocked(false);
-                  api.current?.shoot(power);
+                  const shot = api.current?.shoot(power);
+                  if (shot && ranked) {
+                    const shots = (ranked.log.holes[scores.length] ??= []);
+                    shots.push(shot);
+                    try {
+                      localStorage.setItem(
+                        storageKey(ranked.round.id),
+                        JSON.stringify(ranked.log),
+                      );
+                    } catch {
+                      setStorageError(true);
+                    }
+                  }
                 }}
               />
             </>

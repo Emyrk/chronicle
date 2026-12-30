@@ -9,6 +9,7 @@ import { Layout } from "./components/Layout/Layout"
 import { RouteLoadingFallback } from "./components/Layout/RouteLoadingFallback"
 import { useSiteConfig } from "./api/siteConfigQuery"
 
+const PlayerGolf = lazy(() => import("./pages/Golf/PlayerGolf"))
 const GolfExperiment = lazy(() => import("./pages/Golf/GolfExperiment"))
 const Login = lazy(() => import("./pages/Login/Login").then(({ Login }) => ({ default: Login })))
 const Contact = lazy(() => import("./pages/Contact").then(({ Contact }) => ({ default: Contact })))
@@ -207,6 +208,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <NitroPayRuntime />
       <HomepageSuspense fallback={<RouteLoadingFallback />}>
         <Routes>
+      <Route path="/golf" element={<PlayerGolf />} />
       <Route path="/golf-experiment" element={<GolfExperiment />} />
       <Route path="/login" element={<Login />} />
       {/* The old ad landing: its links now land on the home page (the replay landing on WoW Forever). */}

@@ -14,7 +14,7 @@ export function CourseMap({
   close,
 }: {
   holes: typeof defaults;
-  edit: () => void;
+  edit?: () => void;
   art: CourseArt;
   current: number;
   open: boolean;
@@ -119,9 +119,11 @@ export function CourseMap({
           <p>
             {selected.name} · Par {selected.par} · {selected.club}
           </p>
-          <button className="back" onClick={edit}>
-            Edit course
-          </button>
+          {edit && (
+            <button className="back" onClick={edit}>
+              Edit course
+            </button>
+          )}
           <button className="back" onClick={close}>
             Back to hole {current + 1}
           </button>
