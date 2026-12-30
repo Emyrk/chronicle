@@ -8,7 +8,10 @@
   max-width: 200px;
   font-size: 12px;
 }
-.golf-exit span {
+.golf-exit svg {
+  display: none;
+}
+.golf-exit > span {
   background: var(--card);
   padding: 10px;
   border-radius: 10px;
@@ -205,5 +208,422 @@
   }
   .golf-round > span > span {
     font-size: 0.75rem;
+  }
+}
+
+/* Keep the clubhouse in the site layout. Only the active game takes over. */
+@media (max-width: 767px),
+  (max-height: 540px) and (max-width: 1024px),
+  (pointer: coarse) and (max-width: 1024px) {
+  html:has(.golf-player) {
+    overflow: hidden;
+    overscroll-behavior: none;
+    scrollbar-gutter: auto;
+  }
+  .golf.golf-player {
+    --edge: max(
+      10px,
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+    --top: max(8px, env(safe-area-inset-top, 0px));
+    --second-row: calc(var(--top) + 52px);
+    --exit-width: 116px;
+    --hud: color-mix(in srgb, var(--card) 86%, transparent);
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    z-index: 100;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+  }
+  .golf-player .wide-only {
+    display: none;
+  }
+  .golf-player.golf small {
+    font-size: 10px;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+  }
+  .golf-player.golf button:where(:not(.plot button)) {
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+
+  /* Top row: exit, hole, tools. */
+  .golf-player.golf header {
+    padding: var(--top) calc(var(--edge) + 52px) 28px
+      calc(var(--edge) + var(--exit-width) + 8px);
+    gap: 12px;
+  }
+  .golf-player .course-name {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+  }
+  .golf-player .course-name svg {
+    display: none;
+  }
+  .golf-player .course-name > div {
+    position: relative;
+    min-width: 0;
+  }
+  .golf-player.golf .course-name small {
+    max-width: 100%;
+  }
+  .golf-player.golf h1 {
+    font-size: 18px;
+  }
+  .golf-player.golf header h1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .golf-player.golf .practice-picker {
+    font-size: 16px;
+    height: 44px;
+  }
+  /* The round label sits inside the picker, so the whole field is the target. */
+  .golf-player.golf header .practice-picker {
+    display: block;
+    max-width: 100%;
+    padding: 16px 6px 2px;
+    text-overflow: ellipsis;
+  }
+  .golf-player.golf header small:has(+ .practice-picker) {
+    position: absolute;
+    z-index: 1;
+    top: 5px;
+    left: 11px;
+  }
+  .golf-player.golf .golf-exit {
+    top: var(--top);
+    left: var(--edge);
+    justify-items: start;
+    gap: 8px;
+  }
+  .golf-player.golf .golf-exit button {
+    width: var(--exit-width);
+    padding: 0;
+    white-space: nowrap;
+  }
+  .golf-player .golf-exit svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  .golf-player.golf .golf-exit .practice-picker {
+    max-width: 180px;
+  }
+
+  /* The rangefinder and pin label already show the distance. */
+  .golf-player .score > div:first-child {
+    display: none;
+  }
+  .golf-player .score {
+    position: absolute;
+    top: var(--second-row);
+    right: var(--edge);
+    padding: 6px 10px;
+    gap: 12px;
+    font-size: 18px;
+    line-height: 1.15;
+    background: var(--hud);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* Tooltips do not exist on touch, so the tools menu spells out its icons. */
+  .golf-player.golf aside {
+    top: var(--top);
+    right: var(--edge);
+    z-index: 6;
+    gap: 8px;
+  }
+  .golf-player.golf .course-tools {
+    display: flex;
+    width: 44px;
+    padding: 0;
+  }
+  .golf-player .course-tools[aria-expanded="false"] + .tool-list {
+    display: none;
+  }
+  .golf-player .tool-list {
+    display: grid;
+    gap: 2px;
+    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px #0008;
+  }
+  .golf-player.golf .tool-list button {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 14px 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .golf-player .tool-list button:not(.restart)::after {
+    content: attr(title);
+  }
+  .golf-player .tool-list svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Loft and carry live on the aim label, drag dial and club buttons. */
+  .golf-player.golf :is(.finder, .carry-dial) {
+    top: var(--second-row);
+    left: var(--edge);
+    pointer-events: none;
+  }
+  .golf-player.golf .finder {
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    background: var(--hud);
+  }
+  .golf-player .finder strong {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .golf-player .finder .loft {
+    display: none;
+  }
+  .golf-player .finder button {
+    pointer-events: auto;
+  }
+  /* Never cover the aim line, which runs up the middle. */
+  .golf-player.golf .carry-dial {
+    width: min(224px, 50vw - var(--edge) - 8px);
+  }
+  .golf-player .pin-label {
+    z-index: 1;
+  }
+  .golf-player.golf .launch-label::after {
+    content: "↕";
+    color: var(--muted-foreground);
+  }
+
+  /* Bottom dock. The gap between the aim buttons still drags the camera. */
+  .golf-player.golf footer {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: min(100% - 2 * var(--edge), 500px);
+    pointer-events: none;
+  }
+  .golf-player footer > :is(.bag, .controls) {
+    pointer-events: auto;
+  }
+  .golf.golf-player.golf footer p {
+    max-width: calc(100% - 104px);
+    min-height: 32px;
+    margin: 6px auto 12px;
+    padding: 4px 12px;
+    text-wrap: balance;
+    background: var(--hud);
+  }
+  .golf.golf-player.golf footer p:has(.cancel-swing) {
+    max-width: 100%;
+    padding-right: 0;
+  }
+  .golf.golf-player.golf footer p button.cancel-swing {
+    background: transparent;
+    box-shadow: none;
+    display: inline-flex;
+    margin: -8px 0;
+    padding: 0 14px 0 6px;
+    pointer-events: auto;
+  }
+  .golf-player .fine-aim {
+    top: 0;
+  }
+  .golf-player.golf .fine-aim button {
+    width: 48px;
+    padding: 0;
+  }
+  .golf-player .fine-aim svg {
+    width: 22px;
+    height: 22px;
+  }
+  .golf-player .bag {
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+  .golf-player.golf .bag button {
+    min-height: 48px;
+    font-size: 14px;
+    box-shadow: none;
+  }
+  .golf-player.golf .bag span {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .golf-player.golf .controls {
+    padding: 6px 6px 6px 12px;
+    gap: 14px;
+  }
+  .golf-player .swing-track b {
+    font-size: 14px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .golf-player.golf .rail {
+    height: 18px;
+    margin: 6px 0 2px;
+  }
+  .golf-player .rail strong {
+    height: 28px;
+  }
+  .golf-player.golf .swing {
+    width: 132px;
+    min-height: 52px;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  /* Leave the top row clear so the exit stays reachable on the scorecard. */
+  .golf-player.golf section {
+    z-index: 8;
+    padding: 16px;
+  }
+  .golf-player.golf section h1 {
+    font-size: 28px;
+  }
+  .golf-player.golf section:not(.rules) {
+    max-height: calc(100dvh - 2 * var(--second-row));
+  }
+  .golf-player:has(section[role="status"]) .score {
+    visibility: hidden;
+  }
+  /* Keep the map's back button on screen. */
+  .golf-player.golf .plot {
+    width: min(94vw, 48dvh);
+  }
+
+  @media (max-width: 359px), (orientation: landscape) and (max-width: 640px) {
+    .golf.golf-player {
+      --exit-width: 44px;
+    }
+    .golf-player .golf-exit button span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (max-width: 359px) {
+    .golf-player.golf .finder {
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+    .golf-player .finder strong {
+      font-size: 15px;
+    }
+  }
+  @media (pointer: coarse) {
+    .golf-player .key-hint {
+      display: none;
+    }
+  }
+  /* Taps leave :hover behind, which reads as a second selected club. */
+  @media (hover: none) {
+    .golf-player.golf
+      :is(.bag, .fine-aim, .golf-exit, aside)
+      button:enabled:not([aria-pressed="true"]):hover {
+      color: var(--card-foreground);
+      background: var(--card);
+      border-color: var(--border);
+      filter: none;
+    }
+    .golf-player.golf
+      :is(.bag, .fine-aim, .golf-exit, aside)
+      button:enabled:not([aria-pressed="true"]):active {
+      background: var(--primary-darker);
+    }
+  }
+
+  @media (max-height: 540px) and (orientation: landscape) {
+    /* Stay left of centre, where the pin label rides near the top. */
+    .golf-player.golf header .practice-picker {
+      max-width: calc(50vw - var(--edge) - var(--exit-width) - 44px);
+    }
+    .golf-player .score {
+      position: static;
+      padding-block: 4px;
+    }
+    .golf-player.golf section:not(.rules) {
+      width: min(400px, 100% - 2 * (var(--edge) + 52px));
+      max-height: 96%;
+    }
+    .golf-player:has(section[role="status"]) header {
+      visibility: hidden;
+    }
+    .golf-player.golf section[role="status"] {
+      padding: 10px 16px;
+    }
+    .golf-player section[role="status"] > svg {
+      display: none;
+    }
+    .golf-player.golf section[role="status"] h1 {
+      margin: 2px auto;
+    }
+    .golf-player.golf section[role="status"] :is(table, button) {
+      margin: 6px auto;
+    }
+    .golf-player.golf section[role="status"] tr > * {
+      padding-block: 3px;
+    }
+    .golf-player.golf footer:has(.bag) {
+      width: min(100% - 2 * var(--edge), 860px);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6px;
+    }
+    .golf.golf-player.golf footer p {
+      grid-column: 1/-1;
+      justify-self: center;
+      margin: 6px 0;
+    }
+    .golf-player .bag {
+      margin: 0;
+    }
+    .golf-player.golf .swing {
+      width: 104px;
+      min-height: 44px;
+    }
+    /* Clear the left aim button and the dock. */
+    .golf-player.golf .carry-dial {
+      left: calc(var(--edge) + 56px);
+      width: min(224px, (100dvh - 134px) * 0.73);
+    }
+    .golf-player:has(.carry-dial) footer p {
+      visibility: hidden;
+    }
+    .golf-player .finder button {
+      position: absolute;
+      top: 0;
+      left: calc(100% + 6px);
+      margin: 0;
+      white-space: nowrap;
+    }
+    .golf-player.golf .tool-list {
+      grid-template-columns: repeat(2, auto);
+    }
+    .golf-player.golf .itinerary {
+      width: 34vw;
+    }
+    .golf-player .itinerary button:not(.back) {
+      display: none;
+    }
+    .golf-player.golf .atlas {
+      flex-direction: row;
+    }
+    .golf-player.golf .plot {
+      width: min(58vw, 85dvh);
+    }
   }
 }
