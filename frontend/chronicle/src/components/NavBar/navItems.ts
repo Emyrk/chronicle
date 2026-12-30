@@ -35,9 +35,7 @@ export function navGroups(datasetFlavor: readonly string[] = []): NavGroup[] {
           ? [{ id: "armory", title: "Armory & Guilds", href: "/armory", icon: Swords, featured: true, description: "Look up characters and guilds", keywords: ["player", "character", "gear", "profile", "guild", "roster"] }]
           : [{ id: "guilds", title: "Guilds", href: "/guilds", icon: UsersRound, description: "Rosters and raid nights", keywords: ["guild", "roster"] }]),
         { id: "census", title: "Census", href: "/census", icon: Users, description: "Class and spec populations", keywords: ["population", "classes", "specs"] },
-        ...(datasetFlavor.includes("wow-forever")
-          ? [{ id: "community-workshop", title: "Community Workshop", href: "/community-workshop", icon: Hammer, description: "Useful projects made by the Chronicle community.", keywords: ["tools", "pets", "stable", "workshop"] }]
-          : []),
+        { id: "community-workshop", title: "Community Workshop", href: "/community-workshop", icon: Hammer, description: "Useful projects made by the Chronicle community.", keywords: ["tools", "workshop", "golf", "azeroth golf club", ...(datasetFlavor.includes("wow-forever") ? ["pets", "stable"] : [])] },
       ],
     },
     {

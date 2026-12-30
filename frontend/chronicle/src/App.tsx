@@ -1,4 +1,4 @@
-import { CommunityWorkshopRoute } from "./pages/CommunityWorkshop/CommunityWorkshopRoute"
+import { CommunityWorkshop } from "./pages/CommunityWorkshop/CommunityWorkshop"
 import { HomepageSuspense } from "./home/HomepageSuspense"
 import { useHomeConfig } from "./home/bootstrap"
 import { lazy, Suspense, type ComponentType } from "react"
@@ -222,7 +222,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <Route element={<Layout />}>
         <Route path="/golf" element={<PlayerGolf />} />
         <Route path="/" element={<HomeRoute landing={homeLanding} />} />
-        <Route path="/community-workshop" element={<CommunityWorkshopRoute fallback={<CatchAllRoute />} />} />
+        <Route path="/community-workshop" element={<CommunityWorkshop />} />
         <Route path="/start2" element={<Start2Route />} />
         <Route path="/recent" element={<RecentRaids />} />
         <Route path="/top" element={<TopRaids />} />

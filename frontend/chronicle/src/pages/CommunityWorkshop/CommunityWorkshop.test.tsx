@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { allNavLinks, navGroups } from "@/components/NavBar/navItems"
-import { CommunityWorkshopRoute } from "./CommunityWorkshopRoute"
+import { CommunityWorkshop } from "./CommunityWorkshop"
 
 const config = vi.hoisted(() => ({
   data: undefined as { dataset_flavor: string[] } | undefined,
@@ -19,7 +19,7 @@ afterEach(() => {
   config.isPending = false
 })
 
-const renderRoute = () => renderToStaticMarkup(<CommunityWorkshopRoute fallback={<p>Unavailable</p>} />)
+const renderRoute = () => renderToStaticMarkup(<CommunityWorkshop />)
 
 describe("Community Workshop", () => {
   it("shows the featured project and explicit external link on Forever", () => {
@@ -38,21 +38,27 @@ describe("Community Workshop", () => {
     expect(html).not.toContain("Temporary hosting")
     expect(html).not.toContain("preview address")
     expect(html).toContain("opens in a new tab")
-    expect(html).toContain("Pet Stable is the first project here.")
+    expect(html).toContain("Azeroth Golf Club")
+    expect(html).toContain("Play golf")
+    expect(html).toContain('href="/golf"')
     expect(html).toContain("Submit yours on Discord")
     expect(html).toContain('href="https://discord.gg/gz97ABFVAj"')
   })
 
-  it.each([undefined, [], ["turtle"], ["epoch"], ["wow-wrath"]])("hides the direct route and every navigation entry for %j", (flavors) => {
+  it.each([undefined, [], ["turtle"], ["epoch"], ["wow-wrath"]])("shows golf without Pet Stable for %j", (flavors) => {
     config.data = flavors ? { dataset_flavor: flavors } : undefined
-    expect(renderRoute()).toBe("<p>Unavailable</p>")
-    expect(allNavLinks(navGroups(flavors)).some((link) => link.href === "/community-workshop")).toBe(false)
+    const html = renderRoute()
+    expect(html).toContain('href="/golf"')
+    expect(html).not.toContain("Pet Stable")
+    const link = allNavLinks(navGroups(flavors)).find((item) => item.href === "/community-workshop")
+    expect(link?.keywords).toContain("golf")
+    expect(link?.keywords).not.toContain("pets")
   })
 
-  it("renders no workshop while the runtime configuration is pending", () => {
+  it("shows golf while the runtime configuration is pending", () => {
     config.isPending = true
-    expect(renderRoute()).toBe("")
-    expect(allNavLinks(navGroups()).some((link) => link.href === "/community-workshop")).toBe(false)
+    expect(renderRoute()).toContain('href="/golf"')
+    expect(renderRoute()).not.toContain("Pet Stable")
   })
 
   it("lists the workshop under Discover for runtime Forever, including search links", () => {
