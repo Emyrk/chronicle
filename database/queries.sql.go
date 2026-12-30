@@ -10733,16 +10733,21 @@ func (q *sqlQuerier) GolfBanned(ctx context.Context, userID uuid.UUID) (bool, er
 }
 
 const golfLeaderboard = `-- name: GolfLeaderboard :many
-SELECT g.id, u.username, g.score, g.attempt
-FROM golf_rounds g JOIN users u ON u.id = g.user_id
-WHERE g.play_day = $1 AND g.course = $2 AND g.state = 'finished'
-AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
-ORDER BY g.score, g.started_at, g.id LIMIT 100
+SELECT best.id, u.username, best.score, best.attempt, best.play_day,
+       (best.user_id = $1::uuid) AS mine
+FROM (
+  SELECT DISTINCT ON (g.user_id) g.id, g.user_id, g.score, g.attempt, g.play_day, g.started_at
+  FROM golf_rounds g
+  WHERE g.course = $2 AND g.state = 'finished'
+  ORDER BY g.user_id, g.score, g.started_at, g.id
+) best JOIN users u ON u.id = best.user_id
+WHERE NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = best.user_id)
+ORDER BY best.score, best.started_at, best.id LIMIT 100
 `
 
 type GolfLeaderboardParams struct {
-	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
-	Course  string      `db:"course" json:"course"`
+	Viewer uuid.UUID `db:"viewer" json:"viewer"`
+	Course string    `db:"course" json:"course"`
 }
 
 type GolfLeaderboardRow struct {
@@ -10750,10 +10755,12 @@ type GolfLeaderboardRow struct {
 	Username string      `db:"username" json:"username"`
 	Score    pgtype.Int4 `db:"score" json:"score"`
 	Attempt  int32       `db:"attempt" json:"attempt"`
+	PlayDay  pgtype.Date `db:"play_day" json:"play_day"`
+	Mine     bool        `db:"mine" json:"mine"`
 }
 
 func (q *sqlQuerier) GolfLeaderboard(ctx context.Context, arg GolfLeaderboardParams) ([]GolfLeaderboardRow, error) {
-	rows, err := q.db.Query(ctx, golfLeaderboard, arg.PlayDay, arg.Course)
+	rows, err := q.db.Query(ctx, golfLeaderboard, arg.Viewer, arg.Course)
 	if err != nil {
 		return nil, err
 	}
@@ -10766,6 +10773,8 @@ func (q *sqlQuerier) GolfLeaderboard(ctx context.Context, arg GolfLeaderboardPar
 			&i.Username,
 			&i.Score,
 			&i.Attempt,
+			&i.PlayDay,
+			&i.Mine,
 		); err != nil {
 			return nil, err
 		}
@@ -10837,6 +10846,55 @@ func (q *sqlQuerier) GolfReports(ctx context.Context) ([]GolfReportsRow, error) 
 			&i.Username,
 			&i.Score,
 			&i.Reports,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const golfResults = `-- name: GolfResults :many
+SELECT g.id, u.username, g.score, g.attempt, g.play_day
+FROM golf_rounds g JOIN users u ON u.id = g.user_id
+WHERE g.user_id = $1 AND g.course = $2 AND g.state = 'finished'
+AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
+ORDER BY g.play_day DESC, g.attempt DESC
+LIMIT 26 OFFSET $3::int
+`
+
+type GolfResultsParams struct {
+	UserID   uuid.UUID `db:"user_id" json:"user_id"`
+	Course   string    `db:"course" json:"course"`
+	SkipRows int32     `db:"skip_rows" json:"skip_rows"`
+}
+
+type GolfResultsRow struct {
+	ID       uuid.UUID   `db:"id" json:"id"`
+	Username string      `db:"username" json:"username"`
+	Score    pgtype.Int4 `db:"score" json:"score"`
+	Attempt  int32       `db:"attempt" json:"attempt"`
+	PlayDay  pgtype.Date `db:"play_day" json:"play_day"`
+}
+
+func (q *sqlQuerier) GolfResults(ctx context.Context, arg GolfResultsParams) ([]GolfResultsRow, error) {
+	rows, err := q.db.Query(ctx, golfResults, arg.UserID, arg.Course, arg.SkipRows)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GolfResultsRow
+	for rows.Next() {
+		var i GolfResultsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.Score,
+			&i.Attempt,
+			&i.PlayDay,
 		); err != nil {
 			return nil, err
 		}

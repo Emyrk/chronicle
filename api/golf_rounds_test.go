@@ -61,7 +61,8 @@ func TestGolfRoutes(t *testing.T) {
 	request("POST", path+"/abort", "", 204)
 	require.Contains(t, request("GET", "/status", "", 200), `"remaining": 2`)
 	require.JSONEq(t, "[]", request("GET", "/leaderboard", "", 200))
-	request("GET", "/leaderboard?day=no", "", 400)
+	request("GET", "/results?page=0", "", 400)
+	require.JSONEq(t, `{"rounds":[],"more":false}`, request("GET", "/results", "", 200))
 	request("PUT", "/admin/bans/"+id.String(), "", 403)
 	request("GET", "/admin/reports", "", 403)
 	p := policy.New()
@@ -82,6 +83,8 @@ func TestGolfRoutes(t *testing.T) {
 	request("POST", path+"/finish", replay+"{}", 400)
 	request("POST", path+"/finish", strings.Replace(replay, `"course"`, `"score":8,"course"`, 1), 400)
 	require.JSONEq(t, `{"score":80}`, request("POST", path+"/finish", replay, 200))
+	require.Contains(t, request("GET", "/results", "", 200), round.ID.String())
+	require.Contains(t, request("GET", "/leaderboard", "", 200), `"mine": true`)
 	var recording struct {
 		Replay json.RawMessage `json:"replay"`
 	}

@@ -19,6 +19,8 @@ export type Entry = {
   id: string;
   username: string;
   score: number;
+  play_day: string;
+  mine?: boolean;
   attempt: number;
 };
 export type Session =

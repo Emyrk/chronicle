@@ -125,11 +125,26 @@ func (s *Service) Finish(ctx context.Context, user, id uuid.UUID, r Replay) (int
 	return score, err
 }
 
-func (s *Service) Leaderboard(ctx context.Context, date time.Time) ([]database.GolfLeaderboardRow, error) {
-	if date.IsZero() {
-		date = s.now()
+func (s *Service) Leaderboard(ctx context.Context, viewer uuid.UUID) ([]database.GolfLeaderboardRow, error) {
+	return s.db.GolfLeaderboard(ctx, database.GolfLeaderboardParams{Viewer: viewer, Course: Course})
+}
+
+type Results struct {
+	Rounds []database.GolfResultsRow `json:"rounds"`
+	More   bool                      `json:"more"`
+}
+
+func (s *Service) Results(ctx context.Context, user uuid.UUID, page int32) (Results, error) {
+	// Read one extra row to avoid counting the player's entire history.
+	const size = 25
+	rows, err := s.db.GolfResults(ctx, database.GolfResultsParams{UserID: user, Course: Course, SkipRows: (page - 1) * size})
+	if err != nil {
+		return Results{}, err
 	}
-	return s.db.GolfLeaderboard(ctx, database.GolfLeaderboardParams{PlayDay: day(date), Course: Course})
+	if rows == nil {
+		rows = []database.GolfResultsRow{}
+	}
+	return Results{Rounds: rows[:min(size, len(rows))], More: len(rows) > size}, nil
 }
 
 type Recording struct {

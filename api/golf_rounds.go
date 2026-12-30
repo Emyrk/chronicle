@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
-	"time"
+	"strconv"
 
 	"github.com/Emyrk/chronicle/api/chronauth"
 	"github.com/Emyrk/chronicle/api/chroniclesdk"
@@ -36,20 +36,24 @@ func (api *API) golfRoutes(r chi.Router) {
 		golfResponse(w, r, round, err)
 	})
 	r.Get("/leaderboard", func(w http.ResponseWriter, r *http.Request) {
-		var date time.Time
-		if day := r.URL.Query().Get("day"); day != "" {
-			var err error
-			date, err = time.Parse(time.DateOnly, day)
-			if err != nil || date.Year() < 1 {
-				httpapi.Write(r.Context(), w, 400, chroniclesdk.Response{Message: "Use YYYY-MM-DD for day."})
-				return
-			}
-		}
-		rows, err := golf.Leaderboard(r.Context(), date)
+		rows, err := golf.Leaderboard(r.Context(), golfUser(r))
 		if rows == nil {
 			rows = []database.GolfLeaderboardRow{}
 		}
 		golfResponse(w, r, rows, err)
+	})
+	r.Get("/results", func(w http.ResponseWriter, r *http.Request) {
+		page := 1
+		if value := r.URL.Query().Get("page"); value != "" {
+			var err error
+			page, err = strconv.Atoi(value)
+			if err != nil || page < 1 || page > 1000000 {
+				httpapi.Write(r.Context(), w, http.StatusBadRequest, chroniclesdk.Response{Message: "Invalid results page."})
+				return
+			}
+		}
+		results, err := golf.Results(r.Context(), golfUser(r), int32(page))
+		golfResponse(w, r, results, err)
 	})
 	r.Get("/rounds/{id}", golfID(func(w http.ResponseWriter, r *http.Request, id uuid.UUID) {
 		recording, err := golf.Recording(r.Context(), id)

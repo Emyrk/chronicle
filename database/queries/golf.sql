@@ -21,11 +21,24 @@ UPDATE golf_rounds SET state = 'finished', score = $1, replay = $2
 WHERE id = $3 AND user_id = $4 AND play_day = $5 AND course = $6 AND state = 'active';
 
 -- name: GolfLeaderboard :many
-SELECT g.id, u.username, g.score, g.attempt
+SELECT best.id, u.username, best.score, best.attempt, best.play_day,
+       (best.user_id = sqlc.arg(viewer)::uuid) AS mine
+FROM (
+  SELECT DISTINCT ON (g.user_id) g.id, g.user_id, g.score, g.attempt, g.play_day, g.started_at
+  FROM golf_rounds g
+  WHERE g.course = sqlc.arg(course) AND g.state = 'finished'
+  ORDER BY g.user_id, g.score, g.started_at, g.id
+) best JOIN users u ON u.id = best.user_id
+WHERE NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = best.user_id)
+ORDER BY best.score, best.started_at, best.id LIMIT 100;
+
+-- name: GolfResults :many
+SELECT g.id, u.username, g.score, g.attempt, g.play_day
 FROM golf_rounds g JOIN users u ON u.id = g.user_id
-WHERE g.play_day = $1 AND g.course = $2 AND g.state = 'finished'
+WHERE g.user_id = sqlc.arg(user_id) AND g.course = sqlc.arg(course) AND g.state = 'finished'
 AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
-ORDER BY g.score, g.started_at, g.id LIMIT 100;
+ORDER BY g.play_day DESC, g.attempt DESC
+LIMIT 26 OFFSET sqlc.arg(skip_rows)::int;
 
 -- name: GolfReplay :one
 SELECT g.id, u.username, g.play_day, g.course, g.score, g.replay

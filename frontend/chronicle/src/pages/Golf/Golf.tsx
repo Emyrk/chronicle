@@ -732,7 +732,7 @@ export function Golf({
           )}
           {last && session ? (
             <button disabled={!!ranked && !save} onClick={leave}>
-              Daily leaderboard
+              Leaderboard
             </button>
           ) : (
             <button disabled={diverged} onClick={() => start(last ? [] : card)}>

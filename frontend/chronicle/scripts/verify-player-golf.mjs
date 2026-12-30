@@ -33,6 +33,21 @@ await page.route("**/api/v1/golf/**", (route) => {
         course: round.course,
       },
     });
+  if (path === "results?page=1" || path === "results?page=2")
+    return route.fulfill({
+      json: {
+        rounds: [
+          {
+            id: round.id,
+            score: 80,
+            username: "Birdie",
+            play_day: path.endsWith("1") ? "2026-12-29" : "2026-12-18",
+            attempt: 2,
+          },
+        ],
+        more: path.endsWith("1"),
+      },
+    });
   if (path === "leaderboard")
     return route.fulfill({
       json: replay ? [{ id: round.id, score: 80, username: "Birdie" }] : [],
@@ -151,7 +166,17 @@ try {
   await click("Resume round 1");
   await page.getByText("Ranked · 80 strokes recorded").waitFor();
   assert.deepEqual(replay.holes, holes);
-  await click("Daily leaderboard");
+  await click("Leaderboard");
+  await page.getByText("Birdie", { exact: true }).waitFor();
+  await page.getByRole("tab", { name: "My results" }).click();
+  await page.getByText("2026-12-29").waitFor();
+  assert.equal(await page.getByTitle("Report suspicious round").count(), 0);
+  await click("Older");
+  await page.getByText("2026-12-18").waitFor();
+  await click("Newer");
+  await page.getByText("2026-12-29").waitFor();
+  await page.getByRole("tab", { name: "All time" }).click();
+  await page.getByText("Birdie", { exact: true }).waitFor();
   await click("Watch");
   await page.getByText(/Putter · .*% · 0°/).waitFor();
   assert.equal(await page.locator(".swing").count(), 0);

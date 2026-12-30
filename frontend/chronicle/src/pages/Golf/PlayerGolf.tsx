@@ -1,3 +1,4 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState, useEffect } from "react";
 import { Flame, Trophy, Play, Flag, CirclePlay } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,9 +40,14 @@ function toPar(score: number) {
 export default function PlayerGolf() {
   const [session, setSession] = useState<Session>();
   const [status, setStatus] = useState<Status>();
+  const [view, setView] = useState("all");
+  const personal = view === "mine";
+  const [page, setPage] = useState(1);
+  const [more, setMore] = useState(false);
   const [board, setBoard] = useState<Entry[]>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [resultsError, setResultsError] = useState("");
   const [guest, setGuest] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [reported, setReported] = useState<string[]>([]);
@@ -51,7 +57,6 @@ export default function PlayerGolf() {
     document.title = "Ragefire Chasm • Chronicle Golf";
     let live = true;
     setStatus(undefined);
-    setBoard(undefined);
     setGuest(false);
     setMessage("");
     request<Status>("status")
@@ -68,18 +73,40 @@ export default function PlayerGolf() {
               : "Could not load today’s rounds.",
           );
       });
-    request<Entry[]>("leaderboard")
-      .then((data) => {
-        if (live) setBoard(data);
-      })
-      .catch((e) => {
-        if (live && e.status !== 401)
-          setMessage("Could not load today’s leaderboard.");
-      });
     return () => {
       live = false;
     };
   }, [session, refresh]);
+  useEffect(() => {
+    if (session) return;
+    let live = true;
+    setBoard(undefined);
+    setResultsError("");
+    const results = personal
+      ? request<{ rounds: Entry[]; more: boolean }>("results?page=" + page)
+      : request<Entry[]>("leaderboard").then((rounds) => ({
+          rounds,
+          more: false,
+        }));
+    results
+      .then((data) => {
+        if (live) {
+          setBoard(data.rounds);
+          setMore(data.more);
+        }
+      })
+      .catch((e) => {
+        if (live && e.status !== 401)
+          setResultsError(
+            personal
+              ? "Could not load your results."
+              : "Could not load the leaderboard.",
+          );
+      });
+    return () => {
+      live = false;
+    };
+  }, [session, refresh, personal, page]);
   useEffect(() => {
     if (!status || session) return;
     const timer = setTimeout(
@@ -104,6 +131,10 @@ export default function PlayerGolf() {
     }
   }
   function leave() {
+    if (session?.mode === "ranked") {
+      setView("all");
+      setPage(1);
+    }
     setSession(undefined);
     setStatus(undefined);
   }
@@ -238,167 +269,236 @@ export default function PlayerGolf() {
       </Card>
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_18rem]">
         <Card className="min-w-0 gap-4 overflow-hidden pb-0">
-          <CardHeader>
-            <CardTitle>
-              <h2 className="flex items-center gap-2 font-wow text-xl font-normal">
-                <Trophy
-                  size={19}
-                  className="text-amber-400"
-                  aria-hidden="true"
-                />
-                Daily leaderboard
-              </h2>
-            </CardTitle>
-            <CardDescription>
-              Top 100 rounds today · Lowest score wins
-            </CardDescription>
-          </CardHeader>
-          {message && (
-            <p role="alert" className="border-t px-6 py-4 text-sm">
-              {message}{" "}
-              <Button
-                variant="link"
-                size="sm"
-                onClick={() => setRefresh((n) => n + 1)}
-              >
-                Refresh
-              </Button>
-            </p>
-          )}
-          {!board?.length && (guest || !message) && (
-            <div className="golf-empty border-t px-6 py-10 text-center">
-              <Flag
-                size={32}
-                strokeWidth={1.5}
-                className="mx-auto text-amber-400"
-                aria-hidden="true"
-              />
-              <p className="mt-3 font-wow text-xl">
-                {guest
-                  ? "See who is leading today"
-                  : board
-                    ? "The top spot is open"
-                    : "Loading today’s scores…"}
-              </p>
-              {(guest || board) && (
-                <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                  {guest
-                    ? "Sign in to view scores and watch ranked rounds."
-                    : `No scores yet. Finish all ${defaults.length} holes to set the score to beat.`}
+          <Tabs
+            value={view}
+            onValueChange={(value) => {
+              setView(value);
+              setPage(1);
+              setBoard(undefined);
+            }}
+          >
+            <CardHeader>
+              <CardTitle>
+                <h2 className="flex items-center gap-2 font-wow text-xl font-normal">
+                  <Trophy
+                    size={19}
+                    className="text-amber-400"
+                    aria-hidden="true"
+                  />
+                  Leaderboard
+                </h2>
+              </CardTitle>
+              <CardDescription>
+                {personal
+                  ? "Completed ranked rounds · Newest first · UTC"
+                  : "Top 100 players · Best round per player"}
+              </CardDescription>
+              <TabsList aria-label="Golf standings">
+                <TabsTrigger value="all">All time</TabsTrigger>
+                <TabsTrigger value="mine">My results</TabsTrigger>
+              </TabsList>
+            </CardHeader>
+            <TabsContent value={view}>
+              {(message || resultsError) && (
+                <p role="alert" className="border-t px-6 py-4 text-sm">
+                  {message || resultsError}{" "}
+                  <Button
+                    variant="link"
+                    size="sm"
+                    onClick={() => setRefresh((n) => n + 1)}
+                  >
+                    Refresh
+                  </Button>
                 </p>
               )}
-            </div>
-          )}
-          {!!board?.length && (
-            <table className="w-full table-fixed border-t text-sm tabular-nums">
-              <thead className="bg-muted text-left text-xs text-muted-foreground">
-                <tr>
-                  <th className="w-10 py-2 text-center sm:w-14">#</th>
-                  <th>Player</th>
-                  <th className="w-14 text-right">Strokes</th>
-                  <th className="hidden w-16 text-right sm:table-cell">Par</th>
-                  <th className="w-32 pr-4 text-right sm:w-40">Replay</th>
-                </tr>
-              </thead>
-              <tbody>
-                {board.map((entry, i) => {
-                  const rank =
-                    board.findIndex((row) => row.score === entry.score) + 1;
-                  const mine = status?.attempts.some((a) => a.id === entry.id);
-                  return (
-                    <tr
-                      key={entry.id}
-                      className={cn(
-                        "border-t hover:bg-muted/50",
-                        mine && "bg-primary/10",
-                      )}
-                    >
-                      <td
+              {!board?.length && (guest || !(message || resultsError)) && (
+                <div className="golf-empty border-t px-6 py-10 text-center">
+                  <Flag
+                    size={32}
+                    strokeWidth={1.5}
+                    className="mx-auto text-amber-400"
+                    aria-hidden="true"
+                  />
+                  <p className="mt-3 font-wow text-xl">
+                    {guest
+                      ? "Sign in to view results"
+                      : board
+                        ? personal
+                          ? "No completed rounds yet"
+                          : "The top spot is open"
+                        : "Loading scores…"}
+                  </p>
+                  {(guest || board) && (
+                    <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                      {guest
+                        ? "Sign in to view scores and watch ranked rounds."
+                        : personal
+                          ? "Finish a ranked round to see your score and replay here."
+                          : `No scores yet. Finish all ${defaults.length} holes to set the score to beat.`}
+                    </p>
+                  )}
+                </div>
+              )}
+              {!!board?.length && (
+                <table className="w-full table-fixed border-t text-sm tabular-nums">
+                  <thead className="bg-muted text-left text-xs text-muted-foreground">
+                    <tr>
+                      <th className="w-10 py-2 text-center sm:w-14">
+                        {personal ? "Run" : "#"}
+                      </th>
+                      <th>{personal ? "Date" : "Player"}</th>
+                      <th className="w-14 text-right">Strokes</th>
+                      <th className="hidden w-16 text-right sm:table-cell">
+                        Par
+                      </th>
+                      <th
                         className={cn(
-                          "text-center font-wow text-base",
-                          rank === 1
-                            ? "text-amber-400"
-                            : "text-muted-foreground",
+                          "pr-4 text-right",
+                          personal ? "w-24" : "w-32 sm:w-40",
                         )}
                       >
-                        {rank}
-                      </td>
-                      <td
-                        className="truncate font-medium"
-                        title={entry.username}
-                      >
-                        {entry.username}
-                        {mine && <span className="text-primary"> · You</span>}
-                      </td>
-                      <td className="text-right text-base font-semibold">
-                        {entry.score}
-                      </td>
-                      <td className="hidden text-right text-muted-foreground sm:table-cell">
-                        {toPar(entry.score)}
-                      </td>
-                      <td>
-                        <div className="flex items-center justify-end gap-1 py-1 pr-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            title={"Watch " + entry.username}
-                            disabled={busy}
-                            onClick={() =>
-                              run(async () => {
-                                const { replay } = await request<{
-                                  replay: Replay;
-                                }>("rounds/" + entry.id);
-                                if (replay.course !== version)
-                                  throw new GolfError(
-                                    400,
-                                    "This replay uses another course version.",
-                                  );
-                                setSession({
-                                  mode: "watch",
-                                  log: replay,
-                                  entry,
-                                });
-                              })
-                            }
-                          >
-                            <CirclePlay size={18} /> Watch
-                          </Button>
-                          {!mine && (
-                            <Button
-                              variant="ghost"
-                              size="icon-sm"
-                              className="text-muted-foreground"
-                              title="Report suspicious round"
-                              aria-label={"Report round " + (i + 1)}
-                              disabled={busy || reported.includes(entry.id)}
-                              onClick={() => {
-                                if (
-                                  confirm("Flag this round for admin review?")
-                                )
-                                  void run(async () => {
-                                    await request(
-                                      "rounds/" + entry.id + "/report",
-                                      true,
-                                    );
-                                    setReported((ids) => [...ids, entry.id]);
-                                  });
-                              }}
-                            >
-                              {reported.includes(entry.id) ? (
-                                "Sent"
-                              ) : (
-                                <Flag size={14} />
-                              )}
-                            </Button>
-                          )}
-                        </div>
-                      </td>
+                        Replay
+                      </th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
+                  </thead>
+                  <tbody>
+                    {board.map((entry, i) => {
+                      const rank =
+                        board.findIndex((row) => row.score === entry.score) + 1;
+                      const mine = personal || entry.mine;
+                      return (
+                        <tr
+                          key={entry.id}
+                          className={cn(
+                            "border-t hover:bg-muted/50",
+                            !personal && mine && "bg-primary/10",
+                          )}
+                        >
+                          <td
+                            className={cn(
+                              "text-center font-wow text-base",
+                              !personal && rank === 1
+                                ? "text-amber-400"
+                                : "text-muted-foreground",
+                            )}
+                          >
+                            {personal ? entry.attempt : rank}
+                          </td>
+                          <td
+                            className="truncate font-medium"
+                            title={personal ? entry.play_day : entry.username}
+                          >
+                            {personal ? (
+                              <time
+                                className="text-xs sm:text-sm"
+                                dateTime={entry.play_day}
+                              >
+                                {entry.play_day}
+                              </time>
+                            ) : (
+                              entry.username
+                            )}
+                            {!personal && mine && (
+                              <span className="text-primary"> · You</span>
+                            )}
+                          </td>
+                          <td className="text-right text-base font-semibold">
+                            {entry.score}
+                          </td>
+                          <td className="hidden text-right text-muted-foreground sm:table-cell">
+                            {toPar(entry.score)}
+                          </td>
+                          <td>
+                            <div className="flex items-center justify-end gap-1 py-1 pr-2">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                title={"Watch " + entry.username}
+                                disabled={busy}
+                                onClick={() =>
+                                  run(async () => {
+                                    const { replay } = await request<{
+                                      replay: Replay;
+                                    }>("rounds/" + entry.id);
+                                    if (replay.course !== version)
+                                      throw new GolfError(
+                                        400,
+                                        "This replay uses another course version.",
+                                      );
+                                    setSession({
+                                      mode: "watch",
+                                      log: replay,
+                                      entry,
+                                    });
+                                  })
+                                }
+                              >
+                                <CirclePlay size={18} /> Watch
+                              </Button>
+                              {!mine && (
+                                <Button
+                                  variant="ghost"
+                                  size="icon-sm"
+                                  className="text-muted-foreground"
+                                  title="Report suspicious round"
+                                  aria-label={"Report round " + (i + 1)}
+                                  disabled={busy || reported.includes(entry.id)}
+                                  onClick={() => {
+                                    if (
+                                      confirm(
+                                        "Flag this round for admin review?",
+                                      )
+                                    )
+                                      void run(async () => {
+                                        await request(
+                                          "rounds/" + entry.id + "/report",
+                                          true,
+                                        );
+                                        setReported((ids) => [
+                                          ...ids,
+                                          entry.id,
+                                        ]);
+                                      });
+                                  }}
+                                >
+                                  {reported.includes(entry.id) ? (
+                                    "Sent"
+                                  ) : (
+                                    <Flag size={14} />
+                                  )}
+                                </Button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+              {personal && board && (page > 1 || more) && (
+                <div className="flex items-center justify-between border-t px-4 py-3 text-sm">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
+                  >
+                    Newer
+                  </Button>
+                  Page {page}
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={!more}
+                    onClick={() => setPage(page + 1)}
+                  >
+                    Older
+                  </Button>
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
         </Card>
         <Scorecard />
       </div>
