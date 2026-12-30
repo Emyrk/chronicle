@@ -139,7 +139,7 @@ func TestBrandOGCatchAll(t *testing.T) {
 		t.Parallel()
 		const target = "https://octo.chronicleclassic.com/golf"
 		og := resolve(testOGImageAPI(t, "https://og.example.com"), target)
-		require.Equal(t, "Dungeon Golf", og.Title)
+		require.Equal(t, "Azeroth Golf Club", og.Title)
 		require.Equal(t, target, og.URL)
 		image, err := url.Parse(og.ImageURL)
 		require.NoError(t, err)

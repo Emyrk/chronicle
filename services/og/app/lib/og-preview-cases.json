@@ -2,7 +2,7 @@
   {
     "id": "golf",
     "group": "Golf",
-    "label": "Dungeon Golf",
+    "label": "Azeroth Golf Club",
     "description": "Chronicle golf.",
     "pageExample": "/golf",
     "params": { "template": "golf", "host": "octo.chronicleclassic.com" }

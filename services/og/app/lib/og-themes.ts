@@ -19,7 +19,7 @@ export const OG_THEMES = [
   },
   {
     key: 'golf',
-    label: 'Dungeon Golf',
+    label: 'Azeroth Golf Club',
     description: 'Golf with the course illustration and play URL.',
   },
   {

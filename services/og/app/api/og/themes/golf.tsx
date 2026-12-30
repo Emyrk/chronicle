@@ -16,8 +16,8 @@ export const golfTheme: ThemeDefinition = {
         <div style={{ ...FILL, flexDirection: 'column', alignItems: 'flex-start', padding: '52px 64px' }}>
           <Header logoSrc={logo} />
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: 'auto', fontFamily: SERIF, fontSize: 91, lineHeight: 1.08, fontWeight: 700, letterSpacing: -4 }}>
-            <span>Dungeon</span>
-            <span>Golf</span>
+            <span>Azeroth</span>
+            <span>Golf Club</span>
           </div>
           <div style={{ display: 'flex', marginTop: 'auto', fontSize: 25, color: '#e0cab4' }}>
             {host}/golf
