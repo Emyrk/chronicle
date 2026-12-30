@@ -318,13 +318,46 @@ export function game(
     );
   }
   canvas.addEventListener("wheel", zoomBall, { passive: false });
+  let pinch: { id: number; x: number; y: number; scale: number } | undefined;
   canvas.onpointerdown = (e) => {
-    if (locked || drag || phase !== "ready") return;
+    if (locked || phase !== "ready") return;
+    if (drag) {
+      if (walking || overview || pinch || e.pointerType !== "touch") return;
+      canvas.setPointerCapture(e.pointerId);
+      drag.moved = true; // Neither finger should place a range marker.
+      const distance = Math.hypot(e.clientX - drag.x, e.clientY - drag.y);
+      pinch = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        scale: targetZoom * Math.max(1, distance),
+      };
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
   };
   canvas.onpointermove = (e) => {
-    if (locked || drag?.id !== e.pointerId || phase !== "ready") return;
+    if (locked || !drag || phase !== "ready") return;
+    if (pinch) {
+      const finger =
+        e.pointerId === drag.id
+          ? drag
+          : e.pointerId === pinch.id
+            ? pinch
+            : undefined;
+      if (!finger) return;
+      finger.x = e.clientX;
+      finger.y = e.clientY;
+      const distance = Math.hypot(pinch.x - drag.x, pinch.y - drag.y);
+      targetZoom = T.MathUtils.clamp(
+        pinch.scale / Math.max(1, distance),
+        0.45,
+        3.5,
+      );
+      return;
+    }
+    if (drag.id !== e.pointerId) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5)
       return;
     drag.moved = true;
@@ -382,8 +415,10 @@ export function game(
     )
       range(new T.Vector2(x, z));
   };
-  canvas.onlostpointercapture = () => {
+  canvas.onlostpointercapture = (e) => {
+    if (drag?.id !== e.pointerId && pinch?.id !== e.pointerId) return;
     drag = undefined;
+    pinch = undefined;
     if (tilting) {
       tilting = false;
       notify();
@@ -598,6 +633,7 @@ export function game(
       walking = !walking;
       tilting = false;
       drag = undefined;
+      pinch = undefined;
       releaseKeys();
       overview = false;
       dots.visible = !walking;
@@ -620,6 +656,7 @@ export function game(
       locked = value;
       tilting = false;
       drag = undefined;
+      pinch = undefined;
     },
     nudge(direction: number) {
       if (!locked && phase === "ready") {

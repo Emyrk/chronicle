@@ -63,7 +63,7 @@ export function Swing({ recap, onLock, onShot }: Props) {
       <p aria-live="polite">
         {busy ? (
           <>
-            Tap or press Space to hit ·{" "}
+            Tap<span className="key-hint"> or press Space</span> to hit ·{" "}
             <button className="cancel-swing" onClick={cancel}>
               Cancel
             </button>

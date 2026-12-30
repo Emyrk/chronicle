@@ -4,7 +4,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
   args: ["--enable-unsafe-swiftshader"],
 });
-const page = await browser.newPage();
+const page = await browser.newPage({ hasTouch: true });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const round = {
@@ -120,7 +120,87 @@ try {
   await click("Practice · Unlimited");
   await page.getByLabel("Practice hole").waitFor({ timeout: 60000 });
   assert.equal(await page.locator(".plot img").getAttribute("src"), url);
-  await checkLayout(".golf-player");
+  for (const [width, height] of [
+    [390, 844],
+    [320, 568],
+    [568, 320],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(
+      ([w, h]) => {
+        const rect = document
+          .querySelector(".golf-player canvas")
+          .getBoundingClientRect();
+        return !rect.x && !rect.y && rect.width === w && rect.height === h;
+      },
+      [width, height],
+    );
+
+    for (const control of await page
+      .locator(
+        ".bag button,.fine-aim button,.swing,.golf-exit button,.course-tools",
+      )
+      .all()) {
+      assert.ok(
+        await control.evaluate((el) => {
+          const b = el.getBoundingClientRect();
+          return (
+            b.left >= 0 &&
+            b.right <= innerWidth &&
+            b.bottom <= innerHeight &&
+            b.height >= 44 &&
+            el.contains(
+              document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2),
+            )
+          );
+        }),
+        await control.evaluate((el) => el.outerHTML),
+      );
+    }
+    await page.getByRole("button", { name: "Course tools" }).tap();
+    await page.getByTitle("Course map").tap();
+    const back = page.getByRole("button", { name: "Back to hole 1" });
+    await back.waitFor();
+    assert.ok(
+      await back.evaluate(
+        (el) => el.getBoundingClientRect().right <= innerWidth,
+      ),
+    );
+    await back.tap();
+  }
+  const cdp = await page.context().newCDPSession(page);
+  const pinch = (type, xs) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: xs.map((x, id) => ({ x, y: 170, id })),
+    });
+  const pin = page.locator(".pin-label");
+  const before = await pin.evaluate((el) => el.style.top);
+  await pinch("touchStart", [370, 470]);
+  await pinch("touchMove", [310, 530]);
+  await pinch("touchEnd", []);
+  await page.waitForFunction(
+    (top) => document.querySelector(".pin-label").style.top !== top,
+    before,
+  );
+  assert.equal(await page.getByText("Back to pin").count(), 0);
+  await page.getByRole("button", { name: "Putter" }).tap();
+  await page.getByRole("button", { name: "Swing", exact: true }).tap();
+  await page
+    .locator(".swing-track b")
+    .filter({ hasText: /^[1-9][0-9]%$/ })
+    .waitFor();
+  await page.getByRole("button", { name: "Hit", exact: true }).tap();
+  await page
+    .getByText(/Putter · .*% power/)
+    .first()
+    .waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Clubhouse" }).tap();
+  await checkLayout("main h1");
+  await click("Practice · Unlimited");
+  await page.getByLabel("Practice hole").waitFor();
   await page.setViewportSize({ width: 1280, height: 800 });
   await checkLayout(".golf-player");
   assert.equal(

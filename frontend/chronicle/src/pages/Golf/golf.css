@@ -740,3 +740,13 @@ html:has(.golf:not(.golf-player)) {
   text-decoration: underline;
   box-shadow: none;
 }
+
+.golf .bag i {
+  font-style: normal;
+}
+.golf .course-tools {
+  display: none;
+}
+.golf .tool-list {
+  display: contents;
+}
