@@ -3,7 +3,9 @@ import { useState } from "react";
 import type { holes as defaults } from "./course";
 import type { terrain } from "./terrain";
 
-export type CourseArt = NonNullable<Awaited<ReturnType<typeof terrain>>["map"]>;
+export type CourseArt = NonNullable<
+  Awaited<ReturnType<typeof terrain>>["map"]
+> & { terrainUrl?: string };
 
 export function CourseMap({
   holes,
