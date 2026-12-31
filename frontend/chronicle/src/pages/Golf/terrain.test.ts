@@ -34,6 +34,10 @@ vi.mock("../Instance/EventsPanels/Map/MapScene3D", () => ({
       ),
     ],
     caves: [
+      part(
+        new T.PlaneGeometry(12, 24).rotateX(-Math.PI / 2).translate(5, 2, -39),
+      ),
+      part(new T.BoxGeometry(10, 1, 8).translate(5, 8.5, -43)),
       part(new T.BoxGeometry(10, 1, 12).translate(78, 26, -56)),
       part(new T.BoxGeometry(2, 1, 12).translate(81, 10, -56)),
       // The foundry entrance ends under an arch, 32 m above the room floor.
@@ -90,4 +94,19 @@ it("bounces a rising shot off the underside of the dock", async () => {
   const impact = shot.impacts[0].frame;
   expect(shot.frames[impact].y).toBeLessThan(25.5);
   expect(shot.frames[impact + 1].y).toBeLessThan(shot.frames[impact].y);
+});
+
+it("blocks low shots at the dock edge and allows play on the boards", async () => {
+  const { ground } = await terrain();
+  const start = new T.Vector2(5, -36);
+  for (const club of ["Putter", "Driver"] as const) {
+    const shot = simulate(start, 0, 60, club, ground);
+    expect(shot.frames.every((p) => p.z > -39)).toBe(true);
+    expect(shot.impacts.length).toBeGreaterThan(0);
+  }
+  expect(ground(5, -41, 2, 9.1).height).toBeCloseTo(9);
+  expect(ground(5.5, -38, 2, 3).height).toBeCloseTo(2);
+  const putt = simulate(new T.Vector2(5, -41), 0, 30, "Putter", ground);
+  expect(putt.frames.at(-1)!.z).toBeLessThan(-42);
+  expect(putt.frames.at(-1)!.y).toBeCloseTo(9);
 });

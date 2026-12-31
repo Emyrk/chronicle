@@ -75,13 +75,31 @@ export async function terrain() {
       ballHeight > floorHint + radius
         ? (tee.y + (ballHeight + 2 * radius) * yards) * scale
         : floorProbeHeight;
-    let y = highest(caves, x, z, normal, ceiling);
+    // The lower docks south of the ship span 7.51–9.70 m. For low
+    // shots, probe from just above the planks so their actual footprint
+    // acts as a solid ledge, leaving gaps between platforms open.
+    const lowerDocks =
+      course.key === "deadmines" &&
+      x >= -11 &&
+      x <= 64 &&
+      z >= -148 &&
+      z <= -35 &&
+      ballHeight !== undefined &&
+      ballHeight < 9.75;
+    let y = highest(
+      caves,
+      x,
+      z,
+      normal,
+      lowerDocks ? (tee.y + 9.75 * yards) * scale : ceiling,
+    );
     // A ray from the sky can hit an arch spanning a continuous lower path.
     // Probe again just above the previous floor and follow that path, keeping solid ledges
     // when there is no supporting floor directly below the obstruction.
     if (
       floorHint !== undefined &&
       ballHeight !== undefined &&
+      !(lowerDocks && y >= 7.5) &&
       y > ballHeight + 2 * radius
     ) {
       const lowerNormal = new T.Vector3();
