@@ -221,6 +221,7 @@ function App({ homeLanding }: { homeLanding?: ComponentType } = {}) {
       <Route path="/debug/assistant" element={<AssistantDebugPage />} />
       <Route element={<Layout />}>
         <Route path="/golf" element={<PlayerGolf />} />
+        <Route path="/golf/view/:game_uuid" element={<PlayerGolf />} />
         <Route path="/" element={<HomeRoute landing={homeLanding} />} />
         <Route path="/community-workshop" element={<CommunityWorkshop />} />
         <Route path="/start2" element={<Start2Route />} />

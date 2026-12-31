@@ -26,7 +26,14 @@ export type Entry = {
 export type Session =
   | { mode: "practice" }
   | { mode: "ranked"; round: Attempt; log: Replay }
-  | { mode: "watch"; entry: Entry; log: Replay };
+  | {
+      mode: "watch";
+      username: string;
+      log: Replay;
+      hole: number;
+      stroke: number;
+      id: string;
+    };
 export const version = "rfc-v1";
 export function progress(log: Replay) {
   const scores: number[] = [];
@@ -69,4 +76,30 @@ export async function request<T>(
         "Golf is unavailable. Please try again.",
     );
   return response.status === 204 ? (undefined as T) : response.json();
+}
+
+export function replayPath(id: string, hole?: number, stroke?: number) {
+  const base = "/golf/view/" + id;
+  return hole
+    ? base + "?hole=" + hole + (stroke ? "&stroke=" + stroke : "")
+    : base;
+}
+
+// Links count recorded swings, not the score (which includes penalties).
+export function replayTarget(params: URLSearchParams, log: Replay) {
+  function index(name: string) {
+    const values = params.getAll(name);
+    if (!values.length) return 0;
+    return values.length === 1 && /^[1-9]\d*$/.test(values[0])
+      ? Number(values[0]) - 1
+      : -1;
+  }
+  const hole = index("hole");
+  const stroke = index("stroke");
+  if (
+    (params.has("stroke") && !params.has("hole")) ||
+    !log.holes[hole]?.[stroke]
+  )
+    return null;
+  return { hole, stroke };
 }

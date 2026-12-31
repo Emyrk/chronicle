@@ -59,6 +59,7 @@ export function game(
   const projected = new T.Vector3();
   const pins = new T.Group();
   scene.add(pins);
+  let disposed = false;
   let paused = false;
   let walking = false;
   const scout = new T.Vector3();
@@ -602,6 +603,7 @@ export function game(
     async load() {
       const { terrain } = await import("./terrain");
       const site = await terrain();
+      if (disposed) return;
       world = site.world;
       const terrainUrl =
         course.key === "deadmines" && site.map
@@ -700,6 +702,7 @@ export function game(
       return overview;
     },
     dispose() {
+      disposed = true;
       window.removeEventListener("blur", releaseKeys);
       window.removeEventListener("keyup", releaseKey);
       canvas.removeEventListener("wheel", zoomBall);

@@ -4,7 +4,10 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
   args: ["--enable-unsafe-swiftshader"],
 });
-const page = await browser.newPage({ hasTouch: true });
+const page = await browser.newPage({
+  hasTouch: true,
+  permissions: ["clipboard-read", "clipboard-write"],
+});
 // Tap the actual output graph, keeping the browser's audio rendering intact.
 await page.addInitScript(() => {
   window.outputs = [];
@@ -30,7 +33,7 @@ const signal = () =>
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const round = {
-  id: "test-round",
+  id: "00000000-0000-4000-8000-000000000001",
   course: "rfc-v1",
   attempt: 1,
   state: "active",
@@ -95,7 +98,8 @@ await page.route("**/api/v1/golf/**", async (route) => {
     active = false;
     return route.fulfill({ json: { score: 80 } });
   }
-  if (path === "rounds/" + round.id) return route.fulfill({ json: { replay } });
+  if (path === "rounds/" + round.id)
+    return route.fulfill({ json: { replay, username: "Birdie" } });
   return route.abort();
 });
 const click = (name) => page.getByRole("button", { name, exact: true }).click();
@@ -278,12 +282,10 @@ try {
     .first()
     .waitFor();
   await click("Hit");
-  await page.waitForFunction(() =>
-    localStorage.getItem("golf.ranked.test-round"),
-  );
-  const shots = await page.evaluate(
-    () => JSON.parse(localStorage.getItem("golf.ranked.test-round")).holes[0],
-  );
+  const key = "golf.ranked." + round.id;
+  const stored = () => page.evaluate((key) => localStorage.getItem(key), key);
+  await page.waitForFunction((key) => localStorage.getItem(key), key);
+  const shots = JSON.parse(await stored()).holes[0];
   assert.equal(shots[0].club, "Putter");
   await page.reload({ waitUntil: "commit" });
   await click("Resume round 1");
@@ -302,17 +304,23 @@ try {
   await dialog.waitFor({ state: "hidden" });
   assert.equal(aborts, 0);
   assert.equal(await page.locator(".swing").innerText(), "Swing");
+  await click("Putter");
+  await click("Swing");
+  await page
+    .getByText(/^[1-9][0-9]%$/)
+    .first()
+    .waitFor();
+  await click("Hit");
+  await page.locator(".swing").waitFor();
+  shots.push(JSON.parse(await stored()).holes[0][1]);
   await click("Save & leave");
   const penalty = { ...shots[0], result: "lost" };
   const holes = Array.from({ length: 8 }, () => Array(5).fill(penalty));
-  holes[0] = [...shots, ...holes[0]];
+  holes[0] = [...shots, ...holes[0].slice(1)];
   await page.evaluate(
-    (holes) =>
-      localStorage.setItem(
-        "golf.ranked.test-round",
-        JSON.stringify({ course: "rfc-v1", holes }),
-      ),
-    holes,
+    ({ holes, key }) =>
+      localStorage.setItem(key, JSON.stringify({ course: "rfc-v1", holes })),
+    { holes, key },
   );
   await click("Resume round 1");
   await page.getByText("Ranked · 80 strokes recorded").waitFor();
@@ -329,7 +337,9 @@ try {
   await page.getByText("2026-12-29").waitFor();
   await page.getByRole("tab", { name: "All time" }).click();
   await page.getByText("Birdie", { exact: true }).waitFor();
+  const view = new URL("/golf/view/" + round.id, page.url()).href;
   await click("Watch");
+  await page.waitForURL(view + "?hole=1");
   await page.getByText(/Putter · .*% · 0°/).waitFor();
   assert.equal(await page.locator(".swing").count(), 0);
   await signal();
@@ -339,6 +349,7 @@ try {
   );
   await page.evaluate(() => (window.outputs = []));
   await page.getByLabel("Replay hole").selectOption("1");
+  await page.waitForURL(view + "?hole=2");
   await page.getByText(/Replay differs/).waitFor();
   assert.equal(await page.evaluate(() => window.outputs.length), 0);
   await click("Exit replay");
@@ -348,6 +359,23 @@ try {
   assert.equal(await sound.getAttribute("aria-pressed"), "false");
   assert.equal(await page.evaluate(() => window.outputs.length), 0);
   await sound.tap();
+  await page.getByRole("button", { name: /Share · Shot/ }).tap();
+  const shotLink = view + "?hole=1&stroke=2";
+  for (const [name, url] of [
+    ["Round", view],
+    ["Hole", view + "?hole=1"],
+    ["Shot", shotLink],
+  ]) {
+    if (name === "Shot") await page.getByLabel("Choose shot").selectOption("1");
+    await click("Copy " + (name === "Shot" ? "shot 2" : name.toLowerCase()));
+    await page.getByText(name + " link copied").waitFor();
+    assert.equal(
+      await page.evaluate(() => navigator.clipboard.readText()),
+      url,
+    );
+  }
+  await click("Play shot 2");
+  await page.waitForURL(shotLink);
   await page.getByLabel("Replay hole").selectOption("1");
   await signal();
   await click("Exit replay");
@@ -372,8 +400,6 @@ try {
     .waitFor();
   await click("Hit");
   await page.locator(".swing").waitFor();
-  const stored = () =>
-    page.evaluate(() => localStorage.getItem("golf.ranked.test-round"));
   const saved = await stored();
   assert.ok(saved);
   await page.getByRole("button", { name: "Course tools" }).tap();
@@ -401,6 +427,33 @@ try {
   assert.equal(active, false);
   assert.equal(attempts, 3);
   assert.equal(aborts, 3);
+  guest = true;
+  await page.goto(shotLink);
+  const login = page.getByRole("link", {
+    name: "Sign in to watch this replay",
+  });
+  assert.equal(
+    new URL(await login.getAttribute("href"), page.url()).searchParams.get(
+      "from",
+    ),
+    new URL(shotLink).pathname + "?hole=1&stroke=2",
+  );
+  guest = false;
+  await page.reload();
+  await click("Play replay");
+  await page
+    .getByText("Putter · " + shots[1].power + "% · 0°", { exact: false })
+    .first()
+    .waitFor();
+  assert.match(await page.locator(".score").innerText(), /STROKES\s*[12]/);
+  assert.equal(await page.getByText(/Replay differs/).count(), 0);
+  await click("Exit replay");
+  await page.waitForURL(new URL("/golf", view).href);
+  await page.goto(view + "?hole=9");
+  await page.getByText(/doesn’t exist/).waitFor();
+  await page.goBack();
+  await page.getByText("All rounds played").waitFor();
+  assert.equal(attempts, 3);
   assert.deepEqual(errors, []);
   console.log("Practice, ranked shot, resume, finish and replay passed");
 } catch (e) {
