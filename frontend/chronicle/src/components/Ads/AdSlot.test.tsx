@@ -217,6 +217,21 @@ describe("AdSlot", () => {
     expect(markup).toContain('data-ad-placement="instance-mobile-bottom"')
   })
 
+  it("offers dismissal outside the mobile creative only when visible", () => {
+    const banner = <MobileBottomAd placement="rankings-mobile-bottom" hostname="localhost" previewEnabled />
+    const preview = renderAdSlot(banner)
+    expect(preview).toContain('aria-label="Close ad"')
+    expect(preview.indexOf("</button>")).toBeLessThan(preview.indexOf('id="nitropay-rankings-mobile-bottom"'))
+    expect(renderAdSlot(banner, undefined, { ads_free: true })).not.toContain("Close ad")
+
+    const pending = renderAdSlot(
+      <MobileBottomAd placement="rankings-mobile-bottom" hostname="localhost" previewEnabled={false} />,
+      { ads_enabled: true, nitropay_site_id: "12345" } as SiteConfig,
+    )
+    expect(pending).toContain('data-ad-rendered="false"')
+    expect(pending).not.toContain("Close ad")
+  })
+
   it("does not render a height-gated rail below its minimum viewport height", () => {
     expect(
       renderAdSlot(
