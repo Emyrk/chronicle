@@ -34,8 +34,8 @@ vi.mock("../Instance/EventsPanels/Map/MapScene3D", () => ({
       ),
     ],
     caves: [
-      part(new T.BoxGeometry(10, 1, 2).translate(78, 26, -56)),
-      part(new T.BoxGeometry(2, 1, 2).translate(81, 10, -56)),
+      part(new T.BoxGeometry(10, 1, 12).translate(78, 26, -56)),
+      part(new T.BoxGeometry(2, 1, 12).translate(81, 10, -56)),
       // The foundry entrance ends under an arch, 32 m above the room floor.
       part(
         new T.PlaneGeometry(12, 10)
@@ -69,4 +69,25 @@ it("sees the water and raised deck below the ship beams in flight", async () => 
   expect(ground(78, -56, 0, 18).height).toBeCloseTo(0);
   expect(ground(81, -56, 0, 18).height).toBeCloseTo(10.5);
   expect(ground(78, -56).height).toBeCloseTo(26.5);
+});
+
+it("bounces a rising shot off the underside of the dock", async () => {
+  const { ground } = await terrain();
+  const start = new T.Vector2(81, -56);
+  const shot = simulate(
+    start,
+    0,
+    75,
+    "Driver",
+    ground,
+    null,
+    undefined,
+    start,
+    75,
+    10.5,
+  );
+  expect(shot.impacts.length).toBeGreaterThan(0);
+  const impact = shot.impacts[0].frame;
+  expect(shot.frames[impact].y).toBeLessThan(25.5);
+  expect(shot.frames[impact + 1].y).toBeLessThan(shot.frames[impact].y);
 });

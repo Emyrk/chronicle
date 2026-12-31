@@ -109,24 +109,40 @@ export async function terrain() {
     origin.y += radius;
     origin.multiplyScalar(yards).add(tee).multiplyScalar(scale);
     direction.subVectors(to, from);
-    let nearest = (direction.length() + radius) * yards * scale;
+    const travel = direction.length() * yards * scale;
     direction.normalize();
     let wall: T.Vector3 | undefined;
-    for (const part of caves) {
-      ray.set(origin, direction).applyMatrix4(part.inverse);
-      const hit = part.bvh.raycastFirst(ray, T.DoubleSide);
-      if (!hit?.face) continue;
-      const distance = hit.point
-        .applyMatrix4(part.mesh.matrixWorld)
-        .distanceTo(origin);
-      if (distance > nearest) continue;
-      const n = hit.face.normal
-        .clone()
-        .transformDirection(part.mesh.matrixWorld);
-      // Slopes and cup edges are handled by the vertical ground probe.
-      if (Math.abs(n.y) > 0.65) continue;
-      wall = n.setY(0).normalize();
-      nearest = distance;
+    let nearest = travel + radius * yards * scale;
+    function sweep(underside: boolean) {
+      for (const part of caves) {
+        ray.set(origin, direction).applyMatrix4(part.inverse);
+        const hit = part.bvh.raycastFirst(ray, T.DoubleSide);
+        if (!hit?.face) continue;
+        const distance = hit.point
+          .applyMatrix4(part.mesh.matrixWorld)
+          .distanceTo(origin);
+        if (distance > nearest) continue;
+        const n = hit.face.normal
+          .clone()
+          .transformDirection(part.mesh.matrixWorld);
+        if (underside) {
+          if (n.y >= -0.65 || n.dot(direction) >= 0) continue;
+          wall = n;
+        } else {
+          // The vertical ground probe handles slopes and cup edges.
+          if (Math.abs(n.y) > 0.65) continue;
+          wall = n.setY(0).normalize();
+        }
+        nearest = distance;
+      }
+    }
+    sweep(false);
+    // Sweep the top of a rising ball against dock undersides. Keep the
+    // vertical normal so contact sends the ball back down.
+    if (course.key === "deadmines" && direction.y > 0) {
+      origin.y += radius * yards * scale;
+      nearest = Math.min(nearest, travel);
+      sweep(true);
     }
     return wall;
   }
