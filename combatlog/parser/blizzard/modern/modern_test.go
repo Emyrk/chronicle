@@ -1186,3 +1186,24 @@ func TestParseV22PullAuras(t *testing.T) {
 		})
 	}
 }
+
+func TestTransformReaderRecoversJoinedRecords(t *testing.T) {
+	t.Parallel()
+
+	const header = `12/20/2026 10:18:26.823-6  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,1.60.1,PROJECT_ID,18`
+	input := strings.Join([]string{
+		header,
+		`12/20/2026 10:15:54.579-6  SPELL_CAST_SUCCESS,Player-6796-037EEBEE,"Example",0x518,0x80000000,0000000000000000,nil,0x80000000,0x80000000,3304,"Smelt Tin",0x1,Player-6796-037EEBEE,0000000000000000,999,999,475,81,511,0,0,0,1,0,1000,0,-1234.72` + header,
+		`12/20/2026 10:15:57.237-6  SPELL_AURA_APPLIED,Player-1,"truncated` + header,
+		`1` + header,
+		`12/20/2026 10:18:26.900-6  SPELL_AURA_APPLIED,Player-1,"Example",0x518,12/20/2026 10:18:26.950-6  ZONE_CHANGE,0,"Outside",0`,
+		`12/20/2026 10:18:27.000-6  ZONE_CHANGE,389,"Ragefire Chasm",1`,
+	}, "\n")
+
+	converted, err := io.ReadAll(newTransformReader(strings.NewReader(input)))
+	require.NoError(t, err)
+	assert.Equal(t, 4, strings.Count(string(converted), "12/20 16:18:26.823  BLIZZARD_COMBAT_LOG_VERSION,22"))
+	assert.Contains(t, string(converted), "12/20 16:18:26.950  BLIZZARD_ZONE_CHANGE")
+	assert.NotContains(t, string(converted), "SPELL_")
+	assert.Contains(t, string(converted), "BLIZZARD_ZONE_CHANGE")
+}
