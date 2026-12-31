@@ -1,3 +1,4 @@
+import { GolfSound } from "./sound";
 import { AbortRound } from "./AbortRound";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState, useEffect } from "react";
@@ -40,6 +41,8 @@ function toPar(score: number) {
   return score < par ? "−" + (par - score) : "+" + (score - par);
 }
 export default function PlayerGolf() {
+  const [sound] = useState(() => new GolfSound());
+  useEffect(() => () => sound.dispose(), [sound]);
   const [session, setSession] = useState<Session>();
   const [status, setStatus] = useState<Status>();
   const [view, setView] = useState("all");
@@ -124,6 +127,7 @@ export default function PlayerGolf() {
     try {
       await action();
     } catch (e) {
+      sound.dispose();
       setMessage(
         e instanceof GolfError
           ? e.message
@@ -134,6 +138,7 @@ export default function PlayerGolf() {
     }
   }
   function leave() {
+    sound.dispose();
     if (session?.mode === "ranked") {
       setView("all");
       setPage(1);
@@ -141,7 +146,8 @@ export default function PlayerGolf() {
     setSession(undefined);
     setStatus(undefined);
   }
-  if (session) return <Golf session={session} leave={leave} />;
+  if (session)
+    return <Golf playerSound={sound} session={session} leave={leave} />;
   return (
     <section className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-8 sm:py-8">
       <Card className="golf-lobby grid gap-0 overflow-hidden py-0 md:grid-cols-[1fr_minmax(17rem,24rem)]">
@@ -420,6 +426,8 @@ export default function PlayerGolf() {
                                   disabled={busy}
                                   onClick={() =>
                                     run(async () => {
+                                      // Unlock on the Watch gesture, before awaiting the recording.
+                                      sound.unlock();
                                       const { replay } = await request<{
                                         replay: Replay;
                                       }>("rounds/" + round.id);

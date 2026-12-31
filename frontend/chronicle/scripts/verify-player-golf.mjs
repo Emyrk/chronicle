@@ -332,10 +332,29 @@ try {
   await click("Watch");
   await page.getByText(/Putter · .*% · 0°/).waitFor();
   assert.equal(await page.locator(".swing").count(), 0);
+  await signal();
+  await sound.tap();
+  await page.waitForFunction(() =>
+    window.outputs.every((meter) => meter.context.state === "closed"),
+  );
+  await page.evaluate(() => (window.outputs = []));
   await page.getByLabel("Replay hole").selectOption("1");
   await page.getByText(/Replay differs/).waitFor();
   assert.equal(await page.evaluate(() => window.outputs.length), 0);
   await click("Exit replay");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Watch" }).tap();
+  await page.getByText(/Putter · .*% · 0°/).waitFor();
+  assert.equal(await sound.getAttribute("aria-pressed"), "false");
+  assert.equal(await page.evaluate(() => window.outputs.length), 0);
+  await sound.tap();
+  await page.getByLabel("Replay hole").selectOption("1");
+  await signal();
+  await click("Exit replay");
+  await page.waitForFunction(() =>
+    window.outputs.every((meter) => meter.context.state === "closed"),
+  );
+  await page.setViewportSize({ width: 1280, height: 800 });
   await click("Play ranked");
   await page.locator(".swing").waitFor();
   await page.setViewportSize({ width: 390, height: 844 });

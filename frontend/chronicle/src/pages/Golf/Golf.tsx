@@ -36,9 +36,11 @@ const initialCourse =
   molten && practiceMode ? parseLayout(courseFile) : defaults;
 
 export function Golf({
+  playerSound,
   session,
   leave,
 }: {
+  playerSound?: GolfSound;
   session?: Session;
   leave?: () => void;
 }) {
@@ -88,7 +90,10 @@ export function Golf({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [art, setArt] = useState<CourseArt>();
-  const [sound] = useState(() => new GolfSound());
+  const [sound] = useState(() => playerSound ?? new GolfSound());
+  useEffect(() => {
+    if (!playerSound) return () => sound.dispose();
+  }, [playerSound, sound]);
   const [muted, setMuted] = useState(sound.muted);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [raid, setRaid] = useState(false);
@@ -332,6 +337,17 @@ export function Golf({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [editor, rules, raid, ready, locked, walking, watch]);
+  const soundToggle = (
+    <button
+      title={muted ? "Unmute sound" : "Mute sound"}
+      aria-label="Sound effects"
+      aria-pressed={!muted}
+      className="sound-toggle"
+      onClick={() => setMuted(sound.toggle())}
+    >
+      {muted ? <VolumeX /> : <Volume2 />}
+    </button>
+  );
   return (
     <div className={session ? "golf golf-player" : "golf"}>
       <canvas
@@ -597,6 +613,7 @@ export function Golf({
           )}
         </div>
       )}
+      {watch && <aside>{soundToggle}</aside>}
       {!watch && !walking && !complete && !rules && !raid && !editor && (
         <aside>
           {session && (
@@ -610,15 +627,7 @@ export function Golf({
             </button>
           )}
           <div className="tool-list" onClick={() => setToolsOpen(false)}>
-            <button
-              title={muted ? "Unmute sound" : "Mute sound"}
-              aria-label="Sound effects"
-              aria-pressed={!muted}
-              className="sound-toggle"
-              onClick={() => setMuted(sound.toggle())}
-            >
-              {muted ? <VolumeX /> : <Volume2 />}
-            </button>
+            {soundToggle}
             {!session && art && (
               <button
                 disabled={!ready || locked}
