@@ -1,3 +1,4 @@
+import { AbortRound } from "./AbortRound";
 import { useEffect, useRef, useState } from "react";
 import {
   Volume2,
@@ -227,6 +228,18 @@ export function Golf({
     api.current?.toggleWalk();
   }
   const ready = !loading && phase === "ready";
+  const abortRound = ranked && leave && !(last && complete) && (
+    <AbortRound round={ranked.round} onAborted={leave}>
+      <button
+        className="restart retry"
+        disabled={locked || (!ready && !complete)}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <X size={16} aria-hidden="true" />
+        Abort round
+      </button>
+    </AbortRound>
+  );
   useEffect(() => {
     if (!ranked || !last || !complete || loading) return;
     let live = true;
@@ -669,6 +682,7 @@ export function Golf({
             >
               <CircleHelp />
             </button>
+            {abortRound}
           </div>
         </aside>
       )}
@@ -783,6 +797,7 @@ export function Golf({
               {last ? "Play again" : "Next hole"}
             </button>
           )}
+          {abortRound}
           {!ranked &&
             !watch &&
             (!last || fullCourse !== holes) &&

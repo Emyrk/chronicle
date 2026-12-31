@@ -1,3 +1,4 @@
+import { AbortRound } from "./AbortRound";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState, useEffect } from "react";
 import { Flame, Trophy, Play, Flag, CirclePlay } from "lucide-react";
@@ -17,7 +18,6 @@ import {
   version,
   GolfError,
   resume,
-  storageKey,
   type Attempt,
   type Entry,
   type Replay,
@@ -142,14 +142,6 @@ export default function PlayerGolf() {
     setStatus(undefined);
   }
   if (session) return <Golf session={session} leave={leave} />;
-  function abort(round: Attempt) {
-    if (!confirm("Abort this round? The attempt stays spent.")) return;
-    void run(async () => {
-      await request("rounds/" + round.id + "/abort", true);
-      localStorage.removeItem(storageKey(round.id));
-      setRefresh((n) => n + 1);
-    });
-  }
   return (
     <section className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-8 sm:py-8">
       <Card className="golf-lobby grid gap-0 overflow-hidden py-0 md:grid-cols-[1fr_minmax(17rem,24rem)]">
@@ -252,19 +244,27 @@ export default function PlayerGolf() {
               </Button>
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Resume in this browser before the reset. Aborting uses an attempt.
-              Other players can watch completed ranked rounds.
+              Save and resume in this browser before the reset. Aborting won’t
+              refund an attempt. Other players can watch completed ranked
+              rounds.
             </p>
             {active && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="-ml-3 text-destructive"
-                disabled={busy}
-                onClick={() => abort(active)}
+              <AbortRound
+                round={active}
+                onAborted={() => {
+                  setStatus(undefined);
+                  setRefresh((n) => n + 1);
+                }}
               >
-                Abort round
-              </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="-ml-3 text-destructive"
+                  disabled={busy}
+                >
+                  Abort round
+                </Button>
+              </AbortRound>
             )}
           </div>
         </div>

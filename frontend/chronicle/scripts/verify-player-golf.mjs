@@ -37,14 +37,23 @@ const round = {
 };
 let active = false,
   attempts = 0;
+let aborts = 0;
+let releaseAbort;
+const pendingAbort = new Promise((resolve) => {
+  releaseAbort = resolve;
+});
 let replay;
 let guest = true;
-await page.route("**/api/v1/golf/**", (route) => {
+await page.route("**/api/v1/golf/**", async (route) => {
   const path = route.request().url().split("/golf/")[1];
   if (guest && path === "leaderboard")
     return route.fulfill({ json: [{ username: "Eagle", score: 24 }] });
   if (guest) return route.fulfill({ status: 401 });
   if (path.endsWith("/abort")) {
+    assert.equal(route.request().method(), "POST");
+    aborts++;
+    if (aborts === 1) return route.fulfill({ status: 503 });
+    if (aborts === 2) await pendingAbort;
     active = false;
     return route.fulfill({ status: 204 });
   }
@@ -281,6 +290,18 @@ try {
   await page.locator(".swing").waitFor();
   assert.equal(attempts, 1);
   assert.match(await page.locator(".score").innerText(), /STROKES\s*1/);
+  const dialog = page.getByRole("alertdialog");
+  const confirmAbort = dialog.getByRole("button", { name: "Abort round" });
+  await click("Abort round");
+  await dialog.waitFor();
+  await page.waitForFunction(
+    () => document.activeElement?.textContent === "Cancel",
+  );
+  await page.keyboard.press("g");
+  await page.keyboard.press("Space");
+  await dialog.waitFor({ state: "hidden" });
+  assert.equal(aborts, 0);
+  assert.equal(await page.locator(".swing").innerText(), "Swing");
   await click("Save & leave");
   const penalty = { ...shots[0], result: "lost" };
   const holes = Array.from({ length: 8 }, () => Array(5).fill(penalty));
@@ -316,12 +337,51 @@ try {
   assert.equal(await page.evaluate(() => window.outputs.length), 0);
   await click("Exit replay");
   await click("Play ranked");
-  await click("Save & leave");
-  page.once("dialog", (d) => d.accept());
-  await click("Abort round");
+  await page.locator(".swing").waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Course tools" }).tap();
+  await page.getByRole("button", { name: "Abort round" }).tap();
+  await dialog.waitFor();
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  assert.equal(aborts, 0);
+  await page.getByRole("button", { name: "Putter" }).tap();
+  await click("Swing");
+  await page
+    .locator(".swing-track b")
+    .filter({ hasText: /^[1-9][0-9]%$/ })
+    .waitFor();
+  await click("Hit");
+  await page.locator(".swing").waitFor();
+  const stored = () =>
+    page.evaluate(() => localStorage.getItem("golf.ranked.test-round"));
+  const saved = await stored();
+  assert.ok(saved);
+  await page.getByRole("button", { name: "Course tools" }).tap();
+  await page.getByRole("button", { name: "Abort round" }).tap();
+  await confirmAbort.tap();
+  await dialog.getByRole("alert").waitFor();
+  assert.equal(await stored(), saved);
+  await confirmAbort.tap();
+  const submitting = dialog.getByRole("button", { name: "Aborting…" });
+  await submitting.waitFor();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  assert.ok(await submitting.isVisible());
+  releaseAbort();
   await page.getByRole("button", { name: "Play ranked" }).waitFor();
+  assert.equal(await stored(), null);
   assert.equal(active, false);
   assert.equal(attempts, 2);
+  assert.equal(aborts, 2);
+  await click("Play ranked");
+  await click("Save & leave");
+  await click("Abort round");
+  await confirmAbort.click();
+  await page.getByText("All rounds played").waitFor();
+  assert.equal(active, false);
+  assert.equal(attempts, 3);
+  assert.equal(aborts, 3);
   assert.deepEqual(errors, []);
   console.log("Practice, ranked shot, resume, finish and replay passed");
 } catch (e) {
