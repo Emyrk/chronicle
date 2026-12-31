@@ -28,6 +28,7 @@ test("home page renders the raid replay hero and about section", async (t) => {
     "Open this run&#x27;s report",
     "What is a combat log?",
     "From a log to a Chronicle report",
+    "Insights from the logs",
     "What makes Chronicle different",
   ]) {
     assert.ok(html.includes(text), `missing server-rendered content: ${text}`);
@@ -38,6 +39,10 @@ test("home page renders the raid replay hero and about section", async (t) => {
   assert.ok(html.includes('href="/servers/"'));
   assert.ok(html.includes('href="/about/"'));
   assert.ok(html.includes('href="/contact/"'));
+  for (const slug of ["cleave-blackwing-lair", "welf", "zug-zug-ulduar"]) {
+    assert.ok(html.includes(`href="/case-studies/${slug}/"`), `missing featured study: ${slug}`);
+  }
+  assert.ok(html.includes('href="/case-studies/"'));
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
 
   assert.ok(html.indexOf("What is a combat log?") < html.indexOf("What makes Chronicle different"));
