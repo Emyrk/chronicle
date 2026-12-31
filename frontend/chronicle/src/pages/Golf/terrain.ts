@@ -6,7 +6,7 @@ import {
   dungeonMeshLiquid,
 } from "../Instance/EventsPanels/Map/dungeonMeshes";
 import { courseMapData } from "./courseMapData";
-import { molten } from "./venue";
+import { course, molten } from "./venue";
 
 export async function terrain() {
   const { mesh, icons, tee, yards, map } = await courseMapData();
@@ -65,7 +65,17 @@ export async function terrain() {
     ballHeight = floorHint,
   ) {
     const normal = new T.Vector3(0, 1, 0);
-    let y = highest(caves, x, z, normal);
+    // In Deadmines the foundry arch spans a drop and ship beams span
+    // open water. Probe from the top of the flying ball so overhead
+    // geometry cannot become a ledge. The forward ray still hits posts.
+    const ceiling =
+      course.key === "deadmines" &&
+      floorHint !== undefined &&
+      ballHeight !== undefined &&
+      ballHeight > floorHint + radius
+        ? (tee.y + (ballHeight + 2 * radius) * yards) * scale
+        : floorProbeHeight;
+    let y = highest(caves, x, z, normal, ceiling);
     // A ray from the sky can hit an arch spanning a continuous lower path.
     // Probe again just above the previous floor and follow that path, keeping solid ledges
     // when there is no supporting floor directly below the obstruction.
