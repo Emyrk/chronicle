@@ -38,7 +38,10 @@ export function Swing({ recap, onLock, onShot }: Props) {
         !e.target.closest(".golf")
       )
         return;
-      if (e.target instanceof Element && e.target.closest(".sound-toggle"))
+      if (
+        e.target instanceof Element &&
+        e.target.closest('.sound-toggle, [aria-haspopup="dialog"]')
+      )
         return;
       if (e.code === "Space" && !(e.target instanceof HTMLSelectElement)) {
         e.preventDefault();
