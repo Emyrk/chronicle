@@ -2546,13 +2546,16 @@ export class MapScene3D {
     return this.meshHitDistance(from, to) !== null;
   }
 
-  // How far (scene units) from `from` toward `to` the first cave surface is,
-  // or null when the segment is clear. Walls count from either side.
+  // How far (scene units) from `from` toward `to` the first walkable cave
+  // surface is, or null when the segment is clear. Walls count from either
+  // side; non-walkable ceilings (chronicleWalkable: false) are skipped so
+  // the overhead orbit/director camera can pass through back-face-culled roofs.
   private meshHitDistance(from: THREE.Vector3, to: THREE.Vector3): number | null {
     const mesh = this.dungeonMesh;
     if (!mesh) return null;
     let nearest: number | null = null;
     for (const cave of mesh.caves) {
+      if (!cave.walkable) continue;
       const origin = this.directorFrom.copy(from).applyMatrix4(cave.inverse);
       const end = this.directorTo.copy(to).applyMatrix4(cave.inverse);
       const length = origin.distanceTo(end);
