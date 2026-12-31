@@ -117,13 +117,3 @@ func TestUromMenagerie(t *testing.T) {
 	require.Len(t, fights, 1)
 	require.Equal(t, encounter.KillTypeReset, fights[0].KillType)
 }
-
-func TestOculusReentry(t *testing.T) {
-	t.Parallel()
-	flavor := database.WoWFlavor{database.FlavorWrath, database.FlavorChromieCraft}
-	ctx := parsectx.With(t.Context(), parsectx.Context{Flavor: flavor, Format: database.LogFormat335aCcAddon})
-	h := OculusFactory.NewHookable(ctx, slog.Default(), unitdb.New(flavor), zone.Zone{MapID: 578}, flavor)
-	require.NoError(t, h.Process(dungeonHit(0, 27654)))
-	require.False(t, h.ShouldStartNewRun(time.Unix(300, 0)))
-	require.True(t, h.ShouldStartNewRun(time.Unix(86400, 0)))
-}

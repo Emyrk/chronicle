@@ -4,7 +4,6 @@ import (
 	"context"
 	"log/slog"
 	"strings"
-	"time"
 
 	"github.com/Emyrk/chronicle/combatlog/parser/common/armory"
 	"github.com/Emyrk/chronicle/combatlog/parser/common/encounter"
@@ -75,8 +74,6 @@ type RankingEncounterSet struct {
 }
 
 type CommonFactory struct {
-	// ReentryGap splits visits to instances without speedrun rules. Zero keeps all visits together.
-	ReentryGap time.Duration
 	// EncounterVariant classifies finalized outcomes; empty preserves unknown history.
 	EncounterVariant func(*encounter.Encounter, database.WoWFlavor, []instancehook.Preprocessor) string
 
