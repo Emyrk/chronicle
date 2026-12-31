@@ -99,6 +99,7 @@ type Hookable struct {
 	currentFight          *ongoingFight
 	events                *encounterevents.Events
 	lastActivity          time.Time
+	reentryGap            time.Duration
 	completedFights       []encounter.Fight
 	explicitEncounter     *messages.EncounterBoundary
 	// Concurrent boss markers belong to the same fight, but each end only
@@ -159,7 +160,7 @@ func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db
 	if f.EncounterVariant != nil {
 		variant = func(enc *encounter.Encounter) string { return f.EncounterVariant(enc, flavor, preprocessors) }
 	}
-	return NewHookable(ctx, logger, db, z, InstanceParams{
+	h := NewHookable(ctx, logger, db, z, InstanceParams{
 		Name:                  name,
 		EncounterVariant:      variant,
 		VariantAuraSpells:     f.VariantAuraSpells,
@@ -173,6 +174,8 @@ func (f *CommonFactory) NewHookable(ctx context.Context, logger *slog.Logger, db
 		UseEncounterWindow:         f.UseEncounterWindow,
 		IgnoredEncounterBoundaries: f.IgnoredEncounterBoundaries,
 	})
+	h.reentryGap = f.ReentryGap
+	return h
 }
 
 func NewHookable(ctx context.Context, logger *slog.Logger, db *unitdb.Units, z zone.Zone, ip InstanceParams) *Hookable {
@@ -533,7 +536,10 @@ func (h *Hookable) ShouldStartNewRun(at time.Time) bool {
 		var ok bool
 		gap, ok = h.speedrunReentryGap()
 		if !ok {
-			return false
+			gap = h.reentryGap
+			if gap <= 0 {
+				return false
+			}
 		}
 	}
 	lastActivity := h.lastActivity

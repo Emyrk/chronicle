@@ -89,11 +89,12 @@ func OculusHostiles() map[uint32]instances.Identity {
 }
 
 var OculusFactory = &instances.CommonFactory{
-	ZoneNames: []string{"the oculus", "oculus"},
-	Name:      "The Oculus",
-	Category:  instances.InstanceCategoryDungeon,
-	MapIDs:    []uint32{578},
-	Hostiles:  instances.FromMap(OculusHostiles()),
+	ReentryGap: rankings.DefaultReentryGap,
+	ZoneNames:  []string{"the oculus", "oculus"},
+	Name:       "The Oculus",
+	Category:   instances.InstanceCategoryDungeon,
+	MapIDs:     []uint32{578},
+	Hostiles:   instances.FromMap(OculusHostiles()),
 }
 
 // ForgeOfSoulsHostiles returns creature entry IDs for Forge of Souls (map 632).
@@ -372,7 +373,7 @@ func HallsOfStoneHostiles() map[uint32]instances.Identity {
 		27975: "Maiden of Grief",
 		27977: "Krystallus",
 		27978: "Sjonnir The Ironshaper",
-		28070: "Brann Bronzebeard",
+		28070: "Tribunal of Ages",
 	})
 	return hostile
 }
