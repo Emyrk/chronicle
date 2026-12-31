@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Vector2 } from "three";
-import { defaults as holes, venue, courseId, course, courses } from "./venue";
+import { courses, type Venue } from "./venue";
 import { clubs, type Club } from "./course";
 import type { CourseArt } from "./CourseMap";
 import {
@@ -14,12 +14,14 @@ import {
 } from "./layout";
 
 export function Editor({
+  course,
   initialCourse,
   art,
   open,
   close,
   play,
 }: {
+  course: Venue;
   initialCourse: Layout;
   art: CourseArt;
   open: boolean;
@@ -28,7 +30,7 @@ export function Editor({
 }) {
   // Keep the imported practice layout separate from the regular editor draft.
   const storageKey =
-    draftKey + (initialCourse === holes ? course.draft : ".practice");
+    draftKey + (initialCourse === course.holes ? course.draft : ".practice");
   const [draft, setDraft] = useState(() => {
     try {
       return parseLayout(localStorage.getItem(storageKey) ?? "");
@@ -120,7 +122,7 @@ export function Editor({
   const size = w / view.z / 46;
   function download() {
     const link = document.createElement("a");
-    link.download = courseId + "-course.json";
+    link.download = course.id + "-course.json";
     link.href = URL.createObjectURL(
       new Blob([serialize(draft)], { type: "application/json" }),
     );
@@ -177,7 +179,7 @@ export function Editor({
           </div>
           <svg
             ref={mapRef}
-            aria-label={"Draw on " + venue}
+            aria-label={"Draw on " + course.name}
             viewBox={`${view.x} ${view.y} ${w / view.z} ${h / view.z}`}
             style={{ aspectRatio: w / h }}
             onPointerDown={(e) => {
@@ -438,7 +440,7 @@ export function Editor({
             >
               Reset draft
             </button>
-            <button onClick={() => play(holes)}>Play original</button>
+            <button onClick={() => play(course.holes)}>Play original</button>
             <button onClick={close}>Close</button>
           </div>
         </div>

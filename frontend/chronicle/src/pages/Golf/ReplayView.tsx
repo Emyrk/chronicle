@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import {
   ArrowLeft,
   CircleAlert,
-  Flame,
+  LandPlot,
   LoaderCircle,
   Lock,
   Play,
@@ -13,15 +13,16 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/Card/Card";
 import { cn } from "@/lib/utils";
 import { CourseRoute } from "./CourseCard";
+import { CourseIcon } from "./CourseIcon";
 import { Golf } from "./Golf";
 import {
   GolfError,
   replayPath,
   replayTarget,
   request,
-  version,
   type Replay,
 } from "./rounds";
+import { publishedCourse } from "./venue";
 import type { GolfSound } from "./sound";
 
 type Recording = { username: string; replay: Replay };
@@ -43,7 +44,7 @@ export function ReplayView({ id, sound }: { id: string; sound: GolfSound }) {
     request<Recording>("rounds/" + id)
       .then((data) => {
         if (!live) return;
-        if (data.replay.course !== version)
+        if (!publishedCourse(data.replay.course))
           setError("This replay uses another course version.");
         else setRecording(data);
       })
@@ -80,9 +81,11 @@ export function ReplayView({ id, sound }: { id: string; sound: GolfSound }) {
     if (location.state?.watch) navigate(-1);
     else navigate("/golf", { replace: true });
   }
-  if (playing && recording && target) {
+  const course = recording && publishedCourse(recording.replay.course);
+  if (playing && course && target) {
     return (
       <Golf
+        course={course}
         playerSound={sound}
         leave={leave}
         session={target}
@@ -101,17 +104,24 @@ export function ReplayView({ id, sound }: { id: string; sound: GolfSound }) {
   }
   return (
     <section className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
-      <Card className="golf-lobby grid gap-0 overflow-hidden py-0 md:grid-cols-[1fr_minmax(17rem,24rem)]">
+      <Card
+        className="golf-glow grid gap-0 overflow-hidden py-0 md:grid-cols-[1fr_minmax(17rem,24rem)]"
+        data-course={course?.key}
+      >
         <div className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10">
           <p className="flex items-center gap-2 text-sm font-medium text-amber-400">
-            <Flame size={18} aria-hidden="true" />
-            Chronicle Golf
+            {course ? (
+              <CourseIcon course={course} size={18} />
+            ) : (
+              <LandPlot size={18} aria-hidden="true" />
+            )}
+            Azeroth Golf Club
           </p>
           <h1 className="mt-3 font-wow text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Golf replay
           </h1>
           <p className="mt-2 font-serif text-sm italic text-muted-foreground sm:text-base">
-            Ragefire Chasm
+            {course?.name}
           </p>
           <div className="mt-7 flex max-w-lg flex-col gap-4 md:mt-auto md:pt-10">
             {login ? (
@@ -201,7 +211,7 @@ export function ReplayView({ id, sound }: { id: string; sound: GolfSound }) {
             </Button>
           </div>
         </div>
-        <CourseRoute />
+        {course && <CourseRoute course={course} />}
       </Card>
     </section>
   );

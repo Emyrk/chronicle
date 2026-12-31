@@ -32,6 +32,50 @@ FROM (
 WHERE NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = best.user_id)
 ORDER BY best.score, best.started_at, best.id LIMIT 100;
 
+-- name: GolfTotalLeaderboard :many
+-- Sums each player's best round per course. Only players with a valid round on
+-- every course qualify. Ranks cover the whole field, before the limit.
+SELECT total.rank::int AS rank, u.username, total.score::int AS score,
+       total.scores::jsonb AS scores, (total.user_id = sqlc.arg(viewer)::uuid)::bool AS mine
+FROM (
+  SELECT best.user_id, sum(best.score) AS score,
+         jsonb_object_agg(best.course, best.score) AS scores,
+         max(best.started_at) AS completed_at,
+         rank() OVER (ORDER BY sum(best.score)) AS rank
+  FROM (
+    SELECT DISTINCT ON (g.course, g.user_id) g.user_id, g.course, g.score, g.started_at
+    FROM golf_rounds g
+    WHERE g.course = ANY(sqlc.arg(courses)::text[]) AND g.state = 'finished'
+    AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
+    ORDER BY g.course, g.user_id, g.score, g.started_at, g.id
+  ) best
+  GROUP BY best.user_id HAVING count(*) = cardinality(sqlc.arg(courses)::text[])
+) total JOIN users u ON u.id = total.user_id
+ORDER BY total.score, total.completed_at, total.user_id LIMIT sqlc.arg(max_rows)::int;
+
+-- name: GolfCourseLeaders :many
+-- The first three places on every course in one read, for course previews.
+SELECT ranked.course, ranked.rank::int AS rank, u.username, ranked.score::int AS score,
+       (ranked.user_id = sqlc.arg(viewer)::uuid)::bool AS mine
+FROM (
+  SELECT best.course, best.user_id, best.score,
+         rank() OVER (PARTITION BY best.course ORDER BY best.score) AS rank,
+         row_number() OVER (PARTITION BY best.course ORDER BY best.score, best.started_at, best.id) AS place
+  FROM (
+    SELECT DISTINCT ON (g.course, g.user_id) g.course, g.user_id, g.score, g.started_at, g.id
+    FROM golf_rounds g
+    WHERE g.course = ANY(sqlc.arg(courses)::text[]) AND g.state = 'finished'
+    AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
+    ORDER BY g.course, g.user_id, g.score, g.started_at, g.id
+  ) best
+) ranked JOIN users u ON u.id = ranked.user_id
+WHERE ranked.place <= 3
+ORDER BY ranked.course, ranked.place;
+
+-- name: GolfBests :many
+SELECT course, min(score)::int AS score FROM golf_rounds
+WHERE user_id = $1 AND state = 'finished' GROUP BY course;
+
 -- name: GolfResults :many
 SELECT g.id, u.username, g.score, g.attempt, g.play_day
 FROM golf_rounds g JOIN users u ON u.id = g.user_id
@@ -54,7 +98,7 @@ AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id IN (golf_rounds.user_i
 ON CONFLICT DO NOTHING;
 
 -- name: GolfReports :many
-SELECT g.id, g.user_id, u.username, g.score, count(*) AS reports
+SELECT g.id, g.user_id, u.username, g.course, g.score, count(*) AS reports
 FROM golf_reports r JOIN golf_rounds g ON g.id = r.round_id JOIN users u ON u.id = g.user_id
 WHERE g.state = 'finished' AND NOT EXISTS (SELECT 1 FROM golf_bans b WHERE b.user_id = g.user_id)
 GROUP BY g.id, u.username ORDER BY reports DESC, g.id LIMIT 100;

@@ -23,6 +23,31 @@ export type Entry = {
   mine?: boolean;
   attempt: number;
 };
+export type Standing = Entry | Pick<Entry, "username" | "score">;
+/** One player's best scores added together, keyed by course version. */
+export type Total = {
+  rank: number;
+  username: string;
+  score: number;
+  scores: Record<string, number>;
+  mine: boolean;
+};
+/** A row on a preview. Ranks come from the server, so ties are shared. */
+export type Leader = Pick<Total, "rank" | "username" | "score" | "mine">;
+export type Leaders = {
+  overall: Leader[];
+  courses: Partial<Record<string, Leader[]>>;
+};
+/** One player's day on one course, and their best score there. */
+export type CourseStatus = {
+  remaining: number;
+  attempts: Attempt[];
+  best: number | null;
+};
+export type Status = {
+  reset_at: string;
+  courses: Partial<Record<string, CourseStatus>>;
+};
 export type Session =
   | { mode: "practice" }
   | { mode: "ranked"; round: Attempt; log: Replay }
@@ -34,7 +59,10 @@ export type Session =
       stroke: number;
       id: string;
     };
-export const version = "rfc-v1";
+export function toPar(score: number, par: number) {
+  if (score === par) return "Even";
+  return score < par ? "−" + (par - score) : "+" + (score - par);
+}
 export function progress(log: Replay) {
   const scores: number[] = [];
   for (const shots of log.holes) {
@@ -48,9 +76,9 @@ export function progress(log: Replay) {
 export function storageKey(id: string) {
   return "golf.ranked." + id;
 }
-export function resume(id: string): Replay {
+export function resume({ id, course }: Attempt): Replay {
   const stored = localStorage.getItem(storageKey(id));
-  return stored ? JSON.parse(stored) : { course: version, holes: [] };
+  return stored ? JSON.parse(stored) : { course, holes: [] };
 }
 export class GolfError extends Error {
   readonly status: number;

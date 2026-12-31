@@ -48,7 +48,16 @@ const pendingAbort = new Promise((resolve) => {
 let replay;
 let guest = true;
 await page.route("**/api/v1/golf/**", async (route) => {
-  const path = route.request().url().split("/golf/")[1];
+  const [path, query = ""] = route
+    .request()
+    .url()
+    .split("/golf/")[1]
+    .split("?");
+  const params = new URLSearchParams(query);
+  if (path === "leaderboard/top")
+    return route.fulfill({ json: { overall: [], courses: {} } });
+  if (["leaderboard", "results", "rounds"].includes(path))
+    assert.equal(params.get("course"), round.course);
   if (guest && path === "leaderboard")
     return route.fulfill({ json: [{ username: "Eagle", score: 24 }] });
   if (guest) return route.fulfill({ status: 401 });
@@ -63,13 +72,17 @@ await page.route("**/api/v1/golf/**", async (route) => {
   if (path === "status")
     return route.fulfill({
       json: {
-        remaining: 3 - attempts,
         reset_at: new Date(Date.now() + 3600000).toISOString(),
-        attempts: active ? [round] : [],
-        course: round.course,
+        courses: {
+          [round.course]: {
+            remaining: 3 - attempts,
+            attempts: active ? [round] : [],
+            best: null,
+          },
+        },
       },
     });
-  if (path === "results?page=1" || path === "results?page=2")
+  if (path === "results")
     return route.fulfill({
       json: {
         rounds: [
@@ -77,11 +90,11 @@ await page.route("**/api/v1/golf/**", async (route) => {
             id: round.id,
             score: 80,
             username: "Birdie",
-            play_day: path.endsWith("1") ? "2026-12-29" : "2026-12-18",
+            play_day: params.get("page") === "1" ? "2026-12-29" : "2026-12-18",
             attempt: 2,
           },
         ],
-        more: path.endsWith("1"),
+        more: params.get("page") === "1",
       },
     });
   if (path === "leaderboard")
@@ -134,6 +147,11 @@ try {
     (process.argv[2] ?? "http://localhost:5173/golf") + "?edit=1&course=mc",
     { waitUntil: "commit" },
   );
+  // Editor parameters must not reach the public club.
+  await page.getByRole("heading", { name: "Azeroth Golf Club" }).waitFor();
+  assert.equal(await page.getByText("Molten Core").count(), 0);
+  await page.getByRole("link", { name: "Ragefire Chasm", exact: true }).click();
+  await page.waitForURL("**/golf/courses/ragefire-chasm");
   await page.getByText("Sign in to play ranked").waitFor();
   await page.getByText("Eagle", { exact: true }).waitFor();
   assert.equal(await page.getByRole("button", { name: "Watch" }).count(), 0);
@@ -326,6 +344,7 @@ try {
   await page.getByText("Ranked · 80 strokes recorded").waitFor();
   assert.deepEqual(replay.holes, holes);
   await click("Leaderboard");
+  await page.waitForURL("**/golf/leaderboards/ragefire-chasm");
   await page.getByText("Birdie", { exact: true }).waitFor();
   assert.equal(await page.getByTitle("Report suspicious round").count(), 0);
   await page.getByRole("tab", { name: "My results" }).click();
@@ -383,6 +402,7 @@ try {
     window.outputs.every((meter) => meter.context.state === "closed"),
   );
   await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole("link", { name: "Play Ragefire Chasm" }).click();
   await click("Play ranked");
   await page.locator(".swing").waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -452,6 +472,7 @@ try {
   await page.goto(view + "?hole=9");
   await page.getByText(/doesn’t exist/).waitFor();
   await page.goBack();
+  await page.getByRole("link", { name: "Ragefire Chasm", exact: true }).click();
   await page.getByText("All rounds played").waitFor();
   assert.equal(attempts, 3);
   assert.deepEqual(errors, []);

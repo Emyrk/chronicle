@@ -30,7 +30,7 @@ func (api *API) golfRoutes(r chi.Router) {
 	r.With(api.Auth.Authenticated(true)).Get("/leaderboard", func(w http.ResponseWriter, r *http.Request) {
 		state := chronauth.AuthenticationState(r)
 		if state == nil || state.Error != nil || state.Claims == nil {
-			rows, err := golf.Leaderboard(r.Context(), uuid.Nil)
+			rows, err := golf.Leaderboard(r.Context(), uuid.Nil, golfCourse(r))
 			type standing struct {
 				Username string `json:"username"`
 				Score    int32  `json:"score"`
@@ -42,11 +42,20 @@ func (api *API) golfRoutes(r chi.Router) {
 			golfResponse(w, r, public, err)
 			return
 		}
-		rows, err := golf.Leaderboard(r.Context(), golfUser(r))
+		rows, err := golf.Leaderboard(r.Context(), golfUser(r), golfCourse(r))
 		if rows == nil {
 			rows = []database.GolfLeaderboardRow{}
 		}
 		golfResponse(w, r, rows, err)
+	})
+
+	r.With(api.Auth.Authenticated(true)).Get("/leaderboard/total", func(w http.ResponseWriter, r *http.Request) {
+		rows, err := golf.TotalLeaderboard(r.Context(), golfViewer(r))
+		golfResponse(w, r, rows, err)
+	})
+	r.With(api.Auth.Authenticated(true)).Get("/leaderboard/top", func(w http.ResponseWriter, r *http.Request) {
+		leaders, err := golf.Leaders(r.Context(), golfViewer(r))
+		golfResponse(w, r, leaders, err)
 	})
 
 	r = r.With(api.Auth.Authenticated(false))
@@ -55,7 +64,7 @@ func (api *API) golfRoutes(r chi.Router) {
 		golfResponse(w, r, status, err)
 	})
 	r.Post("/rounds", func(w http.ResponseWriter, r *http.Request) {
-		round, err := golf.Start(r.Context(), golfUser(r))
+		round, err := golf.Start(r.Context(), golfUser(r), golfCourse(r))
 		golfResponse(w, r, round, err)
 	})
 	r.Get("/results", func(w http.ResponseWriter, r *http.Request) {
@@ -68,7 +77,7 @@ func (api *API) golfRoutes(r chi.Router) {
 				return
 			}
 		}
-		results, err := golf.Results(r.Context(), golfUser(r), int32(page))
+		results, err := golf.Results(r.Context(), golfUser(r), golfCourse(r), int32(page))
 		golfResponse(w, r, results, err)
 	})
 	r.Get("/rounds/{id}", golfID(func(w http.ResponseWriter, r *http.Request, id uuid.UUID) {
@@ -108,6 +117,22 @@ func golfUser(r *http.Request) uuid.UUID {
 	return chronauth.MustAuthenticatedClaims(r.Context()).Subject
 }
 
+// golfViewer is the signed-in player, or nil for a guest.
+func golfViewer(r *http.Request) uuid.UUID {
+	if state := chronauth.AuthenticationState(r); state != nil && state.Error == nil && state.Claims != nil {
+		return golfUser(r)
+	}
+	return uuid.Nil
+}
+
+// Clients that predate course selection omit the course and get the original.
+func golfCourse(r *http.Request) string {
+	if course := r.URL.Query().Get("course"); course != "" {
+		return course
+	}
+	return servicegolf.DefaultCourse
+}
+
 func golfID(next func(http.ResponseWriter, *http.Request, uuid.UUID)) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := uuid.Parse(chi.URLParam(r, "id"))
@@ -138,6 +163,9 @@ func golfResponse(w http.ResponseWriter, r *http.Request, value any, err error) 
 	case errors.Is(err, servicegolf.ErrReplay):
 		status = http.StatusBadRequest
 		err = servicegolf.ErrReplay
+	case errors.Is(err, servicegolf.ErrCourse):
+		status = http.StatusBadRequest
+		err = servicegolf.ErrCourse
 	case errors.Is(err, servicegolf.ErrBanned):
 		status = http.StatusForbidden
 		err = servicegolf.ErrBanned

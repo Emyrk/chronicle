@@ -1,7 +1,7 @@
 import type { GolfSound } from "./sound";
 import type { Shot } from "./rounds";
 import { overheadMap } from "./overheadMap";
-import { course, defaults } from "./venue";
+import type { Venue } from "./venue";
 import * as T from "three";
 import { measure } from "./rangefinder";
 import { markers } from "./markers";
@@ -37,6 +37,7 @@ export function game(
   angleLabel: HTMLSpanElement,
   report: (score: Score) => void,
   sound: GolfSound,
+  course: Venue,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   let resolution = Math.min(1.5, devicePixelRatio);
@@ -48,7 +49,7 @@ export function game(
   scene.add(new T.HemisphereLight(0xffedda, 0xff8030, 2.4));
   let ground: Ground;
   let cameraFraction: (ball: T.Vector3, eye: T.Vector3) => number;
-  let holes = defaults;
+  let holes = course.holes;
   let { cup, tee } = holes[0];
   let holeIndex = 0;
   let recap = "";
@@ -602,7 +603,7 @@ export function game(
   return {
     async load() {
       const { terrain } = await import("./terrain");
-      const site = await terrain();
+      const site = await terrain(course);
       if (disposed) return;
       world = site.world;
       const terrainUrl =

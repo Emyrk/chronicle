@@ -143,19 +143,23 @@
   );
 }
 
-/* Lobby: a single ember glow behind the course, on Chronicle surfaces. */
-.golf-lobby {
+/* A single glow in the course's light, on Chronicle surfaces. */
+.golf-glow {
+  --glow: var(--color-orange-600);
   background-image: radial-gradient(
     ellipse 75% 100% at 100% 60%,
-    color-mix(in srgb, var(--color-orange-600) 24%, transparent),
+    color-mix(in srgb, var(--glow) 24%, transparent),
     transparent
   );
 }
+.golf-glow[data-course="deadmines"] {
+  --glow: var(--color-teal-600);
+}
 @media (max-width: 767px) {
-  .golf-lobby {
+  .golf-glow {
     background-image: radial-gradient(
       ellipse 110% 50% at 70% 100%,
-      color-mix(in srgb, var(--color-orange-600) 26%, transparent),
+      color-mix(in srgb, var(--glow) 26%, transparent),
       transparent
     );
   }

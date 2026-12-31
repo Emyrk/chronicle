@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   replayPath,
   replayTarget,
   progress,
-  version,
+  resume,
+  toPar,
   type Shot,
 } from "./rounds";
 
@@ -21,7 +22,7 @@ describe("ranked scorecard recovery", () => {
     const sunk = { ...shot, result: "sunk" } as const;
     expect(
       progress({
-        course: version,
+        course: "rfc-v1",
         holes: [[sunk], [{ ...shot, result: "lava" }, shot, sunk], [shot]],
       }),
     ).toEqual([1, 4]);
@@ -30,7 +31,7 @@ describe("ranked scorecard recovery", () => {
   it("caps the score when a penalty takes a hole over ten", () => {
     expect(
       progress({
-        course: version,
+        course: "rfc-v1",
         holes: [[...Array(9).fill(shot), { ...shot, result: "lost" }]],
       }),
     ).toEqual([10]);
@@ -39,7 +40,7 @@ describe("ranked scorecard recovery", () => {
 
 describe("replay links", () => {
   const log = {
-    course: version,
+    course: "rfc-v1",
     holes: [[shot], [{ ...shot, result: "lava" as const }, shot]],
   };
   it("uses one-based holes and actual swings, including after penalties", () => {
@@ -68,4 +69,33 @@ describe("replay links", () => {
   ])("rejects an invalid target %s", (search) => {
     expect(replayTarget(new URLSearchParams(search), log)).toBeNull();
   });
+});
+describe("resuming a round", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const round = {
+    id: "one",
+    course: "deadmines-v1",
+    attempt: 1,
+    state: "active",
+  };
+  it("logs new shots against the course of the round", () => {
+    vi.stubGlobal("localStorage", { getItem: () => null });
+    expect(resume(round)).toEqual({ course: "deadmines-v1", holes: [] });
+  });
+  it("restores the saved shots", () => {
+    const log = { course: "deadmines-v1", holes: [[shot]] };
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) =>
+        key === "golf.ranked.one" ? JSON.stringify(log) : null,
+    });
+    expect(resume(round)).toEqual(log);
+  });
+});
+
+it("scores against par", () => {
+  expect([30, 27, 24].map((score) => toPar(score, 27))).toEqual([
+    "+3",
+    "Even",
+    "−3",
+  ]);
 });

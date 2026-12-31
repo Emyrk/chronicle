@@ -59,8 +59,8 @@ export function AbortRound({
             Abort ranked round {round.attempt}?
           </AlertDialog.Title>
           <AlertDialog.Description className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            This round still counts toward your three daily attempts. You can’t
-            resume it or post a score after you abort.
+            This round still counts toward your three daily attempts on this
+            course. You can’t resume it or post a score after you abort.
           </AlertDialog.Description>
           {failed && (
             <p role="alert" className="mt-3 text-sm text-destructive">

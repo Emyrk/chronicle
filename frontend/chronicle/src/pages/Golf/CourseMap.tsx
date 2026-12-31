@@ -1,4 +1,3 @@
-import { venue } from "./venue";
 import { useState } from "react";
 import type { holes as defaults } from "./course";
 import type { terrain } from "./terrain";
@@ -8,6 +7,7 @@ export type CourseArt = NonNullable<
 > & { terrainUrl?: string };
 
 export function CourseMap({
+  venue,
   holes,
   edit,
   art,
@@ -15,6 +15,7 @@ export function CourseMap({
   open,
   close,
 }: {
+  venue: string;
   holes: typeof defaults;
   edit?: () => void;
   art: CourseArt;

@@ -27,7 +27,7 @@ import (
 func (s *Service) golfOG(r *http.Request) *frontend.OGData {
 	return &frontend.OGData{
 		Title:       "Azeroth Golf Club",
-		Description: "Play golf in World of Warcraft dungeons. Practice as much as you like or play up to three ranked rounds a day.",
+		Description: "Play golf in World of Warcraft dungeons. Practice as much as you like or play up to three ranked rounds a day on each course.",
 		URL:         s.canonical.URL(r),
 		ImageURL:    s.ogImageURL(r, "golf", nil),
 	}

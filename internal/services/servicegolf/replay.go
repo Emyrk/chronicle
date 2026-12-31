@@ -1,29 +1,16 @@
 package servicegolf
 
 import (
-	"encoding/json"
 	"errors"
 	"math"
-
-	golfcourse "github.com/Emyrk/chronicle/frontend/chronicle/src/pages/Golf"
 )
 
-// Bump when changing the published layout or simulation rules.
-const Course = "rfc-v1"
 const strokeLimit = 10
 
 var ErrReplay = errors.New("invalid or incomplete golf replay")
 
 type point struct{ X, Y float64 }
 type hole struct{ Tee, Cup point }
-
-func layout() []hole {
-	var course struct{ Holes []hole }
-	if err := json.Unmarshal([]byte(golfcourse.RagefireChasm), &course); err != nil || len(course.Holes) != 8 {
-		panic("invalid embedded Ragefire Chasm course")
-	}
-	return course.Holes
-}
 
 type Replay struct {
 	Course string   `json:"course"`
@@ -61,8 +48,9 @@ func (s Shot) valid() bool {
 
 // score checks the shape and rules of a round. It deliberately does not
 // reproduce terrain physics. A plausible fabricated shot can pass these checks.
-func (r Replay) score(holes []hole) (int32, error) {
-	if r.Course != Course || len(r.Holes) != len(holes) {
+func (r Replay) score() (int32, error) {
+	holes, ok := courses[r.Course]
+	if !ok || len(r.Holes) != len(holes) {
 		return 0, ErrReplay
 	}
 	var total int32
