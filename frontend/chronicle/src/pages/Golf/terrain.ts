@@ -6,7 +6,7 @@ import {
   dungeonMeshLiquid,
 } from "../Instance/EventsPanels/Map/dungeonMeshes";
 import { courseMapData } from "./courseMapData";
-import { molten } from "./venue";
+import { course, molten } from "./venue";
 
 export async function terrain() {
   const { mesh, icons, tee, yards, map } = await courseMapData();
@@ -65,13 +65,41 @@ export async function terrain() {
     ballHeight = floorHint,
   ) {
     const normal = new T.Vector3(0, 1, 0);
-    let y = highest(caves, x, z, normal);
+    // In Deadmines the foundry arch spans a drop and ship beams span
+    // open water. Probe from the top of the flying ball so overhead
+    // geometry cannot become a ledge. The forward ray still hits posts.
+    const ceiling =
+      course.key === "deadmines" &&
+      floorHint !== undefined &&
+      ballHeight !== undefined &&
+      ballHeight > floorHint + radius
+        ? (tee.y + (ballHeight + 2 * radius) * yards) * scale
+        : floorProbeHeight;
+    // The lower docks south of the ship span 7.51–9.70 m. For low
+    // shots, probe from just above the planks so their actual footprint
+    // acts as a solid ledge, leaving gaps between platforms open.
+    const lowerDocks =
+      course.key === "deadmines" &&
+      x >= -11 &&
+      x <= 64 &&
+      z >= -148 &&
+      z <= -35 &&
+      ballHeight !== undefined &&
+      ballHeight < 9.75;
+    let y = highest(
+      caves,
+      x,
+      z,
+      normal,
+      lowerDocks ? (tee.y + 9.75 * yards) * scale : ceiling,
+    );
     // A ray from the sky can hit an arch spanning a continuous lower path.
     // Probe again just above the previous floor and follow that path, keeping solid ledges
     // when there is no supporting floor directly below the obstruction.
     if (
       floorHint !== undefined &&
       ballHeight !== undefined &&
+      !(lowerDocks && y >= 7.5) &&
       y > ballHeight + 2 * radius
     ) {
       const lowerNormal = new T.Vector3();
@@ -99,24 +127,40 @@ export async function terrain() {
     origin.y += radius;
     origin.multiplyScalar(yards).add(tee).multiplyScalar(scale);
     direction.subVectors(to, from);
-    let nearest = (direction.length() + radius) * yards * scale;
+    const travel = direction.length() * yards * scale;
     direction.normalize();
     let wall: T.Vector3 | undefined;
-    for (const part of caves) {
-      ray.set(origin, direction).applyMatrix4(part.inverse);
-      const hit = part.bvh.raycastFirst(ray, T.DoubleSide);
-      if (!hit?.face) continue;
-      const distance = hit.point
-        .applyMatrix4(part.mesh.matrixWorld)
-        .distanceTo(origin);
-      if (distance > nearest) continue;
-      const n = hit.face.normal
-        .clone()
-        .transformDirection(part.mesh.matrixWorld);
-      // Slopes and cup edges are handled by the vertical ground probe.
-      if (Math.abs(n.y) > 0.65) continue;
-      wall = n.setY(0).normalize();
-      nearest = distance;
+    let nearest = travel + radius * yards * scale;
+    function sweep(underside: boolean) {
+      for (const part of caves) {
+        ray.set(origin, direction).applyMatrix4(part.inverse);
+        const hit = part.bvh.raycastFirst(ray, T.DoubleSide);
+        if (!hit?.face) continue;
+        const distance = hit.point
+          .applyMatrix4(part.mesh.matrixWorld)
+          .distanceTo(origin);
+        if (distance > nearest) continue;
+        const n = hit.face.normal
+          .clone()
+          .transformDirection(part.mesh.matrixWorld);
+        if (underside) {
+          if (n.y >= -0.65 || n.dot(direction) >= 0) continue;
+          wall = n;
+        } else {
+          // The vertical ground probe handles slopes and cup edges.
+          if (Math.abs(n.y) > 0.65) continue;
+          wall = n.setY(0).normalize();
+        }
+        nearest = distance;
+      }
+    }
+    sweep(false);
+    // Sweep the top of a rising ball against dock undersides. Keep the
+    // vertical normal so contact sends the ball back down.
+    if (course.key === "deadmines" && direction.y > 0) {
+      origin.y += radius * yards * scale;
+      nearest = Math.min(nearest, travel);
+      sweep(true);
     }
     return wall;
   }
