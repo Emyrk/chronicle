@@ -142,6 +142,7 @@ export function AdSlot({
   availableHeight,
   renderFallback,
   previewFallback = false,
+  mobileBannerControl,
   className,
 }: {
   /** Stable hyphenated identifier; use kebab-case for reporting and placement-specific policy. */
@@ -166,6 +167,7 @@ export function AdSlot({
   renderFallback?: AdFallbackRenderer
   /** In local ad-preview mode, show the fallback instead of the provider placeholder. */
   previewFallback?: boolean
+  mobileBannerControl?: ReactNode
   className?: string
 }) {
   const adSiteConfig = useAdSiteConfig()
@@ -216,6 +218,7 @@ export function AdSlot({
   // Grid cards let the fallback fill the cell like its neighbours; only a
   // rendered creative needs the fixed frame and the advertisement label.
   const fallbackFillsCell = format === "card" && fallbackVisible
+  const mobileBannerVisible = format === "mobile-banner" && (showPreview || liveCreativeRendered)
   const showAdLabel = !fallbackFillsCell && format !== "mobile-banner"
 
   useEffect(() => {
@@ -292,7 +295,8 @@ export function AdSlot({
       data-ad-rendered={!showPreview && !showDemo ? liveCreativeRendered : undefined}
       data-ad-request-state={!showPreview && !showDemo ? requestState : undefined}
     >
-      <div className={cn(fallbackFillsCell && "h-full w-full")}>
+      <div className={cn(fallbackFillsCell && "h-full w-full", format === "mobile-banner" && "min-w-0")}>
+        {mobileBannerVisible && mobileBannerControl}
         {showAdLabel && (adSiteConfig?.billing_enabled ? (
           <Link
             to={session ? "/account/billing" : "/supporter"}
@@ -371,6 +375,8 @@ export function AdSlot({
                       "!bg-transparent [&>iframe]:!bg-transparent",
                       liveCreativeRendered ? "opacity-100" : "pointer-events-none opacity-0",
                     ),
+              mobileBannerVisible && "pointer-events-auto",
+              format === "mobile-banner" && showPreview && "bg-muted",
               format === "sidebar" && "flex justify-center",
               (showPreview || showDemo || format !== "responsive") && frameClasses[format],
               (format === "card" || format === "adaptive") && (compactCard ? "h-[100px]" : "h-[250px]"),
