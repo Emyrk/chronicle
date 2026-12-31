@@ -302,7 +302,7 @@
     justify-items: start;
     gap: 8px;
   }
-  .golf-player.golf .golf-exit button {
+  .golf-player.golf .golf-exit button:first-child {
     width: var(--exit-width);
     padding: 0;
     white-space: nowrap;

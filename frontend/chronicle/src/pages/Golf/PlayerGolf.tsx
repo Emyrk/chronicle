@@ -1,3 +1,5 @@
+import { useNavigate, useParams } from "react-router-dom";
+import { ReplayView } from "./ReplayView";
 import { GolfSound } from "./sound";
 import { AbortRound } from "./AbortRound";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,7 +23,7 @@ import {
   resume,
   type Attempt,
   type Entry,
-  type Replay,
+  replayPath,
   type Session,
 } from "./rounds";
 import "./player.css";
@@ -41,8 +43,13 @@ function toPar(score: number) {
   return score < par ? "−" + (par - score) : "+" + (score - par);
 }
 export default function PlayerGolf() {
+  const { game_uuid: id } = useParams();
+  const navigate = useNavigate();
   const [sound] = useState(() => new GolfSound());
   useEffect(() => () => sound.dispose(), [sound]);
+  useEffect(() => {
+    if (!id) sound.dispose();
+  }, [sound, id]);
   const [session, setSession] = useState<Session>();
   const [status, setStatus] = useState<Status>();
   const [view, setView] = useState("all");
@@ -57,7 +64,7 @@ export default function PlayerGolf() {
   const [refresh, setRefresh] = useState(0);
   const active = status?.attempts.find((a) => a.state === "active");
   useEffect(() => {
-    if (session) return;
+    if (session || id) return;
     document.title = "Ragefire Chasm • Chronicle Golf";
     let live = true;
     setStatus(undefined);
@@ -82,9 +89,9 @@ export default function PlayerGolf() {
     return () => {
       live = false;
     };
-  }, [session, refresh]);
+  }, [id, session, refresh]);
   useEffect(() => {
-    if (session) return;
+    if (session || id) return;
     let live = true;
     setBoard(undefined);
     setResultsError("");
@@ -112,15 +119,15 @@ export default function PlayerGolf() {
     return () => {
       live = false;
     };
-  }, [session, refresh, personal, page]);
+  }, [id, session, refresh, personal, page]);
   useEffect(() => {
-    if (!status || session) return;
+    if (!status || session || id) return;
     const timer = setTimeout(
       () => setRefresh((n) => n + 1),
       Math.max(1000, Date.parse(status.reset_at) - Date.now() + 500),
     );
     return () => clearTimeout(timer);
-  }, [status, session]);
+  }, [status, session, id]);
   async function run(action: () => Promise<void>) {
     setBusy(true);
     setMessage("");
@@ -146,6 +153,7 @@ export default function PlayerGolf() {
     setSession(undefined);
     setStatus(undefined);
   }
+  if (id) return <ReplayView key={id} id={id} sound={sound} />;
   if (session)
     return <Golf playerSound={sound} session={session} leave={leave} />;
   return (
@@ -424,25 +432,12 @@ export default function PlayerGolf() {
                                   size="sm"
                                   title={"Watch " + entry.username}
                                   disabled={busy}
-                                  onClick={() =>
-                                    run(async () => {
-                                      // Unlock on the Watch gesture, before awaiting the recording.
-                                      sound.unlock();
-                                      const { replay } = await request<{
-                                        replay: Replay;
-                                      }>("rounds/" + round.id);
-                                      if (replay.course !== version)
-                                        throw new GolfError(
-                                          400,
-                                          "This replay uses another course version.",
-                                        );
-                                      setSession({
-                                        mode: "watch",
-                                        log: replay,
-                                        entry: round,
-                                      });
-                                    })
-                                  }
+                                  onClick={() => {
+                                    sound.unlock();
+                                    navigate(replayPath(round.id, 1), {
+                                      state: { watch: true },
+                                    });
+                                  }}
                                 >
                                   <CirclePlay size={18} /> Watch
                                 </Button>
