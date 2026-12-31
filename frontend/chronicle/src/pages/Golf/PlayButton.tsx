@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import type { Lobby } from "./lobby";
+import { prerequisite, type Lobby } from "./lobby";
 import type { Course } from "./venue";
 
 /** Starts or resumes this course's ranked round. Guests can only sign in. */
@@ -26,7 +26,12 @@ export function PlayButton({
     <Button
       size="lg"
       className="w-full sm:flex-1"
-      disabled={busy || !today || (!active && !today.remaining)}
+      disabled={
+        busy ||
+        !!prerequisite(course, status) ||
+        !today ||
+        (!active && !today.remaining)
+      }
       onClick={() => play(course)}
     >
       <Play size={18} />
