@@ -89,6 +89,17 @@ class WrathAdtTest(unittest.TestCase):
             with self.subTest(bytes=len(b)), self.assertRaisesRegex(ValueError, "MH2O"):
                 adt2obj.read_mh2o(b, 0, len(b), [{"x0": 2400, "y0": 100}] * 256)
 
+    def test_split_water_allows_flat_liquid_object_only(self):
+        b = water_payload(fmt=42)
+        qs = adt2obj.read_mh2o(b, 0, len(b), [{"x0": 2400, "y0": 100}] * 256, allow_liquid_object=True)
+        self.assertEqual(len(qs[0][1]), 1)
+        self.assertEqual({p[2] for p in qs[0][1][0]}, {420})
+        # Non-flat LiquidObject still fails closed
+        buf = bytearray(b)
+        struct.pack_into("<ff", buf, 256 * 12 + 4, 419.0, 421.0)
+        with self.assertRaisesRegex(ValueError, "LiquidObject"):
+            adt2obj.read_mh2o(bytes(buf), 0, len(buf), [{"x0": 2400, "y0": 100}] * 256, allow_liquid_object=True)
+
     def test_archive_profiles_preserve_legacy_and_patch_precedence(self):
         paths = ["/client/patch-2.MPQ", "/client/lichking.MPQ", "/client/terrain.MPQ",
                  "/client/common.MPQ", "/client/patch.MPQ", "/client/common-2.MPQ"]

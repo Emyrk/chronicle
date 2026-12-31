@@ -79,9 +79,12 @@ def quad_is_hole(c, i, j):
     return (c["holes_lo"] >> ((i // 2) * 4 + (j // 2))) & 1
 
 
-def read_mh2o(buf, off, size, chunk_list):
+def read_mh2o(buf, off, size, chunk_list, allow_liquid_object=False):
     """Read height/depth (format 0) liquids, rejecting unsupported or corrupt data.
 
+    In modern split ADTs (allow_liquid_object=True), lvf >= 42 is a LiquidObjectRec ID
+    rather than a legacy vertex format; flat layers (minh == maxh) use their explicit
+    constant height without guessing vertex layouts.
     Zeroes outside active quads are legal. Never guess an active height from the
     layer's mean or treat an unsupported vertex format as float heights.
     """
@@ -104,13 +107,18 @@ def read_mh2o(buf, off, size, chunk_list):
         for layer in range(nlayers):
             o = off + oi + 24 * layer
             ltype, lvf, minh, maxh, xoff, yoff, w, h, obits, overt = struct.unpack_from("<HHffBBBBII", buf, o)
-            if lvf != 0:
+            is_liquid_object = allow_liquid_object and lvf >= 42
+            if lvf != 0 and not is_liquid_object:
                 raise ValueError("unsupported MH2O vertex format %d" % lvf)
             if not (math.isfinite(minh) and math.isfinite(maxh) and minh <= maxh
                     and 0 < w <= 8 and 0 < h <= 8 and xoff + w <= 8 and yoff + h <= 8):
                 raise ValueError("malformed MH2O dimensions/heights")
             n = (w + 1) * (h + 1)
-            if overt:
+            if is_liquid_object:
+                if minh != maxh:
+                    raise ValueError("unsupported MH2O LiquidObject %d with varying heights" % lvf)
+                heights = np.full(n, minh)
+            elif overt:
                 # Format 0 contains float heights followed by one depth byte per vertex.
                 if overt < 256 * 12:
                     raise ValueError("malformed MH2O vertex offset")
@@ -734,7 +742,8 @@ def main():
         # water
         if root["mh2o"]:
             quads = []
-            for ci, qs in read_mh2o(*root["mh2o"], root["chunks"]):
+            for ci, qs in read_mh2o(*root["mh2o"], root["chunks"],
+                                    allow_liquid_object=(layout == "split")):
                 if meshes[ci] is None:
                     continue
                 quads += qs

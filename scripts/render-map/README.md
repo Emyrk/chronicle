@@ -414,13 +414,24 @@ For an existing local WMO-format OBJ, `export_glb.py --keep-walls` retains steep
 open-top GLB and height pass use the same rule. Check `support_cull.extra_wall_faces`
 in `height.json`. The default cut is unchanged.
 
-Use `--match-frame /path/to/previous/height.json` to reject changes to source bounds,
-centring offset, floor ID or map rotation before writing a GLB. This checks the coordinate
-frame only. Added geometry can still affect height queries and visibility. Compare recorded
-positions in the viewer before changing any shared map.
+For terrain exports (`--kind terrain --roof-cull`), `--keep-walls` raises `roof_cull`'s
+wall-slope cutoff from `abs(normal.z) <= 0.25` to `abs(normal.z) <= 0.5` so sloped cave and
+building walls over interior floors survive while flatter roofs/ceilings (`abs(normal.z) > 0.5`)
+are still removed. Check `support_cull.roof.extra_wall_faces` in `height.json`.
+
+To keep all tunnel walls and ceilings visible for interior/golf views without putting units
+or balls on top of roofs, pass `--nonwalkable-ceilings` with `--kind terrain --roof-cull`.
+Culled roof/ceiling faces are exported in a separate `ceilings` node carrying glTF
+`extras: {"chronicleWalkable": false}` (preserve with `gltfpack -ke` when compressing);
+walkable bounds, centering, and `height.png` stay identical to the open-top baseline.
+
+Use `--match-frame /path/to/previous/height.json` (WMO or terrain) to reject changes to source
+bounds, centring offset, terrain `frame_world`, floor ID or map rotation before writing a GLB.
+This checks the coordinate frame only. Added geometry can still affect height queries and
+visibility. Compare recorded positions in the viewer before changing any shared map.
 
 Run `bash tests/check_wall_export.sh` with Blender 4.3 on PATH (or set `BLENDER`) to check
-the two modes on a synthetic room and exercise mismatched frames.
+both WMO and terrain wall modes and exercise mismatched frames.
 
 Knobs: `--wall-cap`, `--undercut-cap`, `--seed-min-area`, `--rest-tol`, `--prop-max-height`,
 `--island-depth`, `--water-support`, `--seed-exclude <texture substrings>` (those faces are never FLOOR,

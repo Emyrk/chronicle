@@ -93,9 +93,10 @@ def parse():
     p.add_argument("--seed-min-area", type=float, default=10.0,
                    help="an upward-facing patch (nz > 0.5, edge-connected) counts as FLOOR only if its area >= this")
     p.add_argument("--keep-walls", action="store_true",
-                   help="WMO: retain steep walls beyond --wall-cap while still cutting ceilings")
+                   help="WMO: retain steep walls beyond --wall-cap while still cutting ceilings; "
+                        "terrain --roof-cull: keep sloped walls (|nz| <= 0.5) while still cutting flatter roofs")
     p.add_argument("--match-frame", metavar="HEIGHT_JSON",
-                   help="WMO: fail before export if source bounds or centring differ from this prior height.json")
+                   help="fail before export if source bounds, centring, floor or rotation differ from this prior height.json")
     p.add_argument("--wall-cap", type=float, default=8.0,
                    help="keep a non-floor face only if FLOOR surface is within this many units of its centroid")
     p.add_argument("--undercut-cap", type=float, default=3.0, help="a downward face survives only if floor is within this straight below (a lip, not a ceiling)")
@@ -126,13 +127,18 @@ def parse():
     p.add_argument("--straddle-depth", type=float, default=10.0,
                    help="terrain: a face whose centroid is this far below the ground goes even if a vertex is above it")
     p.add_argument("--roof-cull", action="store_true", help="terrain: open interior WMO groups (see docstring)")
+    p.add_argument("--nonwalkable-ceilings", action="store_true",
+                   help="terrain --roof-cull: retain culled roofs/ceilings in a separate `ceilings` node "
+                        "marked extras.chronicleWalkable=false (visible/camera-solid, excluded from floor probes)")
     p.add_argument("--roof-min-drop", type=float, default=2.0, help="terrain --roof-cull: floor at least this far below")
     p.add_argument("--roof-max-drop", type=float, default=25.0, help="terrain --roof-cull: ... and at most this far")
     p.add_argument("--terrain-px-per-yard", type=float, default=6.0,
                    help="terrain: cap the baked ground atlases at this many px per yard in the GLB (0 = keep)")
     args = p.parse_args(argv)
-    if args.kind == "terrain" and (args.keep_walls or args.match_frame):
-        p.error("--keep-walls and --match-frame require --kind wmo")
+    if args.kind == "terrain" and args.keep_walls and not args.roof_cull:
+        p.error("--keep-walls with --kind terrain requires --roof-cull")
+    if args.nonwalkable_ceilings and (args.kind != "terrain" or not args.roof_cull):
+        p.error("--nonwalkable-ceilings requires --kind terrain --roof-cull")
     return args
 
 
@@ -433,12 +439,12 @@ def centre(objs, lo, hi):
     return off
 
 
-def export_glb(path, image_format):
+def export_glb(path, image_format, export_extras=False):
     kw = dict(filepath=path, export_format="GLB", export_image_format=image_format,
               export_texcoords=True, export_normals=True, export_materials="EXPORT",
               export_apply=True, export_yup=True, use_selection=False,
               export_animations=False, export_skins=False, export_morph=False,
-              export_extras=False, export_cameras=False, export_lights=False)
+              export_extras=export_extras, export_cameras=False, export_lights=False)
     try:
         bpy.ops.export_scene.gltf(**kw, export_vertex_color="NONE")
     except TypeError:
@@ -745,11 +751,13 @@ def group_flags(raw, fid, gi, cache={}):
     return cache[key]
 
 
-def roof_cull(objs, raw, min_drop, max_drop):
+def roof_cull(objs, raw, min_drop, max_drop, keep_walls=False, nonwalkable_ceilings=False):
     """--roof-cull: open the buildings that HAVE interiors. FLOOR = upward faces (nz > 0.5) of a placement's
     interior groups (MOGP 0x2000); in every group of that placement (the dome and tower caps are exterior
-    shells over interior rooms), a face with |nz| > 0.25 goes iff a FLOOR lies min_drop..max_drop straight
-    below its centroid: a roof, a ceiling or an upper storey over a room. Walls stay."""
+    shells over interior rooms), a face with |nz| > 0.25 (or > 0.5 with --keep-walls) goes iff a FLOOR lies
+    min_drop..max_drop straight below its centroid: a roof, a ceiling or an upper storey over a room. Walls stay.
+    With nonwalkable_ceilings=True, culled faces are copied into separate ceiling objects tagged
+    chronicleWalkable=False instead of being discarded."""
     import re
     from mathutils.bvhtree import BVHTree
     pat = re.compile(r"^wmo_(\d+)_(\d+_\d+)_(\d+)_group_(\d+)$")
@@ -761,7 +769,13 @@ def roof_cull(objs, raw, min_drop, max_drop):
             by_pl.setdefault(m.group(1, 2, 3), []).append((ob, interior))
     by_pl = {k: v for k, v in by_pl.items() if any(i for _, i in v)}
     st = {"placements_with_interiors": sorted("_".join(k) for k in by_pl), "interior_groups": 0, "faces_removed": 0}
+    if keep_walls:
+        st["extra_wall_faces"] = 0
+    if nonwalkable_ceilings:
+        st["nonwalkable_ceiling_faces"] = 0
+    wall_thresh = 0.5 if keep_walls else 0.25
     down = Vector((0, 0, -1))
+    ceil_objs = []
     for key in sorted(by_pl):
         group = sorted(by_pl[key], key=lambda oi: oi[0].name)
         st["interior_groups"] += sum(i for _, i in group)
@@ -777,20 +791,49 @@ def roof_cull(objs, raw, min_drop, max_drop):
             continue
         bvh = BVHTree.FromPolygons(fv, fp, all_triangles=False, epsilon=0.0)
         for ob, _ in group:
-            def cut(bm):
-                doomed = []
-                for f in bm.faces:
-                    vs = [v.co for v in f.verts]
-                    n = (vs[1] - vs[0]).cross(vs[2] - vs[0])
-                    if n.length == 0 or abs(n.normalized().z) <= 0.25:
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            bm.faces.ensure_lookup_table()
+            doomed = []
+            doomed_idx = set()
+            extra = 0
+            for idx, f in enumerate(bm.faces):
+                vs = [v.co for v in f.verts]
+                n = (vs[1] - vs[0]).cross(vs[2] - vs[0])
+                if n.length == 0:
+                    continue
+                anz = abs(n.normalized().z)
+                if anz <= 0.25:
+                    continue
+                c = sum(vs, Vector()) / len(vs)
+                if bvh.ray_cast(c - Vector((0, 0, min_drop)), down, max_drop - min_drop)[0] is not None:
+                    if keep_walls and anz <= wall_thresh:
+                        extra += 1
                         continue
-                    c = sum(vs, Vector()) / len(vs)
-                    if bvh.ray_cast(c - Vector((0, 0, min_drop)), down, max_drop - min_drop)[0] is not None:
-                        doomed.append(f)
-                bmesh.ops.delete(bm, geom=doomed, context="FACES")
-                return len(doomed)
-            st["faces_removed"] += edit(ob, cut)
-    return st
+                    doomed.append(f)
+                    doomed_idx.add(idx)
+            if nonwalkable_ceilings and doomed_idx:
+                cmesh = ob.data.copy()
+                cob = bpy.data.objects.new("__ceil_" + ob.name, cmesh)
+                bpy.context.scene.collection.objects.link(cob)
+                cbm = bmesh.new()
+                cbm.from_mesh(cmesh)
+                cbm.faces.ensure_lookup_table()
+                cdel = [f for idx, f in enumerate(cbm.faces) if idx not in doomed_idx]
+                bmesh.ops.delete(cbm, geom=cdel, context="FACES")
+                cbm.to_mesh(cmesh)
+                cbm.free()
+                cmesh.update()
+                ceil_objs.append(cob)
+                st["nonwalkable_ceiling_faces"] += len(doomed_idx)
+            bmesh.ops.delete(bm, geom=doomed, context="FACES")
+            bm.to_mesh(ob.data)
+            bm.free()
+            ob.data.update()
+            st["faces_removed"] += len(doomed)
+            if keep_walls:
+                st["extra_wall_faces"] += extra
+    return st, ceil_objs
 
 
 def smooth_terrain(objs, prefix):
@@ -844,6 +887,10 @@ def shrink_atlases(objs, px_per_yard):
     return st
 
 
+def is_ceiling(ob):
+    return ob.name.startswith("__ceil_") or ob.name == "ceilings"
+
+
 def prepare_terrain(a, cull=True):
     """Import, clip to the frame, cull. Returns objects (true world frame), frame lo/hi, stats."""
     objs = import_obj(a.obj)
@@ -856,9 +903,10 @@ def prepare_terrain(a, cull=True):
     if cull and not a.keep_buried:
         st["buried"] = bury_cull(objs, a.bury_depth, a.hole_depth, a.straddle_depth, lo, hi)
     if cull and a.roof_cull:
-        st["roof"] = roof_cull(objs, os.path.dirname(os.path.dirname(os.path.abspath(a.obj))),
-                               a.roof_min_drop, a.roof_max_drop)
-    for ob in [o for o in objs if not o.data.polygons]:
+        st["roof"], _ = roof_cull(objs, os.path.dirname(os.path.dirname(os.path.abspath(a.obj))),
+                                  a.roof_min_drop, a.roof_max_drop, keep_walls=a.keep_walls,
+                                  nonwalkable_ceilings=a.nonwalkable_ceilings)
+    for ob in [o for o in meshes() if not o.data.polygons]:
         bpy.data.objects.remove(ob, do_unlink=True)
     objs = meshes()
     if a.smooth_prefix:
@@ -866,30 +914,59 @@ def prepare_terrain(a, cull=True):
     st["faces_kept"] = sum(len(o.data.polygons) for o in objs)
     st["objects_kept"] = len(objs)
     src = {}
-    for o in objs:  # terrain / liquid / wmo_<fid> / m2: where the faces (and the bytes) are
-        k = "terrain" if is_terrain(o) else "liquid" if is_liquid(o) else "_".join(o.name.split("_")[:2])
+    for o in objs:  # terrain / liquid / ceilings / wmo_<fid> / m2: where the faces (and the bytes) are
+        k = ("terrain" if is_terrain(o) else "liquid" if is_liquid(o) else "ceilings" if is_ceiling(o)
+             else "_".join(o.name.split("_")[:2]))
         src[k] = src.get(k, 0) + len(o.data.polygons)
     st["faces_by_source"] = dict(sorted(src.items(), key=lambda kv: -kv[1]))
     log(f"terrain prepare (cull={cull}): {st}")
     return objs, lo, hi, st
 
 
-def export_terrain_glb(a, path, cull, report):
+def verify_match_frame(a, bounds_wow, offset_applied, frame_world=None):
+    if not a.match_frame:
+        return
+    with open(a.match_frame) as source:
+        baseline = json.load(source)
+    actual = {"bounds_wow": bounds_wow, "offset_applied": offset_applied, "floor": a.floor}
+    for key in ("bounds_wow", "offset_applied", "floor"):
+        if actual[key] != baseline.get(key):
+            raise ValueError(f"{key} differs from {a.match_frame}, refusing to export")
+    if frame_world is not None or "frame_world" in baseline:
+        base_fw = baseline.get("frame_world") or {}
+        if (not frame_world or frame_world.get("min") != base_fw.get("min")
+                or frame_world.get("max") != base_fw.get("max")):
+            raise ValueError(f"frame_world differs from {a.match_frame}, refusing to export")
+    if baseline["height"]["rot"] != a.rot:
+        raise ValueError(f"rotation differs from {a.match_frame}, refusing to export")
+
+
+def export_terrain_glb(a, path, cull, report, check_frame=False):
     objs, flo, fhi, st = prepare_terrain(a, cull)
-    wlo, whi = world_bounds(objs)
+    walk_world = [o for o in objs if not is_ceiling(o)]
+    wlo, whi = world_bounds(walk_world)
     atlases = shrink_atlases(objs, a.terrain_px_per_yard)
     for mat in bpy.data.materials:
         build_pbr(mat)
-    solid = [o for o in objs if not is_liquid(o)]
+    solid = [o for o in objs if not is_liquid(o) and not is_ceiling(o)]
+    ceils = [o for o in objs if is_ceiling(o)]
     with bpy.context.temp_override(active_object=solid[0], selected_editable_objects=solid, selected_objects=solid):
         bpy.ops.object.join()
     solid[0].name = "terrain"
+    if ceils:
+        with bpy.context.temp_override(active_object=ceils[0], selected_editable_objects=ceils, selected_objects=ceils):
+            bpy.ops.object.join()
+        ceils[0].name = "ceilings"
+        ceils[0]["chronicleWalkable"] = False
     objs = meshes()
     for ob in objs:
         ob.data.transform(TO_PIPELINE_FRAME)
-    lo, hi = world_bounds(objs)
+    lo, hi = world_bounds([o for o in objs if not is_ceiling(o)])
     off = centre(objs, lo, hi)
-    export_glb(path, a.image_format)
+    if check_frame:
+        verify_match_frame(a, {"min": list(lo), "max": list(hi)}, list(off),
+                           {"min": [flo.x, flo.y], "max": [fhi.x, fhi.y]})
+    export_glb(path, a.image_format, export_extras=bool(ceils))
     return objs, flo, fhi, wlo, whi, lo, hi, off, st, atlases
 
 
@@ -897,9 +974,10 @@ def main_terrain(a):
     report = {"kind": "terrain", "floor": a.floor}
     open_top = os.path.join(a.outdir, f"{a.slug}-open-top.glb")
     full = os.path.join(a.outdir, f"{a.slug}-full.glb")
+    objs, flo, fhi, wlo, whi, lo, hi, off, st, atlases = export_terrain_glb(
+        a, open_top, True, report, check_frame=True)
     if not a.skip_full:
         export_terrain_glb(a, full, False, report)
-    objs, flo, fhi, wlo, whi, lo, hi, off, st, atlases = export_terrain_glb(a, open_top, True, report)
     # bounds_wow / offset_applied: the pipeline frame (both horizontal world axes negated), exactly as the
     # WMO path; here they describe the exported (clipped, culled) geometry, i.e. the crop.
     report["bounds_wow"] = {"min": list(lo), "max": list(hi)}
@@ -917,13 +995,17 @@ def main_terrain(a):
                                    "object_exclude_prefix": a.object_exclude_prefix,
                                    "z_min": a.z_min, "z_max": a.z_max, "smooth_prefix": a.smooth_prefix,
                                    "terrain_px_per_yard": a.terrain_px_per_yard}
+    if a.keep_walls:
+        report["support_cull_args"]["keep_walls"] = True
+    if a.nonwalkable_ceilings:
+        report["support_cull_args"]["nonwalkable_ceilings"] = True
     report["terrain_atlases"] = atlases
     report["frame_world"] = {"min": [flo.x, flo.y], "max": [fhi.x, fhi.y],
                              "note": "x/y of the top-down camera frame in TRUE world yards (terrain_ objects)"}
 
-    # ---- height map: open-top, no liquid, TRUE world frame, the passes' camera (frame x/y, --rot)
+    # ---- height map: open-top, no liquid/non-walkable ceilings, TRUE world frame, the passes' camera
     objs, _, _, _ = prepare_terrain(a, True)
-    for ob in [o for o in objs if is_liquid(o)]:
+    for ob in [o for o in objs if is_liquid(o) or is_ceiling(o)]:
         bpy.data.objects.remove(ob, do_unlink=True)
     for mat in bpy.data.materials:
         height_material(mat, wlo.z, whi.z)
@@ -959,14 +1041,7 @@ def main():
         build_pbr(mat)
     off = centre(objs, lo, hi)
     report["offset_applied"] = list(off)
-    if a.match_frame:
-        with open(a.match_frame) as source:
-            baseline = json.load(source)
-        for key in ("bounds_wow", "offset_applied", "floor"):
-            if report[key] != baseline.get(key):
-                raise ValueError(f"{key} differs from {a.match_frame}, refusing to export")
-        if baseline["height"]["rot"] != a.rot:
-            raise ValueError(f"rotation differs from {a.match_frame}, refusing to export")
+    verify_match_frame(a, report["bounds_wow"], report["offset_applied"])
     report["faces_full"] = sum(len(o.data.polygons) for o in objs)
     seed_exclude = tuple(t.strip().lower() for t in a.seed_exclude.split(",") if t.strip())
     full = os.path.join(a.outdir, f"{a.slug}-full.glb")
