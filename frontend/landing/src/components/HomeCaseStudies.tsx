@@ -147,22 +147,22 @@ function UlduarLeads() {
 const insights: { href: string; title: string; body: string; link: string; visual: ReactNode }[] = [
   {
     href: "/case-studies/cleave-blackwing-lair/",
-    title: "Cleave saved its time between the bosses",
-    body: "Cleave cleared Blackwing Lair on OctoWoW in just over 35 minutes, the fastest run on the leaderboard when we checked on December 16, 2026. Its boss fights were not unusually quick. They took about 18 minutes, the same as the median for the ten fastest guilds. The biggest gap was out of combat, where Cleave spent 9 minutes and that group’s median was 19.",
+    title: "Where do you save time in a 35-minute Blackwing Lair?",
+    body: "When we looked at the fastest Blackwing Lair clear on OctoWoW, we expected to see some outrageously fast boss kills. What stood out instead was how much less time Cleave spent out of combat. They were constantly on the move, making their way through the raid with very little downtime.",
     link: "Follow the run on the map",
     visual: <CleaveTimes />,
   },
   {
     href: "/case-studies/welf/",
-    title: "Two rank 1s came before the new sword",
-    body: "Welf, a Fury Warrior on OctoWoW, waited sixteen weeks between the Obsidian Edged Blade and Bonereaver’s Edge. With the older sword equipped, Welf ranked first among 1,223 Fury Warrior kills of Sulfuron Harbinger on October 11, 2026, then first among 1,439 kills of Golemagg on November 1. Bonereaver’s Edge dropped six weeks after that second rank 1.",
+    title: "What happens when your weapon refuses to drop?",
+    body: "For sixteen weeks, Welf went into Molten Core with an Obsidian Edged Blade and came out without a Bonereaver’s Edge. Somewhere along the way, he managed to put up the highest recorded Fury Warrior damage on two different bosses. By the time the sword finally dropped, six weeks had passed since his second rank one. We went back through his logs to see how his performance changed along the way.",
     link: "Read Welf’s story",
     visual: <WelfTimeline />,
   },
   {
     href: "/case-studies/zug-zug-ulduar/",
-    title: "Hard modes fell in the small raids first",
-    body: "Zug Zug runs two Ulduar teams on ChromieCraft, and each raids in both 10-player and 25-player. We compared the first recorded hard-mode kill of each boss at both sizes. The 10-player raids got there first in 15 of 16 cases, by anywhere from 3 to 61 days. The exception was Mimiron, which Tuggin n Zuggin beat in 25-player four days before its 10-player kill.",
+    title: "Learning Ulduar, ten players at a time",
+    body: "Zug Zug runs two raid teams on ChromieCraft, each taking on Ulduar in both 10-player and 25-player groups. Across 15 weeks of raiding, the smaller groups almost always got there first. It must be easier to organize 10 players than 25. The larger groups eventually caught up on most fights, but how long that took varied quite a bit. Could the time it takes to bring the other 15 players up to speed tell us something about the difficulty of each fight?",
     link: "See both teams’ progress",
     visual: <UlduarLeads />,
   },
