@@ -1,4 +1,4 @@
-import { Vector2 } from "three";
+import deadmines from "./deadmines-course.json?raw";
 import rfc from "./ragefire-chasm-course.json?raw";
 import { parseLayout } from "./layout";
 import { holes, moltenHoles } from "./course";
@@ -50,17 +50,7 @@ export const practiceMode = params.has("practice");
 function initialHoles(): typeof holes {
   switch (course.key) {
     case "deadmines":
-      // One editable hole on the mine floor near Rhahk'Zor.
-      return [
-        {
-          name: "Hole 1",
-          tee: new Vector2(-266, 53),
-          cup: new Vector2(-246, 53),
-          par: 3,
-          club: "Wedge",
-          wind: new Vector2(),
-        },
-      ];
+      return parseLayout(deadmines);
     case "mc":
       return moltenHoles;
     case "original":
