@@ -69,18 +69,18 @@ export function CommunityWorkshop() {
             <div className="absolute inset-5 rounded-t-full border border-current/15" />
             <div className="absolute inset-9 rounded-t-full border border-current/10" />
             <div className="relative flex flex-col items-center gap-7">
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Eight holes</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Dungeon golf</span>
               <div className="flex size-32 items-center justify-center rounded-full border border-current/30 bg-black/10 sm:size-40">
                 <Flag className="size-16 sm:size-20" strokeWidth={1} />
               </div>
-              <span className="font-serif text-2xl tracking-wide">Ragefire Chasm</span>
+              <span className="font-serif text-2xl tracking-wide">Azeroth Golf Club</span>
             </div>
           </div>
           <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12">
             <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-primary">Community project</span>
             <h3 className="mt-6 font-serif text-3xl text-foreground sm:text-4xl">Azeroth Golf Club</h3>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-              Tee off in Ragefire Chasm and clear the lava on your way to the pin. Practice as much as you like or play up to three ranked rounds a day.
+              Play golf through Azeroth’s dungeons. Explore the courses, practice as much as you like, or play up to three ranked rounds a day on each course.
             </p>
             <a
               href="/golf"

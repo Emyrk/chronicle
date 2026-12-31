@@ -1403,7 +1403,6 @@ CREATE TABLE golf_rounds (
     score integer,
     replay jsonb,
     CONSTRAINT golf_rounds_attempt_check CHECK (((attempt >= 1) AND (attempt <= 3))),
-    CONSTRAINT golf_rounds_check CHECK ((((state = ANY (ARRAY['finished'::text, 'invalid'::text])) AND (score IS NOT NULL) AND ((score >= 8) AND (score <= 80)) AND (replay IS NOT NULL)) OR ((state = ANY (ARRAY['active'::text, 'aborted'::text])) AND (score IS NULL) AND (replay IS NULL)))),
     CONSTRAINT golf_rounds_state_check CHECK ((state = ANY (ARRAY['active'::text, 'aborted'::text, 'finished'::text, 'invalid'::text])))
 );
 
@@ -4423,11 +4422,11 @@ ALTER TABLE ONLY golf_bans
 ALTER TABLE ONLY golf_reports
     ADD CONSTRAINT golf_reports_pkey PRIMARY KEY (round_id, reporter);
 
-ALTER TABLE ONLY golf_rounds
-    ADD CONSTRAINT golf_rounds_pkey PRIMARY KEY (id);
+ALTER TABLE golf_rounds
+    ADD CONSTRAINT golf_rounds_check CHECK ((((state = ANY (ARRAY['finished'::text, 'invalid'::text])) AND (score IS NOT NULL) AND ((score >= 8) AND (score <= 90)) AND (replay IS NOT NULL)) OR ((state = ANY (ARRAY['active'::text, 'aborted'::text])) AND (score IS NULL) AND (replay IS NULL)))) NOT VALID;
 
 ALTER TABLE ONLY golf_rounds
-    ADD CONSTRAINT golf_rounds_user_id_play_day_attempt_key UNIQUE (user_id, play_day, attempt);
+    ADD CONSTRAINT golf_rounds_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY guild_discord_install_states
     ADD CONSTRAINT guild_discord_install_states_pkey PRIMARY KEY (state);
@@ -5156,9 +5155,11 @@ CREATE INDEX gear_progressions_user_tenant_idx ON gear_progressions USING btree 
 
 CREATE INDEX gear_stat_weights_user_tenant_idx ON gear_stat_weights USING btree (user_id, tenant_id);
 
-CREATE UNIQUE INDEX golf_active ON golf_rounds USING btree (user_id, play_day) WHERE (state = 'active'::text);
+CREATE UNIQUE INDEX golf_active_course ON golf_rounds USING btree (user_id, play_day, course) WHERE (state = 'active'::text);
 
-CREATE INDEX golf_scores ON golf_rounds USING btree (play_day, course, score, started_at, id) WHERE (state = 'finished'::text);
+CREATE INDEX golf_course_bests ON golf_rounds USING btree (course, user_id, score, started_at, id) WHERE (state = 'finished'::text);
+
+CREATE UNIQUE INDEX golf_rounds_course_attempt ON golf_rounds USING btree (user_id, play_day, course, attempt);
 
 CREATE INDEX guild_discord_install_states_expires_at_idx ON guild_discord_install_states USING btree (expires_at);
 

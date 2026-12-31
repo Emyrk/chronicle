@@ -6,8 +6,7 @@ import {
 } from "../Technical/mapGallery";
 import { replayDungeonMesh } from "../Instance/EventsPanels/Map/dungeonMeshes";
 
-import { course, molten, venue } from "./venue";
-const icons = "https://icons.chronicleclassic.com/" + course.namespace;
+import type { Venue } from "./venue";
 
 async function loadManifest(icons: string): Promise<WowMapManifest> {
   const response = await fetch(mapManifestUrl(icons));
@@ -51,15 +50,17 @@ async function deadminesArt() {
 
 // Share the calibration between the lobby, the editor and the 3D scene.
 // Only the scene needs to load the mesh itself.
-export async function courseMapData() {
+export async function courseMapData(course: Venue) {
+  const icons = "https://icons.chronicleclassic.com/" + course.namespace;
   const manifest = await loadManifest(icons);
   const instance = manifest.instances?.find(
     (entry) => entry.mapID === course.mapId,
   );
   const mesh = instance && replayDungeonMesh(instance, undefined);
-  if (!mesh) throw new Error(venue + " is missing from the replay manifest.");
+  if (!mesh) throw new Error(course.name + " is missing from the replay manifest.");
   // Keep saved Molten Core positions relative to the original tee near Ragnaros.
-  const tee = molten ? new T.Vector3(10, -230, 138) : new T.Vector3();
+  const tee =
+    course.key === "mc" ? new T.Vector3(10, -230, 138) : new T.Vector3();
   const yards = 1;
   const render = instance?.renders;
   const art =

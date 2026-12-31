@@ -6,10 +6,10 @@ import {
   dungeonMeshLiquid,
 } from "../Instance/EventsPanels/Map/dungeonMeshes";
 import { courseMapData } from "./courseMapData";
-import { course, molten } from "./venue";
+import type { Venue } from "./venue";
 
-export async function terrain() {
-  const { mesh, icons, tee, yards, map } = await courseMapData();
+export async function terrain(course: Venue) {
+  const { mesh, icons, tee, yards, map } = await courseMapData(course);
   const parsed = await parsedDungeonMesh({
     url: dungeonMeshUrl(mesh, icons),
     bounds: mesh.bounds,
@@ -32,7 +32,7 @@ export async function terrain() {
     // North Crown and its approach have overhanging rock above the passage.
     // Cast from the gap above the 99 m putting surface in that room.
     const probe =
-      molten &&
+      course.key === "mc" &&
       (Math.hypot(x + 39, z + 504) < 54 || Math.hypot(x + 73, z + 412) < 28)
         ? Math.min(ceiling, (tee.y + 120 * yards) * scale)
         : ceiling;

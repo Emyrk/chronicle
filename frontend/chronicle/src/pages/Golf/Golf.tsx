@@ -13,7 +13,6 @@ import {
   Binoculars,
   Flag,
   Crosshair,
-  Flame,
   View,
   CircleHelp,
   ArrowUp,
@@ -26,27 +25,37 @@ import { Swing } from "./Swing";
 import { CarryDial } from "./CarryDial";
 import { bag, carryChart } from "./rangefinder";
 import { Editor } from "./Editor";
-import { defaults, venue, courseId, practiceMode, molten } from "./venue";
+import type { Venue } from "./venue";
 import { clubs, strokeLimit } from "./course";
 import { CourseMap, type CourseArt } from "./CourseMap";
+import { CourseIcon } from "./CourseIcon";
 import "./golf.css";
 import courseFile from "./molten-core-course.json?raw";
 import { parseLayout } from "./layout";
 import { progress, request, storageKey, type Session } from "./rounds";
-const initialCourse =
-  molten && practiceMode ? parseLayout(courseFile) : defaults;
 
 export function Golf({
   onSeek,
+  course,
+  practiceMode = false,
   playerSound,
   session,
   leave,
+  openBoard = leave,
 }: {
   onSeek?: (hole: number, stroke?: number) => void;
+  course: Venue;
+  practiceMode?: boolean;
   playerSound?: GolfSound;
   session?: Session;
   leave?: () => void;
+  /** Where a finished round's Leaderboard button goes. */
+  openBoard?: () => void;
 }) {
+  const { name: venue, id: courseId, holes: defaults } = course;
+  const [initialCourse] = useState(() =>
+    course.key === "mc" && practiceMode ? parseLayout(courseFile) : defaults,
+  );
   const ranked = session?.mode === "ranked" ? session : undefined;
   const watch = session?.mode === "watch" ? session : undefined;
   const casual = session?.mode === "practice";
@@ -131,23 +140,24 @@ export function Golf({
     club: "Putter",
   });
   useEffect(() => {
-    document.title = venue + " • Chronicle Golf";
+    document.title = course.name + " • Azeroth Golf Club";
     const instance = game(
       canvas.current!,
       label.current!,
       angleLabel.current!,
       report,
       sound,
+      course,
     );
     api.current = instance;
     instance
       .load()
       .then((art) => {
         if (api.current !== instance) return;
-        if (initialCourse !== defaults) instance.startHole(0, initialCourse);
+        if (initialCourse !== course.holes) instance.startHole(0, initialCourse);
         if (ranked) {
-          const i = Math.min(initial.length, defaults.length - 1);
-          instance.startHole(i, defaults, ranked.log.holes[i]);
+          const i = Math.min(initial.length, course.holes.length - 1);
+          instance.startHole(i, course.holes, ranked.log.holes[i]);
           if (finished)
             report((prev) => ({
               ...prev,
@@ -164,14 +174,14 @@ export function Golf({
       .catch((err) => {
         if (api.current !== instance) return;
         setError(
-          err instanceof Error ? err.message : "Could not load " + venue + ".",
+          err instanceof Error ? err.message : "Could not load " + course.name + ".",
         );
       });
     return () => {
       api.current = null;
       instance.dispose();
     };
-  }, [ranked, initial, finished, sound]);
+  }, [ranked, initial, finished, sound, course, initialCourse]);
   useEffect(() => {
     api.current?.pause(editor || raid || sharing);
   }, [editor, raid, sharing]);
@@ -193,7 +203,7 @@ export function Golf({
         /* Storage may be unavailable. */
       }
     }
-  }, [practice, complete, last, total, best, session]);
+  }, [practice, complete, last, total, best, session, courseId]);
   function start(next: number[], retry = false, layout = holes) {
     if (!session && !practice && complete && last)
       setBest(Math.min(best ?? Infinity, total));
@@ -289,7 +299,7 @@ export function Golf({
     setCursor(stroke);
     setDiverged(false);
     setFeedback("");
-  }, [watch, loading]);
+  }, [watch, loading, defaults]);
   useEffect(() => {
     if (!watch || !ready || diverged || sharing) return;
     const timer = setTimeout(() => {
@@ -379,7 +389,7 @@ export function Golf({
       />
       <header>
         <div className="course-name">
-          <Flame size={32} />
+          <CourseIcon course={course} size={32} />
           <div>
             <small>
               {watch
@@ -565,6 +575,7 @@ export function Golf({
       )}
       {!session && art && (
         <Editor
+          course={course}
           initialCourse={initialCourse}
           art={art}
           open={editor}
@@ -577,6 +588,7 @@ export function Golf({
       )}
       {art && (
         <CourseMap
+          venue={venue}
           holes={options}
           edit={
             session
@@ -838,7 +850,7 @@ export function Golf({
             <button onClick={() => setSharing(true)}>Share replay</button>
           )}
           {last && session ? (
-            <button disabled={!!ranked && !save} onClick={leave}>
+            <button disabled={!!ranked && !save} onClick={openBoard}>
               Leaderboard
             </button>
           ) : (

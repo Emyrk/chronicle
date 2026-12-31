@@ -649,10 +649,16 @@ type sqlcQuerier interface {
 	GetWorldsByServer(ctx context.Context, serverID uuid.UUID) ([]World, error)
 	GolfAttempts(ctx context.Context, arg GolfAttemptsParams) ([]GolfAttemptsRow, error)
 	GolfBanned(ctx context.Context, userID uuid.UUID) (bool, error)
+	GolfBests(ctx context.Context, userID uuid.UUID) ([]GolfBestsRow, error)
+	// The first three places on every course in one read, for course previews.
+	GolfCourseLeaders(ctx context.Context, arg GolfCourseLeadersParams) ([]GolfCourseLeadersRow, error)
 	GolfLeaderboard(ctx context.Context, arg GolfLeaderboardParams) ([]GolfLeaderboardRow, error)
 	GolfReplay(ctx context.Context, id uuid.UUID) (GolfReplayRow, error)
 	GolfReports(ctx context.Context) ([]GolfReportsRow, error)
 	GolfResults(ctx context.Context, arg GolfResultsParams) ([]GolfResultsRow, error)
+	// Sums each player's best round per course. Only players with a valid round on
+	// every course qualify. Ranks cover the whole field, before the limit.
+	GolfTotalLeaderboard(ctx context.Context, arg GolfTotalLeaderboardParams) ([]GolfTotalLeaderboardRow, error)
 	// Returns the guild's single best full clear of each instance within the
 	// window, for the guild page "Best Performance" panel. @by_parse picks the
 	// winner by highest historical clear-time parse instead of fastest clear.

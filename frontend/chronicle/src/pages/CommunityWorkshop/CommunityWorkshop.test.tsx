@@ -49,6 +49,9 @@ describe("Community Workshop", () => {
     config.data = flavors ? { dataset_flavor: flavors } : undefined
     const html = renderRoute()
     expect(html).toContain('href="/golf"')
+    // The workshop presents the club, not one of its courses.
+    expect(html).toContain("Azeroth Golf Club")
+    expect(html).not.toMatch(/Ragefire|Deadmines|Eight holes/)
     expect(html).not.toContain("Pet Stable")
     const link = allNavLinks(navGroups(flavors)).find((item) => item.href === "/community-workshop")
     expect(link?.keywords).toContain("golf")
