@@ -165,7 +165,7 @@ describe("overall leaderboard", () => {
 
 describe("ranked play button", () => {
   it("resumes only the course with the unfinished round", () => {
-    const status = day(open, active);
+    const status = day({ ...open, best: 30 }, active);
     expect(button(render(deadmines, { status }), "Resume round 1")).toEqual({
       disabled: false,
     });
@@ -175,7 +175,7 @@ describe("ranked play button", () => {
     expect(button(other, "Abort round")).toBeUndefined();
   });
   it("closes one spent course and leaves practice and others open", () => {
-    const status = day(spent, open);
+    const status = day({ ...spent, best: 30 }, open);
     const html = render(ragefire, { status });
     expect(button(html, "All rounds played")).toEqual({ disabled: true });
     expect(button(html, "Practice")).toEqual({ disabled: false });
@@ -189,4 +189,22 @@ describe("ranked play button", () => {
       disabled: true,
     });
   });
+});
+
+it("requires a completed Ragefire round before playing Deadmines", () => {
+  for (const state of [{ guest: true }, { status: day(spent, open) }]) {
+    const page = render(deadmines, state);
+    expect(page).toContain("Finish a ranked round on Ragefire Chasm");
+    expect(button(page, "Practice")).toEqual({ disabled: true });
+    expect(button(page, "Play ranked")?.disabled).not.toBe(false);
+    expect(render("clubhouse", state)).toContain("Locked");
+    expect(button(render(ragefire, state), "Practice")).toEqual({
+      disabled: false,
+    });
+  }
+  const unlocked = render(deadmines, {
+    status: day({ ...open, best: 80 }, open),
+  });
+  expect(button(unlocked, "Practice")).toEqual({ disabled: false });
+  expect(button(unlocked, "Play ranked")).toEqual({ disabled: false });
 });

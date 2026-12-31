@@ -1,4 +1,4 @@
-import { ArrowRight, Trophy } from "lucide-react";
+import { ArrowRight, Lock, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/Card/Card";
@@ -9,7 +9,7 @@ import { CourseIcon } from "./CourseIcon";
 import { ResetTime } from "./DailyRounds";
 import { PlayButton } from "./PlayButton";
 import { Podium } from "./Podium";
-import type { Lobby } from "./lobby";
+import { prerequisite, type Lobby } from "./lobby";
 import { toPar } from "./rounds";
 import { useLeaders } from "./scores";
 import {
@@ -25,6 +25,7 @@ import {
 function CourseTile({ course, lobby }: { course: Course; lobby: Lobby }) {
   const { data, isError } = useLeaders();
   const par = coursePar(course);
+  const required = prerequisite(course, lobby.status);
   const today = lobby.status?.courses[course.version];
   return (
     <Card
@@ -56,16 +57,23 @@ function CourseTile({ course, lobby }: { course: Course; lobby: Lobby }) {
           {course.holes.length} holes · Par {par} ·{" "}
           {Math.round(courseLength(course))} m
         </p>
-        {today && (
-          <p className="mt-1 text-sm tabular-nums">
-            {today.remaining} of 3 rounds left today
-            {today.best !== null && (
-              <span>
-                {" "}
-                · Your best {today.best} ({toPar(today.best, par)})
-              </span>
-            )}
+        {required ? (
+          <p className="mt-1 flex items-center gap-2 text-sm">
+            <Lock size={14} className="shrink-0 text-amber-400" />
+            Locked · Finish a ranked round on {required.name}
           </p>
+        ) : (
+          today && (
+            <p className="mt-1 text-sm tabular-nums">
+              {today.remaining} of 3 rounds left today
+              {today.best !== null && (
+                <span>
+                  {" "}
+                  · Your best {today.best} ({toPar(today.best, par)})
+                </span>
+              )}
+            </p>
+          )
         )}
         <div className="mt-auto pt-5">
           <h4 className="mb-2 flex items-center gap-2 text-sm font-medium">
@@ -80,7 +88,7 @@ function CourseTile({ course, lobby }: { course: Course; lobby: Lobby }) {
           />
         </div>
         <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-          {today?.attempts.some((a) => a.state === "active") ? (
+          {!required && today?.attempts.some((a) => a.state === "active") ? (
             <PlayButton lobby={lobby} course={course} />
           ) : (
             <Button size="lg" className="flex-1" asChild>
@@ -111,8 +119,9 @@ export function Clubhouse({ lobby }: { lobby: Lobby }) {
             Azeroth Golf Club
           </h1>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Golf through Azeroth’s dungeons. Practice as much as you like, then
-            play three ranked rounds on every course, every day.
+            Start with Ragefire Chasm. Finish a ranked round to unlock the next
+            course. Each course gives you three ranked rounds a day and
+            unlimited practice.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
             <ResetTime status={status} />

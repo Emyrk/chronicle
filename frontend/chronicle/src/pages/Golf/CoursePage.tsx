@@ -1,3 +1,5 @@
+import { Lock } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/Card/Card";
 import { ClubNav, CoursePicker } from "./ClubNav";
@@ -6,7 +8,7 @@ import { CourseRoute, Scorecard } from "./CourseCard";
 import { CourseIcon } from "./CourseIcon";
 import { AbortButton, DailyRounds } from "./DailyRounds";
 import { PlayButton } from "./PlayButton";
-import type { Lobby } from "./lobby";
+import { prerequisite, type Lobby } from "./lobby";
 import { toPar } from "./rounds";
 import { courseLength, coursePar, coursePath, type Course } from "./venue";
 
@@ -18,6 +20,7 @@ export function CoursePage({
   lobby: Lobby;
 }) {
   const { status, busy, message, practice, watch, reset } = lobby;
+  const required = prerequisite(course, status);
   const par = coursePar(course);
   const today = status?.courses[course.version];
   const best = today?.best ?? undefined;
@@ -51,7 +54,23 @@ export function CoursePage({
             </p>
           )}
           <div className="mt-7 max-w-lg space-y-4 md:mt-auto md:pt-10">
-            <DailyRounds status={status} today={today} />
+            {required ? (
+              <div className="flex items-start gap-2 rounded-md border bg-muted/50 p-3 text-sm">
+                <Lock size={16} className="mt-0.5 shrink-0 text-amber-400" />
+                <span>
+                  Finish a ranked round on {required.name} to unlock{" "}
+                  {course.name}.{" "}
+                  <Link
+                    className="text-primary underline"
+                    to={coursePath(required)}
+                  >
+                    View {required.name}
+                  </Link>
+                </span>
+              </div>
+            ) : (
+              <DailyRounds status={status} today={today} />
+            )}
             {message && (
               <p role="alert" className="text-sm">
                 {message}
@@ -63,7 +82,7 @@ export function CoursePage({
                 variant="outline"
                 size="lg"
                 className="w-full sm:flex-1"
-                disabled={busy}
+                disabled={busy || !!required}
                 onClick={() => practice(course)}
               >
                 Practice · Unlimited

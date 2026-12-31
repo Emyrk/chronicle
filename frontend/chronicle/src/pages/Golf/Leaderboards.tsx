@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ClubNav, CoursePicker } from "./ClubNav";
 import { CourseBoard } from "./CourseBoard";
 import { TotalBoard } from "./TotalBoard";
-import type { Lobby } from "./lobby";
+import { prerequisite, type Lobby } from "./lobby";
 import { boardPath, coursePath, type Course } from "./venue";
 
 /** Full standings, overall or for one course. */
@@ -23,7 +23,9 @@ export function Leaderboards({
         </h1>
         {course && (
           <Button variant="outline" asChild>
-            <Link to={coursePath(course)}>Play {course.name}</Link>
+            <Link to={coursePath(course)}>
+              {prerequisite(course, status) ? "View" : "Play"} {course.name}
+            </Link>
           </Button>
         )}
       </div>
