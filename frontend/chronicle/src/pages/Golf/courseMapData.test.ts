@@ -73,3 +73,14 @@ it("keeps the public golf game on Ragefire even with editor parameters", async (
   const { courseId } = await import("./venue");
   expect(courseId).toBe("ragefire-chasm-8");
 });
+
+it("loads all nine Deadmines holes for play and editing", async () => {
+  vi.stubGlobal("location", {
+    pathname: "/golf-experiment",
+    search: "?course=deadmines",
+  });
+  const { defaults } = await import("./venue");
+  expect(defaults).toHaveLength(9);
+  expect(defaults[0].club).toBe("Driver");
+  expect(defaults[8].tee.distanceTo(defaults[8].cup)).toBeCloseTo(186.02);
+});
