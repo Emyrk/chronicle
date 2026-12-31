@@ -336,7 +336,7 @@ def main():
     glb = None
     if a.glb:
         glb_slug = floor_config.asset_slug(a.slug, a.floor_meta)
-        gl = [BLENDER, "-b", "-P", os.path.join(HERE, "export_glb.py"), "--", "--obj", obj, "--outdir", out,
+        gl = [BLENDER, "-b", "--python-exit-code", "1", "-P", os.path.join(HERE, "export_glb.py"), "--", "--obj", obj, "--outdir", out,
               "--slug", glb_slug, "--rot", rot, "--image-format", a.glb_format, "--height-width", str(a.width),
               *selection]
         if a.floor_meta:

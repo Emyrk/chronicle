@@ -1,6 +1,6 @@
 """Export a map OBJ (WMO from tools/wmo2obj.py, or terrain from tools/adt2obj.py with --kind terrain) as a
 usable 3D model (GLB) plus elevation assets. Called by render_set.py --glb; by hand (Blender 4.3, headless):
-  Blender -b -P tools/export_glb.py -- --obj <obj> --outdir <version dir> --slug <slug> [--rot 90]
+  Blender -b --python-exit-code 1 -P tools/export_glb.py -- --obj <obj> --outdir <version dir> --slug <slug> [--rot 90]
       [--image-format AUTO|JPEG|WEBP] [--skip-full] [--kind terrain + frame flags] [cull knobs, see --help]
 
 Writes into --outdir:
@@ -92,6 +92,10 @@ def parse():
     p.add_argument("--weld", type=float, default=0.01, help="merge vertices closer than this (so walls share edges with floors)")
     p.add_argument("--seed-min-area", type=float, default=10.0,
                    help="an upward-facing patch (nz > 0.5, edge-connected) counts as FLOOR only if its area >= this")
+    p.add_argument("--keep-walls", action="store_true",
+                   help="WMO: retain steep walls beyond --wall-cap while still cutting ceilings")
+    p.add_argument("--match-frame", metavar="HEIGHT_JSON",
+                   help="WMO: fail before export if source bounds or centring differ from this prior height.json")
     p.add_argument("--wall-cap", type=float, default=8.0,
                    help="keep a non-floor face only if FLOOR surface is within this many units of its centroid")
     p.add_argument("--undercut-cap", type=float, default=3.0, help="a downward face survives only if floor is within this straight below (a lip, not a ceiling)")
@@ -126,7 +130,10 @@ def parse():
     p.add_argument("--roof-max-drop", type=float, default=25.0, help="terrain --roof-cull: ... and at most this far")
     p.add_argument("--terrain-px-per-yard", type=float, default=6.0,
                    help="terrain: cap the baked ground atlases at this many px per yard in the GLB (0 = keep)")
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if args.kind == "terrain" and (args.keep_walls or args.match_frame):
+        p.error("--keep-walls and --match-frame require --kind wmo")
+    return args
 
 
 def log(*a):
@@ -201,7 +208,7 @@ def join_solid(objs):
 
 
 def support_cull(objs, weld, seed_min_area, wall_cap, water_support, island_depth=40.0,
-                 ceiling_thresh=-0.15, undercut_cap=3.0, rest_tol=1.0, prop_max_height=12.0, seed_exclude=()):
+                 ceiling_thresh=-0.15, undercut_cap=3.0, rest_tol=1.0, prop_max_height=12.0, seed_exclude=(), keep_walls=False):
     """Deterministic 'is there floor near this?' cull on the FULL joined mesh (ceilings included).
     1. weld coincident vertices so walls share edges with floors;
     2. FLOOR = upward faces (nz > 0.5) in edge-connected patches of area >= seed_min_area;
@@ -289,6 +296,7 @@ def support_cull(objs, weld, seed_min_area, wall_cap, water_support, island_dept
     near_floor = lambda p, d: bvh.find_nearest(p, d)[0] is not None
 
     doomed = []
+    extra_walls = 0
     n_ceil = n_lip = n_wall_cut = n_island = n_loose_kept = 0
     for i, vs in W.items():
         r = root[i]
@@ -307,10 +315,17 @@ def support_cull(objs, weld, seed_min_area, wall_cap, water_support, island_dept
         if near_floor(c, wall_cap):
             n_loose_kept += r in loose
             continue
+        # Ceiling and prop rules take precedence. Don't rescue small horizontal
+        # patches or upward faces excluded from floor seeding by material.
+        if keep_walls and abs(nz) <= 0.5 and NZ[i][1] > 0:
+            extra_walls += 1
+            continue
         if i in up and not floor_below(Vector((c.x, c.y, max(v.z for v in vs) + 0.05)), island_depth):
             n_island += 1
             continue
         doomed.append(bm.faces[i]); n_wall_cut += 1
+    if keep_walls:
+        stats["extra_wall_faces"] = extra_walls
     stats.update({"ceiling_removed": n_ceil, "lips_kept": n_lip, "high_faces_removed": n_wall_cut,
                   "floor_islands_kept": n_island, "loose_faces_kept": n_loose_kept})
     bmesh.ops.delete(bm, geom=doomed, context="FACES")
@@ -944,6 +959,14 @@ def main():
         build_pbr(mat)
     off = centre(objs, lo, hi)
     report["offset_applied"] = list(off)
+    if a.match_frame:
+        with open(a.match_frame) as source:
+            baseline = json.load(source)
+        for key in ("bounds_wow", "offset_applied", "floor"):
+            if report[key] != baseline.get(key):
+                raise ValueError(f"{key} differs from {a.match_frame}, refusing to export")
+        if baseline["height"]["rot"] != a.rot:
+            raise ValueError(f"rotation differs from {a.match_frame}, refusing to export")
     report["faces_full"] = sum(len(o.data.polygons) for o in objs)
     seed_exclude = tuple(t.strip().lower() for t in a.seed_exclude.split(",") if t.strip())
     full = os.path.join(a.outdir, f"{a.slug}-full.glb")
@@ -955,10 +978,12 @@ def main():
     objs, _ = select_geometry(objs, a.object_include_prefix, a.object_exclude_prefix, a.z_min, a.z_max)
     objs = join_solid(objs)
     report["support_cull"] = support_cull(objs, a.weld, a.seed_min_area, a.wall_cap, a.water_support, a.island_depth,
-                                          a.ceiling_thresh, a.undercut_cap, a.rest_tol, a.prop_max_height, seed_exclude)
+                                          a.ceiling_thresh, a.undercut_cap, a.rest_tol, a.prop_max_height, seed_exclude, keep_walls=a.keep_walls)
     report["support_cull_args"] = {"weld": a.weld, "seed_min_area": a.seed_min_area, "wall_cap": a.wall_cap,
                                    "water_support": a.water_support, "island_depth": a.island_depth, "ceiling_thresh": a.ceiling_thresh,
                                    "undercut_cap": a.undercut_cap, "rest_tol": a.rest_tol, "prop_max_height": a.prop_max_height}
+    if a.keep_walls:
+        report["support_cull_args"]["keep_walls"] = True
     if seed_exclude:
         report["support_cull_args"]["seed_exclude"] = list(seed_exclude)
     for mat in bpy.data.materials:
@@ -972,7 +997,7 @@ def main():
     objs, _ = select_geometry(objs, a.object_include_prefix, a.object_exclude_prefix, a.z_min, a.z_max)
     objs = join_solid(objs)
     support_cull(objs, a.weld, a.seed_min_area, a.wall_cap, a.water_support, a.island_depth,
-                 a.ceiling_thresh, a.undercut_cap, a.rest_tol, a.prop_max_height, seed_exclude)
+                 a.ceiling_thresh, a.undercut_cap, a.rest_tol, a.prop_max_height, seed_exclude, keep_walls=a.keep_walls)
     for ob in [o for o in objs if is_liquid(o)]:
         bpy.data.objects.remove(ob, do_unlink=True)
     objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]

@@ -409,6 +409,19 @@ LEARNINGS line):
    nearest point; a small upward patch with no floor within 40 yd below is a floor island, kept;
 5. water tiles keep iff floor within 40 yd below (trims the pool plane hanging outside a room).
 
+For an existing local WMO-format OBJ, `export_glb.py --keep-walls` retains steep faces
+(`abs(normal.z) <= 0.5`) beyond the wall distance limit after the ceiling check. Both the
+open-top GLB and height pass use the same rule. Check `support_cull.extra_wall_faces`
+in `height.json`. The default cut is unchanged.
+
+Use `--match-frame /path/to/previous/height.json` to reject changes to source bounds,
+centring offset, floor ID or map rotation before writing a GLB. This checks the coordinate
+frame only. Added geometry can still affect height queries and visibility. Compare recorded
+positions in the viewer before changing any shared map.
+
+Run `bash tests/check_wall_export.sh` with Blender 4.3 on PATH (or set `BLENDER`) to check
+the two modes on a synthetic room and exercise mismatched frames.
+
 Knobs: `--wall-cap`, `--undercut-cap`, `--seed-min-area`, `--rest-tol`, `--prop-max-height`,
 `--island-depth`, `--water-support`, `--seed-exclude <texture substrings>` (those faces are never FLOOR,
 judged as walls; Molten Core needs `lavafloortrans` for the lava streams down Ragnaros' walls), via
