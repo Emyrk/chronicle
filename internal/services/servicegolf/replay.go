@@ -26,6 +26,7 @@ func layout() []hole {
 }
 
 type Replay struct {
+	Ball   string   `json:"ball,omitempty"`
 	Course string   `json:"course"`
 	Holes  [][]Shot `json:"holes"`
 }
@@ -62,6 +63,9 @@ func (s Shot) valid() bool {
 // score checks the shape and rules of a round. It deliberately does not
 // reproduce terrain physics. A plausible fabricated shot can pass these checks.
 func (r Replay) score(holes []hole) (int32, error) {
+	if r.Ball != "" && r.Ball != standardBall && r.Ball != slipperyBall {
+		return 0, ErrReplay
+	}
 	if r.Course != Course || len(r.Holes) != len(holes) {
 		return 0, ErrReplay
 	}

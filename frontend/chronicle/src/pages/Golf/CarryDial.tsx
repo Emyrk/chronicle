@@ -1,4 +1,4 @@
-import { type Club } from "./course";
+import { type Ball, type Club } from "./course";
 import { carryChart } from "./rangefinder";
 
 // Higher shots sit above lower shots, matching the vertical drag direction.
@@ -7,8 +7,16 @@ function point(angle: number, radius: number) {
   return { x: 22 + radius * Math.cos(t), y: 156 - radius * Math.sin(t) };
 }
 
-export function CarryDial({ club, loft }: { club: Club; loft: number }) {
-  const { byAngle, peak } = carryChart(club);
+export function CarryDial({
+  ball,
+  club,
+  loft,
+}: {
+  ball: Ball;
+  club: Club;
+  loft: number;
+}) {
+  const { byAngle, peak } = carryChart(club, ball);
   const cursor = point(loft, 106);
   const best = point(peak, 106);
   const direction = loft < peak ? "↑" : loft > peak ? "↓" : "✓";

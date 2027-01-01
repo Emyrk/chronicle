@@ -4,13 +4,16 @@ SELECT id FROM users WHERE id = $1 FOR UPDATE;
 -- name: GolfBanned :one
 SELECT EXISTS (SELECT 1 FROM golf_bans WHERE user_id = $1);
 
+-- name: GolfSlipperyUnlocked :one
+SELECT EXISTS (SELECT 1 FROM golf_rounds WHERE user_id = $1 AND course = 'rfc-v1' AND state = 'finished');
+
 -- name: GolfAttempts :many
-SELECT id, attempt, state, course FROM golf_rounds
+SELECT id, attempt, state, course, ball FROM golf_rounds
 WHERE user_id = $1 AND play_day = $2 ORDER BY attempt;
 
 -- name: StartGolfRound :one
-INSERT INTO golf_rounds (user_id, play_day, attempt, course)
-VALUES ($1,$2,$3,$4) RETURNING id;
+INSERT INTO golf_rounds (user_id, play_day, attempt, course, ball)
+VALUES ($1,$2,$3,$4,$5) RETURNING id;
 
 -- name: AbortGolfRound :execrows
 UPDATE golf_rounds SET state = 'aborted'
@@ -18,7 +21,7 @@ WHERE id = $1 AND user_id = $2 AND play_day = $3 AND state = 'active';
 
 -- name: FinishGolfRound :execrows
 UPDATE golf_rounds SET state = 'finished', score = $1, replay = $2
-WHERE id = $3 AND user_id = $4 AND play_day = $5 AND course = $6 AND state = 'active';
+WHERE id = $3 AND user_id = $4 AND play_day = $5 AND course = $6 AND ball = $7 AND state = 'active';
 
 -- name: GolfLeaderboard :many
 SELECT best.id, u.username, best.score, best.attempt, best.play_day,

@@ -55,7 +55,7 @@ func (api *API) golfRoutes(r chi.Router) {
 		golfResponse(w, r, status, err)
 	})
 	r.Post("/rounds", func(w http.ResponseWriter, r *http.Request) {
-		round, err := golf.Start(r.Context(), golfUser(r))
+		round, err := golf.Start(r.Context(), golfUser(r), r.URL.Query().Get("ball"))
 		golfResponse(w, r, round, err)
 	})
 	r.Get("/results", func(w http.ResponseWriter, r *http.Request) {
@@ -135,6 +135,9 @@ func golfResponse(w http.ResponseWriter, r *http.Request, value any, err error) 
 		}
 		httpapi.Write(r.Context(), w, http.StatusOK, value)
 		return
+	case errors.Is(err, servicegolf.ErrBall):
+		status = http.StatusBadRequest
+		err = servicegolf.ErrBall
 	case errors.Is(err, servicegolf.ErrReplay):
 		status = http.StatusBadRequest
 		err = servicegolf.ErrReplay

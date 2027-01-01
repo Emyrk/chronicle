@@ -7,6 +7,7 @@ import { measure } from "./rangefinder";
 import { markers } from "./markers";
 import {
   type Ground,
+  type Ball,
   type Club,
   clubs,
   simulate,
@@ -37,6 +38,7 @@ export function game(
   angleLabel: HTMLSpanElement,
   report: (score: Score) => void,
   sound: GolfSound,
+  ballType: Ball,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   let resolution = Math.min(1.5, devicePixelRatio);
@@ -109,7 +111,11 @@ export function game(
   const camera = new T.PerspectiveCamera(70, 1, 0.03, 95);
   const ball = new T.Mesh(
     new T.SphereGeometry(radius, 32, 24),
-    new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0x515969 }),
+    new T.MeshStandardMaterial(
+      ballType === "slippery"
+        ? { color: 0x56edff, emissive: 0x007fba, roughness: 0.2 }
+        : { color: 0xffffff, emissive: 0x515969 },
+    ),
   );
   const shadow = new T.Mesh(
     new T.CircleGeometry(0.22, 32),
@@ -160,7 +166,7 @@ export function game(
   function range(to?: T.Vector2) {
     spot.visible = !!to;
     if (to) spot.position.set(to.x, ground(to.x, to.y).height + 0.06, to.y);
-    reading = measure(position, to ?? cup, ground, lieHeight);
+    reading = measure(position, to ?? cup, ground, lieHeight, ballType);
     notify();
   }
   const position = tee.clone(),
@@ -235,7 +241,10 @@ export function game(
       tee,
       launchAngle(),
       lieHeight,
-      recorded?.result === "lost" ? recorded.end : undefined,
+      {
+        ball: ballType,
+        recordedLoss: recorded?.result === "lost" ? recorded.end : undefined,
+      },
     );
     impactIndex = 0;
     sound.strike(club, strength);
@@ -480,7 +489,9 @@ export function game(
         if (phase === "ready") {
           lieHeight = p.y;
           pitch = restingPitch;
-          club = measure(position, cup, ground, lieHeight).pick ?? "Driver";
+          club =
+            measure(position, cup, ground, lieHeight, ballType).pick ??
+            "Driver";
           aim();
         }
         update();

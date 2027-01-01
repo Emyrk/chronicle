@@ -24,7 +24,7 @@ import { game, type Score } from "./game";
 import { GolfSound } from "./sound";
 import { Swing } from "./Swing";
 import { CarryDial } from "./CarryDial";
-import { bag, carryChart } from "./rangefinder";
+import { bags, carryChart } from "./rangefinder";
 import { Editor } from "./Editor";
 import { defaults, venue, courseId, practiceMode, molten } from "./venue";
 import { clubs, strokeLimit } from "./course";
@@ -50,6 +50,7 @@ export function Golf({
   const ranked = session?.mode === "ranked" ? session : undefined;
   const watch = session?.mode === "watch" ? session : undefined;
   const casual = session?.mode === "practice";
+  const ball = casual ? session.ball : (session?.log.ball ?? "standard");
   const [initial] = useState(() => (ranked ? progress(ranked.log) : []));
   const [save, setSave] = useState("");
   const [retry, setRetry] = useState(0);
@@ -138,6 +139,7 @@ export function Golf({
       angleLabel.current!,
       report,
       sound,
+      ball,
     );
     api.current = instance;
     instance
@@ -171,15 +173,16 @@ export function Golf({
       api.current = null;
       instance.dispose();
     };
-  }, [ranked, initial, finished, sound]);
+  }, [ranked, initial, finished, sound, ball]);
   useEffect(() => {
     api.current?.pause(editor || raid || sharing);
   }, [editor, raid, sharing]);
+  const bag = bags[ball];
   const adjusted =
     loft === clubs[club].loft
       ? bag
       : bag.map((item) =>
-          item.name === club ? carryChart(club).byAngle[loft] : item,
+          item.name === club ? carryChart(club, ball).byAngle[loft] : item,
         );
   const complete = phase === "sunk" || phase === "limit";
   const card = complete ? [...scores, strokes] : scores;
@@ -390,6 +393,7 @@ export function Golf({
                     ? "PRACTICE"
                     : venue.toUpperCase()}{" "}
               · {selected + 1} / {options.length}
+              {ball === "slippery" && " · SLIPPERY"}
             </small>
             {picker && !walking && !editor && !raid && !rules && !complete ? (
               picker
@@ -480,7 +484,7 @@ export function Golf({
         </section>
       )}
       {ready && tilting && !locked && !walking && !map && !raid && !rules && (
-        <CarryDial club={club} loft={loft} />
+        <CarryDial ball={ball} club={club} loft={loft} />
       )}
       {!watch &&
         ready &&
@@ -822,6 +826,11 @@ export function Golf({
           {ranked && last && (
             <>
               <p role="status">{save || "Posting score…"}</p>
+              {ranked.unlocksSlippery && save.startsWith("Ranked") && (
+                <small>
+                  Slippery unlocked · Choose it before your next round
+                </small>
+              )}
               {save.startsWith("Could") && (
                 <button
                   onClick={() => {

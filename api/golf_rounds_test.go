@@ -54,10 +54,13 @@ func TestGolfRoutes(t *testing.T) {
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
 	require.Equal(t, 403, rec.Code)
+	request("POST", "/rounds?ball=slippery", "", 400)
+	request("POST", "/rounds?ball=unknown", "", 400)
 	require.Contains(t, request("GET", "/status", "", 200), `"remaining": 3`)
 	var round database.GolfAttemptsRow
 	require.NoError(t, json.Unmarshal([]byte(request("POST", "/rounds", "", 200)), &round))
 	require.NotEqual(t, uuid.Nil, round.ID)
+	require.Equal(t, "standard", round.Ball)
 	path := "/rounds/" + round.ID.String()
 	for _, body := range []string{`{"score":8}`, `{} {}`, `{"holes":[]}`, strings.Repeat(" ", 32768) + "{}"} {
 		request("POST", path+"/finish", body, 400)
@@ -106,9 +109,12 @@ func TestGolfRoutes(t *testing.T) {
 	}
 	require.NoError(t, json.Unmarshal([]byte(request("GET", path, "", 200)), &recording))
 	require.JSONEq(t, replay, string(recording.Replay))
+	require.Contains(t, request("GET", "/status", "", 200), `"slippery_unlocked": true`)
+	require.NoError(t, json.Unmarshal([]byte(request("POST", "/rounds?ball=slippery", "", 200)), &round))
+	require.Equal(t, "slippery", round.Ball)
 	request("POST", "/admin"+path+"/invalidate", "", 204)
+	require.Contains(t, request("GET", "/status", "", 200), `"slippery_unlocked": false`)
 	request("GET", path, "", 404)
-	require.NoError(t, json.Unmarshal([]byte(request("POST", "/rounds", "", 200)), &round))
 	request("POST", "/rounds/"+round.ID.String()+"/abort", "", 204)
 	require.NotContains(t, request("POST", "/rounds", "", 429), "transaction")
 }

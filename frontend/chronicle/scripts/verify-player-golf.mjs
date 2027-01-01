@@ -64,6 +64,7 @@ await page.route("**/api/v1/golf/**", async (route) => {
     return route.fulfill({
       json: {
         remaining: 3 - attempts,
+        slippery_unlocked: !!replay,
         reset_at: new Date(Date.now() + 3600000).toISOString(),
         attempts: active ? [round] : [],
         course: round.course,
@@ -88,7 +89,8 @@ await page.route("**/api/v1/golf/**", async (route) => {
     return route.fulfill({
       json: replay ? [{ id: round.id, score: 80, username: "Birdie" }] : [],
     });
-  if (path === "rounds") {
+  if (path === "rounds" || path === "rounds?ball=slippery") {
+    round.ball = path === "rounds" ? "standard" : "slippery";
     if (!active) attempts++;
     active = true;
     return route.fulfill({ json: round });
@@ -135,6 +137,8 @@ try {
     { waitUntil: "commit" },
   );
   await page.getByText("Sign in to play ranked").waitFor();
+  const slippery = page.getByRole("button", { name: "Slippery" });
+  assert.ok(await slippery.isDisabled());
   await page.getByText("Eagle", { exact: true }).waitFor();
   assert.equal(await page.getByRole("button", { name: "Watch" }).count(), 0);
   assert.equal(await page.getByRole("tab", { name: "My results" }).count(), 0);
@@ -274,6 +278,7 @@ try {
   await page.waitForFunction(() =>
     window.outputs.every((meter) => meter.context.state === "closed"),
   );
+  assert.ok(await slippery.isDisabled());
   await click("Play ranked");
   await click("Putter");
   await click("Swing");
@@ -324,6 +329,7 @@ try {
   );
   await click("Resume round 1");
   await page.getByText("Ranked · 80 strokes recorded").waitFor();
+  await page.getByText(/Slippery unlocked/).waitFor();
   assert.deepEqual(replay.holes, holes);
   await click("Leaderboard");
   await page.getByText("Birdie", { exact: true }).waitFor();
@@ -383,8 +389,17 @@ try {
     window.outputs.every((meter) => meter.context.state === "closed"),
   );
   await page.setViewportSize({ width: 1280, height: 800 });
+  await slippery.click();
+  assert.equal(await slippery.getAttribute("aria-pressed"), "true");
+  await click("Practice · Unlimited");
+  const putter = page.getByRole("button", { name: "Putter" });
+  await putter.waitFor();
+  assert.match(await putter.textContent(), /28.0 m/);
+  await click("Clubhouse");
   await click("Play ranked");
   await page.locator(".swing").waitFor();
+  assert.equal(round.ball, "slippery");
+  assert.match(await putter.textContent(), /28.0 m/);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Course tools" }).tap();
   await page.getByRole("button", { name: "Abort round" }).tap();
@@ -402,6 +417,7 @@ try {
   await page.locator(".swing").waitFor();
   const saved = await stored();
   assert.ok(saved);
+  assert.equal(JSON.parse(saved).ball, "slippery");
   await page.getByRole("button", { name: "Course tools" }).tap();
   await page.getByRole("button", { name: "Abort round" }).tap();
   await confirmAbort.tap();
@@ -454,6 +470,14 @@ try {
   await page.goBack();
   await page.getByText("All rounds played").waitFor();
   assert.equal(attempts, 3);
+  // Feed the real Slippery putt back through the replay engine. It checks
+  // the simulated endpoint against the saved shot before showing playback.
+  replay = JSON.parse(saved);
+  await page.goto(view);
+  await click("Play replay");
+  await page.getByText(/Putter · .*% · 0°/).waitFor();
+  assert.match(await page.locator(".course-name").textContent(), /SLIPPERY/);
+  assert.equal(await page.getByText(/Replay differs/).count(), 0);
   assert.deepEqual(errors, []);
   console.log("Practice, ranked shot, resume, finish and replay passed");
 } catch (e) {

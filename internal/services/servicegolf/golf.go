@@ -12,7 +12,13 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const (
+	standardBall = "standard"
+	slipperyBall = "slippery"
+)
+
 var (
+	ErrBall   = errors.New("selected golf ball is unavailable")
 	ErrLimit  = errors.New("all three daily rounds used")
 	ErrClosed = errors.New("round unavailable")
 	ErrBanned = errors.New("competitive golf access suspended")
@@ -27,10 +33,11 @@ type Service struct {
 func New(db database.Store) *Service { return &Service{db: db, now: time.Now, holes: layout()} }
 
 type Status struct {
-	Course    string                     `json:"course"`
-	Reset     time.Time                  `json:"reset_at"`
-	Remaining int                        `json:"remaining"`
-	Attempts  []database.GolfAttemptsRow `json:"attempts"`
+	SlipperyUnlocked bool                       `json:"slippery_unlocked"`
+	Course           string                     `json:"course"`
+	Reset            time.Time                  `json:"reset_at"`
+	Remaining        int                        `json:"remaining"`
+	Attempts         []database.GolfAttemptsRow `json:"attempts"`
 }
 
 func day(t time.Time) pgtype.Date {
@@ -65,13 +72,23 @@ func (s *Service) Status(ctx context.Context, user uuid.UUID) (Status, error) {
 		return Status{}, ErrBanned
 	}
 	attempts, err := s.db.GolfAttempts(ctx, database.GolfAttemptsParams{UserID: user, PlayDay: today})
+	if err != nil {
+		return Status{}, err
+	}
+	unlocked, err := s.db.GolfSlipperyUnlocked(ctx, user)
 	if attempts == nil {
 		attempts = []database.GolfAttemptsRow{}
 	}
-	return Status{Course: Course, Reset: today.Time.AddDate(0, 0, 1), Remaining: 3 - len(attempts), Attempts: attempts}, err
+	return Status{SlipperyUnlocked: unlocked, Course: Course, Reset: today.Time.AddDate(0, 0, 1), Remaining: 3 - len(attempts), Attempts: attempts}, err
 }
 
-func (s *Service) Start(ctx context.Context, user uuid.UUID) (database.GolfAttemptsRow, error) {
+func (s *Service) Start(ctx context.Context, user uuid.UUID, ball string) (database.GolfAttemptsRow, error) {
+	if ball == "" {
+		ball = standardBall
+	}
+	if ball != standardBall && ball != slipperyBall {
+		return database.GolfAttemptsRow{}, ErrBall
+	}
 	var round database.GolfAttemptsRow
 	err := s.play(ctx, user, func(tx database.Store, today pgtype.Date) error {
 		rows, err := tx.GolfAttempts(ctx, database.GolfAttemptsParams{UserID: user, PlayDay: today})
@@ -87,8 +104,17 @@ func (s *Service) Start(ctx context.Context, user uuid.UUID) (database.GolfAttem
 		if len(rows) >= 3 {
 			return ErrLimit
 		}
-		round = database.GolfAttemptsRow{Course: Course, State: "active", Attempt: int32(len(rows) + 1)}
-		round.ID, err = tx.StartGolfRound(ctx, database.StartGolfRoundParams{UserID: user, PlayDay: today, Attempt: round.Attempt, Course: Course})
+		if ball == slipperyBall {
+			unlocked, err := tx.GolfSlipperyUnlocked(ctx, user)
+			if err != nil {
+				return err
+			}
+			if !unlocked {
+				return ErrBall
+			}
+		}
+		round = database.GolfAttemptsRow{Ball: ball, Course: Course, State: "active", Attempt: int32(len(rows) + 1)}
+		round.ID, err = tx.StartGolfRound(ctx, database.StartGolfRoundParams{Ball: ball, UserID: user, PlayDay: today, Attempt: round.Attempt, Course: Course})
 		return err
 	})
 	return round, err
@@ -108,6 +134,10 @@ func (s *Service) Abort(ctx context.Context, user, id uuid.UUID) error {
 }
 
 func (s *Service) Finish(ctx context.Context, user, id uuid.UUID, r Replay) (int32, error) {
+	ball := r.Ball
+	if ball == "" {
+		ball = standardBall // Replays recorded before ball selection.
+	}
 	score, err := r.score(s.holes)
 	if err != nil {
 		return 0, err
@@ -118,7 +148,7 @@ func (s *Service) Finish(ctx context.Context, user, id uuid.UUID, r Replay) (int
 	}
 	err = s.play(ctx, user, func(tx database.Store, today pgtype.Date) error {
 		return changed(tx.FinishGolfRound(ctx, database.FinishGolfRoundParams{
-			ID: id, UserID: user, PlayDay: today, Course: Course,
+			ID: id, UserID: user, PlayDay: today, Course: Course, Ball: ball,
 			Score: pgtype.Int4{Int32: score, Valid: true}, Replay: data,
 		}))
 	})

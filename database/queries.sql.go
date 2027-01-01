@@ -10652,7 +10652,7 @@ func (q *sqlQuerier) BanGolfPlayer(ctx context.Context, arg BanGolfPlayerParams)
 
 const finishGolfRound = `-- name: FinishGolfRound :execrows
 UPDATE golf_rounds SET state = 'finished', score = $1, replay = $2
-WHERE id = $3 AND user_id = $4 AND play_day = $5 AND course = $6 AND state = 'active'
+WHERE id = $3 AND user_id = $4 AND play_day = $5 AND course = $6 AND ball = $7 AND state = 'active'
 `
 
 type FinishGolfRoundParams struct {
@@ -10662,6 +10662,7 @@ type FinishGolfRoundParams struct {
 	UserID  uuid.UUID   `db:"user_id" json:"user_id"`
 	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
 	Course  string      `db:"course" json:"course"`
+	Ball    string      `db:"ball" json:"ball"`
 }
 
 func (q *sqlQuerier) FinishGolfRound(ctx context.Context, arg FinishGolfRoundParams) (int64, error) {
@@ -10672,6 +10673,7 @@ func (q *sqlQuerier) FinishGolfRound(ctx context.Context, arg FinishGolfRoundPar
 		arg.UserID,
 		arg.PlayDay,
 		arg.Course,
+		arg.Ball,
 	)
 	if err != nil {
 		return 0, err
@@ -10680,7 +10682,7 @@ func (q *sqlQuerier) FinishGolfRound(ctx context.Context, arg FinishGolfRoundPar
 }
 
 const golfAttempts = `-- name: GolfAttempts :many
-SELECT id, attempt, state, course FROM golf_rounds
+SELECT id, attempt, state, course, ball FROM golf_rounds
 WHERE user_id = $1 AND play_day = $2 ORDER BY attempt
 `
 
@@ -10694,6 +10696,7 @@ type GolfAttemptsRow struct {
 	Attempt int32     `db:"attempt" json:"attempt"`
 	State   string    `db:"state" json:"state"`
 	Course  string    `db:"course" json:"course"`
+	Ball    string    `db:"ball" json:"ball"`
 }
 
 func (q *sqlQuerier) GolfAttempts(ctx context.Context, arg GolfAttemptsParams) ([]GolfAttemptsRow, error) {
@@ -10710,6 +10713,7 @@ func (q *sqlQuerier) GolfAttempts(ctx context.Context, arg GolfAttemptsParams) (
 			&i.Attempt,
 			&i.State,
 			&i.Course,
+			&i.Ball,
 		); err != nil {
 			return nil, err
 		}
@@ -10906,6 +10910,17 @@ func (q *sqlQuerier) GolfResults(ctx context.Context, arg GolfResultsParams) ([]
 	return items, nil
 }
 
+const golfSlipperyUnlocked = `-- name: GolfSlipperyUnlocked :one
+SELECT EXISTS (SELECT 1 FROM golf_rounds WHERE user_id = $1 AND course = 'rfc-v1' AND state = 'finished')
+`
+
+func (q *sqlQuerier) GolfSlipperyUnlocked(ctx context.Context, userID uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, golfSlipperyUnlocked, userID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
 const invalidateGolfRound = `-- name: InvalidateGolfRound :execrows
 UPDATE golf_rounds SET state = 'invalid' WHERE id = $1 AND state = 'finished'
 `
@@ -10951,8 +10966,8 @@ func (q *sqlQuerier) ReportGolfRound(ctx context.Context, arg ReportGolfRoundPar
 }
 
 const startGolfRound = `-- name: StartGolfRound :one
-INSERT INTO golf_rounds (user_id, play_day, attempt, course)
-VALUES ($1,$2,$3,$4) RETURNING id
+INSERT INTO golf_rounds (user_id, play_day, attempt, course, ball)
+VALUES ($1,$2,$3,$4,$5) RETURNING id
 `
 
 type StartGolfRoundParams struct {
@@ -10960,6 +10975,7 @@ type StartGolfRoundParams struct {
 	PlayDay pgtype.Date `db:"play_day" json:"play_day"`
 	Attempt int32       `db:"attempt" json:"attempt"`
 	Course  string      `db:"course" json:"course"`
+	Ball    string      `db:"ball" json:"ball"`
 }
 
 func (q *sqlQuerier) StartGolfRound(ctx context.Context, arg StartGolfRoundParams) (uuid.UUID, error) {
@@ -10968,6 +10984,7 @@ func (q *sqlQuerier) StartGolfRound(ctx context.Context, arg StartGolfRoundParam
 		arg.PlayDay,
 		arg.Attempt,
 		arg.Course,
+		arg.Ball,
 	)
 	var id uuid.UUID
 	err := row.Scan(&id)
