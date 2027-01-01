@@ -32,6 +32,21 @@ export type Score = {
   tilting: boolean;
   walking: boolean;
 };
+// The middle of the sphere UV map wraps around its equator, so the
+// stripe rotates with the ball and stays continuous at the seam.
+function stripedBallTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, 64, 64);
+  ctx.fillStyle = "#1262ef";
+  ctx.fillRect(0, 29, 64, 6);
+  const texture = new T.CanvasTexture(canvas);
+  texture.colorSpace = T.SRGBColorSpace;
+  return texture;
+}
+
 export function game(
   canvas: HTMLCanvasElement,
   label: HTMLSpanElement,
@@ -109,13 +124,14 @@ export function game(
   let lieHeight = 0;
   let world: T.Group | undefined;
   const camera = new T.PerspectiveCamera(70, 1, 0.03, 95);
+  const stripe = ballType === "slippery" ? stripedBallTexture() : null;
   const ball = new T.Mesh(
     new T.SphereGeometry(radius, 32, 24),
-    new T.MeshStandardMaterial(
-      ballType === "slippery"
-        ? { color: 0x56edff, emissive: 0x007fba, roughness: 0.2 }
-        : { color: 0xffffff, emissive: 0x515969 },
-    ),
+    new T.MeshStandardMaterial({
+      map: stripe,
+      emissive: 0x515969,
+      emissiveMap: stripe,
+    }),
   );
   const shadow = new T.Mesh(
     new T.CircleGeometry(0.22, 32),
@@ -293,6 +309,7 @@ export function game(
       }
     }
     aim();
+    if (stripe) ball.rotation.set(0, -angle, Math.PI / 6, "YXZ");
     phase = "ready";
     update();
   }

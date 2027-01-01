@@ -238,15 +238,16 @@
     radial-gradient(circle at 32% 26%, #fff 0 9%, transparent 32%),
     radial-gradient(circle at 36% 30%, transparent 42%, #29243199 100%),
     radial-gradient(circle, #8f888b66 24%, transparent 32%) 0 0 / 6px 6px,
-    #f5f1ea;
+    var(--ball-surface, #f5f1ea);
   box-shadow: 0 3px 6px #0008;
 }
 [data-ball="slippery"] .golf-ball {
-  background:
-    radial-gradient(circle at 32% 26%, #fff 0 12%, transparent 36%),
-    radial-gradient(circle at 36% 30%, transparent 38%, #06375ccc 100%),
-    radial-gradient(circle, #0b7fa666 24%, transparent 32%) 0 0 / 6px 6px,
-    #62e6fa;
+  --ball-surface: linear-gradient(
+    120deg,
+    #f5f1ea 42%,
+    #1262ef 43% 57%,
+    #f5f1ea 58%
+  );
 }
 .golf-ball-mark {
   display: grid;
