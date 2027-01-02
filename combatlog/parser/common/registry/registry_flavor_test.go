@@ -437,3 +437,38 @@ func instanceDetailByName(t *testing.T, reg *Registry, name string) InstanceDeta
 func intPtr(value int) *int {
 	return &value
 }
+
+func TestOldIronforgeLunaticOnly(t *testing.T) {
+	t.Parallel()
+
+	const name = "Old Ironforge"
+	for _, flavor := range []database.WoWFlavor{
+		{database.FlavorVanilla, database.FlavorLunatic},
+		{database.FlavorVanilla, database.FlavorNightmareOfUrsol, database.FlavorLunatic},
+		{database.FlavorVanilla},
+		{database.FlavorVanilla, database.FlavorNightmareOfUrsol},
+		{database.FlavorWrath},
+	} {
+		t.Run(flavor.CanonicalKey(), func(t *testing.T) {
+			t.Parallel()
+
+			reg := RegistryForFlavor(slog.Default(), flavor)
+			details := reg.AllInstanceDetails()
+			index := slices.IndexFunc(details, func(d InstanceDetail) bool { return d.Name == name })
+			z := zone.Zone{Name: name, IsInstance: true, InstanceType: "party"}
+			inst := reg.GetInstance(t.Context(), false, z, unitdb.New(flavor), flavor)
+			if !flavor.Has(database.FlavorLunatic) {
+				require.Equal(t, -1, index)
+				require.Nil(t, inst)
+				return
+			}
+
+			require.GreaterOrEqual(t, index, 0)
+			require.Equal(t, instances.InstanceCategoryDungeon, details[index].Category)
+			require.NotNil(t, inst)
+			require.Equal(t, name, inst.Name())
+			overworld := zone.Zone{Name: name, InstanceType: "none"}
+			require.Nil(t, reg.GetInstance(t.Context(), false, overworld, unitdb.New(flavor), flavor))
+		})
+	}
+}
