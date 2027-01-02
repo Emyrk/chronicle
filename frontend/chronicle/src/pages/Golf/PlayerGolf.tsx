@@ -13,6 +13,8 @@ import {
   CardDescription,
 } from "@/components/ui/Card/Card";
 import { cn } from "@/lib/utils";
+import { BallPicker } from "./BallPicker";
+import type { Ball } from "./course";
 import { Golf } from "./Golf";
 import { CourseRoute, Scorecard } from "./CourseCard";
 import { defaults } from "./venue";
@@ -31,6 +33,7 @@ import "./player.css";
 type Standing = Entry | Pick<Entry, "username" | "score">;
 
 type Status = {
+  slippery_unlocked: boolean;
   remaining: number;
   reset_at: string;
   attempts: Attempt[];
@@ -52,6 +55,8 @@ export default function PlayerGolf() {
   }, [sound, id]);
   const [session, setSession] = useState<Session>();
   const [status, setStatus] = useState<Status>();
+  const [selection, setSelection] = useState<Ball>("standard");
+  const ball = status?.slippery_unlocked ? selection : "standard";
   const [view, setView] = useState("all");
   const personal = view === "mine";
   const [page, setPage] = useState(1);
@@ -207,6 +212,13 @@ export default function PlayerGolf() {
                 );
               })}
             </div>
+            <BallPicker
+              value={ball}
+              onChange={setSelection}
+              unlocked={!!status?.slippery_unlocked}
+              busy={busy}
+              active={active?.ball}
+            />
             <div className="flex flex-col gap-2 sm:flex-row">
               {guest ? (
                 <Button size="lg" className="w-full sm:flex-1" asChild>
@@ -225,7 +237,13 @@ export default function PlayerGolf() {
                   onClick={() =>
                     run(async () => {
                       const round =
-                        active ?? (await request<Attempt>("rounds", true));
+                        active ??
+                        (await request<Attempt>(
+                          ball === "slippery"
+                            ? "rounds?ball=slippery"
+                            : "rounds",
+                          true,
+                        ));
                       if (round.course !== version)
                         throw new GolfError(
                           400,
@@ -234,7 +252,8 @@ export default function PlayerGolf() {
                       setSession({
                         mode: "ranked",
                         round,
-                        log: resume(round.id),
+                        log: resume(round.id, round.ball),
+                        unlocksSlippery: !status?.slippery_unlocked,
                       });
                     })
                   }
@@ -252,7 +271,7 @@ export default function PlayerGolf() {
                 size="lg"
                 className="w-full sm:flex-1"
                 disabled={busy}
-                onClick={() => setSession({ mode: "practice" })}
+                onClick={() => setSession({ mode: "practice", ball })}
               >
                 Practice · Unlimited
               </Button>

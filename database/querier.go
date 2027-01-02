@@ -653,6 +653,7 @@ type sqlcQuerier interface {
 	GolfReplay(ctx context.Context, id uuid.UUID) (GolfReplayRow, error)
 	GolfReports(ctx context.Context) ([]GolfReportsRow, error)
 	GolfResults(ctx context.Context, arg GolfResultsParams) ([]GolfResultsRow, error)
+	GolfSlipperyUnlocked(ctx context.Context, userID uuid.UUID) (bool, error)
 	// Returns the guild's single best full clear of each instance within the
 	// window, for the guild page "Best Performance" panel. @by_parse picks the
 	// winner by highest historical clear-time parse instead of fastest clear.

@@ -177,6 +177,14 @@ export type Club = keyof typeof clubs;
 const gravity = 9.81;
 // Give rolling shots 15% more break without changing flat-ground friction or flight.
 const rollingGravity = (5 / 7) * gravity * 1.15;
+// Ball choice affects contact with the ground only. Keep the original
+// coefficients for Standard so existing recordings play back unchanged.
+const balls = {
+  standard: { friction: 4.5, retention: 0.68, slope: rollingGravity },
+  slippery: { friction: 3.75, retention: 0.73, slope: rollingGravity * 1.1 },
+};
+export type Ball = keyof typeof balls;
+
 export function playRadius(tee: Vector2, cup: Vector2) {
   return Math.max(125, tee.distanceTo(cup) + 35);
 }
@@ -191,8 +199,12 @@ export function simulate(
   tee = start,
   launchAngle = clubs[club].loft,
   lieHeight?: number,
-  recordedLoss?: readonly number[],
+  {
+    ball = "standard",
+    recordedLoss,
+  }: { ball?: Ball; recordedLoss?: readonly number[] } = {},
 ) {
+  const { friction, retention, slope } = balls[ball];
   const boundary = cup ? playRadius(tee, cup) : Infinity;
   const spec = clubs[club];
   const loft = club === "Putter" ? 0 : (launchAngle * Math.PI) / 180;
@@ -243,9 +255,9 @@ export function simulate(
       const n = surface.normal;
       // Gravity projected onto the slope of the triangle under the ball.
       v.projectOnPlane(n);
-      v.addScaledVector(n, rollingGravity * n.y * step);
-      v.y -= rollingGravity * step;
-      v.setLength(Math.max(0, v.length() - 4.5 * step));
+      v.addScaledVector(n, slope * n.y * step);
+      v.y -= slope * step;
+      v.setLength(Math.max(0, v.length() - friction * step));
       if (v.length() < 0.08) return finish("ready");
     }
     const next = p.clone().addScaledVector(v, step);
@@ -340,7 +352,7 @@ export function simulate(
       const impact = -v.dot(hit.normal);
       if (airborne && impact > 0.65) {
         contact(impact);
-        v.projectOnPlane(hit.normal).multiplyScalar(0.68 - 0.24 * spin);
+        v.projectOnPlane(hit.normal).multiplyScalar(retention - 0.24 * spin);
         v.addScaledVector(hit.normal, impact * (0.36 - 0.12 * spin));
         spin *= 0.25;
         airborne = v.y > 0.32;

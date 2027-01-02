@@ -1806,6 +1806,7 @@ type GolfRound struct {
 	StartedAt pgtype.Timestamptz `db:"started_at" json:"started_at"`
 	Score     pgtype.Int4        `db:"score" json:"score"`
 	Replay    []byte             `db:"replay" json:"replay"`
+	Ball      string             `db:"ball" json:"ball"`
 }
 
 type Guild struct {

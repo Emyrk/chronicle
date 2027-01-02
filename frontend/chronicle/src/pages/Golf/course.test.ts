@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { Vector2, Vector3 } from "three";
-import { bag, measure } from "./rangefinder";
+import { bags, measure, carryChart } from "./rangefinder";
 import { cupDepth, holes, simulate, scoreShot, type Ground } from "./course";
 const tee = new Vector2();
 const flat: Ground = () => ({
@@ -40,7 +40,7 @@ describe("golf shots", () => {
       tee,
       49,
       0,
-      beforeGap.toArray(),
+      { recordedLoss: beforeGap.toArray() },
     );
     expect(legacy.result).toBe("lost");
     expect(legacy.frames.at(-1)).toEqual(beforeGap);
@@ -61,13 +61,47 @@ describe("golf shots", () => {
     expect(shot.frames.at(-1)!.z).toBeGreaterThan(closest + 0.5);
     expect(scoreShot(0, shot.result).strokes).toBe(1);
   });
-  it("breaks about 26 cm on a 5% side slope at half power", () => {
-    const shot = simulate(tee, 0, 50, "Putter", (x) => ({
+  it("rolls farther with every club without changing carry", () => {
+    for (const standard of bags.standard) {
+      const slippery = bags.slippery.find(
+        (item) => item.name === standard.name,
+      )!;
+      expect(slippery.carry).toBe(standard.carry);
+      expect(slippery.distance).toBeGreaterThan(standard.distance);
+      if (standard.name === "Putter")
+        expect(slippery.distance / standard.distance).toBeCloseTo(1.2, 2);
+    }
+    const standard = carryChart("Driver").byAngle;
+    const slippery = carryChart("Driver", "slippery").byAngle;
+    expect(standard[13].distance).toBeCloseTo(122.02, 2);
+    expect(slippery[13].distance).toBeCloseTo(125.84, 2);
+    expect(slippery[5].distance - standard[5].distance).toBeCloseTo(10.26, 2);
+    expect(slippery[5].carry).toBe(standard[5].carry);
+  });
+  it("breaks more on a 5% side slope at half power", () => {
+    const slope: Ground = (x) => ({
       height: -x * 0.05,
       normal: new Vector3(0.05, 1, 0).normalize(),
       lava: false,
-    }));
-    expect(shot.frames.at(-1)!.x).toBeCloseTo(0.26, 2);
+    });
+    const standard = simulate(tee, 0, 50, "Putter", slope);
+    const slippery = simulate(
+      tee,
+      0,
+      50,
+      "Putter",
+      slope,
+      null,
+      undefined,
+      tee,
+      0,
+      0,
+      { ball: "slippery" },
+    );
+    expect(standard.frames.at(-1)!.x).toBeCloseTo(0.26, 2);
+    expect(slippery.frames.at(-1)!.x).toBeCloseTo(0.42, 2);
+    // The extra slope response is already visible before the longer rollout.
+    expect(slippery.frames[30].x).toBeGreaterThan(standard.frames[30].x * 1.08);
   });
   it("allows flight over lava and bounces before rolling out", () => {
     const strip: Ground = (x, z) => ({ ...flat(x, z), lava: z < -2 && z > -6 });
@@ -92,7 +126,7 @@ describe("golf shots", () => {
 
 it("uses level-ground carry for gaps and roll for putts", () => {
   expect(
-    bag.map(({ carry, distance }) => (carry || distance).toFixed(1)),
+    bags.standard.map(({ carry, distance }) => (carry || distance).toFixed(1)),
   ).toEqual(["23.3", "17.7", "59.9", "106.8"]);
   const target = new Vector2(0, -8);
   expect(measure(tee, target, flat).pick).toBe("Putter");
@@ -155,7 +189,7 @@ describe("open cup", () => {
 });
 
 it("leaves room for approach shots across the round", () => {
-  const iron = bag.find(({ name }) => name === "7-iron")!;
+  const iron = bags.standard.find(({ name }) => name === "7-iron")!;
   const lengths = holes.map(({ tee, cup }) => tee.distanceTo(cup));
   expect(Math.min(...lengths)).toBeGreaterThan(iron.carry);
   expect(

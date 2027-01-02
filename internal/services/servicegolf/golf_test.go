@@ -28,6 +28,7 @@ func complete() Replay {
 func TestReplay(t *testing.T) {
 	t.Parallel()
 	for name, edit := range map[string]func(*Replay){
+		"unknown ball":  func(r *Replay) { r.Ball = "magic" },
 		"wrong version": func(r *Replay) { r.Course = "custom" },
 		"partial":       func(r *Replay) { r.Holes = r.Holes[:7] },
 		"empty":         func(r *Replay) { r.Holes[3] = nil },
@@ -65,6 +66,10 @@ func TestCompetition(t *testing.T) {
 		return u.ID
 	}
 	user, other := player("golfer"), player("observer")
+	for _, ball := range []string{"magic", slipperyBall} {
+		_, err := s.Start(ctx, user, ball)
+		require.ErrorIs(t, err, ErrBall)
+	}
 	// Requests racing for the first slot must all see the same round.
 	var wg sync.WaitGroup
 	type result struct {
@@ -74,7 +79,7 @@ func TestCompetition(t *testing.T) {
 	var results [8]result
 	start := make(chan struct{})
 	for i := range results {
-		wg.Go(func() { <-start; results[i].round, results[i].err = s.Start(ctx, user) })
+		wg.Go(func() { <-start; results[i].round, results[i].err = s.Start(ctx, user, "") })
 	}
 	close(start)
 	wg.Wait()
@@ -82,6 +87,7 @@ func TestCompetition(t *testing.T) {
 	for _, r := range results {
 		require.NoError(t, r.err)
 		require.Equal(t, id, r.round.ID)
+		require.Equal(t, standardBall, r.round.Ball)
 		require.EqualValues(t, 1, r.round.Attempt)
 	}
 	require.ErrorIs(t, s.Abort(ctx, other, id), ErrClosed)
@@ -92,7 +98,10 @@ func TestCompetition(t *testing.T) {
 	require.ErrorIs(t, err, ErrClosed)
 	_, err = s.Recording(ctx, id)
 	require.ErrorIs(t, err, pgx.ErrNoRows)
-	second, err := s.Start(ctx, user)
+	locked, err := s.Status(ctx, user)
+	require.NoError(t, err)
+	require.False(t, locked.SlipperyUnlocked)
+	second, err := s.Start(ctx, user, "")
 	require.NoError(t, err)
 	_, err = s.Finish(ctx, user, second.ID, Replay{})
 	require.ErrorIs(t, err, ErrReplay)
@@ -113,11 +122,26 @@ func TestCompetition(t *testing.T) {
 	data, err := json.Marshal(replay)
 	require.NoError(t, err)
 	require.JSONEq(t, string(data), string(recording.Replay))
-	third, err := s.Start(ctx, user)
+	unlocked, err := s.Status(ctx, user)
 	require.NoError(t, err)
+	require.True(t, unlocked.SlipperyUnlocked)
+	third, err := s.Start(ctx, user, slipperyBall)
+	require.NoError(t, err)
+	require.Equal(t, slipperyBall, third.Ball)
+	resumed, err := s.Start(ctx, user, standardBall)
+	require.NoError(t, err)
+	require.Equal(t, third, resumed)
 	_, err = s.Finish(ctx, user, third.ID, complete())
+	require.ErrorIs(t, err, ErrClosed)
+	slick := complete()
+	slick.Ball = slipperyBall
+	_, err = s.Finish(ctx, user, third.ID, slick)
 	require.NoError(t, err)
-	_, err = s.Start(ctx, user)
+	recording, err = s.Recording(ctx, third.ID)
+	require.NoError(t, err)
+	require.NoError(t, json.Unmarshal(recording.Replay, &replay))
+	require.Equal(t, slipperyBall, replay.Ball)
+	_, err = s.Start(ctx, user, "")
 	require.ErrorIs(t, err, ErrLimit)
 	rows, err := s.Leaderboard(ctx, user)
 	require.NoError(t, err)
@@ -138,7 +162,7 @@ func TestCompetition(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, reports, 1)
 	require.NoError(t, s.Invalidate(ctx, third.ID))
-	_, err = s.Start(ctx, user)
+	_, err = s.Start(ctx, user, "")
 	require.ErrorIs(t, err, ErrLimit)
 	require.NoError(t, s.SetBan(ctx, other, user, true))
 	rows, err = s.Leaderboard(ctx, user)
@@ -146,19 +170,20 @@ func TestCompetition(t *testing.T) {
 	require.Empty(t, rows)
 	_, err = s.Recording(ctx, second.ID)
 	require.ErrorIs(t, err, pgx.ErrNoRows)
-	_, err = s.Start(ctx, user)
+	_, err = s.Start(ctx, user, "")
 	require.ErrorIs(t, err, ErrBanned)
 	require.NoError(t, s.SetBan(ctx, other, user, false))
 	rows, err = s.Leaderboard(ctx, user)
 	require.NoError(t, err)
 	require.Len(t, rows, 1)
-	stale, err := s.Start(ctx, other)
+	stale, err := s.Start(ctx, other, "")
 	require.NoError(t, err)
 	now = now.Add(time.Second)
 	_, err = s.Finish(ctx, other, stale.ID, complete())
 	require.ErrorIs(t, err, ErrClosed)
 	status, err := s.Status(ctx, user)
 	require.NoError(t, err)
+	require.True(t, status.SlipperyUnlocked)
 	require.Equal(t, 3, status.Remaining)
 	require.Equal(t, now.Add(24*time.Hour), status.Reset)
 	rows, err = s.Leaderboard(ctx, user)
@@ -166,7 +191,7 @@ func TestCompetition(t *testing.T) {
 	require.Len(t, rows, 1)
 	require.Equal(t, second.ID, rows[0].ID)
 	for _, id := range []uuid.UUID{user, other} {
-		round, err := s.Start(ctx, id)
+		round, err := s.Start(ctx, id, "")
 		require.NoError(t, err)
 		_, err = s.Finish(ctx, id, round.ID, complete())
 		require.NoError(t, err)

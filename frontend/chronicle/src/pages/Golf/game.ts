@@ -7,6 +7,7 @@ import { measure } from "./rangefinder";
 import { markers } from "./markers";
 import {
   type Ground,
+  type Ball,
   type Club,
   clubs,
   simulate,
@@ -31,12 +32,28 @@ export type Score = {
   tilting: boolean;
   walking: boolean;
 };
+// The middle of the sphere UV map wraps around its equator, so the
+// stripe rotates with the ball and stays continuous at the seam.
+function stripedBallTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, 64, 64);
+  ctx.fillStyle = "#1262ef";
+  ctx.fillRect(0, 29, 64, 6);
+  const texture = new T.CanvasTexture(canvas);
+  texture.colorSpace = T.SRGBColorSpace;
+  return texture;
+}
+
 export function game(
   canvas: HTMLCanvasElement,
   label: HTMLSpanElement,
   angleLabel: HTMLSpanElement,
   report: (score: Score) => void,
   sound: GolfSound,
+  ballType: Ball,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   let resolution = Math.min(1.5, devicePixelRatio);
@@ -107,9 +124,14 @@ export function game(
   let lieHeight = 0;
   let world: T.Group | undefined;
   const camera = new T.PerspectiveCamera(70, 1, 0.03, 95);
+  const stripe = ballType === "slippery" ? stripedBallTexture() : null;
   const ball = new T.Mesh(
     new T.SphereGeometry(radius, 32, 24),
-    new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0x515969 }),
+    new T.MeshStandardMaterial({
+      map: stripe,
+      emissive: 0x515969,
+      emissiveMap: stripe,
+    }),
   );
   const shadow = new T.Mesh(
     new T.CircleGeometry(0.22, 32),
@@ -160,7 +182,7 @@ export function game(
   function range(to?: T.Vector2) {
     spot.visible = !!to;
     if (to) spot.position.set(to.x, ground(to.x, to.y).height + 0.06, to.y);
-    reading = measure(position, to ?? cup, ground, lieHeight);
+    reading = measure(position, to ?? cup, ground, lieHeight, ballType);
     notify();
   }
   const position = tee.clone(),
@@ -235,7 +257,10 @@ export function game(
       tee,
       launchAngle(),
       lieHeight,
-      recorded?.result === "lost" ? recorded.end : undefined,
+      {
+        ball: ballType,
+        recordedLoss: recorded?.result === "lost" ? recorded.end : undefined,
+      },
     );
     impactIndex = 0;
     sound.strike(club, strength);
@@ -284,6 +309,7 @@ export function game(
       }
     }
     aim();
+    if (stripe) ball.rotation.set(0, -angle, Math.PI / 6, "YXZ");
     phase = "ready";
     update();
   }
@@ -480,7 +506,9 @@ export function game(
         if (phase === "ready") {
           lieHeight = p.y;
           pitch = restingPitch;
-          club = measure(position, cup, ground, lieHeight).pick ?? "Driver";
+          club =
+            measure(position, cup, ground, lieHeight, ballType).pick ??
+            "Driver";
           aim();
         }
         update();

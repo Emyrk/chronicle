@@ -1,4 +1,4 @@
-import { scoreShot, strokeLimit, type Club } from "./course";
+import { scoreShot, strokeLimit, type Ball, type Club } from "./course";
 
 export type Shot = {
   club: Club;
@@ -8,8 +8,9 @@ export type Shot = {
   result: "sunk" | "ready" | "lava" | "lost";
   end: number[];
 };
-export type Replay = { course: string; holes: Shot[][] };
+export type Replay = { ball?: Ball; course: string; holes: Shot[][] };
 export type Attempt = {
+  ball: Ball;
   id: string;
   state: string;
   attempt: number;
@@ -24,8 +25,8 @@ export type Entry = {
   attempt: number;
 };
 export type Session =
-  | { mode: "practice" }
-  | { mode: "ranked"; round: Attempt; log: Replay }
+  | { mode: "practice"; ball: Ball }
+  | { mode: "ranked"; round: Attempt; log: Replay; unlocksSlippery: boolean }
   | {
       mode: "watch";
       username: string;
@@ -48,9 +49,14 @@ export function progress(log: Replay) {
 export function storageKey(id: string) {
   return "golf.ranked." + id;
 }
-export function resume(id: string): Replay {
+export function resume(id: string, ball: Ball = "standard"): Replay {
   const stored = localStorage.getItem(storageKey(id));
-  return stored ? JSON.parse(stored) : { course: version, holes: [] };
+  if (!stored) return { course: version, ball, holes: [] };
+  const log: Replay = JSON.parse(stored);
+  if ((log.ball ?? "standard") !== ball) {
+    throw new GolfError(400, "This saved round uses a different ball.");
+  }
+  return log;
 }
 export class GolfError extends Error {
   readonly status: number;

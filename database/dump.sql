@@ -1402,6 +1402,7 @@ CREATE TABLE golf_rounds (
     started_at timestamp with time zone DEFAULT now() NOT NULL,
     score integer,
     replay jsonb,
+    ball text DEFAULT 'standard'::text NOT NULL,
     CONSTRAINT golf_rounds_attempt_check CHECK (((attempt >= 1) AND (attempt <= 3))),
     CONSTRAINT golf_rounds_check CHECK ((((state = ANY (ARRAY['finished'::text, 'invalid'::text])) AND (score IS NOT NULL) AND ((score >= 8) AND (score <= 80)) AND (replay IS NOT NULL)) OR ((state = ANY (ARRAY['active'::text, 'aborted'::text])) AND (score IS NULL) AND (replay IS NULL)))),
     CONSTRAINT golf_rounds_state_check CHECK ((state = ANY (ARRAY['active'::text, 'aborted'::text, 'finished'::text, 'invalid'::text])))
