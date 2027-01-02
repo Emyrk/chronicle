@@ -60,6 +60,13 @@ func NewCharacterFactories(flavor database.WoWFlavor) []characters.CharacterFact
 			NewDrakkariFrenzy,
 			NewLivingMojo,
 
+			// Halls of Stone
+			NewSjonnirAdd,
+			NewTribunal,
+
+			// The Oculus
+			NewUrom,
+
 			// Underbog
 			NewClaw,
 

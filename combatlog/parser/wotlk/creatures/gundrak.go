@@ -26,7 +26,5 @@ func NewLivingMojo(id guid.GUID, all *characters.Characters) (characters.Charact
 		return nil, false
 	}
 
-	const drakkariColossus = 29307
-	return characters.NewCommonCharacter(id, all).
-		WithTimeoutAsDeathIf(characters.IfEntryAlive(drakkariColossus)), true
+	return dungeonAdd(id, all, drakkariColossus), true
 }

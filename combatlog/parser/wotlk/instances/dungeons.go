@@ -372,7 +372,7 @@ func HallsOfStoneHostiles() map[uint32]instances.Identity {
 		27975: "Maiden of Grief",
 		27977: "Krystallus",
 		27978: "Sjonnir The Ironshaper",
-		28070: "Brann Bronzebeard",
+		28070: "Tribunal of Ages",
 	})
 	return hostile
 }
