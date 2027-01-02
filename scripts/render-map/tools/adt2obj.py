@@ -83,8 +83,9 @@ def read_mh2o(buf, off, size, chunk_list, allow_liquid_object=False):
     """Read height/depth (format 0) liquids, rejecting unsupported or corrupt data.
 
     In modern split ADTs (allow_liquid_object=True), lvf >= 42 is a LiquidObjectRec ID
-    rather than a legacy vertex format; flat layers (minh == maxh) use their explicit
-    constant height without guessing vertex layouts.
+    rather than a legacy vertex format: flat layers (minh == maxh, including depth-only
+    oceans) use their constant height, and varying-height layers read the leading float32
+    heightmap validated strictly against [minh, maxh] on every active vertex.
     Zeroes outside active quads are legal. Never guess an active height from the
     layer's mean or treat an unsupported vertex format as float heights.
     """
@@ -114,15 +115,13 @@ def read_mh2o(buf, off, size, chunk_list, allow_liquid_object=False):
                     and 0 < w <= 8 and 0 < h <= 8 and xoff + w <= 8 and yoff + h <= 8):
                 raise ValueError("malformed MH2O dimensions/heights")
             n = (w + 1) * (h + 1)
-            if is_liquid_object:
-                if minh != maxh:
-                    raise ValueError("unsupported MH2O LiquidObject %d with varying heights" % lvf)
+            if is_liquid_object and minh == maxh:
                 heights = np.full(n, minh)
             elif overt:
-                # Format 0 contains float heights followed by one depth byte per vertex.
+                # Format 0 (and varying-height LiquidObject layers) start with float heights.
                 if overt < 256 * 12:
                     raise ValueError("malformed MH2O vertex offset")
-                pos = checked(overt, n * 5)
+                pos = checked(overt, n * (4 if is_liquid_object else 5))
                 heights = np.frombuffer(buf, "<f4", n, pos).astype(np.float64)
             elif minh == maxh:
                 heights = np.full(n, minh)
