@@ -1519,6 +1519,7 @@ export interface CreateWoWServerRealmRequest {
     readonly url?: string;
     readonly pricing_route_name?: string;
     readonly pricing_auction_house?: PricingAuctionHouse;
+    readonly v22_realm_id?: number;
 }
 
 // From chroniclesdk/azerothcore.go
@@ -8277,6 +8278,7 @@ export interface WoWServerRealm {
     readonly created_by?: string;
     readonly pricing_route_name?: string;
     readonly pricing_auction_house?: PricingAuctionHouse;
+    readonly v22_realm_id?: number;
 }
 
 // From chroniclesdk/log.go

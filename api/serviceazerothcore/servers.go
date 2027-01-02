@@ -121,8 +121,20 @@ func serverToSDK(s database.WowServer) chroniclesdk.WoWServer {
 	}
 }
 
+func v22RealmID(id *int32) (pgtype.Int4, bool) {
+	if id == nil {
+		return pgtype.Int4{}, true
+	}
+	return pgtype.Int4{Int32: *id, Valid: true}, *id >= 1 && *id <= 65535
+}
+
 func realmToSDK(r database.WowServerRealm) chroniclesdk.WoWServerRealm {
+	var v22 *int32
+	if r.V22RealmID.Valid {
+		v22 = &r.V22RealmID.Int32
+	}
 	return chroniclesdk.WoWServerRealm{
+		V22RealmID:          v22,
 		ID:                  r.ID,
 		ServerID:            r.ServerID,
 		Name:                r.Name,
@@ -420,6 +432,11 @@ func (h *Handler) CreateRealm(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	v22, ok := v22RealmID(req.V22RealmID)
+	if !ok {
+		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "V22 realm ID must be between 1 and 65535"})
+		return
+	}
 	pricingRoute, pricingAuctionHouse, ok := realmPricingText(req.PricingRouteName, req.PricingAuctionHouse)
 	if !ok {
 		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "pricing route and auction house must be configured together"})
@@ -443,11 +460,12 @@ func (h *Handler) CreateRealm(w http.ResponseWriter, r *http.Request) {
 		CreatedBy:           createdBy,
 		PricingRouteName:    pricingRoute,
 		PricingAuctionHouse: pricingAuctionHouse,
+		V22RealmID:          v22,
 	})
 	if err != nil {
 		if database.IsUniqueViolation(err) {
 			httpapi.Write(ctx, w, http.StatusConflict, chroniclesdk.Response{
-				Message: "realm name or alias already exists",
+				Message: "realm name, alias or V22 realm ID already exists",
 			})
 			return
 		}
@@ -477,6 +495,11 @@ func (h *Handler) UpdateRealm(w http.ResponseWriter, r *http.Request) {
 		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "name is required"})
 		return
 	}
+	v22, ok := v22RealmID(req.V22RealmID)
+	if !ok {
+		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "V22 realm ID must be between 1 and 65535"})
+		return
+	}
 	pricingRoute, pricingAuctionHouse, ok := realmPricingText(req.PricingRouteName, req.PricingAuctionHouse)
 	if !ok {
 		httpapi.Write(ctx, w, http.StatusBadRequest, chroniclesdk.Response{Message: "pricing route and auction house must be configured together"})
@@ -491,11 +514,12 @@ func (h *Handler) UpdateRealm(w http.ResponseWriter, r *http.Request) {
 		Url:                 optionalText(req.URL),
 		PricingRouteName:    pricingRoute,
 		PricingAuctionHouse: pricingAuctionHouse,
+		V22RealmID:          v22,
 	})
 	if err != nil {
 		if database.IsUniqueViolation(err) {
 			httpapi.Write(ctx, w, http.StatusConflict, chroniclesdk.Response{
-				Message: "realm name or alias already exists",
+				Message: "realm name, alias or V22 realm ID already exists",
 			})
 			return
 		}

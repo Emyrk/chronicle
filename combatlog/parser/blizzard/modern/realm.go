@@ -3,8 +3,12 @@ package modern
 import (
 	"bufio"
 	"bytes"
+	"fmt"
 	"sort"
+	"strconv"
 	"strings"
+
+	"github.com/Emyrk/chronicle/combatlog/parser/common/logscanner"
 )
 
 // DominantEngagedRealm returns the realm shared by the largest number of unique
@@ -85,4 +89,39 @@ func recordPlayerRealm(players map[string]string, rawGUID, quotedName string) {
 		return
 	}
 	players[rawGUID] = strings.Join(parts[len(parts)-2:], "-")
+}
+
+// SinglePlayerRealmID checks the whole log before dropping player realm bits.
+// A majority vote could merge distinct characters across realms.
+func SinglePlayerRealmID(data []byte) (int32, error) {
+	var id int32
+	scanner := logscanner.New(bytes.NewReader(data))
+	for scanner.Scan() {
+		_, event, ok := strings.Cut(scanner.Text(), "  ")
+		if !ok {
+			continue
+		}
+		for _, field := range splitTopLevel(event) {
+			player, ok := strings.CutPrefix(field, "Player-")
+			if !ok {
+				continue
+			}
+			raw, _, ok := strings.Cut(player, "-")
+			n, err := strconv.ParseUint(raw, 10, 16)
+			if !ok || err != nil || n == 0 {
+				return 0, fmt.Errorf("invalid player realm ID")
+			}
+			if id != 0 && id != int32(n) {
+				return 0, fmt.Errorf("OctoWoW log contains multiple player realms")
+			}
+			id = int32(n)
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		return 0, err
+	}
+	if id == 0 {
+		return 0, fmt.Errorf("no OctoWoW player realm ID found")
+	}
+	return id, nil
 }

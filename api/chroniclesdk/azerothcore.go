@@ -47,6 +47,7 @@ type WoWServerRealm struct {
 	CreatedBy           *uuid.UUID           `json:"created_by,omitempty"`
 	PricingRouteName    *string              `json:"pricing_route_name,omitempty"`
 	PricingAuctionHouse *PricingAuctionHouse `json:"pricing_auction_house,omitempty"`
+	V22RealmID          *int32               `json:"v22_realm_id,omitempty"`
 }
 
 type CreateWoWServerRealmRequest struct {
@@ -56,6 +57,7 @@ type CreateWoWServerRealmRequest struct {
 	URL                 *string              `json:"url,omitempty"`
 	PricingRouteName    *string              `json:"pricing_route_name,omitempty"`
 	PricingAuctionHouse *PricingAuctionHouse `json:"pricing_auction_house,omitempty"`
+	V22RealmID          *int32               `json:"v22_realm_id,omitempty"`
 }
 
 type UploadKey struct {

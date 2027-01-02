@@ -148,6 +148,7 @@ export interface UploadViewProps {
   /** All known flavor tags from the server. */
   flavorTags: string[];
   /** Default flavor tags of the tenant's resolved dataset. */
+  octo?: boolean;
   datasetFlavor: readonly string[];
   /** Format options available to the user. */
   availableFormats: { value: string; label: string }[];
@@ -183,6 +184,7 @@ export function UploadView({
   onFlavorOverrideChange,
   effectiveFormat,
   flavorTags,
+  octo = false,
   datasetFlavor,
   availableFormats,
   selectedFormat,
@@ -192,7 +194,9 @@ export function UploadView({
   onUnlistedLogChange,
 }: UploadViewProps) {
   // Label for the "Default" format option, so users can see what default means.
-  const defaultLabel = selectedFormat ? undefined : LOG_FORMAT_OPTIONS.find((o) => o.value === effectiveFormat)?.label;
+  const formatLabel = (option?: { value: string; label: string }) =>
+    octo && option?.value === "v22-cleu" ? "OctoWoW · Forever client" : option?.label;
+  const defaultLabel = selectedFormat ? undefined : formatLabel(LOG_FORMAT_OPTIONS.find((o) => o.value === effectiveFormat));
   // Sidekick SavedVariables is a rare, optional attachment; keep it tucked away unless opened or already attached.
   const [sidekickExpanded, setSidekickExpanded] = useState(false);
   const showSidekick = sidekickExpanded || sidekickStorage !== null;
@@ -354,7 +358,7 @@ export function UploadView({
                     Attach Sidekick SavedVariables
                   </button>
                 ))}
-                {effectiveFormat === "v22-cleu" && (showForever ? (
+                {!octo && effectiveFormat === "v22-cleu" && (showForever ? (
                   <div className="space-y-3 border-t pt-5 mt-5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -451,7 +455,7 @@ export function UploadView({
                     const isAvailable = availableFormats.some((a) => a.value === opt.value);
                     return (
                       <option key={opt.value} value={opt.value} className={!isAvailable ? "text-muted-foreground" : ""}>
-                        {opt.label}{!isAvailable ? " (other)" : ""}
+                        {formatLabel(opt)}{!isAvailable ? " (other)" : ""}
                       </option>
                     );
                   })}
@@ -574,7 +578,9 @@ export function UploadView({
             ) : effectiveFormat === "crusader_2_5_3_cc" ? (
               <InstructionsCrusader />
             ) : effectiveFormat === "v22-cleu" ? (
-              <InstructionsForever />
+              octo ? (
+                <p>Upload a WoWCombatLog text file from the Forever client. Each file must contain players from one configured OctoWoW realm.</p>
+              ) : <InstructionsForever />
             ) : effectiveFormat === "2.4.3-cc-addon" || effectiveFormat === "3.3.5a-cc-addon" || effectiveFormat === "azerothcore-mod" || effectiveFormat === "hermesproxy_1_14_2_cc" ? (
               <InstructionsWotlk
                 tbc={effectiveFormat === "2.4.3-cc-addon"}
@@ -891,6 +897,7 @@ export function Upload() {
       onFlavorOverrideChange={setFlavorOverride}
       effectiveFormat={effectiveFormat}
       flavorTags={flavorTags}
+      octo={tenant?.slug === "octo"}
       datasetFlavor={siteConfig?.dataset_flavor ?? []}
       availableFormats={availableFormats}
       selectedFormat={selectedFormat}

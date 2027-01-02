@@ -37,7 +37,10 @@ func (r *transformReader) recordPlayerRealm(rawGUID, name, display string) {
 	if _, known := names[display]; known {
 		return
 	}
-	raw := playerRealmName(name)
+	raw := r.mappedRealm
+	if raw == "" {
+		raw = playerRealmName(name)
+	}
 	if raw == "" {
 		return
 	}

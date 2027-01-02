@@ -355,13 +355,13 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 	}
 
 	// ── Resolve dataset + flavor ────────────────────────────────────────
-	// If the caller already knows the realm (e.g. AzerothCore uploads),
-	// skip the pre-scan entirely.
+	// V22 must also check any supplied realm against the Octo mapping.
 	preRealmID := job.Args.RealmID
 	var preloadedFirst []byte
 	var preRealmName string
 	var preRealmAliases []string
-	if preRealmID == uuid.Nil {
+	var octoRealmName string
+	if preRealmID == uuid.Nil || logFormat == database.LogFormatV22Cleu {
 		// Load and decompress the first file for the realm pre-scan.
 		// The bytes are kept and passed to parseCombatLog to avoid a
 		// second download from object storage.
@@ -371,10 +371,31 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 			jobResult = "failure"
 			return fmt.Errorf("load file for realm scan: %w", scanErr)
 		}
+	}
+	if logFormat == database.LogFormatV22Cleu {
+		mapped, err := octoUploadRealm(ctx, db, job.Args.TenantID, preloadedFirst)
+		if err != nil {
+			jobResult = "failure"
+			var cancelled *river.JobCancelError
+			if errors.As(err, &cancelled) {
+				jobResult = "cancelled"
+			}
+			return err
+		}
+		if mapped != nil {
+			if preRealmID != uuid.Nil && preRealmID != mapped.ID {
+				jobResult = "cancelled"
+				return river.JobCancel(errors.New("OctoWoW realm conflicts with the specified realm"))
+			}
+			preRealmID, preRealmName, preRealmAliases = mapped.ID, mapped.Name, mapped.Aliases
+			octoRealmName = mapped.Name
+		}
+	}
+	if preRealmID == uuid.Nil {
 		scanFlavor := flavor
 		if len(scanFlavor) == 0 && logFormat == database.LogFormatV22Cleu {
-			// V22 is currently the dedicated WoW Forever format. Uploads do not
-			// persist their default flavor until after realm-based dataset resolution.
+			// Apply Forever's numeric realm suffix normalization when the
+			// upload has no persisted flavor yet.
 			scanFlavor = database.WoWFlavor{database.FlavorWoWForever}
 		}
 		realmName := scanRealmName(logFormat, scanFlavor, preloadedFirst)
@@ -383,6 +404,8 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 			jobResult = "cancelled"
 			msg := fmt.Sprintf("no realm info found in log (format %s)", logFormat)
 			switch logFormat {
+			case database.LogFormatV22Cleu:
+				msg = "Could not identify a realm for this V22 log. Upload OctoWoW logs on the Octo site."
 			case database.LogFormat243CcAddon:
 				msg += "; the ChronicleCompanionTBC addon is required for 2.4.3 client-side logs (https://github.com/Emyrk/ChronicleCompanionTBC)"
 			case database.LogFormat335aCcAddon:
@@ -427,6 +450,12 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 	// selected flavor, including on reparses of logs with a persisted flavor.
 	var flavorChanged bool
 	flavor, flavorChanged = resolveLogFlavor(flavor, explicitFlavor, resolved)
+	octoMapped := octoRealmName != ""
+	if logFormat == database.LogFormatV22Cleu && (flavor.Has(database.FlavorOctoWoW) != octoMapped ||
+		(octoMapped && flavor.Has(database.FlavorWoWForever))) {
+		jobResult = "cancelled"
+		return river.JobCancel(errors.New("OctoWoW V22 logs require the Octo tenant and OctoWoW flavor"))
+	}
 	if flavorChanged {
 		err := db.InTx(ctx, func(tx *authz.AuthzTX) error {
 			if err := lockExpectedParseGeneration(ctx, tx, job.Args.LogID, parseGeneration); err != nil {
@@ -455,11 +484,12 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 	}
 
 	ctx = parsectx.With(ctx, parsectx.Context{
-		Type:        lg.LogType,
-		Format:      logFormat,
-		Flavor:      flavor,
-		DatasetID:   resolved.DatasetID,
-		TalentTrees: talentTreeData,
+		Type:         lg.LogType,
+		Format:       logFormat,
+		Flavor:       flavor,
+		DatasetID:    resolved.DatasetID,
+		TalentTrees:  talentTreeData,
+		V22RealmName: octoRealmName,
 	})
 
 	// ── Parse ────────────────────────────────────────────────────────────
@@ -597,7 +627,11 @@ func (w *WorkerLogParse) work(ctx context.Context, job *river.Job[ArgsLogParse],
 		if finalized.Realm != nil {
 			reportedRealmName = finalized.Realm.RealmName
 		}
-		realm := resolveRealm(ctx, db, finalized, job.Args.RealmID)
+		authoritativeRealm := job.Args.RealmID
+		if octoMapped {
+			authoritativeRealm = preRealmID
+		}
+		realm := resolveRealm(ctx, db, finalized, authoritativeRealm)
 		realmID := realm.ID
 		realmName := realm.Name
 		if job.Args.RealmID != uuid.Nil && reportedRealmName != "" && reportedRealmName != realmName {

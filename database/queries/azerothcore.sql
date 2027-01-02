@@ -55,13 +55,13 @@ LIMIT 1;
 -- name: InsertWoWServerRealm :one
 INSERT INTO wow_server_realms (
     id, server_id, name, aliases, description, url, created_by,
-    pricing_route_name, pricing_auction_house
+    pricing_route_name, pricing_auction_house, v22_realm_id
 )
 VALUES (
     sqlc.arg(id), sqlc.arg(server_id), sqlc.arg(name),
     COALESCE(sqlc.arg(aliases)::text[], '{}'::text[]),
     sqlc.arg(description), sqlc.arg(url), sqlc.arg(created_by),
-    sqlc.arg(pricing_route_name), sqlc.arg(pricing_auction_house)
+    sqlc.arg(pricing_route_name), sqlc.arg(pricing_auction_house), sqlc.arg(v22_realm_id)
 ) RETURNING *;
 -- name: UpdateWoWServerRealm :one
 UPDATE wow_server_realms SET
@@ -70,7 +70,8 @@ UPDATE wow_server_realms SET
     description = @description,
     url = @url,
     pricing_route_name = @pricing_route_name,
-    pricing_auction_house = @pricing_auction_house
+    pricing_auction_house = @pricing_auction_house,
+    v22_realm_id = @v22_realm_id
 WHERE id = @id
 RETURNING *;
 

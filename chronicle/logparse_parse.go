@@ -115,7 +115,8 @@ func (w *WorkerLogParse) parseCombatLog(
 	var identity *foreverIdentity
 	var scoutCatalog *participantRealmCatalog
 	var scoutAdvancer *scoutingAdvancer
-	if logFormat == database.LogFormatV22Cleu {
+	flavor, _ := parsectx.Flavor(ctx)
+	if logFormat == database.LogFormatV22Cleu && !flavor.Has(database.FlavorOctoWoW) {
 		var err error
 		scoutPlayers, err = w.loadForeverScouting(ctx, artifacts)
 		if err != nil {
@@ -139,7 +140,6 @@ func (w *WorkerLogParse) parseCombatLog(
 		return nil, fmt.Errorf("load aura duration modifiers: %w", err)
 	}
 	encountersState.Auras.SetDurationModifiers(durationModifiers)
-	flavor, _ := parsectx.Flavor(ctx)
 	overriddenGameDB := overrideGameDB{GameDB: gameDB, spells: gameDB, flavor: flavor}
 	encountersState.SetSpellFetcher(overriddenGameDB)
 

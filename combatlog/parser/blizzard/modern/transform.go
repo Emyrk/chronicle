@@ -41,6 +41,7 @@ type advancedCombatSnapshot struct {
 }
 
 type transformReader struct {
+	mappedRealm                 string
 	sourceLine                  int
 	lastMalformedLine           int
 	playerRealms                map[guid.GUID]map[string]PlayerRealmInfo
@@ -274,6 +275,11 @@ func (r *transformReader) parseAdvancedCombatSnapshot(fields []string, sourceGUI
 		return nil, fmt.Errorf("modern v22 advanced combat block has %d fields", len(fields))
 	}
 	const zeroGUID = "0000000000000000"
+	// OctoWoW can send a placeholder block with no subject. Keep the event,
+	// but do not emit resources or a position for an unidentified unit.
+	if fields[0] == zeroGUID {
+		return nil, nil
+	}
 	if fields[0] != sourceGUID && fields[0] != targetGUID && sourceGUID != zeroGUID && targetGUID != zeroGUID {
 		return nil, fmt.Errorf("modern v22 advanced combat GUID %q does not match source or target", fields[0])
 	}

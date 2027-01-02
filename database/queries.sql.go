@@ -1492,7 +1492,7 @@ func (q *sqlQuerier) GetWoWServerByName(ctx context.Context, name string) (WowSe
 }
 
 const getWoWServerRealm = `-- name: GetWoWServerRealm :one
-SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases FROM wow_server_realms WHERE id = $1
+SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases, v22_realm_id FROM wow_server_realms WHERE id = $1
 `
 
 func (q *sqlQuerier) GetWoWServerRealm(ctx context.Context, id uuid.UUID) (WowServerRealm, error) {
@@ -1508,12 +1508,13 @@ func (q *sqlQuerier) GetWoWServerRealm(ctx context.Context, id uuid.UUID) (WowSe
 		&i.PricingRouteName,
 		&i.PricingAuctionHouse,
 		&i.Aliases,
+		&i.V22RealmID,
 	)
 	return i, err
 }
 
 const getWoWServerRealmByName = `-- name: GetWoWServerRealmByName :one
-SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases
+SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases, v22_realm_id
 FROM wow_server_realms
 WHERE lower(name) = lower($1)
    OR EXISTS (
@@ -1537,6 +1538,7 @@ func (q *sqlQuerier) GetWoWServerRealmByName(ctx context.Context, name string) (
 		&i.PricingRouteName,
 		&i.PricingAuctionHouse,
 		&i.Aliases,
+		&i.V22RealmID,
 	)
 	return i, err
 }
@@ -1617,14 +1619,14 @@ func (q *sqlQuerier) InsertWoWServer(ctx context.Context, arg InsertWoWServerPar
 const insertWoWServerRealm = `-- name: InsertWoWServerRealm :one
 INSERT INTO wow_server_realms (
     id, server_id, name, aliases, description, url, created_by,
-    pricing_route_name, pricing_auction_house
+    pricing_route_name, pricing_auction_house, v22_realm_id
 )
 VALUES (
     $1, $2, $3,
     COALESCE($4::text[], '{}'::text[]),
     $5, $6, $7,
-    $8, $9
-) RETURNING id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases
+    $8, $9, $10
+) RETURNING id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases, v22_realm_id
 `
 
 type InsertWoWServerRealmParams struct {
@@ -1637,6 +1639,7 @@ type InsertWoWServerRealmParams struct {
 	CreatedBy           uuid.NullUUID `db:"created_by" json:"created_by"`
 	PricingRouteName    pgtype.Text   `db:"pricing_route_name" json:"pricing_route_name"`
 	PricingAuctionHouse pgtype.Text   `db:"pricing_auction_house" json:"pricing_auction_house"`
+	V22RealmID          pgtype.Int4   `db:"v22_realm_id" json:"v22_realm_id"`
 }
 
 func (q *sqlQuerier) InsertWoWServerRealm(ctx context.Context, arg InsertWoWServerRealmParams) (WowServerRealm, error) {
@@ -1650,6 +1653,7 @@ func (q *sqlQuerier) InsertWoWServerRealm(ctx context.Context, arg InsertWoWServ
 		arg.CreatedBy,
 		arg.PricingRouteName,
 		arg.PricingAuctionHouse,
+		arg.V22RealmID,
 	)
 	var i WowServerRealm
 	err := row.Scan(
@@ -1662,12 +1666,13 @@ func (q *sqlQuerier) InsertWoWServerRealm(ctx context.Context, arg InsertWoWServ
 		&i.PricingRouteName,
 		&i.PricingAuctionHouse,
 		&i.Aliases,
+		&i.V22RealmID,
 	)
 	return i, err
 }
 
 const listAllWoWServerRealms = `-- name: ListAllWoWServerRealms :many
-SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases FROM wow_server_realms ORDER BY name
+SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases, v22_realm_id FROM wow_server_realms ORDER BY name
 `
 
 func (q *sqlQuerier) ListAllWoWServerRealms(ctx context.Context) ([]WowServerRealm, error) {
@@ -1689,6 +1694,7 @@ func (q *sqlQuerier) ListAllWoWServerRealms(ctx context.Context) ([]WowServerRea
 			&i.PricingRouteName,
 			&i.PricingAuctionHouse,
 			&i.Aliases,
+			&i.V22RealmID,
 		); err != nil {
 			return nil, err
 		}
@@ -1743,7 +1749,7 @@ func (q *sqlQuerier) ListUploadKeysByRealm(ctx context.Context, realmID uuid.UUI
 
 const listWoWServerRealms = `-- name: ListWoWServerRealms :many
 
-SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases FROM wow_server_realms WHERE server_id = $1 ORDER BY name
+SELECT id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases, v22_realm_id FROM wow_server_realms WHERE server_id = $1 ORDER BY name
 `
 
 // Realms
@@ -1766,6 +1772,7 @@ func (q *sqlQuerier) ListWoWServerRealms(ctx context.Context, serverID uuid.UUID
 			&i.PricingRouteName,
 			&i.PricingAuctionHouse,
 			&i.Aliases,
+			&i.V22RealmID,
 		); err != nil {
 			return nil, err
 		}
@@ -1917,9 +1924,10 @@ UPDATE wow_server_realms SET
     description = $3,
     url = $4,
     pricing_route_name = $5,
-    pricing_auction_house = $6
-WHERE id = $7
-RETURNING id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases
+    pricing_auction_house = $6,
+    v22_realm_id = $7
+WHERE id = $8
+RETURNING id, server_id, name, created_by, url, description, pricing_route_name, pricing_auction_house, aliases, v22_realm_id
 `
 
 type UpdateWoWServerRealmParams struct {
@@ -1929,6 +1937,7 @@ type UpdateWoWServerRealmParams struct {
 	Url                 pgtype.Text `db:"url" json:"url"`
 	PricingRouteName    pgtype.Text `db:"pricing_route_name" json:"pricing_route_name"`
 	PricingAuctionHouse pgtype.Text `db:"pricing_auction_house" json:"pricing_auction_house"`
+	V22RealmID          pgtype.Int4 `db:"v22_realm_id" json:"v22_realm_id"`
 	ID                  uuid.UUID   `db:"id" json:"id"`
 }
 
@@ -1940,6 +1949,7 @@ func (q *sqlQuerier) UpdateWoWServerRealm(ctx context.Context, arg UpdateWoWServ
 		arg.Url,
 		arg.PricingRouteName,
 		arg.PricingAuctionHouse,
+		arg.V22RealmID,
 		arg.ID,
 	)
 	var i WowServerRealm
@@ -1953,6 +1963,7 @@ func (q *sqlQuerier) UpdateWoWServerRealm(ctx context.Context, arg UpdateWoWServ
 		&i.PricingRouteName,
 		&i.PricingAuctionHouse,
 		&i.Aliases,
+		&i.V22RealmID,
 	)
 	return i, err
 }

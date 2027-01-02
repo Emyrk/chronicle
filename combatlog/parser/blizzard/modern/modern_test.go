@@ -1186,3 +1186,38 @@ func TestParseV22PullAuras(t *testing.T) {
 		})
 	}
 }
+
+func TestV22EmptyAdvancedSnapshot(t *testing.T) {
+	t.Parallel()
+
+	r := newTransformReader(strings.NewReader(""))
+	_, err := r.transform(`12/1/2026 12:00:00.000-8  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,1.60.1,PROJECT_ID,18`)
+	require.NoError(t, err)
+	const units = `,Player-57-00000001,"Caster--Normal-US",0x518,0x80000000,Player-57-00000002,"Target--Normal-US",0x518,0x80000000,`
+	const empty = `0000000000000000,0000000000000000,0,0,0,0,0,0,0,0,-1,0,0,0,0.00,0.00,9219,0.0000,0,`
+	for _, tc := range []struct{ event, spell, suffix, want string }{
+		{"SPELL_DAMAGE", `51474,"Enlighten",0x2,`, "171,171,-1,2,0,0,0,nil,nil,nil,ST", "171,-1,2,0,0,0,nil,nil,nil"},
+		{"SPELL_HEAL", `2050,"Lesser Heal",0x2,`, "40,52,12,0,nil", "52,12,0,nil"},
+	} {
+		line := "12/1/2026 12:00:01.000-8  " + tc.event + units + tc.spell + empty + tc.suffix
+		got, err := r.transform(line)
+		require.NoError(t, err)
+		assert.True(t, strings.HasSuffix(got, tc.spell+tc.want), got)
+		assert.NotContains(t, got, "\n")
+		_, err = r.transform(strings.Replace(line, "0000000000000000", "Player-57-00000003", 1))
+		require.ErrorContains(t, err, "does not match source or target")
+	}
+}
+
+func TestSinglePlayerRealmID(t *testing.T) {
+	t.Parallel()
+	const cast = `12/1/2026 12:00:01.000-8  SPELL_CAST_SUCCESS,Player-57-00000001,"Caster--Normal-US",0x518,0,Player-57-00000002,"Target--Normal-US",0x518,0,686,"Shadow Bolt",0x20`
+	const emote = `12/1/2026 12:00:01.000-8  EMOTE,"text,Player-58-00000002",nil`
+	id, err := SinglePlayerRealmID([]byte(cast + "\n" + emote))
+	require.NoError(t, err)
+	require.Equal(t, int32(57), id)
+	for _, bad := range []string{emote, strings.Replace(cast, "Player-57-", "Player-58-", 1), strings.ReplaceAll(cast, "Player-57-", "Player-65536-"), strings.ReplaceAll(cast, "Player-57-", "Player-0-")} {
+		_, err := SinglePlayerRealmID([]byte(bad))
+		require.Error(t, err)
+	}
+}
