@@ -89,6 +89,23 @@ class WrathAdtTest(unittest.TestCase):
             with self.subTest(bytes=len(b)), self.assertRaisesRegex(ValueError, "MH2O"):
                 adt2obj.read_mh2o(b, 0, len(b), [{"x0": 2400, "y0": 100}] * 256)
 
+    def test_split_water_allows_liquid_object_with_validated_heights(self):
+        b = water_payload(fmt=42)
+        qs = adt2obj.read_mh2o(b, 0, len(b), [{"x0": 2400, "y0": 100}] * 256, allow_liquid_object=True)
+        self.assertEqual(len(qs[0][1]), 1)
+        self.assertEqual({p[2] for p in qs[0][1][0]}, {420})
+        # Varying-height LiquidObject reads leading float32 heights when active vertices match [minh, maxh]
+        buf = bytearray(water_payload(fmt=20341))
+        struct.pack_into("<ff", buf, 256 * 12 + 4, 419.5, 420.5)
+        qs2 = adt2obj.read_mh2o(bytes(buf), 0, len(buf), [{"x0": 2400, "y0": 100}] * 256, allow_liquid_object=True)
+        self.assertEqual(len(qs2[0][1]), 1)
+        self.assertEqual({p[2] for p in qs2[0][1][0]}, {420})
+        # Varying-height LiquidObject still fails closed if active vertex heights fall outside [minh, maxh]
+        bad = bytearray(water_payload(fmt=20341, invalid=True))
+        struct.pack_into("<ff", bad, 256 * 12 + 4, 419.5, 420.5)
+        with self.assertRaisesRegex(ValueError, "MH2O"):
+            adt2obj.read_mh2o(bytes(bad), 0, len(bad), [{"x0": 2400, "y0": 100}] * 256, allow_liquid_object=True)
+
     def test_archive_profiles_preserve_legacy_and_patch_precedence(self):
         paths = ["/client/patch-2.MPQ", "/client/lichking.MPQ", "/client/terrain.MPQ",
                  "/client/common.MPQ", "/client/patch.MPQ", "/client/common-2.MPQ"]
