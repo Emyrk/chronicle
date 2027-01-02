@@ -24,6 +24,14 @@ export const courses = [
     mapId: 36,
   },
   {
+    key: "zf",
+    name: "Zul'Farrak",
+    id: "zul-farrak",
+    draft: ".zf",
+    namespace: "forever",
+    mapId: 209,
+  },
+  {
     key: "mc",
     name: "Molten Core",
     id: "molten-core",
@@ -50,17 +58,20 @@ export const practiceMode = params.has("practice");
 function initialHoles(): typeof holes {
   switch (course.key) {
     case "deadmines":
-      // One editable hole on the mine floor near Rhahk'Zor.
+    case "zf": {
+      // Start on the entrance road in Zul'Farrak or near Rhahk'Zor in Deadmines.
+      const zf = course.key === "zf";
       return [
         {
           name: "Hole 1",
-          tee: new Vector2(-266, 53),
-          cup: new Vector2(-246, 53),
+          tee: zf ? new Vector2(158, 364) : new Vector2(-266, 53),
+          cup: zf ? new Vector2(161, 340) : new Vector2(-246, 53),
           par: 3,
           club: "Wedge",
           wind: new Vector2(),
         },
       ];
+    }
     case "mc":
       return moltenHoles;
     case "original":
